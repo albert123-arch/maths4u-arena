@@ -742,6 +742,25 @@ const furtherLabByLesson = new Map(Object.values(furtherLabStudy as unknown as R
 function lessonById(id: string, version?: string) {
   const raw = rawLessonById(id, version);
   if (!raw) return undefined;
+  if (id === "lower-0862-s7-transformations" && version === "1.2.0") {
+    const workshop: AuthoredLesson["sections"][number] = {
+      id:"rotation-workshop", title:"Predict a turn and test it", label:"Investigate", minutes:5, level:"core", intro:"",
+      blocks:[
+        {kind:"text",title:"Predict first",html:"<p>Set the centre to First vertex. Which corner will stay still after the turn? Choose a different turn and compare the original triangle with its image.</p>"},
+        {kind:"igcseTransformationsLab",id:"s7-explore-turn",model:"rotations",title:"Turn a triangle about a fixed point"},
+      ],
+      studyLinks:[{title:"Try a new turn on your own",href:"?item=s7-rotation-quarter-turn#practice"}],
+    };
+    const at = raw.sections.findIndex(section => section.id==="rotate");
+    const sections = [...raw.sections];
+    sections.splice(at<0 ? sections.length : at+1,0,workshop);
+    return {...raw,sections,revision:{...raw.revision,
+      body:raw.revision.body.replace('A rotation keeps distances and angles unchanged.</p>',
+        'A rotation keeps distances and angles unchanged. Name the centre, the angle and the direction. For a half turn, the centre is the midpoint between any point and its image.</p>'
+        +'<p><img src="/assets/study/0862/stage-7/quarter-turn.svg" alt="A figure and its image after a quarter turn about O" width="240" height="180"></p>'),
+      examTip:"<p>For a turn, mark the centre first. Track one vertex at a time and check its distance from the centre. For an enlargement, state the centre and scale factor.</p>",
+    }};
+  }
   if (/^fm_(?:hooke|variable|momentum)_/.test(id)) return hookePresentation(raw);
   const lab = furtherLabByLesson.get(id);
   if (lab && (!version || version === lab.version)) {

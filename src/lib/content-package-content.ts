@@ -248,6 +248,7 @@ import igcseLimitsOfAccuracyStage12G from "../../content/original/0580/limits-of
 import stage7NumberCalculation from "../../content/original/0862/stage-7-number-calculation-v1.json";
 import stage7NumberClarity from "../../content/original/0862/stage-7-number-clarity-bank.json";
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
+import stage7Rotation from "../../content/original/0862/stage-7-rotation-visuals.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
 import stage9SpiralEditions from "../../content/original/0862/stage-9-spiral-editions.json";
 import furtherLabEditions from "../../content/original/9231-labs/editions.json";
@@ -733,6 +734,30 @@ for (const [key, edition] of Object.entries({ ...stage7SpiralEditions, ...stage8
   revisionHistory.push(clarity, learning);
   bankRevisions.set(key, learning);
 }
+
+const previousStage7Transforms = bankRevisions.get("0862-s7-position-transform")!.current;
+if (previousStage7Transforms.version !== stage7Rotation.previousVersion) throw Error("Unexpected base for Stage 7 Rotation");
+const stage7RotationUpdates = new Map(stage7Rotation.updates.map(update => [update.id, update]));
+const stage7RotationRevision = reviseQuestionBank(previousStage7Transforms, {
+  version: "1.1.1",
+  questions: previousStage7Transforms.questions.flatMap(question => {
+    const update = stage7RotationUpdates.get(question.id);
+    return update ? [{...question, ...update}] : [];
+  }),
+  assets: stage7Rotation.assets.filter(asset => stage7RotationUpdates.has(asset.question_uid)),
+});
+const stage7RotationEdition = reviseLearningChapter(stage7RotationRevision.current, {
+  version: stage7Rotation.version,
+  lessons: previousStage7Transforms.lessons,
+  questions: stage7Rotation.questions,
+  assets: stage7Rotation.assets.filter(asset => !stage7RotationUpdates.has(asset.question_uid)),
+  practicePool: true,
+  retiredQuestions: [],
+  preserveAllQuestions: true,
+});
+revisionHistory.push(stage7RotationRevision,stage7RotationEdition);
+bankRevisions.set(previousStage7Transforms.key,stage7RotationEdition);
+
 export const contentPackages: ContentPackage[] = [...primaryPackages, ...igcsePackages, ...addmathsPackages, ...lowerSecondaryPackages]
   .map(p => bankRevision(p.key)?.current ?? contentPackageSchema.parse(p));
 export function publicChapterPath(p: ContentPackage) {

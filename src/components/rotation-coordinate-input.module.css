@@ -1,0 +1,13 @@
+.grid { max-width: 26rem; margin: .5rem auto 1rem; }
+.note { margin: .3rem 0; font-size: .9rem; }
+.note:empty { display: none; }
+.board { position: relative; }
+.board .overlay { position: absolute; top: 0; left: 0; cursor: crosshair; touch-action: pan-y pinch-zoom; }
+.targets { display: flex; gap: .4rem; }
+.targets button, .step { min-width: 44px; min-height: 44px; background: var(--c-surface); color: var(--c-text); border: 1px solid var(--c-border); border-radius: .45rem; }
+.targets [aria-pressed="true"] { color: white; background: #493078; border-color: #493078; }
+.coordinates { border: 0; display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; min-inline-size: 0; }
+.coordinates legend { font-weight: 700; padding: 0; margin-bottom: .25rem; }
+.coordinates label { display: inline-flex; align-items: center; gap: .25rem; width: auto; flex: 0 1 auto; }
+.coordinates label input { width: 5em; min-height: 44px; }
+@media print { .board .overlay, .coordinates, .targets { display: none; } }

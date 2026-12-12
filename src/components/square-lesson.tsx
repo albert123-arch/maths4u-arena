@@ -47,6 +47,9 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const account = useQuestionAccountStatus(topic, (pilot || examViewer) && sessionReady && !lens);
   const exams = lesson.questions.filter(q => (q.collection === "exam" || q.collection === "mixed") && !q.variantIndex);
   const readyExams = exams.filter(q => !examRoute?.needs[q.family]);
+  const rotationMissions = lesson.questions.filter(q=>q.collection==="short" && q.uid.startsWith("s7-rotation-"));
+  const solvedMissions = new Set(state.snapshot.evidence.filter(event=>event.correct).map(event=>event.uid));
+  const soloMissions = new Set(state.snapshot.evidence.filter(event=>event.correct && !event.helpUsed).map(event=>event.uid));
   const mixedExams = exams.filter(q => examRoute?.needs[q.family]);
   const storageKey = topic.storage + ".resume." + (actor?.id ?? "guest") + "." + topic.version;
   const groups = collectionOrder.map(key => ({ key, questions: lesson.questions.filter(q => q.collection === key && (q.variantIndex===undefined||q.variantIndex===0||q.uid===uid)) })).filter(g => g.questions.length);
@@ -270,6 +273,11 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       <StaffStudyAssessments key="statistics" chapter="statistics" />}
     <section className="card square-reading" id="examples"><h2>{t("Разобранные примеры", "Worked examples")}</h2>{study ? <StudyExampleList study={study} examples={lesson.examples} /> : lesson.examples.map(e => <article className="square-example" key={e.title}><h3>{e.title}</h3><MathContent html={e.question} /><details><summary>{t("Посмотреть решение", "Follow the solution")}</summary><MathContent html={e.solution} /></details></article>)}</section>
     <section id="practice" className="card square-practice"><h2>{t("Практика метода", "Practise the method")}</h2>
+      {rotationMissions.length>0 && <div>
+        <h3>Rotation workshop</h3>
+        <p>{rotationMissions.filter(q=>solvedMissions.has(q.uid)).length} of {rotationMissions.length} solved · {rotationMissions.filter(q=>soloMissions.has(q.uid)).length} without a hint</p>
+        <p><a href="#rotation-workshop">Explore a turn</a> · <a href={topic.path+"?exam=s7-rotation-paper-0#challenge"}>Try a turn on paper</a></p>
+      </div>}
       {pilot && !isExamQuestion(current) ? <SquareSetViewer lesson={lesson} sessionReady={sessionReady} reportReady={restored && sessionReady}
         enabled={restored && sessionReady && state.ready && !state.error && lens?.mode !== "USER"}
         section="practice" current={current} questions={ordered.filter(q => !isExamQuestion(q))} cache={questionCache}

@@ -111,6 +111,9 @@ export async function helpSquare(input: unknown, topic: QuadraticTopic = quadrat
   const q = squareQuestion(uid, topic.key, topic.version);
   ensure(kind === "hint" || !!access, 403, "CHECK_ANSWER_FIRST");
   ensure(kind === "hint" || access !== "attempt" || (answers && Object.keys(answers).length === q.fields.length && q.fields.every(f => Object.hasOwn(answers,f.key)) && Object.values(answers).some(v => v.trim())), 403, "CHECK_ANSWER_FIRST");
+  if (kind !== "hint" && access === "attempt" && topic.lessonId === "lower-0862-s7-transformations") {
+    ensure(answers && gradeSquare(q,answers).valid,403,"CHECK_ANSWER_FIRST");
+  }
   if (kind !== "hint" && access === "attempt" && q.fields.some(f=>f.igcse_format?.kind==="probability-diagram")) {
     ensure(answers && gradeSquare(q,answers).valid,403,"CHECK_ANSWER_FIRST");
   }

@@ -1,0 +1,2458 @@
+{
+  "previousVersion": "1.1.0",
+  "version": "1.2.0",
+  "starters": [
+    "s7-rotation-quarter-turn",
+    "s7-rotation-half-turn-centre",
+    "s7-rotation-repair",
+    "s7-rotation-whole-triangle",
+    "s7-rotation-read-turn",
+    "s7-rotation-find-impostor"
+  ],
+  "updates": [
+    {
+      "id": "lower-0862-s7-transformations-P01-0",
+      "prompt_html": "<p>Reflect A in the y-axis.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_669ade09806769fc1365d7b138bb8db5a1a22010c5494a8aaed99c36e4d5e88b\" alt=\"A (22, 18). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (22, 18). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure>",
+      "solution_html": "<p>Keep the coordinate measured along the y-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((-22,18)\\).</p><figure><img src=\"/api/files/pkg_rot_1944bffa7a60749b3414d34c61754b123c84b2dc95458fac6480f1b396e93e0a\" alt=\"A (22, 18), A′ (-22, 18). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (22, 18), A′ (-22, 18). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P01-1",
+      "prompt_html": "<p>Reflect A in the x-axis.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_4d22a0387503ee2f7dcc15095651f50804a10a89a08109c8f8fcba9877d38f4d\" alt=\"A (33, 18). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (33, 18). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure>",
+      "solution_html": "<p>Keep the coordinate measured along the x-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((33,-18)\\).</p><figure><img src=\"/api/files/pkg_rot_9d635c14b528e399196b5b7ab44692279839c54530183537385683a94f05a365\" alt=\"A (33, 18), A′ (33, -18). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (33, 18), A′ (33, -18). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P02-0",
+      "prompt_html": "<p>Rotate A through 180° about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_67c279b1fb2c15d286231336c649eacd374f780821651772908a06e7c0a33176\" alt=\"A (26, 4), O (0, 2).\" width=\"400\" height=\"400\"><figcaption>A (26, 4), O (0, 2). Each small square represents 5 units.</figcaption></figure>",
+      "solution_html": "<p>The offset of A from the centre is \\((26,2)\\).</p><p>Turn that offset to \\((-26,-2)\\), then add it to the centre's coordinates.</p><p>\\((-26,0)\\).</p><figure><img src=\"/api/files/pkg_rot_16f051c0f60d088a4bb9ae7db49ef7b4b99259181eb3998c3540ce19deaf9946\" alt=\"A (26, 4), O (0, 2), A′ (-26, 0).\" width=\"400\" height=\"400\"><figcaption>A (26, 4), O (0, 2), A′ (-26, 0). Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Start at O. Count the horizontal and vertical steps from O to A. Turn those steps through a half turn. Start at O again to locate A′.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P02-1",
+      "prompt_html": "<p>Rotate triangle ABC through 90° anticlockwise about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_3aa4870aad6b06ef6721599614aa836039d7a5160c15d4e97df3c588e1f6681f\" alt=\"A (11, 2), B (12, 2), C (11, 3), O (1, 0).\" width=\"400\" height=\"400\"><figcaption>A (11, 2), B (12, 2), C (11, 3), O (1, 0). Each small square represents 2 units.</figcaption></figure>",
+      "solution_html": "<p>The offset of A from the centre is \\((10,2)\\).</p><p>Turn that offset to \\((-2,10)\\), then add it to the centre's coordinates.</p><p>\\((-1,10)\\).</p><figure><img src=\"/api/files/pkg_rot_07fb05fd5870bae5288a80fdaf81fc726ac002188da5ae992329e3cd1d5aa495\" alt=\"A (11, 2), B (12, 2), C (11, 3), O (1, 0), A′ (-1, 10).\" width=\"400\" height=\"400\"><figcaption>A (11, 2), B (12, 2), C (11, 3), O (1, 0), A′ (-1, 10). Each small square represents 2 units.</figcaption></figure>",
+      "hint_html": "<p>Start at O. Count the horizontal and vertical steps from O to A. Turn those steps anticlockwise. Start at O again to locate A′.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P03-0",
+      "prompt_html": "<p>Enlarge the design by scale factor 4 about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_03d1db4acdf426dc894ae0167b42ccc9f12831c08763e94a78a1f1e226a219b8\" alt=\"A (18, 3), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (18, 3), O (0, 0). Each small square represents 5 units.</figcaption></figure>",
+      "solution_html": "<p>Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 4.</p><p>\\((72,12)\\).</p><figure><img src=\"/api/files/pkg_rot_09dd1b098a2aa10914a88d4f2a053167c10995bffdc4421b058bc9c8249c5c58\" alt=\"A (18, 3), O (0, 0), A′ (72, 12).\" width=\"400\" height=\"400\"><figcaption>A (18, 3), O (0, 0), A′ (72, 12). Each small square represents 10 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P03-1",
+      "prompt_html": "<p>Enlarge the design by scale factor 3 about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_ea9b037bbae19fc0276a160742bffb5880a88421cbdf5e39ee69a4805af8a266\" alt=\"A (29, 3), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (29, 3), O (0, 0). Each small square represents 5 units.</figcaption></figure>",
+      "solution_html": "<p>Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 3.</p><p>\\((87,9)\\).</p><figure><img src=\"/api/files/pkg_rot_4d14302785fc78e14d77ad97c469aba49a289986f6b79bb8b25ff097b3c0976a\" alt=\"A (29, 3), O (0, 0), A′ (87, 9).\" width=\"400\" height=\"400\"><figcaption>A (29, 3), O (0, 0), A′ (87, 9). Each small square represents 10 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P04-0",
+      "prompt_html": "<p>Reflect A in the x-axis.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_4c7ad24ef77a2d178fd57cf38f125051f32abeb669aab4373e0552bd58874efe\" alt=\"A (5, 4). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (5, 4). Mirror line is the x-axis.</figcaption></figure>",
+      "solution_html": "<p>Keep the coordinate measured along the x-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((5,-4)\\).</p><figure><img src=\"/api/files/pkg_rot_262069165fa74ad25052eaf0486cc98849343d9ce050cca3edc911b30627b069\" alt=\"A (5, 4), A′ (5, -4). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (5, 4), A′ (5, -4). Mirror line is the x-axis.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P04-1",
+      "prompt_html": "<p>Reflect A in the y-axis.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_9b6c1338b313c7427ba28308a2c67f260faa88e7ebadf38d7b4ea5410e729a55\" alt=\"A (16, 5). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (16, 5). Mirror line is the y-axis. Each small square represents 2 units.</figcaption></figure>",
+      "solution_html": "<p>Keep the coordinate measured along the y-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((-16,5)\\).</p><figure><img src=\"/api/files/pkg_rot_65eba9f4c1586d5a7552d7c9552154a4b04c0537af6a909751b2e76a87639db1\" alt=\"A (16, 5), A′ (-16, 5). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (16, 5), A′ (-16, 5). Mirror line is the y-axis. Each small square represents 2 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P05-0",
+      "prompt_html": "<p>Rotate triangle ABC through 90° anticlockwise about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_126201102caaf1d2f616b8db25413da43eeb66079514b2a576ee0e111ff6ed04\" alt=\"A (3, 4), B (4, 4), C (3, 5), O (1, -1).\" width=\"400\" height=\"400\"><figcaption>A (3, 4), B (4, 4), C (3, 5), O (1, -1).</figcaption></figure>",
+      "solution_html": "<p>The offset of A from the centre is \\((2,5)\\).</p><p>Turn that offset to \\((-5,2)\\), then add it to the centre's coordinates.</p><p>\\((-4,1)\\).</p><figure><img src=\"/api/files/pkg_rot_162a73d08ead144b76368716c7b7e2e36f71c1aec23e38fe3ab98b27ead369d8\" alt=\"A (3, 4), B (4, 4), C (3, 5), O (1, -1), A′ (-4, 1).\" width=\"400\" height=\"400\"><figcaption>A (3, 4), B (4, 4), C (3, 5), O (1, -1), A′ (-4, 1).</figcaption></figure>",
+      "hint_html": "<p>Start at O. Count the horizontal and vertical steps from O to A. Turn those steps anticlockwise. Start at O again to locate A′.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P05-1",
+      "prompt_html": "<p>Rotate A through 180° about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_5581ba98540cf59c076f421caec108d051c2ccf559791980a41eabb87e80b33d\" alt=\"A (15, 8), O (2, 2).\" width=\"400\" height=\"400\"><figcaption>A (15, 8), O (2, 2). Each small square represents 2 units.</figcaption></figure>",
+      "solution_html": "<p>The offset of A from the centre is \\((13,6)\\).</p><p>Turn that offset to \\((-13,-6)\\), then add it to the centre's coordinates.</p><p>\\((-11,-4)\\).</p><figure><img src=\"/api/files/pkg_rot_b40a0b72996b41760feeff107cd39af6a7ad70c76d632bb35275866c76bdcb85\" alt=\"A (15, 8), O (2, 2), A′ (-11, -4).\" width=\"400\" height=\"400\"><figcaption>A (15, 8), O (2, 2), A′ (-11, -4). Each small square represents 2 units.</figcaption></figure>",
+      "hint_html": "<p>Start at O. Count the horizontal and vertical steps from O to A. Turn those steps through a half turn. Start at O again to locate A′.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P06-0",
+      "prompt_html": "<p>Enlarge the design by scale factor 3 about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_6b11badabcec33a6110e7a17004afb80d3231633617a086cb757c9b06b8fcdc2\" alt=\"A (5, 7), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (5, 7), O (0, 0).</figcaption></figure>",
+      "solution_html": "<p>Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 3.</p><p>\\((15,21)\\).</p><figure><img src=\"/api/files/pkg_rot_b0680085866ef92288f503d2aa12caf6f578d4e90bcc5e51b1579652507d438f\" alt=\"A (5, 7), O (0, 0), A′ (15, 21).\" width=\"400\" height=\"400\"><figcaption>A (5, 7), O (0, 0), A′ (15, 21). Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P06-1",
+      "prompt_html": "<p>Enlarge the design by scale factor 2 about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_70761c1c51b21f42849adf08147de00d1bbc5e7ada9d5c5cfddfb34c8372aae4\" alt=\"A (16, 7), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (16, 7), O (0, 0). Each small square represents 2 units.</figcaption></figure>",
+      "solution_html": "<p>Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 2.</p><p>\\((32,14)\\).</p><figure><img src=\"/api/files/pkg_rot_1c05bdff4c10ed14db14ebbda6f695a2667db0896f01ca467fe3b861785a6224\" alt=\"A (16, 7), O (0, 0), A′ (32, 14).\" width=\"400\" height=\"400\"><figcaption>A (16, 7), O (0, 0), A′ (32, 14). Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P07-0",
+      "prompt_html": "<p>Reflect A in the y-axis.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_a94558392ddfa6d16e66e989774482619dc4c6ce862b24796eb5881d3b03f96f\" alt=\"A (20, 8). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (20, 8). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure>",
+      "solution_html": "<p>Keep the coordinate measured along the y-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((-20,8)\\).</p><figure><img src=\"/api/files/pkg_rot_5781369e5a29cc6439f1415e7966eb5dd0d7d5c1abaaecb2a1531f5ecf8b7c9c\" alt=\"A (20, 8), A′ (-20, 8). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (20, 8), A′ (-20, 8). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P07-1",
+      "prompt_html": "<p>Reflect A in the x-axis.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_10960a91315ac2a8b1c038232d83c0265e686fab9f46f2923229fdeec46213dd\" alt=\"A (31, 8). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (31, 8). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure>",
+      "solution_html": "<p>Keep the coordinate measured along the x-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((31,-8)\\).</p><figure><img src=\"/api/files/pkg_rot_7ec298be0725c9057c62c8a30c4b84969742c317f05dcf7ddad253361c2398c8\" alt=\"A (31, 8), A′ (31, -8). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (31, 8), A′ (31, -8). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P08-0",
+      "prompt_html": "<p>Rotate A through 180° about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_32ed573448dfc8e74eae696f2cd3a5e4372165716526d52d9d44eecb3d7450ed\" alt=\"A (7, 10), O (2, 1).\" width=\"400\" height=\"400\"><figcaption>A (7, 10), O (2, 1). Each small square represents 2 units.</figcaption></figure>",
+      "solution_html": "<p>The offset of A from the centre is \\((5,9)\\).</p><p>Turn that offset to \\((-5,-9)\\), then add it to the centre's coordinates.</p><p>\\((-3,-8)\\).</p><figure><img src=\"/api/files/pkg_rot_d3a52cdeb6b0133ae0cb51866a9d3d1cef925119a129c59dc1ba7c421d7ae417\" alt=\"A (7, 10), O (2, 1), A′ (-3, -8).\" width=\"400\" height=\"400\"><figcaption>A (7, 10), O (2, 1), A′ (-3, -8). Each small square represents 2 units.</figcaption></figure>",
+      "hint_html": "<p>Start at O. Count the horizontal and vertical steps from O to A. Turn those steps through a half turn. Start at O again to locate A′.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P08-1",
+      "prompt_html": "<p>Rotate triangle ABC through 90° clockwise about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_bcc27ef0a9a57fe9b675d742f2fae5feed06f5689b2898dd1f4e9b0de71a61f0\" alt=\"A (14, 8), B (15, 8), C (14, 9), O (-2, -1).\" width=\"400\" height=\"400\"><figcaption>A (14, 8), B (15, 8), C (14, 9), O (-2, -1). Each small square represents 2 units.</figcaption></figure>",
+      "solution_html": "<p>The offset of A from the centre is \\((16,9)\\).</p><p>Turn that offset to \\((9,-16)\\), then add it to the centre's coordinates.</p><p>\\((7,-17)\\).</p><figure><img src=\"/api/files/pkg_rot_e5eec74b14e77a618b903d870de586f110e429112b07f90512273e306fd2a553\" alt=\"A (14, 8), B (15, 8), C (14, 9), O (-2, -1), A′ (7, -17).\" width=\"400\" height=\"400\"><figcaption>A (14, 8), B (15, 8), C (14, 9), O (-2, -1), A′ (7, -17). Each small square represents 2 units.</figcaption></figure>",
+      "hint_html": "<p>Start at O. Count the horizontal and vertical steps from O to A. Turn those steps clockwise. Start at O again to locate A′.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P09-0",
+      "prompt_html": "<p>Enlarge the design by scale factor 2 about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_efc6fa963becf4db656f7977bc36cd580ae8c90816af41c2cbb29d755b054f3e\" alt=\"A (23, 10), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (23, 10), O (0, 0). Each small square represents 5 units.</figcaption></figure>",
+      "solution_html": "<p>Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 2.</p><p>\\((46,20)\\).</p><figure><img src=\"/api/files/pkg_rot_65cc01f1eff1c1dbacdecce58ffec316428f969a54331c6d5d94813d05461c84\" alt=\"A (23, 10), O (0, 0), A′ (46, 20).\" width=\"400\" height=\"400\"><figcaption>A (23, 10), O (0, 0), A′ (46, 20). Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P09-1",
+      "prompt_html": "<p>Enlarge the design by scale factor 5 about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_9fb2096b9deea5bd2bd53adba0c281906e8992d46c95c5e4306bbf326f26926d\" alt=\"A (3, 11), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (3, 11), O (0, 0). Each small square represents 2 units.</figcaption></figure>",
+      "solution_html": "<p>Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 5.</p><p>\\((15,55)\\).</p><figure><img src=\"/api/files/pkg_rot_05396d67f813b86fef35d9ecb06d2923efdfe4c977f73d2c52e9f371c644baea\" alt=\"A (3, 11), O (0, 0), A′ (15, 55).\" width=\"400\" height=\"400\"><figcaption>A (3, 11), O (0, 0), A′ (15, 55). Each small square represents 10 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P10-0",
+      "prompt_html": "<p>Reflect A in the x-axis.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_f729a5e7c9ccdb8fb4a416aa81ea82e4298bdcd409a288d649a69823b7db8bda\" alt=\"A (3, 11). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (3, 11). Mirror line is the x-axis. Each small square represents 2 units.</figcaption></figure>",
+      "solution_html": "<p>Keep the coordinate measured along the x-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((3,-11)\\).</p><figure><img src=\"/api/files/pkg_rot_144701379812bfab5a20a57e1ecbe9181381734990c52f85065e86d0e3e0927e\" alt=\"A (3, 11), A′ (3, -11). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (3, 11), A′ (3, -11). Mirror line is the x-axis. Each small square represents 2 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P10-1",
+      "prompt_html": "<p>Reflect A in the y-axis.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_6416604e46113686c9b861b09338ee8760024620402d84dfcefe47a6ee754f41\" alt=\"A (14, 12). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (14, 12). Mirror line is the y-axis. Each small square represents 2 units.</figcaption></figure>",
+      "solution_html": "<p>Keep the coordinate measured along the y-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((-14,12)\\).</p><figure><img src=\"/api/files/pkg_rot_274b77b5fc6d200e323da996a95706fe8521a352b9b08726de388d297a137dab\" alt=\"A (14, 12), A′ (-14, 12). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (14, 12), A′ (-14, 12). Mirror line is the y-axis. Each small square represents 2 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P11-0",
+      "prompt_html": "<p>Rotate triangle ABC through 90° clockwise about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_6414af1a3060943235c666272242abf9cec0fcb39e611d544aea5085a365a763\" alt=\"A (6, 11), B (7, 11), C (6, 12), O (-2, -2).\" width=\"400\" height=\"400\"><figcaption>A (6, 11), B (7, 11), C (6, 12), O (-2, -2). Each small square represents 2 units.</figcaption></figure>",
+      "solution_html": "<p>The offset of A from the centre is \\((8,13)\\).</p><p>Turn that offset to \\((13,-8)\\), then add it to the centre's coordinates.</p><p>\\((11,-10)\\).</p><figure><img src=\"/api/files/pkg_rot_a2db521cbce571a065a4d1f20dda980749b34c6407c0d37be84fd3b66b51ca31\" alt=\"A (6, 11), B (7, 11), C (6, 12), O (-2, -2), A′ (11, -10).\" width=\"400\" height=\"400\"><figcaption>A (6, 11), B (7, 11), C (6, 12), O (-2, -2), A′ (11, -10). Each small square represents 2 units.</figcaption></figure>",
+      "hint_html": "<p>Start at O. Count the horizontal and vertical steps from O to A. Turn those steps clockwise. Start at O again to locate A′.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P11-1",
+      "prompt_html": "<p>Rotate A through 180° about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_fe5d4f289fba6e51b74f3ff9f1ff7e1ee2d902be45bb0c99c0c65c9f7e2bccc2\" alt=\"A (18, 14), O (-1, 1).\" width=\"400\" height=\"400\"><figcaption>A (18, 14), O (-1, 1). Each small square represents 5 units.</figcaption></figure>",
+      "solution_html": "<p>The offset of A from the centre is \\((19,13)\\).</p><p>Turn that offset to \\((-19,-13)\\), then add it to the centre's coordinates.</p><p>\\((-20,-12)\\).</p><figure><img src=\"/api/files/pkg_rot_3ea89093e7a77200e17531bb5566820761d9ab5d7316d282ff94e9e55d54a0ac\" alt=\"A (18, 14), O (-1, 1), A′ (-20, -12).\" width=\"400\" height=\"400\"><figcaption>A (18, 14), O (-1, 1), A′ (-20, -12). Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Start at O. Count the horizontal and vertical steps from O to A. Turn those steps through a half turn. Start at O again to locate A′.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P12-0",
+      "prompt_html": "<p>Enlarge the design by scale factor 5 about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_e1feb289a9196bc11bc034cc247e6107f96a68f46d2b52e9365086f32dfc7312\" alt=\"A (10, 14), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (10, 14), O (0, 0). Each small square represents 2 units.</figcaption></figure>",
+      "solution_html": "<p>Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 5.</p><p>\\((50,70)\\).</p><figure><img src=\"/api/files/pkg_rot_4d0f3395a869aaf054fcd5e2685294aca2b4865b5b0f59777b828b118c0110fe\" alt=\"A (10, 14), O (0, 0), A′ (50, 70).\" width=\"400\" height=\"400\"><figcaption>A (10, 14), O (0, 0), A′ (50, 70). Each small square represents 10 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-P12-1",
+      "prompt_html": "<p>Enlarge the design by scale factor 4 about O.</p><p>Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_de07a4f67f43d901fcfe9b48000db774c12a14770e23905263f367f5a0ebcce7\" alt=\"A (21, 14), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (21, 14), O (0, 0). Each small square represents 5 units.</figcaption></figure>",
+      "solution_html": "<p>Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 4.</p><p>\\((84,56)\\).</p><figure><img src=\"/api/files/pkg_rot_f7a390e9e1f22e23f93a4baddc280e25addce1b54e2d74a35cebe11ce0d9bbb8\" alt=\"A (21, 14), O (0, 0), A′ (84, 56).\" width=\"400\" height=\"400\"><figcaption>A (21, 14), O (0, 0), A′ (84, 56). Each small square represents 10 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E01-0",
+      "prompt_html": "<p>A vertex has coordinates \\((18,18)\\). Reflect its shape in the y-axis.</p><figure><img src=\"/api/files/pkg_rot_e4de4291531fa33a922c15b3c7aa507277a0ad2ca8afd38f56f9b5677077eac3\" alt=\"A (18, 18), B (20, 18), C (18, 21). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (18, 18), B (20, 18), C (18, 21). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the new coordinates of this vertex.</p><span class=\"marks\">[2]</span></li><li><p>For two more vertices \\((20,18)\\) and \\((18,21)\\), find their images.</p><span class=\"marks\">[2]</span></li><li><p>Would the original shape and its image be congruent?</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Keep the coordinate measured along the y-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((-18,18)\\).</p><p><strong>(b)</strong> Reflect each vertex in the same axis.</p><p>The coordinates are \\((-20,18)\\) and \\((-18,21)\\).</p><p><strong>(c)</strong> Each point moves to its mirror position without any stretching.</p><p>Yes. Corresponding sides and angles stay the same.</p><figure><img src=\"/api/files/pkg_rot_9d81084779a5912639c03e233272870d66472c1e03f3965b3fa630f107723a8f\" alt=\"A (18, 18), B (20, 18), C (18, 21), A′ (-18, 18), B′ (-20, 18), C′ (-18, 21). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (18, 18), B (20, 18), C (18, 21), A′ (-18, 18), B′ (-20, 18), C′ (-18, 21). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E01-1",
+      "prompt_html": "<p>A vertex has coordinates \\((19,18)\\). Reflect its shape in the x-axis.</p><figure><img src=\"/api/files/pkg_rot_8b6f53c5506988a71cc8ee3e334a36e5786f296b0fbd6bfdcf4a1a67e9492062\" alt=\"A (19, 18), B (21, 18), C (19, 21). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (19, 18), B (21, 18), C (19, 21). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the new coordinates of this vertex.</p><span class=\"marks\">[2]</span></li><li><p>For two more vertices \\((21,18)\\) and \\((19,21)\\), find their images.</p><span class=\"marks\">[2]</span></li><li><p>Would the original shape and its image be congruent?</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Keep the coordinate measured along the x-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((19,-18)\\).</p><p><strong>(b)</strong> Reflect each vertex in the same axis.</p><p>The coordinates are \\((21,-18)\\) and \\((19,-21)\\).</p><p><strong>(c)</strong> Each point moves to its mirror position without any stretching.</p><p>Yes. Corresponding sides and angles stay the same.</p><figure><img src=\"/api/files/pkg_rot_a7be15e560db5ad2a3f0bfcf49a8fdbd0babaf8811c7e7b3e0279719098ce621\" alt=\"A (19, 18), B (21, 18), C (19, 21), A′ (19, -18), B′ (21, -18), C′ (19, -21). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (19, 18), B (21, 18), C (19, 21), A′ (19, -18), B′ (21, -18), C′ (19, -21). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E01-2",
+      "prompt_html": "<p>A vertex has coordinates \\((20,18)\\). Reflect its shape in the y-axis.</p><figure><img src=\"/api/files/pkg_rot_c7b12dc60baebe1bb224b08e1836fe1ff104df032944688811e849a742b4687f\" alt=\"A (20, 18), B (22, 18), C (20, 21). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (20, 18), B (22, 18), C (20, 21). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the new coordinates of this vertex.</p><span class=\"marks\">[2]</span></li><li><p>For two more vertices \\((22,18)\\) and \\((20,21)\\), find their images.</p><span class=\"marks\">[2]</span></li><li><p>Would the original shape and its image be congruent?</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Keep the coordinate measured along the y-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((-20,18)\\).</p><p><strong>(b)</strong> Reflect each vertex in the same axis.</p><p>The coordinates are \\((-22,18)\\) and \\((-20,21)\\).</p><p><strong>(c)</strong> Each point moves to its mirror position without any stretching.</p><p>Yes. Corresponding sides and angles stay the same.</p><figure><img src=\"/api/files/pkg_rot_9e4a55779e078cc75a355de4bce16b99ec30ef78cd6fb4c5e0e8bd9d7235d2a2\" alt=\"A (20, 18), B (22, 18), C (20, 21), A′ (-20, 18), B′ (-22, 18), C′ (-20, 21). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (20, 18), B (22, 18), C (20, 21), A′ (-20, 18), B′ (-22, 18), C′ (-20, 21). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E01-3",
+      "prompt_html": "<p>A vertex has coordinates \\((21,18)\\). Reflect its shape in the x-axis.</p><figure><img src=\"/api/files/pkg_rot_7a97a00fbcf1b1be1b4276851832b09fdd0056186ea6446c3038353143122972\" alt=\"A (21, 18), B (23, 18), C (21, 21). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (21, 18), B (23, 18), C (21, 21). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the new coordinates of this vertex.</p><span class=\"marks\">[2]</span></li><li><p>For two more vertices \\((23,18)\\) and \\((21,21)\\), find their images.</p><span class=\"marks\">[2]</span></li><li><p>Would the original shape and its image be congruent?</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Keep the coordinate measured along the x-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((21,-18)\\).</p><p><strong>(b)</strong> Reflect each vertex in the same axis.</p><p>The coordinates are \\((23,-18)\\) and \\((21,-21)\\).</p><p><strong>(c)</strong> Each point moves to its mirror position without any stretching.</p><p>Yes. Corresponding sides and angles stay the same.</p><figure><img src=\"/api/files/pkg_rot_db3c45319d7e9104d24983d0afcc1dde30091d95a9d9fb3dda55f31b9c26899d\" alt=\"A (21, 18), B (23, 18), C (21, 21), A′ (21, -18), B′ (23, -18), C′ (21, -21). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (21, 18), B (23, 18), C (21, 21), A′ (21, -18), B′ (23, -18), C′ (21, -21). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E02-0",
+      "prompt_html": "<p>A triangle has vertices A \\((29,2)\\), B \\((30,2)\\) and C \\((29,3)\\). Rotate the shape 180° around \\((1,0)\\).</p><figure><img src=\"/api/files/pkg_rot_b56b61e0ea10e13c5cc1a3b24698c51e9bce6de3ac2f425b97769def2ea9708d\" alt=\"A (29, 2), B (30, 2), C (29, 3), O (1, 0).\" width=\"400\" height=\"400\"><figcaption>A (29, 2), B (30, 2), C (29, 3), O (1, 0). Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the image coordinates of A.</p><span class=\"marks\">[2]</span></li><li><p>Give the coordinates of B and C after the turn. Explain what happens to the side lengths.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> The offset of A from the centre is \\((28,2)\\).</p><p>Turn that offset to \\((-28,-2)\\), then add it to the centre's coordinates.</p><p>\\((-27,-2)\\).</p><p><strong>(b)</strong> Turn each offset through the same angle around the same centre.</p><p>B maps to \\((-28,-2)\\) and C maps to \\((-27,-3)\\). All side lengths stay the same.</p><figure><img src=\"/api/files/pkg_rot_88a492a20184ccf053076a865c1b3ebb1c9fd357ae45c7408b5392ebb11164a1\" alt=\"A (29, 2), B (30, 2), C (29, 3), O (1, 0), A′ (-27, -2), B′ (-28, -2), C′ (-27, -3).\" width=\"400\" height=\"400\"><figcaption>A (29, 2), B (30, 2), C (29, 3), O (1, 0), A′ (-27, -2), B′ (-28, -2), C′ (-27, -3). Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Turn the offsets measured from the centre, then add them back.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E02-1",
+      "prompt_html": "<p>A triangle has vertices A \\((4,4)\\), B \\((5,4)\\) and C \\((4,5)\\). Rotate the shape 90° anticlockwise around \\((2,1)\\).</p><figure><img src=\"/api/files/pkg_rot_81e520d29520f7d70166a233a86511d5e2b0bb21ebd4155ff28711e9b80cc11b\" alt=\"A (4, 4), B (5, 4), C (4, 5), O (2, 1).\" width=\"400\" height=\"400\"><figcaption>A (4, 4), B (5, 4), C (4, 5), O (2, 1).</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the image coordinates of A.</p><span class=\"marks\">[2]</span></li><li><p>Give the coordinates of B and C after the turn. Explain what happens to the side lengths.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> The offset of A from the centre is \\((2,3)\\).</p><p>Turn that offset to \\((-3,2)\\), then add it to the centre's coordinates.</p><p>\\((-1,3)\\).</p><p><strong>(b)</strong> Turn each offset through the same angle around the same centre.</p><p>B maps to \\((-1,4)\\) and C maps to \\((-2,3)\\). All side lengths stay the same.</p><figure><img src=\"/api/files/pkg_rot_6f0b8d69aa9673d94c0597d64ad838b5b29ab4e526a951652d0d2a70cb2e6fbe\" alt=\"A (4, 4), B (5, 4), C (4, 5), O (2, 1), A′ (-1, 3), B′ (-1, 4), C′ (-2, 3).\" width=\"400\" height=\"400\"><figcaption>A (4, 4), B (5, 4), C (4, 5), O (2, 1), A′ (-1, 3), B′ (-1, 4), C′ (-2, 3).</figcaption></figure>",
+      "hint_html": "<p>Turn the offsets measured from the centre, then add them back.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E02-2",
+      "prompt_html": "<p>A triangle has vertices A \\((1,4)\\), B \\((2,4)\\) and C \\((1,5)\\). Rotate the shape 180° around \\((-2,1)\\).</p><figure><img src=\"/api/files/pkg_rot_f9d144ee2c56fda404e68c3cbb544fd016122da8f1d5e6cfc0f22b376ff15b4f\" alt=\"A (1, 4), B (2, 4), C (1, 5), O (-2, 1).\" width=\"400\" height=\"400\"><figcaption>A (1, 4), B (2, 4), C (1, 5), O (-2, 1).</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the image coordinates of A.</p><span class=\"marks\">[2]</span></li><li><p>Give the coordinates of B and C after the turn. Explain what happens to the side lengths.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> The offset of A from the centre is \\((3,3)\\).</p><p>Turn that offset to \\((-3,-3)\\), then add it to the centre's coordinates.</p><p>\\((-5,-2)\\).</p><p><strong>(b)</strong> Turn each offset through the same angle around the same centre.</p><p>B maps to \\((-6,-2)\\) and C maps to \\((-5,-3)\\). All side lengths stay the same.</p><figure><img src=\"/api/files/pkg_rot_dd6db93bc9560d4be224bffc55d725f052c79865439cf4d805e4b19b26e50379\" alt=\"A (1, 4), B (2, 4), C (1, 5), O (-2, 1), A′ (-5, -2), B′ (-6, -2), C′ (-5, -3).\" width=\"400\" height=\"400\"><figcaption>A (1, 4), B (2, 4), C (1, 5), O (-2, 1), A′ (-5, -2), B′ (-6, -2), C′ (-5, -3).</figcaption></figure>",
+      "hint_html": "<p>Turn the offsets measured from the centre, then add them back.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E02-3",
+      "prompt_html": "<p>A triangle has vertices A \\((3,4)\\), B \\((4,4)\\) and C \\((3,5)\\). Rotate the shape 90° clockwise around \\((-1,1)\\).</p><figure><img src=\"/api/files/pkg_rot_ff60cf24ba62d6c51e301925437fb343b9a969c4d46cfc525676d5a2e03c0cf7\" alt=\"A (3, 4), B (4, 4), C (3, 5), O (-1, 1).\" width=\"400\" height=\"400\"><figcaption>A (3, 4), B (4, 4), C (3, 5), O (-1, 1).</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the image coordinates of A.</p><span class=\"marks\">[2]</span></li><li><p>Give the coordinates of B and C after the turn. Explain what happens to the side lengths.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> The offset of A from the centre is \\((4,3)\\).</p><p>Turn that offset to \\((3,-4)\\), then add it to the centre's coordinates.</p><p>\\((2,-3)\\).</p><p><strong>(b)</strong> Turn each offset through the same angle around the same centre.</p><p>B maps to \\((2,-4)\\) and C maps to \\((3,-3)\\). All side lengths stay the same.</p><figure><img src=\"/api/files/pkg_rot_7a50fd9d0a81b33682649bce345e449d7347fb804c9e9a46a22a2c1ce300bc0f\" alt=\"A (3, 4), B (4, 4), C (3, 5), O (-1, 1), A′ (2, -3), B′ (2, -4), C′ (3, -3).\" width=\"400\" height=\"400\"><figcaption>A (3, 4), B (4, 4), C (3, 5), O (-1, 1), A′ (2, -3), B′ (2, -4), C′ (3, -3).</figcaption></figure>",
+      "hint_html": "<p>Turn the offsets measured from the centre, then add them back.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E03-0",
+      "prompt_html": "<p>A design has a corner at \\((13,6)\\). Enlarge it about the origin with scale factor 4.</p><figure><img src=\"/api/files/pkg_rot_bd9638503948f4e1910412a9012c05dcb69e12f35d482c5ab00efc69e69c5772\" alt=\"A (13, 6), B (14, 6), C (13, 7), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (13, 6), B (14, 6), C (13, 7), O (0, 0). Each small square represents 2 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the coordinates of the enlarged corner.</p><span class=\"marks\">[2]</span></li><li><p>Give the image positions of two more vertices \\((14,6)\\) and \\((13,7)\\). Describe how the side lengths change.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 4.</p><p>\\((52,24)\\).</p><p><strong>(b)</strong> The same factor acts on every direction.</p><p>The images are \\((56,24)\\) and \\((52,28)\\). Side lengths are multiplied by 4. Corresponding angles stay equal, so the shapes are similar.</p><figure><img src=\"/api/files/pkg_rot_9641e101245b027f6d28a41fc9ce012cb15fd5a7bdf3cf02442b54dcf5785599\" alt=\"A (13, 6), B (14, 6), C (13, 7), O (0, 0), A′ (52, 24), B′ (56, 24), C′ (52, 28).\" width=\"400\" height=\"400\"><figcaption>A (13, 6), B (14, 6), C (13, 7), O (0, 0), A′ (52, 24), B′ (56, 24), C′ (52, 28). Each small square represents 10 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E03-1",
+      "prompt_html": "<p>A design has a corner at \\((14,6)\\). Enlarge it about the origin with scale factor 5.</p><figure><img src=\"/api/files/pkg_rot_eee4f3aaca1903516da301112010d272ccecc6a7955c980c8cc9b95adc6a032c\" alt=\"A (14, 6), B (15, 6), C (14, 7), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (14, 6), B (15, 6), C (14, 7), O (0, 0). Each small square represents 2 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the coordinates of the enlarged corner.</p><span class=\"marks\">[2]</span></li><li><p>Give the image positions of two more vertices \\((15,6)\\) and \\((14,7)\\). Describe how the side lengths change.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 5.</p><p>\\((70,30)\\).</p><p><strong>(b)</strong> The same factor acts on every direction.</p><p>The images are \\((75,30)\\) and \\((70,35)\\). Side lengths are multiplied by 5. Corresponding angles stay equal, so the shapes are similar.</p><figure><img src=\"/api/files/pkg_rot_1f5df7a715f45dfeaf0a1c96dd527a337101a4263fb67808cbdc95db3a7e2502\" alt=\"A (14, 6), B (15, 6), C (14, 7), O (0, 0), A′ (70, 30), B′ (75, 30), C′ (70, 35).\" width=\"400\" height=\"400\"><figcaption>A (14, 6), B (15, 6), C (14, 7), O (0, 0), A′ (70, 30), B′ (75, 30), C′ (70, 35). Each small square represents 10 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E03-2",
+      "prompt_html": "<p>A design has a corner at \\((15,6)\\). Enlarge it about the origin with scale factor 2.</p><figure><img src=\"/api/files/pkg_rot_ab83ed4660d4de260754a3b69c154ba02c19faf3ccd4caabb5ce70ae391d9219\" alt=\"A (15, 6), B (16, 6), C (15, 7), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (15, 6), B (16, 6), C (15, 7), O (0, 0). Each small square represents 2 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the coordinates of the enlarged corner.</p><span class=\"marks\">[2]</span></li><li><p>Give the image positions of two more vertices \\((16,6)\\) and \\((15,7)\\). Describe how the side lengths change.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 2.</p><p>\\((30,12)\\).</p><p><strong>(b)</strong> The same factor acts on every direction.</p><p>The images are \\((32,12)\\) and \\((30,14)\\). Side lengths are multiplied by 2. Corresponding angles stay equal, so the shapes are similar.</p><figure><img src=\"/api/files/pkg_rot_ccd0ed24d9c299da4936319cc8e8c44820ff1cec617cdbe436c038dcb0e071a6\" alt=\"A (15, 6), B (16, 6), C (15, 7), O (0, 0), A′ (30, 12), B′ (32, 12), C′ (30, 14).\" width=\"400\" height=\"400\"><figcaption>A (15, 6), B (16, 6), C (15, 7), O (0, 0), A′ (30, 12), B′ (32, 12), C′ (30, 14). Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E03-3",
+      "prompt_html": "<p>A design has a corner at \\((16,6)\\). Enlarge it about the origin with scale factor 3.</p><figure><img src=\"/api/files/pkg_rot_be24c6b32f535fcd4f04870b2014c4ca1db6d936e8dca6e765174ce717c5b9d8\" alt=\"A (16, 6), B (17, 6), C (16, 7), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (16, 6), B (17, 6), C (16, 7), O (0, 0). Each small square represents 2 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the coordinates of the enlarged corner.</p><span class=\"marks\">[2]</span></li><li><p>Give the image positions of two more vertices \\((17,6)\\) and \\((16,7)\\). Describe how the side lengths change.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Measure the original horizontal and vertical distances from the origin.</p><p>Multiply both distances by 3.</p><p>\\((48,18)\\).</p><p><strong>(b)</strong> The same factor acts on every direction.</p><p>The images are \\((51,18)\\) and \\((48,21)\\). Side lengths are multiplied by 3. Corresponding angles stay equal, so the shapes are similar.</p><figure><img src=\"/api/files/pkg_rot_80e740bc54c97aaf6767b7b488b63422f129c983af8a7e379928e52569f18a19\" alt=\"A (16, 6), B (17, 6), C (16, 7), O (0, 0), A′ (48, 18), B′ (51, 18), C′ (48, 21).\" width=\"400\" height=\"400\"><figcaption>A (16, 6), B (17, 6), C (16, 7), O (0, 0), A′ (48, 18), B′ (51, 18), C′ (48, 21). Each small square represents 10 units.</figcaption></figure>",
+      "hint_html": "<p>Use a ray from the centre and multiply distance by the scale factor.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E04-0",
+      "prompt_html": "<p>A vertex has coordinates \\((19,5)\\). Reflect its shape in the x-axis.</p><figure><img src=\"/api/files/pkg_rot_f6a0f19a998f981e998d3872ce9beacaf63a8a7d71fad5e2a8a357aacff238c8\" alt=\"A (19, 5), B (21, 5), C (19, 8). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (19, 5), B (21, 5), C (19, 8). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the new coordinates of this vertex.</p><span class=\"marks\">[2]</span></li><li><p>For two more vertices \\((21,5)\\) and \\((19,8)\\), find their images.</p><span class=\"marks\">[2]</span></li><li><p>Would the original shape and its image be congruent?</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Keep the coordinate measured along the x-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((19,-5)\\).</p><p><strong>(b)</strong> Reflect each vertex in the same axis.</p><p>The coordinates are \\((21,-5)\\) and \\((19,-8)\\).</p><p><strong>(c)</strong> Each point moves to its mirror position without any stretching.</p><p>Yes. Corresponding sides and angles stay the same.</p><figure><img src=\"/api/files/pkg_rot_98bfc5a797fd0b02f602e2c1e49db9384c17efc931ba2bece7f95c68d66b7aa2\" alt=\"A (19, 5), B (21, 5), C (19, 8), A′ (19, -5), B′ (21, -5), C′ (19, -8). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (19, 5), B (21, 5), C (19, 8), A′ (19, -5), B′ (21, -5), C′ (19, -8). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E04-1",
+      "prompt_html": "<p>A vertex has coordinates \\((20,5)\\). Reflect its shape in the y-axis.</p><figure><img src=\"/api/files/pkg_rot_0abe20c8effcc58c7c63ac99169f4894e381b04c1708c3ecd91445c81d684c9a\" alt=\"A (20, 5), B (22, 5), C (20, 8). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (20, 5), B (22, 5), C (20, 8). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the new coordinates of this vertex.</p><span class=\"marks\">[2]</span></li><li><p>For two more vertices \\((22,5)\\) and \\((20,8)\\), find their images.</p><span class=\"marks\">[2]</span></li><li><p>Would the original shape and its image be congruent?</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Keep the coordinate measured along the y-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((-20,5)\\).</p><p><strong>(b)</strong> Reflect each vertex in the same axis.</p><p>The coordinates are \\((-22,5)\\) and \\((-20,8)\\).</p><p><strong>(c)</strong> Each point moves to its mirror position without any stretching.</p><p>Yes. Corresponding sides and angles stay the same.</p><figure><img src=\"/api/files/pkg_rot_e0f5d44995e4073a2ac583d8b21b9db38decd9de8305a9ada95b9deda904894d\" alt=\"A (20, 5), B (22, 5), C (20, 8), A′ (-20, 5), B′ (-22, 5), C′ (-20, 8). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (20, 5), B (22, 5), C (20, 8), A′ (-20, 5), B′ (-22, 5), C′ (-20, 8). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E04-2",
+      "prompt_html": "<p>A vertex has coordinates \\((21,5)\\). Reflect its shape in the x-axis.</p><figure><img src=\"/api/files/pkg_rot_8aba22a32a19b5d6cc7789d58e78baecd356a8957ce053a447ce5d9c4988f9ae\" alt=\"A (21, 5), B (23, 5), C (21, 8). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (21, 5), B (23, 5), C (21, 8). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the new coordinates of this vertex.</p><span class=\"marks\">[2]</span></li><li><p>For two more vertices \\((23,5)\\) and \\((21,8)\\), find their images.</p><span class=\"marks\">[2]</span></li><li><p>Would the original shape and its image be congruent?</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Keep the coordinate measured along the x-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((21,-5)\\).</p><p><strong>(b)</strong> Reflect each vertex in the same axis.</p><p>The coordinates are \\((23,-5)\\) and \\((21,-8)\\).</p><p><strong>(c)</strong> Each point moves to its mirror position without any stretching.</p><p>Yes. Corresponding sides and angles stay the same.</p><figure><img src=\"/api/files/pkg_rot_7190a8e54d308a668c0f67ef2bc49607aae0588be10e24041600378006d56fc4\" alt=\"A (21, 5), B (23, 5), C (21, 8), A′ (21, -5), B′ (23, -5), C′ (21, -8). Mirror line is the x-axis.\" width=\"400\" height=\"400\"><figcaption>A (21, 5), B (23, 5), C (21, 8), A′ (21, -5), B′ (23, -5), C′ (21, -8). Mirror line is the x-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E04-3",
+      "prompt_html": "<p>A vertex has coordinates \\((22,5)\\). Reflect its shape in the y-axis.</p><figure><img src=\"/api/files/pkg_rot_3823d73dc53450ce91eed8e6b8f832a77adfca2fc2799b89bfb5c77095e49f12\" alt=\"A (22, 5), B (24, 5), C (22, 8). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (22, 5), B (24, 5), C (22, 8). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the new coordinates of this vertex.</p><span class=\"marks\">[2]</span></li><li><p>For two more vertices \\((24,5)\\) and \\((22,8)\\), find their images.</p><span class=\"marks\">[2]</span></li><li><p>Would the original shape and its image be congruent?</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> Keep the coordinate measured along the y-axis.</p><p>Reverse the sign of the other coordinate.</p><p>\\((-22,5)\\).</p><p><strong>(b)</strong> Reflect each vertex in the same axis.</p><p>The coordinates are \\((-24,5)\\) and \\((-22,8)\\).</p><p><strong>(c)</strong> Each point moves to its mirror position without any stretching.</p><p>Yes. Corresponding sides and angles stay the same.</p><figure><img src=\"/api/files/pkg_rot_0120cb17b8ea29fe8e5cfe72a686921277de437ac5e3b28ec66f37b07673bd04\" alt=\"A (22, 5), B (24, 5), C (22, 8), A′ (-22, 5), B′ (-24, 5), C′ (-22, 8). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (22, 5), B (24, 5), C (22, 8), A′ (-22, 5), B′ (-24, 5), C′ (-22, 8). Mirror line is the y-axis. Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Use the same perpendicular distance on the other side of the mirror line.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E05-0",
+      "prompt_html": "<p>A triangle has vertices A \\((22,5)\\), B \\((23,5)\\) and C \\((22,6)\\). Rotate the shape 90° anticlockwise around \\((0,-2)\\).</p><figure><img src=\"/api/files/pkg_rot_a410d75a322896a3d18365d1304087de7457774ce3132278b6031cae8a7760d7\" alt=\"A (22, 5), B (23, 5), C (22, 6), O (0, -2).\" width=\"400\" height=\"400\"><figcaption>A (22, 5), B (23, 5), C (22, 6), O (0, -2). Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the image coordinates of A.</p><span class=\"marks\">[2]</span></li><li><p>Give the coordinates of B and C after the turn. Explain what happens to the side lengths.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> The offset of A from the centre is \\((22,7)\\).</p><p>Turn that offset to \\((-7,22)\\), then add it to the centre's coordinates.</p><p>\\((-7,20)\\).</p><p><strong>(b)</strong> Turn each offset through the same angle around the same centre.</p><p>B maps to \\((-7,21)\\) and C maps to \\((-8,20)\\). All side lengths stay the same.</p><figure><img src=\"/api/files/pkg_rot_fd8d9afdcc12bc14818f9fab6e916075d829189e5abd74f2702b9dc0aa6bc29a\" alt=\"A (22, 5), B (23, 5), C (22, 6), O (0, -2), A′ (-7, 20), B′ (-7, 21), C′ (-8, 20).\" width=\"400\" height=\"400\"><figcaption>A (22, 5), B (23, 5), C (22, 6), O (0, -2), A′ (-7, 20), B′ (-7, 21), C′ (-8, 20). Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Turn the offsets measured from the centre, then add them back.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E05-1",
+      "prompt_html": "<p>A triangle has vertices A \\((24,6)\\), B \\((25,6)\\) and C \\((24,7)\\). Rotate the shape 180° around \\((1,-1)\\).</p><figure><img src=\"/api/files/pkg_rot_5afc9b790391c38f220b6f83735cd93245e6358e174c99b207a5e919487a1688\" alt=\"A (24, 6), B (25, 6), C (24, 7), O (1, -1).\" width=\"400\" height=\"400\"><figcaption>A (24, 6), B (25, 6), C (24, 7), O (1, -1). Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the image coordinates of A.</p><span class=\"marks\">[2]</span></li><li><p>Give the coordinates of B and C after the turn. Explain what happens to the side lengths.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> The offset of A from the centre is \\((23,7)\\).</p><p>Turn that offset to \\((-23,-7)\\), then add it to the centre's coordinates.</p><p>\\((-22,-8)\\).</p><p><strong>(b)</strong> Turn each offset through the same angle around the same centre.</p><p>B maps to \\((-23,-8)\\) and C maps to \\((-22,-9)\\). All side lengths stay the same.</p><figure><img src=\"/api/files/pkg_rot_6df152254a659cea2b7c1d063973915e4a2cd7ac8476e6e27399235b2b47412b\" alt=\"A (24, 6), B (25, 6), C (24, 7), O (1, -1), A′ (-22, -8), B′ (-23, -8), C′ (-22, -9).\" width=\"400\" height=\"400\"><figcaption>A (24, 6), B (25, 6), C (24, 7), O (1, -1), A′ (-22, -8), B′ (-23, -8), C′ (-22, -9). Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Turn the offsets measured from the centre, then add them back.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E05-2",
+      "prompt_html": "<p>A triangle has vertices A \\((26,6)\\), B \\((27,6)\\) and C \\((26,7)\\). Rotate the shape 90° clockwise around \\((2,-1)\\).</p><figure><img src=\"/api/files/pkg_rot_42d8a29c68094db74b1a33d00f7e1f0b64011ab8b0835aa9dfb77bb90ca65e17\" alt=\"A (26, 6), B (27, 6), C (26, 7), O (2, -1).\" width=\"400\" height=\"400\"><figcaption>A (26, 6), B (27, 6), C (26, 7), O (2, -1). Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the image coordinates of A.</p><span class=\"marks\">[2]</span></li><li><p>Give the coordinates of B and C after the turn. Explain what happens to the side lengths.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> The offset of A from the centre is \\((24,7)\\).</p><p>Turn that offset to \\((7,-24)\\), then add it to the centre's coordinates.</p><p>\\((9,-25)\\).</p><p><strong>(b)</strong> Turn each offset through the same angle around the same centre.</p><p>B maps to \\((9,-26)\\) and C maps to \\((10,-25)\\). All side lengths stay the same.</p><figure><img src=\"/api/files/pkg_rot_367358c5a0f28a158fb58f883f2086c02d00933b51e82db81b76057c587eb4e1\" alt=\"A (26, 6), B (27, 6), C (26, 7), O (2, -1), A′ (9, -25), B′ (9, -26), C′ (10, -25).\" width=\"400\" height=\"400\"><figcaption>A (26, 6), B (27, 6), C (26, 7), O (2, -1), A′ (9, -25), B′ (9, -26), C′ (10, -25). Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Turn the offsets measured from the centre, then add them back.</p>"
+    },
+    {
+      "id": "lower-0862-s7-transformations-E05-3",
+      "prompt_html": "<p>A triangle has vertices A \\((23,6)\\), B \\((24,6)\\) and C \\((23,7)\\). Rotate the shape 180° around \\((-2,-1)\\).</p><figure><img src=\"/api/files/pkg_rot_f20aa4586e6eccfc7443b58acfeeb0b34f7b21ab05aa59c5ce4b2af31d19540e\" alt=\"A (23, 6), B (24, 6), C (23, 7), O (-2, -1).\" width=\"400\" height=\"400\"><figcaption>A (23, 6), B (24, 6), C (23, 7), O (-2, -1). Each small square represents 5 units.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the image coordinates of A.</p><span class=\"marks\">[2]</span></li><li><p>Give the coordinates of B and C after the turn. Explain what happens to the side lengths.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p><strong>(a)</strong> The offset of A from the centre is \\((25,7)\\).</p><p>Turn that offset to \\((-25,-7)\\), then add it to the centre's coordinates.</p><p>\\((-27,-8)\\).</p><p><strong>(b)</strong> Turn each offset through the same angle around the same centre.</p><p>B maps to \\((-28,-8)\\) and C maps to \\((-27,-9)\\). All side lengths stay the same.</p><figure><img src=\"/api/files/pkg_rot_4c54015e34662b237fdf4219bf6a924f54dbaf2598a53f5f47d7c185bf5d414b\" alt=\"A (23, 6), B (24, 6), C (23, 7), O (-2, -1), A′ (-27, -8), B′ (-28, -8), C′ (-27, -9).\" width=\"400\" height=\"400\"><figcaption>A (23, 6), B (24, 6), C (23, 7), O (-2, -1), A′ (-27, -8), B′ (-28, -8), C′ (-27, -9). Each small square represents 5 units.</figcaption></figure>",
+      "hint_html": "<p>Turn the offsets measured from the centre, then add them back.</p>"
+    },
+    {
+      "id": "s7-stencil-corner-0",
+      "prompt_html": "<p>A design has a corner at (-4, 2). It is moved 3 units right and 2 units down.</p><figure><img src=\"/api/files/pkg_rot_203d9e44d3e93b9ea4452e12b6a5239a61cf2463a7f0985ace7a2e3e446ef279\" alt=\"A (-4, 2). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (-4, 2). Mirror line is the y-axis.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the coordinates of this corner after the move.</p><span class=\"marks\">[1]</span></li><li><p>The whole design is then reflected in the y-axis. Give the final coordinates of the same corner and explain which coordinate stays the same during the reflection.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p>The corner moves to (-1, 0).</p><p>The corner moves to (1, 0). Reflection in the y-axis preserves the height, so the y-coordinate stays the same.</p><figure><img src=\"/api/files/pkg_rot_c404b7793283e1cd6adc60bb61d60d16b90e3f442bd6ea1b38c2b7fcb33263bc\" alt=\"A (-4, 2), A₁ (-1, 0), A′ (1, 0). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (-4, 2), A₁ (-1, 0), A′ (1, 0). Mirror line is the y-axis.</figcaption></figure>",
+      "hint_html": "<p>Use the coordinates from the first move as the starting point for the reflection.</p>"
+    },
+    {
+      "id": "s7-stencil-corner-1",
+      "prompt_html": "<p>A design has a corner at (3, -1). It is moved 5 units left and 3 units up.</p><figure><img src=\"/api/files/pkg_rot_3fbc1d871ffc778af71d93984721784d4d5f8d466c9a77351fe0471b6c3bb1fb\" alt=\"A (3, -1). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (3, -1). Mirror line is the y-axis.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the coordinates of this corner after the move.</p><span class=\"marks\">[1]</span></li><li><p>The whole design is then reflected in the y-axis. Give the final coordinates of the same corner and explain which coordinate stays the same during the reflection.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p>The corner moves to (-2, 2).</p><p>The corner moves to (2, 2). Reflection in the y-axis preserves the height, so the y-coordinate stays the same.</p><figure><img src=\"/api/files/pkg_rot_3fe35a007195fb510757cf0cd7b9c5fb489b0a9adb7365873a491250beac3316\" alt=\"A (3, -1), A₁ (-2, 2), A′ (2, 2). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (3, -1), A₁ (-2, 2), A′ (2, 2). Mirror line is the y-axis.</figcaption></figure>",
+      "hint_html": "<p>Use the coordinates from the first move as the starting point for the reflection.</p>"
+    },
+    {
+      "id": "s7-stencil-corner-2",
+      "prompt_html": "<p>A design has a corner at (-5, 4). It is moved 4 units right and 2 units up.</p><figure><img src=\"/api/files/pkg_rot_90e3045973b548bcaf0222f958e3d7047464c5a23a642e8efec79209b2be5c2e\" alt=\"A (-5, 4). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (-5, 4). Mirror line is the y-axis.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the coordinates of this corner after the move.</p><span class=\"marks\">[1]</span></li><li><p>The whole design is then reflected in the y-axis. Give the final coordinates of the same corner and explain which coordinate stays the same during the reflection.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p>The corner moves to (-1, 6).</p><p>The corner moves to (1, 6). Reflection in the y-axis preserves the height, so the y-coordinate stays the same.</p><figure><img src=\"/api/files/pkg_rot_5a5c148c22654f3f075c67d8e21e18affa9d4dc784e1e33efd6fdd848bed6a65\" alt=\"A (-5, 4), A₁ (-1, 6), A′ (1, 6). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (-5, 4), A₁ (-1, 6), A′ (1, 6). Mirror line is the y-axis.</figcaption></figure>",
+      "hint_html": "<p>Use the coordinates from the first move as the starting point for the reflection.</p>"
+    },
+    {
+      "id": "s7-stencil-corner-3",
+      "prompt_html": "<p>A design has a corner at (2, -3). It is moved 3 units left and 2 units down.</p><figure><img src=\"/api/files/pkg_rot_7698173b62e573ef21189c90cca974079586cf2e444605238007c97dffa2b446\" alt=\"A (2, -3). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (2, -3). Mirror line is the y-axis.</figcaption></figure><ol type=\"a\" class=\"parts\"><li><p>Give the coordinates of this corner after the move.</p><span class=\"marks\">[1]</span></li><li><p>The whole design is then reflected in the y-axis. Give the final coordinates of the same corner and explain which coordinate stays the same during the reflection.</p><span class=\"marks\">[2]</span></li></ol>",
+      "solution_html": "<p>The corner moves to (-1, -5).</p><p>The corner moves to (1, -5). Reflection in the y-axis preserves the height, so the y-coordinate stays the same.</p><figure><img src=\"/api/files/pkg_rot_b4fb5b3a2c126884bfa61f7276feed298db402af7b7e2d27fcae01f90a24335d\" alt=\"A (2, -3), A₁ (-1, -5), A′ (1, -5). Mirror line is the y-axis.\" width=\"400\" height=\"400\"><figcaption>A (2, -3), A₁ (-1, -5), A′ (1, -5). Mirror line is the y-axis.</figcaption></figure>",
+      "hint_html": "<p>Use the coordinates from the first move as the starting point for the reflection.</p>"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s7-rotation-quarter-turn",
+      "family_uid": "s7-rotation-quarter-turn",
+      "lesson": "transformations",
+      "title": "Mark a quarter turn",
+      "collection": "short",
+      "prompt_html": "<p>Rotate A 90° anticlockwise about O. Mark A′, the new position of A.</p><figure><img src=\"/api/files/pkg_rot_a72baf47c9ed12e8b3fef13bb465cce105db6ede6f05a33ab1c6331798294140\" alt=\"A (3, 4), O (1, -1).\" width=\"400\" height=\"400\"><figcaption>A (3, 4), O (1, -1).</figcaption></figure>",
+      "answer_html": "<p>A′ = \\((-4, 1)\\).</p>",
+      "solution_html": "<p>From O to A, move 2 right and 5 up. A quarter turn anticlockwise changes this to 5 left and 2 up. From O this lands at \\((-4,1)\\).</p><figure><img src=\"/api/files/pkg_rot_e4f0d9ee736ad023af1ac246bb73db43c999fe900ebf8660e1f3152d3c29c284\" alt=\"A (3, 4), O (1, -1), A′ (-4, 1).\" width=\"400\" height=\"400\"><figcaption>A (3, 4), O (1, -1), A′ (-4, 1).</figcaption></figure>",
+      "hint_html": "<p>Start at O. Count the steps to A. Turn the direction of those steps anticlockwise.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "part1",
+          "label": "A′",
+          "type": "pairs",
+          "expected": "(-4, 1)"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give A′ = \\((-4, 1)\\).</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Maths4U original. Coordinates checked against the rotation or midpoint; all visual states reviewed."
+    },
+    {
+      "id": "s7-rotation-half-turn-centre",
+      "family_uid": "s7-rotation-half-turn-centre",
+      "lesson": "transformations",
+      "title": "Find the centre",
+      "collection": "short",
+      "prompt_html": "<p>A half turn takes A to A′. Mark O, the centre of the turn.</p><figure><img src=\"/api/files/pkg_rot_e7f1a72b0ec8b74e80341e99864ed70babf529abe8ef1bc285aba3fee896395e\" alt=\"A (-2, 3), A′ (2, 1).\" width=\"400\" height=\"400\"><figcaption>A (-2, 3), A′ (2, 1).</figcaption></figure>",
+      "answer_html": "<p>O = \\((0, 2)\\).</p>",
+      "solution_html": "<p>The centre is halfway between A and A′. From A to A′ is 4 right and 2 down. Half of that is 2 right and 1 down, so O is \\((0,2)\\).</p><figure><img src=\"/api/files/pkg_rot_c3f8bd3ddd1536859a7d0540b0ac413356fe1f71be29ac63dbd48791890d31bc\" alt=\"A (-2, 3), A′ (2, 1), O (0, 2).\" width=\"400\" height=\"400\"><figcaption>A (-2, 3), A′ (2, 1), O (0, 2).</figcaption></figure>",
+      "hint_html": "<p>A and A′ are on opposite sides of O and equally far from it.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "part1",
+          "label": "O",
+          "type": "pairs",
+          "expected": "(0, 2)"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give O = \\((0, 2)\\).</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Maths4U original. Coordinates checked against the rotation or midpoint; all visual states reviewed."
+    },
+    {
+      "id": "s7-rotation-repair",
+      "family_uid": "s7-rotation-repair",
+      "lesson": "transformations",
+      "title": "Repair a turn",
+      "collection": "short",
+      "prompt_html": "<p>Sam put the new point at S. Rotate A 90° clockwise about O and mark the correct point A′.</p><figure><img src=\"/api/files/pkg_rot_7beb772e49850adfc418dcda73980ab94fb9f4b86b4d27820e48047a93e888e3\" alt=\"A (2, 2), O (-1, 1), S (-2, 4).\" width=\"400\" height=\"400\"><figcaption>A (2, 2), O (-1, 1), S (-2, 4).</figcaption></figure>",
+      "answer_html": "<p>A′ = \\((0, -2)\\).</p>",
+      "solution_html": "<p>Sam turned anticlockwise. From O, A is 3 right and 1 up. Clockwise this becomes 1 right and 3 down, so A′ is \\((0,-2)\\).</p><figure><img src=\"/api/files/pkg_rot_124a6aa8990895936434496c7f5d30d95bfbc4672714e91479698cc0ab58915d\" alt=\"A (2, 2), O (-1, 1), S (-2, 4), A′ (0, -2).\" width=\"400\" height=\"400\"><figcaption>A (2, 2), O (-1, 1), S (-2, 4), A′ (0, -2).</figcaption></figure>",
+      "hint_html": "<p>Look from O towards A. Imagine turning in the same direction as the hands of a clock.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "part1",
+          "label": "A′",
+          "type": "pairs",
+          "expected": "(0, -2)"
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give A′ = \\((0, -2)\\).</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Maths4U original. Coordinates checked against the rotation or midpoint; all visual states reviewed."
+    },
+    {
+      "id": "s7-rotation-whole-triangle",
+      "family_uid": "s7-rotation-whole-triangle",
+      "lesson": "transformations",
+      "title": "Build the image",
+      "collection": "short",
+      "prompt_html": "<p>Rotate triangle ABC 90° anticlockwise about O. Mark A′, B′ and C′.</p><figure><img src=\"/api/files/pkg_rot_f0318001f9f24f79107fa64bffe563a9adad7d07ebce6646653620d520db234a\" alt=\"A (1, 1), B (4, 1), C (2, 3), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (1, 1), B (4, 1), C (2, 3), O (0, 0).</figcaption></figure>",
+      "answer_html": "<p>A′ = \\((-1, 1)\\). B′ = \\((-1, 4)\\). C′ = \\((-3, 2)\\).</p>",
+      "solution_html": "<p>Turn each arrow from O to a vertex. A point that is x right and y up ends y left and x up. The three new corners are A′ \\((-1, 1)\\), B′ \\((-1, 4)\\), C′ \\((-3, 2)\\).</p><figure><img src=\"/api/files/pkg_rot_a327d9bbee53d82089dc3bcd78ab944b2ff55746781b1e32f930acafd0198f2d\" alt=\"A (1, 1), B (4, 1), C (2, 3), O (0, 0), A′ (-1, 1), B′ (-1, 4), C′ (-3, 2).\" width=\"400\" height=\"400\"><figcaption>A (1, 1), B (4, 1), C (2, 3), O (0, 0), A′ (-1, 1), B′ (-1, 4), C′ (-3, 2).</figcaption></figure>",
+      "hint_html": "<p>Turn OA first. Use the same centre and direction for the other two corners.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [
+        {
+          "key": "part1",
+          "label": "A′",
+          "type": "pairs",
+          "expected": "(-1, 1)"
+        },
+        {
+          "key": "part2",
+          "label": "B′",
+          "type": "pairs",
+          "expected": "(-1, 4)"
+        },
+        {
+          "key": "part3",
+          "label": "C′",
+          "type": "pairs",
+          "expected": "(-3, 2)"
+        }
+      ],
+      "parts": [
+        {
+          "label": "(a)",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give A′ = \\((-1, 1)\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give B′ = \\((-1, 4)\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give C′ = \\((-3, 2)\\).</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Maths4U original. Coordinates checked against the rotation or midpoint; all visual states reviewed."
+    },
+    {
+      "id": "s7-rotation-read-turn",
+      "family_uid": "s7-rotation-read-turn",
+      "lesson": "transformations",
+      "title": "Describe the turn",
+      "collection": "short",
+      "prompt_html": "<p>A turns about O to reach A′. Which turn is shown?</p><figure><img src=\"/api/files/pkg_rot_9edc7eb126ea20c589d8db898870c19c649ec1e6e32da61d54fbf0ea01f86408\" alt=\"A (3, 2), A′ (2, -1), O (1, 1).\" width=\"400\" height=\"400\"><figcaption>A (3, 2), A′ (2, -1), O (1, 1).</figcaption></figure>",
+      "answer_html": "<p>90° clockwise.</p>",
+      "solution_html": "<p>From O, A is 2 right and 1 up. A′ is 1 right and 2 down. The shorter turn is 90° clockwise.</p>",
+      "hint_html": "<p>Imagine arrows from O to A and from O to A′. Which way would a clock hand turn to get from the first arrow to the second?</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "part1",
+          "label": "Turn",
+          "type": "choice",
+          "expected": "clockwise",
+          "options": {
+            "half": "180°",
+            "clockwise": "90° clockwise",
+            "anticlockwise": "90° anticlockwise"
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Choose 90° clockwise.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Maths4U original. Coordinates checked against the rotation or midpoint; all visual states reviewed."
+    },
+    {
+      "id": "s7-rotation-find-impostor",
+      "family_uid": "s7-rotation-find-impostor",
+      "lesson": "transformations",
+      "title": "Rotation or reflection?",
+      "collection": "short",
+      "prompt_html": "<p>Maya says a rotation maps A to A′, B to B′ and C to C′. Which statement explains what the grid shows?</p><figure><img src=\"/api/files/pkg_rot_27ba014b714dd9887970052e0c074f3715f926a9b24be237e78679190af1d372\" alt=\"A (1, 1), B (4, 1), C (2, 3), A′ (-1, 1), B′ (-4, 1), C′ (-2, 3).\" width=\"400\" height=\"400\"><figcaption>A (1, 1), B (4, 1), C (2, 3), A′ (-1, 1), B′ (-4, 1), C′ (-2, 3).</figcaption></figure>",
+      "answer_html": "<p>No. The order of the corners around the shape is reversed..</p>",
+      "solution_html": "<p>Following A, B, C goes round the first triangle anticlockwise. Following A′, B′, C′ goes clockwise. A turn keeps the order, while a reflection reverses it.</p>",
+      "hint_html": "<p>Trace A, B, C and then A′, B′, C′. Compare the direction you go round each shape.</p>",
+      "marks": 1,
+      "difficulty": 2,
+      "fields": [
+        {
+          "key": "part1",
+          "label": "Explanation",
+          "type": "choice",
+          "expected": "mirror",
+          "options": {
+            "turn": "Yes. Matching side lengths prove it is a rotation.",
+            "mirror": "No. The order of the corners around the shape is reversed.",
+            "size": "No. The lengths of the sides are different."
+          }
+        }
+      ],
+      "parts": [
+        {
+          "label": "",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Choose No. The order of the corners around the shape is reversed..</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Maths4U original. Coordinates checked against the rotation or midpoint; all visual states reviewed."
+    },
+    {
+      "id": "s7-rotation-paper-0",
+      "family_uid": "s7-rotation-paper",
+      "lesson": "transformations",
+      "title": "Build a half turn on paper",
+      "collection": "exam",
+      "variant_index": 0,
+      "prompt_html": "<p>Rotate triangle ABC 180° about O.</p><figure><img src=\"/api/files/pkg_rot_91e94654f56b85f2a1e2c4892023e426920421de3fa7d5e6ce06b15375257c19\" alt=\"A (-3, 0), B (-1, 0), C (-2, 2), O (0, 0).\" width=\"400\" height=\"400\"><figcaption>A (-3, 0), B (-1, 0), C (-2, 2), O (0, 0).</figcaption></figure><ol type=\"a\"><li><p>Draw the new triangle on a copy of the grid. Label its corners A′, B′ and C′.</p> [2]</li><li><p>Explain how you can use O to check the position of A′.</p> [1]</li></ol>",
+      "answer_html": "<p>A′ \\((3, 0)\\), B′ \\((1, 0)\\), C′ \\((2, -2)\\). O is the midpoint of AA′.</p>",
+      "solution_html": "<p>Put each new vertex on the opposite side of O at the same distance. Join A′ \\((3, 0)\\), B′ \\((1, 0)\\), C′ \\((2, -2)\\). Check that A, O and A′ are on one straight line and that OA = OA′.</p><figure><img src=\"/api/files/pkg_rot_4cf71aea49faab2a33023ce56dd580291befbf8de9b0df5244a1f647b54e2133\" alt=\"A (-3, 0), B (-1, 0), C (-2, 2), O (0, 0), A′ (3, 0), B′ (1, 0), C′ (2, -2).\" width=\"400\" height=\"400\"><figcaption>A (-3, 0), B (-1, 0), C (-2, 2), O (0, 0), A′ (3, 0), B′ (1, 0), C′ (2, -2).</figcaption></figure>",
+      "hint_html": "<p>Follow the line from A through O. Continue past O by the same distance.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "(a)",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give at least two correct image vertices.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Draw and label the complete triangle at A′ \\((3, 0)\\), B′ \\((1, 0)\\), C′ \\((2, -2)\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Say O is the midpoint of AA′, or give both the straight-line and equal-distance checks.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Maths4U original. Half-turn coordinates checked by midpoint and equal squared distance."
+    },
+    {
+      "id": "s7-rotation-paper-1",
+      "family_uid": "s7-rotation-paper",
+      "lesson": "transformations",
+      "title": "Build a half turn on paper",
+      "collection": "exam",
+      "variant_index": 1,
+      "prompt_html": "<p>Rotate triangle ABC 180° about O.</p><figure><img src=\"/api/files/pkg_rot_91a1d05c7ca9e9b4462eaea92f17229712b36646a363b318b10edc11b0a77e82\" alt=\"A (2, 1), B (4, 1), C (4, 3), O (1, 0).\" width=\"400\" height=\"400\"><figcaption>A (2, 1), B (4, 1), C (4, 3), O (1, 0).</figcaption></figure><ol type=\"a\"><li><p>Draw the new triangle on a copy of the grid. Label its corners A′, B′ and C′.</p> [2]</li><li><p>Explain how you can use O to check the position of A′.</p> [1]</li></ol>",
+      "answer_html": "<p>A′ \\((0, -1)\\), B′ \\((-2, -1)\\), C′ \\((-2, -3)\\). O is the midpoint of AA′.</p>",
+      "solution_html": "<p>Put each new vertex on the opposite side of O at the same distance. Join A′ \\((0, -1)\\), B′ \\((-2, -1)\\), C′ \\((-2, -3)\\). Check that A, O and A′ are on one straight line and that OA = OA′.</p><figure><img src=\"/api/files/pkg_rot_a82355f9ccd0bc96ac02c91e35b2af8d3e808351692bdb32fae9bb15a33d0036\" alt=\"A (2, 1), B (4, 1), C (4, 3), O (1, 0), A′ (0, -1), B′ (-2, -1), C′ (-2, -3).\" width=\"400\" height=\"400\"><figcaption>A (2, 1), B (4, 1), C (4, 3), O (1, 0), A′ (0, -1), B′ (-2, -1), C′ (-2, -3).</figcaption></figure>",
+      "hint_html": "<p>Follow the line from A through O. Continue past O by the same distance.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "(a)",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give at least two correct image vertices.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Draw and label the complete triangle at A′ \\((0, -1)\\), B′ \\((-2, -1)\\), C′ \\((-2, -3)\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Say O is the midpoint of AA′, or give both the straight-line and equal-distance checks.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Maths4U original. Half-turn coordinates checked by midpoint and equal squared distance."
+    },
+    {
+      "id": "s7-rotation-paper-2",
+      "family_uid": "s7-rotation-paper",
+      "lesson": "transformations",
+      "title": "Build a half turn on paper",
+      "collection": "exam",
+      "variant_index": 2,
+      "prompt_html": "<p>Rotate triangle ABC 180° about O.</p><figure><img src=\"/api/files/pkg_rot_1bd313acbe1c12b18f13a5c67d8e22ceed67bce50973bbf60d7f2aec6e663063\" alt=\"A (-3, 2), B (-1, 2), C (-1, 4), O (0, 1).\" width=\"400\" height=\"400\"><figcaption>A (-3, 2), B (-1, 2), C (-1, 4), O (0, 1).</figcaption></figure><ol type=\"a\"><li><p>Draw the new triangle on a copy of the grid. Label its corners A′, B′ and C′.</p> [2]</li><li><p>Explain how you can use O to check the position of A′.</p> [1]</li></ol>",
+      "answer_html": "<p>A′ \\((3, 0)\\), B′ \\((1, 0)\\), C′ \\((1, -2)\\). O is the midpoint of AA′.</p>",
+      "solution_html": "<p>Put each new vertex on the opposite side of O at the same distance. Join A′ \\((3, 0)\\), B′ \\((1, 0)\\), C′ \\((1, -2)\\). Check that A, O and A′ are on one straight line and that OA = OA′.</p><figure><img src=\"/api/files/pkg_rot_1ad28fb09f366f462efb64d7528f84705dabd1d25e1a2e120f6ec7b5b9833cb3\" alt=\"A (-3, 2), B (-1, 2), C (-1, 4), O (0, 1), A′ (3, 0), B′ (1, 0), C′ (1, -2).\" width=\"400\" height=\"400\"><figcaption>A (-3, 2), B (-1, 2), C (-1, 4), O (0, 1), A′ (3, 0), B′ (1, 0), C′ (1, -2).</figcaption></figure>",
+      "hint_html": "<p>Follow the line from A through O. Continue past O by the same distance.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "(a)",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give at least two correct image vertices.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Draw and label the complete triangle at A′ \\((3, 0)\\), B′ \\((1, 0)\\), C′ \\((1, -2)\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Say O is the midpoint of AA′, or give both the straight-line and equal-distance checks.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Maths4U original. Half-turn coordinates checked by midpoint and equal squared distance."
+    },
+    {
+      "id": "s7-rotation-paper-3",
+      "family_uid": "s7-rotation-paper",
+      "lesson": "transformations",
+      "title": "Build a half turn on paper",
+      "collection": "exam",
+      "variant_index": 3,
+      "prompt_html": "<p>Rotate triangle ABC 180° about O.</p><figure><img src=\"/api/files/pkg_rot_c5d80c87e408fdfc0cea508c4817c6a0d4f2222329fb074711f5e8f59fa74251\" alt=\"A (0, -1), B (2, -1), C (2, -3), O (-1, 0).\" width=\"400\" height=\"400\"><figcaption>A (0, -1), B (2, -1), C (2, -3), O (-1, 0).</figcaption></figure><ol type=\"a\"><li><p>Draw the new triangle on a copy of the grid. Label its corners A′, B′ and C′.</p> [2]</li><li><p>Explain how you can use O to check the position of A′.</p> [1]</li></ol>",
+      "answer_html": "<p>A′ \\((-2, 1)\\), B′ \\((-4, 1)\\), C′ \\((-4, 3)\\). O is the midpoint of AA′.</p>",
+      "solution_html": "<p>Put each new vertex on the opposite side of O at the same distance. Join A′ \\((-2, 1)\\), B′ \\((-4, 1)\\), C′ \\((-4, 3)\\). Check that A, O and A′ are on one straight line and that OA = OA′.</p><figure><img src=\"/api/files/pkg_rot_55a987d4c5900630eeee843dd9141e1bd8a72a143da46d4a7d9aa9360c6b6054\" alt=\"A (0, -1), B (2, -1), C (2, -3), O (-1, 0), A′ (-2, 1), B′ (-4, 1), C′ (-4, 3).\" width=\"400\" height=\"400\"><figcaption>A (0, -1), B (2, -1), C (2, -3), O (-1, 0), A′ (-2, 1), B′ (-4, 1), C′ (-4, 3).</figcaption></figure>",
+      "hint_html": "<p>Follow the line from A through O. Continue past O by the same distance.</p>",
+      "marks": 3,
+      "difficulty": 3,
+      "fields": [],
+      "parts": [
+        {
+          "label": "(a)",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Give at least two correct image vertices.</p>"
+            },
+            {
+              "code": "B2",
+              "marks": 1,
+              "description_html": "<p>Draw and label the complete triangle at A′ \\((-2, 1)\\), B′ \\((-4, 1)\\), C′ \\((-4, 3)\\).</p>"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "marking_criteria": [
+            {
+              "code": "B1",
+              "marks": 1,
+              "description_html": "<p>Say O is the midpoint of AA′, or give both the straight-line and equal-distance checks.</p>"
+            }
+          ]
+        }
+      ],
+      "verification": "Maths4U original. Half-turn coordinates checked by midpoint and equal squared distance."
+    }
+  ],
+  "assets": [
+    {
+      "question_uid": "lower-0862-s7-transformations-P01-0",
+      "file_id": "pkg_rot_669ade09806769fc1365d7b138bb8db5a1a22010c5494a8aaed99c36e4d5e88b",
+      "path": "content/original/0862/rotation-svg/669ade09806769fc1365d7b138bb8db5a1a22010c5494a8aaed99c36e4d5e88b.svg",
+      "sha256": "669ade09806769fc1365d7b138bb8db5a1a22010c5494a8aaed99c36e4d5e88b",
+      "size": 4166,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (22, 18). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P01-0",
+      "file_id": "pkg_rot_1944bffa7a60749b3414d34c61754b123c84b2dc95458fac6480f1b396e93e0a",
+      "path": "content/original/0862/rotation-svg/1944bffa7a60749b3414d34c61754b123c84b2dc95458fac6480f1b396e93e0a.svg",
+      "sha256": "1944bffa7a60749b3414d34c61754b123c84b2dc95458fac6480f1b396e93e0a",
+      "size": 4350,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (22, 18), A′ (-22, 18). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P01-1",
+      "file_id": "pkg_rot_4d22a0387503ee2f7dcc15095651f50804a10a89a08109c8f8fcba9877d38f4d",
+      "path": "content/original/0862/rotation-svg/4d22a0387503ee2f7dcc15095651f50804a10a89a08109c8f8fcba9877d38f4d.svg",
+      "sha256": "4d22a0387503ee2f7dcc15095651f50804a10a89a08109c8f8fcba9877d38f4d",
+      "size": 4298,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (33, 18). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P01-1",
+      "file_id": "pkg_rot_9d635c14b528e399196b5b7ab44692279839c54530183537385683a94f05a365",
+      "path": "content/original/0862/rotation-svg/9d635c14b528e399196b5b7ab44692279839c54530183537385683a94f05a365.svg",
+      "sha256": "9d635c14b528e399196b5b7ab44692279839c54530183537385683a94f05a365",
+      "size": 4490,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (33, 18), A′ (33, -18). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P02-0",
+      "file_id": "pkg_rot_67c279b1fb2c15d286231336c649eacd374f780821651772908a06e7c0a33176",
+      "path": "content/original/0862/rotation-svg/67c279b1fb2c15d286231336c649eacd374f780821651772908a06e7c0a33176.svg",
+      "sha256": "67c279b1fb2c15d286231336c649eacd374f780821651772908a06e7c0a33176",
+      "size": 4917,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (26, 4), O (0, 2)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P02-0",
+      "file_id": "pkg_rot_16f051c0f60d088a4bb9ae7db49ef7b4b99259181eb3998c3540ce19deaf9946",
+      "path": "content/original/0862/rotation-svg/16f051c0f60d088a4bb9ae7db49ef7b4b99259181eb3998c3540ce19deaf9946.svg",
+      "sha256": "16f051c0f60d088a4bb9ae7db49ef7b4b99259181eb3998c3540ce19deaf9946",
+      "size": 5094,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (26, 4), O (0, 2), A′ (-26, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P02-1",
+      "file_id": "pkg_rot_3aa4870aad6b06ef6721599614aa836039d7a5160c15d4e97df3c588e1f6681f",
+      "path": "content/original/0862/rotation-svg/3aa4870aad6b06ef6721599614aa836039d7a5160c15d4e97df3c588e1f6681f.svg",
+      "sha256": "3aa4870aad6b06ef6721599614aa836039d7a5160c15d4e97df3c588e1f6681f",
+      "size": 4851,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (11, 2), B (12, 2), C (11, 3), O (1, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P02-1",
+      "file_id": "pkg_rot_07fb05fd5870bae5288a80fdaf81fc726ac002188da5ae992329e3cd1d5aa495",
+      "path": "content/original/0862/rotation-svg/07fb05fd5870bae5288a80fdaf81fc726ac002188da5ae992329e3cd1d5aa495.svg",
+      "sha256": "07fb05fd5870bae5288a80fdaf81fc726ac002188da5ae992329e3cd1d5aa495",
+      "size": 5040,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (11, 2), B (12, 2), C (11, 3), O (1, 0), A′ (-1, 10)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P03-0",
+      "file_id": "pkg_rot_03d1db4acdf426dc894ae0167b42ccc9f12831c08763e94a78a1f1e226a219b8",
+      "path": "content/original/0862/rotation-svg/03d1db4acdf426dc894ae0167b42ccc9f12831c08763e94a78a1f1e226a219b8.svg",
+      "sha256": "03d1db4acdf426dc894ae0167b42ccc9f12831c08763e94a78a1f1e226a219b8",
+      "size": 3685,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (18, 3), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P03-0",
+      "file_id": "pkg_rot_09dd1b098a2aa10914a88d4f2a053167c10995bffdc4421b058bc9c8249c5c58",
+      "path": "content/original/0862/rotation-svg/09dd1b098a2aa10914a88d4f2a053167c10995bffdc4421b058bc9c8249c5c58.svg",
+      "sha256": "09dd1b098a2aa10914a88d4f2a053167c10995bffdc4421b058bc9c8249c5c58",
+      "size": 5184,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (18, 3), O (0, 0), A′ (72, 12)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P03-1",
+      "file_id": "pkg_rot_ea9b037bbae19fc0276a160742bffb5880a88421cbdf5e39ee69a4805af8a266",
+      "path": "content/original/0862/rotation-svg/ea9b037bbae19fc0276a160742bffb5880a88421cbdf5e39ee69a4805af8a266.svg",
+      "sha256": "ea9b037bbae19fc0276a160742bffb5880a88421cbdf5e39ee69a4805af8a266",
+      "size": 4925,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (29, 3), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P03-1",
+      "file_id": "pkg_rot_4d14302785fc78e14d77ad97c469aba49a289986f6b79bb8b25ff097b3c0976a",
+      "path": "content/original/0862/rotation-svg/4d14302785fc78e14d77ad97c469aba49a289986f6b79bb8b25ff097b3c0976a.svg",
+      "sha256": "4d14302785fc78e14d77ad97c469aba49a289986f6b79bb8b25ff097b3c0976a",
+      "size": 5495,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (29, 3), O (0, 0), A′ (87, 9)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P04-0",
+      "file_id": "pkg_rot_4c7ad24ef77a2d178fd57cf38f125051f32abeb669aab4373e0552bd58874efe",
+      "path": "content/original/0862/rotation-svg/4c7ad24ef77a2d178fd57cf38f125051f32abeb669aab4373e0552bd58874efe.svg",
+      "sha256": "4c7ad24ef77a2d178fd57cf38f125051f32abeb669aab4373e0552bd58874efe",
+      "size": 4842,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (5, 4). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P04-0",
+      "file_id": "pkg_rot_262069165fa74ad25052eaf0486cc98849343d9ce050cca3edc911b30627b069",
+      "path": "content/original/0862/rotation-svg/262069165fa74ad25052eaf0486cc98849343d9ce050cca3edc911b30627b069.svg",
+      "sha256": "262069165fa74ad25052eaf0486cc98849343d9ce050cca3edc911b30627b069",
+      "size": 5024,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (5, 4), A′ (5, -4). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P04-1",
+      "file_id": "pkg_rot_9b6c1338b313c7427ba28308a2c67f260faa88e7ebadf38d7b4ea5410e729a55",
+      "path": "content/original/0862/rotation-svg/9b6c1338b313c7427ba28308a2c67f260faa88e7ebadf38d7b4ea5410e729a55.svg",
+      "sha256": "9b6c1338b313c7427ba28308a2c67f260faa88e7ebadf38d7b4ea5410e729a55",
+      "size": 5235,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (16, 5). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P04-1",
+      "file_id": "pkg_rot_65eba9f4c1586d5a7552d7c9552154a4b04c0537af6a909751b2e76a87639db1",
+      "path": "content/original/0862/rotation-svg/65eba9f4c1586d5a7552d7c9552154a4b04c0537af6a909751b2e76a87639db1.svg",
+      "sha256": "65eba9f4c1586d5a7552d7c9552154a4b04c0537af6a909751b2e76a87639db1",
+      "size": 5424,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (16, 5), A′ (-16, 5). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P05-0",
+      "file_id": "pkg_rot_126201102caaf1d2f616b8db25413da43eeb66079514b2a576ee0e111ff6ed04",
+      "path": "content/original/0862/rotation-svg/126201102caaf1d2f616b8db25413da43eeb66079514b2a576ee0e111ff6ed04.svg",
+      "sha256": "126201102caaf1d2f616b8db25413da43eeb66079514b2a576ee0e111ff6ed04",
+      "size": 5371,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (3, 4), B (4, 4), C (3, 5), O (1, -1)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P05-0",
+      "file_id": "pkg_rot_162a73d08ead144b76368716c7b7e2e36f71c1aec23e38fe3ab98b27ead369d8",
+      "path": "content/original/0862/rotation-svg/162a73d08ead144b76368716c7b7e2e36f71c1aec23e38fe3ab98b27ead369d8.svg",
+      "sha256": "162a73d08ead144b76368716c7b7e2e36f71c1aec23e38fe3ab98b27ead369d8",
+      "size": 5552,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (3, 4), B (4, 4), C (3, 5), O (1, -1), A′ (-4, 1)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P05-1",
+      "file_id": "pkg_rot_5581ba98540cf59c076f421caec108d051c2ccf559791980a41eabb87e80b33d",
+      "path": "content/original/0862/rotation-svg/5581ba98540cf59c076f421caec108d051c2ccf559791980a41eabb87e80b33d.svg",
+      "sha256": "5581ba98540cf59c076f421caec108d051c2ccf559791980a41eabb87e80b33d",
+      "size": 4997,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (15, 8), O (2, 2)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P05-1",
+      "file_id": "pkg_rot_b40a0b72996b41760feeff107cd39af6a7ad70c76d632bb35275866c76bdcb85",
+      "path": "content/original/0862/rotation-svg/b40a0b72996b41760feeff107cd39af6a7ad70c76d632bb35275866c76bdcb85.svg",
+      "sha256": "b40a0b72996b41760feeff107cd39af6a7ad70c76d632bb35275866c76bdcb85",
+      "size": 5187,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (15, 8), O (2, 2), A′ (-11, -4)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P06-0",
+      "file_id": "pkg_rot_6b11badabcec33a6110e7a17004afb80d3231633617a086cb757c9b06b8fcdc2",
+      "path": "content/original/0862/rotation-svg/6b11badabcec33a6110e7a17004afb80d3231633617a086cb757c9b06b8fcdc2.svg",
+      "sha256": "6b11badabcec33a6110e7a17004afb80d3231633617a086cb757c9b06b8fcdc2",
+      "size": 4976,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (5, 7), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P06-0",
+      "file_id": "pkg_rot_b0680085866ef92288f503d2aa12caf6f578d4e90bcc5e51b1579652507d438f",
+      "path": "content/original/0862/rotation-svg/b0680085866ef92288f503d2aa12caf6f578d4e90bcc5e51b1579652507d438f.svg",
+      "sha256": "b0680085866ef92288f503d2aa12caf6f578d4e90bcc5e51b1579652507d438f",
+      "size": 4399,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (5, 7), O (0, 0), A′ (15, 21)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P06-1",
+      "file_id": "pkg_rot_70761c1c51b21f42849adf08147de00d1bbc5e7ada9d5c5cfddfb34c8372aae4",
+      "path": "content/original/0862/rotation-svg/70761c1c51b21f42849adf08147de00d1bbc5e7ada9d5c5cfddfb34c8372aae4.svg",
+      "sha256": "70761c1c51b21f42849adf08147de00d1bbc5e7ada9d5c5cfddfb34c8372aae4",
+      "size": 5303,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (16, 7), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P06-1",
+      "file_id": "pkg_rot_1c05bdff4c10ed14db14ebbda6f695a2667db0896f01ca467fe3b861785a6224",
+      "path": "content/original/0862/rotation-svg/1c05bdff4c10ed14db14ebbda6f695a2667db0896f01ca467fe3b861785a6224.svg",
+      "sha256": "1c05bdff4c10ed14db14ebbda6f695a2667db0896f01ca467fe3b861785a6224",
+      "size": 4532,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (16, 7), O (0, 0), A′ (32, 14)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P07-0",
+      "file_id": "pkg_rot_a94558392ddfa6d16e66e989774482619dc4c6ce862b24796eb5881d3b03f96f",
+      "path": "content/original/0862/rotation-svg/a94558392ddfa6d16e66e989774482619dc4c6ce862b24796eb5881d3b03f96f.svg",
+      "sha256": "a94558392ddfa6d16e66e989774482619dc4c6ce862b24796eb5881d3b03f96f",
+      "size": 4163,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (20, 8). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P07-0",
+      "file_id": "pkg_rot_5781369e5a29cc6439f1415e7966eb5dd0d7d5c1abaaecb2a1531f5ecf8b7c9c",
+      "path": "content/original/0862/rotation-svg/5781369e5a29cc6439f1415e7966eb5dd0d7d5c1abaaecb2a1531f5ecf8b7c9c.svg",
+      "sha256": "5781369e5a29cc6439f1415e7966eb5dd0d7d5c1abaaecb2a1531f5ecf8b7c9c",
+      "size": 4344,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (20, 8), A′ (-20, 8). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P07-1",
+      "file_id": "pkg_rot_10960a91315ac2a8b1c038232d83c0265e686fab9f46f2923229fdeec46213dd",
+      "path": "content/original/0862/rotation-svg/10960a91315ac2a8b1c038232d83c0265e686fab9f46f2923229fdeec46213dd.svg",
+      "sha256": "10960a91315ac2a8b1c038232d83c0265e686fab9f46f2923229fdeec46213dd",
+      "size": 4297,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (31, 8). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P07-1",
+      "file_id": "pkg_rot_7ec298be0725c9057c62c8a30c4b84969742c317f05dcf7ddad253361c2398c8",
+      "path": "content/original/0862/rotation-svg/7ec298be0725c9057c62c8a30c4b84969742c317f05dcf7ddad253361c2398c8.svg",
+      "sha256": "7ec298be0725c9057c62c8a30c4b84969742c317f05dcf7ddad253361c2398c8",
+      "size": 4488,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (31, 8), A′ (31, -8). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P08-0",
+      "file_id": "pkg_rot_32ed573448dfc8e74eae696f2cd3a5e4372165716526d52d9d44eecb3d7450ed",
+      "path": "content/original/0862/rotation-svg/32ed573448dfc8e74eae696f2cd3a5e4372165716526d52d9d44eecb3d7450ed.svg",
+      "sha256": "32ed573448dfc8e74eae696f2cd3a5e4372165716526d52d9d44eecb3d7450ed",
+      "size": 4923,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (7, 10), O (2, 1)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P08-0",
+      "file_id": "pkg_rot_d3a52cdeb6b0133ae0cb51866a9d3d1cef925119a129c59dc1ba7c421d7ae417",
+      "path": "content/original/0862/rotation-svg/d3a52cdeb6b0133ae0cb51866a9d3d1cef925119a129c59dc1ba7c421d7ae417.svg",
+      "sha256": "d3a52cdeb6b0133ae0cb51866a9d3d1cef925119a129c59dc1ba7c421d7ae417",
+      "size": 5108,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (7, 10), O (2, 1), A′ (-3, -8)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P08-1",
+      "file_id": "pkg_rot_bcc27ef0a9a57fe9b675d742f2fae5feed06f5689b2898dd1f4e9b0de71a61f0",
+      "path": "content/original/0862/rotation-svg/bcc27ef0a9a57fe9b675d742f2fae5feed06f5689b2898dd1f4e9b0de71a61f0.svg",
+      "sha256": "bcc27ef0a9a57fe9b675d742f2fae5feed06f5689b2898dd1f4e9b0de71a61f0",
+      "size": 5494,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (14, 8), B (15, 8), C (14, 9), O (-2, -1)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P08-1",
+      "file_id": "pkg_rot_e5eec74b14e77a618b903d870de586f110e429112b07f90512273e306fd2a553",
+      "path": "content/original/0862/rotation-svg/e5eec74b14e77a618b903d870de586f110e429112b07f90512273e306fd2a553.svg",
+      "sha256": "e5eec74b14e77a618b903d870de586f110e429112b07f90512273e306fd2a553",
+      "size": 6002,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (14, 8), B (15, 8), C (14, 9), O (-2, -1), A′ (7, -17)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P09-0",
+      "file_id": "pkg_rot_efc6fa963becf4db656f7977bc36cd580ae8c90816af41c2cbb29d755b054f3e",
+      "path": "content/original/0862/rotation-svg/efc6fa963becf4db656f7977bc36cd580ae8c90816af41c2cbb29d755b054f3e.svg",
+      "sha256": "efc6fa963becf4db656f7977bc36cd580ae8c90816af41c2cbb29d755b054f3e",
+      "size": 4220,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (23, 10), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P09-0",
+      "file_id": "pkg_rot_65cc01f1eff1c1dbacdecce58ffec316428f969a54331c6d5d94813d05461c84",
+      "path": "content/original/0862/rotation-svg/65cc01f1eff1c1dbacdecce58ffec316428f969a54331c6d5d94813d05461c84.svg",
+      "sha256": "65cc01f1eff1c1dbacdecce58ffec316428f969a54331c6d5d94813d05461c84",
+      "size": 5999,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (23, 10), O (0, 0), A′ (46, 20)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P09-1",
+      "file_id": "pkg_rot_9fb2096b9deea5bd2bd53adba0c281906e8992d46c95c5e4306bbf326f26926d",
+      "path": "content/original/0862/rotation-svg/9fb2096b9deea5bd2bd53adba0c281906e8992d46c95c5e4306bbf326f26926d.svg",
+      "sha256": "9fb2096b9deea5bd2bd53adba0c281906e8992d46c95c5e4306bbf326f26926d",
+      "size": 4915,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (3, 11), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P09-1",
+      "file_id": "pkg_rot_05396d67f813b86fef35d9ecb06d2923efdfe4c977f73d2c52e9f371c644baea",
+      "path": "content/original/0862/rotation-svg/05396d67f813b86fef35d9ecb06d2923efdfe4c977f73d2c52e9f371c644baea.svg",
+      "sha256": "05396d67f813b86fef35d9ecb06d2923efdfe4c977f73d2c52e9f371c644baea",
+      "size": 5122,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (3, 11), O (0, 0), A′ (15, 55)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P10-0",
+      "file_id": "pkg_rot_f729a5e7c9ccdb8fb4a416aa81ea82e4298bdcd409a288d649a69823b7db8bda",
+      "path": "content/original/0862/rotation-svg/f729a5e7c9ccdb8fb4a416aa81ea82e4298bdcd409a288d649a69823b7db8bda.svg",
+      "sha256": "f729a5e7c9ccdb8fb4a416aa81ea82e4298bdcd409a288d649a69823b7db8bda",
+      "size": 4859,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (3, 11). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P10-0",
+      "file_id": "pkg_rot_144701379812bfab5a20a57e1ecbe9181381734990c52f85065e86d0e3e0927e",
+      "path": "content/original/0862/rotation-svg/144701379812bfab5a20a57e1ecbe9181381734990c52f85065e86d0e3e0927e.svg",
+      "sha256": "144701379812bfab5a20a57e1ecbe9181381734990c52f85065e86d0e3e0927e",
+      "size": 5050,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (3, 11), A′ (3, -11). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P10-1",
+      "file_id": "pkg_rot_6416604e46113686c9b861b09338ee8760024620402d84dfcefe47a6ee754f41",
+      "path": "content/original/0862/rotation-svg/6416604e46113686c9b861b09338ee8760024620402d84dfcefe47a6ee754f41.svg",
+      "sha256": "6416604e46113686c9b861b09338ee8760024620402d84dfcefe47a6ee754f41",
+      "size": 4930,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (14, 12). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P10-1",
+      "file_id": "pkg_rot_274b77b5fc6d200e323da996a95706fe8521a352b9b08726de388d297a137dab",
+      "path": "content/original/0862/rotation-svg/274b77b5fc6d200e323da996a95706fe8521a352b9b08726de388d297a137dab.svg",
+      "sha256": "274b77b5fc6d200e323da996a95706fe8521a352b9b08726de388d297a137dab",
+      "size": 5118,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (14, 12), A′ (-14, 12). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P11-0",
+      "file_id": "pkg_rot_6414af1a3060943235c666272242abf9cec0fcb39e611d544aea5085a365a763",
+      "path": "content/original/0862/rotation-svg/6414af1a3060943235c666272242abf9cec0fcb39e611d544aea5085a365a763.svg",
+      "sha256": "6414af1a3060943235c666272242abf9cec0fcb39e611d544aea5085a365a763",
+      "size": 4847,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (6, 11), B (7, 11), C (6, 12), O (-2, -2)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P11-0",
+      "file_id": "pkg_rot_a2db521cbce571a065a4d1f20dda980749b34c6407c0d37be84fd3b66b51ca31",
+      "path": "content/original/0862/rotation-svg/a2db521cbce571a065a4d1f20dda980749b34c6407c0d37be84fd3b66b51ca31.svg",
+      "sha256": "a2db521cbce571a065a4d1f20dda980749b34c6407c0d37be84fd3b66b51ca31",
+      "size": 5039,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (6, 11), B (7, 11), C (6, 12), O (-2, -2), A′ (11, -10)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P11-1",
+      "file_id": "pkg_rot_fe5d4f289fba6e51b74f3ff9f1ff7e1ee2d902be45bb0c99c0c65c9f7e2bccc2",
+      "path": "content/original/0862/rotation-svg/fe5d4f289fba6e51b74f3ff9f1ff7e1ee2d902be45bb0c99c0c65c9f7e2bccc2.svg",
+      "sha256": "fe5d4f289fba6e51b74f3ff9f1ff7e1ee2d902be45bb0c99c0c65c9f7e2bccc2",
+      "size": 3695,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (18, 14), O (-1, 1)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P11-1",
+      "file_id": "pkg_rot_3ea89093e7a77200e17531bb5566820761d9ab5d7316d282ff94e9e55d54a0ac",
+      "path": "content/original/0862/rotation-svg/3ea89093e7a77200e17531bb5566820761d9ab5d7316d282ff94e9e55d54a0ac.svg",
+      "sha256": "3ea89093e7a77200e17531bb5566820761d9ab5d7316d282ff94e9e55d54a0ac",
+      "size": 4415,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (18, 14), O (-1, 1), A′ (-20, -12)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P12-0",
+      "file_id": "pkg_rot_e1feb289a9196bc11bc034cc247e6107f96a68f46d2b52e9365086f32dfc7312",
+      "path": "content/original/0862/rotation-svg/e1feb289a9196bc11bc034cc247e6107f96a68f46d2b52e9365086f32dfc7312.svg",
+      "sha256": "e1feb289a9196bc11bc034cc247e6107f96a68f46d2b52e9365086f32dfc7312",
+      "size": 4986,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (10, 14), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P12-0",
+      "file_id": "pkg_rot_4d0f3395a869aaf054fcd5e2685294aca2b4865b5b0f59777b828b118c0110fe",
+      "path": "content/original/0862/rotation-svg/4d0f3395a869aaf054fcd5e2685294aca2b4865b5b0f59777b828b118c0110fe.svg",
+      "sha256": "4d0f3395a869aaf054fcd5e2685294aca2b4865b5b0f59777b828b118c0110fe",
+      "size": 5185,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (10, 14), O (0, 0), A′ (50, 70)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P12-1",
+      "file_id": "pkg_rot_de07a4f67f43d901fcfe9b48000db774c12a14770e23905263f367f5a0ebcce7",
+      "path": "content/original/0862/rotation-svg/de07a4f67f43d901fcfe9b48000db774c12a14770e23905263f367f5a0ebcce7.svg",
+      "sha256": "de07a4f67f43d901fcfe9b48000db774c12a14770e23905263f367f5a0ebcce7",
+      "size": 4223,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (21, 14), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-P12-1",
+      "file_id": "pkg_rot_f7a390e9e1f22e23f93a4baddc280e25addce1b54e2d74a35cebe11ce0d9bbb8",
+      "path": "content/original/0862/rotation-svg/f7a390e9e1f22e23f93a4baddc280e25addce1b54e2d74a35cebe11ce0d9bbb8.svg",
+      "sha256": "f7a390e9e1f22e23f93a4baddc280e25addce1b54e2d74a35cebe11ce0d9bbb8",
+      "size": 5481,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (21, 14), O (0, 0), A′ (84, 56)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E01-0",
+      "file_id": "pkg_rot_e4de4291531fa33a922c15b3c7aa507277a0ad2ca8afd38f56f9b5677077eac3",
+      "path": "content/original/0862/rotation-svg/e4de4291531fa33a922c15b3c7aa507277a0ad2ca8afd38f56f9b5677077eac3.svg",
+      "sha256": "e4de4291531fa33a922c15b3c7aa507277a0ad2ca8afd38f56f9b5677077eac3",
+      "size": 4520,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (18, 18), B (20, 18), C (18, 21). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E01-0",
+      "file_id": "pkg_rot_9d81084779a5912639c03e233272870d66472c1e03f3965b3fa630f107723a8f",
+      "path": "content/original/0862/rotation-svg/9d81084779a5912639c03e233272870d66472c1e03f3965b3fa630f107723a8f.svg",
+      "sha256": "9d81084779a5912639c03e233272870d66472c1e03f3965b3fa630f107723a8f",
+      "size": 5209,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (18, 18), B (20, 18), C (18, 21), A′ (-18, 18), B′ (-20, 18), C′ (-18, 21). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E01-1",
+      "file_id": "pkg_rot_8b6f53c5506988a71cc8ee3e334a36e5786f296b0fbd6bfdcf4a1a67e9492062",
+      "path": "content/original/0862/rotation-svg/8b6f53c5506988a71cc8ee3e334a36e5786f296b0fbd6bfdcf4a1a67e9492062.svg",
+      "sha256": "8b6f53c5506988a71cc8ee3e334a36e5786f296b0fbd6bfdcf4a1a67e9492062",
+      "size": 4524,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (19, 18), B (21, 18), C (19, 21). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E01-1",
+      "file_id": "pkg_rot_a7be15e560db5ad2a3f0bfcf49a8fdbd0babaf8811c7e7b3e0279719098ce621",
+      "path": "content/original/0862/rotation-svg/a7be15e560db5ad2a3f0bfcf49a8fdbd0babaf8811c7e7b3e0279719098ce621.svg",
+      "sha256": "a7be15e560db5ad2a3f0bfcf49a8fdbd0babaf8811c7e7b3e0279719098ce621",
+      "size": 5237,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (19, 18), B (21, 18), C (19, 21), A′ (19, -18), B′ (21, -18), C′ (19, -21). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E01-2",
+      "file_id": "pkg_rot_c7b12dc60baebe1bb224b08e1836fe1ff104df032944688811e849a742b4687f",
+      "path": "content/original/0862/rotation-svg/c7b12dc60baebe1bb224b08e1836fe1ff104df032944688811e849a742b4687f.svg",
+      "sha256": "c7b12dc60baebe1bb224b08e1836fe1ff104df032944688811e849a742b4687f",
+      "size": 4516,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (20, 18), B (22, 18), C (20, 21). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E01-2",
+      "file_id": "pkg_rot_9e4a55779e078cc75a355de4bce16b99ec30ef78cd6fb4c5e0e8bd9d7235d2a2",
+      "path": "content/original/0862/rotation-svg/9e4a55779e078cc75a355de4bce16b99ec30ef78cd6fb4c5e0e8bd9d7235d2a2.svg",
+      "sha256": "9e4a55779e078cc75a355de4bce16b99ec30ef78cd6fb4c5e0e8bd9d7235d2a2",
+      "size": 5199,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (20, 18), B (22, 18), C (20, 21), A′ (-20, 18), B′ (-22, 18), C′ (-20, 21). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E01-3",
+      "file_id": "pkg_rot_7a97a00fbcf1b1be1b4276851832b09fdd0056186ea6446c3038353143122972",
+      "path": "content/original/0862/rotation-svg/7a97a00fbcf1b1be1b4276851832b09fdd0056186ea6446c3038353143122972.svg",
+      "sha256": "7a97a00fbcf1b1be1b4276851832b09fdd0056186ea6446c3038353143122972",
+      "size": 4524,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (21, 18), B (23, 18), C (21, 21). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E01-3",
+      "file_id": "pkg_rot_db3c45319d7e9104d24983d0afcc1dde30091d95a9d9fb3dda55f31b9c26899d",
+      "path": "content/original/0862/rotation-svg/db3c45319d7e9104d24983d0afcc1dde30091d95a9d9fb3dda55f31b9c26899d.svg",
+      "sha256": "db3c45319d7e9104d24983d0afcc1dde30091d95a9d9fb3dda55f31b9c26899d",
+      "size": 5237,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (21, 18), B (23, 18), C (21, 21), A′ (21, -18), B′ (23, -18), C′ (21, -21). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E02-0",
+      "file_id": "pkg_rot_b56b61e0ea10e13c5cc1a3b24698c51e9bce6de3ac2f425b97769def2ea9708d",
+      "path": "content/original/0862/rotation-svg/b56b61e0ea10e13c5cc1a3b24698c51e9bce6de3ac2f425b97769def2ea9708d.svg",
+      "sha256": "b56b61e0ea10e13c5cc1a3b24698c51e9bce6de3ac2f425b97769def2ea9708d",
+      "size": 4859,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (29, 2), B (30, 2), C (29, 3), O (1, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E02-0",
+      "file_id": "pkg_rot_88a492a20184ccf053076a865c1b3ebb1c9fd357ae45c7408b5392ebb11164a1",
+      "path": "content/original/0862/rotation-svg/88a492a20184ccf053076a865c1b3ebb1c9fd357ae45c7408b5392ebb11164a1.svg",
+      "sha256": "88a492a20184ccf053076a865c1b3ebb1c9fd357ae45c7408b5392ebb11164a1",
+      "size": 5585,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (29, 2), B (30, 2), C (29, 3), O (1, 0), A′ (-27, -2), B′ (-28, -2), C′ (-27, -3)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E02-1",
+      "file_id": "pkg_rot_81e520d29520f7d70166a233a86511d5e2b0bb21ebd4155ff28711e9b80cc11b",
+      "path": "content/original/0862/rotation-svg/81e520d29520f7d70166a233a86511d5e2b0bb21ebd4155ff28711e9b80cc11b.svg",
+      "sha256": "81e520d29520f7d70166a233a86511d5e2b0bb21ebd4155ff28711e9b80cc11b",
+      "size": 5360,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (4, 4), B (5, 4), C (4, 5), O (2, 1)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E02-1",
+      "file_id": "pkg_rot_6f0b8d69aa9673d94c0597d64ad838b5b29ab4e526a951652d0d2a70cb2e6fbe",
+      "path": "content/original/0862/rotation-svg/6f0b8d69aa9673d94c0597d64ad838b5b29ab4e526a951652d0d2a70cb2e6fbe.svg",
+      "sha256": "6f0b8d69aa9673d94c0597d64ad838b5b29ab4e526a951652d0d2a70cb2e6fbe",
+      "size": 6052,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (4, 4), B (5, 4), C (4, 5), O (2, 1), A′ (-1, 3), B′ (-1, 4), C′ (-2, 3)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E02-2",
+      "file_id": "pkg_rot_f9d144ee2c56fda404e68c3cbb544fd016122da8f1d5e6cfc0f22b376ff15b4f",
+      "path": "content/original/0862/rotation-svg/f9d144ee2c56fda404e68c3cbb544fd016122da8f1d5e6cfc0f22b376ff15b4f.svg",
+      "sha256": "f9d144ee2c56fda404e68c3cbb544fd016122da8f1d5e6cfc0f22b376ff15b4f",
+      "size": 5367,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (1, 4), B (2, 4), C (1, 5), O (-2, 1)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E02-2",
+      "file_id": "pkg_rot_dd6db93bc9560d4be224bffc55d725f052c79865439cf4d805e4b19b26e50379",
+      "path": "content/original/0862/rotation-svg/dd6db93bc9560d4be224bffc55d725f052c79865439cf4d805e4b19b26e50379.svg",
+      "sha256": "dd6db93bc9560d4be224bffc55d725f052c79865439cf4d805e4b19b26e50379",
+      "size": 5566,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (1, 4), B (2, 4), C (1, 5), O (-2, 1), A′ (-5, -2), B′ (-6, -2), C′ (-5, -3)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E02-3",
+      "file_id": "pkg_rot_ff60cf24ba62d6c51e301925437fb343b9a969c4d46cfc525676d5a2e03c0cf7",
+      "path": "content/original/0862/rotation-svg/ff60cf24ba62d6c51e301925437fb343b9a969c4d46cfc525676d5a2e03c0cf7.svg",
+      "sha256": "ff60cf24ba62d6c51e301925437fb343b9a969c4d46cfc525676d5a2e03c0cf7",
+      "size": 5371,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (3, 4), B (4, 4), C (3, 5), O (-1, 1)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E02-3",
+      "file_id": "pkg_rot_7a50fd9d0a81b33682649bce345e449d7347fb804c9e9a46a22a2c1ce300bc0f",
+      "path": "content/original/0862/rotation-svg/7a50fd9d0a81b33682649bce345e449d7347fb804c9e9a46a22a2c1ce300bc0f.svg",
+      "sha256": "7a50fd9d0a81b33682649bce345e449d7347fb804c9e9a46a22a2c1ce300bc0f",
+      "size": 6060,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (3, 4), B (4, 4), C (3, 5), O (-1, 1), A′ (2, -3), B′ (2, -4), C′ (3, -3)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E03-0",
+      "file_id": "pkg_rot_bd9638503948f4e1910412a9012c05dcb69e12f35d482c5ab00efc69e69c5772",
+      "path": "content/original/0862/rotation-svg/bd9638503948f4e1910412a9012c05dcb69e12f35d482c5ab00efc69e69c5772.svg",
+      "sha256": "bd9638503948f4e1910412a9012c05dcb69e12f35d482c5ab00efc69e69c5772",
+      "size": 5355,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (13, 6), B (14, 6), C (13, 7), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E03-0",
+      "file_id": "pkg_rot_9641e101245b027f6d28a41fc9ce012cb15fd5a7bdf3cf02442b54dcf5785599",
+      "path": "content/original/0862/rotation-svg/9641e101245b027f6d28a41fc9ce012cb15fd5a7bdf3cf02442b54dcf5785599.svg",
+      "sha256": "9641e101245b027f6d28a41fc9ce012cb15fd5a7bdf3cf02442b54dcf5785599",
+      "size": 5969,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (13, 6), B (14, 6), C (13, 7), O (0, 0), A′ (52, 24), B′ (56, 24), C′ (52, 28)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E03-1",
+      "file_id": "pkg_rot_eee4f3aaca1903516da301112010d272ccecc6a7955c980c8cc9b95adc6a032c",
+      "path": "content/original/0862/rotation-svg/eee4f3aaca1903516da301112010d272ccecc6a7955c980c8cc9b95adc6a032c.svg",
+      "sha256": "eee4f3aaca1903516da301112010d272ccecc6a7955c980c8cc9b95adc6a032c",
+      "size": 5355,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (14, 6), B (15, 6), C (14, 7), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E03-1",
+      "file_id": "pkg_rot_1f5df7a715f45dfeaf0a1c96dd527a337101a4263fb67808cbdc95db3a7e2502",
+      "path": "content/original/0862/rotation-svg/1f5df7a715f45dfeaf0a1c96dd527a337101a4263fb67808cbdc95db3a7e2502.svg",
+      "sha256": "1f5df7a715f45dfeaf0a1c96dd527a337101a4263fb67808cbdc95db3a7e2502",
+      "size": 6091,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (14, 6), B (15, 6), C (14, 7), O (0, 0), A′ (70, 30), B′ (75, 30), C′ (70, 35)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E03-2",
+      "file_id": "pkg_rot_ab83ed4660d4de260754a3b69c154ba02c19faf3ccd4caabb5ce70ae391d9219",
+      "path": "content/original/0862/rotation-svg/ab83ed4660d4de260754a3b69c154ba02c19faf3ccd4caabb5ce70ae391d9219.svg",
+      "sha256": "ab83ed4660d4de260754a3b69c154ba02c19faf3ccd4caabb5ce70ae391d9219",
+      "size": 5655,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (15, 6), B (16, 6), C (15, 7), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E03-2",
+      "file_id": "pkg_rot_ccd0ed24d9c299da4936319cc8e8c44820ff1cec617cdbe436c038dcb0e071a6",
+      "path": "content/original/0862/rotation-svg/ccd0ed24d9c299da4936319cc8e8c44820ff1cec617cdbe436c038dcb0e071a6.svg",
+      "sha256": "ccd0ed24d9c299da4936319cc8e8c44820ff1cec617cdbe436c038dcb0e071a6",
+      "size": 5434,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (15, 6), B (16, 6), C (15, 7), O (0, 0), A′ (30, 12), B′ (32, 12), C′ (30, 14)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E03-3",
+      "file_id": "pkg_rot_be24c6b32f535fcd4f04870b2014c4ca1db6d936e8dca6e765174ce717c5b9d8",
+      "path": "content/original/0862/rotation-svg/be24c6b32f535fcd4f04870b2014c4ca1db6d936e8dca6e765174ce717c5b9d8.svg",
+      "sha256": "be24c6b32f535fcd4f04870b2014c4ca1db6d936e8dca6e765174ce717c5b9d8",
+      "size": 5659,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (16, 6), B (17, 6), C (16, 7), O (0, 0)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E03-3",
+      "file_id": "pkg_rot_80e740bc54c97aaf6767b7b488b63422f129c983af8a7e379928e52569f18a19",
+      "path": "content/original/0862/rotation-svg/80e740bc54c97aaf6767b7b488b63422f129c983af8a7e379928e52569f18a19.svg",
+      "sha256": "80e740bc54c97aaf6767b7b488b63422f129c983af8a7e379928e52569f18a19",
+      "size": 5989,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (16, 6), B (17, 6), C (16, 7), O (0, 0), A′ (48, 18), B′ (51, 18), C′ (48, 21)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E04-0",
+      "file_id": "pkg_rot_f6a0f19a998f981e998d3872ce9beacaf63a8a7d71fad5e2a8a357aacff238c8",
+      "path": "content/original/0862/rotation-svg/f6a0f19a998f981e998d3872ce9beacaf63a8a7d71fad5e2a8a357aacff238c8.svg",
+      "sha256": "f6a0f19a998f981e998d3872ce9beacaf63a8a7d71fad5e2a8a357aacff238c8",
+      "size": 4519,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (19, 5), B (21, 5), C (19, 8). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E04-0",
+      "file_id": "pkg_rot_98bfc5a797fd0b02f602e2c1e49db9384c17efc931ba2bece7f95c68d66b7aa2",
+      "path": "content/original/0862/rotation-svg/98bfc5a797fd0b02f602e2c1e49db9384c17efc931ba2bece7f95c68d66b7aa2.svg",
+      "sha256": "98bfc5a797fd0b02f602e2c1e49db9384c17efc931ba2bece7f95c68d66b7aa2",
+      "size": 5217,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (19, 5), B (21, 5), C (19, 8), A′ (19, -5), B′ (21, -5), C′ (19, -8). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E04-1",
+      "file_id": "pkg_rot_0abe20c8effcc58c7c63ac99169f4894e381b04c1708c3ecd91445c81d684c9a",
+      "path": "content/original/0862/rotation-svg/0abe20c8effcc58c7c63ac99169f4894e381b04c1708c3ecd91445c81d684c9a.svg",
+      "sha256": "0abe20c8effcc58c7c63ac99169f4894e381b04c1708c3ecd91445c81d684c9a",
+      "size": 4511,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (20, 5), B (22, 5), C (20, 8). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E04-1",
+      "file_id": "pkg_rot_e0f5d44995e4073a2ac583d8b21b9db38decd9de8305a9ada95b9deda904894d",
+      "path": "content/original/0862/rotation-svg/e0f5d44995e4073a2ac583d8b21b9db38decd9de8305a9ada95b9deda904894d.svg",
+      "sha256": "e0f5d44995e4073a2ac583d8b21b9db38decd9de8305a9ada95b9deda904894d",
+      "size": 5188,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (20, 5), B (22, 5), C (20, 8), A′ (-20, 5), B′ (-22, 5), C′ (-20, 8). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E04-2",
+      "file_id": "pkg_rot_8aba22a32a19b5d6cc7789d58e78baecd356a8957ce053a447ce5d9c4988f9ae",
+      "path": "content/original/0862/rotation-svg/8aba22a32a19b5d6cc7789d58e78baecd356a8957ce053a447ce5d9c4988f9ae.svg",
+      "sha256": "8aba22a32a19b5d6cc7789d58e78baecd356a8957ce053a447ce5d9c4988f9ae",
+      "size": 4519,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (21, 5), B (23, 5), C (21, 8). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E04-2",
+      "file_id": "pkg_rot_7190a8e54d308a668c0f67ef2bc49607aae0588be10e24041600378006d56fc4",
+      "path": "content/original/0862/rotation-svg/7190a8e54d308a668c0f67ef2bc49607aae0588be10e24041600378006d56fc4.svg",
+      "sha256": "7190a8e54d308a668c0f67ef2bc49607aae0588be10e24041600378006d56fc4",
+      "size": 5217,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (21, 5), B (23, 5), C (21, 8), A′ (21, -5), B′ (23, -5), C′ (21, -8). Mirror line is the x-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E04-3",
+      "file_id": "pkg_rot_3823d73dc53450ce91eed8e6b8f832a77adfca2fc2799b89bfb5c77095e49f12",
+      "path": "content/original/0862/rotation-svg/3823d73dc53450ce91eed8e6b8f832a77adfca2fc2799b89bfb5c77095e49f12.svg",
+      "sha256": "3823d73dc53450ce91eed8e6b8f832a77adfca2fc2799b89bfb5c77095e49f12",
+      "size": 4519,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (22, 5), B (24, 5), C (22, 8). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E04-3",
+      "file_id": "pkg_rot_0120cb17b8ea29fe8e5cfe72a686921277de437ac5e3b28ec66f37b07673bd04",
+      "path": "content/original/0862/rotation-svg/0120cb17b8ea29fe8e5cfe72a686921277de437ac5e3b28ec66f37b07673bd04.svg",
+      "sha256": "0120cb17b8ea29fe8e5cfe72a686921277de437ac5e3b28ec66f37b07673bd04",
+      "size": 5208,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (22, 5), B (24, 5), C (22, 8), A′ (-22, 5), B′ (-24, 5), C′ (-22, 8). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E05-0",
+      "file_id": "pkg_rot_a410d75a322896a3d18365d1304087de7457774ce3132278b6031cae8a7760d7",
+      "path": "content/original/0862/rotation-svg/a410d75a322896a3d18365d1304087de7457774ce3132278b6031cae8a7760d7.svg",
+      "sha256": "a410d75a322896a3d18365d1304087de7457774ce3132278b6031cae8a7760d7",
+      "size": 4702,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (22, 5), B (23, 5), C (22, 6), O (0, -2)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E05-0",
+      "file_id": "pkg_rot_fd8d9afdcc12bc14818f9fab6e916075d829189e5abd74f2702b9dc0aa6bc29a",
+      "path": "content/original/0862/rotation-svg/fd8d9afdcc12bc14818f9fab6e916075d829189e5abd74f2702b9dc0aa6bc29a.svg",
+      "sha256": "fd8d9afdcc12bc14818f9fab6e916075d829189e5abd74f2702b9dc0aa6bc29a",
+      "size": 5391,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (22, 5), B (23, 5), C (22, 6), O (0, -2), A′ (-7, 20), B′ (-7, 21), C′ (-8, 20)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E05-1",
+      "file_id": "pkg_rot_5afc9b790391c38f220b6f83735cd93245e6358e174c99b207a5e919487a1688",
+      "path": "content/original/0862/rotation-svg/5afc9b790391c38f220b6f83735cd93245e6358e174c99b207a5e919487a1688.svg",
+      "sha256": "5afc9b790391c38f220b6f83735cd93245e6358e174c99b207a5e919487a1688",
+      "size": 5396,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (24, 6), B (25, 6), C (24, 7), O (1, -1)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E05-1",
+      "file_id": "pkg_rot_6df152254a659cea2b7c1d063973915e4a2cd7ac8476e6e27399235b2b47412b",
+      "path": "content/original/0862/rotation-svg/6df152254a659cea2b7c1d063973915e4a2cd7ac8476e6e27399235b2b47412b.svg",
+      "sha256": "6df152254a659cea2b7c1d063973915e4a2cd7ac8476e6e27399235b2b47412b",
+      "size": 6076,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (24, 6), B (25, 6), C (24, 7), O (1, -1), A′ (-22, -8), B′ (-23, -8), C′ (-22, -9)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E05-2",
+      "file_id": "pkg_rot_42d8a29c68094db74b1a33d00f7e1f0b64011ab8b0835aa9dfb77bb90ca65e17",
+      "path": "content/original/0862/rotation-svg/42d8a29c68094db74b1a33d00f7e1f0b64011ab8b0835aa9dfb77bb90ca65e17.svg",
+      "sha256": "42d8a29c68094db74b1a33d00f7e1f0b64011ab8b0835aa9dfb77bb90ca65e17",
+      "size": 5392,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (26, 6), B (27, 6), C (26, 7), O (2, -1)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E05-2",
+      "file_id": "pkg_rot_367358c5a0f28a158fb58f883f2086c02d00933b51e82db81b76057c587eb4e1",
+      "path": "content/original/0862/rotation-svg/367358c5a0f28a158fb58f883f2086c02d00933b51e82db81b76057c587eb4e1.svg",
+      "sha256": "367358c5a0f28a158fb58f883f2086c02d00933b51e82db81b76057c587eb4e1",
+      "size": 6091,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (26, 6), B (27, 6), C (26, 7), O (2, -1), A′ (9, -25), B′ (9, -26), C′ (10, -25)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E05-3",
+      "file_id": "pkg_rot_f20aa4586e6eccfc7443b58acfeeb0b34f7b21ab05aa59c5ce4b2af31d19540e",
+      "path": "content/original/0862/rotation-svg/f20aa4586e6eccfc7443b58acfeeb0b34f7b21ab05aa59c5ce4b2af31d19540e.svg",
+      "sha256": "f20aa4586e6eccfc7443b58acfeeb0b34f7b21ab05aa59c5ce4b2af31d19540e",
+      "size": 4719,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (23, 6), B (24, 6), C (23, 7), O (-2, -1)."
+    },
+    {
+      "question_uid": "lower-0862-s7-transformations-E05-3",
+      "file_id": "pkg_rot_4c54015e34662b237fdf4219bf6a924f54dbaf2598a53f5f47d7c185bf5d414b",
+      "path": "content/original/0862/rotation-svg/4c54015e34662b237fdf4219bf6a924f54dbaf2598a53f5f47d7c185bf5d414b.svg",
+      "sha256": "4c54015e34662b237fdf4219bf6a924f54dbaf2598a53f5f47d7c185bf5d414b",
+      "size": 6085,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (23, 6), B (24, 6), C (23, 7), O (-2, -1), A′ (-27, -8), B′ (-28, -8), C′ (-27, -9)."
+    },
+    {
+      "question_uid": "s7-stencil-corner-0",
+      "file_id": "pkg_rot_203d9e44d3e93b9ea4452e12b6a5239a61cf2463a7f0985ace7a2e3e446ef279",
+      "path": "content/original/0862/rotation-svg/203d9e44d3e93b9ea4452e12b6a5239a61cf2463a7f0985ace7a2e3e446ef279.svg",
+      "sha256": "203d9e44d3e93b9ea4452e12b6a5239a61cf2463a7f0985ace7a2e3e446ef279",
+      "size": 4840,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (-4, 2). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "s7-stencil-corner-0",
+      "file_id": "pkg_rot_c404b7793283e1cd6adc60bb61d60d16b90e3f442bd6ea1b38c2b7fcb33263bc",
+      "path": "content/original/0862/rotation-svg/c404b7793283e1cd6adc60bb61d60d16b90e3f442bd6ea1b38c2b7fcb33263bc.svg",
+      "sha256": "c404b7793283e1cd6adc60bb61d60d16b90e3f442bd6ea1b38c2b7fcb33263bc",
+      "size": 5203,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (-4, 2), A₁ (-1, 0), A′ (1, 0). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "s7-stencil-corner-1",
+      "file_id": "pkg_rot_3fbc1d871ffc778af71d93984721784d4d5f8d466c9a77351fe0471b6c3bb1fb",
+      "path": "content/original/0862/rotation-svg/3fbc1d871ffc778af71d93984721784d4d5f8d466c9a77351fe0471b6c3bb1fb.svg",
+      "sha256": "3fbc1d871ffc778af71d93984721784d4d5f8d466c9a77351fe0471b6c3bb1fb",
+      "size": 4849,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (3, -1). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "s7-stencil-corner-1",
+      "file_id": "pkg_rot_3fe35a007195fb510757cf0cd7b9c5fb489b0a9adb7365873a491250beac3316",
+      "path": "content/original/0862/rotation-svg/3fe35a007195fb510757cf0cd7b9c5fb489b0a9adb7365873a491250beac3316.svg",
+      "sha256": "3fe35a007195fb510757cf0cd7b9c5fb489b0a9adb7365873a491250beac3316",
+      "size": 5204,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (3, -1), A₁ (-2, 2), A′ (2, 2). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "s7-stencil-corner-2",
+      "file_id": "pkg_rot_90e3045973b548bcaf0222f958e3d7047464c5a23a642e8efec79209b2be5c2e",
+      "path": "content/original/0862/rotation-svg/90e3045973b548bcaf0222f958e3d7047464c5a23a642e8efec79209b2be5c2e.svg",
+      "sha256": "90e3045973b548bcaf0222f958e3d7047464c5a23a642e8efec79209b2be5c2e",
+      "size": 4841,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (-5, 4). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "s7-stencil-corner-2",
+      "file_id": "pkg_rot_5a5c148c22654f3f075c67d8e21e18affa9d4dc784e1e33efd6fdd848bed6a65",
+      "path": "content/original/0862/rotation-svg/5a5c148c22654f3f075c67d8e21e18affa9d4dc784e1e33efd6fdd848bed6a65.svg",
+      "sha256": "5a5c148c22654f3f075c67d8e21e18affa9d4dc784e1e33efd6fdd848bed6a65",
+      "size": 4657,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (-5, 4), A₁ (-1, 6), A′ (1, 6). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "s7-stencil-corner-3",
+      "file_id": "pkg_rot_7698173b62e573ef21189c90cca974079586cf2e444605238007c97dffa2b446",
+      "path": "content/original/0862/rotation-svg/7698173b62e573ef21189c90cca974079586cf2e444605238007c97dffa2b446.svg",
+      "sha256": "7698173b62e573ef21189c90cca974079586cf2e444605238007c97dffa2b446",
+      "size": 4845,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (2, -3). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "s7-stencil-corner-3",
+      "file_id": "pkg_rot_b4fb5b3a2c126884bfa61f7276feed298db402af7b7e2d27fcae01f90a24335d",
+      "path": "content/original/0862/rotation-svg/b4fb5b3a2c126884bfa61f7276feed298db402af7b7e2d27fcae01f90a24335d.svg",
+      "sha256": "b4fb5b3a2c126884bfa61f7276feed298db402af7b7e2d27fcae01f90a24335d",
+      "size": 5218,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (2, -3), A₁ (-1, -5), A′ (1, -5). Mirror line is the y-axis."
+    },
+    {
+      "question_uid": "s7-rotation-quarter-turn",
+      "file_id": "pkg_rot_a72baf47c9ed12e8b3fef13bb465cce105db6ede6f05a33ab1c6331798294140",
+      "path": "content/original/0862/rotation-svg/a72baf47c9ed12e8b3fef13bb465cce105db6ede6f05a33ab1c6331798294140.svg",
+      "sha256": "a72baf47c9ed12e8b3fef13bb465cce105db6ede6f05a33ab1c6331798294140",
+      "size": 4907,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (3, 4), O (1, -1)."
+    },
+    {
+      "question_uid": "s7-rotation-quarter-turn",
+      "file_id": "pkg_rot_e4f0d9ee736ad023af1ac246bb73db43c999fe900ebf8660e1f3152d3c29c284",
+      "path": "content/original/0862/rotation-svg/e4f0d9ee736ad023af1ac246bb73db43c999fe900ebf8660e1f3152d3c29c284.svg",
+      "sha256": "e4f0d9ee736ad023af1ac246bb73db43c999fe900ebf8660e1f3152d3c29c284",
+      "size": 5088,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (3, 4), O (1, -1), A′ (-4, 1)."
+    },
+    {
+      "question_uid": "s7-rotation-half-turn-centre",
+      "file_id": "pkg_rot_e7f1a72b0ec8b74e80341e99864ed70babf529abe8ef1bc285aba3fee896395e",
+      "path": "content/original/0862/rotation-svg/e7f1a72b0ec8b74e80341e99864ed70babf529abe8ef1bc285aba3fee896395e.svg",
+      "sha256": "e7f1a72b0ec8b74e80341e99864ed70babf529abe8ef1bc285aba3fee896395e",
+      "size": 4900,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (-2, 3), A′ (2, 1)."
+    },
+    {
+      "question_uid": "s7-rotation-half-turn-centre",
+      "file_id": "pkg_rot_c3f8bd3ddd1536859a7d0540b0ac413356fe1f71be29ac63dbd48791890d31bc",
+      "path": "content/original/0862/rotation-svg/c3f8bd3ddd1536859a7d0540b0ac413356fe1f71be29ac63dbd48791890d31bc.svg",
+      "sha256": "c3f8bd3ddd1536859a7d0540b0ac413356fe1f71be29ac63dbd48791890d31bc",
+      "size": 5082,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (-2, 3), A′ (2, 1), O (0, 2)."
+    },
+    {
+      "question_uid": "s7-rotation-repair",
+      "file_id": "pkg_rot_7beb772e49850adfc418dcda73980ab94fb9f4b86b4d27820e48047a93e888e3",
+      "path": "content/original/0862/rotation-svg/7beb772e49850adfc418dcda73980ab94fb9f4b86b4d27820e48047a93e888e3.svg",
+      "sha256": "7beb772e49850adfc418dcda73980ab94fb9f4b86b4d27820e48047a93e888e3",
+      "size": 5075,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (2, 2), O (-1, 1), S (-2, 4)."
+    },
+    {
+      "question_uid": "s7-rotation-repair",
+      "file_id": "pkg_rot_124a6aa8990895936434496c7f5d30d95bfbc4672714e91479698cc0ab58915d",
+      "path": "content/original/0862/rotation-svg/124a6aa8990895936434496c7f5d30d95bfbc4672714e91479698cc0ab58915d.svg",
+      "sha256": "124a6aa8990895936434496c7f5d30d95bfbc4672714e91479698cc0ab58915d",
+      "size": 5253,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (2, 2), O (-1, 1), S (-2, 4), A′ (0, -2)."
+    },
+    {
+      "question_uid": "s7-rotation-whole-triangle",
+      "file_id": "pkg_rot_f0318001f9f24f79107fa64bffe563a9adad7d07ebce6646653620d520db234a",
+      "path": "content/original/0862/rotation-svg/f0318001f9f24f79107fa64bffe563a9adad7d07ebce6646653620d520db234a.svg",
+      "sha256": "f0318001f9f24f79107fa64bffe563a9adad7d07ebce6646653620d520db234a",
+      "size": 5376,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (1, 1), B (4, 1), C (2, 3), O (0, 0)."
+    },
+    {
+      "question_uid": "s7-rotation-whole-triangle",
+      "file_id": "pkg_rot_a327d9bbee53d82089dc3bcd78ab944b2ff55746781b1e32f930acafd0198f2d",
+      "path": "content/original/0862/rotation-svg/a327d9bbee53d82089dc3bcd78ab944b2ff55746781b1e32f930acafd0198f2d.svg",
+      "sha256": "a327d9bbee53d82089dc3bcd78ab944b2ff55746781b1e32f930acafd0198f2d",
+      "size": 6068,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (1, 1), B (4, 1), C (2, 3), O (0, 0), A′ (-1, 1), B′ (-1, 4), C′ (-3, 2)."
+    },
+    {
+      "question_uid": "s7-rotation-read-turn",
+      "file_id": "pkg_rot_9edc7eb126ea20c589d8db898870c19c649ec1e6e32da61d54fbf0ea01f86408",
+      "path": "content/original/0862/rotation-svg/9edc7eb126ea20c589d8db898870c19c649ec1e6e32da61d54fbf0ea01f86408.svg",
+      "sha256": "9edc7eb126ea20c589d8db898870c19c649ec1e6e32da61d54fbf0ea01f86408",
+      "size": 5090,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (3, 2), A′ (2, -1), O (1, 1)."
+    },
+    {
+      "question_uid": "s7-rotation-find-impostor",
+      "file_id": "pkg_rot_27ba014b714dd9887970052e0c074f3715f926a9b24be237e78679190af1d372",
+      "path": "content/original/0862/rotation-svg/27ba014b714dd9887970052e0c074f3715f926a9b24be237e78679190af1d372.svg",
+      "sha256": "27ba014b714dd9887970052e0c074f3715f926a9b24be237e78679190af1d372",
+      "size": 5887,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (1, 1), B (4, 1), C (2, 3), A′ (-1, 1), B′ (-4, 1), C′ (-2, 3)."
+    },
+    {
+      "question_uid": "s7-rotation-paper-0",
+      "file_id": "pkg_rot_91e94654f56b85f2a1e2c4892023e426920421de3fa7d5e6ce06b15375257c19",
+      "path": "content/original/0862/rotation-svg/91e94654f56b85f2a1e2c4892023e426920421de3fa7d5e6ce06b15375257c19.svg",
+      "sha256": "91e94654f56b85f2a1e2c4892023e426920421de3fa7d5e6ce06b15375257c19",
+      "size": 5367,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (-3, 0), B (-1, 0), C (-2, 2), O (0, 0)."
+    },
+    {
+      "question_uid": "s7-rotation-paper-0",
+      "file_id": "pkg_rot_4cf71aea49faab2a33023ce56dd580291befbf8de9b0df5244a1f647b54e2133",
+      "path": "content/original/0862/rotation-svg/4cf71aea49faab2a33023ce56dd580291befbf8de9b0df5244a1f647b54e2133.svg",
+      "sha256": "4cf71aea49faab2a33023ce56dd580291befbf8de9b0df5244a1f647b54e2133",
+      "size": 6048,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (-3, 0), B (-1, 0), C (-2, 2), O (0, 0), A′ (3, 0), B′ (1, 0), C′ (2, -2)."
+    },
+    {
+      "question_uid": "s7-rotation-paper-1",
+      "file_id": "pkg_rot_91a1d05c7ca9e9b4462eaea92f17229712b36646a363b318b10edc11b0a77e82",
+      "path": "content/original/0862/rotation-svg/91a1d05c7ca9e9b4462eaea92f17229712b36646a363b318b10edc11b0a77e82.svg",
+      "sha256": "91a1d05c7ca9e9b4462eaea92f17229712b36646a363b318b10edc11b0a77e82",
+      "size": 5374,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (2, 1), B (4, 1), C (4, 3), O (1, 0)."
+    },
+    {
+      "question_uid": "s7-rotation-paper-1",
+      "file_id": "pkg_rot_a82355f9ccd0bc96ac02c91e35b2af8d3e808351692bdb32fae9bb15a33d0036",
+      "path": "content/original/0862/rotation-svg/a82355f9ccd0bc96ac02c91e35b2af8d3e808351692bdb32fae9bb15a33d0036.svg",
+      "sha256": "a82355f9ccd0bc96ac02c91e35b2af8d3e808351692bdb32fae9bb15a33d0036",
+      "size": 6065,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (2, 1), B (4, 1), C (4, 3), O (1, 0), A′ (0, -1), B′ (-2, -1), C′ (-2, -3)."
+    },
+    {
+      "question_uid": "s7-rotation-paper-2",
+      "file_id": "pkg_rot_1bd313acbe1c12b18f13a5c67d8e22ceed67bce50973bbf60d7f2aec6e663063",
+      "path": "content/original/0862/rotation-svg/1bd313acbe1c12b18f13a5c67d8e22ceed67bce50973bbf60d7f2aec6e663063.svg",
+      "sha256": "1bd313acbe1c12b18f13a5c67d8e22ceed67bce50973bbf60d7f2aec6e663063",
+      "size": 5374,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (-3, 2), B (-1, 2), C (-1, 4), O (0, 1)."
+    },
+    {
+      "question_uid": "s7-rotation-paper-2",
+      "file_id": "pkg_rot_1ad28fb09f366f462efb64d7528f84705dabd1d25e1a2e120f6ec7b5b9833cb3",
+      "path": "content/original/0862/rotation-svg/1ad28fb09f366f462efb64d7528f84705dabd1d25e1a2e120f6ec7b5b9833cb3.svg",
+      "sha256": "1ad28fb09f366f462efb64d7528f84705dabd1d25e1a2e120f6ec7b5b9833cb3",
+      "size": 6061,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (-3, 2), B (-1, 2), C (-1, 4), O (0, 1), A′ (3, 0), B′ (1, 0), C′ (1, -2)."
+    },
+    {
+      "question_uid": "s7-rotation-paper-3",
+      "file_id": "pkg_rot_c5d80c87e408fdfc0cea508c4817c6a0d4f2222329fb074711f5e8f59fa74251",
+      "path": "content/original/0862/rotation-svg/c5d80c87e408fdfc0cea508c4817c6a0d4f2222329fb074711f5e8f59fa74251.svg",
+      "sha256": "c5d80c87e408fdfc0cea508c4817c6a0d4f2222329fb074711f5e8f59fa74251",
+      "size": 5378,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "STATEMENT",
+      "caption": "A (0, -1), B (2, -1), C (2, -3), O (-1, 0)."
+    },
+    {
+      "question_uid": "s7-rotation-paper-3",
+      "file_id": "pkg_rot_55a987d4c5900630eeee843dd9141e1bd8a72a143da46d4a7d9aa9360c6b6054",
+      "path": "content/original/0862/rotation-svg/55a987d4c5900630eeee843dd9141e1bd8a72a143da46d4a7d9aa9360c6b6054.svg",
+      "sha256": "55a987d4c5900630eeee843dd9141e1bd8a72a143da46d4a7d9aa9360c6b6054",
+      "size": 6063,
+      "width": 400,
+      "height": 400,
+      "mime": "image/svg+xml",
+      "role": "SOLUTION",
+      "caption": "A (0, -1), B (2, -1), C (2, -3), O (-1, 0), A′ (-2, 1), B′ (-4, 1), C′ (-4, 3)."
+    }
+  ],
+  "diagrams": {
+    "lower-0862-s7-transformations-P01-0": {
+      "extent": 25,
+      "step": 5,
+      "file": "pkg_rot_669ade09806769fc1365d7b138bb8db5a1a22010c5494a8aaed99c36e4d5e88b",
+      "description": "A (22, 18). Mirror line is the y-axis.",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P01-1": {
+      "extent": 35,
+      "step": 5,
+      "file": "pkg_rot_4d22a0387503ee2f7dcc15095651f50804a10a89a08109c8f8fcba9877d38f4d",
+      "description": "A (33, 18). Mirror line is the x-axis.",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P02-0": {
+      "extent": 30,
+      "step": 5,
+      "file": "pkg_rot_67c279b1fb2c15d286231336c649eacd374f780821651772908a06e7c0a33176",
+      "description": "A (26, 4), O (0, 2).",
+      "controls": [
+        "A′"
+      ],
+      "rotation": {
+        "angle": 180,
+        "centre": [
+          0,
+          2
+        ],
+        "source": [
+          26,
+          4
+        ]
+      }
+    },
+    "lower-0862-s7-transformations-P02-1": {
+      "extent": 14,
+      "step": 2,
+      "file": "pkg_rot_3aa4870aad6b06ef6721599614aa836039d7a5160c15d4e97df3c588e1f6681f",
+      "description": "A (11, 2), B (12, 2), C (11, 3), O (1, 0).",
+      "controls": [
+        "A′"
+      ],
+      "rotation": {
+        "angle": 90,
+        "centre": [
+          1,
+          0
+        ],
+        "source": [
+          11,
+          2
+        ]
+      }
+    },
+    "lower-0862-s7-transformations-P03-0": {
+      "extent": 20,
+      "step": 5,
+      "file": "pkg_rot_03d1db4acdf426dc894ae0167b42ccc9f12831c08763e94a78a1f1e226a219b8",
+      "description": "A (18, 3), O (0, 0).",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P03-1": {
+      "extent": 30,
+      "step": 5,
+      "file": "pkg_rot_ea9b037bbae19fc0276a160742bffb5880a88421cbdf5e39ee69a4805af8a266",
+      "description": "A (29, 3), O (0, 0).",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P04-0": {
+      "extent": 6,
+      "step": 1,
+      "file": "pkg_rot_4c7ad24ef77a2d178fd57cf38f125051f32abeb669aab4373e0552bd58874efe",
+      "description": "A (5, 4). Mirror line is the x-axis.",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P04-1": {
+      "extent": 18,
+      "step": 2,
+      "file": "pkg_rot_9b6c1338b313c7427ba28308a2c67f260faa88e7ebadf38d7b4ea5410e729a55",
+      "description": "A (16, 5). Mirror line is the y-axis.",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P05-0": {
+      "extent": 6,
+      "step": 1,
+      "file": "pkg_rot_126201102caaf1d2f616b8db25413da43eeb66079514b2a576ee0e111ff6ed04",
+      "description": "A (3, 4), B (4, 4), C (3, 5), O (1, -1).",
+      "controls": [
+        "A′"
+      ],
+      "rotation": {
+        "angle": 90,
+        "centre": [
+          1,
+          -1
+        ],
+        "source": [
+          3,
+          4
+        ]
+      }
+    },
+    "lower-0862-s7-transformations-P05-1": {
+      "extent": 16,
+      "step": 2,
+      "file": "pkg_rot_5581ba98540cf59c076f421caec108d051c2ccf559791980a41eabb87e80b33d",
+      "description": "A (15, 8), O (2, 2).",
+      "controls": [
+        "A′"
+      ],
+      "rotation": {
+        "angle": 180,
+        "centre": [
+          2,
+          2
+        ],
+        "source": [
+          15,
+          8
+        ]
+      }
+    },
+    "lower-0862-s7-transformations-P06-0": {
+      "extent": 8,
+      "step": 1,
+      "file": "pkg_rot_6b11badabcec33a6110e7a17004afb80d3231633617a086cb757c9b06b8fcdc2",
+      "description": "A (5, 7), O (0, 0).",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P06-1": {
+      "extent": 18,
+      "step": 2,
+      "file": "pkg_rot_70761c1c51b21f42849adf08147de00d1bbc5e7ada9d5c5cfddfb34c8372aae4",
+      "description": "A (16, 7), O (0, 0).",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P07-0": {
+      "extent": 25,
+      "step": 5,
+      "file": "pkg_rot_a94558392ddfa6d16e66e989774482619dc4c6ce862b24796eb5881d3b03f96f",
+      "description": "A (20, 8). Mirror line is the y-axis.",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P07-1": {
+      "extent": 35,
+      "step": 5,
+      "file": "pkg_rot_10960a91315ac2a8b1c038232d83c0265e686fab9f46f2923229fdeec46213dd",
+      "description": "A (31, 8). Mirror line is the x-axis.",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P08-0": {
+      "extent": 12,
+      "step": 2,
+      "file": "pkg_rot_32ed573448dfc8e74eae696f2cd3a5e4372165716526d52d9d44eecb3d7450ed",
+      "description": "A (7, 10), O (2, 1).",
+      "controls": [
+        "A′"
+      ],
+      "rotation": {
+        "angle": 180,
+        "centre": [
+          2,
+          1
+        ],
+        "source": [
+          7,
+          10
+        ]
+      }
+    },
+    "lower-0862-s7-transformations-P08-1": {
+      "extent": 16,
+      "step": 2,
+      "file": "pkg_rot_bcc27ef0a9a57fe9b675d742f2fae5feed06f5689b2898dd1f4e9b0de71a61f0",
+      "description": "A (14, 8), B (15, 8), C (14, 9), O (-2, -1).",
+      "controls": [
+        "A′"
+      ],
+      "rotation": {
+        "angle": -90,
+        "centre": [
+          -2,
+          -1
+        ],
+        "source": [
+          14,
+          8
+        ]
+      }
+    },
+    "lower-0862-s7-transformations-P09-0": {
+      "extent": 25,
+      "step": 5,
+      "file": "pkg_rot_efc6fa963becf4db656f7977bc36cd580ae8c90816af41c2cbb29d755b054f3e",
+      "description": "A (23, 10), O (0, 0).",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P09-1": {
+      "extent": 12,
+      "step": 2,
+      "file": "pkg_rot_9fb2096b9deea5bd2bd53adba0c281906e8992d46c95c5e4306bbf326f26926d",
+      "description": "A (3, 11), O (0, 0).",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P10-0": {
+      "extent": 12,
+      "step": 2,
+      "file": "pkg_rot_f729a5e7c9ccdb8fb4a416aa81ea82e4298bdcd409a288d649a69823b7db8bda",
+      "description": "A (3, 11). Mirror line is the x-axis.",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P10-1": {
+      "extent": 16,
+      "step": 2,
+      "file": "pkg_rot_6416604e46113686c9b861b09338ee8760024620402d84dfcefe47a6ee754f41",
+      "description": "A (14, 12). Mirror line is the y-axis.",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P11-0": {
+      "extent": 14,
+      "step": 2,
+      "file": "pkg_rot_6414af1a3060943235c666272242abf9cec0fcb39e611d544aea5085a365a763",
+      "description": "A (6, 11), B (7, 11), C (6, 12), O (-2, -2).",
+      "controls": [
+        "A′"
+      ],
+      "rotation": {
+        "angle": -90,
+        "centre": [
+          -2,
+          -2
+        ],
+        "source": [
+          6,
+          11
+        ]
+      }
+    },
+    "lower-0862-s7-transformations-P11-1": {
+      "extent": 20,
+      "step": 5,
+      "file": "pkg_rot_fe5d4f289fba6e51b74f3ff9f1ff7e1ee2d902be45bb0c99c0c65c9f7e2bccc2",
+      "description": "A (18, 14), O (-1, 1).",
+      "controls": [
+        "A′"
+      ],
+      "rotation": {
+        "angle": 180,
+        "centre": [
+          -1,
+          1
+        ],
+        "source": [
+          18,
+          14
+        ]
+      }
+    },
+    "lower-0862-s7-transformations-P12-0": {
+      "extent": 16,
+      "step": 2,
+      "file": "pkg_rot_e1feb289a9196bc11bc034cc247e6107f96a68f46d2b52e9365086f32dfc7312",
+      "description": "A (10, 14), O (0, 0).",
+      "controls": [
+        "A′"
+      ]
+    },
+    "lower-0862-s7-transformations-P12-1": {
+      "extent": 25,
+      "step": 5,
+      "file": "pkg_rot_de07a4f67f43d901fcfe9b48000db774c12a14770e23905263f367f5a0ebcce7",
+      "description": "A (21, 14), O (0, 0).",
+      "controls": [
+        "A′"
+      ]
+    },
+    "s7-rotation-quarter-turn": {
+      "extent": 6,
+      "step": 1,
+      "file": "pkg_rot_a72baf47c9ed12e8b3fef13bb465cce105db6ede6f05a33ab1c6331798294140",
+      "description": "A (3, 4), O (1, -1).",
+      "controls": [
+        "A′"
+      ],
+      "rotation": {
+        "angle": 90,
+        "centre": [
+          1,
+          -1
+        ],
+        "source": [
+          3,
+          4
+        ]
+      }
+    },
+    "s7-rotation-half-turn-centre": {
+      "extent": 6,
+      "step": 1,
+      "file": "pkg_rot_e7f1a72b0ec8b74e80341e99864ed70babf529abe8ef1bc285aba3fee896395e",
+      "description": "A (-2, 3), A′ (2, 1).",
+      "controls": [
+        "O"
+      ]
+    },
+    "s7-rotation-repair": {
+      "extent": 6,
+      "step": 1,
+      "file": "pkg_rot_7beb772e49850adfc418dcda73980ab94fb9f4b86b4d27820e48047a93e888e3",
+      "description": "A (2, 2), O (-1, 1), S (-2, 4).",
+      "controls": [
+        "A′"
+      ],
+      "rotation": {
+        "angle": -90,
+        "centre": [
+          -1,
+          1
+        ],
+        "source": [
+          2,
+          2
+        ]
+      }
+    },
+    "s7-rotation-whole-triangle": {
+      "extent": 6,
+      "step": 1,
+      "file": "pkg_rot_f0318001f9f24f79107fa64bffe563a9adad7d07ebce6646653620d520db234a",
+      "description": "A (1, 1), B (4, 1), C (2, 3), O (0, 0).",
+      "controls": [
+        "A′",
+        "B′",
+        "C′"
+      ]
+    }
+  }
+}

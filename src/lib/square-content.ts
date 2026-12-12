@@ -5,6 +5,7 @@ import { splitIndependentMatrixDisplays } from "./matrix-display";
 // Server-only content. Do not import this module into a client component.
 import extension from "../../content/original/quadratics-extension-20261105-v1.json";
 import lowerSecondaryDiagrams from "../../content/original/0862/practice-diagrams.json";
+import stage7Rotation from "../../content/original/0862/stage-7-rotation-visuals.json";
 import additionalMathsDiagrams from "../../content/original/0606/practice-diagrams.json";
 import circularMeasurePracticeDiagrams from "../../content/original/0606/circular-measure-practice-diagrams.json";
 import vectorPracticeDiagrams from "../../content/original/0606/vectors-practice-diagrams.json";
@@ -80,6 +81,12 @@ const examples = [
   { title: "4 · Count intersections within the domain", question: String.raw`<p>For \(f(x)=(x-2)^2+1\), \(0\le x\le5\), find all levels \(t\) giving two distinct solutions of \(f(x)=t\).</p>`, solution: String.raw`<p>The vertex level is \(1\); it gives only one solution. The left branch reaches \(f(0)=5\), and the right branch reaches \(f(5)=10\). Both branches meet the level precisely when \(1<t\le5\). At \(t=5\), the roots \(0\) and \(4\) both belong to the domain.</p>` },
 ];
 const lowerSecondaryFigures: Record<string, { src: string; alt: string; width: number; height: number }> = lowerSecondaryDiagrams;
+const rotationGrids: Record<string, Omit<NonNullable<SquareQuestion["rotationGrid"]>,"prompt" | "hintLine"> & {
+  rotation?: { angle: number; centre: number[]; source: number[] };
+}> = stage7Rotation.diagrams;
+const rotationOrder = new Map(stage7Rotation.starters.map((id,index) => [id,index]));
+const hasRotationVisuals = (topic: QuadraticTopic) => topic.lessonId === "lower-0862-s7-transformations"
+  && (topic.version === "1.1.1" || topic.version === stage7Rotation.version);
 type PracticeFigures = {
   prompt?: string;
   solution?: string;
@@ -144,6 +151,7 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
   const legacyPapers = paper ? restrictedPaperPractice(topic)?.papers : undefined;
   const source = questionsForTopic(topic.key, topic.version).filter(q =>
     (!visible || visible.has(q.id)) && allowed(q.paperNumbers ?? legacyPapers));
+  if (hasRotationVisuals(topic)) source.sort((a,b)=>(rotationOrder.get(a.id)??Infinity)-(rotationOrder.get(b.id)??Infinity));
   const pilot = !!defer && usesExamQuestionViewer(topic);
   const requested = pilot ? source.find(q => q.id === defer.item) : undefined;
   const initial = requested ?? source.find(q => q.collection === "diagnostic") ?? source.find(q => q.collection === "short") ?? source[0];
@@ -172,6 +180,12 @@ function renderSquareQuestion(q: SourceQuestion, topic: QuadraticTopic): SquareQ
     label: part.label.replace(/^\((.+)\)$/, "$1"), marks: part.marking_criteria.reduce((sum, criterion) => sum + criterion.marks, 0),
   }));
   if (partMarks?.length) question.partMarks = partMarks;
+  const grid = hasRotationVisuals(topic) ? rotationGrids[q.id] : undefined;
+  if (grid) question.rotationGrid = {
+    extent:grid.extent, step:grid.step, file:grid.file, description:grid.description, controls:grid.controls,
+    prompt:renderContent(q.prompt_html.replace(/<figure>[\s\S]*?<\/figure>/g,figure=>figure.includes("/api/files/"+grid.file)?"":figure)),
+    ...(grid.rotation && {hintLine:{centre:grid.rotation.centre,source:grid.rotation.source}}),
+  };
   return /^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId) ? hookeInputLabels(question) : question;
 }
 
@@ -200,6 +214,23 @@ function retryMessage(q: SourceQuestion, f: ExactField, input: string, precision
   if (isRoundedNumberAnswer(f, input, q.precisionPolicy === "mechanics" || !!precision.classroom)) {
     if (precision.mixedNumber || precision.significantFigures || precision.decimalPlaces !== undefined) return answerFormat({ ...f, ...(f.constant && {constantKind:f.constant.kind}), ...precision }).en;
     return precision.classroom ? "Give the exact value. Use a fraction if the decimal does not terminate." : exactValueFeedback;
+  }
+  const rotation = rotationGrids[q.id]?.rotation;
+  if (rotation && f.type === "pairs") {
+    const [cx,cy] = rotation.centre;
+    const [sx,sy] = rotation.source;
+    const turn = (x: number, y: number, angle: number) =>
+      angle === 180 ? [-x,-y] : angle === 90 ? [-y,x] : [y,-x];
+    const matches = (x: number, y: number) => checkExact({...f,expected:`(${x},${y})`},input,q.prompt_html);
+    if (rotation.angle!==180) {
+      const [x,y] = turn(sx-cx,sy-cy,-rotation.angle);
+      if (matches(cx+x,cy+y)) return "That is a quarter turn in the opposite direction. Look at the direction given in the question.";
+    }
+    const [x,y] = turn(sx,sy,rotation.angle);
+    if ((cx || cy) && matches(x,y)) return "This matches a turn about the origin. Start at the marked centre O.";
+    return rotation.angle===180
+      ? "A and A′ must be on opposite sides of O, on one straight line and the same distance from O."
+      : "Compare OA and OA′. The distances stay the same and the angle between them must be 90°.";
   }
   const circularFeedback=circularOwnerFeedback(q,f);if(circularFeedback)return circularFeedback;
   const monicHint = monicEquationFeedback(f, input) ?? lineEquationFeedback(f, input);
