@@ -1,5 +1,6 @@
 "use client";
 import {ReportError} from "./report-error";
+import { isStageSeven } from "@/lib/stage-seven-navigation";
 import { useView } from "./view-state";
 /* eslint-disable react-hooks/set-state-in-effect -- Restore versioned drafts after authentication/hydration. */
 import { memo, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
@@ -113,6 +114,7 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
 }) {
   const lens = useView();
   const { t } = useLocale(), actor = useContext(ActorContext), form = useRef<HTMLFormElement>(null);
+  const yearSeven = isStageSeven(topic.path);
   const pendingFocus = useRef<HTMLElement | null>(null);
   const started = useRef(false);
   const fieldId = useId();
@@ -161,6 +163,11 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
     if (kind==="hint" && q.rotationGrid?.hintLine) setRotationHintVisible(true);
     return support;
   }
+  const checkAnswer = <div className="row square-form-actions">
+    <Button variant="primary" type="submit" disabled={!enabled || busy || paper}>
+      {busy ? t("Проверка…", "Checking…") : t("Проверить ответ", "Check answer")}
+    </Button>
+  </div>;
   return <article className="square-question"><QuestionStatement question={q} heading={heading} interactive /><AdminArchiveLinks uid={q.uid}/>
     {!topic.lessonId.startsWith("orig_9709_p3_int_") && q.fields.some(f => /^(a|form_a)$/.test(f.key)) && <p className="square-template">{t("Введите полную форму во всех трёх полях:", "Enter the complete form using all three fields:")} <strong>{q.fields.some(f => f.key === "form_a") ? "A(x − H)² + C" : "a(x − h)² + c"}</strong>.</p>}
     {q.fields.length>0&&<form ref={form} onSubmit={async e => {
@@ -190,7 +197,7 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
         answers={answers} change={change} disabled={!enabled || busy} showHint={rotationHintVisible} />}
       <div className="square-answer-grid">{q.fields.map((f,index) => {
         const field = result?.fields[f.key], format = answerFormat(f), invalid = field && !field.correct, feedbackId = fieldId + "-feedback-" + f.key, helpId = fieldId + "-format-" + f.key;
-        return <div className="square-answer" key={f.key}>
+        return <div className="square-answer" data-count={yearSeven && f.classroom === "count" || undefined} key={f.key}>
           {q.rotationGrid ? <RotationCoordinateInput label={q.rotationGrid.controls[index]}
             value={answers[f.key] ?? ""} change={value=>change(f.key,value)} disabled={!enabled || busy}
             invalid={invalid} describedBy={feedbackId} />
@@ -207,13 +214,14 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
             <MixedNumberInput label={f.label} labels={[t("Целая часть", "Whole number"), t("Числитель", "Numerator"), t("Знаменатель", "Denominator")]}
               value={answers[f.key] ?? ""} describedBy={helpId + " " + feedbackId} invalid={invalid || undefined}
               disabled={!enabled || busy} onChange={value => change(f.key, value)} /> :
-            <label>{f.label}<Input name={f.key} inputMode={f.answerRequirement?.kind === "decimal-places" ? "decimal" : undefined} aria-invalid={invalid || undefined} aria-describedby={helpId + " " + feedbackId} value={answers[f.key] ?? ""} onChange={e => change(f.key, e.target.value)} maxLength={400} required autoComplete="off" spellCheck={false} disabled={!enabled || busy} placeholder={format.placeholder} /></label>}
+            <label>{f.label}<Input name={f.key} inputMode={f.answerRequirement?.kind === "decimal-places" ? "decimal" : undefined} aria-invalid={invalid || undefined} aria-describedby={helpId + " " + feedbackId} value={answers[f.key] ?? ""} onChange={e => change(f.key, e.target.value)} maxLength={400} required autoComplete="off" spellCheck={false} disabled={!enabled || busy} placeholder={yearSeven && f.classroom === "count" ? "" : format.placeholder} /></label>}
           {field?.intermediateCorrect !== undefined && <p role="status">{field.intermediateCorrect ? "The intermediate image is correct." : "Check the saved intermediate image."}</p>}
           <div className="square-field-status">{!q.rotationGrid && <p className="square-field-format" id={helpId}>{t(format.ru, format.en)}</p>}<div id={feedbackId}>{field && <Feedback compact kind={field.correct ? "correct" : field.formatError ? "format" : "again"}>{(f.statisticsChart || f.probabilityDiagram || !field.correct) && (field.formatError && !f.answerRequirement ? t("Введите ответ в указанном формате.", "Enter the answer in the format shown.") : field.message)}</Feedback>}</div></div>
         </div>;
       })}</div>
+      {yearSeven && checkAnswer}
       {!q.rotationGrid && q.fields.some(f => f.type !== "choice" && !f.probabilityDiagram && !f.statisticsChart) && <details className="square-format"><summary>{t("Полная справка по вводу ответов", "Full answer-format guide")}</summary><p>{t("Точные числа: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Множества: {1,4}. Интервалы: (3,5]; круглая скобка исключает границу. Бесконечность: inf, объединение: U, нет решений: empty. Пары и тройки координат разделяйте точкой с запятой. Выражения: 2x^2+3x-1; уравнения: x^2=3x+1 или многочлен, равный нулю. Множители: x-1 ; x+2. Дробь с параметром: числитель ; знаменатель. Целые числа перечисляйте списком.", "Exact numbers: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Sets: {1,4}. Intervals: (3,5]; a round bracket excludes the endpoint. Infinity: inf; union: U; no solutions: empty. Separate coordinate pairs or triples with semicolons. Expressions: 2x^2+3x-1; equations: x^2=3x+1 or the polynomial equal to zero. Factors: x-1 ; x+2. Parameter fraction: numerator ; denominator. List integer answers individually.")}</p></details>}
-      <div className="row square-form-actions"><Button variant="primary" type="submit" disabled={!enabled || busy || paper}>{busy ? t("Проверка…", "Checking…") : t("Проверить ответ", "Check answer")}</Button></div>
+      {!yearSeven && checkAnswer}
     </form>}
     {q.fields.some(f=>f.drawing) && <p className="muted">Arena checks the drawing. Method marks require review.</p>}
     <ErrorNotice error={error} />

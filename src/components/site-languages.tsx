@@ -2,6 +2,8 @@
 
 /* eslint-disable @next/next/no-html-link-for-pages -- Locale changes load the destination document and its root language. */
 import { useContext } from "react";
+import { usePathname } from "next/navigation";
+import { isStageSeven } from "@/lib/stage-seven-navigation";
 import type { LanguagePair } from "@/lib/public-page-model";
 import { PublicLocaleContext } from "./ui";
 
@@ -11,6 +13,8 @@ export function SiteLanguages({ languagePair, className, onNavigate }: {
   onNavigate?: () => void;
 }) {
   const locale = useContext(PublicLocaleContext) ?? "en";
+  const pathname = usePathname();
+  if (isStageSeven(pathname)) return null;
   // Load the destination document so the language comes from its root layout.
   return (
     <div className={`locale site-languages${className ? ` ${className}` : ""}`} role="group"

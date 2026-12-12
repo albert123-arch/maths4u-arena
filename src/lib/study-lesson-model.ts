@@ -183,6 +183,7 @@ export type StudyLesson = {
   sections: StudySection[];
   glossary: { term: string; definition: string }[];
   related?: { title: string; href: string }[];
+  previousTopic?: { title: string; href: string };
   examPractice?: StudyExamPractice;
   extraPractice?: StudyCheck[];
   previousChecks?: StudyCheck[];

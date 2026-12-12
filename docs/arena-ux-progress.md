@@ -758,3 +758,15 @@ At `da7ce751`, 12 of 14 lower-secondary tests passed. An outdated test selected 
 All 16 lower-secondary tests and both number-model tests passed. They cover 23 lesson and version combinations, the 1.0.0, 1.1.0 and 1.2.0 history, and the active game's four-mark radio task. TypeScript and targeted ESLint passed.
 
 Edge and WebKit followed all seven links at 375 and 1280 CSS pixels, including the camera question in Practice. In isolated QA at 360 pixels, a pupil's assisted answer prompted a fresh check. Resending the same event created no duplicate. Independent success set a review date exactly seven days later, retained after reload. Teacher touch navigation passed at 768 pixels. View as student at 1366 pixels opened the worked solution and two marking rows without recording attempts or checkpoints. Physical Safari and classroom use remain unverified.
+
+## 2026-12-12 • Year 7 plan D · Find a topic and start a question
+
+At `15c9a4b5` the directory missed LCM, median and percentages. Year 7 now uses English only, per the owner's revised scope. The public catalogue exposes 102 topic entries for 31 lessons, including every glossary term. Of these, 89 link directly to an available original practice question. The other 13 lead to notes only. The index contains labels, aliases, section anchors and permitted question IDs. The language switches are absent on Year 7 pages. Other courses and saved account languages are unchanged.
+
+Search ranks topics across chapters. The first two matches for “lines” distinguish angles in 3.6 from graphs in 6.3. The forward links from 3.1 and 4.4 lead to 7.2 and 7.1, with separate links back. Short count fields start blank. The submit button precedes the full format guide. No packages, grading rules or assignments changed.
+
+Teacher phone walkthrough — Open Stage 7 Maths, search for “median” and tap **Median** to read the explanation. Go back and tap **Try a question** for question 2. Enter a draft, go back and select **Practice** for question 1. Open **Questions** and tap **Resume question 2** to restore the draft.
+
+Local checks covered 21 native cases, 11 Edge cases and four WebKit cases. The final English-only controls were rechecked in WebKit on both directory and lesson pages. The teacher's QR decoded to the same question before and after Board. Mobile WebKit retained it through sign-in. Sampled widths ranged from 360 to 1366 CSS pixels. A physical phone, classroom board and pupil timings remain unverified.
+
+Editorial follow-up for 9.1 — `lower-0862-s7-explain-with-models-P03-0` still says “1 books on their own”. The search entry for pairs stays linked to notes only. Leave the versioned correction for the content review.

@@ -2,6 +2,38 @@ export const stageSevenSlug = "maths4u-0862-stage-7";
 export const stageSevenPath = "/courses/" + stageSevenSlug;
 export const symmetryLessonId = "lower-0862-s7-polygons-symmetry";
 
+export const stageSevenConnections: Record<string, { title: string; href: string }> = {
+  [symmetryLessonId]: {
+    title: "7.2 · Use symmetry to reflect and rotate a shape",
+    href: stageSevenPath + "/topics/lower-0862-s7-transformations#reflection",
+  },
+  "lower-0862-s7-ratio-proportion": {
+    title: "7.1 · Use a map scale to find the real distance",
+    href: stageSevenPath + "/topics/lower-0862-s7-scales-coordinates#scale",
+  },
+};
+
+export type SearchTopic = { section: string; label: string; aliases: string; uid?: string };
+
+function normalise(text: string) {
+  return text.toLowerCase().replace(/[-–—\s]+/g, " ").trim();
+}
+
+export function stageSevenMatch(query: string, title: string, topics: SearchTopic[]) {
+  const term = normalise(query);
+  if (!term) return;
+  const matches = (value: string) => term.split(" ").every(word => value.includes(word));
+  const name = normalise(title);
+  let partial: SearchTopic | undefined;
+  for (const topic of topics) {
+    const labels = [topic.label, ...topic.aliases.split("|")].map(normalise);
+    if (labels.includes(term)) return { rank: 1, topic };
+    if (!partial && labels.some(matches)) partial = topic;
+  }
+  if (name === term) return { rank: 2 };
+  if (partial || matches(name)) return { rank: 3, topic: partial };
+}
+
 export function isStageSeven(path: string) {
   const clean = path.replace(/^\/ru\//, "/");
   return clean === stageSevenPath || clean.startsWith(stageSevenPath + "/");
@@ -26,7 +58,7 @@ export const stageSevenLessonNumbers = new Map(chapters.flatMap(([, ...lessons],
   lessons.map((id, lessonIndex) => ["lower-0862-s7-" + id, `${index + 1}.${lessonIndex + 1}`])));
 
 export const symmetrySections = [
-  { id: "regular", en: "Regular polygons", ru: "Правильные многоугольники" },
-  { id: "mirror", en: "Lines of symmetry", ru: "Оси симметрии" },
-  { id: "rotation", en: "Rotational symmetry", ru: "Поворотная симметрия" },
+  { id: "regular", en: "Regular polygons" },
+  { id: "mirror", en: "Lines of symmetry" },
+  { id: "rotation", en: "Rotational symmetry" },
 ] as const;

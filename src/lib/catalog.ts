@@ -15,6 +15,8 @@ import { publicChapters as publishedChapters } from './public-chapters';
 import { unallocatedChapter, unallocatedId } from './course-tree-plan';
 import { canUseTeacherLibrary } from "./teacher-account";
 import { legacyQuadraticsStudy } from "./authored-study";
+import { stageSevenSlug } from "./stage-seven-navigation";
+import { stageSevenTopics } from "./stage-seven-search-index";
 
 const filterSchema = z.object({ q: z.string().max(100).default(""), course: z.string().max(191).default(""), chapter: z.string().max(191).default(""), topic: z.string().max(191).default(""),
   source:z.enum(['','ORIGINAL','CAMBRIDGE','ALL']).default(''),taskId:z.string().max(191).default(''),legacyLesson:z.string().max(191).default(''),
@@ -131,12 +133,22 @@ export async function courseCatalog(actor: Actor | null, lang: string, slug?: st
   const overlay=await courseTreeOverlay(catalogActor),publicChapters=await publishedChapters();
   const follows = actor ? await db().courseFollow.findMany({ where: { userId: actor.id }, select: { courseId: true } }) : [];
   const progress = actor ? await latestPracticeProgress(actor.id) : [];
-  const modeRows = await db().$queryRaw<{ lessonId: string; taskId: string; mode: PracticeMode; original: number; category: string;origin:string }[]>(Prisma.sql`SELECT lt.lessonId, t.origin, t.id AS taskId, ${modeSql} AS mode, ${categorySql} AS category, EXISTS(SELECT 1 FROM Source os WHERE os.id=v.sourceId AND os.name LIKE 'Maths4U Original%') AS original ${fromSql}
+  const search = slug === stageSevenSlug && !catalogActor && !archiveView;
+  const searchColumn = search ? Prisma.sql`v.sourceUid,` : Prisma.empty;
+  const modeRows = await db().$queryRaw<{ lessonId: string; sourceUid?: string; taskId: string; mode: PracticeMode; original: number; category: string;origin:string }[]>(Prisma.sql`SELECT lt.lessonId, ${searchColumn} t.origin, t.id AS taskId, ${modeSql} AS mode, ${categorySql} AS category, EXISTS(SELECT 1 FROM Source os WHERE os.id=v.sourceId AND os.name LIKE 'Maths4U Original%') AS original ${fromSql}
     JOIN LessonTask lt ON lt.taskId=t.id JOIN Lesson l ON l.id=lt.lessonId JOIN Topic ch ON ch.id=l.topicId JOIN Course c ON c.id=ch.courseId
     WHERE ${Prisma.join(await sqlPermission(catalogActor), " AND ")} AND l.archivedAt IS NULL AND c.archivedAt IS NULL
     ${archiveAdmin(catalogActor)&&!archiveView?Prisma.sql`AND t.origin='ORIGINAL' AND t.examArchivedAt IS NULL`:Prisma.empty}
     AND ${strictLocale && lang === "ru" ? russianTaskSql : Prisma.sql`TRUE`}
     ${slug ? Prisma.sql`AND c.slug=${slug}` : Prisma.empty} ${catalogActor && isAdmin(catalogActor) ? Prisma.empty : Prisma.sql`AND c.published=true`}`);
+  // Reuse the public catalogue permission filter. Only reviewed links leave the server.
+  const visibleQuestions = new Map<string, Set<string>>();
+  if (search) for (const row of modeRows) {
+    if (!row.sourceUid || row.origin !== "ORIGINAL") continue;
+    const ids = visibleQuestions.get(row.lessonId) ?? new Set<string>();
+    ids.add(row.sourceUid);
+    visibleQuestions.set(row.lessonId, ids);
+  }
   const questionCounts = (lessonIds: string[], allowed: boolean) => {
     const sets = { MC: new Set<string>(), SHORT: new Set<string>(), WRITTEN: new Set<string>() };
     if (allowed) for (const row of modeRows) if (lessonIds.includes(row.lessonId)) sets[row.mode].add(row.taskId);
@@ -155,7 +167,9 @@ export async function courseCatalog(actor: Actor | null, lang: string, slug?: st
       writtenLabel: modeRows.some(r => ch.lessons.some(l => l.id === r.lessonId) && !!r.original) ? "exam-style" : modeRows.some(r => ch.lessons.some(l => l.id === r.lessonId) && r.category === "EXAM") ? "exam" : "written",
       count: taskCount(ch.lessons.map(l => l.id), allowed),
       questionCounts: questionCounts(ch.lessons.map(l => l.id), allowed),
-      topics: ch.lessons.filter(l => (archiveAdmin(actor)&&archiveView || modeRows.some(r => r.lessonId === l.id)) && l.versions.length && (!russian || russian.lessons.some(r => r.id === l.id))).map(l => ({ id: l.id, title: displayTitle(localized(l.versions[0].texts, lang).title), count: taskCount([l.id], allowed), questionCounts: questionCounts([l.id], allowed),...(courseLinks.length?{cambridgeCount:placed.filter(p=>p.targetLessonId===l.id).length}:archiveView?{cambridgeCount:archiveCount([l.id])}:{}) })) })));
+      topics: ch.lessons.filter(l => (archiveAdmin(actor)&&archiveView || modeRows.some(r => r.lessonId === l.id)) && l.versions.length && (!russian || russian.lessons.some(r => r.id === l.id))).map(l => ({ id: l.id, title: displayTitle(localized(l.versions[0].texts, lang).title), count: taskCount([l.id], allowed), questionCounts: questionCounts([l.id], allowed),
+        ...(search && allowed && { searchTopics: stageSevenTopics(l.id, visibleQuestions.get(l.id) ?? new Set()) }),
+        ...(courseLinks.length?{cambridgeCount:placed.filter(p=>p.targetLessonId===l.id).length}:archiveView?{cambridgeCount:archiveCount([l.id])}:{}) })) })));
     const canonicalChapters=courseLinks.length?chapters.filter(ch=>!sourceIds.has(ch.id)):chapters;
     const archiveChapters=chapters.filter(ch=>ch.archiveOnly&&ch.cambridgeCount);
     const canonicalIds=canonicalChapters.flatMap(ch=>ch.topics.map(l=>l.id));

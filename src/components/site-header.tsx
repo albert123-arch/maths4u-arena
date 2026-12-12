@@ -75,8 +75,8 @@ export function SiteHeader({ actor, path, hidden, publicPage, languagePair, acco
           </>}
           <details className="account-settings">
             <summary>{t("Настройки", "Settings")}</summary>
-            <fieldset disabled={!!lens}><legend>{t("Язык аккаунта", "Account language")}</legend>{(["en", "ru"] as const).map(value =>
-              <label key={value}><Input type="radio" name="account-language" value={value} checked={accountLanguage === value} onChange={() => changeLanguage(value)} />{value === "en" ? "English" : "Русский"}</label>)}</fieldset>
+            {!isStageSeven(path) && <fieldset disabled={!!lens}><legend>{t("Язык аккаунта", "Account language")}</legend>{(["en", "ru"] as const).map(value =>
+              <label key={value}><Input type="radio" name="account-language" value={value} checked={accountLanguage === value} onChange={() => changeLanguage(value)} />{value === "en" ? "English" : "Русский"}</label>)}</fieldset>}
             <fieldset className="view-form-fields" disabled={!!lens}><ThemePicker /></fieldset>
             <Link href="/access">{t("Мой доступ", "My access")}</Link>
           </details>

@@ -166,7 +166,8 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
         <div className={simple ? styles.answerRow : styles.studyInput}>
           <Input id={fieldId} value={answers[field.key] ?? ""} readOnly={busy || preview} required maxLength={400}
             inputMode={field.answerRequirement?.kind === "decimal-places" ? "decimal" : undefined}
-            autoComplete="off" spellCheck={false} placeholder={field.inverseAngle ? "Exact value" : format.placeholder}
+            autoComplete="off" spellCheck={false} placeholder={field.inverseAngle ? "Exact value"
+              : lessonId.startsWith("lower-0862-s7-") && field.classroom === "count" ? "" : format.placeholder}
             aria-describedby={fieldId + "-format " + id + "-result"}
             aria-invalid={simple && result ? result.status !== "correct" : undefined}
             onChange={event => change(field.key, event.target.value)} />

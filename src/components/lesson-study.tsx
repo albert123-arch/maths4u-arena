@@ -140,6 +140,9 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
             </nav>
           ) : null}
           {index === sections.length - 1 && children}
+          {index === sections.length - 1 && study.previousTopic && <Link data-reading-extra href={study.previousTopic.href}>
+            ← Previous lesson · {study.previousTopic.title}
+          </Link>}
           {index === sections.length - 1 && related?.length ? (
             <nav data-reading-extra aria-label="Related topics" className={styles.related}>
               <strong>You’ll use this again</strong>

@@ -68,8 +68,11 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const collectionLabel = (key: string) => ({ diagnostic: t("Входная проверка", "Quick check"), short: t("Основная практика", "Core practice"), variant: t("Новые варианты", "Fresh variants"), exam: t("Экзаменационные задачи", "Exam-style"), mixed: t("Смешанная практика", "Mixed practice") })[key] ?? key;
 
   useEffect(() => {
-    if (!sessionReady || !state.ready || restored) return;
+    if (!sessionReady || restored) return;
     const params = new URLSearchParams(location.search), requested = params.get("item");
+    // A direct Year 7 question can be remembered as soon as we know the account.
+    // Only the review queue needs the learner's progress to finish loading.
+    if (!state.ready && !(stageSeven && requested && !params.has("review"))) return;
     const freshPractice = hasToolbar || params.get("start") === "practice";
     let next = requested && lesson.questions.some(q => q.uid === requested) ? requested : params.get("review") && queue.length ? queue[0].uid : "";
     if (!lens && (!next || stageSeven || freshPractice)) {
@@ -323,8 +326,8 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-statistics-data-and-tables" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="statistics" chapter="statistics" />}
     <section className="card square-reading" id="examples"><h2>{t("Разобранные примеры", "Worked examples")}</h2>{study ? <StudyExampleList study={study} examples={lesson.examples} /> : lesson.examples.map(e => <article className="square-example" key={e.title}><h3>{e.title}</h3><MathContent html={e.question} /><details><summary>{t("Посмотреть решение", "Follow the solution")}</summary><MathContent html={e.solution} /></details></article>)}</section>
-    <section id="practice" className="card square-practice"><h2>{stageSeven
-      ? lessonNumber ? t("Практика урока ", "Practice for lesson ") + lessonNumber : t("Практика", "Practice")
+    <section id="practice" className="card square-practice" data-year-seven={stageSeven || undefined}><h2>{stageSeven
+      ? lessonNumber ? lessonNumber + " · " + topic.title : "Practice"
       : t("Практика метода", "Practise the method")}</h2>
       {pilot && !isExamQuestion(current) ? <SquareSetViewer lesson={lesson} sessionReady={sessionReady} reportReady={restored && sessionReady}
         enabled={restored && sessionReady && state.ready && !state.error && lens?.mode !== "USER"}

@@ -19,6 +19,8 @@ for (const [width, height] of [[375, 812], [1280, 800]]) {
     const heading = practice.getByRole("heading", { name: "Question 1 of 24" });
     await expect(heading).toBeInViewport();
     await expect(practice.getByLabel("Your answer").first()).toBeInViewport();
+    await expect(practice.getByLabel("Your answer").first()).not.toHaveAttribute("placeholder", "12");
+    await expect(practice.getByRole("button", { name: "Check answer", exact: true })).toBeInViewport();
     await expect(practice.getByRole("navigation", { name: "Question navigation", exact: true })).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.goBack();
@@ -30,7 +32,7 @@ test("search, topic anchors, question history, shared URLs and resume work in St
   await page.goto(course);
   const search = page.getByRole("searchbox");
   const directory = page.locator("[data-stage-seven-lessons]");
-  for (const term of ["sym", "симметрия", "3.1"]) {
+  for (const term of ["sym", "Symmetry", "3.1", "3,1", "lesson 3.1"]) {
     await search.fill(term);
     await expect(directory.getByRole("link", { name: "3.1 Regular polygons and symmetry" })).toBeVisible();
     await expect(directory.getByRole("link", { name: "Rotational symmetry" })).toBeVisible();

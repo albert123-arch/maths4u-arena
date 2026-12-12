@@ -68,6 +68,22 @@ body:has(.square-lesson) { overflow-anchor:none; }
 .square-question-list [aria-current=step] { background:var(--c-surface-muted);border-color:var(--c-primary); }
 .square-list-checked { flex:none;font-size:var(--fs-meta);color:var(--c-text-muted); }
 .square-practice { overflow-anchor:none; }
+.square-practice[data-year-seven] > h2 { font-size:var(--fs-body);line-height:1.35;margin:0 0 var(--sp-2); }
+.square-practice[data-year-seven] .square-form-actions { margin-block:var(--sp-2); }
+.square-practice[data-year-seven] .viewer-part-marks:has(> li:only-child) { display:none; }
+.square-lesson:not(:has([data-board-tools])) .square-practice[data-year-seven] [data-question-id^="lower-0862-s7-polygons-symmetry-P"] .square-question > .math-content > img {
+  display:block;max-height:clamp(135px, 19svh, 286px);width:auto;margin-inline:auto;
+}
+@media (max-width:660px) {
+  .square-lesson .square-practice[data-year-seven] { padding:var(--sp-3); }
+  .square-practice[data-year-seven] [data-question-viewer] { gap:var(--sp-1); }
+  .square-practice[data-year-seven] .square-question > .math-content { line-height:1.45; }
+  .square-practice[data-year-seven] .square-question > .math-content :is(p,figure) { margin-block:var(--sp-2); }
+  .square-practice[data-year-seven] .square-answer[data-count] > label { display:flex;align-items:center;gap:var(--sp-2); }
+  .square-practice[data-year-seven] .square-answer[data-count] input:not([type=radio]) { width:50%;margin:0 0 0 auto; }
+  .square-practice[data-year-seven] .square-answer-grid { margin-block-start:var(--sp-2); }
+  .square-practice[data-year-seven] .square-field-format { font-size:var(--fs-small);margin-top:var(--sp-1); }
+}
 [data-lesson-toolbar] #practice { scroll-margin-top:calc(var(--lesson-header-height, 83px) + var(--lesson-nav-height, 0px) + var(--sp-3)); }
 .square-question h3 { margin:var(--sp-2) 0; }
 .square-field-format { margin:var(--sp-2) 0 0;line-height:var(--lh-body); }

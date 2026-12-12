@@ -153,6 +153,7 @@ import addmathsDifferentiation2 from "../../content/original/0606/differentiatio
 import addmathsIntegration from "../../content/original/0606/integration-study.json";
 import addmathsKinematics from "../../content/original/0606/kinematics-study.json";
 import stage7Study from "../../content/original/0862/stage-7-study.json";
+import { stageSevenConnections } from "./stage-seven-navigation";
 import stage7WorkedGeometry from "../../content/original/0862/stage7-worked-geometry.json";
 import stage7Conditions from "../../content/original/0862/stage7-condition-editions.json";
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
@@ -1254,7 +1255,9 @@ export function studyLayout(lessonId: string, version?: string, includeExampleSo
       blocks: section.blocks.map(block => publicBlock(block, policy, optionShift)),
     })),
     glossary: lesson.glossary.map(word => ({ ...word, definition: renderContent(word.definition) })),
-    related: lesson.related,
+    ...(stageSevenConnections[lessonId]
+      ? { previousTopic: lesson.related?.[0], related: [stageSevenConnections[lessonId]] }
+      : { related: lesson.related }),
     ...(lesson.sessions && { sessions: lesson.sessions }),
     ...(lesson.extraPractice && { extraPractice: lesson.extraPractice.map(check => publicCheck(check, policy, optionShift(check))) }),
     ...(lesson.previousChecks && { previousChecks: lesson.previousChecks.map(check => publicCheck(check, policy)) }),
