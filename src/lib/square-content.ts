@@ -116,6 +116,29 @@ function displayPairs(id:string, html:string) {
     .replace("The singles also leave one unmatched object when put into twos.", "Exactly one counter is left over.")
     .replace("The fixed number of singles is odd, so the total is odd.", "One more than an even number is odd.");
 }
+function statisticsUnits(html: string) {
+  return html.replace(/(?<![\d.])\b1 minutes\b/g, "1 minute").replace(/(?<![\d.])\b1 items\b/g, "1 item");
+}
+
+// Keep all precision and sampling instructions. Put optional syllabus references
+// after the actual problem so the first screen gives students something to do.
+function statisticsPrompt(html: string) {
+  const prerequisite = html.match(/^<p><strong>Mixed-topic prerequisite:<\/strong>.*?<\/p>/)?.[0];
+  const task = prerequisite ? html.slice(prerequisite.length) + prerequisite : html;
+  return statisticsUnits(task)
+    .replace("Raw-data quartiles: medians of halves, excluding the overall median when n is odd.",
+      "For raw data, find the median of each half. Leave out the middle value when the count is odd.")
+    .replace("Grouped graph readings are estimates; accept sensible readings of a carefully drawn graph.",
+      "Use your graph to estimate values for grouped data.")
+    .replace("Numerical estimates: 3 significant figures unless specified otherwise.",
+      "Give estimates to 3 significant figures unless told otherwise.")
+    .replace("All stated summary values are exact unless described as estimates. Keep unrounded intermediate totals. Descriptive variance and SD use divisor n, not n−1. Non-exact numerical answers: 3 significant figures; exact equivalent forms are accepted.",
+      "Treat summaries as exact unless marked as estimates. For variance or SD, divide by n. Round only final answers to 3 significant figures or give exact values.")
+    .replace("Give exact probabilities. Only use independence when stated or established. The condition determines the sample space; changing contents changes branch probabilities.",
+      "Give exact probabilities. Use independence only if given or proved. Count only outcomes that meet the condition. Update the chances after each change.")
+    .replace("Counts are exact integers. Distinguish physical objects, identical patterns and group labels. For probabilities, match the stated equally likely and conditional sample space.",
+      "Give whole-number counts. Check whether swapping objects or groups changes the outcome. For probabilities, count equally likely outcomes that meet the condition.");
+}
 function practicePrompt(question: SourceQuestion,topic:QuadraticTopic) {
   // A lesson may present the same givens in a new way without changing the
   // original prompt used for grading, assignments or historical versions.
@@ -125,6 +148,20 @@ function practicePrompt(question: SourceQuestion,topic:QuadraticTopic) {
   }
   if (topic.version === "1.1.0" && topic.lessonId.startsWith("lower-0862-s8-") && Object.hasOwn(stage8Finish.practice,question.id)) {
     question = {...question,prompt_html:stage8Finish.practice[question.id as keyof typeof stage8Finish.practice]};
+  }
+  if (topic.packageKey === "9231-mechanics-equilibrium" && question.id.startsWith("eqb9231-")) {
+    // A multiplier of one means equal densities. Keep the source and grading data intact.
+    question = { ...question, prompt_html: question.prompt_html
+      .replace(/has 1 times the (linear density|volume density|mass per unit area) of the /, "has the same $1 as the ")
+      .replace("has 1 times the cylinder density", "has the same density as the cylinder")
+      .replace("Cone density is 1 times hemisphere density", "The cone and hemisphere have the same density")
+      .replace("The hemisphere density is 1 times that of the cylinder", "The hemisphere and cylinder have the same density") };
+  }
+  if (question.id.startsWith("M4U-9709-S1-")) {
+    question = { ...question, prompt_html: statisticsPrompt(question.prompt_html) };
+  }
+  if (question.id === "M4U-9709-P1-SR-CHECK-GP_CONDITIONS-4-1") {
+    question = { ...question, prompt_html: "<p>One triple follows the same rule at both steps. Multiply each term by a fixed number to get the next term. Select that triple and give the common ratio.</p>" };
   }
   const statement = question.id.startsWith("addmaths-0606-circular-compound-circular-shapes-")
     ? question.prompt_html.replace("with a semicircle added to each shorter edge.", "with a semicircle added to each edge whose length is the stated width.")
@@ -362,6 +399,11 @@ export function squareHelp(q: SourceQuestion, kind: SupportKind) {
   const figures = q.revisedBank ? undefined : practiceFigures[q.id];
   const solution = projectSolutionImages(displayPairs(q.id,q.solution_html), q.id).html;
   const html = (mechanicsOwnerQuestion(q.id) ? "" : q.answer_html) + replacePracticeImages(solution, figures?.solutionImages) + (figures?.solution ?? "");
+  if (q.id.startsWith("M4U-9709-S1-")) return renderContent(statisticsUnits(html));
+  if (q.id.startsWith("m4u_p3_alg_v1_")) {
+    return renderContent(html.replace(/solve \\\((-?\d+)=0\\\); retain \\\(\\emptyset\\\)/g,
+      "the equation becomes \\($1=0\\). This is impossible, so there is no solution in this interval"));
+  }
   // Natural logarithms in these new exact-answer exercises use Cambridge ln notation.
   const typeset = q.id.startsWith("M4U-9231-POL-V1-") && q.fields.some(f=>f.constant?.kind==="log") ? html.replace(/\\log\b/g,"\\ln") : html;
   return renderContent(q.id.startsWith("M4U-9231-MAT-V1-") ? splitIndependentMatrixDisplays(typeset) : typeset);

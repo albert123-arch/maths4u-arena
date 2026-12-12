@@ -85,15 +85,15 @@ export const forceDirections = {
 export type ForceName = keyof typeof forceDirections;
 export type DiagramChoices = Partial<Record<ForceName, number>>;
 
-export const forceScenarios: Record<string, { title: string; slope: number | null; forces: DiagramChoices }> = {
-  table: { title: "Book on a smooth table", slope: 0, forces: { weight: 270, reaction: 90 } },
-  cart: { title: "Powered cart moving right against resistance", slope: 0,
+export const forceScenarios: Record<string, { label: string; title: string; slope: number | null; forces: DiagramChoices }> = {
+  table: { label: "Book on a table", title: "Book on a smooth table", slope: 0, forces: { weight: 270, reaction: 90 } },
+  cart: { label: "Powered cart", title: "Powered cart moving right against resistance", slope: 0,
     forces: { weight: 270, reaction: 90, drive: 0, resistance: 180 } },
-  suspended: { title: "Load hanging from a taut vertical string", slope: null, forces: { weight: 270, tension: 90 } },
-  lift: { title: "Passenger standing in an upward-accelerating lift", slope: 0, forces: { weight: 270, reaction: 90 } },
-  slope: { title: "Particle held by a string parallel to a smooth 30° plane", slope: 30,
+  suspended: { label: "Hanging load", title: "Load hanging from a taut vertical string", slope: null, forces: { weight: 270, tension: 90 } },
+  lift: { label: "Passenger in a lift", title: "Passenger standing in an upward-accelerating lift", slope: 0, forces: { weight: 270, reaction: 90 } },
+  slope: { label: "Particle on a slope", title: "Particle held by a string parallel to a smooth 30° plane", slope: 30,
     forces: { weight: 270, reaction: 120, tension: 30 } },
-  drag: { title: "Ball rising with air resistance", slope: null, forces: { weight: 270, resistance: 270 } },
+  drag: { label: "Rising ball", title: "Ball rising with air resistance", slope: null, forces: { weight: 270, resistance: 270 } },
 };
 
 export function checkForceDiagram(required: DiagramChoices, chosen: DiagramChoices) {

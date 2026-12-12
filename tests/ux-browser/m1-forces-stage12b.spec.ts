@@ -18,6 +18,37 @@ async function session(browser: Browser, baseURL: string, role: "student" | "tea
   return ctx;
 }
 
+test("slow sign-in cannot discard the first scenario a student chooses", async ({ browser, baseURL }) => {
+  const ctx = await session(browser, baseURL!, "student");
+  const page = await ctx.newPage();
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  try {
+    await page.route("**/api/auth/me", async route => { await pending; await route.continue(); });
+    await page.goto(lesson("forces_force_models") + "#arena9709m1-ch02-module-02", { waitUntil: "domcontentloaded" });
+    const lab = page.locator('[data-mechanics-explorer="force-fbd"]').last();
+    await expect(lab).toBeVisible();
+    const controls = lab.locator("fieldset > select");
+    await controls.scrollIntoViewIfNeeded();
+    expect(await controls.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return !!el.closest("[inert]") && document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) !== el;
+    })).toBe(true);
+    release();
+    // selectOption can dispatch a synthetic change even inside an inert subtree.
+    await expect.poll(() => lab.evaluate(el => !!el.closest("[inert]"))).toBe(false);
+    const scenario = lab.getByRole("combobox", { name: "Scenario" });
+    await scenario.focus();
+    await expect(scenario).toBeFocused();
+    await scenario.selectOption("slope");
+    await expect(scenario).toHaveAccessibleDescription(/parallel to a smooth 30° plane/);
+    await expect(scenario).toHaveValue("slope");
+  } finally {
+    release();
+    await ctx.close();
+  }
+});
+
 test("six Forces lessons, all explorers and lesson tabs render at four widths", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -56,17 +87,23 @@ test("six Forces lessons, all explorers and lesson tabs render at four widths", 
   expect(errors).toEqual([]);
 });
 
-test("explorers respond to keyboard and boundary changes, and the reader supports focus and fullscreen", async ({ page }) => {
+test("explorers respond to keyboard and boundary changes, and the reader supports Board and fullscreen", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(lesson("dyn_vertical") + "#arena9709m1-ch02-module-07");
   const reader = page.locator("[data-course-reader]");
-  const display = reader.getByRole("group", { name: "Reading display" });
-  await display.getByRole("button", { name: "Focus mode", exact: true }).click();
+  await page.locator("#notes[data-interactive]").waitFor({ state: "attached" });
+  const openMenu = reader.getByRole("button", { name: /Lesson menu$/ });
+  const display = page.getByRole("dialog", { name: "Lesson menu" });
+  await reader.getByRole("button", { name: "Board", exact: true }).click();
   await expect(reader).toHaveAttribute("data-reader-focus", "true");
   await page.keyboard.press("Escape");
+  await expect(reader).not.toHaveAttribute("data-reader-focus", "true");
+  await openMenu.click();
   await display.getByRole("button", { name: "Fullscreen", exact: true }).click();
   await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true);
+  await openMenu.click();
   await display.getByRole("button", { name: "Exit fullscreen", exact: true }).click();
+  await expect.poll(() => page.evaluate(() => !document.fullscreenElement)).toBe(true);
   const lift = page.locator('[data-mechanics-explorer="force-lift"]');
   await lift.getByRole("slider", { name: "Signed lift acceleration (m/s²) slider" }).press("Home");
   await expect(lift.getByRole("status")).toContainText("Contact is lost");
@@ -79,7 +116,12 @@ test("explorers respond to keyboard and boundary changes, and the reader support
   await expect(drag.getByRole("status")).toContainText("Ground reached");
   await page.goto(lesson("forces_force_models") + "#arena9709m1-ch02-module-02");
   const diagram = page.locator('[data-mechanics-explorer="force-fbd"]').last();
-  await diagram.getByRole("combobox", { name: "Scenario" }).selectOption("slope");
+  const scenario = diagram.getByRole("combobox", { name: "Scenario" });
+  for (const value of ["cart", "lift", "suspended", "table", "drag", "slope"]) {
+    await scenario.selectOption(value);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  }
+  await expect(scenario).toHaveAccessibleDescription(/parallel to a smooth 30° plane/);
   await diagram.getByLabel("Weight", { exact: true }).selectOption("270");
   await diagram.getByLabel("Normal reaction", { exact: true }).selectOption("120");
   await diagram.getByLabel("Tension", { exact: true }).selectOption("30");
@@ -121,6 +163,7 @@ test("student answer persistence, bookmarks, private solution figure and both qu
     expect(granted.searchParams.has("support")).toBe(true);
     expect((await ctx.request.get(granted.href)).status()).toBe(200);
     await expect.poll(async () => (await ctx.request.get(granted.pathname)).status()).not.toBe(200);
+    await exam.locator("summary").filter({ hasText: /^Questions/ }).click();
     await exam.getByRole("button", { name: "All questions" }).click();
     await expect(exam.getByRole("list", { name: "Textbook exercise" }).getByRole("button", { name: /Work on question/ }).first()).toBeVisible();
   } finally {

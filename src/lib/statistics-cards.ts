@@ -6,7 +6,7 @@ type Card = [title:string, exampleTable:string, question:string, firstStep:strin
 const cards:Record<string,Card>={
   stats_pgf_construct:[
     "Which outcome is missing?","Points|0|1|3;Chance|0.4|0.1|0.5","Which power between 0 and 3 is absent from the PGF?","A power records an outcome, even when the outcomes have gaps.","No score of 2 occurs. The coefficient of $t^2$ is zero.",
-    "Tokens|0|2|5;Weight|2|3|5","Draw one token count with probabilities proportional to its weight. Find the coefficient of $t^2$.","3/10","The weights must first add to one after scaling.","The total weight is 10. Three units belong to outcome 2, giving $3/10$."
+    "Tokens|0|2|5;Weight|2|3|5","Draw one ticket at random. Each ticket shows how many tokens you win, $X$. The weight is the number of tickets for each prize. Find the coefficient of $t^2$ in the PGF of $X$.","3/10","Which outcome is represented by the power 2? Count the tickets for that prize.","The coefficient is $P(X=2)$. Exactly 3 of the 10 tickets award 2 tokens, so it is $3/10$."
   ],
   stats_pgf_standard:[
     "Read a geometric series","Trials|1|2|3;Chance|1/3|2/9|4/27","A geometric count includes the first success. What is the ratio of consecutive nonzero coefficients?","Each extra trial requires one more failure.","The ratio is $(2/9)/(1/3)=2/3$.",
@@ -50,7 +50,7 @@ const cards:Record<string,Card>={
   ],
   stats_crv_quantiles:[
     "Reverse a cumulative reading","x|2|6;F(x)|0.2|0.6","The CDF is linear between the readings. Find the median.","The target height 0.5 is three quarters of the way up.","Move three quarters of the distance from 2 to 6. The median is 5.",
-    "x|3|9;F(x)|0.5|1","The CDF is a straight line here. Find the upper quartile.","6","Locate height 0.75 between the two readings.","The height is halfway up, so the quartile is halfway from 3 to 9."
+    "x|3|9;F(x)|0.5|1","Between $x=3$ and $x=9$, the cumulative distribution function is linear. Find the upper quartile.","6","Locate height 0.75 between the two readings.","The height is halfway up, so the quartile is halfway from 3 to 9."
   ],
   stats_crv_moments:[
     "Contributions to the mean","Region|A|B;Probability|0.25|0.75;Local mean|2|6","Find the overall mean.","Weight each conditional mean by the region probability.","$0.25(2)+0.75(6)=5$.",
@@ -102,7 +102,7 @@ const cards:Record<string,Card>={
   ],
   stats_inference_normal:[
     "Known population spread","n|Mean|Population SD;36|102|6","For an independent normal sample, find z against mean 100.","The standard error is 1.","The sample mean is two standard errors above the target, so z is 2.",
-    "n|Mean|Population SD;64|?|16","The z statistic against mean 70 is −1.5. Recover the sample mean.","67","The mean is below 70.","Multiply −1.5 by standard error 2 and add 70."
+    "n|Mean|Population SD;64|?|16","Testing a population mean of 70 gives $z=-1.5$. Find the sample mean.","67","The mean is below 70.","Multiply −1.5 by standard error 2 and add 70."
   ],
   stats_inference_intervals:[
     "Read the margin","Lower|Upper;48|56","A symmetric confidence interval is shown. Find the margin of error.","Measure half the distance between the ends.","The centre is 52 and the margin is 4.",
@@ -146,7 +146,7 @@ const cards:Record<string,Card>={
   ],
   stats_chi2_normal:[
     "Account for two estimated values","Quantity|Mean|SD;Source|Sample|Sample","A normal model uses seven retained classes. Find the degrees of freedom.","Both parameters were fitted to these data.","$7-1-2=4$.",
-    "Quantity|Mean|SD;Source|Specified|Sample","A normal model uses seven retained classes. Its mean was fixed in advance. Find the degrees of freedom.","5","Only the fitted SD costs an extra degree of freedom.","$7-1-1=5$."
+    "Quantity|Mean|SD;Source|Specified|Sample","A chi-squared goodness-of-fit test uses seven classes after pooling. The normal mean is given and the standard deviation is estimated from the sample. Find the degrees of freedom.","5","Only the fitted SD costs an extra degree of freedom.","$7-1-1=5$."
   ],
   stats_chi2_contingency:[
     "Use both margins","Team|Bus|Walk;A|8|12;B|7|3","Under independence find the expected number of walkers in A.","Half of all 30 pupils walk.","Apply this fraction to the 20 pupils in A to get 10.",
@@ -178,7 +178,7 @@ const cards:Record<string,Card>={
   ],
   stats_nonparam_signed:[
     "Restore signs after ranking","Change|A|B|C;Value|−7|2|4","Find the sum of positive ranks.","Rank absolute values 2, 4 and 7 from smallest to largest.","The positive changes have ranks 1 and 2. Their sum is 3.",
-    "Change|A|B|C|D;Value|−1|6|−4|3","Find the sum of the ranks attached to negative changes. Enter a positive total.","4","Rank magnitudes, then find the two negative entries.","Magnitudes 1 and 4 have ranks 1 and 3. Their sum is 4."
+    "Change|A|B|C|D;Value|−1|6|−4|3","Rank the absolute changes from smallest to largest. Add the ranks of the negative changes. Enter a positive total.","4","Rank magnitudes, then find the two negative entries.","Magnitudes 1 and 4 have ranks 1 and 3. Their sum is 4."
   ],
   stats_nonparam_paired:[
     "Tied magnitudes","Change|A|B|C;Value|2|−2|7","Using average ranks, find the rank attached to −2.","The two equal magnitudes occupy positions 1 and 2.","Each receives rank 1.5.",
@@ -213,8 +213,8 @@ const cards:Record<string,Card>={
     "Mean|SD|z;40|8|−0.75","Find the measurement on the lower side of the mean.","34","A negative z moves left.","Move 6 below 40 to get 34."
   ],
   orig_9709_s1_norm_normal_models:[
-    "From area to count","Readings|Lower area;500|0.12","How many readings are expected above the boundary?","The upper area is the complement.","Multiply 500 by 0.88 to get 440.",
-    "Readings|Below a|Below b;300|0.2|0.75","A continuous normal model has a below b. How many readings are expected between the limits?","165","Subtract the cumulative areas.","The strip has area 0.55. Its expected count is 165."
+    "From area to count","Readings|Probability below the cut-off;500|0.12","In this normal model, how many of the 500 readings do you expect above the cut-off?","The upper area is the complement.","Multiply 500 by 0.88 to get 440.",
+    "Readings|Chance below a|Chance below b;300|0.2|0.75","The table gives probabilities for a normally distributed reading X. How many of the 300 readings do you expect between a and b?","165","Subtract the cumulative areas.","The strip has area 0.55. Its expected count is 165."
   ],
   orig_9709_s1_norm_binomial_approximation:[
     "Place the boundary between counts","Last excluded|First included;19|20","A normal curve approximates a count. Where does the region for at least 20 begin?","Split the distance between the last excluded and first included integers.","The region begins at 19.5.",
@@ -226,7 +226,7 @@ const cards:Record<string,Card>={
   ],
   orig_9709_s1_count_distinct_arrangements:[
     "What changes if the names swap?","People|A, B, C, D, E;Roles|Lead, deputy","Explain why swapping two people changes the result. Then count the appointments.","A leads and B assists is different from B leads and A assists.","There are five choices for lead and four for deputy. This gives 20 assignments.",
-    "People|A, B, C, D, E;Places|Two equal seats","Explain to yourself whether swapping the two people changes the group. How many different pairs can join?","10","Compare AB with BA when there are no roles.","Each pair is counted twice in the 20 ordered choices. Divide by 2."
+    "People|A, B, C, D, E;Team size|2","Choose two people for a team with no captain. How many different teams can you form?","10","Compare AB with BA when there are no roles.","Each pair is counted twice in the 20 ordered choices. Divide by 2."
   ],
   orig_9709_s1_count_repeated_objects:[
     "Remove duplicate arrangements","Tile|A|B;Copies|2|1","How many different rows use all tiles?","Place the single B. The two A tiles cannot be distinguished.","B has three positions, giving three rows.",
@@ -258,7 +258,7 @@ const cards:Record<string,Card>={
   ],
   orig_9709_s1_bg_geometric:[
     "Stop at the first success","Trial|1|2|3;Result|Fail|Fail|Pass","Independent trials have pass probability 0.4. Find the probability of this exact stopping time.","The two failures must precede the pass.","Multiply $0.6^2$ by 0.4 to get 0.144.",
-    "Trial|1|2|3;Result|Fail|Fail|Fail","Independent trials have success probability 0.25. Find the chance that the first success takes more than three trials.","27/64","No restriction is placed on trial four.","Three failures give $(3/4)^3=27/64$."
+    "Trial|1|2|3;Target outcome|Fail|Fail|Fail","Each independent trial has a success probability of 0.25. Before you start, what is the probability that you will need more than three trials to get the first success?","27/64","No restriction is placed on trial four.","Three failures give $(3/4)^3=27/64$."
   ],
   orig_9709_s1_bg_success_sequences:[
     "Restart after a failure","Trial|1|2|3;Result|Fail|?|?","Independent trials have success probability 0.5. Given the first failed, what is the chance the next two both succeed?","Conditioning fixes the first outcome. Only the next two trials remain random.","The chance is $1/4$.",
@@ -273,7 +273,7 @@ const cards:Record<string,Card>={
     "West|Stem|East;9 4 1|1|2 6;3|2|0 2","Stems are tens. Find the median for West only.","33/2","Read the left-hand leaves from the stem outwards.","West has 11, 14, 19 and 23. Average 14 and 19 to get 16.5."
   ],
   orig_9709_s1_rep_histograms:[
-    "Width changes the count","Interval|0 to 2|2 to 6;Density|4|3","Which class has more observations?","Use areas. The first width is 2 and the second is 4.","The frequencies are 8 and 12. The lower bar contains more data.",
+    "Width changes the count","Interval|0 to 2|2 to 6;Density|4|3","Which class has more observations?","Use areas. The first width is 2 and the second is 4.","The areas are $2(4)=8$ and $4(3)=12$. The second class has more observations even though its bar is shorter.",
     "Interval|0 to 3|3 to 7;Density|2|5","The vertical scale is frequency density. Find the total frequency.","26","Multiply each height by its own width.","The areas are 6 and 20. Together they represent 26 observations."
   ],
   orig_9709_s1_rep_cumulative:[
@@ -325,8 +325,8 @@ const cards:Record<string,Card>={
     "Value|1|3|5;Frequency|2|4|2","Add 10 to every observation. Find the new population variance.","2","Shifting changes the centre by the same amount as each value.","Four outer observations contribute 16 in total. Divide by 8."
   ],
   orig_9709_s1_prob_sample_spaces:[
-    "Keep outcomes equally likely","Die|1|2|3;Red|R1|R2|R3;Blue|B1|B2|B3","A fair colour choice and a fair three-sided die are independent. How many outcomes show a 2?","Scan one column, across both colours.","R2 and B2 give two outcomes.",
-    "Die|1|2|3;Head|H1|H2|H3;Tail|T1|T2|T3","All cells are equally likely. Find the probability of a head or a 3, including both.","2/3","Count H3 once only.","Use the head row and T3, giving four cells out of six."
+    "Keep outcomes equally likely","Spinner|1|2|3;Red|R1|R2|R3;Blue|B1|B2|B3","Choose red or blue at random, then spin a fair spinner numbered 1, 2 and 3. How many outcomes in the table show a 2?","Scan one column, across both colours.","R2 and B2 give two outcomes.",
+    "Spinner|1|2|3;Head|H1|H2|H3;Tail|T1|T2|T3","Toss a fair coin and independently spin a fair spinner numbered 1, 2 and 3. What is the probability of a head or a 3 or both?","2/3","Count H3 once only.","Use the head row and T3, giving four cells out of six."
   ],
   orig_9709_s1_prob_finite_sequences:[
     "Exactly one win","Game|1|2;Win chance|0.4|0.5","Find the chance of one win in two independent games.","Use win then loss or loss then win.","The two chances are 0.2 and 0.3. Add them to get 0.5.",

@@ -667,6 +667,27 @@ for (const [key, count] of Object.entries(furtherClarityCounts)) {
   bankRevisions.set(key, revision);
   revisionHistory.push(revision);
 }
+// Correct the worked steps only. Keep the launch data, marking and earlier edition intact.
+const projectileKey = "9231-mechanics-projectiles";
+{
+  const previous = bankRevisions.get(projectileKey)?.current;
+  if (previous?.version !== "1.1.0") throw Error("Unexpected projectile edition");
+  const questions = ([
+    ["prj9231-short-019", 21, 12],
+    ["prj9231-written-010", 20, 9],
+  ] as const).map(([id, height, speed]) => {
+    const q = previous.questions.find(item => item.id === id);
+    if (!q) throw Error("Missing projectile question " + id);
+    const time = ((Math.sqrt(speed ** 2 + 20 * height) - speed) / 10).toPrecision(3);
+    const step = String.raw`<p>At impact the height is zero, so \(0=${height}-${speed}t-5t^2\). Use the positive root because impact occurs after launch.</p><p>\(T=\frac{-${speed}+\sqrt{(-${speed})^2+20(${height})}}{10}\approx ${time}\) s.</p>`;
+    const solution_html = q.solution_html.replace(/<p>.*?<\/p>/, step)
+      .replace("x=20T=25.9", String.raw`x=20T\approx 25.9`);
+    return { ...q, solution_html };
+  });
+  const revision = reviseQuestionBank(previous, { version: "1.1.1", questions });
+  bankRevisions.set(projectileKey, revision);
+  revisionHistory.push(revision);
+}
 for (const [additions,prior,version] of [[pureApplications,"1.2.1","1.2.2"],[pureContrasts,"1.2.2","1.2.3"]] as const) for (const [key, questions] of Object.entries(additions)) {
   const previous = bankRevisions.get(key)?.current;
   if (previous?.version !== prior) throw Error("Unexpected application base " + key);
@@ -906,6 +927,7 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
     // These editions preserve the tasks and answer fields. Keep the previous draft
     // boundary for older semantic changes through consecutive figure editions.
     let draftBoundary = revision;
+    if (p.key === projectileKey && p.version === "1.1.1") draftBoundary = bankRevision(p.key, "1.1.0");
     while (draftBoundary && visualStatementEditions.some(edition =>
       edition.key === p.key && edition.version === draftBoundary?.current.version)) {
       draftBoundary = bankRevision(p.key, draftBoundary.previous.version);

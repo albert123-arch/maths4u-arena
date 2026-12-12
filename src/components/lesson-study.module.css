@@ -6,6 +6,19 @@
   margin: 0 0 var(--sp-6);
 }
 
+.labSlot, .labSlot > div { display: contents; }
+.labSlot[aria-busy="true"] { display: flow-root; position: relative; cursor: progress; }
+.labSlot[aria-busy="true"] > span {
+  position: absolute;
+  inset: 1.5rem 0.5rem auto auto;
+  padding: var(--sp-2);
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  border-radius: 6px;
+  z-index: 1;
+}
+.labSlot > div[inert] { display: block; opacity: 0.6; }
+
 .sidebar {
   position: sticky;
   top: calc(var(--lesson-header-height) + var(--lesson-nav-height) + var(--sp-4));

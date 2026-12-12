@@ -367,8 +367,17 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, checkpoints, onCh
     case "igcseStatisticsLab":
     case "signedArea":
     case "additionalExperiment":
-    case "secantTangent":
-      return <StudyExplorer block={block} />;
+    case "secantTangent": {
+      const explorer = <StudyExplorer block={block} />;
+      if (!/^\/courses\/maths4u-(9231|9709)-/.test(lesson.topic.path)) return explorer;
+      // Resolving a signed-in account replaces the guest tree. Accepting input
+      // during that interval would silently discard the first change.
+      const pending = session === "loading";
+      return <div className={styles.labSlot} aria-busy={pending}>
+        {pending && <span role="status">Loading controls…</span>}
+        <div inert={pending}>{explorer}</div>
+      </div>;
+    }
     case "statisticsEnrichment":
       return <StatisticsEnrichment items={block.items}/>;
     case "example":

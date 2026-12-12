@@ -6,7 +6,7 @@ type Decision = readonly [string, string, string, string, string, string];
 const maths = (s:string) => s.replace(/\$([^$]+)\$/g, "\\($1\\)");
 const chapters:Record<string, Decision[]> = {
   fp1_roots_coefficients:[
-    ["A monic cubic has constant term 6. What is the product of its three roots?","−6","6","It depends on the quadratic term.","Look at the constant term in the product of three linear factors.","Multiplying three negative roots contributes a minus sign. The product is −6."],
+    ["A monic cubic has constant term 6. What is the product of its three roots?","−6","6","It depends on the quadratic term.","Look at the constant term in the product of three linear factors.","Write the cubic as $(x-a)(x-b)(x-c)$. At $x=0$ its value is $(-a)(-b)(-c)=-abc=6$, so $abc=-6$. The roots themselves need not all be negative."],
     ["To construct an equation with roots $y=1/(r-2)$, what must you check first?","2 is not an original root.","0 is not an original root.","All original roots are positive.","Which denominator could be zero?","A root equal to 2 has no finite image under this substitution."],
     ["The sum and product of two roots are 5 and 3. What is the sum of their squares?","19","25","22","Expand the square of the sum.","The cross term is twice the product, so subtract 6 from 25."],
   ],

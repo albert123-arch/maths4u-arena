@@ -939,3 +939,7 @@ Wrapped related problem titles with the existing lesson navigation rule. Added W
 ### 2026-12-13 · N10 released
 
 Arena b238f33d live. All 33 package receipts matched after refresh. The guest first-question comparison passed on 409 routes. Board, role preview, worked examples and the fixed graph overview were exercised live. See [the release receipt](arena-night-progress.md).
+
+### 2026-12-13 · Further Mathematics and 9709 audit
+
+Checked all 383 lesson routes and 10,874 question mappings in isolated QA. Corrected two projectile derivations in edition 1.1.1, clarified worked steps and practice wording, scoped translation queries and fixed mobile force controls. Both courses now wait for the account context before accepting lab input. The slow sign-in test reproduces the former reset. The [audit report](arena-audit-9231-9709-20261213.md) separates local results from the anonymous live checks. No deployment.

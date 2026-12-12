@@ -49,6 +49,9 @@ const directoryMetadata: Record<string, { title: string; description: string }> 
   "/for-teachers": { title: "Maths teaching tools", description: "Prepare maths lessons, set questions for your classes and review student work in Maths4U Arena." },
   "/about": { title: "About Maths4U Arena", description: "Learn what Maths4U Arena offers, contact the team and find out how the site uses your data." },
 };
+function pageLanguages(parts: string[]) {
+  return parts[0] === "courses" ? publicLanguages(parts[1], parts[2] === "topics" ? parts[3] : undefined) : publicLanguages();
+}
 const topicAtPath = cache(async (lessonId: string, path: string) => {
   const topic = await publicLearningTopic(lessonId);
   if (topic?.packageKey && topic.path !== path && studyMetadata(topic.lessonId)) notFound();
@@ -68,7 +71,7 @@ export async function pageMetadata({ params,searchParams }: PageProps, locale: L
   if (!isPublicLearningRoute(parts)) notFound();
   const query=await searchParams;if(query.source||query.taskId||query.legacyLesson||query.view==="assessment-handout")return {robots:{index:false,follow:false}};
   await connection();
-  const translated = mayHaveRussianPage(parts) && hasRussianPage(path, await publicLanguages());
+  const translated = mayHaveRussianPage(parts) && hasRussianPage(path, await pageLanguages(parts));
   if (locale === "ru" && !translated) notFound();
   const chapters = locale === "en" && parts[0] === "courses" && parts[1] ? await publicChapters(parts[1],
     parts[0] === "courses" && parts[2] === "topics" ? parts[3] : undefined) : [];
@@ -131,7 +134,7 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   if (!publicPage) { if (locale === "ru") notFound(); return <Platform />; }
   if (!isPublicLearningRoute(parts)) notFound();
   await connection();
-  const translated = mayHaveRussianPage(parts) && hasRussianPage(path, await publicLanguages());
+  const translated = mayHaveRussianPage(parts) && hasRussianPage(path, await pageLanguages(parts));
   if (locale === "ru" && !translated) notFound();
   const pair = translated ? { en: path, ru: "/ru" + path } : undefined;
   const raw = await searchParams, search = Object.fromEntries(Object.entries(raw).filter((e): e is [string, string] => typeof e[1] === "string"));

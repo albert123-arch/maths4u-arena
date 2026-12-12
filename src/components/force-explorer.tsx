@@ -158,9 +158,10 @@ function DiagramBuilder() {
   const labels = { missing: "Missing", wrong: "Check the direction of", extra: "Remove" };
   return <InteractiveExplorer model="force-fbd" title="Free-body diagram builder" controls={<>
     <label htmlFor={id}>Scenario</label>
-    <Select id={id} value={scenario} onChange={event => { setScenario(event.target.value); reset(); }}>
-      {Object.entries(forceScenarios).map(([key, { title }]) => <option key={key} value={key}>{title}</option>)}
+    <Select id={id} aria-describedby={id + "-scenario"} value={scenario} onChange={event => { setScenario(event.target.value); reset(); }}>
+      {Object.entries(forceScenarios).map(([key, { label }]) => <option key={key} value={key}>{label}</option>)}
     </Select>
+    <p id={id + "-scenario"}>{forceScenarios[scenario].title}.</p>
     {(Object.keys(forceDirections) as ForceName[]).map(name => <div key={name}>
       <label htmlFor={id + name}>{forceDirections[name]}</label>
       <Select id={id + name} value={chosen[name] ?? ""} onChange={event => {
