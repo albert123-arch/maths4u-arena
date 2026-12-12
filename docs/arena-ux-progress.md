@@ -719,3 +719,34 @@ New editions of Number and calculation 1.1.2, Fractions and ratio 1.3.2, and Pro
 The isolated import created or retired no tasks. All three replays returned ALREADY_APPLIED, ten learner and assignment table snapshots matched, and four historical task versions retained their original keys and scores. Twenty targeted native tests passed. The lower-secondary suite still reports the two failures recorded at baseline. They concern the ratio revision ordering test and missing review routes scheduled for stage C.
 
 Edge at 375 and 1280 CSS pixels passed the four audited Practice cases, Review with a fresh number and the new rounding check. In the isolated database, a synthetic student's 43% entry produced no scored attempt and 301/700 produced one correct attempt. Targeted ESLint, TypeScript and the Git whitespace check passed.
+
+## 2026-12-12 • Year 7 plan B · Clear written conditions and diagrams
+
+Algebra 1.1.1 revises eight ribbon questions. In E01 pupils find one piece, then check whether the remaining ribbon will provide another. In E04 pupils solve the correct equation and test a model that repeats the remainder. Edition 1.1.2 improves the drawing of the short remainder in E01-2. Shape and measure 1.1.4 labels the missing angles x and y on four written questions and two worked examples. Mathematical thinking 1.1.1 fixes the singular wording and explains why adding one mug gives an odd total.
+
+The table uses suffixes of the existing Stage 7 question IDs. Ribbon lengths are in centimetres and the angles are in degrees.
+
+| Lesson and suffix | Answer to (a) | Answer to (b) | Answer to (c) | Marks |
+|---|---|---|---|---:|
+| 2.3 · E01-0 | 3x + 28 = 58, x = 10 | Yes, 18 cm left | | 4 |
+| 2.3 · E01-1 | 4x + 29 = 61, x = 8 | Yes, 21 cm left | | 4 |
+| 2.3 · E01-2 | 3x + 8 = 44, x = 12 | No, 4 cm more needed | | 4 |
+| 2.3 · E01-3 | 4x + 34 = 70, x = 9 | Yes, 25 cm left | | 4 |
+| 2.3 · E04-0 | 3x + 43 = 88, x = 15 | The remainder is counted 3 times, giving 174 cm | | 4 |
+| 2.3 · E04-1 | 4x + 44 = 92, x = 12 | The remainder is counted 4 times, giving 224 cm | | 4 |
+| 2.3 · E04-2 | 5x + 45 = 95, x = 10 | The remainder is counted 5 times, giving 275 cm | | 4 |
+| 2.3 · E04-3 | 3x + 46 = 94, x = 16 | The remainder is counted 3 times, giving 186 cm | | 4 |
+| 3.6 · E04-0 | 54° | 36°, vertically opposite | | 4 |
+| 3.6 · E04-1 | 53° | 37°, vertically opposite | | 4 |
+| 3.6 · E04-2 | 52° | 38°, vertically opposite | | 4 |
+| 3.6 · E04-3 | 51° | 39°, vertically opposite | | 4 |
+| 3.6 · Worked example 7 | 35° | 55°, vertically opposite | | 4 indicative |
+| 3.6 · Worked example 8 | 34° | 56°, vertically opposite | | 4 indicative |
+| 9.1 · E03-0 | 35 mugs | An even number plus one is odd | 23 pairs | 6 |
+| 9.1 · E03-1 | 37 mugs | An even number plus one is odd | 24 pairs | 6 |
+| 9.1 · E03-2 | 39 mugs | An even number plus one is odd | 25 pairs | 6 |
+| 9.1 · E03-3 | 41 mugs | An even number plus one is odd | 26 pairs | 6 |
+
+The isolated imports updated 16 existing tasks, with a further version for the E01-2 illustration. The active releases replayed without changes, and the earlier algebra release fingerprint matched its receipt. Ten learner and assignment table snapshots and the earlier task versions matched.
+
+Twelve native tests, targeted lint and TypeScript passed. Edge checked the written questions, both worked examples and the retained geometry illustrations at 375 and 1280 CSS pixels. View as student opened the worked solution and marking guidance. The angle revision sheet now uses the labelled right-angle figure and renders on one A4 page. E1 and F retain the planned checks on repeated symmetry and parallel-edge tasks.

@@ -7,7 +7,7 @@ const sample = [
   ["area", "area-3.svg", "perpendicular height"],
   ["solids-volume", "solids-volume-7.svg", "Two adjoining blocks"],
   ["views-surface", "views-surface-5.svg", "Box with front width"],
-  ["angle-reasoning", "angle-reasoning-8.svg", "right angle is divided"],
+  ["angle-reasoning", "conditions-right-angle-56.svg", "Angle EOC is x°"],
 ] as const;
 
 for (const width of [375, 1280]) {
@@ -16,7 +16,7 @@ for (const width of [375, 1280]) {
     await page.setViewportSize({ width, height: 850 });
     for (const [lesson, path, text] of sample) {
       await page.goto(course + lesson + "#notes", { timeout: 90000 });
-      const image = page.locator(`#notes img[src$="/worked-geometry-${path}"]`);
+      const image = page.locator(`#notes img[src$="/${path.startsWith("conditions-") ? path : "worked-geometry-" + path}"]`);
       await expect(image).toHaveAttribute("alt", new RegExp(text));
       await expect.poll(() => image.evaluate((element: HTMLImageElement) => {
         element.scrollIntoView({ block: "center" });

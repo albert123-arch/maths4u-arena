@@ -257,6 +257,7 @@ import stage7DataEditions from "../../content/original/0862/stage7-data-editions
 import stage7GraphEditions from "../../content/original/0862/stage7-graph-editions.json";
 import stage7NumberModelEditions from "../../content/original/0862/stage7-number-model-editions.json";
 import { stage7AnswerEditions, withAnswerInstruction } from "./stage7-answer-editions";
+import stage7Conditions from "../../content/original/0862/stage7-condition-editions.json";
 import stage8DataEdition from "../../content/original/0862/stage8-data-edition.json";
 import stage8GraphEdition from "../../content/original/0862/stage8-graph-edition.json";
 import stage8ModelEditions from "../../content/original/0862/stage8-model-editions.json";
@@ -824,6 +825,33 @@ for (const edition of stage7AnswerEditions) {
   revisionHistory.push(revision);
 }
 
+for (const edition of stage7Conditions.editions) {
+  const previous = bankRevisions.get(edition.key)?.current;
+  if (previous?.version !== edition.previousVersion
+    || !previous.lessons.every(lesson => edition.lessons.includes(lesson.id))
+    || previous.lessons.length !== edition.lessons.length) {
+    throw new Error("Unexpected Stage 7 condition edition base " + edition.key);
+  }
+  const patches = new Map(edition.questions.map(question => [question.id, question]));
+  const questions = previous.questions.flatMap(question => {
+    const patch = patches.get(question.id);
+    if (!patch) return [];
+    if (question.collection !== "exam" || question.fields.length) throw new Error("Expected a written task " + question.id);
+    return [{ ...question, ...patch }];
+  });
+  if (questions.length !== edition.questions.length) throw new Error("Unknown Stage 7 condition question " + edition.key);
+  const next = reviseQuestionBank(previous, {
+    version: edition.version,
+    questions,
+    assets: edition.assets.length ? [
+      ...(previous.assets ?? []).filter(asset => asset.role !== "STATEMENT" || !patches.has(asset.question_uid)),
+      ...edition.assets,
+    ] : previous.assets,
+  });
+  bankRevisions.set(edition.key, next);
+  revisionHistory.push(next);
+}
+
 export const contentPackages: ContentPackage[] = [...primaryPackages, ...igcsePackages, ...addmathsPackages, ...lowerSecondaryPackages]
   .map(p => bankRevision(p.key)?.current ?? contentPackageSchema.parse(p));
 export function publicChapterPath(p: ContentPackage) {
@@ -839,7 +867,8 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
     const l = p?.lessons.find(l => l.id === key);
     if (!p || !l || version && p.version !== version) continue;
     const previous = revision?.current.version === p.version ? revision.previous.version : undefined;
-    const earlierDraftChanges = previous && stage7AnswerEditions.some(edition => edition.key === p.key && edition.version === p.version)
+    const earlierDraftChanges = previous && [...stage7AnswerEditions, ...stage7Conditions.editions]
+      .some(edition => edition.key === p.key && edition.version === p.version)
       ? new Set(packageTopic(key, previous)?.revisedQuestions)
       : undefined;
     // These editions preserve the tasks and answer fields. Keep the previous draft

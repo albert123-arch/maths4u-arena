@@ -33,12 +33,11 @@ test("Stage 7 geometry adds only original statement figures and preserves earlie
   }
   assert.deepEqual(Object.fromEntries(counts), { "shapes-lines": 44, area: 32, "solids-volume": 44, "views-surface": 44, "angle-reasoning": 44 });
   for (const lesson of after.lessons) {
-    const latest = packageTopic(lesson.id)!;
+    const illustrated = packageTopic(lesson.id, correction.version)!;
     const previous = packageTopic(lesson.id, edition.previousVersion)!;
-    assert.equal(latest.version, correction.version);
-    assert(latest.compatibleVersions?.includes(edition.version));
-    assert(latest.compatibleVersions?.includes(edition.previousVersion));
-    assert.deepEqual(latest.revisedQuestions, previous.revisedQuestions);
+    assert(illustrated.compatibleVersions?.includes(edition.version));
+    assert(illustrated.compatibleVersions?.includes(edition.previousVersion));
+    assert.deepEqual(illustrated.revisedQuestions, previous.revisedQuestions);
   }
 });
 

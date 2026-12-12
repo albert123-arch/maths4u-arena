@@ -154,6 +154,7 @@ import addmathsIntegration from "../../content/original/0606/integration-study.j
 import addmathsKinematics from "../../content/original/0606/kinematics-study.json";
 import stage7Study from "../../content/original/0862/stage-7-study.json";
 import stage7WorkedGeometry from "../../content/original/0862/stage7-worked-geometry.json";
+import stage7Conditions from "../../content/original/0862/stage7-condition-editions.json";
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
 import stage7RatioPilot from "../../content/original/0862/stage-7-ratio-pilot-study.json";
 import stage7RatioPilotBank from "../../content/original/0862/stage-7-ratio-pilot-bank.json";
@@ -953,6 +954,25 @@ const stage8TileInvestigation: AuthoredLesson["sections"][number] = {
 };
 
 function lessonById(id: string, version?: string): AuthoredLesson | undefined {
+  const conditionEdition = stage7Conditions.editions.find(edition => edition.version === version && edition.lessons.includes(id));
+  if (conditionEdition) {
+    const lesson = lessonById(id, conditionEdition.previousVersion);
+    if (!lesson || id !== "lower-0862-s7-angle-reasoning") return lesson;
+    return {
+      ...lesson,
+      examples: lesson.examples.map((example, index) => {
+        const corrected = stage7Conditions.examples.find(item => item.index === index);
+        return corrected ? { ...example, question: corrected.question, solution: corrected.solution } : example;
+      }),
+      revision: {
+        ...lesson.revision,
+        body: lesson.revision.body.replace(
+          /<p><img src="\/assets\/study\/0862\/stage-7\/parallel-angles\.svg"[^>]*><\/p>/,
+          stage7Conditions.revisionFigure,
+        ),
+      },
+    };
+  }
   const answerEdition = stage7AnswerEditions.find(edition => edition.version === version
     && edition.lessons.some(key => id === "lower-0862-s7-" + key));
   if (answerEdition) {
