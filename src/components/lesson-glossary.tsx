@@ -6,7 +6,7 @@ import { Button } from "./controls";
 import { MathContent } from "./ui";
 import styles from "./lesson-study.module.css";
 
-export function useLessonGlossary(words: StudyLesson["glossary"], id: string) {
+export function useLessonGlossary(words: StudyLesson["glossary"], id: string, inlineOnly = false) {
   const trigger = useRef<HTMLElement>(null), popup = useRef<HTMLDivElement>(null), closeButton = useRef<HTMLButtonElement>(null);
   const [term, setTerm] = useState<number | null>();
   const [fallback, setFallback] = useState(false);
@@ -44,7 +44,7 @@ export function useLessonGlossary(words: StudyLesson["glossary"], id: string) {
 
   const selected = typeof term === "number" ? words[term] : null;
   const glossary = words.length > 0 && <>
-    <Button variant="outline" aria-haspopup="dialog" aria-controls={id} onClick={event => show(null, event.currentTarget)}>Lesson glossary</Button>
+    {!inlineOnly && <Button variant="outline" aria-haspopup="dialog" aria-controls={id} onClick={event => show(null, event.currentTarget)}>Lesson glossary</Button>}
     <div ref={popup} id={id} popover="auto" role="dialog" aria-labelledby={id + "-heading"} data-lesson-glossary-popup
       className={styles.glossaryPopup} data-fallback={fallback || undefined}
       onToggle={event => { if (event.newState === "closed") restoreFocus(); }}

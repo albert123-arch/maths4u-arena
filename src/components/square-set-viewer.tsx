@@ -141,7 +141,7 @@ export function SquareSetViewer({ lesson, sessionReady, enabled, reportReady = s
       : <ButtonLink href={authHref("login", returnPath)} variant="text">Sign in to save</ButtonLink>)}
     {stageSeven && <StageSevenShare path={topic.path} questionPath={returnPath}
       questionNumber={questions.findIndex(question => question.uid === current.uid) + 1} />}
-    {display && !stageSeven && <>
+    {display && !display.standalone && !stageSeven && <>
       <Button variant="outline" onClick={display.toggleFocus}>{display.focused ? "Exit focus" : "Focus mode"}</Button>
       <Button variant="outline" onClick={display.screen === "normal" ? display.enterFullscreen : display.exitFullscreen}>
         {display.screen === "normal" ? "Fullscreen" : "Exit fullscreen"}

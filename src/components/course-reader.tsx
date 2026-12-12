@@ -10,6 +10,7 @@ import { Button } from "./controls";
 import styles from "./course-reader.module.css";
 import { ReaderDisplayContext, useReaderDisplay } from "./reader-display";
 import { CourseTools } from "./contextual-tools";
+import { ChaptersButton, CloseSidebar } from "./lesson-toolbar";
 
 function ChapterContents({ chapter, number, active, lessonId, onNavigate, stageSeven }: {
   chapter: ReaderChapter; number: string | number; active: boolean; lessonId?: string; onNavigate?: () => void; stageSeven: boolean;
@@ -40,14 +41,24 @@ export function CourseContents({ reader, onNavigate }: { reader: CourseReaderDat
   </nav>;
 }
 
-export function CourseReader({ reader, children }: { reader: CourseReaderData; children: ReactNode }) {
+export function StandaloneLessonReader({ children }: { children: ReactNode }) {
+  const readingContent = useRef<HTMLDivElement>(null);
+  const display = useReaderDisplay(true, readingContent, "standalone");
+  return <div ref={readingContent} className={styles.reader} data-lesson-toolbar data-standalone
+    data-reader-focus={display.focused || undefined} data-contents-hidden={display.hideContents || undefined}>
+    <ReaderDisplayContext.Provider value={display}>{children}</ReaderDisplayContext.Provider>
+  </div>;
+}
+
+export function CourseReader({ reader, children, lessonToolbar }: { reader: CourseReaderData; children: ReactNode; lessonToolbar?: boolean }) {
   const trigger = useRef<HTMLButtonElement>(null), drawer = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false), drawerId = useId();
   const readingContent = useRef<HTMLDivElement>(null);
-  const display = useReaderDisplay(!!reader.lessonId, readingContent);
   const pathname = usePathname(), params = useSearchParams();
   const stageSeven = reader.slug === stageSevenSlug;
   const directory = stageSeven && !reader.lessonId && pathname.replace(/^\/ru\//, "/") === reader.href && !params.has("chapter");
+  const integrated = stageSeven && lessonToolbar && !!reader.lessonId;
+  const display = useReaderDisplay(!!reader.lessonId || (stageSeven && !directory), readingContent, stageSeven ? "stage7" : undefined);
   const chapter = reader.chapters.find(item => item.id === reader.chapterId)!;
   const chapterLabel = stageSeven && stageSevenChapterNumbers.has(chapter.id)
     ? `Chapter ${stageSevenChapterNumbers.get(chapter.id)} · ${chapter.title}`
@@ -56,7 +67,7 @@ export function CourseReader({ reader, children }: { reader: CourseReaderData; c
   const index = lessons.findIndex(lesson => lesson.id === reader.lessonId);
   const previous = index > 0 ? lessons[index - 1] : undefined;
   const next = index >= 0 ? lessons[index + 1] : undefined;
-  const displayButtons = reader.lessonId && <>
+  const displayButtons = reader.lessonId && !integrated && <>
     <Button className={styles.desktopContentsButton} variant="outline" onClick={display.toggleContents}>
       {display.hideContents ? "Show contents" : "Hide menu"}
     </Button>
@@ -66,10 +77,10 @@ export function CourseReader({ reader, children }: { reader: CourseReaderData; c
     </Button>
     {display.screen === "fallback" && <span className={styles.displayNotice} role="status">Browser fullscreen is unavailable. Focus mode is active.</span>}
   </>;
-  return <div className={styles.reader} data-course-reader data-reader-focus={display.focused || undefined}
+  return <div className={styles.reader} data-course-reader data-reader-focus={display.focused || undefined} data-lesson-toolbar={integrated || undefined}
     data-contents-hidden={display.hideContents || undefined} data-stage-seven={stageSeven || undefined} data-directory={directory || undefined}>
-    <aside className={styles.sidebar}>
-      <h2>Contents</h2>
+    <aside className={styles.sidebar} id={display.contentsId}>
+      <h2>Contents{stageSeven && !directory && <CloseSidebar display={display} />}</h2>
       <CourseContents reader={reader} />
     </aside>
     <div className={styles.reading}>
@@ -80,6 +91,7 @@ export function CourseReader({ reader, children }: { reader: CourseReaderData; c
           {!directory && (reader.lessonId ? <Link href={chapter.href} prefetch={false}>{chapterLabel}</Link>
             : <span aria-current="page">{chapterLabel}</span>)}
         </nav>
+        {stageSeven && !directory && !reader.lessonId && <ChaptersButton display={display} />}
         <Button className={styles.drawerButton} variant="outline" ref={trigger} aria-haspopup="dialog" aria-expanded={open} aria-controls={drawerId}
           onClick={() => { drawer.current?.showModal(); setOpen(true); }}>{reader.lessonId ? "Show contents" : "Contents"}</Button>
       </div>
@@ -91,12 +103,7 @@ export function CourseReader({ reader, children }: { reader: CourseReaderData; c
           {open && <CourseContents reader={reader} onNavigate={() => drawer.current?.close()} />}
         </div>
       </dialog>
-      {displayButtons && <div className={styles.displayControls} role="group" aria-label="Reading display">
-        {stageSeven && !display.focused ? <details className={styles.displayMenu}>
-          <summary>Display options</summary>
-          <div>{displayButtons}</div>
-        </details> : displayButtons}
-      </div>}
+      {displayButtons && <div className={styles.displayControls} role="group" aria-label="Reading display">{displayButtons}</div>}
       <div ref={readingContent}><ReaderDisplayContext.Provider value={reader.lessonId ? display : null}>{children}</ReaderDisplayContext.Provider></div>
       {(previous || next) && <nav className={styles.neighbours} aria-label="Lesson navigation">
         {previous && <Link href={previous.href} prefetch={false} rel="prev"><small>← Previous lesson</small>{previous.title}</Link>}

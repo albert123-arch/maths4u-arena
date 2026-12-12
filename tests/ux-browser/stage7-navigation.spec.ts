@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const course = "/courses/maths4u-0862-stage-7";
 const symmetry = course + "/topics/lower-0862-s7-polygons-symmetry";
+const probability = course + "/topics/lower-0862-s7-probability-language";
 
 for (const [width, height] of [[375, 812], [1280, 800]]) {
   test(`chapter 3 opens a visible first answer at ${width}px`, async ({ page }) => {
@@ -101,4 +102,137 @@ test("student and View as student use the same first-question flow", async ({ br
       await context.close();
     }
   }
+});
+
+test("chapters can be hidden from the current section and stay hidden across lessons", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(probability + "#scale");
+  const sidebar = page.locator("[data-course-reader] > aside");
+  const scale = page.locator("#scale-title");
+  const bar = page.locator(".square-nav");
+  await expect(page.locator("#notes[data-interactive]")).toBeVisible();
+  await expect(scale).toBeInViewport();
+  await expect(sidebar).toBeInViewport();
+  const initialWidth = await scale.evaluate(node => node.clientWidth);
+  const openMenu = bar.getByRole("button", { name: /Lesson menu/ });
+  await expect(openMenu).toBeInViewport();
+  await openMenu.click();
+  await page.getByRole("dialog").getByRole("button", { name: "Hide chapters" }).click();
+  await expect(sidebar).toBeHidden();
+  await expect(scale).toBeInViewport();
+  expect(await scale.evaluate(node => node.clientWidth)).toBeGreaterThan(initialWidth);
+  await page.reload();
+  await expect(bar.getByRole("button", { name: "Show chapters" })).toBeVisible();
+  await expect(scale).toBeInViewport();
+  await page.goto(symmetry + "#notes");
+  await expect(sidebar).toBeHidden();
+  await bar.getByRole("button", { name: "Show chapters" }).click();
+  await expect(sidebar).toBeInViewport();
+  await expect(page.getByRole("link", { name: "Lines of symmetry", exact: true })).toBeVisible();
+  await page.goto(course + "/chapters/shape-measure");
+  await page.getByRole("button", { name: "Hide chapters" }).click();
+  await expect(sidebar).toBeHidden();
+  await page.getByRole("button", { name: "Show chapters" }).click();
+  await expect(sidebar).toBeVisible();
+});
+
+test("Board keeps the lesson clear, supports section jumps and restores the practice question", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(probability + "#notes");
+  const nav = page.locator(".square-nav");
+  const board = nav.getByRole("button", { name: "Board", exact: true });
+  const heading = page.locator("#chance-title");
+  const menu = page.getByRole("dialog", { name: "Lesson menu" });
+  await expect(page.locator("#notes[data-interactive]")).toBeVisible();
+  await expect(heading).toBeInViewport();
+  await expect(page.getByText(/^Section 1 of 4 · Core/)).toBeHidden();
+  await expect(page.getByText("Lesson glossary", { exact: true }).filter({ visible: true })).toHaveCount(0);
+  await board.click();
+  await expect(page.locator(".topbar")).toBeHidden();
+  await expect(page.locator("[data-course-reader] > aside")).toBeHidden();
+  await expect(nav.getByRole("link")).toHaveCount(0);
+  await expect(heading).toBeInViewport();
+  expect(await heading.evaluate(node => node.getBoundingClientRect().top)).toBeLessThan(48);
+  const tools = nav.locator("[data-board-tools]");
+  expect(await tools.evaluate(node => node.getBoundingClientRect().left)).toBeGreaterThan(
+    await page.locator("#notes").evaluate(node => node.getBoundingClientRect().right));
+  await tools.getByRole("button", { name: "Next section" }).click();
+  await expect(page.locator("#scale-title")).toBeInViewport();
+  await tools.getByRole("button", { name: "Previous section" }).click();
+  await expect(heading).toBeInViewport();
+  await tools.getByRole("button", { name: /Lesson menu/ }).click();
+  await expect(menu).toBeVisible();
+  await menu.getByText("Lesson glossary", { exact: true }).click();
+  await expect(menu.locator("dt").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(tools).toBeVisible();
+  await tools.getByRole("button", { name: /Lesson menu/ }).click();
+  await menu.getByRole("link", { name: "Practice", exact: true }).click();
+  const question = page.locator("#practice .square-question h3").first();
+  await expect(question).toBeInViewport();
+  const answer = page.locator("#practice input[type=radio]").first();
+  await answer.check();
+  await tools.getByRole("button", { name: "Exit board" }).click();
+  await expect(nav.getByRole("link", { name: "Notes" })).not.toBeInViewport();
+  await expect(question).toBeInViewport();
+  await expect(answer).toBeChecked();
+  await nav.getByRole("button", { name: /Lesson menu/ }).click();
+  await menu.getByRole("button", { name: "Board", exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(nav.getByRole("button", { name: /Lesson menu/ })).toBeInViewport();
+  await expect(question).toBeInViewport();
+});
+
+test("the 0606 Cubic sketch studio stays clear of the section strip when drawing", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 768 });
+  await page.goto("/courses/maths4u-0606/topics/addmaths-0606-equations-inequalities-graphs-cubic-sketches#cubic-feature-lab");
+  await expect(page.locator("#notes[data-interactive]")).toBeVisible();
+  const surface = page.locator("#cubic-feature-lab [data-sketch-surface]").first();
+  await surface.evaluate(el => el.scrollIntoView({ block: "center" }));
+  const nav = page.locator(".square-nav");
+  const menu = page.getByRole("dialog", { name: "Lesson menu" });
+  await expect(nav.getByRole("link", { name: "Examples" })).not.toBeInViewport();
+  await expect(nav.getByRole("button", { name: "Lesson menu" })).toBeInViewport();
+  await page.getByRole("button", { name: "Close sidebar" }).click();
+  await expect(page.locator("#notes > aside")).toBeHidden();
+  await expect(surface).toBeInViewport();
+  await nav.getByRole("button", { name: "Lesson menu" }).click();
+  await menu.getByRole("button", { name: "Board", exact: true }).click();
+  await expect(surface).toBeInViewport();
+  await expect(page.locator(".topbar")).toBeHidden();
+  const canvas = (await surface.boundingBox())!;
+  expect(canvas.x + canvas.width).toBeLessThan((await nav.locator("[data-board-tools]").boundingBox())!.x);
+  await page.mouse.move(canvas.x + canvas.width * 0.4, canvas.y + canvas.height * 0.5);
+  await page.mouse.down();
+  await page.mouse.move(canvas.x + canvas.width * 0.55, canvas.y + canvas.height * 0.6, { steps: 8 });
+  await page.mouse.up();
+  await expect(surface.locator("[data-sketch-stroke]")).toHaveCount(1);
+  await nav.getByRole("button", { name: "Exit board" }).click();
+  await expect(surface.locator("[data-sketch-stroke]")).toHaveCount(1);
+  await expect(nav.getByRole("link", { name: "Practice" })).not.toBeInViewport();
+});
+
+test("small screens keep the lesson tabs and the menu within reach", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(probability + "#notes");
+  const nav = page.locator(".square-nav");
+  for (const width of [375, 320, 768, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 812 });
+    await expect.poll(() => nav.evaluate(node => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.setViewportSize({ width: 375, height: 812 });
+  await nav.getByRole("button", { name: /Lesson menu/ }).click();
+  const menu = page.getByRole("dialog", { name: "Lesson menu" });
+  await menu.getByRole("link", { name: /chance scale/ }).click();
+  await expect(menu).toBeHidden();
+  await expect(page.locator("#scale-title")).toBeInViewport();
+  await nav.getByRole("link", { name: "Practice", exact: true }).click();
+  await expect(page.locator("#practice .square-question h3").first()).toBeInViewport();
+  await nav.getByRole("button", { name: /Lesson menu/ }).click();
+  await menu.getByRole("button", { name: "Board", exact: true }).click();
+  await expect(page.locator("#practice .square-question h3").first()).toBeInViewport();
+  await nav.getByRole("button", { name: "Exit board" }).click();
+  await expect(nav.getByRole("link", { name: "Practice", exact: true })).toBeInViewport();
 });

@@ -19,6 +19,8 @@ import { SquareExamViewer, SquareSetViewer, useQuestionAccountStatus } from "./s
 import { isExamQuestion, usesExamQuestionViewer } from "@/lib/question-viewer-model";
 import { isStageSeven, stageSevenLessonNumbers, symmetryLessonId } from "@/lib/stage-seven-navigation";
 import { StageSevenShare, SymmetrySectionLinks } from "./stage-seven-share";
+import { ReaderDisplayContext } from "./reader-display";
+import { LessonToolbar } from "./lesson-toolbar";
 
 const sectionIds = ["notes", "examples", "practice", "challenge", "review"];
 const collectionOrder = ["diagnostic", "short", "variant", "exam", "mixed"];
@@ -33,6 +35,9 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const [activeNote, setActiveNote] = useState(study?.sections[0]?.id ?? "");
   const topic = lesson.topic, actor = useContext(ActorContext), state = useSquareProgress(sessionReady, topic);
   const stageSeven = !lesson.draft && isStageSeven(topic.path);
+  const display = useContext(ReaderDisplayContext);
+  const lessonMenu = useRef<HTMLDialogElement>(null);
+  const toolbar = (stageSeven || display?.standalone) && study && display;
   const lessonNumber = stageSeven ? stageSevenLessonNumbers.get(topic.lessonId) : undefined;
   const [resume, setResume] = useState<string>();
   const paperPracticeLabel = igcsePaperFilter(topic);
@@ -91,12 +96,15 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".topbar"), nav = sectionNav.current, lessonRoot = root.current;
     if (!header || !nav || !lessonRoot) return;
-    let frame = 0, lastHeader = -1, lastNav = -1;
+    let frame = 0, lastHeader = -1, lastNav = -1, lastTabs = -1;
     const sections = sectionIds.map(id => document.getElementById(id));
     const notes = study?.sections.map(section => document.getElementById(section.id)) ?? [];
     function update() {
       frame = 0;
-      const headerHeight = header!.getBoundingClientRect().height, navHeight = nav!.getBoundingClientRect().height;
+      const headerHeight = header!.getBoundingClientRect().height;
+      const tabs = nav!.getBoundingClientRect();
+      const navHeight = getComputedStyle(nav!).position === "sticky" ? tabs.height : 0;
+      nav!.toggleAttribute("data-away", !navHeight && tabs.bottom <= headerHeight);
 
       const boundary = headerHeight + navHeight + 24;
       let selected = "notes";
@@ -111,8 +119,12 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       const link = nav!.querySelector<HTMLAnchorElement>('[href="#' + selected + '"]');
       const left = nav!.scrollLeft, right = left + nav!.clientWidth;
       const linkLeft = link?.offsetLeft ?? left, linkRight = linkLeft + (link?.offsetWidth ?? 0);
-      if (lastHeader !== headerHeight) lessonRoot!.style.setProperty("--lesson-header-height", (lastHeader = headerHeight) + "px");
+      if (lastHeader !== headerHeight) {
+        lessonRoot!.style.setProperty("--lesson-header-height", (lastHeader = headerHeight) + "px");
+        if (stageSeven) lessonRoot!.closest<HTMLElement>("[data-course-reader]")?.style.setProperty("--reader-header-height", headerHeight + "px");
+      }
       if (lastNav !== navHeight) lessonRoot!.style.setProperty("--lesson-nav-height", (lastNav = navHeight) + "px");
+      if (lastTabs !== tabs.height) lessonRoot!.style.setProperty("--lesson-tabs-height", (lastTabs = tabs.height) + "px");
       if (linkLeft < left) nav!.scrollLeft = linkLeft;
       else if (linkRight > right) nav!.scrollLeft = left + linkRight - right;
     }
@@ -202,6 +214,8 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const nextExam = examRoute ? readyExams[0] : lesson.questions.find(q => q.collection === "mixed" || q.collection === "exam");
   const next = primary.find(q => !state.snapshot.states[q.family]?.correct) ?? nextExam ?? (examRoute?.starters.length ? undefined : primary[0]);
   const markRead = actor && !teacher && <Button disabled={!!lens || !state.ready || !!state.snapshot.notesRead} onClick={() => void state.markRead()}>{state.snapshot.notesRead ? t("✓ Конспект прочитан", "✓ Notes marked as read") : t("Отметить прочитанным", "Mark notes as read")}</Button>;
+  const sectionLinks = [t("Конспект", "Notes"), t("Примеры", "Examples"), t("Практика", "Practice"), lang === "ru" ? "Задачи" : <><span className="square-tab-full">Exam-style</span><span className="square-tab-short">Exam</span></>, t("Повторение", "Review")].map((label, i) =>
+    <a key={sectionIds[i]} href={"#" + sectionIds[i]} aria-current={active === sectionIds[i] ? "location" : undefined}>{label}</a>);
   return <div className="square-lesson" ref={root} data-structured-notes={study ? "" : undefined}>
     {lesson.draft&&<p className="muted">{t("Не опубликовано · предпросмотр администратора","Unpublished · administrator preview")}</p>}
     {!inCourseReader && <nav className="square-crumbs" aria-label={t("Путь", "Breadcrumb")}>
@@ -221,7 +235,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       <ButtonLink className="square-quick-check" variant="text" href="#practice">{t("Начать с короткой проверки →", "Try the quick check →")}</ButtonLink>
       {contextualTools && <LessonTools key={topic.lessonId} lessonId={topic.lessonId} hasQuestions={!!lesson.questions.length}
         packageKey={topic.packageKey} classroom={!!(topic.packageKey && study)} revisionHref={revisionAvailable ? topic.path + "?view=revision" : undefined} />}
-      {stageSeven && <StageSevenShare path={topic.path} />}
+      {stageSeven && !toolbar && <StageSevenShare path={topic.path} />}
       {!contextualTools && teacher && !lesson.draft && <ButtonLink data-reading-extra href={"/teacher/works/new?topic=" + topic.lessonId}>{t("Задание из темы", "Assign from this topic")} →</ButtonLink>}
     </header>
     {!lesson.draft && paperPracticeLabel && <nav className="row" aria-label={paperPracticeLabel} style={{ flexWrap: "wrap" }}>
@@ -250,11 +264,15 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       </nav>
     </details>}
     <nav className="square-nav" ref={sectionNav} aria-label={t("Разделы урока", "Lesson sections")}>
-      {[t("Конспект", "Notes"), t("Примеры", "Examples"), t("Практика", "Practice"), lang === "ru" ? "Задачи" : <><span className="square-tab-full">Exam-style</span><span className="square-tab-short">Exam</span></>, t("Повторение", "Review")].map((label, i) =>
-        <a key={sectionIds[i]} href={"#" + sectionIds[i]} aria-current={active === sectionIds[i] ? "location" : undefined}>{label}</a>)}
+      {toolbar && study
+        ? <LessonToolbar display={toolbar} menu={lessonMenu} number={lessonNumber} active={active} note={activeNote} sections={study.sections}>
+          {sectionLinks}
+        </LessonToolbar>
+        : sectionLinks}
     </nav>
     {study
       ? <LessonStudy readerGlossary={inCourseReader} lesson={lesson} study={study} activeId={activeNote} checkpoints={checkpoints.checks} onCheckpoint={checkpoints.record} session={studySession}
+        menuRef={lessonMenu} menu={toolbar ? { title: [lessonNumber, topic.title].filter(Boolean).join(" "), links: sectionLinks, display: toolbar } : undefined}
         introduction={stageSeven && topic.lessonId === symmetryLessonId ? <SymmetrySectionLinks sections={study.sections.map(section => section.id)} /> : undefined}>{markRead}</LessonStudy>
       : <section className="card square-reading" id="notes"><MathContent html={lesson.notes} />{markRead}</section>}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-diff-tangent-estimates" && topic.version === "1.1.0" &&

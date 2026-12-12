@@ -583,3 +583,9 @@ Local visual pilot at the ordinary lesson route. Edition 1.1.1 adds a versioned 
 The Stage 7 course opens to numbered chapters and a lesson search. Chapter 3 expands in place. The Symmetry lesson links to regular polygons, lines of symmetry and rotational symmetry with small diagrams. Practice opens at the question, with the question list and saved position available under Questions. Share links and QR codes open a section or a specific question. Lesson numbering is keyed by the existing chapter and lesson IDs.
 
 Local Edge checks covered the two-click route through Chapter 3 at 375 × 812 and 1280 × 800, search, keyboard dismissal, question history, reload, return to the expanded chapter, sharing and the saved position. Isolated student and View as student sessions opened the first question and revealed its worked solution through the existing support controls. The pilot edits the interface only. Classroom observation is pending.
+
+## 2026-12-12 • Smartboard navigation
+
+The shared lesson tabs scroll with the page above 640 CSS pixels. Phone navigation remains sticky. In Stage 7 and the standalone 0606 lessons, a small button in the page margin opens the lesson menu after the tabs scroll away. It contains section links, time estimates, the glossary and display controls. Closing the sidebar saves the choice for that layout on this device.
+
+Board hides the site header and sidebar, enlarges the lesson and reserves space beside it for section changes and exit. Local browser checks covered Probability 5.1, Symmetry 3.1 and the 0606 Cubic sketch studio, including a drawn stroke across a display change. Chromium touch emulation at 1536 × 864 covered Board and browser fullscreen. Physical smartboard testing remains pending.
