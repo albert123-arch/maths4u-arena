@@ -693,3 +693,7 @@ All 348 existing variants and all 55 worked examples now have a labelled SVG acr
 Three isolated imports updated 140, 156 and 52 tasks with zero creations or retirements. The repeated plans returned already applied and ten learner and assignment tables kept identical snapshots. Eighteen representative images were reviewed visually. Nine native tests passed across the Stage 8 models, graphs and data editions. Two broader Stage 7 ratio tests also fail on the preceding commit.
 
 Edge verified Practice and worked figures across the seven lessons at 375 and 1280 px, and the empty outcome grid in a written spinner task. TypeScript and the Git whitespace check passed. The revised lessons are available locally and await classroom observation.
+
+## 2026-12-12 • 9709 Pure 1 secant and tangent explorer
+
+Overview retains the same axes, ticks and curve for a selected function as the contact point and horizontal separation change. The plot shows the axes at zero and keeps the zoom centred on P when the learner explicitly selects Zoom near P. Edge checks at 375 and 1280 px covered the reported contact values of 0.5 and −0.75, Q on either side, and returning from zoom to the fixed overview. TypeScript and the Git whitespace check passed locally.

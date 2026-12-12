@@ -7,16 +7,17 @@ import { ExplorerRange, InteractiveExplorer } from "./interactive-explorer";
 
 const curves = {
   quadratic: { label: "x² − 2x + 3", formula: "x^2-2x+3", value: (x: number) => x * x - 2 * x + 3,
-    slope: (x: number) => 2 * x - 2 },
+    slope: (x: number) => 2 * x - 2, overview: { minY: -4, maxY: 20, stepY: 4 } },
   cubic: { label: "x³ − 3x", formula: "x^3-3x", value: (x: number) => x ** 3 - 3 * x,
-    slope: (x: number) => 3 * x ** 2 - 3 },
+    slope: (x: number) => 3 * x ** 2 - 3, overview: { minY: -20, maxY: 20, stepY: 5 } },
   shifted: { label: "2x² + x − 1", formula: "2x^2+x-1", value: (x: number) => 2 * x * x + x - 1,
-    slope: (x: number) => 4 * x + 1 },
+    slope: (x: number) => 4 * x + 1, overview: { minY: -4, maxY: 24, stepY: 4 } },
 };
 type Curve = keyof typeof curves;
 const separations = [-1, -0.1, -0.01, 0, 0.01, 0.1, 1];
 const comparison = [-0.1, -0.01, 0.01, 0.1];
 const initial = { contact: "1", separation: "0.1", view: "overview" };
+const overviewMinX = -3, overviewMaxX = 3, zoomRadius = 0.35;
 const format = (n: number) => Number(n.toFixed(5));
 const chord = (f: (x: number) => number, a: number, h: number) => (f(a + h) - f(a)) / h;
 const formulas = Object.fromEntries(Object.entries(curves).map(([key, curve]) => [
@@ -26,23 +27,26 @@ const formulas = Object.fromEntries(Object.entries(curves).map(([key, curve]) =>
 function SecantPlot({ curve, a, h, zoom, showTangent, clip }: {
   curve: Curve; a: number; h: number; zoom: boolean; showTangent: boolean; clip: string;
 }) {
-  const { value, slope } = curves[curve];
-  const span = zoom ? 0.35 : 2.5;
-  const minX = a - span, maxX = a + span, yP = value(a);
+  const { value, slope, overview } = curves[curve];
+  const minX = zoom ? a - zoomRadius : overviewMinX, maxX = zoom ? a + zoomRadius : overviewMaxX;
+  const yP = value(a);
   const samples = Array.from({ length: 121 }, (_, i) => {
     const x = minX + i * (maxX - minX) / 120;
     return { x, y: value(x) };
   });
   const heights = samples.map(point => point.y);
   const lo = Math.min(yP, ...heights), hi = Math.max(yP, ...heights), pad = Math.max((hi - lo) * 0.18, 0.12);
-  const minY = lo - pad, maxY = hi + pad;
+  const minY = zoom ? lo - pad : overview.minY, maxY = zoom ? hi + pad : overview.maxY;
+  const xTicks = zoom ? [minX, (minX + maxX) / 2, maxX] : [-3, -2, -1, 0, 1, 2, 3];
+  const yTicks = zoom ? [minY, (minY + maxY) / 2, maxY] :
+    Array.from({ length: (maxY - minY) / overview.stepY + 1 }, (_, i) => minY + i * overview.stepY);
   const sx = (x: number) => 40 + 330 * (x - minX) / (maxX - minX);
   const sy = (y: number) => 204 - 180 * (y - minY) / (maxY - minY);
   const line = (gradient: number) => `M40 ${sy(yP + gradient * (minX - a))} L370 ${sy(yP + gradient * (maxX - a))}`;
   function point(x: number, name: string, color: string) {
     const px = sx(x), py = sy(value(x));
     const labelX = name === "P" ? px - 9 : px + 9;
-    return <g fill={color}>
+    return <g fill={color} data-plot-point={name}>
       <circle cx={px} cy={py} r="4" />
       <text x={labelX} y={py - 9} textAnchor={name === "P" ? "end" : "start"} fontSize="12">{name}</text>
     </g>;
@@ -50,13 +54,20 @@ function SecantPlot({ curve, a, h, zoom, showTangent, clip }: {
   return <svg viewBox="0 0 392 239" role="img" aria-label={h === 0 ? "Curve with tangent at P" :
     showTangent ? "Curve with the chord PQ and tangent at P" : "Curve and chord through points P and Q"}>
     <defs><clipPath id={clip}><rect x="40" y="24" width="330" height="180" /></clipPath></defs>
-    <path d="M40 24V204H374" fill="none" stroke="currentColor" strokeOpacity=".65" />
-    <text x="24" y="18" fontSize="13">y</text>
-    <text x="377" y="209" fontSize="13">x</text>
-    {[minX, a, maxX].map(x => <text key={x} x={sx(x)} y="224" textAnchor="middle" fontSize="11">{format(x)}</text>)}
-    {[minY, yP, maxY].map(y => <text key={y} x="36" y={sy(y) + 4} textAnchor="end" fontSize="10">{Number(y.toPrecision(3))}</text>)}
+    <rect x="40" y="24" width="330" height="180" fill="none" stroke="currentColor" strokeOpacity=".2" />
+    <text x={minX <= 0 && maxX >= 0 ? sx(0) : 40} y="17" textAnchor="middle" fontSize="13">y</text>
+    <text x="377" y={minY <= 0 && maxY >= 0 ? sy(0) + 4 : 209} fontSize="13">x</text>
+    {xTicks.map(x => <g key={x}>
+      <path d={`M${sx(x)} 204v4`} stroke="currentColor" />
+      <text x={sx(x)} y="223" textAnchor="middle" fontSize="11">{format(x)}</text>
+    </g>)}
+    {yTicks.map(y => <g key={y}>
+      <path d={`M36 ${sy(y)}h4`} stroke="currentColor" />
+      <text x="33" y={sy(y) + 4} textAnchor="end" fontSize="10">{Number(y.toPrecision(3))}</text>
+    </g>)}
     <g clipPath={`url(#${clip})`}>
-      <path d={`M40 ${sy(0)}H370 M${sx(0)} 24V204`} fill="none" stroke="currentColor" strokeOpacity=".35" />
+      <path data-plot-axis="x" d={`M40 ${sy(0)}H370`} fill="none" stroke="currentColor" strokeOpacity=".6" />
+      <path data-plot-axis="y" d={`M${sx(0)} 24V204`} fill="none" stroke="currentColor" strokeOpacity=".6" />
       <polyline points={samples.map(({ x, y }) => `${sx(x).toFixed(2)},${sy(y).toFixed(2)}`).join(" ")}
         fill="none" stroke="var(--c-primary)" strokeWidth="2.4" />
       {h !== 0 && <path d={line(chord(value, a, h))} fill="none" stroke="var(--c-warning-text)" strokeWidth="2" />}
@@ -106,7 +117,7 @@ export default function SecantTangentExplorer() {
       <div role="status">
         <p>Chord gradient: {h === 0 ? "Undefined at h = 0" : format(chord(value, a, h))}</p>
         <p>Tangent gradient: {showTangent ? format(slope(a)) : "Predict before revealing"}</p>
-        {zoom && Math.abs(h) > 0.35 && <p>Q is outside the zoomed view.</p>}
+        {zoom && Math.abs(h) > zoomRadius && <p>Q is outside the zoomed view.</p>}
       </div>
       <table>
         <thead><tr><th scope="col">Separation h</th><th scope="col">Chord gradient</th></tr></thead>
