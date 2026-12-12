@@ -142,7 +142,7 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
     <main className={"container" + (adminWorkspace ? " admin-container" : teacherWorkspace ? " teacher-workspace" : "")} id="main-content" data-home={!parts.length} key={"page:" + path}>
       {(discovery || square) && !!error && <ErrorNotice error={error} />}
       {reader ? <CourseReader key={reader.chapterId} reader={reader} lessonToolbar={square ? !square.draft : parts[0] === "courses" && parts[2] === "topics" && !!parts[3]}>{content}</CourseReader>
-        : (square ? !square.draft : parts[0] === "courses" && parts[2] === "topics" && !!parts[3]) && !squareRevision
+        : (square ? !square.draft : parts[0] === "courses" && parts[2] === "topics" && !!parts[3])
           ? <StandaloneLessonReader>{content}</StandaloneLessonReader> : content}
     </main>
     {!boardPage && <SiteFooter languagePair={languagePair} />}
