@@ -60,6 +60,7 @@ import binomialGeometricStage12CStudy from "../../content/original/9709-s1/binom
 import normal from "../../content/original/9709-s1/normal-study.json";
 import normalStage12CStudy from "../../content/original/9709-s1/normal-stage12c-study.json";
 import study9231Fp1Roots from "../../content/original/9231-fp1/roots-study-v3.json";
+import { pureDecisions, pureEntrance } from "./further-decisions";
 import furtherLabStudy from "../../content/original/9231-labs/study.json";
 import previous9231Fp1Roots from "../../content/original/9231-fp1/roots-study.json";
 import study9231Fp1Rational from "../../content/original/9231-fp1/rational-study-v2.json";
@@ -1124,6 +1125,10 @@ function baseLessonById(id: string, version?: string): AuthoredLesson | undefine
   const lab = furtherLabByLesson.get(id);
   const revisedPure = /^fp[12]_/.test(id) && (!version || version === "1.2.1" || version === "1.2.2");
   if (lab && (!version || version === lab.version || revisedPure)) {
+    const decisions = pureDecisions(id);
+    const practice = decisions.length ? {
+      extraPractice: [...(raw.extraPractice ?? []), ...decisions, ...pureEntrance(id)],
+    } : {};
     if (id === lab.anchor) {
       const section = revisedPure && id === "fp2_ode_forcing" ? {
         ...lab.section, practiceLinks: [
@@ -1131,9 +1136,9 @@ function baseLessonById(id: string, version?: string): AuthoredLesson | undefine
           { title: "Try a forced equation with resonance", href: "/courses/maths4u-9231-fp2/topics/fp2_ode_oscillations?exam=m4u-9231-fp2-06-054-v1#challenge" },
         ],
       } : lab.section;
-      return { ...raw, sections: [...raw.sections,section] };
+      return { ...raw, ...practice, sections: [...raw.sections,section] };
     }
-    return { ...raw, sections: raw.sections.map((section,index) => index === raw.sections.length-1
+    return { ...raw, ...practice, sections: raw.sections.map((section,index) => index === raw.sections.length-1
       ? { ...section, studyLinks: [...(section.studyLinks ?? []), { title: lab.section.title, href: lab.path }] }
       : section) };
   }

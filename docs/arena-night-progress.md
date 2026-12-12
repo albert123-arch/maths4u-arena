@@ -8,8 +8,8 @@ Base 84f72ede, origin/main 12ee9aca, branch codex/arena-night-20261212. See [pla
 | N1 | focused checks | Edge repeated four taps, one request. Question bank goes to /library. Field metrics and full timing matrix outstanding. Guest catalog checksums identical across all courses and four single courses. Three-run median all courses 2133 → 821 ms for courseCatalog in isolated QA. |
 | N2 | focused checks | First card before navigation, deep links, history, course contents. FP1 3.7 Edge 375 and 1280 passed. Complete the role, draft, Board and course matrix in N9. |
 | N3 | doing | b3cee394 is the N1/N2 checkpoint. Eight 1.2.1 revisions applied to isolated QA, 36 corrections, no change to twelve protected tables. Use 1.2.0 → 1.2.1 in order. 59fe3761 covers corrections. Two additive 1.2.2 revisions follow 1.2.1. Pilot sequences, 80 secondary links and the 124-lesson route check pass. Next complete the pedagogical classification and chapter checks, including use by staff. |
-| N4 | pending | FP1, FP2 chapters, selection and tests. |
-| N5 | pending | Reconcile all ZIP positions and original import permissions. |
+| N4 | doing | ee8ed0dc includes the pilot teaching sets. Added 39 chapter decisions plus 20 entrance questions. Full written A/B and mock papers remain. |
+| N5 | inventory | Run python scripts/content/reconcile-0606-night.py. Reviewed 2,203 source positions and resolved 350 mixed references in the ignored local report. No ZIP import yet. Review model overlap, provenance, earlier selection, worked examples and controls before accepting content. |
 | N6 | pending | 9231 Further Statistics. |
 | N7 | pending | 9709 S1. |
 | N8 | pending | Owner-only tutor, simulator only, disabled. |

@@ -240,6 +240,12 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const lastPreparedS1Variant=topic.packageKey?.startsWith("9709-s1-")&&current.variantIndex===3;
   const checked = group.questions.filter(q => state.snapshot.seen[q.uid]).length;
   const nextExam = examRoute ? readyExams[0] : lesson.questions.find(q => q.collection === "mixed" || q.collection === "exam");
+  const extra = study?.extraPractice ?? [];
+  const diagnostics = [
+    { label:"Course entry check · 10 questions", checks:extra.filter(check=>/^entry-\d+$/.test(check.id)) },
+    { label:"Chapter check · 3 decisions", checks:extra.filter(check=>/^decision-\d+$/.test(check.id)) },
+  ];
+  const remainingPractice = extra.filter(check=>!/^(entry|decision)-\d+$/.test(check.id));
   const written = plan && lesson.questions.find(q => q.uid === plan.written);
   const coreEnd = written && current.uid === plan?.core.at(-1);
   const next = (plan ? group.questions : primary).find(q => !state.snapshot.states[q.family]?.correct) ?? nextExam ?? (examRoute?.starters.length ? undefined : primary[0]);
@@ -263,6 +269,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     <header className="square-heading"><h1>{lessonNumber ? lessonNumber + " " : ""}{topic.title}</h1>
       {lesson.summaryHtml ? <p dangerouslySetInnerHTML={{ __html: lesson.summaryHtml }} /> : <p>{topic.summary}</p>}
       <ButtonLink className="square-quick-check" variant="text" href="#practice">{t("Начать с короткой проверки →", "Try the quick check →")}</ButtonLink>
+      {diagnostics.filter(group=>group.checks.length).map(group=><ExtraStudyPractice key={group.label} label={group.label} checks={group.checks} lessonId={topic.lessonId} onCheckpoint={checkpoints.record} session={studySession} />)}
       {contextualTools && <LessonTools key={topic.lessonId} lessonId={topic.lessonId} hasQuestions={!!lesson.questions.length}
         packageKey={topic.packageKey} classroom={!!(topic.packageKey && study)} revisionHref={revisionAvailable ? topic.path + "?view=revision" : undefined} />}
       {stageSeven && !toolbar && <StageSevenShare path={topic.path} />}
@@ -396,7 +403,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
         {written && (pilot || !coreEnd) && <ButtonLink href={topic.path + "?exam=" + written.uid + "#challenge"}>Written question</ButtonLink>}
       </> : next && !(examViewer && isExamQuestion(next)) ? <Button onClick={() => choose(next)}>{t("Следующий шаг →", "Next step →")}</Button> : <ButtonLink href="#challenge">{t("Экзаменационная практика →", "Try exam-style practice →")}</ButtonLink>}{current.variantIndex===undefined && lesson.questions.some(q => q.family === current.family && q.uid !== current.uid) && <Button onClick={() => choose(lesson.questions.filter(q => q.family === current.family && q.uid !== current.uid).sort((a, b) => (state.snapshot.seen[a.uid] ?? 0) - (state.snapshot.seen[b.uid] ?? 0))[0])}>{t("Новый вариант", "Try a fresh variant")}</Button>}<a href="#examples">{t("Повторить метод", "Review the method")}</a></div>
       {(!teacher || lens) && <SquareSaveNotice state={state} />}
-      {study?.extraPractice && <ExtraStudyPractice checks={study.extraPractice} lessonId={topic.lessonId} onCheckpoint={checkpoints.record} session={studySession} />}
+      {!!remainingPractice.length && <ExtraStudyPractice checks={remainingPractice} lessonId={topic.lessonId} onCheckpoint={checkpoints.record} session={studySession} />}
       {!!study?.previousChecks?.length && <ExtraStudyPractice label="Previous checkpoints" checks={study.previousChecks} lessonId={topic.lessonId} onCheckpoint={checkpoints.record} session={studySession} />}
     </section>
     <section id="challenge" className="card">
