@@ -27,7 +27,7 @@ export function SiteHeader({ actor, path, hidden, publicPage, languagePair, acco
   const navigation = [
     ["/", t("Главная", "Home")],
     ["/courses", t("Курсы", "Courses")],
-    ["/library", isStageSeven(path) ? t("Банк задач", "Question bank") : t("Практика", "Practice")],
+    ["/library", t("Банк задач", "Question bank")],
     ["/exam-archive", t("Архив экзаменов", "Exam Archive")],
     ["/search", t("Поиск", "Search")],
   ];

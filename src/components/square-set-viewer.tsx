@@ -139,7 +139,7 @@ export function SquareSetViewer({ lesson, sessionReady, enabled, reportReady = s
             account.update(current.uid, result.bookmarked);
           }} />}</>
       : <ButtonLink href={authHref("login", returnPath)} variant="text">Sign in to save</ButtonLink>)}
-    {stageSeven && <StageSevenShare path={topic.path} questionPath={returnPath}
+    {!lens && !lesson.draft && !lesson.practicePaper && <StageSevenShare key={current.uid} path={topic.path} questionPath={returnPath}
       questionNumber={questions.findIndex(question => question.uid === current.uid) + 1} />}
     {display && !display.toolbar && !stageSeven && <>
       <Button variant="outline" onClick={display.toggleFocus}>{display.focused ? "Exit focus" : "Focus mode"}</Button>

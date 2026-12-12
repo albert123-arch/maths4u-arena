@@ -382,3 +382,21 @@ button.secondary,.button.secondary { border-color:var(--c-border-strong); }
 .viewer-viewport[data-zoomed=true] { touch-action:none; }
 .viewer-image-space { position:relative; width:var(--viewer-space-width); aspect-ratio:var(--viewer-aspect); }
 .viewer-image-space img { position:absolute; left:50%; top:50%; max-width:none; width:var(--viewer-image-width); transform:translate(-50%,-50%) rotate(var(--viewer-rotation)); }
+
+a:has(> .course-opening) { position: relative; }
+a[aria-busy=true]:has(> .course-opening) { cursor: progress; }
+a > .course-opening[role=status] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  min-height: 1.3em;
+  padding-inline: var(--sp-1);
+  border-radius: var(--radius-control);
+  color: var(--c-primary);
+  background: var(--c-surface-muted);
+  font-size: var(--fs-small);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}

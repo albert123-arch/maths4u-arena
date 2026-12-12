@@ -8,6 +8,7 @@ import {ReportError} from "./report-error";
 import { useView } from "./view-state";
 import { Button, ButtonLink, Input, Select } from "./controls";
 import Link from "next/link";
+import { CourseLink } from "./course-link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useContext, useState, useEffect, useRef } from "react";
 import { TopicStudyPanel, StudyStatus } from "./study-panel";
@@ -117,7 +118,7 @@ export function CatalogTasks({ topicId, courseId, chapterId, mode, embedded = fa
 }
 export function CatalogScreen({ bookmarksOnly = false, initial }: { bookmarksOnly?: boolean; initial?: PublicPageData }) {
   const { t } = useLocale(), { teacher: manage } = useStaffTools();
-  return <><Heading title={bookmarksOnly ? t("Мои закладки", "My bookmarks") : t("Практика", "Practice")} subtitle={t("Найдите вопросы по курсу и теме.", "Find questions by course and topic.")}>{manage && <ButtonLink className="button secondary" href="/teacher/tasks/new">{t("Новая задача", "New task")}</ButtonLink>}</Heading>
+  return <><Heading title={bookmarksOnly ? t("Мои закладки", "My bookmarks") : t("Банк задач", "Question bank")} subtitle={t("Найдите вопросы по курсу и теме.", "Find questions by course and topic.")}>{manage && <ButtonLink className="button secondary" href="/teacher/tasks/new">{t("Новая задача", "New task")}</ButtonLink>}</Heading>
     <div className={manage ? "catalog-with-basket" : ""}><section className="card"><CatalogTasks bookmarksOnly={bookmarksOnly} initial={initial} /></section>{manage && <aside><BasketPanel compact /></aside>}</div></>;
 }
 
@@ -180,7 +181,7 @@ export function CourseCatalogScreen({ slug, home = false, initial, reader }: {
     {home && <Pure1Review />}
     <ErrorNotice error={r.error} />
     {!r.data ? <CatalogSkeleton /> : !visible?.length ? <Empty>{t("Курсов пока нет", "No courses yet")}</Empty> : !slug ? groups.map(group => <section className="course-group" data-program={group} key={group}><h2>{programName(visible!.find(c => programKey(c.slug) === group)!.slug, lang === "ru")}</h2><div className="course-catalog">{visible!.filter(c => programKey(c.slug) === group).map(c => <section className="card compact-course" key={c.id}>
-      <h3><Link href={prefix + "/courses/" + c.slug}>{courseLabel(c.slug, c.title)} <span aria-hidden="true">→</span></Link></h3>
+      <h3><CourseLink label={courseLabel(c.slug, c.title)} href={prefix + "/courses/" + c.slug}>{courseLabel(c.slug, c.title)} <span aria-hidden="true">→</span></CourseLink></h3>
       <p className="course-count">{lessonCountLabel(courseLessonCount(c), lang)}</p>
       {follow(c)}{actor && c.progress && <p className="course-personal-progress">{t("Решено", "Solved")}: {c.progress.solved} / {c.count} · {c.progress.selfSolved} {t("по самооценке", "self-assessed")}</p>}
       {c.locked && <p className="muted">{t("Для курса нужен доступ.", "This course requires access.")}</p>}

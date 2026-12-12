@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CourseLink } from "./course-link";
 import { useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { StudentDashboardDto } from "@/lib/dashboards";
 import type { DashboardSegments } from "@/lib/student-dashboard-model";
@@ -100,7 +101,7 @@ export function StudentDashboard() {
   const unready = d.selectedCourses.filter(c => !d.courses.some(available => available.id === c.id));
   async function toggleCourse(id: string, selected: boolean) { setBusy(true); setError(null); try { await api("learning/courses/" + id, "POST", { selected }); r.refresh(); } catch (e) { setError(e); } finally { setBusy(false); } }
   function courseCard(c: StudentDashboardDto["courses"][number], expanded = false) {
-    return <article className="sd-card sd-course-card" key={c.id} data-course={c.slug}><header className="sd-course-header"><span className="sd-course-accent"/><div><h3><Link href={c.href}>{courseLabel(c.slug, c.title)}</Link></h3><p className="sd-muted sd-desktop-only">{c.chapters.length} {c.chapters.length === 1 ? "chapter" : "chapters"}</p></div><Link className="sd-link sd-desktop-only" href={c.href}>Course map</Link><span className="sd-course-count">{c.status === "NOT_STARTED" ? "Not started" : `${c.chapters.length} ${c.chapters.length === 1 ? "chapter" : "chapters"}`}</span></header>
+    return <article className="sd-card sd-course-card" key={c.id} data-course={c.slug}><header className="sd-course-header"><span className="sd-course-accent"/><div><h3><CourseLink label={courseLabel(c.slug, c.title)} href={c.href}>{courseLabel(c.slug, c.title)}</CourseLink></h3><p className="sd-muted sd-desktop-only">{c.chapters.length} {c.chapters.length === 1 ? "chapter" : "chapters"}</p></div><CourseLink label={courseLabel(c.slug, c.title)} className="sd-link sd-desktop-only" href={c.href}>Course map</CourseLink><span className="sd-course-count">{c.status === "NOT_STARTED" ? "Not started" : `${c.chapters.length} ${c.chapters.length === 1 ? "chapter" : "chapters"}`}</span></header>
       <Segments value={c.segments} label={c.title}/>
       {expanded ? <div className="sd-chapter-list">{c.chapters.map(ch => {
         const here = c.id === current?.courseId && ch.title === current.chapterTitle;

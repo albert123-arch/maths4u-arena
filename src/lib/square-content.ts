@@ -173,7 +173,7 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
     (!visible || visible.has(q.id)) && allowed(q.paperNumbers ?? legacyPapers));
   if (hasRotationVisuals(topic)) source.sort((a,b)=>(rotationOrder.get(a.id)??Infinity)-(rotationOrder.get(b.id)??Infinity));
   const pilot = !!defer && usesExamQuestionViewer(topic);
-  const requested = pilot ? source.find(q => q.id === defer.item) : undefined;
+  const requested = defer?.item ? source.find(q => q.id === defer.item) : undefined;
   const initial = requested ?? source.find(q => q.collection === "diagnostic") ?? source.find(q => q.collection === "short") ?? source[0];
   const explicitExam = !!defer?.exam && /^(0862-|9231-(fp[12]|stats)-)/.test(topic.packageKey ?? "");
   const exam = pilot || explicitExam ? source.filter(isExamQuestion) : [];
@@ -185,6 +185,7 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
     ? renderSquareQuestion(q, topic) : questionSummary(q));
   const dto:SquareLesson<SquareQuestionSummary> = { topic, version: topic.version, title: topic.title, summaryHtml,...(packaged?{navigation:packaged.navigation}:{}), ...(layout ? { notes: "", ...layout } : { notes: renderContent(teaching.notes), examples: teaching.examples.map(e => ({ title: e.title, question: renderContent(e.question), solution: renderContent(e.solution) })) }), questions };
   if (requested) dto.initialUid = requested.id;
+  else if (defer?.item) dto.unavailableItem = true;
   if (paper) dto.practicePaper = paper;
   if (selectedExam) dto.initialExamUid = selectedExam.id;
   return /^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId) ? hookeInputLabels(dto) : dto;

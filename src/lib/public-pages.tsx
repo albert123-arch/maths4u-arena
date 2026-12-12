@@ -157,7 +157,10 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
         returnAnchor: chapter.panelId }} />;
   }
   const englishCourse = locale === "en" && parts[0] === "courses" && parts[1];
-  const readerLesson = englishCourse && usesSharedCourseReader(englishCourse, packaged?.packageKey, packaged?.lessonId);
+  // The public table of contents can surround every published package, independently
+  // of the staged rollout of the exam viewer and paper-specific answer controls.
+  const readerLesson = englishCourse && (packaged?.path === path && !!packaged.packageKey
+    || usesSharedCourseReader(englishCourse, packaged?.packageKey, packaged?.lessonId));
   const chapters = englishCourse ? await publicChapters(englishCourse,
     !readerLesson && parts[2] === "topics" ? parts[3] : undefined) : [];
   const chapterPage = matchPublicChapter(chapters, path, raw.chapter);
@@ -194,7 +197,7 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
         courseTitle={lessonChapter.courseTitle} chapterTitle={lessonChapter.chapterTitle} />;
     }
   }
-  const reader = englishCourse && usesSharedCourseReader(englishCourse, chapterPage?.key ?? lessonChapter?.key, packaged?.lessonId)
+  const reader = englishCourse && (readerLesson || usesSharedCourseReader(englishCourse, chapterPage?.key ?? lessonChapter?.key, packaged?.lessonId))
     ? await publicCourseReader(englishCourse, chapters, {
       chapterId: chapterPage?.chapterId ?? search.chapter,
       lessonId: parts[2] === "topics" ? parts[3] : undefined,

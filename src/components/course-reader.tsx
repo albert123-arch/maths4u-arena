@@ -1,8 +1,9 @@
 "use client";
 
+import { practiceAddress } from "@/lib/lesson-address";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useContext, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useContext, useId, useRef, useState, type ReactNode } from "react";
 import type { CourseReaderData, ReaderChapter } from "@/lib/course-reader-model";
 import { stageSevenChapterNumbers, stageSevenLessonNumbers, stageSevenSlug } from "@/lib/stage-seven-navigation";
 import { ActionButton, ActorContext, api, useResource } from "./ui";
@@ -12,19 +13,26 @@ import { ReaderDisplayContext, useReaderDisplay } from "./reader-display";
 import { CourseTools } from "./contextual-tools";
 import { ChaptersButton, CloseSidebar } from "./lesson-toolbar";
 
-function ChapterContents({ chapter, number, active, lessonId, onNavigate, stageSeven }: {
-  chapter: ReaderChapter; number: string | number; active: boolean; lessonId?: string; onNavigate?: () => void; stageSeven: boolean;
+function ChapterContents({ chapter, number, active, lessonId, onNavigate, stageSeven, practising, filter }: {
+  chapter: ReaderChapter; number: string | number; active: boolean; lessonId?: string; onNavigate?: () => void; stageSeven: boolean; practising: boolean; filter: string;
 }) {
   const [expanded, setExpanded] = useState(active);
+  const rows = chapter.lessons.map((lesson, i) => ({
+    ...lesson, number: (stageSeven && stageSevenLessonNumbers.get(lesson.id)) || number + "." + (i + 1),
+  })).filter(lesson => !filter || (/^\d+(?:\.\d+)?$/.test(filter)
+    ? filter === String(number) || filter === lesson.number
+    : (lesson.title + " " + chapter.title).toLowerCase().includes(filter)));
+  if (filter && !rows.length) return null;
   return <li>
-    <details open={expanded} onToggle={event => setExpanded(event.currentTarget.open)}>
+    <details open={expanded || !!filter} onToggle={event => setExpanded(event.currentTarget.open)}>
       <summary data-active={active || undefined}>{number}. {chapter.title}</summary>
-      {expanded && <ul>
+      {(expanded || !!filter) && <ul>
         <li><Link href={chapter.href} prefetch={false} aria-current={active && !lessonId ? "page" : undefined} onNavigate={onNavigate}>Chapter overview</Link></li>
-        {chapter.lessons.map(lesson => <li key={lesson.id}>
-          <Link href={lesson.href} prefetch={false} aria-current={lesson.id === lessonId ? "page" : undefined} onNavigate={onNavigate}>
-            {stageSeven && stageSevenLessonNumbers.has(lesson.id) ? stageSevenLessonNumbers.get(lesson.id) + " " : ""}{lesson.title}
+        {rows.map(lesson => <li key={lesson.id}>
+          <Link href={practising ? practiceAddress(lesson.href) : lesson.href} prefetch={false} aria-current={lesson.id === lessonId ? "page" : undefined} onNavigate={onNavigate}>
+            {lesson.number} {lesson.title}
           </Link>
+          <a className={styles.practice} href={practiceAddress(lesson.href)} onClick={onNavigate}>Practice {lesson.number}</a>
         </li>)}
       </ul>}
     </details>
@@ -33,10 +41,24 @@ function ChapterContents({ chapter, number, active, lessonId, onNavigate, stageS
 
 export function CourseContents({ reader, onNavigate }: { reader: CourseReaderData; onNavigate?: () => void }) {
   const stageSeven = reader.slug === stageSevenSlug;
+  const [query, setQuery] = useState("");
+  const [practising, setPractising] = useState(false);
+  useEffect(() => {
+    const sync = () => setPractising(location.hash === "#practice");
+    sync();
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
+  }, [reader.lessonId]);
   return <nav aria-label="Course contents" className={styles.contents}>
+    <input type="search" className={styles.find} value={query} onChange={e => setQuery(e.target.value)}
+      aria-label="Search contents" placeholder="Lesson number or title" />
     <ol>{reader.chapters.map((chapter, index) =>
       <ChapterContents key={chapter.id} chapter={chapter} number={(stageSeven && stageSevenChapterNumbers.get(chapter.id)) || index + 1}
-        active={reader.chapterId === chapter.id} stageSeven={stageSeven}
+        filter={query.trim().toLowerCase()} practising={practising} active={reader.chapterId === chapter.id} stageSeven={stageSeven}
         lessonId={reader.lessonId} onNavigate={onNavigate} />)}</ol>
   </nav>;
 }

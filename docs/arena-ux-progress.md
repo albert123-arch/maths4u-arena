@@ -869,3 +869,8 @@ Physical Safari and registration on an Apple device, the on-screen keyboard, the
 
 - Planning only. Reproduced two visible Practice links with different destinations in FP1 3.7 and four attempted course requests during a delayed four-click test. [Practice UX](ARENA-PRACTICE-UX-RU.md) specifies contextual links, feedback, question cards, contents and classroom checks.
 - Compared 14 Additional Maths archives against local question IDs. Added the [course inventory](ARENA-NIGHT-COURSES-RU.md), [manual tutor controls](ARENA-TUTOR-RU.md), [release plan](ARENA-NIGHT-PLAN-RU.md) and [start or resume prompt](ARENA-NIGHT-START-RU.md). No application, production, provider or billing changes.
+
+## 2026-12-12 • Course feedback and practice entry
+
+- Course links acknowledge navigation and suppress repeated taps. Question bank and lesson Practice now have distinct destinations. Added searchable book contents on published package lessons, explicit lesson starts, direct question links and history. Standard practice shows the card before browsing controls.
+- Three focused Edge cases passed across runs. One local server restart refused an initial connection, then the isolated retry passed. The directory lookup returned identical guest data for five catalogues with the indexed query result. See [night log](arena-night-progress.md) for remaining acceptance.

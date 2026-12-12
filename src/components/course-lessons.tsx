@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { courseCatalog } from "@/lib/catalog";
 import { stageSevenChapterNumbers, stageSevenLessonNumbers, stageSevenMatch, stageSevenSlug, symmetryLessonId, symmetrySections } from "@/lib/stage-seven-navigation";
+import { practiceAddress } from "@/lib/lesson-address";
 import { Button, Input } from "./controls";
 import { useLocale } from "./ui";
 import styles from "./stage-seven-navigation.module.css";
@@ -77,11 +78,11 @@ export function CourseLessons({ course, chapterId, prefix }: { course: Course; c
       <a className={styles.lessonTitle} href={href + "#notes"} onClick={remember}><span>{lesson.number}</span>{lesson.title}</a>
       {topic && <div className={styles.topic}>
         <a href={href + "#" + topic.section} onClick={remember}>{topic.label}</a>
-        {topic.uid && <a className="ui-button ui-button--primary" href={href + "?item=" + topic.uid + "#practice"}
+        {topic.uid && <a className="ui-button ui-button--primary" href={practiceAddress(href, topic.uid)}
           onClick={remember} aria-label={"Try a question on " + topic.label}>Try a question →</a>}
       </div>}
       <div className={styles.actions}>
-        <a className={"ui-button " + (topic?.uid ? "ui-button--outline" : "ui-button--primary")} href={href + "?start=practice#practice"} onClick={remember}>{t("Практика", "Practice")}</a>
+        <a className={"ui-button " + (topic?.uid ? "ui-button--outline" : "ui-button--primary")} href={practiceAddress(href)} onClick={remember}>{t("Практика", "Practice")}</a>
         <a className="ui-button ui-button--text" href={href + "#notes"} onClick={remember}>{t("Конспект", "Notes")}</a>
         {lesson.questionCounts.WRITTEN > 0 && <a className="ui-button ui-button--text"
           href={href + (lesson.chapterPath && !prefix ? "#challenge" : "?mode=WRITTEN#practice")} onClick={remember}>
@@ -93,7 +94,12 @@ export function CourseLessons({ course, chapterId, prefix }: { course: Course; c
     </li>;
   }
 
+  const first = chapters.flatMap(row => row.lessons).find(l => l.count > 0);
   return <div className={styles.directory} data-course-lessons data-stage-seven-lessons={stageSeven || undefined}>
+    {first && !saved && !prefix && <a className="ui-button ui-button--primary"
+      href={practiceAddress(courseUrl + "/topics/" + first.id)} onClick={remember}>
+      Start practice · {first.number} {first.title}
+    </a>}
     <label className={styles.search}>
       {stageSeven ? "Find a lesson or topic" : t("Найти урок по названию или номеру", "Find a lesson by name or number")}
       <Input type="search" value={query} disabled={!ready} onChange={event => setQuery(event.target.value)}

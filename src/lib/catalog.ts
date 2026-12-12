@@ -149,35 +149,43 @@ export async function courseCatalog(actor: Actor | null, lang: string, slug?: st
     ids.add(row.sourceUid);
     visibleQuestions.set(row.lessonId, ids);
   }
+  // Index the permission-filtered result once. Distinct task IDs can span lessons.
+  const byLesson = new Map<string, typeof modeRows>();
+  for (const row of modeRows) {
+    const items = byLesson.get(row.lessonId);
+    if (items) items.push(row);
+    else byLesson.set(row.lessonId, [row]);
+  }
   const questionCounts = (lessonIds: string[], allowed: boolean) => {
     const sets = { MC: new Set<string>(), SHORT: new Set<string>(), WRITTEN: new Set<string>() };
-    if (allowed) for (const row of modeRows) if (lessonIds.includes(row.lessonId)) sets[row.mode].add(row.taskId);
+    if (allowed) for (const id of lessonIds) for (const row of byLesson.get(id) ?? []) sets[row.mode].add(row.taskId);
     return { MC: sets.MC.size, SHORT: sets.SHORT.size, WRITTEN: sets.WRITTEN.size };
   };
-  const taskCount = (lessonIds: string[], allowed: boolean) => allowed ? new Set(modeRows.filter(r => lessonIds.includes(r.lessonId)).map(r => r.taskId)).size : 0;
+  const taskCount = (lessonIds: string[], allowed: boolean) => allowed ? new Set(lessonIds.flatMap(id => byLesson.get(id)?.map(r => r.taskId) ?? [])).size : 0;
   const rows = await db().course.findMany({ orderBy: [{ position: "asc" }, { id: "asc" }], where: { archivedAt: null, ...(slug ? { slug } : {}), ...(catalogActor && isAdmin(catalogActor) ? {} : { published: true }) }, include: { texts: true, topics: { orderBy: [{ position: "asc" }, { id: "asc" }], include: { texts: true, lessons: { where: { archivedAt: null }, orderBy: [{ position: "asc" }, { id: "asc" }], include: { versions: { take: 1, orderBy: { number: "desc" }, include: { texts: { select: { locale: true, title: true } } } } } } } } } });
   const russian = strictLocale && lang === "ru" ? await publicLanguages() : null;
-  const result = await Promise.all(rows.filter(c => (archiveAdmin(actor)&&archiveView || modeRows.some(r => c.topics.some(ch => ch.lessons.some(l => l.id === r.lessonId)))) && (!russian || russian.courses.includes(c.slug))).map(async c => {
+  const result = await Promise.all(rows.filter(c => (archiveAdmin(actor)&&archiveView || c.topics.some(ch => ch.lessons.some(l => byLesson.has(l.id)))) && (!russian || russian.courses.includes(c.slug))).map(async c => {
     const allowed = !c.featureKey || canUseTeacherLibrary(actor) || !!(actor && await hasFeature(actor, c.featureKey));
     const archiveCount=(lessonIds:string[])=>new Set(modeRows.filter(r=>r.origin==='CAMBRIDGE_EXAM'&&lessonIds.includes(r.lessonId)).map(r=>r.taskId)).size;
     const courseLinks=overlay?.chapters.filter(ch=>ch.source.courseId===c.id)??[],placed=overlay?.placements.filter(p=>p.courseId===c.id)??[],sourceIds=new Set(courseLinks.map(ch=>ch.sourceTopicId));
-    const chapters = await Promise.all(c.topics.filter(ch => (archiveAdmin(actor)&&archiveView || modeRows.some(r => ch.lessons.some(l => l.id === r.lessonId))) && (!russian || ch.lessons.some(l => russian.lessons.some(r => r.id === l.id)))).map(async ch => ({ id: ch.id, title: displayTitle(localized(ch.texts, lang).title), position: ch.position,...(publicChapters.some(p=>p.chapterId===ch.id)?{path:publicChapters.find(p=>p.chapterId===ch.id)!.chapterPath}:{}),
+    const chapters = await Promise.all(c.topics.filter(ch => (archiveAdmin(actor)&&archiveView || ch.lessons.some(l => byLesson.has(l.id))) && (!russian || ch.lessons.some(l => russian.lessons.some(r => r.id === l.id)))).map(async ch => ({ id: ch.id, title: displayTitle(localized(ch.texts, lang).title), position: ch.position,...(publicChapters.some(p=>p.chapterId===ch.id)?{path:publicChapters.find(p=>p.chapterId===ch.id)!.chapterPath}:{}),
       ...(courseLinks.length?{cambridgeCount:placed.filter(p=>p.targetTopicId===ch.id).length,unallocated:placed.some(p=>p.targetTopicId===ch.id&&!p.targetLessonId)?{id:unallocatedId(ch.id),count:placed.filter(p=>p.targetTopicId===ch.id&&!p.targetLessonId).length}:null,archiveOnly:sourceIds.has(ch.id)&&!courseLinks.find(l=>l.sourceTopicId===ch.id)?.canonicalTopicId}:archiveView?{cambridgeCount:archiveCount(ch.lessons.map(l=>l.id)),unallocated:null,archiveOnly:true}:{}),
-      original: modeRows.some(r => ch.lessons.some(l => l.id === r.lessonId) && !!r.original),
-      writtenLabel: modeRows.some(r => ch.lessons.some(l => l.id === r.lessonId) && !!r.original) ? "exam-style" : modeRows.some(r => ch.lessons.some(l => l.id === r.lessonId) && r.category === "EXAM") ? "exam" : "written",
+      original: ch.lessons.some(l => byLesson.get(l.id)?.some(r => !!r.original)),
+      writtenLabel: ch.lessons.some(l => byLesson.get(l.id)?.some(r => !!r.original)) ? "exam-style" : ch.lessons.some(l => byLesson.get(l.id)?.some(r => r.category === "EXAM")) ? "exam" : "written",
       count: taskCount(ch.lessons.map(l => l.id), allowed),
       questionCounts: questionCounts(ch.lessons.map(l => l.id), allowed),
-      topics: ch.lessons.filter(l => (archiveAdmin(actor)&&archiveView || modeRows.some(r => r.lessonId === l.id)) && l.versions.length && (!russian || russian.lessons.some(r => r.id === l.id))).map(l => ({ id: l.id, title: displayTitle(localized(l.versions[0].texts, lang).title), count: taskCount([l.id], allowed), questionCounts: questionCounts([l.id], allowed),
+      topics: ch.lessons.filter(l => (archiveAdmin(actor)&&archiveView || byLesson.has(l.id)) && l.versions.length && (!russian || russian.lessons.some(r => r.id === l.id))).map(l => ({ id: l.id, title: displayTitle(localized(l.versions[0].texts, lang).title), count: taskCount([l.id], allowed), questionCounts: questionCounts([l.id], allowed),
         ...(search && allowed && { searchTopics: stageSevenTopics(l.id, visibleQuestions.get(l.id) ?? new Set()) }),
         ...(courseLinks.length?{cambridgeCount:placed.filter(p=>p.targetLessonId===l.id).length}:archiveView?{cambridgeCount:archiveCount([l.id])}:{}) })) })));
     const canonicalChapters=courseLinks.length?chapters.filter(ch=>!sourceIds.has(ch.id)):chapters;
     const archiveChapters=chapters.filter(ch=>ch.archiveOnly&&ch.cambridgeCount);
+    const courseTasks = actor && allowed ? new Set(c.topics.flatMap(ch => ch.lessons.flatMap(l => byLesson.get(l.id)?.map(r => r.taskId) ?? []))) : null;
     const canonicalIds=canonicalChapters.flatMap(ch=>ch.topics.map(l=>l.id));
     return { id: c.id, slug: c.slug, groupLabel:c.groupLabel, title: displayTitle(localized(c.texts, lang).title), description: russian ? c.texts.find(t => t.locale === "ru")?.description ?? "" : localized(c.texts, lang).description, locked: !allowed,
-      original: modeRows.some(r => c.topics.some(ch => ch.lessons.some(l => l.id === r.lessonId)) && !!r.original),
+      original: c.topics.some(ch => ch.lessons.some(l => byLesson.get(l.id)?.some(r => !!r.original))),
       followed: follows.some(f => f.courseId === c.id),
-      progress: actor && allowed ? { solved: progress.filter(p => p.solved && modeRows.some(r => r.taskId === p.taskId && c.topics.some(ch => ch.lessons.some(l => l.id === r.lessonId)))).length,
-        selfSolved: progress.filter(p => p.selfSolved && modeRows.some(r => r.taskId === p.taskId && c.topics.some(ch => ch.lessons.some(l => l.id === r.lessonId)))).length } : null,
+      progress: actor && allowed ? { solved: progress.filter(p => p.solved && courseTasks?.has(p.taskId)).length,
+        selfSolved: progress.filter(p => p.selfSolved && courseTasks?.has(p.taskId)).length } : null,
       questionCounts: questionCounts(canonicalIds, allowed),
       count: taskCount(canonicalIds, allowed),chapters:canonicalChapters,...(courseLinks.length?{archiveChapters,cambridgeCount:placed.length}:archiveView?{archiveChapters:[],cambridgeCount:archiveCount(c.topics.flatMap(ch=>ch.lessons.map(l=>l.id)))}:{}) };
   }));
