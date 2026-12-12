@@ -4,7 +4,8 @@ import { createContext, useEffect, useEffectEvent, useId, useLayoutEffect, useRe
 
 const preferenceKey = "arena.reader-display.v1";
 const preferenceEvent = "arena:reader-display";
-const stageSevenKey = "arena.stage7.reader-display.v1";
+// Preserve the sidebar setting saved by the Stage 7 pilot.
+const courseKey = "arena.stage7.reader-display.v1";
 const standaloneKey = "arena.notes.reader-display.v1";
 const defaults = "00";
 const devicePreferences = new Map<string, string>();
@@ -43,10 +44,10 @@ function visibleInset(root: HTMLElement) {
   return tabs.top <= header + 8 ? Math.max(header, tabs.bottom) : header;
 }
 
-export function useReaderDisplay(enabled: boolean, content: RefObject<HTMLDivElement | null>, layout?: "stage7" | "standalone") {
+export function useReaderDisplay(enabled: boolean, content: RefObject<HTMLDivElement | null>, layout?: "course" | "standalone") {
   const contentsId = useId();
   const [board, setBoard] = useState(false);
-  const key = layout === "stage7" ? stageSevenKey : layout === "standalone" ? standaloneKey : preferenceKey;
+  const key = layout === "course" ? courseKey : layout === "standalone" ? standaloneKey : preferenceKey;
   const preference = useSyncExternalStore(subscribe, () => readPreference(key), () => defaults);
   const [screen, setScreen] = useState<"normal" | "fullscreen" | "fallback">("normal");
   const focusPreference = enabled && (layout ? board : preference[0] === "1");
@@ -146,7 +147,7 @@ export function useReaderDisplay(enabled: boolean, content: RefObject<HTMLDivEle
     };
   }, [enabled]);
 
-  return { contentsId, standalone: layout === "standalone", focused, hideContents, screen, toggleContents, toggleFocus, enterFullscreen, exitFullscreen };
+  return { contentsId, toolbar: !!layout, standalone: layout === "standalone", focused, hideContents, screen, toggleContents, toggleFocus, enterFullscreen, exitFullscreen };
 }
 
 export const ReaderDisplayContext = createContext<ReturnType<typeof useReaderDisplay> | null>(null);

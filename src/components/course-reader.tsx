@@ -57,8 +57,8 @@ export function CourseReader({ reader, children, lessonToolbar }: { reader: Cour
   const pathname = usePathname(), params = useSearchParams();
   const stageSeven = reader.slug === stageSevenSlug;
   const directory = stageSeven && !reader.lessonId && pathname.replace(/^\/ru\//, "/") === reader.href && !params.has("chapter");
-  const integrated = stageSeven && lessonToolbar && !!reader.lessonId;
-  const display = useReaderDisplay(!!reader.lessonId || (stageSeven && !directory), readingContent, stageSeven ? "stage7" : undefined);
+  const integrated = lessonToolbar && !!reader.lessonId;
+  const display = useReaderDisplay(!!reader.lessonId || (stageSeven && !directory), readingContent, integrated || stageSeven ? "course" : undefined);
   const chapter = reader.chapters.find(item => item.id === reader.chapterId)!;
   const chapterLabel = stageSeven && stageSevenChapterNumbers.has(chapter.id)
     ? `Chapter ${stageSevenChapterNumbers.get(chapter.id)} · ${chapter.title}`
@@ -80,7 +80,7 @@ export function CourseReader({ reader, children, lessonToolbar }: { reader: Cour
   return <div className={styles.reader} data-course-reader data-reader-focus={display.focused || undefined} data-lesson-toolbar={integrated || undefined}
     data-contents-hidden={display.hideContents || undefined} data-stage-seven={stageSeven || undefined} data-directory={directory || undefined}>
     <aside className={styles.sidebar} id={display.contentsId}>
-      <h2>Contents{stageSeven && !directory && <CloseSidebar display={display} />}</h2>
+      <h2>Contents{(integrated || stageSeven && !directory) && <CloseSidebar display={display} />}</h2>
       <CourseContents reader={reader} />
     </aside>
     <div className={styles.reading}>

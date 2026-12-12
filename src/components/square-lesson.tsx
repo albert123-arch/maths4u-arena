@@ -20,7 +20,7 @@ import { isExamQuestion, usesExamQuestionViewer } from "@/lib/question-viewer-mo
 import { isStageSeven, stageSevenLessonNumbers, symmetryLessonId } from "@/lib/stage-seven-navigation";
 import { StageSevenShare, SymmetrySectionLinks } from "./stage-seven-share";
 import { ReaderDisplayContext } from "./reader-display";
-import { LessonToolbar } from "./lesson-toolbar";
+import { LessonMenu, LessonToolbar } from "./lesson-toolbar";
 
 const sectionIds = ["notes", "examples", "practice", "challenge", "review"];
 const collectionOrder = ["diagnostic", "short", "variant", "exam", "mixed"];
@@ -37,7 +37,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const stageSeven = !lesson.draft && isStageSeven(topic.path);
   const display = useContext(ReaderDisplayContext);
   const lessonMenu = useRef<HTMLDialogElement>(null);
-  const toolbar = (stageSeven || display?.standalone) && study && display;
+  const toolbar = display?.toolbar ? display : undefined;
   const lessonNumber = stageSeven ? stageSevenLessonNumbers.get(topic.lessonId) : undefined;
   const [resume, setResume] = useState<string>();
   const paperPracticeLabel = igcsePaperFilter(topic);
@@ -121,7 +121,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       const linkLeft = link?.offsetLeft ?? left, linkRight = linkLeft + (link?.offsetWidth ?? 0);
       if (lastHeader !== headerHeight) {
         lessonRoot!.style.setProperty("--lesson-header-height", (lastHeader = headerHeight) + "px");
-        if (stageSeven) lessonRoot!.closest<HTMLElement>("[data-course-reader]")?.style.setProperty("--reader-header-height", headerHeight + "px");
+        if (toolbar) lessonRoot!.closest<HTMLElement>("[data-course-reader]")?.style.setProperty("--reader-header-height", headerHeight + "px");
       }
       if (lastNav !== navHeight) lessonRoot!.style.setProperty("--lesson-nav-height", (lastNav = navHeight) + "px");
       if (lastTabs !== tabs.height) lessonRoot!.style.setProperty("--lesson-tabs-height", (lastTabs = tabs.height) + "px");
@@ -136,7 +136,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       if (anchor && lessonRoot.contains(anchor)) anchor.scrollIntoView({ behavior: "instant", block: "start" });
     }
     return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
-  }, [study, stageSeven]);
+  }, [study, stageSeven, !!toolbar]); // eslint-disable-line react-hooks/exhaustive-deps -- Display state is measured by ResizeObserver.
   useEffect(() => {
     const lessonRoot = root.current;
     if (!lessonRoot) return;
@@ -264,12 +264,13 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       </nav>
     </details>}
     <nav className="square-nav" ref={sectionNav} aria-label={t("Разделы урока", "Lesson sections")}>
-      {toolbar && study
-        ? <LessonToolbar display={toolbar} menu={lessonMenu} number={lessonNumber} active={active} note={activeNote} sections={study.sections}>
+      {toolbar
+        ? <LessonToolbar display={toolbar} menu={lessonMenu} number={lessonNumber} active={active} note={activeNote} sections={study?.sections}>
           {sectionLinks}
         </LessonToolbar>
         : sectionLinks}
     </nav>
+    {toolbar && !study && <LessonMenu menu={lessonMenu} display={toolbar} title={topic.title} links={sectionLinks} />}
     {study
       ? <LessonStudy readerGlossary={inCourseReader} lesson={lesson} study={study} activeId={activeNote} checkpoints={checkpoints.checks} onCheckpoint={checkpoints.record} session={studySession}
         menuRef={lessonMenu} menu={toolbar ? { title: [lessonNumber, topic.title].filter(Boolean).join(" "), links: sectionLinks, display: toolbar } : undefined}

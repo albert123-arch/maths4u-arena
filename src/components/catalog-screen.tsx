@@ -1,5 +1,7 @@
 "use client";
 import type { CourseReaderData } from "@/lib/course-reader-model";
+import { ReaderDisplayContext } from "./reader-display";
+import { LessonMenu, LessonToolbar } from "./lesson-toolbar";
 import { stageSevenChapterNumbers, stageSevenSlug } from "@/lib/stage-seven-navigation";
 import { StageSevenLessons } from "./stage-seven-lessons";
 import {ReportError} from "./report-error";
@@ -226,6 +228,8 @@ export function CourseCatalogScreen({ slug, home = false, initial, reader }: {
 }
 
 export function TopicScreen({ id, initial, inCourseReader = false }: { id: string; initial?: PublicPageData; inCourseReader?: boolean }) {
+  const display = useContext(ReaderDisplayContext);
+  const lessonMenu = useRef<HTMLDialogElement>(null);
   const { t } = useLocale(), actor = useContext(ActorContext), publicLocale = useContext(PublicLocaleContext), r = useResource<Awaited<ReturnType<typeof topicContent>>>(`catalog/topics/${id}`, initial?.topic);
   const { teacher: manage } = useStaffTools();
   const lens = useView();
@@ -246,12 +250,21 @@ export function TopicScreen({ id, initial, inCourseReader = false }: { id: strin
     if (value === "NOTES" && params.get("view") !== "legacy") router.push(next);
     else history.pushState(null, "", next);
   };
-  return <>{!inCourseReader && <nav className="breadcrumbs"><Link href="/courses">{t("Курсы", "Courses")}</Link><span> / </span><Link href={`${prefix}/courses/${topic.course.slug}`}>{topic.course.title}</Link><span> / </span><Link href={`${prefix}/courses/${topic.course.slug}?chapter=${topic.chapter.id}`}>{topic.chapter.title}</Link></nav>}
+  const activityButtons = tabs.map(tab => <Button key={tab.id} aria-pressed={mode === tab.id} className={mode === tab.id ? "selected" : "secondary"} onClick={() => {
+    lessonMenu.current?.close();
+    choose(tab.id);
+  }}>{tab.title}{tab.count !== null && <span className="tab-count">{tab.count}</span>}</Button>);
+  return <><div data-reading-extra>{!inCourseReader && <nav className="breadcrumbs"><Link href="/courses">{t("Курсы", "Courses")}</Link><span> / </span><Link href={`${prefix}/courses/${topic.course.slug}`}>{topic.course.title}</Link><span> / </span><Link href={`${prefix}/courses/${topic.course.slug}?chapter=${topic.chapter.id}`}>{topic.chapter.title}</Link></nav>}
     <Heading title={topic.title}>{!topic.synthetic && <LessonTools key={topic.id} lessonId={topic.id}
       hasQuestions={Object.values(topic.questionCounts).some(count => count > 0)}
       packageKey={initial?.lessonTools?.packageKey} editable={initial?.lessonTools?.editable}
       revisionHref={initial?.lessonTools?.revision ? path + "?view=revision" : undefined} />}</Heading>{!inCourseReader && <div className="row spread topic-neighbours">{topic.previous ? <Link href={`${prefix}/courses/${topic.course.slug}/topics/${topic.previous.id}`}>← {topic.previous.title}</Link> : <span />}{topic.next && <Link href={`${prefix}/courses/${topic.course.slug}/topics/${topic.next.id}`}>{topic.next.title} →</Link>}</div>}
-    <nav className="practice-tabs topic-tabs" aria-label={t("Материалы темы", "Topic activities")}>{tabs.map(tab => <Button key={tab.id} aria-pressed={mode === tab.id} className={mode === tab.id ? "selected" : "secondary"} onClick={() => choose(tab.id)}>{tab.title}{tab.count !== null && <span className="tab-count">{tab.count}</span>}</Button>)}</nav>
+    </div>
+    {display?.toolbar && <div className="catalog-display">
+      <LessonToolbar display={display} menu={lessonMenu}>{null}</LessonToolbar>
+      <LessonMenu display={display} menu={lessonMenu} title={topic.title} links={activityButtons} />
+    </div>}
+    {!display?.focused && <nav className="practice-tabs topic-tabs" aria-label={t("Материалы темы", "Topic activities")}>{activityButtons}</nav>}
     {mode === "NOTES" ? <>{authored ? <div className="square-lesson">
       <LessonStudy readerGlossary={inCourseReader} lesson={{ topic: { lessonId: id, path }, examples: authored.examples }}
         study={authored.study} activeId={authored.study.sections[0].id} />

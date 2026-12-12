@@ -15,10 +15,12 @@
 .tools[data-board-tools] .board { border-block-start-color:var(--c-border); }
 .tools[data-board-tools] .menu { color:var(--c-primary);background:var(--c-surface-muted); }
 @media (min-width:641px) {
+  :global(.catalog-display) .tools:not([data-board-tools]) .menu,
   :global(.square-nav[data-away]) .tools:not([data-board-tools]) .menu {
     position:fixed;inset-inline-end:var(--sp-1);top:calc(var(--lesson-header-height) + var(--sp-3));
     z-index:30;width:44px;height:44px;padding:0;
   }
+  :global(.catalog-display) .tools:not([data-board-tools]) .menu span,
   :global(.square-nav[data-away]) .tools:not([data-board-tools]) .menu span { display:none; }
 }
 @media (max-width:1200px) {
@@ -32,7 +34,7 @@
   .chapters.chapters { display:none; }
 }
 @media (max-width:640px) {
-  .tools:not([data-board-tools]) .board { display:none; }
+  :global(.square-nav) .tools:not([data-board-tools]) .board { display:none; }
   .tools:not([data-board-tools]) .menu { background:var(--c-surface-muted);border-color:transparent; }
   .tools[data-board-tools] {
     flex-direction:row;inset:0 0 auto;transform:none;justify-content:space-around;border-radius:0;

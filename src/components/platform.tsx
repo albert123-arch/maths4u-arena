@@ -141,8 +141,8 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
     <SiteHeader key={"header:" + rawPath} actor={actor} path={path} hidden={(!!boardPage || !!markingPage || adminWorkspace) && !lens} publicPage={publicLearning || !!archive} languagePair={languagePair} accountLanguage={accountLanguage} viewChanged={setLens} changeLanguage={value => { if (lens) return; setAccountLanguage(value); if (!publicLearning) setLang(value); rememberLocale(value); if (publicLearning) document.documentElement.lang = initialLocale; if (actor) void api("profile", "PATCH", { locale: value }).catch(() => {}); }} />
     <main className={"container" + (adminWorkspace ? " admin-container" : teacherWorkspace ? " teacher-workspace" : "")} id="main-content" data-home={!parts.length} key={"page:" + path}>
       {(discovery || square) && !!error && <ErrorNotice error={error} />}
-      {reader ? <CourseReader key={reader.chapterId} reader={reader} lessonToolbar={!!square?.study && !square.draft}>{content}</CourseReader>
-        : square?.study && !square.draft && square.topic.path.startsWith("/courses/maths4u-0606/")
+      {reader ? <CourseReader key={reader.chapterId} reader={reader} lessonToolbar={square ? !square.draft : parts[0] === "courses" && parts[2] === "topics" && !!parts[3]}>{content}</CourseReader>
+        : (square ? !square.draft : parts[0] === "courses" && parts[2] === "topics" && !!parts[3]) && !squareRevision
           ? <StandaloneLessonReader>{content}</StandaloneLessonReader> : content}
     </main>
     {!boardPage && <SiteFooter languagePair={languagePair} />}

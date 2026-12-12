@@ -3,9 +3,10 @@
 import type { ReactNode, RefObject } from "react";
 import type { StudyLesson } from "@/lib/study-lesson-model";
 import type { useReaderDisplay } from "./reader-display";
-import { Button } from "./controls";
+import { Button, ButtonLink } from "./controls";
 import { useLocale } from "./ui";
 import styles from "./lesson-toolbar.module.css";
+import studyStyles from "./lesson-study.module.css";
 
 type Display = ReturnType<typeof useReaderDisplay>;
 
@@ -37,16 +38,47 @@ export function ChaptersButton({ display, closeMenu }: { display: Display; close
   </Button>;
 }
 
-export function LessonToolbar({ display, menu, number, active, note, sections, children }: {
+export function LessonMenu({ menu, display, title, links, revision, children }: {
+  menu: RefObject<HTMLDialogElement | null>; display: Display; title: string;
+  links: ReactNode; revision?: string; children?: ReactNode;
+}) {
+  const { t } = useLocale();
+  return <dialog ref={menu} className={studyStyles.lessonMenu} aria-label={t("Содержание урока", "Lesson menu")}
+    onClick={event => {
+      if (event.target === event.currentTarget || (event.target instanceof Element && event.target.closest("a"))) event.currentTarget.close();
+    }}>
+    <div>
+      <header><strong>{title}</strong><Button onClick={() => menu.current?.close()}>{t("Закрыть", "Close")}</Button></header>
+      <nav className={studyStyles.menuTabs} aria-label={t("Разделы урока", "Lesson activities")}>{links}</nav>
+      {children}
+      <div className={studyStyles.menuActions}>
+        {!display.focused && <ChaptersButton display={display} closeMenu={() => menu.current?.close()} />}
+        <Button onClick={() => { menu.current?.close(); display.toggleFocus(); }}>
+          {display.focused ? t("Выйти из режима доски", "Exit board") : t("Режим доски", "Board")}
+        </Button>
+        <Button onClick={() => {
+          menu.current?.close();
+          if (display.screen === "normal") void display.enterFullscreen();
+          else void display.exitFullscreen();
+        }}>
+          {display.screen === "normal" ? t("На весь экран", "Fullscreen") : t("Свернуть", "Exit fullscreen")}
+        </Button>
+        {revision && <ButtonLink href={revision} className={studyStyles.revisionLink}>Quick revision sheet (A4)</ButtonLink>}
+      </div>
+    </div>
+  </dialog>;
+}
+
+export function LessonToolbar({ display, menu, number, active, note, sections, anchors, children }: {
   display: Display; menu: RefObject<HTMLDialogElement | null>; number?: string;
-  active: string; note: string; sections: StudyLesson["sections"]; children: ReactNode;
+  active?: string; note?: string; sections?: StudyLesson["sections"]; anchors?: string[]; children: ReactNode;
 }) {
   const { t } = useLocale();
   const board = display.focused;
   const lessonLabel = [t("Урок", "Lesson"), number].filter(Boolean).join(" ");
   const changeMode = board ? t("Выйти из режима доски", "Exit board") : t("Режим доски", "Board");
-  const stops = [...sections.map(section => section.id), "examples", "practice", "challenge", "review"];
-  const index = stops.indexOf(active === "notes" ? note : active);
+  const stops = [...(sections?.map(section => section.id) ?? ["notes"]), ...(anchors ?? ["examples", "practice", "challenge", "review"])];
+  const index = stops.indexOf((active === "notes" && sections ? note : active) ?? "");
   const previous = stops[index - 1], next = stops[index + 1];
   function goTo(id: string) {
     if (location.hash === "#" + id) document.getElementById(id)?.scrollIntoView({ block: "start" });
@@ -60,7 +92,7 @@ export function LessonToolbar({ display, menu, number, active, note, sections, c
         <Icon path="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5" />
         <span>{board ? t("Меню", "Menu") : lessonLabel}</span>
       </Button>
-      {board && <>
+      {board && active && <>
         <Button title={t("Предыдущий раздел", "Previous section")} aria-label={t("Предыдущий раздел", "Previous section")}
           disabled={!previous} onClick={() => goTo(previous)}>
           <Icon path="m5 15 7-7 7 7" />

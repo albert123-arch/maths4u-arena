@@ -589,3 +589,7 @@ Local Edge checks covered the two-click route through Chapter 3 at 375 × 812 an
 The shared lesson tabs scroll with the page above 640 CSS pixels. Phone navigation remains sticky. In Stage 7 and the standalone 0606 lessons, a small button in the page margin opens the lesson menu after the tabs scroll away. It contains section links, time estimates, the glossary and display controls. Closing the sidebar saves the choice for that layout on this device.
 
 Board hides the site header and sidebar, enlarges the lesson and reserves space beside it for section changes and exit. Local browser checks covered Probability 5.1, Symmetry 3.1 and the 0606 Cubic sketch studio, including a drawn stroke across a display change. Chromium touch emulation at 1536 × 864 covered Board and browser fullscreen. Physical smartboard testing remains pending.
+
+## 2026-12-12 • Board across Arena courses
+
+Published course lessons now use Board and the same display controls, including lessons with a course sidebar, lessons with their own contents and legacy topic practice pages. Sidebar settings are saved in the browser. Course lesson sections, answer checking and classroom permissions continue to use their existing routes and components.

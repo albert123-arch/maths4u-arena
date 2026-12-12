@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import {DiagramZoom} from "./diagram-zoom";
-import { memo, useId, useMemo, useState, useSyncExternalStore } from "react";
+import { memo, useContext, useId, useMemo, useState, useSyncExternalStore } from "react";
 import type { ReactNode, RefObject } from "react";
 import { Button, ButtonLink } from "./controls";
 import { api, MathContent, useLocale } from "./ui";
@@ -16,9 +16,9 @@ import { inlineLessonGlossary } from "@/lib/lesson-glossary";
 import { useLessonGlossary } from "./lesson-glossary";
 import { StatisticsEnrichment } from "./statistics-enrichment";
 import { StudyExplorer } from "./study-explorer";
-import type { useReaderDisplay } from "./reader-display";
+import { ReaderDisplayContext, type useReaderDisplay } from "./reader-display";
 import { StageSevenShare } from "./stage-seven-share";
-import { ChaptersButton, CloseSidebar } from "./lesson-toolbar";
+import { CloseSidebar, LessonMenu } from "./lesson-toolbar";
 
 const levelNames = { core: "Core", further: "Further applications", extension: "Extension" };
 const optionalSection = (section: StudySection) =>
@@ -36,6 +36,7 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
 }) {
   const { glossary, related } = study;
   const { t } = useLocale();
+  const display = useContext(ReaderDisplayContext);
   const glossaryId = useId();
   const sections = useMemo(() => readerGlossary ? inlineLessonGlossary(study, glossaryId) : study.sections, [readerGlossary, study, glossaryId]);
   const glossaryPopup = useLessonGlossary(readerGlossary ? glossary : [], glossaryId, !!menu);
@@ -83,38 +84,17 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   ))}</dl>;
   return <section id="notes" className={styles.notesLayout} aria-label="Lesson notes" data-interactive={interactive ? "" : undefined}
     onClick={readerGlossary ? glossaryPopup.handleInlineClick : undefined}>
-    {menu && <dialog ref={menuRef} className={styles.lessonMenu} aria-label={t("Содержание урока", "Lesson menu")}
-      onClick={event => {
-        if (event.target === event.currentTarget || (event.target instanceof Element && event.target.closest("a"))) event.currentTarget.close();
-      }}>
-      <div>
-        <header><strong>{menu.title}</strong><Button onClick={() => menuRef?.current?.close()}>{t("Закрыть", "Close")}</Button></header>
-        <nav className={styles.menuTabs} aria-label={t("Разделы урока", "Lesson activities")}>{menu.links}</nav>
+    {menu && menuRef && <LessonMenu menu={menuRef} title={menu.title} links={menu.links} display={menu.display} revision={revision}>
         {contents(true)}
         {glossary.length > 0 && <details><summary>{t("Словарь урока", "Lesson glossary")}</summary>{words}</details>}
-        {!menu.display.standalone && <StageSevenShare path={lesson.topic.path} />}
-        <div className={styles.menuActions}>
-          {!menu.display.focused && <ChaptersButton display={menu.display} closeMenu={() => menuRef?.current?.close()} />}
-          <Button onClick={() => { menuRef?.current?.close(); menu.display.toggleFocus(); }}>
-            {menu.display.focused ? t("Выйти из режима доски", "Exit board") : t("Режим доски", "Board")}
-          </Button>
-          <Button onClick={() => {
-            menuRef?.current?.close();
-            if (menu.display.screen === "normal") void menu.display.enterFullscreen();
-            else void menu.display.exitFullscreen();
-          }}>
-            {menu.display.screen === "normal" ? t("На весь экран", "Fullscreen") : t("Свернуть", "Exit fullscreen")}
-          </Button>
-          {revisionLink}
-        </div>
-      </div>
-    </dialog>}
-    {(!menu || menu.display.standalone) && <aside className={styles.sidebar} data-reading-extra id={menu?.display.contentsId}>
+        {lesson.topic.path.includes("/maths4u-0862-stage-7/") && <StageSevenShare path={lesson.topic.path} />}
+    </LessonMenu>}
+    {(!menu || menu.display.standalone) && <aside className={styles.sidebar} data-reading-extra id={display?.standalone ? display.contentsId : undefined}>
       <div className={styles.desktopContents}>
         <div className={"card " + styles.sidebarCard}>
           <div className={styles.contentsHeading}>
             <strong>In this lesson</strong>
-            {menu && <CloseSidebar display={menu.display} />}
+            {display?.standalone && <CloseSidebar display={display} />}
             <span>{duration}</span>
           </div>
           {contents()}

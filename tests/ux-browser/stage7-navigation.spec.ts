@@ -236,3 +236,34 @@ test("small screens keep the lesson tabs and the menu within reach", async ({ pa
   await nav.getByRole("button", { name: "Exit board" }).click();
   await expect(nav.getByRole("link", { name: "Practice", exact: true })).toBeInViewport();
 });
+
+const otherCourses = [
+  "/courses/maths4u-0862-stage-8/topics/lower-0862-s8-equations-intervals",
+  "/courses/maths4u-0862-stage-9/topics/lower-0862-s9-linear-systems",
+  "/courses/maths4u-0580/topics/igcse-0580-graphs-functions-straight-lines",
+  "/courses/maths4u-9709-p1/topics/orig_quadratics_completing_square",
+  "/courses/maths4u-9709-m1/topics/orig_9709_m1_forces_force_models",
+  "/courses/maths4u-9231-fp2/topics/fp2_differentiation_maclaurin",
+  "/courses/maths4u-9231-statistics/topics/stats_pgf_sums",
+];
+
+test("Board is available on shared, standalone and legacy course routes", async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const lesson of otherCourses) {
+    await page.goto(lesson + "#notes");
+    await expect(page.locator("#notes[data-interactive]"), lesson).toBeVisible();
+    const reader = page.locator("[data-lesson-toolbar]");
+    const board = reader.getByRole("button", { name: "Board", exact: true });
+    await board.click();
+    await expect(page.locator(".topbar")).toBeHidden();
+    await expect(reader.getByRole("button", { name: "Exit board" })).toBeInViewport();
+    await reader.getByRole("button", { name: "Exit board" }).click();
+    await expect(page.locator(".topbar")).toBeVisible();
+  }
+  await page.goto(otherCourses[3] + "?view=legacy&mode=SHORT");
+  await expect(page.getByRole("navigation", { name: "Topic activities" })).toBeVisible();
+  await page.getByRole("button", { name: "Board", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Exit board" })).toBeInViewport();
+  await expect(page.locator(".topbar")).toBeHidden();
+});
