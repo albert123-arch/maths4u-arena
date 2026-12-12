@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, webkit } from "@playwright/test";
 
 test("a slow course transition acknowledges four taps once", async ({ page }) => {
   await page.setViewportSize({ width:390, height:812 });
@@ -48,4 +48,25 @@ for (const width of [375,1280]) test("FP1 3.7 opens a question and keeps its pla
     await search.fill("3.7");
     await expect(page.getByRole("link",{name:"Practice 3.7",exact:true})).toHaveAttribute("href",topic+"?start=practice#practice");
   }
+});
+
+test("WebKit Back during reload uses the first practice item even before hydration",async({baseURL})=>{
+  expect(new URL(baseURL!).hostname).toBe("127.0.0.1");
+  const browser=await webkit.launch({channel:undefined});
+  try {
+    const page=await browser.newPage({baseURL,viewport:{width:375,height:812}});
+    const url="/courses/maths4u-9231-fp1/topics/fp1_series_mixed?start=practice#practice";
+    const position=page.locator("#practice .square-question-position");
+    await page.goto(url);
+    await page.locator("#notes[data-interactive]").waitFor({state:"attached",timeout:55000});
+    await expect(position).toContainText("Question 1");
+    await page.locator("#practice .square-question-nav").getByRole("button",{name:/Next/}).click();
+    await expect(page).toHaveURL(/\?item=arena-series-endpoint#practice$/);
+    await page.reload({waitUntil:"domcontentloaded"});
+    await expect(position).toContainText("Question 2");
+    await page.goBack();
+    await expect(page).toHaveURL(new URL(url,baseURL).href);
+    await expect(position).toContainText("Question 1");
+    await expect(page.locator("#practice .square-question").first()).toBeVisible();
+  } finally {await browser.close()}
 });

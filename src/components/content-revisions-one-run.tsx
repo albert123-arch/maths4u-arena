@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import type { contentPackageStatus, planContentPackage } from "@/lib/content-packages";
 import { Button } from "./controls";
 import { api } from "./ui";
-import release from "./content-revisions-one-run-pin.json";
+import release from "./content-revisions-night-pin.json";
 
 type Registry = Awaited<ReturnType<typeof contentPackageStatus>>;
 type Report = Awaited<ReturnType<typeof planContentPackage>>;
@@ -112,7 +112,7 @@ export function ContentRevisionsOneRun({ registry, onBusy, onRefresh, disabled }
   }
 
   return <section className="card stack" aria-labelledby="release-one-run-title">
-    <div><h2 id="release-one-run-title">0862, 0606 and 9231 curriculum update</h2>
+    <div><h2 id="release-one-run-title">0862, 0606 and 9231 curriculum update · 13 December 2026</h2>
       <p>{completed} of {release.length} packages at their published release editions</p></div>
     <div className="row">
       <Button variant="outline" disabled={disabled || completed === release.length} onClick={() => void run(false)}>Check curriculum update</Button>

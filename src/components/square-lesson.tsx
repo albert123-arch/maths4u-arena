@@ -120,8 +120,19 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       const item = new URLSearchParams(location.search).get("item");
       setUid(lesson.questions.find(question => question.uid === item)?.uid ?? diagnostic.uid);
     };
+    // WebKit can restore the prior URL after a reload before React attaches
+    // popstate. Honour explicit links even if the server rendered a later item.
+    const reconcile = () => {
+      const params = new URLSearchParams(location.search);
+      if (params.has("item") || params.get("start") === "practice") onHistory();
+    };
+    reconcile();
+    window.addEventListener("pageshow", reconcile);
     window.addEventListener("popstate", onHistory);
-    return () => window.removeEventListener("popstate", onHistory);
+    return () => {
+      window.removeEventListener("pageshow", reconcile);
+      window.removeEventListener("popstate", onHistory);
+    };
   }, [lesson.questions, diagnostic.uid]);
   useEffect(() => { if (actor && sessionReady && !lens && !teacher) void api(topic.api + "/open", "POST").catch(() => {}); }, [actor?.id, sessionReady, topic.api, teacher]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -412,7 +423,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       <div className="square-next row">{plan ? <>
         {pilot && collection(current) === "variant" && <Button variant="text" onClick={()=>choose(groups.find(g=>g.key==="short")!.questions[0])}>Core practice</Button>}
         {collection(current) === "short" && groups.some(g=>g.key==="variant") && <Button variant="text" onClick={()=>choose(groups.find(g=>g.key==="variant")!.questions[0])}>More practice</Button>}
-        {!written && lesson.relatedWritten?.[0] && <ButtonLink href={lesson.relatedWritten[0].href}>Written question</ButtonLink>}
+        {!written && lesson.relatedWritten?.[0] && <ButtonLink prefetch={false} href={lesson.relatedWritten[0].href}>Written question</ButtonLink>}
         {written && (pilot || !coreEnd) && <ButtonLink href={topic.path + "?exam=" + written.uid + "#challenge"}>Written question</ButtonLink>}
       </> : next && !(examViewer && isExamQuestion(next)) ? <Button onClick={() => choose(next)}>{t("Следующий шаг →", "Next step →")}</Button> : <ButtonLink href="#challenge">{t("Экзаменационная практика →", "Try exam-style practice →")}</ButtonLink>}{current.variantIndex===undefined && lesson.questions.some(q => q.family === current.family && q.uid !== current.uid) && <Button onClick={() => choose(lesson.questions.filter(q => q.family === current.family && q.uid !== current.uid).sort((a, b) => (state.snapshot.seen[a.uid] ?? 0) - (state.snapshot.seen[b.uid] ?? 0))[0])}>{t("Новый вариант", "Try a fresh variant")}</Button>}<a href="#examples">{t("Повторить метод", "Review the method")}</a></div>
       {(!teacher || lens) && <SquareSaveNotice state={state} />}
@@ -423,7 +434,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       <h2>{t("Примените метод · авторские экзаменационные задачи", "Apply it · original exam-style problems")}</h2>
       <p>{t("Запишите решение на бумаге и сравните его с разбором и критериями.", "Show your working on paper and compare it with the worked solution and marking guidance.")}</p>
       {!!lesson.relatedWritten?.length && <nav aria-label="Related written problems" className="row">
-        {lesson.relatedWritten.map((link,i) => <ButtonLink key={link.href} variant="outline" href={link.href}>
+        {lesson.relatedWritten.map((link,i) => <ButtonLink key={link.href} prefetch={false} variant="outline" href={link.href}>
           Written problem {i+1} · {link.title}
         </ButtonLink>)}
       </nav>}

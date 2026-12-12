@@ -270,7 +270,9 @@ async function verifyPackagedBankStage(port, cookie) {
 }
 
 test("Hostinger artifact migrates once, preserves administrator and files across redeployment, and honors PORT", {
-  timeout: 180000,
+  // Two full artifact copies and cleanup of 40k files can exceed three minutes
+  // on Windows. Keep the independent three-second HTTP bind deadline unchanged.
+  timeout: process.platform === "win32" ? 600000 : 180000,
   skip: !explicitDatabase && !createCiDatabase ? "Set explicit HOSTINGER_TEST_DATABASE_URL and HOSTINGER_TEST_DATABASE_NAME for a new empty loopback test database." : false,
 }, async () => {
   let connection;

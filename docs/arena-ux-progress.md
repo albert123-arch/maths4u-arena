@@ -923,3 +923,7 @@ The reproducible matrix records 409 lessons, 72 chapter packages, 381 Pure retry
 ### 2026-12-13 · N5
 
 N5 · Checked cross-chapter selection using the pinned archives. Chapter 04 contributed 7 + 14 + 26 = 47 tasks to Equations and M4U-0606-EIG-D10-01 to Logarithms. Five Chapter 02 tasks (109, 113, 119, 121, 123) are in Functions, three (115, 117, 125) in Equations and 41 in Quadratics. Keep the original identities. Of 681 unselected UID positions, 441 are alternatives in families already represented. The 120 remaining families have no direct UID match. This does not establish a content gap. They stay outside the release pending semantic review. No previously withheld tests were returned to practice.
+
+### 2026-12-13 · N9
+
+The rapid WebKit reload/back regression is fixed and tested. Confirmed the 0606 selections against earlier chapter records, including D10 in Logarithms. Validated 409 local practice routes, six role contexts, private file coverage and the 33-package update sequence. See [night run](arena-night-progress.md) for test boundaries and rollback.
