@@ -909,3 +909,7 @@ Admin QA simulator restricts entry to the configured test administrator without 
 ### 2026-12-13 · N5
 
 Owner confirmed Maths4U provenance for the five new 0606 releases. Supplied maths checks and seven local tests passed across 36 lessons, including 146 single-choice, 141 other automatic and 729 manually assessed items. The dry run expected 1016 creates, no updates or retirements. Replays made no changes. Fingerprints of twelve protected tables matched. Added motion, growth, boundary and normal experiments and staff-only papers. QA only.
+
+### 2026-12-13 · N4
+
+N4 · 131 new paper questions in protected forms. Tests verified routes, marks, unique stems, disjoint chapter family labels and KaTeX. Typecheck passed before the delayed set, focused tests and lint after it. QA Edge and WebKit 108 endpoint checks with 6 synthetic roles over 18 chapters. Sampled print on three anchors (five, five and four A4 pages), no answers in pupil copies. Repeat on the final candidate. No student outcomes measured.

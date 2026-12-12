@@ -97,8 +97,14 @@ for(const chapter of assessmentChapters){
   const {anchor,packageKey,version}=chapter;
   addmathsStaffAssessments.set("learning/"+packageKey+"-assessments",{
     anchor,packageKey,version,panelId:"staff-assessments",protectedForm:true,questionsPerPage:2,
+    ...(packageKey.startsWith("9231-") && {courseTitle:"Maths4U · Further Pure Mathematics "+(packageKey.includes("fp1")?"1":"2")+" · 9231",
+      calculatorInstruction:"Show all working. You may use a permitted scientific calculator and MF19."}),
     ...(packageKey==="0606-series" && {calculatorInstruction:"Work without a calculator for questions 1–4. A calculator is allowed for questions 5–8."}),
     load:async()=>{
+      if (packageKey.startsWith("9231-")) {
+        const {furtherAssessments}=await import("./further-staff-papers");
+        return {default:furtherAssessments(packageKey)};
+      }
       const papers:Record<string,StaffStudyAssessment[]>=(await import("../../content/original/0606/night-staff.json")).default;
       return {default:papers[packageKey]};
     }
