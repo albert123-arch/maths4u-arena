@@ -16,7 +16,7 @@ import { DiscoveryHome, type DiscoveryProps } from "./discovery-home";
 import { SquareLessonView } from "./square-lesson";
 import type { SquareLesson, SquareQuestionSummary } from "@/lib/square-model";
 import { CourseSelection, MyLearning } from "./learning-home";
-import { CourseReader, CourseReaderOverview } from "./course-reader";
+import { CourseReader, CourseReaderOverview, StandaloneLessonReader } from "./course-reader";
 import type { CourseReaderData } from "@/lib/course-reader-model";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
@@ -104,7 +104,7 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   else if (parts[0] === "library") content = <CatalogScreen initial={publicData} />;
   else if (parts[0] === "bookmarks") content = <CatalogScreen bookmarksOnly />;
   else if (reader && !publicData) content = <CourseReaderOverview reader={reader} />;
-  else if (parts[0] === "courses") content = parts[2] === "topics" && parts[3] ? <TopicScreen id={parts[3]} initial={publicData} inCourseReader={!!reader} /> : <CourseCatalogScreen key={path} slug={parts[1]} initial={publicData} readerChapterId={reader?.chapterId} />;
+  else if (parts[0] === "courses") content = parts[2] === "topics" && parts[3] ? <TopicScreen id={parts[3]} initial={publicData} inCourseReader={!!reader} /> : <CourseCatalogScreen key={path} slug={parts[1]} initial={publicData} reader={reader} />;
   else if (parts[0] === "attempts" && parts[1]) content = <AttemptScreen id={parts[1]} review={parts[2] === "review"} />;
   else if (parts[0] === "works" && parts[1]) content = parts[2] === "results" ? <ResultsPage id={parts[1]} /> : <WorkPage id={parts[1]} />;
   else if (parts[0] === "preview" && parts[1] === "works" && parts[2]) content = <MaterialPreview kind="works" id={parts[2]} />;
@@ -139,7 +139,12 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   else content = <div className="card"><h1>404</h1><Link href="/">{t("На главную", "Go home")}</Link></div>;
   return <LocaleContext.Provider value={workspaceLanguage}><ActorContext.Provider value={actor}><ViewContext.Provider value={lens}><PublicLocaleContext.Provider value={publicLearning ? initialLocale : null}><TaskBasketProvider key={(actor?.id ?? "guest") + (lens?.nonce ?? "")} enabled={!boardPage}>
     <SiteHeader key={"header:" + rawPath} actor={actor} path={path} hidden={(!!boardPage || !!markingPage || adminWorkspace) && !lens} publicPage={publicLearning || !!archive} languagePair={languagePair} accountLanguage={accountLanguage} viewChanged={setLens} changeLanguage={value => { if (lens) return; setAccountLanguage(value); if (!publicLearning) setLang(value); rememberLocale(value); if (publicLearning) document.documentElement.lang = initialLocale; if (actor) void api("profile", "PATCH", { locale: value }).catch(() => {}); }} />
-    <main className={"container" + (adminWorkspace ? " admin-container" : teacherWorkspace ? " teacher-workspace" : "")} id="main-content" data-home={!parts.length} key={"page:" + path}>{(discovery || square) && !!error && <ErrorNotice error={error} />}{reader ? <CourseReader key={reader.chapterId} reader={reader}>{content}</CourseReader> : content}</main>
+    <main className={"container" + (adminWorkspace ? " admin-container" : teacherWorkspace ? " teacher-workspace" : "")} id="main-content" data-home={!parts.length} key={"page:" + path}>
+      {(discovery || square) && !!error && <ErrorNotice error={error} />}
+      {reader ? <CourseReader key={reader.chapterId} reader={reader} lessonToolbar={square ? !square.draft : parts[0] === "courses" && parts[2] === "topics" && !!parts[3]}>{content}</CourseReader>
+        : (square ? !square.draft : parts[0] === "courses" && parts[2] === "topics" && !!parts[3]) && !squareRevision
+          ? <StandaloneLessonReader>{content}</StandaloneLessonReader> : content}
+    </main>
     {!boardPage && <SiteFooter languagePair={languagePair} />}
     <GuestCourseVisit enabled={ready && !actor && !lens && !error} level={discovery?.direction}
       slug={square?.topic.path.split("/")[2] ?? publicData?.topic?.course.slug ?? reader?.slug ?? publicData?.courses?.find(c => c.slug === parts[1] && !c.locked)?.slug}

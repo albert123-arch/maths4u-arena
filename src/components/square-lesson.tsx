@@ -17,6 +17,10 @@ import { igcsePaperOptions, paperPracticePath, igcsePaperFilter, quadraticTopics
 import { SelectedQuestion, TeacherLessonQuestion } from "./square-question";
 import { SquareExamViewer, SquareSetViewer, useQuestionAccountStatus } from "./square-set-viewer";
 import { isExamQuestion, usesExamQuestionViewer } from "@/lib/question-viewer-model";
+import { isStageSeven, stageSevenLessonNumbers, symmetryLessonId } from "@/lib/stage-seven-navigation";
+import { StageSevenShare, SymmetrySectionLinks } from "./stage-seven-share";
+import { ReaderDisplayContext } from "./reader-display";
+import { LessonMenu, LessonToolbar } from "./lesson-toolbar";
 
 const sectionIds = ["notes", "examples", "practice", "challenge", "review"];
 const collectionOrder = ["diagnostic", "short", "variant", "exam", "mixed"];
@@ -30,6 +34,12 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const study = lesson.study;
   const [activeNote, setActiveNote] = useState(study?.sections[0]?.id ?? "");
   const topic = lesson.topic, actor = useContext(ActorContext), state = useSquareProgress(sessionReady, topic);
+  const stageSeven = !lesson.draft && isStageSeven(topic.path);
+  const display = useContext(ReaderDisplayContext);
+  const lessonMenu = useRef<HTMLDialogElement>(null);
+  const toolbar = display?.toolbar ? display : undefined;
+  const lessonNumber = stageSeven ? stageSevenLessonNumbers.get(topic.lessonId) : undefined;
+  const [resume, setResume] = useState<string>();
   const paperPracticeLabel = igcsePaperFilter(topic);
   const [questionCache] = useState(() => new Map<string, SquareQuestion>());
   const [questionListOpened, setQuestionListOpened] = useState(false);
@@ -57,21 +67,41 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     if (!sessionReady || !state.ready || restored) return;
     const params = new URLSearchParams(location.search), requested = params.get("item");
     let next = requested && lesson.questions.some(q => q.uid === requested) ? requested : params.get("review") && queue.length ? queue[0].uid : "";
-    if (!next && !lens) { try { const stored = firstStoredValue(localStorage,[storageKey,...(topic.compatibleVersions??[]).map(v=>topic.storage+".resume."+(actor?.id??"guest")+"."+v)]); if (lesson.questions.some(q => q.uid === stored)) next = stored!; } catch { /* draft writer shows failure */ } }
-    if (!next && state.snapshot.evidence.length) next = (queue[0] ?? primary.find(q => !state.snapshot.states[q.family]?.correct) ?? lesson.questions.find(q => q.collection === "mixed"))?.uid ?? "";
+    if (!lens && (!next || stageSeven)) {
+      try {
+        const stored = firstStoredValue(localStorage, [storageKey, ...(topic.compatibleVersions ?? []).map(v => topic.storage + ".resume." + (actor?.id ?? "guest") + "." + v)]);
+        if (lesson.questions.some(q => q.uid === stored && (!stageSeven || !isExamQuestion(q)))) {
+          if (stageSeven) setResume(stored!);
+          else next = stored!;
+        }
+      } catch { /* draft writer shows failure */ }
+    }
+    if (!next && !stageSeven && state.snapshot.evidence.length) next = (queue[0] ?? primary.find(q => !state.snapshot.states[q.family]?.correct) ?? lesson.questions.find(q => q.collection === "mixed"))?.uid ?? "";
     if (next) { setUid(next); try { if (!lens) localStorage.setItem(storageKey, next); } catch { /* draft writer shows failure */ } } setRestored(true);
-  }, [sessionReady, state.ready, restored, lesson.questions, queue, storageKey, primary, state.snapshot, lens, actor?.id, topic.compatibleVersions, topic.storage]);
+  }, [sessionReady, state.ready, restored, lesson.questions, queue, storageKey, primary, state.snapshot, lens, actor?.id, topic.compatibleVersions, topic.storage, stageSeven]);
+  useEffect(() => {
+    if (!stageSeven) return;
+    const onHistory = () => {
+      const item = new URLSearchParams(location.search).get("item");
+      setUid(lesson.questions.find(question => question.uid === item)?.uid ?? diagnostic.uid);
+    };
+    window.addEventListener("popstate", onHistory);
+    return () => window.removeEventListener("popstate", onHistory);
+  }, [stageSeven, lesson.questions, diagnostic.uid]);
   useEffect(() => { if (actor && sessionReady && !lens && !teacher) void api(topic.api + "/open", "POST").catch(() => {}); }, [actor?.id, sessionReady, topic.api, teacher]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".topbar"), nav = sectionNav.current, lessonRoot = root.current;
     if (!header || !nav || !lessonRoot) return;
-    let frame = 0, lastHeader = -1, lastNav = -1;
+    let frame = 0, lastHeader = -1, lastNav = -1, lastTabs = -1;
     const sections = sectionIds.map(id => document.getElementById(id));
     const notes = study?.sections.map(section => document.getElementById(section.id)) ?? [];
     function update() {
       frame = 0;
-      const headerHeight = header!.getBoundingClientRect().height, navHeight = nav!.getBoundingClientRect().height;
+      const headerHeight = header!.getBoundingClientRect().height;
+      const tabs = nav!.getBoundingClientRect();
+      const navHeight = getComputedStyle(nav!).position === "sticky" ? tabs.height : 0;
+      nav!.toggleAttribute("data-away", !navHeight && tabs.bottom <= headerHeight);
 
       const boundary = headerHeight + navHeight + 24;
       let selected = "notes";
@@ -86,16 +116,24 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       const link = nav!.querySelector<HTMLAnchorElement>('[href="#' + selected + '"]');
       const left = nav!.scrollLeft, right = left + nav!.clientWidth;
       const linkLeft = link?.offsetLeft ?? left, linkRight = linkLeft + (link?.offsetWidth ?? 0);
-      if (lastHeader !== headerHeight) lessonRoot!.style.setProperty("--lesson-header-height", (lastHeader = headerHeight) + "px");
+      if (lastHeader !== headerHeight) {
+        lessonRoot!.style.setProperty("--lesson-header-height", (lastHeader = headerHeight) + "px");
+        if (toolbar) lessonRoot!.closest<HTMLElement>("[data-course-reader]")?.style.setProperty("--reader-header-height", headerHeight + "px");
+      }
       if (lastNav !== navHeight) lessonRoot!.style.setProperty("--lesson-nav-height", (lastNav = navHeight) + "px");
+      if (lastTabs !== tabs.height) lessonRoot!.style.setProperty("--lesson-tabs-height", (lastTabs = tabs.height) + "px");
       if (linkLeft < left) nav!.scrollLeft = linkLeft;
       else if (linkRight > right) nav!.scrollLeft = left + linkRight - right;
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(update); }
     const observer = new ResizeObserver(schedule); observer.observe(header); observer.observe(nav);
     window.addEventListener("scroll", schedule, { passive: true }); window.addEventListener("resize", schedule); update();
+    if (stageSeven) {
+      const anchor = document.getElementById(location.hash.slice(1));
+      if (anchor && lessonRoot.contains(anchor)) anchor.scrollIntoView({ behavior: "instant", block: "start" });
+    }
     return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
-  }, [study]);
+  }, [study, stageSeven, !!toolbar]); // eslint-disable-line react-hooks/exhaustive-deps -- Display state is measured by ResizeObserver.
   useEffect(() => {
     const lessonRoot = root.current;
     if (!lessonRoot) return;
@@ -161,7 +199,10 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     setUid(q.uid);
     try { if (!lens) localStorage.setItem(storageKey, q.uid); } catch { /* draft writer shows failure */ }
     const url = new URL(location.href); url.searchParams.set("item", q.uid); url.hash = "practice";
-    history.replaceState(history.state, "", url);
+    if (stageSeven) {
+      history.pushState(null, "", url);
+      if (!lens && !isExamQuestion(q)) setResume(q.uid);
+    } else history.replaceState(history.state, "", url);
     if (scroll) document.getElementById("practice")?.scrollIntoView({ behavior: "instant", block: "start" });
   }
   const examVariants=current.variantIndex!==undefined?lesson.questions.filter(q=>q.family===current.family):[];
@@ -170,6 +211,8 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const nextExam = examRoute ? readyExams[0] : lesson.questions.find(q => q.collection === "mixed" || q.collection === "exam");
   const next = primary.find(q => !state.snapshot.states[q.family]?.correct) ?? nextExam ?? (examRoute?.starters.length ? undefined : primary[0]);
   const markRead = actor && !teacher && <Button disabled={!!lens || !state.ready || !!state.snapshot.notesRead} onClick={() => void state.markRead()}>{state.snapshot.notesRead ? t("✓ Конспект прочитан", "✓ Notes marked as read") : t("Отметить прочитанным", "Mark notes as read")}</Button>;
+  const sectionLinks = [t("Конспект", "Notes"), t("Примеры", "Examples"), t("Практика", "Practice"), lang === "ru" ? "Задачи" : <><span className="square-tab-full">Exam-style</span><span className="square-tab-short">Exam</span></>, t("Повторение", "Review")].map((label, i) =>
+    <a key={sectionIds[i]} href={"#" + sectionIds[i]} aria-current={active === sectionIds[i] ? "location" : undefined}>{label}</a>);
   return <div className="square-lesson" ref={root} data-structured-notes={study ? "" : undefined}>
     {lesson.draft&&<p className="muted">{t("Не опубликовано · предпросмотр администратора","Unpublished · administrator preview")}</p>}
     {!inCourseReader && <nav className="square-crumbs" aria-label={t("Путь", "Breadcrumb")}>
@@ -184,11 +227,12 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
         ? <Link className="square-crumbs-chapter" href={navigation.chapterPath}>{navigation.chapterTitle}</Link>
         : <span className="square-crumbs-chapter">{navigation.chapterTitle}</span>}
     </nav>}
-    <header className="square-heading"><h1>{topic.title}</h1>
+    <header className="square-heading"><h1>{lessonNumber ? lessonNumber + " " : ""}{topic.title}</h1>
       {lesson.summaryHtml ? <p dangerouslySetInnerHTML={{ __html: lesson.summaryHtml }} /> : <p>{topic.summary}</p>}
       <ButtonLink className="square-quick-check" variant="text" href="#practice">{t("Начать с короткой проверки →", "Try the quick check →")}</ButtonLink>
       {contextualTools && <LessonTools key={topic.lessonId} lessonId={topic.lessonId} hasQuestions={!!lesson.questions.length}
         packageKey={topic.packageKey} classroom={!!(topic.packageKey && study)} revisionHref={revisionAvailable ? topic.path + "?view=revision" : undefined} />}
+      {stageSeven && !toolbar && <StageSevenShare path={topic.path} />}
       {!contextualTools && teacher && !lesson.draft && <ButtonLink data-reading-extra href={"/teacher/works/new?topic=" + topic.lessonId}>{t("Задание из темы", "Assign from this topic")} →</ButtonLink>}
     </header>
     {!lesson.draft && paperPracticeLabel && <nav className="row" aria-label={paperPracticeLabel} style={{ flexWrap: "wrap" }}>
@@ -217,11 +261,17 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       </nav>
     </details>}
     <nav className="square-nav" ref={sectionNav} aria-label={t("Разделы урока", "Lesson sections")}>
-      {[t("Конспект", "Notes"), t("Примеры", "Examples"), t("Практика", "Practice"), lang === "ru" ? "Задачи" : <><span className="square-tab-full">Exam-style</span><span className="square-tab-short">Exam</span></>, t("Повторение", "Review")].map((label, i) =>
-        <a key={sectionIds[i]} href={"#" + sectionIds[i]} aria-current={active === sectionIds[i] ? "location" : undefined}>{label}</a>)}
+      {toolbar
+        ? <LessonToolbar display={toolbar} menu={lessonMenu} number={lessonNumber} active={active} note={activeNote} sections={study?.sections}>
+          {sectionLinks}
+        </LessonToolbar>
+        : sectionLinks}
     </nav>
+    {toolbar && !study && <LessonMenu menu={lessonMenu} display={toolbar} title={topic.title} links={sectionLinks} />}
     {study
-      ? <LessonStudy readerGlossary={inCourseReader} lesson={lesson} study={study} activeId={activeNote} checkpoints={checkpoints.checks} onCheckpoint={checkpoints.record} session={studySession}>{markRead}</LessonStudy>
+      ? <LessonStudy readerGlossary={inCourseReader} lesson={lesson} study={study} activeId={activeNote} checkpoints={checkpoints.checks} onCheckpoint={checkpoints.record} session={studySession}
+        menuRef={lessonMenu} menu={toolbar ? { title: [lessonNumber, topic.title].filter(Boolean).join(" "), links: sectionLinks, display: toolbar } : undefined}
+        introduction={stageSeven && topic.lessonId === symmetryLessonId ? <SymmetrySectionLinks sections={study.sections.map(section => section.id)} /> : undefined}>{markRead}</LessonStudy>
       : <section className="card square-reading" id="notes"><MathContent html={lesson.notes} />{markRead}</section>}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-diff-tangent-estimates" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="differentiation" chapter="differentiation" />}
@@ -269,10 +319,12 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-statistics-data-and-tables" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="statistics" chapter="statistics" />}
     <section className="card square-reading" id="examples"><h2>{t("Разобранные примеры", "Worked examples")}</h2>{study ? <StudyExampleList study={study} examples={lesson.examples} /> : lesson.examples.map(e => <article className="square-example" key={e.title}><h3>{e.title}</h3><MathContent html={e.question} /><details><summary>{t("Посмотреть решение", "Follow the solution")}</summary><MathContent html={e.solution} /></details></article>)}</section>
-    <section id="practice" className="card square-practice"><h2>{t("Практика метода", "Practise the method")}</h2>
+    <section id="practice" className="card square-practice"><h2>{stageSeven
+      ? lessonNumber ? t("Практика урока ", "Practice for lesson ") + lessonNumber : t("Практика", "Practice")
+      : t("Практика метода", "Practise the method")}</h2>
       {pilot && !isExamQuestion(current) ? <SquareSetViewer lesson={lesson} sessionReady={sessionReady} reportReady={restored && sessionReady}
         enabled={restored && sessionReady && state.ready && !state.error && lens?.mode !== "USER"}
-        section="practice" current={current} questions={ordered.filter(q => !isExamQuestion(q))} cache={questionCache}
+        section="practice" current={current} questions={ordered.filter(q => !isExamQuestion(q))} cache={questionCache} resume={stageSeven && !lens ? resume : undefined}
         choose={id => { const question = ordered.find(q => q.uid === id); if (question && id !== uid) choose(question, false); }}
         progress={state.snapshot} account={account} prerequisites={() => null}
         onResult={(question, event, result) => state.record(event, question.family, result)} /> : <>

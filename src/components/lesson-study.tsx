@@ -3,10 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import {DiagramZoom} from "./diagram-zoom";
-import { memo, useId, useMemo, useState, useSyncExternalStore } from "react";
-import type { ReactNode } from "react";
+import { memo, useContext, useId, useMemo, useState, useSyncExternalStore } from "react";
+import type { ReactNode, RefObject } from "react";
 import { Button, ButtonLink } from "./controls";
-import { api, MathContent } from "./ui";
+import { api, MathContent, useLocale } from "./ui";
 import type { SquareExample, SquareLesson } from "@/lib/square-model";
 import type { StaffStudyAssessment, StudyBlock, StudyCheck, StudyCheckpoint, StudyLesson, StudyPaperQuestion, StudySection } from "@/lib/study-lesson-model";
 import { checkpointAnchor, type StudySessionState } from "./study-checkpoint-progress";
@@ -16,6 +16,9 @@ import { inlineLessonGlossary } from "@/lib/lesson-glossary";
 import { useLessonGlossary } from "./lesson-glossary";
 import { StatisticsEnrichment } from "./statistics-enrichment";
 import { StudyExplorer } from "./study-explorer";
+import { ReaderDisplayContext, type useReaderDisplay } from "./reader-display";
+import { StageSevenShare } from "./stage-seven-share";
+import { CloseSidebar, LessonMenu } from "./lesson-toolbar";
 
 const levelNames = { core: "Core", further: "Further applications", extension: "Extension" };
 const optionalSection = (section: StudySection) =>
@@ -25,14 +28,18 @@ const subscribeToHydration = () => () => {};
 type StudyTeaching = { topic: Pick<SquareLesson["topic"], "path" | "lessonId">; examples: SquareLesson["examples"] };
 type RecordCheckpoint = (checkpoint: StudyCheckpoint) => void;
 
-export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheckpoint, session = "ready", readerGlossary = false, children }: {
+export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheckpoint, session = "ready", readerGlossary = false, introduction, menu, menuRef, children }: {
   lesson: StudyTeaching; study: StudyLesson; activeId: string; checkpoints?: Record<string, StudyCheckpoint>;
-  onCheckpoint?: RecordCheckpoint; session?: StudySessionState; readerGlossary?: boolean; children?: ReactNode;
+  onCheckpoint?: RecordCheckpoint; session?: StudySessionState; readerGlossary?: boolean; introduction?: ReactNode; children?: ReactNode;
+  menuRef?: RefObject<HTMLDialogElement | null>;
+  menu?: { title: string; links: ReactNode; display: ReturnType<typeof useReaderDisplay> };
 }) {
   const { glossary, related } = study;
+  const { t } = useLocale();
+  const display = useContext(ReaderDisplayContext);
   const glossaryId = useId();
   const sections = useMemo(() => readerGlossary ? inlineLessonGlossary(study, glossaryId) : study.sections, [readerGlossary, study, glossaryId]);
-  const glossaryPopup = useLessonGlossary(readerGlossary ? glossary : [], glossaryId);
+  const glossaryPopup = useLessonGlossary(readerGlossary ? glossary : [], glossaryId, !!menu);
   const interactive = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const selected = Math.max(0, sections.findIndex(section => section.id === activeId));
   const totalMinutes = sections.reduce((sum, section) => sum + section.minutes, 0);
@@ -55,7 +62,7 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
     return tier ? tier + " · " + depth : depth;
   };
   const sectionInfo = (section: StudySection) => level(section) + " · about " + section.minutes + " min";
-  function contents() {
+  function contents(fullTitles = false) {
     return <nav aria-label="In this lesson"><ol className={styles.contents}>
       {sections.map((section, index) => (
         <li key={section.id}>
@@ -63,13 +70,13 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
             aria-current={index === selected ? "location" : undefined}
             onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}>
             <span className={styles.sectionNumber} aria-hidden="true">{index + 1}</span>
-            <span>{section.label}<small>{level(section)} · {section.minutes} min</small></span>
+            <span>{fullTitles ? section.title : section.label}<small>{level(section)} · {section.minutes} min</small></span>
           </a>
         </li>
       ))}
     </ol></nav>;
   }
-  const words = !readerGlossary && <dl className={styles.glossaryList}>{glossary.map(word => (
+  const words = (!readerGlossary || menu) && <dl className={styles.glossaryList}>{glossary.map(word => (
     <div key={word.term}>
       <dt>{word.term}</dt>
       <dd><MathContent html={word.definition} /></dd>
@@ -77,10 +84,19 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   ))}</dl>;
   return <section id="notes" className={styles.notesLayout} aria-label="Lesson notes" data-interactive={interactive ? "" : undefined}
     onClick={readerGlossary ? glossaryPopup.handleInlineClick : undefined}>
-    <aside className={styles.sidebar} data-reading-extra>
+    {menu && menuRef && <LessonMenu menu={menuRef} title={menu.title} links={menu.links} display={menu.display} revision={revision}>
+        {contents(true)}
+        {glossary.length > 0 && <details><summary>{t("Словарь урока", "Lesson glossary")}</summary>{words}</details>}
+        {lesson.topic.path.includes("/maths4u-0862-stage-7/") && <StageSevenShare path={lesson.topic.path} />}
+    </LessonMenu>}
+    {(!menu || menu.display.standalone) && <aside className={styles.sidebar} data-reading-extra id={display?.standalone ? display.contentsId : undefined}>
       <div className={styles.desktopContents}>
         <div className={"card " + styles.sidebarCard}>
-          <div className={styles.contentsHeading}><strong>In this lesson</strong><span>{duration}</span></div>
+          <div className={styles.contentsHeading}>
+            <strong>In this lesson</strong>
+            {display?.standalone && <CloseSidebar display={display} />}
+            <span>{duration}</span>
+          </div>
           {contents()}
           {revisionLink}
         </div>
@@ -93,8 +109,9 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
         {!readerGlossary && <details className={styles.mobileGlossary}><summary>Key words</summary>{words}</details>}
         {revisionLink}
       </details>
-    </aside>
+    </aside>}
     <div className={styles.reading}>
+      {introduction}
       {glossaryPopup.glossary}
       {study.sessions?.length ? <StudySessions study={study} checkpoints={checkpoints} /> : null}
       {sections.map((section, index) => {
@@ -103,7 +120,7 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
         return <section key={section.id} id={section.id} className={styles.noteSection} tabIndex={-1} aria-labelledby={section.id + "-title"}>
           <header className={styles.sectionHeading}>
             {section.previousIds?.map(id => <span key={id} id={id} className={styles.previousSectionAnchor} aria-hidden="true" />)}
-            <p>Section {index + 1} of {sections.length} · {sectionInfo(section)}</p>
+            {!menu && <p>Section {index + 1} of {sections.length} · {sectionInfo(section)}</p>}
             <h2 id={section.id + "-title"}>{section.title}</h2>
             <MathContent html={section.intro} />
           </header>

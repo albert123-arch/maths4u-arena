@@ -240,6 +240,16 @@
   border:1px solid var(--c-border);border-radius:var(--radius-card);background:var(--c-surface);
 }
 :global([data-course-reader]) .mobileContents[open] { padding-bottom:var(--sp-3); }
+:global([data-standalone]:is([data-reader-focus],[data-contents-hidden])) .notesLayout {
+  grid-template-columns:minmax(0,1fr);
+}
+:global([data-standalone][data-contents-hidden]) .sidebar { display:none; }
+:global([data-standalone]) .contentsHeading { align-items:center; }
+:global([data-standalone]) .contentsHeading span { flex-basis:100%; }
+@media (max-width:980px) {
+  :global([data-standalone]) .notesLayout { grid-template-columns:minmax(0,1fr); }
+  :global([data-standalone]) .sidebar { display:none; }
+}
 
 .glossaryPopup {
   display:none;position:fixed;inset:0;margin:auto;width:min(32rem,calc(100vw - 2rem));height:max-content;
@@ -258,4 +268,33 @@
 .workspaceCell {
   inline-size: 5rem;
   min-inline-size: 4rem;
+}
+
+.lessonMenu {
+  width:min(32rem,calc(100vw - var(--sp-6)));max-height:calc(100dvh - var(--sp-6));
+  margin:auto;padding:0;border:1px solid var(--c-border);border-radius:var(--radius-card);
+  color:var(--c-text);background:var(--c-surface);box-shadow:var(--shadow-menu);
+}
+.lessonMenu::backdrop { background:var(--c-overlay); }
+:global(body):has(.lessonMenu[open]) { overflow:hidden; }
+.lessonMenu > div { padding:0 var(--sp-4) var(--sp-4); }
+.lessonMenu header {
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);
+  position:sticky;top:0;z-index:1;background:var(--c-surface);padding-block:var(--sp-3);
+}
+.menuTabs { display:flex;gap:var(--sp-1);flex-wrap:wrap;border-block:1px solid var(--c-border); }
+.menuTabs a {
+  display:flex;align-items:center;min-height:44px;padding:var(--sp-1) var(--sp-2);
+  font-weight:650;font-size:var(--fs-small);
+}
+.menuTabs a[aria-current] { text-decoration:underline;text-underline-offset:var(--sp-1); }
+.lessonMenu summary {
+  cursor:pointer;font-weight:600;min-height:44px;padding-block:var(--sp-2);
+  border-block-start:1px solid var(--c-border);
+}
+.lessonMenu .glossaryList { margin-block:var(--sp-3); }
+.menuActions { display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3); }
+.menuActions button { flex:1; }
+@media (min-width:768px) {
+  :global([data-reader-focus]) .lessonMenu { margin-inline:auto 88px; }
 }

@@ -12,6 +12,8 @@ import { useView } from "./view-state";
 import { loadSquareQuestions, QuestionStatement, SelectedQuestion, TeacherLessonQuestion } from "./square-question";
 import { QuestionViewer } from "./question-viewer";
 import styles from "./question-viewer.module.css";
+import { isStageSeven } from "@/lib/stage-seven-navigation";
+import { StageSevenShare } from "./stage-seven-share";
 
 type AccountRecords = Record<string, QuestionAccountStatus>;
 
@@ -106,6 +108,7 @@ export function SquareSetViewer({ lesson, sessionReady, enabled, reportReady = s
 }) {
   const actor = useContext(ActorContext), display = useContext(ReaderDisplayContext), lens = useView();
   const { topic } = lesson;
+  const stageSeven = isStageSeven(topic.path);
   const teacher = !lens && actor?.roles.some(role => role.role === "TEACHER" || role.role === "ADMIN");
   const owner = actor?.id ?? "guest";
   const [activity, setActivity] = useState<{ owner: string; values: Record<string, QuestionActivity> }>();
@@ -136,14 +139,16 @@ export function SquareSetViewer({ lesson, sessionReady, enabled, reportReady = s
             account.update(current.uid, result.bookmarked);
           }} />}</>
       : <ButtonLink href={authHref("login", returnPath)} variant="text">Sign in to save</ButtonLink>)}
-    {display && <>
+    {stageSeven && <StageSevenShare path={topic.path} questionPath={returnPath}
+      questionNumber={questions.findIndex(question => question.uid === current.uid) + 1} />}
+    {display && !display.toolbar && !stageSeven && <>
       <Button variant="outline" onClick={display.toggleFocus}>{display.focused ? "Exit focus" : "Focus mode"}</Button>
       <Button variant="outline" onClick={display.screen === "normal" ? display.enterFullscreen : display.exitFullscreen}>
         {display.screen === "normal" ? "Fullscreen" : "Exit fullscreen"}
       </Button>
     </>}
   </>;
-  return <QuestionViewer questions={questions} selected={current} onSelect={choose} controls={controls} resume={resume}
+  return <QuestionViewer questions={questions} selected={current} onSelect={choose} controls={controls} resume={resume} compact={stageSeven}
     indicators={sessionReady && !lens ? indicators : new Map()}
     textbook={TextbookQuestions} textbookProps={{ topic, questions, cache }}>
     {(question, heading) => <>

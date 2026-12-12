@@ -1,15 +1,19 @@
 "use client";
 
-import { createContext, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { createContext, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 
 const preferenceKey = "arena.reader-display.v1";
 const preferenceEvent = "arena:reader-display";
+// Preserve the sidebar setting saved by the Stage 7 pilot.
+const courseKey = "arena.stage7.reader-display.v1";
+const standaloneKey = "arena.notes.reader-display.v1";
 const defaults = "00";
-let devicePreference: string | undefined;
+const devicePreferences = new Map<string, string>();
 
-function readPreference() {
+function readPreference(key = preferenceKey) {
+  const devicePreference = devicePreferences.get(key);
   if (devicePreference !== undefined) return devicePreference;
-  try { return localStorage.getItem(preferenceKey) ?? defaults; }
+  try { return localStorage.getItem(key) ?? defaults; }
   catch { return defaults; }
 }
 
@@ -22,19 +26,31 @@ function subscribe(callback: () => void) {
   };
 }
 
-function savePreference(focus: boolean, hideContents: boolean) {
+function savePreference(focus: boolean, hideContents: boolean, key = preferenceKey) {
   const value = (focus ? "1" : "0") + (hideContents ? "1" : "0");
-  try { localStorage.setItem(preferenceKey, value); devicePreference = undefined; }
-  catch { devicePreference = value; }
+  try { localStorage.setItem(key, value); devicePreferences.delete(key); }
+  catch { devicePreferences.set(key, value); }
   window.dispatchEvent(new Event(preferenceEvent));
 }
 
-type ReadingPosition = { y: number; anchor?: Element; top?: number };
+type ReadingPosition = { y: number; anchor?: Element; top?: number; inset?: number };
 
-export function useReaderDisplay(enabled: boolean, content: RefObject<HTMLDivElement | null>) {
-  const preference = useSyncExternalStore(subscribe, readPreference, () => defaults);
+function visibleInset(root: HTMLElement) {
+  const header = document.querySelector(".topbar")?.getBoundingClientRect().height ?? 0;
+  const nav = root.querySelector(".square-nav");
+  if (!nav) return header;
+  const tabs = nav.getBoundingClientRect();
+  if (getComputedStyle(nav).position === "sticky") return header + tabs.height;
+  return tabs.top <= header + 8 ? Math.max(header, tabs.bottom) : header;
+}
+
+export function useReaderDisplay(enabled: boolean, content: RefObject<HTMLDivElement | null>, layout?: "course" | "standalone") {
+  const contentsId = useId();
+  const [board, setBoard] = useState(false);
+  const key = layout === "course" ? courseKey : layout === "standalone" ? standaloneKey : preferenceKey;
+  const preference = useSyncExternalStore(subscribe, () => readPreference(key), () => defaults);
   const [screen, setScreen] = useState<"normal" | "fullscreen" | "fallback">("normal");
-  const focusPreference = enabled && preference[0] === "1";
+  const focusPreference = enabled && (layout ? board : preference[0] === "1");
   const hideContents = enabled && preference[1] === "1";
   const focused = enabled && (focusPreference || screen !== "normal");
   const position = useRef<ReadingPosition>(null);
@@ -44,9 +60,11 @@ export function useReaderDisplay(enabled: boolean, content: RefObject<HTMLDivEle
     const root = content.current;
     const bounds = root?.getBoundingClientRect();
     const y = window.scrollY;
-    const anchor = y && bounds ? document.elementsFromPoint(bounds.left + bounds.width / 2, Math.min(160, innerHeight / 2))
+    const inset = layout && root ? visibleInset(root) : undefined;
+    const probe = inset === undefined ? 160 : inset + 24;
+    const anchor = (y || (layout && focused)) && bounds ? document.elementsFromPoint(bounds.left + bounds.width / 2, Math.min(probe, innerHeight / 2))
       .find(node => node !== root && root?.contains(node)) : undefined;
-    position.current = { y, anchor, top: anchor?.getBoundingClientRect().top };
+    position.current = { y, anchor, top: anchor?.getBoundingClientRect().top, inset };
   }
 
   useLayoutEffect(() => {
@@ -54,14 +72,15 @@ export function useReaderDisplay(enabled: boolean, content: RefObject<HTMLDivEle
     if (!previous) return;
     position.current = null;
     const anchor = previous.anchor;
-    const top = anchor?.isConnected && previous.top !== undefined
-      ? window.scrollY + anchor.getBoundingClientRect().top - previous.top : previous.y;
+    const insetChange = previous.inset !== undefined && content.current ? visibleInset(content.current) - previous.inset : 0;
+    const top = anchor?.isConnected && anchor.getClientRects().length && previous.top !== undefined
+      ? window.scrollY + anchor.getBoundingClientRect().top - previous.top - insetChange : previous.y;
     window.scrollTo({ top, behavior: "instant" });
-  }, [focused, hideContents, screen]);
+  }, [focused, hideContents, screen, content]);
 
   function toggleContents() {
     rememberPosition();
-    savePreference(focusPreference, !hideContents);
+    savePreference(!layout && focusPreference, !hideContents, key);
   }
 
   async function exitFullscreen() {
@@ -75,7 +94,8 @@ export function useReaderDisplay(enabled: boolean, content: RefObject<HTMLDivEle
 
   function toggleFocus() {
     rememberPosition();
-    savePreference(!focused, hideContents);
+    if (layout) setBoard(!focused);
+    else savePreference(!focused, hideContents);
     if (screen !== "normal") void exitFullscreen();
   }
 
@@ -127,7 +147,7 @@ export function useReaderDisplay(enabled: boolean, content: RefObject<HTMLDivEle
     };
   }, [enabled]);
 
-  return { focused, hideContents, screen, toggleContents, toggleFocus, enterFullscreen, exitFullscreen };
+  return { contentsId, toolbar: !!layout, standalone: layout === "standalone", focused, hideContents, screen, toggleContents, toggleFocus, enterFullscreen, exitFullscreen };
 }
 
 export const ReaderDisplayContext = createContext<ReturnType<typeof useReaderDisplay> | null>(null);

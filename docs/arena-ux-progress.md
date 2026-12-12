@@ -573,3 +573,19 @@ Chromium checked both lesson routes at 375 px and 1280 px, release after complet
 Both areas test deliberate transfer between distinct shapes and units. The two envelope draws form one comparison within one family. Four questions were curated from the existing original bank. The three additions are independent written families with one question each. No new MC or short families or alternate variants. The three new stems have no matching sequence of twelve English words against the extracted text of the four supplied April 2025 and October 2024 question papers. This comparison supplements the editorial review of the scenarios and mathematical choices.
 
 All seven keys were recomputed and the mark totals remained 17 and 13. Twenty-six native tests passed. Chromium covered both papers, return links, keyboard navigation, a wrong practice response followed by a correct fresh variant, both Classroom Mode entries, View as student, and the completed-paper gate. The four printed A4 pages have room for working and the graph. The isolated replay skipped all 99 items, preserving the 96 legacy mappings and the ten progress and assessment snapshots. Readability and timing are editorial judgements pending classroom observation.
+
+## 2026-12-12 • Stage 7 navigation and Symmetry
+
+The Stage 7 course opens to numbered chapters and a lesson search. Chapter 3 expands in place. The Symmetry lesson links to regular polygons, lines of symmetry and rotational symmetry with small diagrams. Practice opens at the question, with the question list and saved position available under Questions. Share links and QR codes open a section or a specific question. Lesson numbering is keyed by the existing chapter and lesson IDs.
+
+Local Edge checks covered the two-click route through Chapter 3 at 375 × 812 and 1280 × 800, search, keyboard dismissal, question history, reload, return to the expanded chapter, sharing and the saved position. Isolated student and View as student sessions opened the first question and revealed its worked solution through the existing support controls. The pilot edits the interface only. Classroom observation is pending.
+
+## 2026-12-12 • Smartboard navigation
+
+The shared lesson tabs scroll with the page above 640 CSS pixels. Phone navigation remains sticky. In Stage 7 and the standalone 0606 lessons, a small button in the page margin opens the lesson menu after the tabs scroll away. It contains section links, time estimates, the glossary and display controls. Closing the sidebar saves the choice for that layout on this device.
+
+Board hides the site header and sidebar, enlarges the lesson and reserves space beside it for section changes and exit. Local browser checks covered Probability 5.1, Symmetry 3.1 and the 0606 Cubic sketch studio, including a drawn stroke across a display change. Chromium touch emulation at 1536 × 864 covered Board and browser fullscreen. Physical smartboard testing remains pending.
+
+## 2026-12-12 • Board across Arena courses
+
+Published course lessons now use Board and the same display controls, including lessons with a course sidebar, lessons with their own contents and legacy topic practice pages. Sidebar settings are saved in the browser. Course lesson sections, answer checking and classroom permissions continue to use their existing routes and components.

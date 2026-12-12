@@ -1,0 +1,45 @@
+.tools { display:flex;align-items:center;gap:var(--sp-2);margin-inline-start:auto; }
+.close.close { width:44px;height:44px;padding:0;flex:none;color:var(--c-text-muted); }
+.close.close:hover { background:var(--c-surface-muted);color:var(--c-text); }
+.tools button,.chapters.chapters { padding-inline:var(--sp-3);min-width:44px;min-height:44px; }
+.tools[data-board-tools] {
+  position:fixed;z-index:35;inset-inline-end:var(--sp-2);top:50%;transform:translateY(-50%);
+  flex-direction:column;max-height:calc(100dvh - var(--sp-4));overflow:auto;
+  background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius-card);
+  padding:var(--sp-1);box-shadow:var(--shadow-menu);gap:var(--sp-1);
+}
+.tools[data-board-tools] button {
+  width:56px;min-height:52px;flex-direction:column;gap:var(--sp-half);padding:var(--sp-1);
+  border-color:transparent;font-size:var(--fs-meta);
+}
+.tools[data-board-tools] .board { border-block-start-color:var(--c-border); }
+.tools[data-board-tools] .menu { color:var(--c-primary);background:var(--c-surface-muted); }
+@media (min-width:641px) {
+  :global(.catalog-display) .tools:not([data-board-tools]) .menu,
+  :global(.square-nav[data-away]) .tools:not([data-board-tools]) .menu {
+    position:fixed;inset-inline-end:var(--sp-1);top:calc(var(--lesson-header-height) + var(--sp-3));
+    z-index:30;width:44px;height:44px;padding:0;
+  }
+  :global(.catalog-display) .tools:not([data-board-tools]) .menu span,
+  :global(.square-nav[data-away]) .tools:not([data-board-tools]) .menu span { display:none; }
+}
+@media (max-width:1200px) {
+  .tools:not([data-board-tools]) .menu span { display:none; }
+  .tools button,.chapters.chapters { padding-inline:var(--sp-2); }
+}
+@media (max-width:1040px) {
+  .chapters span { display:none; }
+}
+@media (max-width:980px) {
+  .chapters.chapters { display:none; }
+}
+@media (max-width:640px) {
+  :global(.square-nav) .tools:not([data-board-tools]) .board { display:none; }
+  .tools:not([data-board-tools]) .menu { background:var(--c-surface-muted);border-color:transparent; }
+  .tools[data-board-tools] {
+    flex-direction:row;inset:0 0 auto;transform:none;justify-content:space-around;border-radius:0;
+    overflow:visible;box-shadow:none;padding:0;
+  }
+  .tools[data-board-tools] button { min-height:44px;width:auto;flex-direction:row;padding-inline:var(--sp-2); }
+}
+@media print { .tools,.chapters.chapters { display:none; } }
