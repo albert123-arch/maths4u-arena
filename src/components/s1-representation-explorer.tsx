@@ -122,5 +122,7 @@ export default function RepresentationExplorer({ lab }: { lab: RepresentationLab
       </label>}
       <Button type="button" onClick={check}>Check construction</Button>
     </>}
-    results={<p role="status">{feedback}</p>} />;
+    results={<div role="status">{lab==="histogram" && values.every(v=>Number.isFinite(v)&&v>=0) &&
+      <p>Area of each bar, from left to right · {values.map((v,i)=>Number((v*[4,6,10][i]).toPrecision(5))).join(", ")}. Total frequency · {Number((4*values[0]+6*values[1]+10*values[2]).toPrecision(5))}.</p>}
+      <p>{feedback}</p></div>} />;
 }

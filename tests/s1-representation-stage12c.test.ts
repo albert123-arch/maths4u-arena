@@ -18,7 +18,8 @@ for (const [lessonIndex, lesson] of edition.current.lessons.entries()) {
     const after = studyLayout(lesson.id, "1.1.0")!;
     assert.deepEqual(after.examples.slice(0, before.examples.length), before.examples);
     assert.deepEqual(after.study.sections.slice(0, before.study.sections.length), before.study.sections);
-    const section = after.study.sections.at(-1)!;
+    assert.equal(after.study.sections.at(-1)?.id, "statistics-transfer");
+    const section = after.study.sections.at(-2)!;
     assert(section.id.startsWith("s1rd-"));
     const example = section.blocks.find(block => block.kind === "example");
     assert.equal(example?.index, before.examples.length);

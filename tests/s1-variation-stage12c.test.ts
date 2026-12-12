@@ -15,9 +15,10 @@ for (const [i, lesson] of revision.current.lessons.entries()) {
   test(`new variation materials preserve the lesson and check ${lesson.key}`, () => {
     const previous = studyLayout(lesson.id, "1.0.2")!;
     const current = studyLayout(lesson.id, "1.1.0")!;
-    assert.deepEqual(current.study.sections.slice(0, -1), previous.study.sections);
-    assert.deepEqual(current.examples.slice(0, -1), previous.examples);
-    const newSection = current.study.sections.at(-1)!;
+    assert.deepEqual(current.study.sections.slice(0, -2), previous.study.sections);
+    assert.deepEqual(current.examples.slice(0, -2), previous.examples);
+    assert.equal(current.study.sections.at(-1)?.id, "statistics-transfer");
+    const newSection = current.study.sections.at(-2)!;
     assert.equal(newSection.blocks.filter(block => block.kind === "variationLab").length, 1);
     const check = newSection.blocks.find(block => block.kind === "check")!;
     assert.equal(gradeStudyCheck(lesson.id, check.id, answers[i], "1.1.0")?.status, "correct");

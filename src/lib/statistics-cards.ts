@@ -204,6 +204,166 @@ const cards:Record<string,Card>={
     "Recover the other sum","Nonzero pairs|Positive rank sum;8|23","With no ties, find the negative rank sum as a positive number.","All ranks total 36.","The remaining sum is $36-23=13$.",
     "Group|Size|Rank sum;A|4|15;B|6|?","Two independent samples are ranked together. Find the missing rank sum.","40","Count the pooled ranks first.","Ranks 1 to 10 total 55. Subtract 15 to obtain 40."
   ],
+  orig_9709_s1_norm_normal_areas:[
+    "Two scales on one curve","Mean|Variance|Reading;50|16|54","A normal measurement has the given mean and variance. Find the standardised reading.","Take the square root of the variance. One standard deviation is 4 units.","The reading is 4 above the mean, so $z=1$.",
+    "Mean|Variance|Reading;70|25|60","A normally distributed reading is below the mean. What is its signed z score?","-2","Measure the distance in standard deviations.","The signed distance is −10. The standard deviation is 5. Their ratio is −2."
+  ],
+  orig_9709_s1_norm_inverse_normal:[
+    "Read a percentile backwards","Mean|SD|z;80|5|1.2","Which measurement marks this percentile?","Each unit of z spans 5 measurement units.","Add $1.2(5)$ to 80 to get 86.",
+    "Mean|SD|z;40|8|−0.75","Find the measurement on the lower side of the mean.","34","A negative z moves left.","Move 6 below 40 to get 34."
+  ],
+  orig_9709_s1_norm_normal_models:[
+    "From area to count","Readings|Lower area;500|0.12","How many readings are expected above the boundary?","The upper area is the complement.","Multiply 500 by 0.88 to get 440.",
+    "Readings|Below a|Below b;300|0.2|0.75","A continuous normal model has a below b. How many readings are expected between the limits?","165","Subtract the cumulative areas.","The strip has area 0.55. Its expected count is 165."
+  ],
+  orig_9709_s1_norm_binomial_approximation:[
+    "Place the boundary between counts","Last excluded|First included;19|20","A normal curve approximates a count. Where does the region for at least 20 begin?","Split the distance between the last excluded and first included integers.","The region begins at 19.5.",
+    "Model|Trials|Success chance;Binomial|100|0.4","Use a continuity correction for more than 42 successes. Give the lower boundary of the normal region.","42.5","Does the event include exactly 42?","The first included count is 43. The boundary is 42.5."
+  ],
+  orig_9709_s1_norm_mixed_inverse:[
+    "Two percentiles fix the scale","z|−1|1;Reading|14|22","Find the standard deviation.","The two readings are two standard deviations apart.","Split the gap of 8 into two parts. The standard deviation is 4.",
+    "z|−2|1;Reading|31|46","Find the mean of the normal distribution.","41","Find the unit step in z and move back from the upper reading.","The gap 15 spans three steps. One step below 46 is 41."
+  ],
+  orig_9709_s1_count_distinct_arrangements:[
+    "What changes if the names swap?","People|A, B, C, D, E;Roles|Lead, deputy","Explain why swapping two people changes the result. Then count the appointments.","A leads and B assists is different from B leads and A assists.","There are five choices for lead and four for deputy. This gives 20 assignments.",
+    "People|A, B, C, D, E;Places|Two equal seats","Explain to yourself whether swapping the two people changes the group. How many different pairs can join?","10","Compare AB with BA when there are no roles.","Each pair is counted twice in the 20 ordered choices. Divide by 2."
+  ],
+  orig_9709_s1_count_repeated_objects:[
+    "Remove duplicate arrangements","Tile|A|B;Copies|2|1","How many different rows use all tiles?","Place the single B. The two A tiles cannot be distinguished.","B has three positions, giving three rows.",
+    "Tile|R|G|B;Copies|2|2|1","How many distinct rows use all five tiles?","30","Account separately for the identical reds and greens.","Divide 120 by 2 for each repeated pair to get 30."
+  ],
+  orig_9709_s1_count_selections:[
+    "Count by the person left out","Group|Pupils;Team|A, B, C, D","How many committees of three are possible?","Each committee leaves out exactly one pupil.","Four choices to leave out give four committees.",
+    "Pool|Available;Singers|5;Drummers|3","Choose two singers and one drummer from separate pools, with no roles among the singers. Count the groups.","30","Combine the two selections by multiplication.","Ten singer pairs can each join one of three drummers."
+  ],
+  orig_9709_s1_count_allocations:[
+    "Keep the boxes labelled","Item|Possible boxes;A|Red, blue;B|Red, blue","How many ways can you place the two distinct items? A box may stay empty.","Each item can go to either box independently.","There are four allocations, including both in red and both in blue.",
+    "Items|Boxes;A, B, C|Red, blue","Put each item in exactly one box. Both boxes must be used. How many allocations are allowed?","6","Remove the two cases that leave a box empty.","There are eight unrestricted allocations. Remove two to get six."
+  ],
+  orig_9709_s1_count_mixed_counting:[
+    "Keep two friends together","Row|A, B, C, D;Together|A and B","How many rows put A next to B?","Treat the pair as a block, then count both internal orders.","Three units give six orders. The pair doubles this to 12.",
+    "Row|A, B, C, D, E;Apart|A and B","How many rows keep A and B from standing next to each other?","72","Subtract adjacent arrangements from all arrangements.","There are 120 rows. The pair forms a block in 48, leaving 72."
+  ],
+  orig_9709_s1_bg_binomial_models:[
+    "Locate the first included bar","X|0|1|2|3;Mass|1/8|3/8|3/8|1/8","For three independent fair tosses X counts heads. Find the probability of at least two heads.","Include the bar at 2 and everything to its right.","Add $3/8$ and $1/8$ to get $1/2$.",
+    "X|0|1|2|3;Mass|1/8|3/8|3/8|1/8","For this distribution find the probability of more than one but fewer than three successes.","3/8","Do either of the endpoints count?","Only the bar at 2 is included. Its mass is $3/8$."
+  ],
+  orig_9709_s1_bg_inverse_binomial:[
+    "Recover the success chance","Trials|Mean successes;20|7","An experiment follows a binomial model. Find the success probability.","The mean is the number of trials times the success chance.","Divide 7 by 20 to get 0.35.",
+    "Mean|Variance;6|4.5","A binomial variable has these moments. Find the number of trials.","24","The variance divided by the mean gives the failure probability.","The failure chance is 0.75, so divide 6 by 0.25 to obtain 24."
+  ],
+  orig_9709_s1_bg_mixed_binomial:[
+    "Count failures instead","Trials|Success chance;4|0.5","Find the probability of at least one success in independent trials.","The opposite is four failures.","Subtract $1/16$ from 1 to get $15/16$.",
+    "Trials|Success chance;3|0.8","Independent trials are repeated three times. What is the probability of exactly one failure?","48/125","Count the positions of the failure.","Three positions each have probability $0.2(0.8)^2$. The total is 0.384."
+  ],
+  orig_9709_s1_bg_geometric:[
+    "Stop at the first success","Trial|1|2|3;Result|Fail|Fail|Pass","Independent trials have pass probability 0.4. Find the probability of this exact stopping time.","The two failures must precede the pass.","Multiply $0.6^2$ by 0.4 to get 0.144.",
+    "Trial|1|2|3;Result|Fail|Fail|Fail","Independent trials have success probability 0.25. Find the chance that the first success takes more than three trials.","27/64","No restriction is placed on trial four.","Three failures give $(3/4)^3=27/64$."
+  ],
+  orig_9709_s1_bg_success_sequences:[
+    "Restart after a failure","Trial|1|2|3;Result|Fail|?|?","Independent trials have success probability 0.5. Given the first failed, what is the chance the next two both succeed?","Conditioning fixes the first outcome. Only the next two trials remain random.","The chance is $1/4$.",
+    "Trial|1|2|3|4;Result|Fail|Fail|?|?","Independent trials have success probability 0.4. Given the two failures, find the chance of a first success by trial four.","16/25","Exclude two more failures.","Use $1-0.6^2=0.64$."
+  ],
+  orig_9709_s1_rep_stem_reading:[
+    "Keep the key in view","Stem|Leaves;2|1 4 8;3|0 2","The key is 2 followed by 1 means 21. Find the median.","Read the five observations in order.","The third value is 28.",
+    "Stem|Leaves;4|0 2 8;5|1 5 7","The key is 4 followed by 2 means 42. Find the range.","17","Locate both extremes before subtracting.","The largest observation is 57 and the smallest is 40. Their difference is 17."
+  ],
+  orig_9709_s1_rep_stem_comparison:[
+    "Compare two groups","West|Stem|East;6 2|1|3 4;1|2|7","Use stems as tens. Which group has the larger maximum?","Read outwards from the stem.","The maxima are 21 and 27. East has the larger maximum.",
+    "West|Stem|East;9 4 1|1|2 6;3|2|0 2","Stems are tens. Find the median for West only.","33/2","Read the left-hand leaves from the stem outwards.","West has 11, 14, 19 and 23. Average 14 and 19 to get 16.5."
+  ],
+  orig_9709_s1_rep_histograms:[
+    "Width changes the count","Interval|0 to 2|2 to 6;Density|4|3","Which class has more observations?","Use areas. The first width is 2 and the second is 4.","The frequencies are 8 and 12. The lower bar contains more data.",
+    "Interval|0 to 3|3 to 7;Density|2|5","The vertical scale is frequency density. Find the total frequency.","26","Multiply each height by its own width.","The areas are 6 and 20. Together they represent 26 observations."
+  ],
+  orig_9709_s1_rep_cumulative:[
+    "Recover an interval count","Below|10|20|30;Count|4|13|18","How many observations are at least 10 but below 20?","The second total includes the first.","Subtract 4 from 13 to get 9.",
+    "Below|5|15|25;Count|6|?|40","Exactly 14 values are at least 15 but below 25. How many are below 15?","26","Work backwards from the last total.","Remove the last class from 40 to leave 26."
+  ],
+  orig_9709_s1_rep_boxplots:[
+    "Use the box edges","Quartile|Lower|Median|Upper;Time|12|17|21","Find the interquartile range.","The box edges mark the first and third quartiles.","The box spans 9 time units.",
+    "Quartile|Lower|Median|Upper;Score|8|13|18","Use the upper outlier fence of 1.5 interquartile ranges above the upper quartile. Find this fence.","33","Measure the width of the box first.","Add 15 to 18 to obtain 33."
+  ],
+  orig_9709_s1_ct_centre_raw:[
+    "Locate both middle values","Position|1|2|3|4;Sorted values|3|5|9|15","Find the median.","With four values, average positions 2 and 3.","The middle pair gives 7.",
+    "Position|1|2|3|4;Scores|4|6|7|23","Move the highest score from 23 to 43. By how much does the mean increase?","5","Only the sum changes by 20. The count stays fixed.","Divide the increase by four to get 5. The median stays 6.5."
+  ],
+  orig_9709_s1_ct_coding:[
+    "Undo a code","Code|Mean code;Y = X − 20|3","Find the mean of X.","Undo the shift on the mean.","Add 20 to 3 to get 23.",
+    "Code|Mean code;Y = 2X − 5|13","Recover the original mean.","9","Undo the subtraction before the multiplication.","Add 5 and then divide by 2."
+  ],
+  orig_9709_s1_ct_frequency:[
+    "Count every observation","Value|2|5;Frequency|3|1","Find the mean.","The first value occurs three times.","The sum is 11 and the count is 4. The mean is 2.75.",
+    "Value|1|4|7;Frequency|2|3|1","Find the mean.","7/2","Sum the products of the two rows.","The sum is 21. Divide by 6 to get 3.5."
+  ],
+  orig_9709_s1_ct_combining:[
+    "Avoid averaging two averages","Class|Size|Mean;A|10|6;B|20|9","Find the combined mean.","Recover totals 60 and 180.","Divide 240 by 30 to get 8.",
+    "Class|Size|Mean;A|12|5;B|8|?","The overall mean is 7. Find the mean for B.","10","Subtract A’s total from the combined total.","B contributes $140-60=80$ over eight pupils."
+  ],
+  orig_9709_s1_ct_changes:[
+    "Replace a faulty reading","Count|Mean|Error;5|8|12 for 7","A reading of 7 was recorded as 12. Find the corrected mean.","The recorded total is 40. Remove 12 and insert 7.","The new total is 35. The mean is 7.",
+    "Original count|Mean|New mean;4|9|11","One observation is added. Find its value.","19","The new mean covers five observations.","The total rises from 36 to 55. The added observation is 19."
+  ],
+  orig_9709_s1_var_raw_moments:[
+    "Same centre, different spread","A|4|5|6;B|2|5|8","Which list has the larger variance?","Both means are 5. Compare the outer distances from 5.","B has distances 3 instead of 1, so its variance is larger.",
+    "Position|1|2|3;Data|2|5|8","Treat the three numbers as the population. Find the variance.","6","Square deviations from 5 and divide their sum by 3.","The squared deviations total 18. The population variance is 6."
+  ],
+  orig_9709_s1_var_coded_totals:[
+    "Shifts and scales","Code|SD of X;Y = 3X + 4|2","Find the standard deviation of Y.","Shifting moves every observation equally.","Only the multiplier matters. The SD becomes 6.",
+    "Code|Variance of Y;Y = 5 − 2X|36","Find the variance of X.","9","Use the square of the multiplier.","Divide 36 by 4. The negative sign has no effect on variance."
+  ],
+  orig_9709_s1_var_reconstruction:[
+    "Rebuild a sum of squares","Count|Mean|Population variance;4|3|2","Find the sum of squares.","The mean square is variance plus squared mean.","Multiply 11 by 4 to get 44.",
+    "Count|Sum|Sum of squares;5|20|100","Find the population standard deviation.","2","Find the variance before taking a square root.","The variance is $100/5-4^2=4$. Its square root is 2."
+  ],
+  orig_9709_s1_var_changes_combining:[
+    "Two groups with zero spread","Group|Values;A|2, 2;B|6, 6","Why is the combined variance positive?","The group centres differ even though each group is constant.","Every observation is 2 from the combined mean. The population variance is 4.",
+    "Group|Values;A|1, 1;B|7, 7","Find the population variance after combining the groups.","9","Measure each distance from the overall mean.","Each distance from 4 is 3. All squared deviations are 9."
+  ],
+  orig_9709_s1_var_frequency_synthesis:[
+    "Weight each squared distance","Value|2|4|6;Frequency|1|2|1","Find the population variance.","The mean is 4. Two observations lie at the mean.","The sum of squared deviations is 8 over four observations. The variance is 2.",
+    "Value|1|3|5;Frequency|2|4|2","Add 10 to every observation. Find the new population variance.","2","Shifting changes the centre by the same amount as each value.","Four outer observations contribute 16 in total. Divide by 8."
+  ],
+  orig_9709_s1_prob_sample_spaces:[
+    "Keep outcomes equally likely","Die|1|2|3;Red|R1|R2|R3;Blue|B1|B2|B3","A fair colour choice and a fair three-sided die are independent. How many outcomes show a 2?","Scan one column, across both colours.","R2 and B2 give two outcomes.",
+    "Die|1|2|3;Head|H1|H2|H3;Tail|T1|T2|T3","All cells are equally likely. Find the probability of a head or a 3, including both.","2/3","Count H3 once only.","Use the head row and T3, giving four cells out of six."
+  ],
+  orig_9709_s1_prob_finite_sequences:[
+    "Exactly one win","Game|1|2;Win chance|0.4|0.5","Find the chance of one win in two independent games.","Use win then loss or loss then win.","The two chances are 0.2 and 0.3. Add them to get 0.5.",
+    "Game|1|2;Win chance|0.3|0.6","Find the chance of at least one win if the results are independent.","18/25","Exclude two losses.","The chance is $1-0.7(0.4)=0.72$."
+  ],
+  orig_9709_s1_prob_tables_conditioning:[
+    "Choose the denominator","Team|Walk|Ride;A|4|6;B|8|2","A randomly chosen pupil walks. What is the chance they are in A?","Restrict the sample to the walk column.","Four of twelve walkers are in A, giving $1/3$.",
+    "Team|Walk|Ride;A|4|6;B|8|2","A pupil is picked at random from team A. What is the chance they walk?","2/5","Now restrict attention to the first row.","Four of ten members of A walk."
+  ],
+  orig_9709_s1_prob_tree_mixtures:[
+    "Trace both routes","Box|Chosen|Red given box;A|0.4|0.5;B|0.6|0.2","Select a box and draw a ball. Find the probability of red.","Multiply along each branch before adding.","The red paths give $0.2+0.12=0.32$.",
+    "Box|Chosen|Red given box;A|0.6|0.5;B|0.4|0.25","A red ball was drawn. Find the probability that it came from A.","3/4","Use only the two paths ending in red.","Divide the A-red chance 0.3 by the total red chance 0.4."
+  ],
+  orig_9709_s1_prob_changing_samples:[
+    "Remove the first ball","Colour|Red|Blue;Start|3|2","After one red is removed, what is the probability of red on the next random draw?","Remove one red from both the red count and total.","Two reds remain among four balls. The chance is 0.5.",
+    "Colour|Red|Blue;Start|4|3","Draw two balls at random without replacement. Find the probability of two blues.","1/7","Both the blue count and total decrease after a blue.","Multiply $3/7$ by $2/6$ to get $1/7$."
+  ],
+  orig_9709_s1_dist_tables_parameters:[
+    "Fill a probability gap","Value|0|2|5;Mass|0.2|?|0.3","Find the missing probability.","All three masses must total 1.","Subtract 0.5 from 1 to get 0.5.",
+    "Value|0|2|5;Mass|0.2|0.5|0.3","Find the expected value.","5/2","Multiply each outcome by its mass.","The contributions are 0, 1 and 1.5. Add to get 2.5."
+  ],
+  orig_9709_s1_dist_finite_experiments:[
+    "Group equal totals","Tosses|HH|HT|TH|TT;Heads|2|1|1|0","Two fair independent coins are tossed. Find the probability of one head.","Collect both cells with a total of 1.","Two of four equally likely cells give one head.",
+    "Roll|1|2|3|4;Score|0|1|1|3","A fair four-sided die gives the indicated scores. Find the expected squared score.","11/4","Square each score before averaging.","The four squares sum to 11. Divide by 4."
+  ],
+  orig_9709_s1_dist_without_replacement:[
+    "Count pairs in a sample","Colour|Gold|Grey;Number|2|3","Choose two counters uniformly without replacement. How likely are two gold counters?","Only one of the ten possible pairs contains both golds.","The probability is $1/10$.",
+    "Colour|Gold|Grey;Number|2|3","Draw two without replacement. Find the probability of exactly one gold.","3/5","Pair each gold with each grey.","There are six mixed pairs among ten."
+  ],
+  orig_9709_s1_dist_conditional_processes:[
+    "A second draw depends on the first","First|Chance|Extra points;Win|0.4|3;Loss|0.6|0","Find the expected extra points.","Weight the extra points by the branch probabilities.","Only a win contributes, giving 1.2.",
+    "First|Chance|Chance of bonus;Win|0.4|0.5;Loss|0.6|0.25","A bonus is worth two points. Find the expected number of bonus points.","7/10","First find the overall chance of a bonus.","The bonus has probability $0.2+0.15=0.35$. Its expected value is 0.7."
+  ],
+  orig_9709_s1_dist_inverse_applications:[
+    "Design a fair reward","Prize|0|6;Chance|0.75|0.25","Find the entry fee that gives zero expected net gain.","Set the fee equal to the expected prize.","One quarter of 6 is 1.5.",
+    "Prize|0|a;Chance|0.8|0.2","A fee of 3 gives zero expected net gain. Find the prize a.","15","Use the fee as the expected prize.","Solve $0.2a=3$ to obtain 15."
+  ],
 };
 
 const artwork:Record<string,[string,string]>={
@@ -230,6 +390,30 @@ const artwork:Record<string,[string,string]>={
   "stats_crv_piecewise_pdf": [
     "crv-split",
     "crv-conditional"
+  ],
+  "orig_9709_s1_norm_normal_areas": [
+    "s1-above",
+    "s1-below"
+  ],
+  "orig_9709_s1_count_distinct_arrangements": [
+    "s1-roles",
+    "s1-pair"
+  ],
+  "orig_9709_s1_bg_binomial_models": [
+    "s1-toss",
+    "s1-toss"
+  ],
+  "orig_9709_s1_rep_histograms": [
+    "s1-width",
+    "s1-total"
+  ],
+  "orig_9709_s1_dist_finite_experiments": [
+    "s1-coins",
+    "s1-die"
+  ],
+  "orig_9709_s1_var_raw_moments": [
+    "s1-spread",
+    "s1-deviations"
   ]
 };
 

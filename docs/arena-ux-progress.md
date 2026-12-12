@@ -897,3 +897,7 @@ Edge checked all five live local lab routes at 375 and 1280 px, including chart 
 ### 2026-12-12 · N6
 
 All 50 Further Statistics lessons have an original two-step worked data example, a separate graded scenario, a practice link and their existing lab. Twelve tests passed including answer withholding, wrong and missing entries, and prior versions. Edge on 375/1280 revealed that the image filter removed the new files. An exact allowlist and regression assertions restored both images in each tested section. TS and focused lint passed before the allowlist fix.
+
+### 2026-12-12 · N7
+
+The 8 S1 chapter suites and statistics cards passed 69 tests, including the pre-existing examples and lab checks. Edge loaded both figures and stepped solutions for Normal at 375 px and Counting at 1280 px. Counting required a retry after a dev server restart. Checked the two-slot control. TypeScript and targeted ESLint passed. This is local QA.

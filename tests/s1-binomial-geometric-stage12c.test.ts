@@ -14,9 +14,10 @@ for (const [i, lesson] of edition.current.lessons.entries()) {
   test(`retain the previous ${lesson.key} lesson and validate its new binomial or geometric check`, () => {
     const before = studyLayout(lesson.id, "1.0.1")!;
     const after = studyLayout(lesson.id, "1.1.0")!;
-    assert.deepEqual(after.examples.slice(0, -1), before.examples);
-    assert.deepEqual(after.study.sections.slice(0, -1), before.study.sections);
-    const section = after.study.sections.at(-1)!;
+    assert.deepEqual(after.examples.slice(0, -2), before.examples);
+    assert.deepEqual(after.study.sections.slice(0, -2), before.study.sections);
+    assert.equal(after.study.sections.at(-1)?.id, "statistics-transfer");
+    const section = after.study.sections.at(-2)!;
     assert.equal(section.blocks.filter(block => block.kind === "binomialGeometricLab").length, 1);
     const check = section.blocks.find(block => block.kind === "check")!;
     assert.equal(gradeStudyCheck(lesson.id, check.id, answers[i], "1.1.0")?.status, "correct");

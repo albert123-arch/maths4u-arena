@@ -14,9 +14,10 @@ for (const [i, lesson] of revision.current.lessons.entries()) {
   test(`keep ${lesson.key} stable and verify its new Your Turn check`, () => {
     const previous = studyLayout(lesson.id, "1.0.3")!;
     const next = studyLayout(lesson.id, "1.1.0")!;
-    assert.deepEqual(next.study.sections.slice(0, -1), previous.study.sections);
-    assert.deepEqual(next.examples.slice(0, -1), previous.examples);
-    const added = next.study.sections.at(-1)!;
+    assert.deepEqual(next.study.sections.slice(0, -2), previous.study.sections);
+    assert.deepEqual(next.examples.slice(0, -2), previous.examples);
+    assert.equal(next.study.sections.at(-1)?.id, "statistics-transfer");
+    const added = next.study.sections.at(-2)!;
     assert.equal(added.blocks.filter(block => block.kind === "centreLab").length, 1);
     assert.equal(added.blocks.find(block => block.kind === "example")?.index, previous.examples.length);
     const check = added.blocks.find(block => block.kind === "check")!;
