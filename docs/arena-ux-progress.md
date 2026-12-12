@@ -827,3 +827,26 @@ Local baseline `2b669221`. On each of the five teaching pages in `0862-s7-statis
 Six new classroom checkpoints and two delayed checks. The checkers assess entries, sampling and scale choices. A teacher assesses the justification, including valid ties or different conclusions depending on the chosen measure. All 224 original bank items remain available, including the four reading-visits questions. No package import, database migration or alteration to previous keys.
 
 Local checks covered 18 native tests, seven Edge scenarios and two mobile WebKit scenarios. Verified the complete five-page path and delayed tasks, both displays, 360–1366 CSS pixels, Board, sharing, touch, keyboard, guest and signed-in flows, preview without an attempt and replay of a synthetic student’s event. Physical hardware, Safari, paper printing and classroom outcomes remain unverified.
+
+## 2026-12-12 • Year 7 F1–F5 and G · Local acceptance
+
+Baseline `50c36ccf`. The [evidence and review register](arena-year7-evidence.md) pins all nine editions. Before and after, 31 lessons, 205 worked examples and 1,426 bank items. No package edits or imports, schema changes, scoring changes to bank items or publication.
+
+| Stage | Delivered |
+| --- | --- |
+| F1 | Eight priority lessons gained 14 checks on changing representations. The shift in 7.1 starts without a grid. Its diagram appears after a marked response. The statistics route includes all the representation families in the supplied school scheme. |
+| F2 | Worked SVGs, place-value and calculation tables, linked samples, signed decimal readings and a fixed-fee model. The Stage 7 probability lab separates the latest batch from the total and resets the prediction. The line lab waits for three plotted points and an explicit reveal. Existing pilot diagrams and semantic source tables remain in use. |
+| F3 | Across F1–F3, 45 new English study checks in 29 lessons complement the existing 3.1 and 4.3 pilots. New activities include an error in a rectangle expansion, signed inputs, strict endpoints, completing a construction, two ways to count layers and a counterexample. Six singular-noun errors in 9.1 corrected at display time. |
+| F4 | 94 action rows for 63 subject objectives and 8 TWM skills. Technical coverage checks resolve lesson versions, explanation, worked example, task, transfer and revisit references. Teachers assess drawings and arguments independently. |
+| F5 | 48 distinct existing checkpoint routes, six per chapter. The third retrieves an earlier skill, the fifth asks for a decision and the sixth is for a week later. Original check identities remain attached to their own lessons. |
+
+**G · Local checks passed**
+
+- 38 native tests, TypeScript and lint on the changed TypeScript files. Independent answers and wrong-field checks for the 45 additions. The source matrix was read only.
+- Across focused runs and reruns, 25 Edge/Chromium scenarios and two mobile WebKit scenarios passed. The 31 guest pages returned 200 and all 48 review targets were present. A direct private study-solution request returned 404. Checked guest, teacher, student and role preview, permitted worked solutions, a preview without an attempt and an idempotent student event replay. Additional 375 px checks submitted the kayak, poster and sampling tasks successfully.
+- Layouts sampled at 360 × 740, 375 × 812, 768 × 1024, 1280 × 800 and 1366 × 768, including Board, touch emulation and keyboard navigation. The Board heading displacement found during acceptance was corrected and the navigation scenario passed. Chapter 4.2 revision printed to a one-page A4 PDF in memory. Local health returned 200.
+- In the isolated QA database all nine repeat import plans returned `ALREADY_APPLIED`. Hashes matched for 67 works, 67 work versions, 76 work items, 69 attempts, 68 answers, 17 reviews, 216 independent checks, one bookmark and 61 lesson presentations. All 44 prior study evidence rows matched. Synthetic teacher and student checks added two rows. No production access.
+
+**Open verification**
+
+Physical Safari and registration on an Apple device, the on-screen keyboard, the classroom board, paper output and comparison to a school diagnostic remain unverified. No pupil comprehension or mastery rate is inferred from software checks. For each class record attendance, independent opens within 30 seconds (target 90%), sign-in, navigation and wording assistance separately, unaided transfer and the matched seven-day return. Record confusing phrases without names.

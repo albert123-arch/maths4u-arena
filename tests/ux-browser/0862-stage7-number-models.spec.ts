@@ -37,12 +37,18 @@ test("observed frequency updates on the same scale as theory and clears on reset
   const simulation = page.locator('[data-probability-model="relative-frequency"]');
   const graph = simulation.locator("[data-frequency-comparison]");
   await expect(graph).toHaveAttribute("aria-label", /No trials yet/);
-  await simulation.getByRole("button", { name: "Run 10", exact: true }).click();
+  await expect(simulation.getByRole("button", { name: "Add 10", exact: true })).toBeDisabled();
+  await simulation.getByRole("combobox").selectOption("Not always");
+  await simulation.getByRole("button", { name: "Add 10", exact: true }).click();
   await expect(graph).toHaveAttribute("aria-label", /successes in 10 trials/);
+  await simulation.getByRole("button", { name: "Add 100", exact: true }).click();
+  await expect(graph).toHaveAttribute("aria-label", /successes in 110 trials/);
+  await expect(simulation.getByText(/Last batch.*in 100 trials/)).toBeVisible();
   await simulation.getByRole("button", { name: "Reset" }).click();
   await expect(graph).toHaveAttribute("aria-label", /No trials yet/);
   await simulation.getByRole("slider", { name: "Theoretical success chance (%)" }).press("End");
-  await simulation.getByRole("button", { name: "Run 100", exact: true }).click();
+  await simulation.getByRole("combobox").selectOption("Always");
+  await simulation.getByRole("button", { name: "Add 100", exact: true }).click();
   await expect(graph).toHaveAttribute("aria-label", /100 per cent.*100 successes in 100 trials/);
 });
 

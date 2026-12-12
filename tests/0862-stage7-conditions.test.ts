@@ -50,7 +50,7 @@ test("the corrected packages retain identities, earlier editions, marks and unre
         const { sections, ...study } = revised.study;
         assert.deepEqual(sections.slice(-2).map(section => section.id), ["symmetry-trail", "symmetry-week"]);
         assert.deepEqual({ ...study, sections: sections.slice(0, -2) }, old.study);
-      } else assert.deepEqual(revised.study, old.study);
+      } else assert.deepEqual({ ...revised.study, sections: revised.study.sections.filter(s => s.id !== "apply") }, old.study);
       if (id !== topicId("angle-reasoning")) assert.deepEqual(revised.examples, old.examples);
     }
   }

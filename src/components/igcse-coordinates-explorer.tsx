@@ -16,7 +16,8 @@ const right = grid.left+grid.size, bottom = grid.top+grid.size;
 const centerX = (grid.left+right)/2, centerY = (grid.top+bottom)/2;
 const colors = { geometry:"#0b6874",construction:"#694098",guide:"#994509" };
 
-function CoordinateGrid({ model, revealed, plotted, onPlot }: {
+function CoordinateGrid({ model, revealed, plotted, onPlot,waitForCheck }: {
+  waitForCheck?:boolean;
   model: Model; revealed: boolean; plotted: Coordinate[]; onPlot?: (point: Coordinate) => void;
 }) {
   const clip = useId(), xLimit = model.xLimit ?? 8, yLimit = model.yLimit ?? 8;
@@ -46,7 +47,7 @@ function CoordinateGrid({ model, revealed, plotted, onPlot }: {
   }
   const shown = model.strokes.filter(line=>revealed||!line.after);
   const markers = model.markers.filter(marker=>revealed||!marker.after);
-  if (plotted.length>=2 && model.lineTable) {
+  if (plotted.length>=2 && model.lineTable && (!waitForCheck || revealed)) {
     const [A,B]=plotted, run=B[0]-A[0];
     const valueAt=(n:number)=>A[1]+(B[1]-A[1])*(n-A[0])/run;
     shown.push(run ? {start:[-4,valueAt(-4)],end:[4,valueAt(4)],kind:"construction"} :
@@ -84,7 +85,8 @@ function CoordinateGrid({ model, revealed, plotted, onPlot }: {
   </svg>;
 }
 
-export default function IgcseCoordinatesExplorer({lab,title}: {lab:CoordinatesLab;title:string}) {
+export default function IgcseCoordinatesExplorer({lab,title,id}: {lab:CoordinatesLab;title:string;id?:string}) {
+  const school=id==="plot-three-points";
   const heading=useId(), controls=coordinatesControls[lab];
   const [values,setValues]=useState(()=>Object.fromEntries(controls.map(c=>[c.key,c.initial])));
   const [doubleY,setDoubleY]=useState(false), [revealed,setRevealed]=useState(false);
@@ -110,6 +112,7 @@ export default function IgcseCoordinatesExplorer({lab,title}: {lab:CoordinatesLa
         setPlotFeedback("Enter integer grid coordinates with x from −4 to 4.");
         return;
       }
+      if (school && plotted.length<3 && plotted.some(([a])=>a===x)) { setPlotFeedback("Choose a different x-value.");return; }
       if (plotted.some(([a,b])=>a===x&&b===y)) { setPlotFeedback("Choose a different point.");return; }
       const next=plotted.length===3?[[x,y] as Coordinate]:[...plotted,[x,y] as Coordinate];
       setPlotted(next);
@@ -120,6 +123,7 @@ export default function IgcseCoordinatesExplorer({lab,title}: {lab:CoordinatesLa
   }
   function reveal() {
     if (revealed) { setRevealed(false);setFeedback("");return; }
+    if (school && plotted.length<3) { setFeedback("Plot three distinct points first.");return; }
     if (drawing&&plotted.length<2) { setFeedback("Plot two distinct points before revealing the line.");return; }
     try {
       const correct=checkExact(model.expected,answer);
@@ -139,7 +143,7 @@ export default function IgcseCoordinatesExplorer({lab,title}: {lab:CoordinatesLa
     </div>
     <MathContent html={katex.renderToString(model.statement)} />
     {drawing&&<form onSubmit={event=>{event.preventDefault();addPoint([Number(coordinates[0]),Number(coordinates[1])]);}}>
-      <p>Plot two points to draw the line. A third point checks the placement.</p>
+      <p>{school?"Make a table on paper. Plot three points with different x-values. Check the third point in the rule before revealing the line.":"Plot two points to draw the line. A third point checks the placement."}</p>
       <div className={styles.controls}>
         {["x","y"].map((axis,i)=><label key={axis}>Plot {axis}<Input type="number" required step={1} value={coordinates[i]}
           onChange={event=>setCoordinates(coordinates.map((value,j)=>j===i?event.target.value:value))} /></label>)}
@@ -148,7 +152,7 @@ export default function IgcseCoordinatesExplorer({lab,title}: {lab:CoordinatesLa
       </div>
       <p role="status">{plotFeedback}</p>
     </form>}
-    <DiagramZoom><CoordinateGrid model={model} revealed={revealed} plotted={plotted} onPlot={drawing||locator?addPoint:undefined} /></DiagramZoom>
+    <DiagramZoom><CoordinateGrid model={model} revealed={revealed} plotted={plotted} waitForCheck={school} onPlot={drawing||locator?addPoint:undefined} /></DiagramZoom>
     <form onSubmit={event=>{event.preventDefault();reveal();}}>
       <div className={styles.controls}>
         <label>{model.expected.label}{model.expected.options

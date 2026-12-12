@@ -19,6 +19,7 @@ const SymmetryFigure = dynamic(() => import("./stage-seven-symmetry").then(modul
 const FractionChallenge = dynamic(() => import("./stage-seven-fractions").then(module => module.FractionChallenge));
 const CupExplorer = dynamic(() => import("./stage-seven-fractions").then(module => module.CupExplorer));
 const PuzzleWorkspace = dynamic(() => import("./stage-seven-puzzle").then(module => module.PuzzleWorkspace));
+const ApplicationFigure = dynamic(() => import("./stage-seven-application"));
 
 export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = false }: { check: StudyCheck; lessonId: string; onCheckpoint?: RecordCheckpoint; session: StudySessionState; supplementary?: boolean }) {
   const id = useId(), lens = useView();
@@ -45,7 +46,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   const visual = !!(symmetry || fractions || puzzle);
   const tiles = symmetry?.figure === "tiles";
   const reviewed = visual && (result?.status === "correct" || result?.status === "retry");
-  const locked = busy || preview || (visual && session === "loading");
+  const locked = busy || preview || ((visual || check.id.startsWith("s7-apply-")) && session === "loading");
   const comparison = useRef<HTMLDivElement>(null);
   const [restartCount, setRestartCount] = useState(0);
   const [activeModel, setActiveModel] = useState(false);
@@ -129,7 +130,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   }
   const feedback = <div id={id + "-result"} aria-live="polite">
     {result && <div className={styles.checkResult} data-status={result.status}>
-      <strong>{result.status === "correct" ? puzzle && ["compare","outlier","rethink"].includes(puzzle)
+      <strong>{result.status === "correct" ? check.id.startsWith("s7-apply-") ? "Entries correct · Check your reasoning with a partner" : puzzle && ["compare","outlier","rethink"].includes(puzzle)
         ? "Calculations correct" : visual ? "Answer correct" : "Correct" : result.status === "format" ? "Check the format" : "Try again"}</strong>
       <MathContent html={result.feedback} />
       {result.checkpoint && (!result.checkpoint.correct || result.checkpoint.helpUsed) && <p><a href="#review">See this checkpoint in Review →</a></p>}
@@ -160,6 +161,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
     }}>
     {(!supplementary || check.title) && <h3>{check.title ?? "Your turn"}</h3>}
     <MathContent html={check.prompt} />
+    {check.id.startsWith("s7-apply-") && <ApplicationFigure name={check.id.slice(9)} checked={result?.status === "correct" || result?.status === "retry"} />}
     {puzzle && <PuzzleWorkspace key={(draftKey ?? "preview") + restartCount} part={puzzle} values={answers}
       participant={draftKey ? account?.id ?? "guest" : undefined} disabled={locked} change={change}
       activate={active => {setActiveModel(active); if (!active) setResult(null);}}

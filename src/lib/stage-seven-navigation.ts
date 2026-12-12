@@ -57,6 +57,12 @@ export const stageSevenChapterNumbers = new Map(chapters.map(([id], index) => ["
 export const stageSevenLessonNumbers = new Map(chapters.flatMap(([, ...lessons], index) =>
   lessons.map((id, lessonIndex) => ["lower-0862-s7-" + id, `${index + 1}.${lessonIndex + 1}`])));
 
+const modelVersions = ["", "1.1.2","1.1.2","1.1.4","1.3.2","1.1.2","1.1.1","1.2.1","1.1.1","1.1.1"];
+export function currentStageSeven(id:string, version?: string) {
+  const number = stageSevenLessonNumbers.get(id);
+  return number && version === modelVersions[Number(number[0])] ? number : undefined;
+}
+
 export const symmetrySections = [
   { id: "regular", en: "Regular polygons" },
   { id: "mirror", en: "Lines of symmetry" },

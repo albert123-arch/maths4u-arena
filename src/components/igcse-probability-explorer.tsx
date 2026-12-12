@@ -49,16 +49,23 @@ function FrequencyComparison({ chance, trials, hits }: { chance: number; trials:
   </DiagramZoom></div>;
 }
 
-function Frequency() {
+function Frequency({school}: {school: boolean}) {
   const [chance,setChance]=useState(40);
-  const [{n,hits},setTally]=useState({n:0,hits:0});
+  const [prediction,predict]=useState("");
+  const empty={n:0,hits:0,batch:0,successes:0};
+  const [{n,hits,batch,successes},setTally]=useState(empty);
+  function reset(){setTally(empty);predict("");}
   function run(batch:number) {
     const successes=Array.from({length:batch},()=>Math.random()<chance/100).filter(Boolean).length;
-    setTally(previous=>({n:previous.n+batch,hits:previous.hits+successes}));
+    setTally(previous=>({n:previous.n+batch,hits:previous.hits+successes,batch,successes}));
   }
-  return <><Slider label="Theoretical success chance (%)" value={chance} max={100} onChange={value=>{setChance(value);setTally({n:0,hits:0});}} />
-    <div className={styles.simulation}>{[10,100,1000].map(n=><Button key={n} onClick={()=>run(n)}>Run {n}</Button>)}
-      <Button onClick={()=>setTally({n:0,hits:0})}>Reset</Button></div>
+  return <>{school && <p>Imagine a spinner with 100 equal sectors. Choose how many are winning sectors. Changing the wheel starts a new experiment.</p>}
+    <Slider label="Theoretical success chance (%)" value={chance} max={100} onChange={value=>{setChance(value);reset();}} />
+    {school && <label>Must a longer run get closer to the prediction? <select disabled={n>0} value={prediction} onChange={e=>predict(e.target.value)}>
+      <option value="">Predict first</option><option>Always</option><option>Not always</option></select></label>}
+    <div className={styles.simulation}>{[10,100,1000].map(n=><Button key={n} disabled={school && !prediction} onClick={()=>run(n)}>{school?"Add":"Run"} {n}</Button>)}
+      <Button onClick={reset}>Reset</Button></div>
+    {school && n>0 && <p>Last batch · {successes} successes in {batch} trials. {n>batch && "Compare this batch with the combined count below. A longer run can move away from the prediction by chance."}</p>}
     <FrequencyComparison chance={chance} trials={n} hits={hits} />
     <p role="status">Trials {n} · Successes {hits} · Observed <ProbabilityText value={n ? fraction(hits,n) : "—"}/> · Expected successes {n*chance/100}</p></>;
 }
@@ -113,8 +120,8 @@ function TreeModel({replacement,conditional}:{replacement:boolean;conditional:bo
       : <>Probability <ProbabilityText value={fraction(sum,tree.total)}/>. Multiply along a path, then add the selected path probabilities.</>}</p></>;
 }
 
-export default function IgcseProbabilityExplorer({model,title}:{model:ProbabilityModel;title:string}) {
-  const demos={"single-events":<SingleEvent/>,"relative-frequency":<Frequency/>,"sample-spaces":<SampleSpace/>,
+export default function IgcseProbabilityExplorer({model,title,id}:{model:ProbabilityModel;title:string;id?:string}) {
+  const demos={"single-events":<SingleEvent/>,"relative-frequency":<Frequency school={id==="s7-many-trials"}/>,"sample-spaces":<SampleSpace/>,
     "two-set-venn":<VennModel three={false} conditional={false}/>,"extended-venn":<VennModel three conditional={false}/>,
     "conditional-groups":<VennModel three={false} conditional/>,"trees-with-replacement":<TreeModel replacement conditional={false}/>,
     "trees-without-replacement":<TreeModel replacement={false} conditional={false}/>,"conditional-trees":<TreeModel replacement={false} conditional/>};

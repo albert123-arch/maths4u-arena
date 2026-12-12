@@ -154,6 +154,7 @@ import addmathsIntegration from "../../content/original/0606/integration-study.j
 import addmathsKinematics from "../../content/original/0606/kinematics-study.json";
 import stage7Study from "../../content/original/0862/stage-7-study.json";
 import { stageSevenConnections } from "./stage-seven-navigation";
+import { withStage7Application } from "./stage7-apply";
 import stage7WorkedGeometry from "../../content/original/0862/stage7-worked-geometry.json";
 import stage7Conditions from "../../content/original/0862/stage7-condition-editions.json";
 import { symmetryTrail } from "./stage7-symmetry";
@@ -971,9 +972,13 @@ const stage8TileInvestigation: AuthoredLesson["sections"][number] = {
 };
 
 function lessonById(id: string, version?: string): AuthoredLesson | undefined {
+  return withStage7Application(id, version, baseLessonById(id, version));
+}
+
+function baseLessonById(id: string, version?: string): AuthoredLesson | undefined {
   const conditionEdition = stage7Conditions.editions.find(edition => edition.version === version && edition.lessons.includes(id));
   if (conditionEdition) {
-    const lesson = lessonById(id, conditionEdition.previousVersion);
+    const lesson = baseLessonById(id, conditionEdition.previousVersion);
     if (lesson && id === "lower-0862-s7-polygons-symmetry" && version === "1.1.4") {
       return { ...lesson, sections: [...lesson.sections, ...symmetryTrail] };
     }
@@ -996,7 +1001,7 @@ function lessonById(id: string, version?: string): AuthoredLesson | undefined {
   const answerEdition = stage7AnswerEditions.find(edition => edition.version === version
     && edition.lessons.some(key => id === "lower-0862-s7-" + key));
   if (answerEdition) {
-    const lesson = lessonById(id, answerEdition.previousVersion);
+    const lesson = baseLessonById(id, answerEdition.previousVersion);
     if (lesson && id === "lower-0862-s7-calculating-fractions" && version === "1.3.2") return withFractionRoutes(lesson);
     if (!lesson || id !== "lower-0862-s7-" + answerEdition.focus) return lesson;
     function reviseCheck<T extends AuthoredCheck>(check: T): T {

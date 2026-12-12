@@ -55,6 +55,8 @@ test("a misplaced point receives specific feedback in the drawing lab", async ({
     await lab.getByRole("spinbutton", { name: "Plot x" }).fill(String(x));
     await lab.getByRole("spinbutton", { name: "Plot y" }).fill(String(y));
     await lab.getByRole("button", { name: "Add point" }).click();
+    await expect(lab.locator("[data-coordinate-result]")).toHaveCount(0);
+    await expect(lab.locator("[data-coordinate-grid] g[clip-path] > *")).toHaveCount(0);
   }
   await lab.getByRole("textbox", { name: "Predict y at x = 2" }).fill("3");
   await lab.getByRole("button", { name: "Check prediction and reveal" }).click();

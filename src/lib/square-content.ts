@@ -105,12 +105,20 @@ function replacePracticeImages(html: string, images?: Record<string, string>) {
     (tag, _quote, src: string) => Object.hasOwn(images, src) ? images[src] : tag);
 }
 
+function displayPairs(id:string, html:string) {
+  if (!/^lower-0862-s7-explain-with-models-(P03-0|P06-1|E06-[0-3])$/.test(id)) return html;
+  return html.replace("1 books on their own", "one book on its own")
+    .replace("1 single cones", "one single cone").replace("1 single counters", "one single counter")
+    .replaceAll("the 1 singles", "the one unpaired item")
+    .replace("The singles also leave one unmatched object when put into twos.", "Exactly one counter is left over.")
+    .replace("The fixed number of singles is odd, so the total is odd.", "One more than an even number is odd.");
+}
 function practicePrompt(question: SourceQuestion) {
   const statement = question.id.startsWith("addmaths-0606-circular-compound-circular-shapes-")
     ? question.prompt_html.replace("with a semicircle added to each shorter edge.", "with a semicircle added to each edge whose length is the stated width.")
     : question.id === "igcse-0580-mensuration-notch-E1-3"
       ? question.prompt_html.replace("into the middle of one long edge.", "into the middle of one short edge.")
-      : question.prompt_html;
+      : displayPairs(question.id,question.prompt_html);
   const prompt = question.fields.some(field => field.type === "ratio")
     ? statement.replace("Enter its numerator and denominator separately with a semicolon", "Give the inverse as a single fraction")
       .replace("as numerator ; denominator", "as a single fraction")
@@ -334,7 +342,7 @@ export function squareHelp(q: SourceQuestion, kind: SupportKind) {
   }
   if (kind !== "solution") return "";
   const figures = q.revisedBank ? undefined : practiceFigures[q.id];
-  const solution = projectSolutionImages(q.solution_html, q.id).html;
+  const solution = projectSolutionImages(displayPairs(q.id,q.solution_html), q.id).html;
   const html = (mechanicsOwnerQuestion(q.id) ? "" : q.answer_html) + replacePracticeImages(solution, figures?.solutionImages) + (figures?.solution ?? "");
   // Natural logarithms in these new exact-answer exercises use Cambridge ln notation.
   const typeset = q.id.startsWith("M4U-9231-POL-V1-") && q.fields.some(f=>f.constant?.kind==="log") ? html.replace(/\\log\b/g,"\\ln") : html;

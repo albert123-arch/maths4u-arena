@@ -4,7 +4,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import {DiagramZoom} from "./diagram-zoom";
-import { memo, useContext, useId, useMemo, useState, useSyncExternalStore } from "react";
+import { Fragment, memo, useContext, useId, useMemo, useState, useSyncExternalStore } from "react";
 import type { ReactNode, RefObject } from "react";
 import { Button, ButtonLink } from "./controls";
 import { api, MathContent, useLocale } from "./ui";
@@ -19,15 +19,19 @@ import { StatisticsEnrichment } from "./statistics-enrichment";
 import { StudyExplorer } from "./study-explorer";
 import { ReaderDisplayContext, type useReaderDisplay } from "./reader-display";
 import { StageSevenShare, SymmetryStart } from "./stage-seven-share";
+import { currentStageSeven, stageSevenLessonNumbers } from "@/lib/stage-seven-navigation";
+import { stage7Reviews } from "@/lib/stage7-review";
 import { CloseSidebar, LessonMenu } from "./lesson-toolbar";
 
 const levelNames = { core: "Core", further: "Further applications", extension: "Extension" };
 const optionalSection = (section: StudySection) =>
   section.requirementStatus === "optional" || section.level === "extension" && section.requirementStatus !== "required";
 const FractionExample = dynamic(() => import("./stage-seven-fractions").then(module => module.FractionExample));
+const ExampleModel = dynamic(() => import("./stage-seven-models"));
+const MiniLab = dynamic(() => import("./stage-seven-labs"));
 const exampleAnchor = (index: number) => "worked-example-" + (index + 1);
 const subscribeToHydration = () => () => {};
-type StudyTeaching = { topic: Pick<SquareLesson["topic"], "path" | "lessonId">; examples: SquareLesson["examples"] };
+type StudyTeaching = { topic: Pick<SquareLesson["topic"], "path" | "lessonId"> & {version?:string}; examples: SquareLesson["examples"] };
 type RecordCheckpoint = (checkpoint: StudyCheckpoint) => void;
 
 export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheckpoint, session = "ready", readerGlossary = false, introduction, menu, menuRef, children }: {
@@ -43,6 +47,10 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   const sections = useMemo(() => readerGlossary ? inlineLessonGlossary(study, glossaryId) : study.sections, [readerGlossary, study, glossaryId]);
   const glossaryPopup = useLessonGlossary(readerGlossary ? glossary : [], glossaryId, !!menu);
   const interactive = useSyncExternalStore(subscribeToHydration, () => true, () => false);
+  const number = currentStageSeven(lesson.topic.lessonId, lesson.topic.version);
+  const review = number && stage7Reviews[Number(number[0])-1];
+  const current = interactive && number ? stage7Reviews.flat().find(item =>
+    item.lesson === lesson.topic.lessonId && item.code === new URLSearchParams(location.search).get("s7review")) : undefined;
   const selected = Math.max(0, sections.findIndex(section => section.id === activeId));
   const totalMinutes = sections.reduce((sum, section) => sum + section.minutes, 0);
   const extensionMinutes = sections.reduce((sum, section) => sum + (optionalSection(section) ? section.minutes : 0), 0);
@@ -130,10 +138,25 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
             <h2 id={section.id + "-title"}>{section.title}</h2>
             <MathContent html={section.intro} />
           </header>
+          {index===0 && !menu?.display.focused && !display?.focused && (review || sections.some(section => section.id === "apply")) && <nav aria-label="Independent work" className={styles.related}>
+            {sections.some(section => section.id === "apply") && <a href="#apply">Try it yourself →</a>}
+            {review && <details id="stage7-review"><summary>Stage 7 review · Chapter {number?.[0]}</summary>
+              <p>Try 1–5 without hints. Return in a week for 6.</p>
+              <ol>{review.map(item=><li key={item.code}><a href={item.href}>{item.title}</a>{item.slot===6?" · One week later":""}</li>)}</ol>
+            </details>}
+          </nav>}
           {section.id === "symmetry-trail" && <SymmetryStart />}
+          {section.id === "apply" && <MiniLab lesson={stageSevenLessonNumbers.get(lesson.topic.lessonId)} />}
           {section.blocks.map((block, i) => (
-            <LessonBlock key={block.kind === "check" ? block.id : i} block={block} lesson={lesson}
-              checkpoints={block.kind === "guidedChecks" ? checkpoints : undefined} onCheckpoint={onCheckpoint} session={session} />
+            <Fragment key={block.kind === "check" ? block.id : i}>
+              <LessonBlock block={block} lesson={lesson}
+                checkpoints={block.kind === "guidedChecks" ? checkpoints : undefined} onCheckpoint={onCheckpoint} session={session} />
+              {block.kind==="check" && current?.check===block.id && <nav className={styles.related} aria-label="Review progress">
+                <strong>Chapter {current.chapter} · {current.slot} of 6</strong>
+                {current.slot<6?<a href={stage7Reviews[current.chapter-1][current.slot].href}>
+                  {current.slot===5?"Question 6 · Open next week":"Next question →"}</a>:<a href="#stage7-review">Back to review</a>}
+              </nav>}
+            </Fragment>
           ))}
           {section.practiceLinks?.length ? (
             <nav aria-label="Independent practice" className={styles.related}>
@@ -341,6 +364,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, checkpoints, onCh
       return <StatisticsEnrichment items={block.items}/>;
     case "example":
       return <ExampleSteps example={lesson.examples[block.index]} id={exampleAnchor(block.index)} tryFirst={block.tryFirst}
+        model={currentStageSeven(lesson.topic.lessonId,lesson.topic.version)} index={block.index}
         fractionIndex={block.fractionModel ? block.index : undefined} />;
     case "check":
       return <YourTurn check={block} lessonId={lesson.topic.lessonId} onCheckpoint={onCheckpoint} session={session} />;
@@ -367,7 +391,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, checkpoints, onCh
   }
 });
 
-function ExampleSteps({ example, id, tryFirst, fractionIndex }: { example: SquareExample; id: string; tryFirst?: boolean; fractionIndex?: number }) {
+function ExampleSteps({ example, id, tryFirst, fractionIndex,model,index }: { example: SquareExample; id: string; tryFirst?: boolean; fractionIndex?: number; model?: string; index:number }) {
   const steps = example.steps ?? [example.solution];
   const initial = tryFirst ? 0 : 1;
   const [shown, setShown] = useState(initial);
@@ -376,6 +400,7 @@ function ExampleSteps({ example, id, tryFirst, fractionIndex }: { example: Squar
     <p className={styles.eyebrow}>Worked example</p>
     <h3>{example.title}</h3>
     <MathContent html={example.question} />
+    {model && <ExampleModel lesson={model} index={index} step={shown} complete={complete} />}
     {fractionIndex !== undefined && <FractionExample index={fractionIndex} step={shown} />}
     {tryFirst && shown === 0 && <p className={styles.tryFirst}>Try it on paper first.</p>}
     <ol className={styles.steps} id={id + "-steps"} aria-live="polite" data-pending={shown === 0 ? "" : undefined}>
