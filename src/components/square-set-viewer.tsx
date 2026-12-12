@@ -148,7 +148,7 @@ export function SquareSetViewer({ lesson, sessionReady, enabled, reportReady = s
       </Button>
     </>}
   </>;
-  return <QuestionViewer questions={questions} selected={current} onSelect={choose} controls={controls} resume={resume} compact={stageSeven}
+  return <QuestionViewer questions={questions} selected={current} onSelect={choose} controls={controls} resume={resume} compact={stageSeven || display?.toolbar}
     indicators={sessionReady && !lens ? indicators : new Map()}
     textbook={TextbookQuestions} textbookProps={{ topic, questions, cache }}>
     {(question, heading) => <>

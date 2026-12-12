@@ -70,19 +70,20 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   useEffect(() => {
     if (!sessionReady || !state.ready || restored) return;
     const params = new URLSearchParams(location.search), requested = params.get("item");
+    const freshPractice = hasToolbar || params.get("start") === "practice";
     let next = requested && lesson.questions.some(q => q.uid === requested) ? requested : params.get("review") && queue.length ? queue[0].uid : "";
-    if (!lens && (!next || stageSeven)) {
+    if (!lens && (!next || stageSeven || freshPractice)) {
       try {
         const stored = firstStoredValue(localStorage, [storageKey, ...(topic.compatibleVersions ?? []).map(v => topic.storage + ".resume." + (actor?.id ?? "guest") + "." + v)]);
         if (lesson.questions.some(q => q.uid === stored && (!stageSeven || !isExamQuestion(q)))) {
-          if (stageSeven) setResume(stored!);
+          if (stageSeven || freshPractice) setResume(stored!);
           else next = stored!;
         }
       } catch { /* draft writer shows failure */ }
     }
-    if (!next && !stageSeven && state.snapshot.evidence.length) next = (queue[0] ?? primary.find(q => !state.snapshot.states[q.family]?.correct) ?? lesson.questions.find(q => q.collection === "mixed"))?.uid ?? "";
+    if (!next && !stageSeven && !freshPractice && state.snapshot.evidence.length) next = (queue[0] ?? primary.find(q => !state.snapshot.states[q.family]?.correct) ?? lesson.questions.find(q => q.collection === "mixed"))?.uid ?? "";
     if (next) { setUid(next); try { if (!lens) localStorage.setItem(storageKey, next); } catch { /* draft writer shows failure */ } } setRestored(true);
-  }, [sessionReady, state.ready, restored, lesson.questions, queue, storageKey, primary, state.snapshot, lens, actor?.id, topic.compatibleVersions, topic.storage, stageSeven]);
+  }, [sessionReady, state.ready, restored, lesson.questions, queue, storageKey, primary, state.snapshot, lens, actor?.id, topic.compatibleVersions, topic.storage, stageSeven, hasToolbar]);
   useEffect(() => {
     if (!stageSeven) return;
     const onHistory = () => {
@@ -132,7 +133,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     function schedule() { if (!frame) frame = requestAnimationFrame(update); }
     const observer = new ResizeObserver(schedule); observer.observe(header); observer.observe(nav);
     window.addEventListener("scroll", schedule, { passive: true }); window.addEventListener("resize", schedule); update();
-    if (stageSeven) {
+    if (stageSeven || hasToolbar && location.hash === "#practice") {
       const anchor = document.getElementById(location.hash.slice(1));
       if (anchor && lessonRoot.contains(anchor)) anchor.scrollIntoView({ behavior: "instant", block: "start" });
     }
@@ -202,11 +203,10 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   function choose(q: SquareQuestionSummary, scroll = true) {
     setUid(q.uid);
     try { if (!lens) localStorage.setItem(storageKey, q.uid); } catch { /* draft writer shows failure */ }
+    if (hasToolbar && !lens && !isExamQuestion(q)) setResume(q.uid);
     const url = new URL(location.href); url.searchParams.set("item", q.uid); url.hash = "practice";
-    if (stageSeven) {
-      history.pushState(null, "", url);
-      if (!lens && !isExamQuestion(q)) setResume(q.uid);
-    } else history.replaceState(history.state, "", url);
+    if (stageSeven) history.pushState(null, "", url);
+    else history.replaceState(history.state, "", url);
     if (scroll) document.getElementById("practice")?.scrollIntoView({ behavior: "instant", block: "start" });
   }
   const examVariants=current.variantIndex!==undefined?lesson.questions.filter(q=>q.family===current.family):[];
@@ -328,11 +328,15 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       : t("Практика метода", "Practise the method")}</h2>
       {pilot && !isExamQuestion(current) ? <SquareSetViewer lesson={lesson} sessionReady={sessionReady} reportReady={restored && sessionReady}
         enabled={restored && sessionReady && state.ready && !state.error && lens?.mode !== "USER"}
-        section="practice" current={current} questions={ordered.filter(q => !isExamQuestion(q))} cache={questionCache} resume={stageSeven && !lens ? resume : undefined}
+        section="practice" current={current} questions={ordered.filter(q => !isExamQuestion(q))} cache={questionCache} resume={!lens ? resume : undefined}
         choose={id => { const question = ordered.find(q => q.uid === id); if (question && id !== uid) choose(question, false); }}
         progress={state.snapshot} account={account} prerequisites={() => null}
         onResult={(question, event, result) => state.record(event, question.family, result)} /> : <>
       <div className="square-question-nav" aria-label={t("Навигация по вопросам", "Question navigation")}>
+        {!lens && resume && resume !== uid && <Button variant="text" onClick={() => {
+          const previous = ordered.find(question => question.uid === resume);
+          if (previous) choose(previous);
+        }}>{t("Продолжить с сохранённого задания", "Resume saved question")}</Button>}
         <div className="row spread"><div><span className="square-collection">{collectionLabel(current.collection)}</span><p className="square-question-position" aria-live="polite">{t("Вопрос", "Question")} {group.questions.findIndex(q => q.uid === uid) + 1} {t("из", "of")} {group.questions.length}</p></div><div className="row"><Button disabled={index === 0} onClick={() => choose(ordered[index - 1])}>{t("← Назад", "← Previous")}</Button><Button disabled={index === ordered.length - 1} onClick={() => choose(ordered[index + 1])}>{t("Далее →", "Next →")}</Button></div></div>
         {(!teacher || lens) && <><progress max={group.questions.length} value={checked} aria-label={t("Проверено в этой подборке", "Questions checked in this collection")} /><p className="square-progress-label">{checked} / {group.questions.length} {t("проверено в этой подборке", "checked in this collection")}</p></>}
         <details className="square-question-list" onToggle={event => { if (event.currentTarget.open) setQuestionListOpened(true); }}><summary>{t("Все вопросы", "Question list")}</summary>{questionListOpened && groups.filter(g => !examViewer || !isExamQuestion({ collection: g.key })).map(g => <div key={g.key}><h3>{collectionLabel(g.key)}</h3><ol>{g.questions.map((q, i) => <li key={q.uid}><Button variant="text" aria-current={q.uid === uid ? "step" : undefined} onClick={e => { const disclosure = e.currentTarget.closest("details"); if (disclosure) { disclosure.open = false; disclosure.querySelector("summary")?.focus({ preventScroll: true }); } choose(q); }}><span>{i + 1}. {questionTitle(q)}</span>{!!state.snapshot.seen[q.uid] && <span className="square-list-checked">{t("Проверено", "Checked")}</span>}</Button></li>)}</ol></div>)}</details>

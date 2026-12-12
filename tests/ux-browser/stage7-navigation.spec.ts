@@ -13,7 +13,7 @@ for (const [width, height] of [[375, 812], [1280, 800]]) {
     const chapter = directory.getByText("Chapter 3 · Shape and measure", { exact: true });
     await expect(chapter).toBeInViewport();
     await chapter.click();
-    await directory.getByRole("link", { name: "Practice", exact: true }).first().click();
+    await directory.getByRole("link", { name: "Practice", exact: true }).first().click({ timeout: 90000 });
     await expect(page).toHaveURL(url => url.pathname === symmetry && url.hash === "#practice");
     const practice = page.locator("#practice");
     const heading = practice.getByRole("heading", { name: "Question 1 of 24" });

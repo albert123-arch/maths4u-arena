@@ -249,6 +249,7 @@ import stage7NumberCalculation from "../../content/original/0862/stage-7-number-
 import stage7NumberClarity from "../../content/original/0862/stage-7-number-clarity-bank.json";
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
 import stage7Rotation from "../../content/original/0862/stage-7-rotation-visuals.json";
+import coordinateVisualEditions from "../../content/original/0862/coordinate-visual-editions.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
 import stage9SpiralEditions from "../../content/original/0862/stage-9-spiral-editions.json";
 import furtherLabEditions from "../../content/original/9231-labs/editions.json";
@@ -758,6 +759,24 @@ const stage7RotationEdition = reviseLearningChapter(stage7RotationRevision.curre
 revisionHistory.push(stage7RotationRevision,stage7RotationEdition);
 bankRevisions.set(previousStage7Transforms.key,stage7RotationEdition);
 
+for (const edition of coordinateVisualEditions) {
+  const previous = bankRevisions.get(edition.key)?.current;
+  if (!previous || previous.version !== edition.previousVersion) {
+    throw new Error("Unexpected base for the coordinate diagrams in " + edition.key);
+  }
+  const prompts = new Map(Object.entries(edition.prompts));
+  const questions = previous.questions.flatMap(question => {
+    const prompt_html = prompts.get(question.id);
+    return prompt_html ? [{ ...question, prompt_html }] : [];
+  });
+  if (questions.length !== prompts.size) throw new Error("Unknown question in " + edition.key);
+  const revision = reviseQuestionBank(previous, {
+    version: edition.version, questions, assets: [...(previous.assets ?? []), ...edition.assets],
+  });
+  revisionHistory.push(revision);
+  bankRevisions.set(edition.key, revision);
+}
+
 export const contentPackages: ContentPackage[] = [...primaryPackages, ...igcsePackages, ...addmathsPackages, ...lowerSecondaryPackages]
   .map(p => bankRevision(p.key)?.current ?? contentPackageSchema.parse(p));
 export function publicChapterPath(p: ContentPackage) {
@@ -773,6 +792,10 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
     const l = p?.lessons.find(l => l.id === key);
     if (!p || !l || version && p.version !== version) continue;
     const previous = revision?.current.version === p.version ? revision.previous.version : undefined;
+    const presentationOnly = coordinateVisualEditions.some(edition => edition.key === p.key && edition.version === p.version);
+    // These editions preserve stems and answer fields. Keep the previous draft
+    // boundary for older semantic changes without marking added figures as one.
+    const draftBoundary = presentationOnly && previous ? bankRevision(p.key, previous) : revision;
     const ancestors = previous ? packageAncestors(p) : [];
     const retired = new Set([p,...ancestors].flatMap(pack => [...(bankRevision(pack.key,pack.version)?.retired ?? [])]));
     const active = retired.size ? new Set(p.questions.map(question => question.id)) : undefined;
@@ -786,7 +809,7 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
       ? [...new Set(ancestors.flatMap(pack=>[pack.version,...notationProgressPolicy(pack).map(r=>r.fromVersion)]))]
       : notationProgressPolicy(p).map(r => r.fromVersion),
     ...(retiredQuestions.length && { retiredQuestions }),
-    ...(previous && revision && { previousBankVersion: previous, revisedQuestions: p.questions.filter(q => q.lesson === l.key && revision.changed.has(q.id)).map(q => q.id) })};
+    ...(previous && revision && { previousBankVersion: previous, revisedQuestions: p.questions.filter(q => q.lesson === l.key && draftBoundary?.changed.has(q.id)).map(q => q.id) })};
   }
 }
 /** Resolve guest evidence through exact editions or a fingerprint-approved notation-only predecessor.

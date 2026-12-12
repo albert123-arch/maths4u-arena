@@ -53,6 +53,10 @@ const labs = {
   translations:{controls:movement,description:"Change the displacement and compare the movement of corresponding vertices."},
   reflections:{controls:[options("axis","Mirror direction",[[0,"Vertical"],[1,"Horizontal"]],0),range("offset","Mirror position",-3,3,1)],
     description:"Compare the perpendicular distances from each vertex and its image to the mirror."},
+  "symmetry-overlap":{controls:[
+    options("shape","Shape",[[0,"Non-square rectangle"],[1,"Square"]],0),
+    options("axis","Line to test",[[0,"Vertical"],[1,"Horizontal"],[2,"Rising diagonal"],[3,"Falling diagonal"]],2),
+  ],description:"Choose a line and predict whether reflecting the whole shape will make its outline coincide."},
   rotations:{controls:[turns,options("mode","Centre",[[0,"Origin"],[1,"First vertex"],[2,"Midpoint of the first edge"]],0)],
     description:"The pivot stays fixed. Compare the angle and distance of each vertex relative to the pivot."},
   "positive-enlargements":{controls:[...centres,options("factor","Positive scale factor",[[.5,"1/2"],[1,"1"],[1.5,"3/2"],[2,"2"]],1.5)],
@@ -73,6 +77,16 @@ const labs = {
 export type TransformationsModel=keyof typeof labs;
 export type TransformationValues=Record<string,number>;
 export const transformationLab=(model:TransformationsModel)=>labs[model];
+
+export function symmetryReflection(square: boolean, axis: number) {
+  const height = square ? 3 : 2;
+  const outline: GridPoint[] = [[-3,-height],[3,-height],[3,height],[-3,height]];
+  const mirrors: Array<[number, number, number]> = [[1,0,0],[0,1,0],[1,-1,0],[1,1,0]];
+  const mirror = mirrors[axis] ?? mirrors[0];
+  const image = outline.map(point => transformPoint(point, {kind:"reflect", line:mirror}));
+  const matches = image.every(([x,y]) => outline.some(([a,b]) => a === x && b === y));
+  return { outline, image, mirror, matches };
+}
 
 export function visibleTransformationControls(model:TransformationsModel, values:TransformationValues) {
   if(model==="extended-constructions"){

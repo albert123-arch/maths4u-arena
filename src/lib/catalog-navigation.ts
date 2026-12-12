@@ -27,6 +27,7 @@ export function topicModeHref(location: RouteLocation, mode: PracticeMode | "NOT
   const params = new URLSearchParams(location.search);
   params.delete("page");
   params.delete("reviewTask");
+  params.delete("start");
   if (mode === "NOTES") params.delete("mode");
   else params.set("mode", mode);
   return href(location, params);

@@ -3,7 +3,7 @@ import type { CourseReaderData } from "@/lib/course-reader-model";
 import { ReaderDisplayContext } from "./reader-display";
 import { LessonMenu, LessonToolbar } from "./lesson-toolbar";
 import { stageSevenChapterNumbers, stageSevenSlug } from "@/lib/stage-seven-navigation";
-import { StageSevenLessons } from "./stage-seven-lessons";
+import { CourseLessons } from "./course-lessons";
 import {ReportError} from "./report-error";
 import { useView } from "./view-state";
 import { Button, ButtonLink, Input, Select } from "./controls";
@@ -96,7 +96,12 @@ export function CatalogTasks({ topicId, courseId, chapterId, mode, embedded = fa
     {reviewTask&&<p className="notice">{t("Начните с выделенной проверки для повторения. Остальные вопросы темы доступны ниже.","Start with the highlighted review check. Other questions in this topic remain available below.")}</p>}
     {!result.data ? <CatalogSkeleton /> : <><p className="catalog-total" role="status">{t("Доступно задач: ", "Available tasks: ")}{result.data.total}</p>
       {!result.data.total && <Empty>{filters.progress ? t("Нет вопросов с таким статусом. Попробуйте другой фильтр.", "No questions match this progress filter. Try another filter.") : mode ? t("В этой теме пока нет вопросов выбранного типа.", "This topic has no questions of this answer type yet.") : t("Нет вопросов по выбранным условиям.", "No questions match these filters.")}</Empty>}
-      {practice && result.data.items.length > 0 && <nav className="question-index" aria-label={t("Список вопросов", "Question list")}>{result.data.items.map(task => <a key={task.id} href={`#question-${task.id}`} aria-label={`${t("Вопрос", "Question")} ${task.number}`} className={task.progress?.solved ? "solved" : ""}>{task.number}</a>)}</nav>}
+      {practice && result.data.items.length > 1 && <details className="catalog-filter-panel">
+        <summary>{t("Список вопросов", "Question list")}</summary>
+        <nav className="question-index" aria-label={t("Список вопросов", "Question list")}>{result.data.items.map(task => <a key={task.id} href={`#question-${task.id}`}
+          onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); }}
+          aria-label={`${t("Вопрос", "Question")} ${task.number}`} className={task.progress?.solved ? "solved" : ""}>{task.number}</a>)}</nav>
+      </details>}
       <ol className="catalog-tasks" aria-busy={result.isLoading}>{result.data.items.map(task => <li key={task.id} id={`question-${task.id}`} data-review-target={task.id===reviewTask?"true":undefined} className="catalog-task"><div className="task-summary"><span className="task-number">{task.number}</span>
         <details className="task-content" open={practice || teacherPreview}><summary><strong>{displayTitle(task.version.title)}</strong><span className="task-meta">{[/^Maths4U Original/.test(task.version.source ?? "") ? "" : task.version.source, task.version.year, task.version.examSession, task.version.paper ? "P" + task.version.paper : "", task.version.questionNumber ? "Q" + task.version.questionNumber : ""].filter(Boolean).join(" · ")}</span>{!manage && task.progress && (task.progress.solved ? <span className="badge">{t("Решено", "Solved")}{task.progress.helpUsed ? t(" · с помощью", " · with help") : ""}</span> : <StudyStatus state={task.progress.state} helpUsed={task.progress.helpUsed} />)}</summary>
           <div className="task-body">{task.version.locale!==lang&&<p className="muted">{t("Перевод RU отсутствует. Показан оригинал EN.","An English translation is unavailable. Showing the original.")}</p>}{teacherPreview ? <TeacherTaskPreview taskId={task.id} version={task.version} /> : <><MathContent html={task.version.statement} /><OriginalQuestionParts version={task.version} />{task.version.assets.map(a => <MaterialAsset key={a.id} asset={a} />)}</>}
@@ -139,32 +144,15 @@ export function CourseCatalogScreen({ slug, home = false, initial, reader }: {
   const signIn = authHref("login", pathname + (params.size ? "?" + params : ""));
   const requestedChapter = (initial?.chapterTitle ? initial.chapter : chapterParam ?? initial?.chapter) ?? "";
   const chapter = readerChapterId ?? requestedChapter;
-  const chapterNav = useRef<HTMLElement>(null);
   const teacher = actor?.roles.some(r => ["TEACHER", "ADMIN"].includes(r.role));
   const courses = home && actor ? r.data?.filter(course => course.followed) : r.data;
   const visible = courses?.slice().sort((a, b) => programOrder(a.slug) - programOrder(b.slug) || compareLearningCourses(a, b));
   const groups = [...new Set(visible?.map(c => programKey(c.slug)) ?? [])];
   const follow = (c: CatalogueCourse) => actor ? <ActionButton secondary label={c.followed ? t("Убрать из моих курсов", "Remove from my courses") : t("Добавить в мои курсы", "Add to my courses")} action={() => api("learning/courses/" + c.id, "POST", { selected: !c.followed })} onDone={r.refresh} /> : null;
   const currentCourse = slug ? r.data?.[0] : undefined;
-  useEffect(() => {
-    const nav = chapterNav.current;
-    const current = nav?.querySelector("[aria-current=page]");
-    if (!nav?.clientHeight || !current) return;
-    const area = nav.getBoundingClientRect();
-    const link = current.getBoundingClientRect();
-    if (link.top < area.top || link.bottom > area.bottom) {
-      nav.scrollTop += link.top - area.top - (area.height - link.height) / 2;
-    }
-  }, [chapter, currentCourse]);
   const level = currentCourse && courseDirection(currentCourse.slug);
   const directSample = !initial?.chapterTitle && !chapter && !currentCourse?.locked && (level === "igcse" || level === "additional")
     ? currentCourse?.chapters.flatMap(ch => ch.topics).find(topic => topic.id === sampleLessonId(level)) : undefined;
-  const chapterLink = (c: CatalogueCourse, ch: CatalogueCourse["chapters"][number], selectedId?: string) => <Link key={ch.id} href={prefix+(ch.path??("/courses/"+c.slug+"?chapter="+ch.id))} aria-current={selectedId === ch.id ? "page" : undefined} onClick={e => {
-    if (ch.path || initial?.chapterTitle || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (selectedId !== ch.id) history.pushState(null, "", e.currentTarget.href);
-    const disclosure = e.currentTarget.closest("details"); if (disclosure) { disclosure.open = false; disclosure.querySelector("summary")?.focus({ preventScroll: true }); }
-  }}><span>{ch.title}</span><small>{lessonCountLabel(ch.topics.length, lang)}</small></Link>;
   const stageSevenChapter = stageSeven && requestedChapter ? stageSeven.chapters.find(item => item.id === stageSeven.chapterId) : undefined;
   const title = stageSeven
     ? stageSevenChapter
@@ -197,33 +185,17 @@ export function CourseCatalogScreen({ slug, home = false, initial, reader }: {
       {follow(c)}{actor && c.progress && <p className="course-personal-progress">{t("Решено", "Solved")}: {c.progress.solved} / {c.count} · {c.progress.selfSolved} {t("по самооценке", "self-assessed")}</p>}
       {c.locked && <p className="muted">{t("Для курса нужен доступ.", "This course requires access.")}</p>}
     </section>)}</div></section>) : visible.map(c => {
-      const selected = c.chapters.find(ch => ch.id === chapter) ?? c.chapters[0], selectedIndex = c.chapters.findIndex(ch => ch.id === selected?.id);
+      const selected = requestedChapter && c.chapters.find(ch => ch.id === requestedChapter);
       return <div key={c.id}>{lang === "ru" && c.description && <p className="muted course-description">{c.description}</p>}
-        {c.slug === "maths4u-9231-statistics" && !c.locked && initial?.statisticsPreparation && <FurtherStatisticsPreparation units={initial.statisticsPreparation} />}
+        {c.locked ? <p className="catalog-guest-note">{t("Для этого курса нужен доступ.", "This course requires access.")}</p>
+          : <CourseLessons course={c} chapterId={selected ? selected.id : undefined} prefix={prefix} />}
         {c.slug === "olymp-number-theory2" && !c.locked && <section className="card" aria-labelledby="book2-published-scope">
           <h2 id="book2-published-scope">{t("Модуль «Задачи на НОД»", "Advanced GCD module")}</h2>
           <p>{t("Сейчас опубликованы одна глава, один урок и 20 письменных задач. Перед началом повторите признаки делимости, сравнения, алгоритм Евклида и тождество Безу.", "The published module contains one chapter, one lesson and 20 written problems. Revise divisibility, congruences, the Euclidean algorithm and Bézout’s identity before starting.")}</p>
           <p>{t("Дальнейшие темы курса: делимость степеней, линейные диофантовы уравнения и китайская теорема об остатках.", "Planned topics include divisibility of powers, linear Diophantine equations and the Chinese remainder theorem.")}</p>
         </section>}
-        {c.locked ? <p className="catalog-guest-note">{t("Для этого курса нужен доступ.", "This course requires access.")}</p>
-          : stageSeven ? <StageSevenLessons reader={stageSeven} chapterOnly={!!stageSevenChapter} prefix={prefix} />
-          : <div className={readerChapterId ? undefined : "course-study-layout"}>
-        {!readerChapterId && <>
-          <section className="card course-chapters"><h2>{t("Главы", "Chapters")} ({c.chapters.length})</h2>
-            <nav ref={chapterNav} className="chapter-navigation" aria-label={t("Главы курса", "Course chapters")}>{c.chapters.map(ch => chapterLink(c, ch, selected?.id))}</nav>
-          </section>
-          <details className="chapter-mobile"><summary>{t("Глава", "Chapter")} · {selected?.title} ({selectedIndex + 1} {t("из", "of")} {c.chapters.length})<span aria-hidden="true">▾</span></summary><nav aria-label={t("Выбрать главу", "Choose a chapter")}>{c.chapters.map(ch => chapterLink(c, ch, selected?.id))}</nav></details>
-        </>}
-        <section className="card chapter-topics"><h2>{initial?.chapterSummary ? t("Уроки этой главы", "Lessons in this chapter") : selected?.title}</h2>
-          {!selected?.topics.length && <Empty />}{selected?.topics.map(topic => {
-            const href = prefix + "/courses/" + c.slug + "/topics/" + topic.id;
-            return <article className="item topic-entry" key={topic.id}><h3><Link href={href}>{topic.title} →</Link></h3>{initial?.lessonObjectives?.[topic.id] && <p>{initial.lessonObjectives[topic.id]}</p>}<div className="topic-shortcuts"><Link href={href}>{t("Конспект и примеры", "Notes & examples")}</Link>
-              {topic.questionCounts.MC > 0 && <Link href={href + "?mode=MC"}>{t("Выбор ответа", "Multiple choice")} · {topic.questionCounts.MC}</Link>}
-              {topic.questionCounts.SHORT > 0 && <Link href={href + "?mode=SHORT"}>{t("Короткий ответ", "Short answer")} · {topic.questionCounts.SHORT}</Link>}
-              {topic.questionCounts.WRITTEN > 0 && <Link href={href + "?mode=WRITTEN"}>{selected.writtenLabel === "exam-style" ? t("Авторские задачи", "Exam-style") : selected.writtenLabel === "exam" ? t("Экзаменационные задачи", "Exam questions") : t("Письменные задачи", "Written problems")} · {topic.questionCounts.WRITTEN}</Link>}
-            </div></article>;
-          })}
-        </section></div>}</div>;
+        {c.slug === "maths4u-9231-statistics" && !c.locked && initial?.statisticsPreparation && <FurtherStatisticsPreparation units={initial.statisticsPreparation} />}
+      </div>;
     })}</>;
 }
 
@@ -234,7 +206,10 @@ export function TopicScreen({ id, initial, inCourseReader = false }: { id: strin
   const { teacher: manage } = useStaffTools();
   const lens = useView();
   const params = useSearchParams(), router = useRouter();
-  const mode = topicMode(params.get("mode"));
+  const startPractice = params.get("start") === "practice";
+  const counts = (initial?.topic ?? r.data)?.questionCounts;
+  const firstMode = counts && (["SHORT", "MC", "WRITTEN"] as const).find(value => counts[value] > 0);
+  const mode = topicMode(params.get("mode") ?? (startPractice ? firstMode : undefined));
   useEffect(()=>{if(r.data?.redirectTo)window.location.replace(r.data.redirectTo);},[r.data?.redirectTo]);
   if (r.error) return <ErrorNotice error={r.error} />; if (!r.data) return <CatalogSkeleton />;
   const topic = initial?.topic ?? r.data, prefix = publicLocale === "ru" ? "/ru" : "", path = `${prefix}/courses/${topic.course.slug}/topics/${id}`;
@@ -268,7 +243,7 @@ export function TopicScreen({ id, initial, inCourseReader = false }: { id: strin
     {mode === "NOTES" ? <>{authored ? <div className="square-lesson">
       <LessonStudy readerGlossary={inCourseReader} lesson={{ topic: { lessonId: id, path }, examples: authored.examples }}
         study={authored.study} activeId={authored.study.sections[0].id} />
-    </div> : <section className="card topic-theory"><h2>{t("Материалы", "Notes")}</h2>{topic.body ? <MathContent html={topic.body} /> : <p className="muted">{t("В источнике нет теории для этой темы.", "The source provides no notes for this topic.")}</p>}
+    </div> : <section className="card topic-theory" id="notes"><h2>{t("Материалы", "Notes")}</h2>{topic.body ? <MathContent html={topic.body} /> : <p className="muted">{t("В источнике нет теории для этой темы.", "The source provides no notes for this topic.")}</p>}
       <h2>{t("Разобранные примеры", "Worked examples")}</h2>{topic.examples ? <MathContent html={topic.examples} /> : <p className="muted">{t("Разобранные примеры не предоставлены.", "No worked examples were provided.")}</p>}
     </section>}{actor && !manage && lens?.role !== "TEACHER" && <TopicStudyPanel lessonId={id} />}
       <section className="card topic-start" id="practice"><h2>{t("Перейти к практике", "Practise this topic")}</h2><div className="topic-shortcuts">{tabs.filter(tab => tab.count !== null && tab.count > 0).map(tab => <Button className="secondary" key={tab.id} onClick={() => choose(tab.id)}>{tab.title} · {tab.count} →</Button>)}</div>

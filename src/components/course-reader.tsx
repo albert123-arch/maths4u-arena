@@ -56,7 +56,7 @@ export function CourseReader({ reader, children, lessonToolbar }: { reader: Cour
   const readingContent = useRef<HTMLDivElement>(null);
   const pathname = usePathname(), params = useSearchParams();
   const stageSeven = reader.slug === stageSevenSlug;
-  const directory = stageSeven && !reader.lessonId && pathname.replace(/^\/ru\//, "/") === reader.href && !params.has("chapter");
+  const directory = !reader.lessonId && pathname.replace(/^\/ru\//, "/") === reader.href && !params.has("chapter");
   const integrated = lessonToolbar && !!reader.lessonId;
   const display = useReaderDisplay(!!reader.lessonId || (stageSeven && !directory), readingContent, integrated || stageSeven ? "course" : undefined);
   const chapter = reader.chapters.find(item => item.id === reader.chapterId)!;

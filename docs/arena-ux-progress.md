@@ -593,3 +593,13 @@ Board hides the site header and sidebar, enlarges the lesson and reserves space 
 ## 2026-12-12 • Board across Arena courses
 
 Published course lessons now use Board and the same display controls, including lessons with a course sidebar, lessons with their own contents and legacy topic practice pages. Sidebar settings are saved in the browser. Course lesson sections, answer checking and classroom permissions continue to use their existing routes and components.
+
+## 2026-12-12 • Course directories and visual statements
+
+Every published course uses the Stage 7 approach to its contents. Learners can expand chapters and search across the course by title or by a number such as 3.1. Numbers follow the current course order, with Stage 7 retaining its existing identifiers and fixed numbers. Practice links enter at the first question, and a separate resume control preserves access to saved structured practice. The legacy bank selects the first available answer type in the order short answer, multiple choice and written.
+
+The 0862 maps and transformations queue now has diagrams across its six lessons, including the existing Rotation pilot. The new editions add 244 statement diagrams to the other five lessons and 44 more to Stage 7 Symmetry. They retain the existing prompts, IDs, marks and answer checking. The new investigations cover reflection, the order of two transformations, and testing an axis of symmetry. SVGs use the existing package asset permission checks. An isolated import preserved ten learner and assignment tables and all four editions passed the repeat dry-run.
+
+Browser checks opened a lesson from all 14 public course directories by title and exact number at 375 px. They confirmed a fresh first question and the separate resume route, the student and View as student controls, and diagram loading in six lessons at 375 and 1280 px. The symmetry lab was tested with both shapes. Ten native tests covered figure integrity, immutable answer keys, Rotation and question access.
+
+The remaining editorial work is the rest of the geometry queue, data and models, abstraction, Checkpoint and the separate senior-course queue. The visual plan also calls for classroom observation on the revised questions. These changes are local.

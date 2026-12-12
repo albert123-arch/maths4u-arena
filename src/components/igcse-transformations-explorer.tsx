@@ -2,10 +2,10 @@
 
 import { useId, useState, type ComponentProps } from "react";
 import katex from "katex";
-import { addVector, demoTriangle, exampleOperations, scaleVector, transformationLab, transformationStages,
+import { addVector, demoTriangle, exampleOperations, scaleVector, symmetryReflection, transformationLab, transformationStages,
   visibleTransformationControls, type TransformationsModel, type TransformationValues } from "@/lib/igcse-transformations-model";
 import type { GridPoint } from "@/lib/transformation-drawing";
-import { Input, Select } from "./controls";
+import { Button, Input, Select } from "./controls";
 import { DiagramZoom } from "./diagram-zoom";
 import { gridColours, TransformationGrid } from "./transformation-grid";
 import styles from "./number-types-explorer.module.css";
@@ -78,21 +78,36 @@ function scene(model:TransformationsModel,v:TransformationValues):Scene {
 export default function IgcseTransformationsExplorer({model,title}:{model:TransformationsModel;title:string}) {
   const heading=useId(), lab=transformationLab(model);
   const [values,setValues]=useState(()=>Object.fromEntries(lab.controls.map(control=>[control.key,control.initial])));
-  const data=scene(model,values);
+  const [reveal,setReveal]=useState(false);
+  const symmetry = model === "symmetry-overlap" ? symmetryReflection(values.shape === 1, values.axis) : null;
+  const data: Scene = symmetry ? {
+    extent: 5, references: [{kind:"mirror", line:symmetry.mirror}],
+    polygons: [{points:symmetry.outline,colour:original,label:"Original outline"},
+      ...(reveal ? [{points:symmetry.image,colour,label:"Reflected outline"}] : [])],
+    formula:"",
+    legend: !reveal ? "Will the two outlines match exactly?" : symmetry.matches
+      ? "The reflected outline coincides with the original. This is a line of symmetry."
+      : "Part of the reflected outline lies outside the original. This is not a line of symmetry.",
+  } : scene(model,values);
+  function update(key: string, value: number) {
+    setReveal(false);
+    setValues(previous=>({...previous,[key]:value}));
+  }
   return <section aria-labelledby={heading} className={"card "+styles.explorer} data-transformations-lab={model}>
     <h3 id={heading}>{title}</h3><p>{lab.description}</p>
     <div className={styles.controls}>
       {visibleTransformationControls(model,values).map(control=><label key={control.key}>
         <span>{control.label} {"min" in control&&<output>{values[control.key]}</output>}</span>
         {"options" in control
-          ? <Select value={values[control.key]} onChange={event=>setValues(previous=>({...previous,[control.key]:Number(event.target.value)}))}>
+          ? <Select value={values[control.key]} onChange={event=>update(control.key,Number(event.target.value))}>
               {control.options.map(([key,label])=><option key={key} value={key}>{label}</option>)}</Select>
           : <Input type="range" min={control.min} max={control.max} step={control.step} value={values[control.key]} aria-label={control.label}
-              onChange={event=>setValues(previous=>({...previous,[control.key]:Number(event.target.value)}))} />}
+              onChange={event=>update(control.key,Number(event.target.value))} />}
       </label>)}
     </div>
     <div style={{maxWidth:440}}><DiagramZoom><TransformationGrid {...data} snap={1} /></DiagramZoom></div>
-    <p>{data.legend}</p>
-    <div aria-live="polite" data-transformations-formula dangerouslySetInnerHTML={{__html:katex.renderToString(data.formula)}} />
+    {symmetry && <Button type="button" onClick={()=>setReveal(value=>!value)} aria-pressed={reveal}>{reveal ? "Hide reflection" : "Test this line"}</Button>}
+    <p aria-live={symmetry ? "polite" : undefined}>{data.legend}</p>
+    {data.formula && <div aria-live="polite" data-transformations-formula dangerouslySetInnerHTML={{__html:katex.renderToString(data.formula)}} />}
   </section>;
 }

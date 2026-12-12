@@ -25,7 +25,7 @@ import { courseLabel, courseLevels, discoverySample, levelHref, learningDirectio
 import { quadraticTopics } from "./square-model";
 import { publicLearningTopic } from "./public-learning-topic";
 import { publicCourseReader } from "./public-course-reader";
-import { mechanicsReaderSlug, usesSharedCourseReader } from "./learning-rollout";
+import { usesSharedCourseReader } from "./learning-rollout";
 import { squarePublicLesson, questionsForTopic } from "./square-content";
 import { AppError } from "./errors";
 import { assertLessonVisible } from "./content-access";
@@ -199,7 +199,6 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
       chapterId: chapterPage?.chapterId ?? search.chapter,
       lessonId: parts[2] === "topics" ? parts[3] : undefined,
     }) : undefined;
-  if (reader?.slug === mechanicsReaderSlug && (parts.length === 2 || chapterPage)) return <>{schema}<Platform reader={reader} languagePair={pair} /></>;
   const topic = previousRequested?previous:(packaged?.path===path?packaged:previous), oldPractice = !!search.reviewTask || ["MC", "SHORT", "WRITTEN", "NOTES"].includes(search.mode);
   if (topic && search.view !== "legacy" && !oldPractice) {
     await assertLessonVisible(null, topic.lessonId);
@@ -285,7 +284,9 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
       }
       if (search.view !== "legacy") initial.authoredStudy = studyLayout(parts[3]);
     }
-    initial.mode = ["MC", "SHORT", "WRITTEN"].includes(search.mode) ? search.mode as "MC" | "SHORT" | "WRITTEN" : "NOTES";
+    const practiceMode = (["SHORT", "MC", "WRITTEN"] as const).find(mode => initial.topic!.questionCounts[mode] > 0);
+    initial.mode = ["MC", "SHORT", "WRITTEN"].includes(search.mode) ? search.mode as "MC" | "SHORT" | "WRITTEN"
+      : search.start === "practice" && practiceMode ? practiceMode : "NOTES";
     if (initial.mode !== "NOTES") initial.catalog = await publicQuestions(locale, { ...search, topic: parts[3], mode: initial.mode });
   } else if (parts[0] === "courses") {
     initial.courses = await publicCourses(locale, parts[1]);

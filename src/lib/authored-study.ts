@@ -739,10 +739,74 @@ type FurtherLabStudy = { version: string; anchor: string; lessonIds: string[]; p
 const furtherLabByLesson = new Map(Object.values(furtherLabStudy as unknown as Record<string, FurtherLabStudy>)
   .flatMap(chapter => chapter.lessonIds.map(id => [id,chapter] as const)));
 
+const coordinateInvestigations: Record<string, { after: string; section: AuthoredLesson["sections"][number] }> = {
+  "lower-0862-s7-polygons-symmetry": {
+    after: "mirror",
+    section: {
+      id: "symmetry-investigation", title: "Which lines make the outlines match?", label: "Investigate", minutes: 5, level: "core",
+      intro: "<p>Test the vertical, horizontal and diagonal lines on the rectangle. Make a prediction before each test. Switch to the square and find which results change.</p>",
+      blocks: [
+        { kind: "igcseTransformationsLab", model: "symmetry-overlap", id: "symmetry-compare-outlines", title: "Compare a rectangle and a square" },
+        {
+          kind: "check", id: "square-frame-axes", title: "Apply it to a square frame",
+          prompt: "<p>A square picture frame has four identical sides and no markings. How many lines of symmetry does the frame have?</p>",
+          field: { key: "count", label: "Number of lines of symmetry", type: "number", expected: "4" },
+          hint: "<p>Consider lines through the midpoints of opposite sides and lines joining opposite corners.</p>",
+          solution: "<p>Two lines join opposite side midpoints and two diagonals join opposite corners. The frame has four lines of symmetry.</p>",
+        },
+      ],
+      practiceLinks: [{ title: "Practise with new figures", href: "?start=practice#practice" }],
+    },
+  },
+  "lower-0862-s8-translations-reflections": {
+    after: "reflect",
+    section: {
+      id: "mirror-investigation", title: "Find the mirror from a point and its image", label: "Investigate", minutes: 5, level: "core",
+      intro: "<p>Predict what happens to the first vertex and its image when the vertical mirror moves one square right. Move the mirror once and compare the two distances to it.</p>",
+      blocks: [
+        { kind: "igcseTransformationsLab", model: "reflections", id: "find-mirror-model", title: "Move the mirror" },
+        {
+          kind: "check", id: "mirror-between-new-points", title: "Find a new mirror",
+          prompt: "<p>Point A at (6, −2) is reflected to A′ at (2, −2). The mirror is a vertical line. What number goes in x = □?</p>",
+          field: { key: "axis", label: "Number in the equation of the mirror", type: "number", expected: "4" },
+          hint: "<p>Draw a horizontal segment from A to A′. Where is its midpoint?</p>",
+          solution: "<p>The halfway x-coordinate is (6 + 2) ÷ 2 = 4. The mirror is the line x = 4.</p>",
+        },
+      ],
+      practiceLinks: [{ title: "Try practice on a new grid", href: "?start=practice#practice" }],
+    },
+  },
+  "lower-0862-s9-rigid-moves": {
+    after: "reflect-translate",
+    section: {
+      id: "order-investigation", title: "Does the order change the final image?", label: "Investigate", minutes: 5, level: "core",
+      intro: "<p>Set a horizontal movement of 3. Predict where the first vertex ends if you translate before reflecting. Reverse the order and compare the intermediate and final images. Then try with a horizontal movement of zero.</p>",
+      blocks: [
+        { kind: "igcseTransformationsLab", model: "combined-transformations", id: "compare-transformation-orders", title: "Reverse the two steps" },
+        {
+          kind: "check", id: "order-new-point", title: "Explain with a new point",
+          prompt: "<p>Start at A (2, 1). Move 4 units right and 3 units down, then reflect in the y-axis. What is the final x-coordinate?</p>",
+          field: { key: "finalX", label: "Final x-coordinate", type: "number", expected: "-6" },
+          hint: "<p>Do the translation first. Reflection in the y-axis negates the new x-coordinate.</p>",
+          solution: "<p>The translation takes A to (6, −2). The reflection gives (−6, −2). In the opposite order the final point would be (2, −2).</p>",
+        },
+      ],
+      practiceLinks: [{ title: "Try practice on a new grid", href: "?start=practice#practice" }],
+    },
+  },
+};
+
 function lessonById(id: string, version?: string) {
-  const raw = rawLessonById(id, version);
+  const coordinateVersion = id.startsWith("lower-0862-s7-") && version === "1.2.1" ? "1.2.0"
+    : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
+  const raw = rawLessonById(id, coordinateVersion);
   if (!raw) return undefined;
-  if (id === "lower-0862-s7-transformations" && version === "1.2.0") {
+  const investigation = coordinateInvestigations[id];
+  if (investigation && version === "1.1.1") {
+    return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
+      section.id === investigation.after ? [section, investigation.section] : [section]) };
+  }
+  if (id === "lower-0862-s7-transformations" && (version === "1.2.0" || version === "1.2.1")) {
     const workshop: AuthoredLesson["sections"][number] = {
       id:"rotation-workshop", title:"Predict a turn and test it", label:"Investigate", minutes:5, level:"core", intro:"",
       blocks:[

@@ -86,7 +86,7 @@ const rotationGrids: Record<string, Omit<NonNullable<SquareQuestion["rotationGri
 }> = stage7Rotation.diagrams;
 const rotationOrder = new Map(stage7Rotation.starters.map((id,index) => [id,index]));
 const hasRotationVisuals = (topic: QuadraticTopic) => topic.lessonId === "lower-0862-s7-transformations"
-  && (topic.version === "1.1.1" || topic.version === stage7Rotation.version);
+  && (topic.version === "1.1.1" || topic.version === stage7Rotation.version || topic.version === "1.2.1");
 type PracticeFigures = {
   prompt?: string;
   solution?: string;
