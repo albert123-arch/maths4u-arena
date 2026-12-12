@@ -685,3 +685,11 @@ All 18 worked examples now have a figure with the question. Two function example
 The isolated import revised 152 existing tasks with zero creations or retirements. It was already applied on a repeat plan, and the ten learner and assignment tables kept identical snapshots. Eight native tests covered the new figures, existing marks and lesson tools, and earlier data and graph editions. Fifteen representative figures were reviewed visually. Five Edge scenarios covered Notes and Practice at 375 and 1280 px, the tile investigation, the journey construction task and the completed line reveal.
 
 TypeScript and the Git whitespace check passed. This work is local and awaits classroom observation. The remaining Stage 8 work in this queue covers number models and probability.
+
+## 2026-12-12 • 0862 Stage 8 number models and probability
+
+All 348 existing variants and all 55 worked examples now have a labelled SVG across the seven lessons on place value, signed arithmetic, factors and multiples, fractions, decimals and percentage change, ratio, and probability. The drawings include number lines, groups of factors, fraction bars on a common scale, successive price changes, equal parts, fair spinners and empty ordered-outcome grids. Existing worked steps, assessment criteria, routes and lesson tools remain available.
+
+Three isolated imports updated 140, 156 and 52 tasks with zero creations or retirements. The repeated plans returned already applied and ten learner and assignment tables kept identical snapshots. Eighteen representative images were reviewed visually. Nine native tests passed across the Stage 8 models, graphs and data editions. Two broader Stage 7 ratio tests also fail on the preceding commit.
+
+Edge verified Practice and worked figures across the seven lessons at 375 and 1280 px, and the empty outcome grid in a written spinner task. TypeScript and the Git whitespace check passed. The revised lessons are available locally and await classroom observation.

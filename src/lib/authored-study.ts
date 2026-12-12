@@ -163,6 +163,7 @@ import stage7Thinking from "../../content/original/0862/stage-7-thinking-study.j
 import stage8Study from "../../content/original/0862/stage-8-study.json";
 import stage8WorkedData from "../../content/original/0862/stage8-worked-data.json";
 import stage8WorkedGraphs from "../../content/original/0862/stage8-worked-graphs.json";
+import stage8WorkedModels from "../../content/original/0862/stage8-worked-models.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
 import stage8RatioMass from "../../content/original/0862/stage-8-ratio-mass-study.json";
 import stage8RatioMassBank from "../../content/original/0862/stage-8-ratio-mass-bank.json";
@@ -930,6 +931,8 @@ const workedExampleFigures: Record<string, Record<string, (string | null)[]>> = 
   "1.2.1": stage8WorkedGraphs.examples,
 };
 
+const workedModelEditions: Record<string, { version: string; previousVersion: string; examples: (string | null)[] }> = stage8WorkedModels;
+
 const stage8TileInvestigation: AuthoredLesson["sections"][number] = {
   id: "find-the-tile-position", title: "Find the position from the tile count", label: "Investigate",
   minutes: 5, level: "core", requirementStatus: "optional",
@@ -952,9 +955,11 @@ function lessonById(id: string, version?: string) {
   if (id === "lower-0862-s7-ratio-proportion" && version === "1.3.1") version = stage7RatioOrdersBank.version;
   const coordinateVersion = id.startsWith("lower-0862-s7-") && version === "1.2.1" ? "1.2.0"
     : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
-  const lesson = rawLessonById(id, coordinateVersion);
+  const modelEdition = workedModelEditions[id];
+  const modelRevision = modelEdition && modelEdition.version === version ? modelEdition : undefined;
+  const lesson = rawLessonById(id, modelRevision?.previousVersion ?? coordinateVersion);
   if (!lesson) return undefined;
-  const diagramQuestions = version ? workedExampleFigures[version]?.[id] : undefined;
+  const diagramQuestions = modelRevision?.examples ?? (version ? workedExampleFigures[version]?.[id] : undefined);
   const completedLines: Record<number, string> | undefined =
     id === "lower-0862-s8-linear-functions" && version === "1.2.1" ? stage8WorkedGraphs.completed : undefined;
   const raw = diagramQuestions ? {
@@ -1030,7 +1035,7 @@ function lessonById(id: string, version?: string) {
       ? { ...section, studyLinks: [...(section.studyLinks ?? []), { title: lab.section.title, href: lab.path }] }
       : section) };
   }
-  version = studyPilotVersion(id, version);
+  version = studyPilotVersion(id, modelRevision?.previousVersion ?? version);
   const trail = ratioStudyTrail[id];
   if (!trail || (version !== trail.version
     && !(trail.version === stage7RatioPilotBank.version && version === stage7RatioOrdersBank.version))) return raw;
