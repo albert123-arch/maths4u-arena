@@ -263,6 +263,7 @@ import stage8GraphEdition from "../../content/original/0862/stage8-graph-edition
 import stage8ModelEditions from "../../content/original/0862/stage8-model-editions.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
 import stage9SpiralEditions from "../../content/original/0862/stage-9-spiral-editions.json";
+import { pureApplications } from "./further-applications";
 import { clarifyFurtherQuestion, furtherClarityCounts } from "./further-clarity";
 import furtherLabEditions from "../../content/original/9231-labs/editions.json";
 import stage7Algebra from "../../content/original/0862/stage-7-algebra-v1.json";
@@ -665,6 +666,15 @@ for (const [key, count] of Object.entries(furtherClarityCounts)) {
   bankRevisions.set(key, revision);
   revisionHistory.push(revision);
 }
+for (const [key, questions] of Object.entries(pureApplications)) {
+  const previous = bankRevisions.get(key)?.current;
+  if (previous?.version !== "1.2.1") throw Error("Unexpected application base " + key);
+  const revision = reviseLearningChapter(previous, {
+    version:"1.2.2", lessons:previous.lessons, questions, retiredQuestions:[], preserveAllQuestions:true,
+  });
+  bankRevisions.set(key,revision);
+  revisionHistory.push(revision);
+}
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;
@@ -877,8 +887,8 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
     const l = p?.lessons.find(l => l.id === key);
     if (!p || !l || version && p.version !== version) continue;
     const previous = revision?.current.version === p.version ? revision.previous.version : undefined;
-    const earlierDraftChanges = previous && [...stage7AnswerEditions, ...stage7Conditions.editions]
-      .some(edition => edition.key === p.key && edition.version === p.version)
+    const earlierDraftChanges = previous && (Object.hasOwn(pureApplications, p.key) && p.version === "1.2.2" || [...stage7AnswerEditions, ...stage7Conditions.editions]
+      .some(edition => edition.key === p.key && edition.version === p.version))
       ? new Set(packageTopic(key, previous)?.revisedQuestions)
       : undefined;
     // These editions preserve the tasks and answer fields. Keep the previous draft

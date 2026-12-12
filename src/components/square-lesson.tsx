@@ -1,6 +1,7 @@
 "use client";
 import { useView } from "./view-state";
 /* eslint-disable react-hooks/set-state-in-effect -- Restore versioned drafts after authentication/hydration. */
+import { purePractice } from "@/lib/further-practice";
 import { practiceAddress } from "@/lib/lesson-address";
 import Link from "next/link";
 import { Fragment, useContext, useEffect, useRef, useState } from "react";
@@ -83,9 +84,12 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const soloMissions = new Set(state.snapshot.evidence.filter(event=>event.correct && !event.helpUsed).map(event=>event.uid));
   const mixedExams = exams.filter(q => examRoute?.needs[q.family]);
   const storageKey = topic.storage + ".resume." + (actor?.id ?? "guest") + "." + topic.version;
-  const groups = collectionOrder.map(key => ({ key, questions: lesson.questions.filter(q => q.collection === key && (q.variantIndex===undefined||q.variantIndex===0||q.uid===uid)) })).filter(g => g.questions.length);
-  const ordered = groups.flatMap(g => g.questions), group = groups.find(g => g.key === current.collection)!, index = ordered.findIndex(q => q.uid === current.uid);
-  const collectionLabel = (key: string) => ({ diagnostic: t("Входная проверка", "Quick check"), short: t("Основная практика", "Core practice"), variant: t("Новые варианты", "Fresh variants"), exam: t("Экзаменационные задачи", "Exam-style"), mixed: t("Смешанная практика", "Mixed practice") })[key] ?? key;
+  const plan = purePractice(topic.lessonId, topic.version);
+  const collection = (q: SquareQuestionSummary) =>
+    plan && q.collection === "short" && !plan.core.includes(q.uid) ? "variant" : q.collection;
+  const groups = collectionOrder.map(key => ({ key, questions: lesson.questions.filter(q => collection(q) === key && (q.variantIndex===undefined||q.variantIndex===0||q.uid===uid)) })).filter(g => g.questions.length);
+  const ordered = groups.flatMap(g => g.questions), group = groups.find(g => g.key === collection(current))!, index = ordered.findIndex(q => q.uid === current.uid);
+  const collectionLabel = (key: string) => plan && key === "variant" ? "More practice" : ({ diagnostic: t("Входная проверка", "Quick check"), short: t("Основная практика", "Core practice"), variant: t("Новые варианты", "Fresh variants"), exam: t("Экзаменационные задачи", "Exam-style"), mixed: t("Смешанная практика", "Mixed practice") })[key] ?? key;
 
   useEffect(() => {
     if (!sessionReady || restored) return;
@@ -236,7 +240,9 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const lastPreparedS1Variant=topic.packageKey?.startsWith("9709-s1-")&&current.variantIndex===3;
   const checked = group.questions.filter(q => state.snapshot.seen[q.uid]).length;
   const nextExam = examRoute ? readyExams[0] : lesson.questions.find(q => q.collection === "mixed" || q.collection === "exam");
-  const next = primary.find(q => !state.snapshot.states[q.family]?.correct) ?? nextExam ?? (examRoute?.starters.length ? undefined : primary[0]);
+  const written = plan && lesson.questions.find(q => q.uid === plan.written);
+  const coreEnd = written && current.uid === plan?.core.at(-1);
+  const next = (plan ? group.questions : primary).find(q => !state.snapshot.states[q.family]?.correct) ?? nextExam ?? (examRoute?.starters.length ? undefined : primary[0]);
   const markRead = actor && !teacher && <Button disabled={!!lens || !state.ready || !!state.snapshot.notesRead} onClick={() => void state.markRead()}>{state.snapshot.notesRead ? t("✓ Конспект прочитан", "✓ Notes marked as read") : t("Отметить прочитанным", "Mark notes as read")}</Button>;
   const sectionLinks = [t("Конспект", "Notes"), t("Примеры", "Examples"), t("Практика", "Practice"), lang === "ru" ? "Задачи" : <><span className="square-tab-full">Exam-style</span><span className="square-tab-short">Exam</span></>, t("Повторение", "Review")].map((label, i) =>
     <a key={sectionIds[i]} href={"#" + sectionIds[i]} aria-current={active === sectionIds[i] ? "location" : undefined}>{label}</a>);
@@ -355,12 +361,13 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
         <a href={practiceAddress(topic.path)}>Start practice in this lesson</a>
       </div> : pilot && !isExamQuestion(current) ? <SquareSetViewer lesson={lesson} sessionReady={sessionReady} reportReady={restored && sessionReady}
         enabled={restored && sessionReady && state.ready && !state.error && lens?.mode !== "USER"}
-        section="practice" current={current} questions={ordered.filter(q => !isExamQuestion(q))} cache={questionCache} resume={!lens ? resume : undefined}
+        section="practice" current={current} questions={ordered.filter(q => !isExamQuestion(q)
+          && (!plan || (collection(q) === "short") === (collection(current) === "short")))} cache={questionCache} resume={!lens ? resume : undefined}
         choose={id => { const question = ordered.find(q => q.uid === id); if (question && id !== uid) choose(question, false); }}
         progress={state.snapshot} account={account} prerequisites={() => null}
         onResult={(question, event, result) => state.record(event, question.family, result)} /> : <>
       <div className="practice-card-line">
-        <div><span className="square-collection">{collectionLabel(current.collection)}</span><p className="square-question-position" aria-live="polite">{t("Вопрос", "Question")} {group.questions.findIndex(q => q.uid === uid) + 1} {t("из", "of")} {group.questions.length}</p></div>
+        <div><span className="square-collection">{collectionLabel(collection(current))}</span><p className="square-question-position" aria-live="polite">{t("Вопрос", "Question")} {group.questions.findIndex(q => q.uid === uid) + 1} {t("из", "of")} {group.questions.length}</p></div>
         {!lesson.draft && !lens && <CopyPracticeLink uid={current.uid} />}
       </div>
     {examVariants.length>1&&<div className="row spread"><p>Same skill, fresh numbers · {current.variantIndex===0?"Main question":"Variant "+current.variantIndex}</p>{lastPreparedS1Variant?<p>This is the last prepared variant. Review your method or choose another question.</p>:<Button onClick={()=>choose(examVariants.find(q=>q.variantIndex===((current.variantIndex??0)+1)%4)!)}>Try a fresh version of this question →</Button>}</div>}
@@ -371,7 +378,8 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
           const previous = ordered.find(question => question.uid === resume);
           if (previous) choose(previous);
         }}>{t("Продолжить с сохранённого задания", "Resume saved question")}</Button>}
-        <div className="row spread"><div className="row"><Button disabled={index === 0} onClick={() => choose(ordered[index - 1])}>{t("← Назад", "← Previous")}</Button><Button disabled={index === ordered.length - 1} onClick={() => choose(ordered[index + 1])}>{t("Далее →", "Next →")}</Button></div></div>
+        <div className="row spread"><div className="row"><Button disabled={index === 0} onClick={() => choose(ordered[index - 1])}>{t("← Назад", "← Previous")}</Button>{coreEnd ? <ButtonLink href={topic.path + "?exam=" + written.uid + "#challenge"}>Written question →</ButtonLink>
+        : <Button disabled={index === ordered.length - 1} onClick={() => choose(ordered[index + 1])}>{t("Далее →", "Next →")}</Button>}</div></div>
         {(!teacher || lens) && <><progress max={group.questions.length} value={checked} aria-label={t("Проверено в этой подборке", "Questions checked in this collection")} /><p className="square-progress-label">{checked} / {group.questions.length} {t("проверено в этой подборке", "checked in this collection")}</p></>}
         <details className="square-question-list" onToggle={event => { if (event.currentTarget.open) setQuestionListOpened(true); }}><summary>{t("Все вопросы", "Question list")}</summary>{questionListOpened && groups.filter(g => !examViewer || !isExamQuestion({ collection: g.key })).map(g => <div key={g.key}><h3>{collectionLabel(g.key)}</h3><ol>{g.questions.map((q, i) => <li key={q.uid}><Button variant="text" aria-current={q.uid === uid ? "step" : undefined} onClick={e => { const disclosure = e.currentTarget.closest("details"); if (disclosure) { disclosure.open = false; disclosure.querySelector("summary")?.focus({ preventScroll: true }); } choose(q); }}><span>{i + 1}. {questionTitle(q)}</span>{!!state.snapshot.seen[q.uid] && <span className="square-list-checked">{t("Проверено", "Checked")}</span>}</Button></li>)}</ol></div>)}</details>
       </div>
@@ -382,7 +390,11 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
         <p>{rotationMissions.filter(q=>solvedMissions.has(q.uid)).length} of {rotationMissions.length} solved · {rotationMissions.filter(q=>soloMissions.has(q.uid)).length} without a hint</p>
         <p><a href="#rotation-workshop">Explore a turn</a> · <a href={topic.path+"?exam=s7-rotation-paper-0#challenge"}>Try a turn on paper</a></p>
       </details>}
-      <div className="square-next row">{next && !(examViewer && isExamQuestion(next)) ? <Button onClick={() => choose(next)}>{t("Следующий шаг →", "Next step →")}</Button> : <ButtonLink href="#challenge">{t("Экзаменационная практика →", "Try exam-style practice →")}</ButtonLink>}{current.variantIndex===undefined && lesson.questions.some(q => q.family === current.family && q.uid !== current.uid) && <Button onClick={() => choose(lesson.questions.filter(q => q.family === current.family && q.uid !== current.uid).sort((a, b) => (state.snapshot.seen[a.uid] ?? 0) - (state.snapshot.seen[b.uid] ?? 0))[0])}>{t("Новый вариант", "Try a fresh variant")}</Button>}<a href="#examples">{t("Повторить метод", "Review the method")}</a></div>
+      <div className="square-next row">{plan ? <>
+        {pilot && collection(current) === "variant" && <Button variant="text" onClick={()=>choose(groups.find(g=>g.key==="short")!.questions[0])}>Core practice</Button>}
+        {collection(current) === "short" && groups.some(g=>g.key==="variant") && <Button variant="text" onClick={()=>choose(groups.find(g=>g.key==="variant")!.questions[0])}>More practice</Button>}
+        {written && (pilot || !coreEnd) && <ButtonLink href={topic.path + "?exam=" + written.uid + "#challenge"}>Written question</ButtonLink>}
+      </> : next && !(examViewer && isExamQuestion(next)) ? <Button onClick={() => choose(next)}>{t("Следующий шаг →", "Next step →")}</Button> : <ButtonLink href="#challenge">{t("Экзаменационная практика →", "Try exam-style practice →")}</ButtonLink>}{current.variantIndex===undefined && lesson.questions.some(q => q.family === current.family && q.uid !== current.uid) && <Button onClick={() => choose(lesson.questions.filter(q => q.family === current.family && q.uid !== current.uid).sort((a, b) => (state.snapshot.seen[a.uid] ?? 0) - (state.snapshot.seen[b.uid] ?? 0))[0])}>{t("Новый вариант", "Try a fresh variant")}</Button>}<a href="#examples">{t("Повторить метод", "Review the method")}</a></div>
       {(!teacher || lens) && <SquareSaveNotice state={state} />}
       {study?.extraPractice && <ExtraStudyPractice checks={study.extraPractice} lessonId={topic.lessonId} onCheckpoint={checkpoints.record} session={studySession} />}
       {!!study?.previousChecks?.length && <ExtraStudyPractice label="Previous checkpoints" checks={study.previousChecks} lessonId={topic.lessonId} onCheckpoint={checkpoints.record} session={studySession} />}
@@ -390,6 +402,11 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     <section id="challenge" className="card">
       <h2>{t("Примените метод · авторские экзаменационные задачи", "Apply it · original exam-style problems")}</h2>
       <p>{t("Запишите решение на бумаге и сравните его с разбором и критериями.", "Show your working on paper and compare it with the worked solution and marking guidance.")}</p>
+      {!!lesson.relatedWritten?.length && <nav aria-label="Related written problems" className="row">
+        {lesson.relatedWritten.map((link,i) => <ButtonLink key={link.href} variant="outline" href={link.href}>
+          Written problem {i+1} · {link.title}
+        </ButtonLink>)}
+      </nav>}
       {!examViewer && examRoute && <h3>Start after this lesson</h3>}
       {!examViewer && !!examRoute?.starters.length && <StudyWrittenQuestions questions={examRoute.starters} />}
       {examViewer ? <SquareExamViewer lesson={lesson} sessionReady={sessionReady} progress={state.snapshot} account={account} cache={questionCache}

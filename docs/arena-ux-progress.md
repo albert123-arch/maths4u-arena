@@ -878,3 +878,8 @@ Physical Safari and registration on an Apple device, the on-screen keyboard, the
 ## 2026-12-12 • Further Pure clarity corrections
 
 Eight immutable 1.2.1 editions correct 36 questions, including recurrence indices, reciprocal notation, differential equation constants, the requested quantities, angular conventions and four malformed Maclaurin exponents. Free oscillations and forced resonance have separate links. Six native checks passed. QA repeated eight dry runs as ALREADY_APPLIED with twelve preserved table hashes. TypeScript passed with a larger heap and focused lint passed. No production changes.
+
+## 2026-12-12 • Further Pure practice pilots
+
+- FP1 3.7 and 4.5 add five short tasks and one written task across two additive editions. FP2 5.2 selects three different existing short tasks before variants. 1,668 existing IDs retained. 80 secondary links in 58 lessons resolve to the source task with server visibility checks. The 53 remaining lessons without a direct exam record now have a linked route.
+- Nine native tests, lint and TypeScript passed. Repeated isolated import plans were ALREADY_APPLIED, twelve protected tables unchanged. Edge exercised three first sets and written links in both papers. First question fetch once exceeded the short browser timeout. Retest returned the requested UID. Not a full student or print acceptance.

@@ -23,6 +23,7 @@ import { publicDiscovery } from "./discovery";
 import { studentSearchCourses } from "./home-role-routing";
 import { courseLabel, courseLevels, discoverySample, levelHref, learningDirections, type DiscoveryData } from "./discovery-model";
 import { quadraticTopics } from "./square-model";
+import { furtherWrittenLinks } from "./further-written-links";
 import { publicLearningTopic } from "./public-learning-topic";
 import { publicCourseReader } from "./public-course-reader";
 import { usesSharedCourseReader } from "./learning-rollout";
@@ -211,8 +212,18 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
       const destination = paperPracticePath(topic,practicePaper);
       if (destination !== topic.path || practicePaper !== paper) redirect(destination + "?paper=" + practicePaper + "#practice");
     }
-    const visible = await visibleSquareMappings(null, topic);
+    const related = locale === "en" ? furtherWrittenLinks.get(topic.lessonId) ?? [] : [];
+    const [visible, written] = await Promise.all([
+      visibleSquareMappings(null, topic),
+      Promise.all(related.map(async ([id,uid]) => {
+        const target = id === topic.lessonId ? topic : await publicLearningTopic(id);
+        if (!target || !target.path.startsWith("/courses/" + englishCourse + "/topics/")) return;
+        if (!(await visibleSquareMappings(null,target,uid)).has(uid)) return;
+        return { title: target.title, href: target.path + "?exam=" + encodeURIComponent(uid) + "#challenge" };
+      })),
+    ]);
     const lesson = squarePublicLesson(topic, visible, { item: search.item, exam: search.exam, paper });
+    if (related.length) lesson.relatedWritten = written.filter(link=>link!==undefined);
     if (!lesson.questions.length) notFound();
     return <>{schema}<Platform square={lesson} squareRevision={locale === "en" && !!(topic.packageKey && lessonChapter && lesson.study)} reader={reader} languagePair={pair} /></>;
   }

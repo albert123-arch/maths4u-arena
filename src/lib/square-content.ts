@@ -20,6 +20,7 @@ import pack from "../../content/original/completing-square-20261105-v1.json";
 import { monicEquationFeedback, lineEquationFeedback, checkExact, checkRoundedDecimalPlaces, checkThreeSignificantFigures, isExpandedPolynomial, isRoundedNumberAnswer, scalarAnswerValue, AnswerVariableError, type ExactField } from "./exact-answer";
 import { displayBankFieldLabel, renderContent } from "./content";
 import { mathPattern } from "./math-markup.mjs";
+import { purePractice } from "./further-practice";
 import { type SquareLesson, type SquareQuestion, type SquareQuestionSummary, type CheckResult, squareVersion, quadraticTopic, type QuadraticTopic, restrictedPaperPractice, igcsePaperFilter } from "./square-model";
 import type { MarkingRow, SupportKind } from "./question-support-model";
 import { packageQuestions, packageTeaching, packageTopic } from "./content-package-content";
@@ -172,6 +173,11 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
   const source = questionsForTopic(topic.key, topic.version).filter(q =>
     (!visible || visible.has(q.id)) && allowed(q.paperNumbers ?? legacyPapers));
   if (hasRotationVisuals(topic)) source.sort((a,b)=>(rotationOrder.get(a.id)??Infinity)-(rotationOrder.get(b.id)??Infinity));
+  const plan = purePractice(topic.lessonId,topic.version);
+  if (plan) {
+    const order = new Map([...plan.core,plan.written].map((id,i)=>[id,i]));
+    source.sort((a,b)=>(order.get(a.id) ?? 10) - (order.get(b.id) ?? 10));
+  }
   const pilot = !!defer && usesExamQuestionViewer(topic);
   const requested = defer?.item ? source.find(q => q.id === defer.item) : undefined;
   const initial = requested ?? source.find(q => q.collection === "diagnostic") ?? source.find(q => q.collection === "short") ?? source[0];
