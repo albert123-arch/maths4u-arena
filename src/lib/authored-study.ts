@@ -796,15 +796,36 @@ const coordinateInvestigations: Record<string, { after: string; section: Authore
   },
 };
 
+const stage7AreaInvestigation: AuthoredLesson["sections"][number] = {
+  id: "split-area-investigation", title: "Two cuts, one area", label: "Investigate", minutes: 5, level: "core", requirementStatus: "optional",
+  intro: "<p>Each grid square is 1 cm². Start at the corner of the notch. Try one vertical cut and one horizontal cut, and work out the total area both ways.</p>",
+  blocks: [
+    { kind: "igcseMensurationLab", model: "split-area", id: "split-l-shape", title: "Split the L-shaped card", core: true },
+    {
+      kind: "check", id: "cut-out-rectangle-area", title: "Find the area of a new piece",
+      prompt: "<p>A piece of card starts as a 9 cm by 7 cm rectangle. A 4 cm by 3 cm rectangle is cut off at one corner. What area of card is left?</p>",
+      field: { key: "area", label: "Area left in cm²", type: "number", expected: "51" },
+      hint: "<p>Work out the area of the whole card and the area of the corner that was removed.</p>",
+      solution: "<p>The whole card measures 9 × 7 = 63 cm². The removed piece is 4 × 3 = 12 cm². The area left is 63 − 12 = 51 cm².</p>",
+    },
+  ],
+  practiceLinks: [{ title: "Try an area problem with a diagram", href: "?item=lower-0862-s7-area-P02-0#practice" }],
+};
+
 function lessonById(id: string, version?: string) {
   const coordinateVersion = id.startsWith("lower-0862-s7-") && version === "1.2.1" ? "1.2.0"
     : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
   const raw = rawLessonById(id, coordinateVersion);
   if (!raw) return undefined;
   const investigation = coordinateInvestigations[id];
-  if (investigation && version === "1.1.1") {
+  const stage7Geometry = version === "1.1.2" || version === "1.1.3";
+  if (investigation && (version === "1.1.1" || id === "lower-0862-s7-polygons-symmetry" && stage7Geometry)) {
     return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
       section.id === investigation.after ? [section, investigation.section] : [section]) };
+  }
+  if (id === "lower-0862-s7-area" && stage7Geometry) {
+    return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
+      section.id === "combined" ? [section, stage7AreaInvestigation] : [section]) };
   }
   if (id === "lower-0862-s7-transformations" && (version === "1.2.0" || version === "1.2.1")) {
     const workshop: AuthoredLesson["sections"][number] = {

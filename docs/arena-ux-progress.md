@@ -603,3 +603,11 @@ The 0862 maps and transformations queue now has diagrams across its six lessons,
 Browser checks opened a lesson from all 14 public course directories by title and exact number at 375 px. They confirmed a fresh first question and the separate resume route, the student and View as student controls, and diagram loading in six lessons at 375 and 1280 px. The symmetry lab was tested with both shapes. Ten native tests covered figure integrity, immutable answer keys, Rotation and question access.
 
 The remaining editorial work is the rest of the geometry queue, data and models, abstraction, Checkpoint and the separate senior-course queue. The visual plan also calls for classroom observation on the revised questions. These changes are local.
+
+## 2026-12-12 • 0862 Stage 7 geometry and measurement
+
+Five lessons now have 208 additional statement figures. The edition covers congruent triangles, circles and parallel edges, bases and perpendicular heights, prisms and cuboids, and four angle layouts. Sixteen unit-conversion questions already give the relevant quantities directly. Their statements stay text-based. The area investigation lets pupils try two cuts on the same grid, reveal each calculation, and solve an independent question using different dimensions.
+
+The isolated package import added figures to 208 existing tasks in 1.1.2. Edition 1.1.3 corrected the visible joint on ten stepped-cuboid figures. Both editions passed repeat dry runs, and ten learner and assignment tables kept identical snapshots. The six native tests passed. Four Edge checks covered the five lessons at 375 and 1280 px and exercised both the area and the existing symmetry investigations. Fifteen representative figures were also reviewed visually.
+
+Stage 8 geometry is next in the map. Classroom observation and publication are pending.

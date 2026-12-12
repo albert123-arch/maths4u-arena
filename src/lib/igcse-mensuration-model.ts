@@ -85,6 +85,36 @@ export const mensurationModels = {
       };
     },
   },
+  "split-area": {
+    controls: [choose("cut", "Cut direction", ["No cut", "Vertical", "Horizontal"], 0)],
+    ask: "Choose a cut. Count the squares in each rectangle, then add the two areas. Try the other cut. Does the total change?",
+    explain: "Each cut covers the same squares. The two rectangles can have different areas, but their total stays the same.",
+    figure: "An L-shaped piece of card with an 8-square-wide base, 6-square height and a 3-by-2-square corner removed",
+    evaluate({ cut }) {
+      const left = 90, top = 31, cell = 30, width = 8, height = 6;
+      const notchWidth = 3, notchHeight = 2, insideX = width - notchWidth;
+      const x = (column: number) => left + column * cell;
+      const y = (row: number) => top + row * cell;
+      const shapes = [polygon([x(0), y(0)], [x(insideX), y(0)], [x(insideX), y(notchHeight)],
+        [x(width), y(notchHeight)], [x(width), y(height)], [x(0), y(height)])];
+      for (let column = 1; column < width; column++) {
+        if (column === insideX && cut === 1) continue;
+        shapes.push(line(x(column), y(column < insideX ? 0 : notchHeight), x(column), y(height)));
+      }
+      for (let row = 1; row < height; row++) {
+        if (row === notchHeight && cut === 2) continue;
+        shapes.push(line(x(0), y(row), x(row <= notchHeight ? insideX : width), y(row)));
+      }
+      if (cut === 1) shapes.push(line(x(insideX), y(notchHeight), x(insideX), y(height), true));
+      if (cut === 2) shapes.push(line(x(0), y(notchHeight), x(insideX), y(notchHeight), true));
+      const results = cut === 1
+        ? [value("Left rectangle", insideX * height, "cm²"), value("Right rectangle", notchWidth * (height - notchHeight), "cm²")]
+        : cut === 2
+          ? [value("Upper rectangle", insideX * notchHeight, "cm²"), value("Lower rectangle", width * (height - notchHeight), "cm²")]
+          : [];
+      return { shapes, results: [...results, value("Total area", width * height - notchWidth * notchHeight, "cm²")] };
+    },
+  },
   cuboid: {
     controls: [length("l", "Length", 2, 10, 5), length("w", "Width", 2, 8, 4), length("h", "Height", 1, 8, 3)],
     ask: "How many cubes are in the bottom layer? Predict how many more are needed for the next layer.",

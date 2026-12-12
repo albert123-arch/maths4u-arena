@@ -250,6 +250,7 @@ import stage7NumberClarity from "../../content/original/0862/stage-7-number-clar
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
 import stage7Rotation from "../../content/original/0862/stage-7-rotation-visuals.json";
 import coordinateVisualEditions from "../../content/original/0862/coordinate-visual-editions.json";
+import stage7GeometryEditions from "../../content/original/0862/stage7-geometry-editions.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
 import stage9SpiralEditions from "../../content/original/0862/stage-9-spiral-editions.json";
 import furtherLabEditions from "../../content/original/9231-labs/editions.json";
@@ -759,10 +760,11 @@ const stage7RotationEdition = reviseLearningChapter(stage7RotationRevision.curre
 revisionHistory.push(stage7RotationRevision,stage7RotationEdition);
 bankRevisions.set(previousStage7Transforms.key,stage7RotationEdition);
 
-for (const edition of coordinateVisualEditions) {
+const visualStatementEditions = [...coordinateVisualEditions, ...stage7GeometryEditions];
+for (const edition of visualStatementEditions) {
   const previous = bankRevisions.get(edition.key)?.current;
   if (!previous || previous.version !== edition.previousVersion) {
-    throw new Error("Unexpected base for the coordinate diagrams in " + edition.key);
+    throw new Error("Unexpected base for the statement diagrams in " + edition.key);
   }
   const prompts = new Map(Object.entries(edition.prompts));
   const questions = previous.questions.flatMap(question => {
@@ -770,8 +772,9 @@ for (const edition of coordinateVisualEditions) {
     return prompt_html ? [{ ...question, prompt_html }] : [];
   });
   if (questions.length !== prompts.size) throw new Error("Unknown question in " + edition.key);
+  const previousAssets = (previous.assets ?? []).filter(asset => asset.role !== "STATEMENT" || !prompts.has(asset.question_uid));
   const revision = reviseQuestionBank(previous, {
-    version: edition.version, questions, assets: [...(previous.assets ?? []), ...edition.assets],
+    version: edition.version, questions, assets: [...previousAssets, ...edition.assets],
   });
   revisionHistory.push(revision);
   bankRevisions.set(edition.key, revision);
@@ -792,10 +795,13 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
     const l = p?.lessons.find(l => l.id === key);
     if (!p || !l || version && p.version !== version) continue;
     const previous = revision?.current.version === p.version ? revision.previous.version : undefined;
-    const presentationOnly = coordinateVisualEditions.some(edition => edition.key === p.key && edition.version === p.version);
     // These editions preserve stems and answer fields. Keep the previous draft
-    // boundary for older semantic changes without marking added figures as one.
-    const draftBoundary = presentationOnly && previous ? bankRevision(p.key, previous) : revision;
+    // boundary for older semantic changes through consecutive figure editions.
+    let draftBoundary = revision;
+    while (draftBoundary && visualStatementEditions.some(edition =>
+      edition.key === p.key && edition.version === draftBoundary?.current.version)) {
+      draftBoundary = bankRevision(p.key, draftBoundary.previous.version);
+    }
     const ancestors = previous ? packageAncestors(p) : [];
     const retired = new Set([p,...ancestors].flatMap(pack => [...(bankRevision(pack.key,pack.version)?.retired ?? [])]));
     const active = retired.size ? new Set(p.questions.map(question => question.id)) : undefined;
