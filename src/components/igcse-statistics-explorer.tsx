@@ -4,10 +4,11 @@ import { useState } from "react";
 import { emptyStatisticsDraft, type ChartPoint, type StatisticsChart, type StatisticsDraft } from "@/lib/igcse-statistics-chart";
 import { StatisticsPreview } from "./statistics-chart-input";
 import { Select } from "./controls";
+import { DiagramZoom } from "./diagram-zoom";
 import styles from "./statistics-chart.module.css";
 
 export type StatisticsModel="data-and-tables"|"averages-and-range"|"frequency-tables"|"bar-charts-and-pictograms"|"pie-charts"|"stem-and-leaf"
-  |"scatter-diagrams"|"quartiles-and-spread"|"grouped-data"|"cumulative-frequency"|"percentiles-from-graphs"|"histograms";
+  |"scatter-diagrams"|"quartiles-and-spread"|"grouped-data"|"cumulative-frequency"|"percentiles-from-graphs"|"histograms"|"venn-overlap";
 const categories=["Art","Music","Sport","Drama"];
 const coordinateScale={xMax:20,yMax:20,xLabel:"Time (minutes)",stepX:1,stepY:1};
 
@@ -35,6 +36,61 @@ function chartModel(model:StatisticsModel,n:number):{chart:StatisticsChart;draft
   }
 }
 
+function ReadingDots({ values }: { values: number[] }) {
+  const x = (value: number) => 26 + 17 * value;
+  return <div style={{ maxWidth: 420 }}><DiagramZoom>
+    <svg viewBox="0 0 420 108" width="420" height="108" role="img"
+      aria-label={`One dot per reading. The adjustable last reading is ${values.at(-1)}.`}
+      style={{ width: "100%", height: "auto", display: "block" }}>
+      <rect width="420" height="108" fill="#f8fbfe"/>
+      <g stroke="#225778">
+        <line x1="26" y1="60" x2="400" y2="60" strokeWidth="2"/>
+        {[0, 5, 10, 15, 20].map(tick => <g key={tick}>
+          <line x1={x(tick)} y1="60" x2={x(tick)} y2="68"/>
+          <text x={x(tick)} y="88" textAnchor="middle" fill="#173650" stroke="none" fontSize="17">{tick}</text>
+        </g>)}
+        {values.slice(0, -1).map((value, index) => <circle key={index} cx={x(value)} cy="51" r="6" fill="#89c5e9" />)}
+        <rect x={x(values.at(-1)!) - 6} y="45" width="12" height="12" fill="#f6d487" />
+      </g>
+    </svg>
+  </DiagramZoom></div>;
+}
+
+function VennModel({ overlap }: { overlap: number }) {
+  const total = 24, drawing = 13, music = 10;
+  const neither = total - (drawing + music - overlap);
+  return <>
+    <p>In a group of 24 pupils, 13 chose Drawing and 10 chose Music. Some chose both. Predict what happens to the number who chose neither when more pupils choose both.</p>
+    <div style={{ maxWidth: 420 }}><DiagramZoom>
+      <svg viewBox="0 0 420 192" width="420" height="192" role="img"
+        aria-label={`Drawing group: ${drawing} pupils. Music group: ${music} pupils. ${overlap} chose both.`}
+        style={{ width: "100%", height: "auto", display: "block" }}>
+        <rect x="8" y="8" width="404" height="176" rx="6" fill="#f8fbfe" stroke="#496278" strokeWidth="2"/>
+        <circle cx="159" cy="99" r="64" fill="#93cbf1" fillOpacity=".43" stroke="#225778" strokeWidth="3"/>
+        <circle cx="261" cy="99" r="64" fill="#f9d891" fillOpacity=".43" stroke="#895e11" strokeWidth="3" strokeDasharray="7 4"/>
+        <g fill="#173650" textAnchor="middle" fontSize="18">
+          <text x="112" y="30">Drawing</text>
+          <text x="308" y="30">Music</text>
+          <text x="210" y="106" fontWeight="600">{overlap}</text>
+        </g>
+      </svg>
+    </DiagramZoom></div>
+    <details key={overlap}>
+      <summary>Check the four counts</summary>
+      <table className={styles.table}>
+        <thead><tr><th scope="col">Group</th><th scope="col">Pupils</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Drawing only</th><td>{drawing - overlap}</td></tr>
+          <tr><th scope="row">Music only</th><td>{music - overlap}</td></tr>
+          <tr><th scope="row">Both</th><td>{overlap}</td></tr>
+          <tr><th scope="row">Neither</th><td>{neither}</td></tr>
+        </tbody>
+      </table>
+      <p>Adding the two group totals counts each pupil in the overlap twice. Subtract the overlap once before finding how many chose neither.</p>
+    </details>
+  </>;
+}
+
 function TableModel({model,n}:{model:StatisticsModel;n:number}) {
   const [grouping,setGrouping]=useState("exact");
   if(model==="grouped-data"){
@@ -49,7 +105,7 @@ function TableModel({model,n}:{model:StatisticsModel;n:number}) {
   }
   if(model==="averages-and-range"||model==="quartiles-and-spread"){
     const values=[2,3,5,6,8,9,13,13+n];
-    return <><p>Ordered values: {values.join(", ")}</p><p role="status">{model==="averages-and-range" ? `Mean ${(59+n)/8} · Median 7 · Range ${11+n}`
+    return <>{model === "averages-and-range" && <ReadingDots values={values}/>}<p>Ordered values: {values.join(", ")}</p><p role="status">{model==="averages-and-range" ? `Mean ${(59+n)/8} · Median 7 · Range ${11+n}`
       : "Lower quartile 4 · Median 7 · Upper quartile 11 · Interquartile range 7"}</p></>;
   }
   const weights=[n,3,4],rows=model==="frequency-tables"?[1,2,3]:["Art","Music","Sport"];
@@ -63,9 +119,11 @@ export default function IgcseStatisticsExplorer({model,title}:{model:StatisticsM
   const [n,setN]=useState(4), view=chartModel(model,n);
   const parameter=model==="scatter-diagrams"?"Last score adjustment":model==="histograms"?"Second class density adjustment":
     model==="cumulative-frequency"||model==="percentiles-from-graphs"?"Middle class boundary adjustment":
-      model==="stem-and-leaf"?"Final leaf in stem 3":model==="averages-and-range"||model==="quartiles-and-spread"?"Largest value adjustment":"First category adjustment";
+      model==="stem-and-leaf"?"Final leaf in stem 3":model==="averages-and-range"||model==="quartiles-and-spread"?"Largest value adjustment":
+        model==="venn-overlap"?"Number who chose both":"First category adjustment";
   return <section className={styles.explorer} data-statistics-explorer={model}><h3>{title}</h3>
     <label>{parameter} <strong>{n}</strong><input type="range" min="1" max="8" value={n} onChange={e=>setN(+e.target.value)}/></label>
-    {view ? <><StatisticsPreview chart={view.chart} draft={view.draft}/><p role="status">{view.status}</p></> : <TableModel model={model} n={n}/>}
+    {view ? <><StatisticsPreview chart={view.chart} draft={view.draft}/><p role="status">{view.status}</p></>
+      : model === "venn-overlap" ? <VennModel overlap={n}/> : <TableModel model={model} n={n}/>}
   </section>;
 }

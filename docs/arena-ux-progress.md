@@ -631,3 +631,13 @@ The Pythagoras investigation draws a square on each side of a right-angled trian
 The isolated imports updated 164 and 96 questions with zero creations or retirements. Both packages passed repeat dry runs and ten learner and assignment tables retained identical snapshots. Eight native tests covered the geometry bank, the square areas in both orientations and prior visual editions. Four Edge scenarios exercised Practice at 375 and 1280 px, the investigation and written reverse bearings. Eighteen representative statement figures were reviewed visually. The Stage 8 and Stage 9 assets were reproduced byte for byte. TypeScript and the Git whitespace check passed.
 
 The geometry queue for Stage 7–9 now has 744 illustrated variants across 17 lessons. This work is local and awaits classroom observation. The next queue is graphs, data and models.
+
+## 2026-12-12 • 0862 Stage 7 statistics and data displays
+
+Edition 1.1.1 adds 85 figures across Sorting and tables, Bar and pie charts, Interpreting graphs, and Averages and range. It retains 63 prior illustrations and 32 table-focused questions. New figures show a partially filled Venn diagram, grouped times, a badge pictogram with its key, a water level measured relative to a mark, and dot plots or frequency bars for averages. Written questions keep their original statements, parts and marks. Twelve figures were visually reviewed and the SVG package reproduced byte for byte.
+
+In the optional Venn investigation, pupils change the overlap between two fixed groups, predict the number in neither group and reveal the four region counts. The existing averages investigation now shows the adjustable value moving along a number line. The test import updated 85 tasks with zero creations or retirements. The repeat plan returned already applied and ten learner and assignment tables retained identical snapshots.
+
+Six native tests covered the content version, previous charts, progress compatibility and the new formative check. Five Edge scenarios covered the four lessons at 375 and 1280 px, both investigations and a written data correction. TypeScript and the Git whitespace check passed.
+
+The Stage 7 sequences, functions and graph lessons are the next block in this queue. This work is local and awaits classroom observation.

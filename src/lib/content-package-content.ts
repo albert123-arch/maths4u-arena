@@ -253,6 +253,7 @@ import coordinateVisualEditions from "../../content/original/0862/coordinate-vis
 import stage7GeometryEditions from "../../content/original/0862/stage7-geometry-editions.json";
 import stage8GeometryEditions from "../../content/original/0862/stage8-geometry-editions.json";
 import stage9GeometryEditions from "../../content/original/0862/stage9-geometry-editions.json";
+import stage7DataEditions from "../../content/original/0862/stage7-data-editions.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
 import stage9SpiralEditions from "../../content/original/0862/stage-9-spiral-editions.json";
 import furtherLabEditions from "../../content/original/9231-labs/editions.json";
@@ -764,6 +765,7 @@ bankRevisions.set(previousStage7Transforms.key,stage7RotationEdition);
 
 const visualStatementEditions = [
   ...coordinateVisualEditions, ...stage7GeometryEditions, ...stage8GeometryEditions, ...stage9GeometryEditions,
+  ...stage7DataEditions,
 ];
 for (const edition of visualStatementEditions) {
   const previous = bankRevisions.get(edition.key)?.current;

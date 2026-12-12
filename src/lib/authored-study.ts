@@ -846,6 +846,23 @@ const stage9PythagorasInvestigation: AuthoredLesson["sections"][number] = {
   practiceLinks: [{ title: "Find a direct distance on a route", href: "?item=lower-0862-s9-pythagoras-P01-0#practice" }],
 };
 
+const stage7VennInvestigation: AuthoredLesson["sections"][number] = {
+  id: "venn-overlap-investigation", title: "Count the overlap once", label: "Investigate", minutes: 5, level: "core",
+  requirementStatus: "optional",
+  intro: "<p>The two group totals stay fixed. Change the overlap and predict how many pupils chose neither. Check your prediction, then try a new group.</p>",
+  blocks: [
+    { kind: "igcseStatisticsLab", model: "venn-overlap", id: "change-the-overlap", title: "Change who is in both groups" },
+    {
+      kind: "check", id: "stamp-and-postcard-count", title: "Count a new group",
+      prompt: "<p>Of 30 pupils, 16 collect stamps and 12 collect postcards. Seven pupils collect both. How many collect neither?</p>",
+      field: { key: "neither", label: "Pupils who collect neither", type: "number", expected: "9" },
+      hint: "<p>Find how many collect at least one of the two things. The seven pupils are counted in both totals.</p>",
+      solution: "<p>There are 16 + 12 − 7 = 21 pupils who collect at least one. So 30 − 21 = 9 collect neither.</p>",
+    },
+  ],
+  practiceLinks: [{ title: "Try a Venn problem with new counts", href: "?item=lower-0862-s7-sorting-tables-P03-0#practice" }],
+};
+
 function lessonById(id: string, version?: string) {
   const coordinateVersion = id.startsWith("lower-0862-s7-") && version === "1.2.1" ? "1.2.0"
     : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
@@ -868,6 +885,10 @@ function lessonById(id: string, version?: string) {
   if (id === "lower-0862-s9-pythagoras" && version === "1.1.1") {
     return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
       section.id === "hypotenuse" ? [section, stage9PythagorasInvestigation] : [section]) };
+  }
+  if (id === "lower-0862-s7-sorting-tables" && version === "1.1.1") {
+    return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
+      section.id === "sorting" ? [section, stage7VennInvestigation] : [section]) };
   }
   if (id === "lower-0862-s7-transformations" && (version === "1.2.0" || version === "1.2.1")) {
     const workshop: AuthoredLesson["sections"][number] = {
