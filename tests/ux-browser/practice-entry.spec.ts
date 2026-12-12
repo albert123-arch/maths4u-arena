@@ -1,5 +1,21 @@
 import { expect, test, webkit } from "@playwright/test";
 
+test("related written problem titles wrap at phone width", async ({baseURL}) => {
+  test.setTimeout(120000);
+  const browser = await webkit.launch({channel:undefined});
+  try {
+    const page = await browser.newPage({baseURL, viewport:{width:375,height:844}});
+    for (const topic of ["fp1_vectors_fundamentals", "fp1_induction_bounds", "fp2_hyperbolic_equations", "fp2_matrices2_parameters"]) {
+      await page.goto("/courses/maths4u-9231-" + topic.slice(0,3) + "/topics/" + topic + "?start=practice#practice");
+      const links = page.getByRole("navigation", {name:"Related written problems"}).getByRole("link");
+      await expect(links.first()).toBeVisible();
+      expect(await links.evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1
+        && node.getBoundingClientRect().right <= innerWidth + 1)),topic).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth),topic).toBeLessThanOrEqual(376);
+    }
+  } finally { await browser.close(); }
+});
+
 test("a slow course transition acknowledges four taps once", async ({ page }) => {
   await page.setViewportSize({ width:390, height:812 });
   const path = "/courses/maths4u-0862-stage-7";

@@ -433,7 +433,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     <section id="challenge" className="card">
       <h2>{t("Примените метод · авторские экзаменационные задачи", "Apply it · original exam-style problems")}</h2>
       <p>{t("Запишите решение на бумаге и сравните его с разбором и критериями.", "Show your working on paper and compare it with the worked solution and marking guidance.")}</p>
-      {!!lesson.relatedWritten?.length && <nav aria-label="Related written problems" className="row">
+      {!!lesson.relatedWritten?.length && <nav aria-label="Related written problems" className="row square-chapter-next">
         {lesson.relatedWritten.map((link,i) => <ButtonLink key={link.href} prefetch={false} variant="outline" href={link.href}>
           Written problem {i+1} · {link.title}
         </ButtonLink>)}

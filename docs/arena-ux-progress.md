@@ -931,3 +931,7 @@ The rapid WebKit reload/back regression is fixed and tested. Confirmed the 0606 
 ### 2026-12-13 · Release verification
 
 Corrected Stage 7 authoring imports after the full Linux lint run. All 116 generator output comparisons and 30 additional example navigation cases passed.
+
+### 2026-12-13 · Mobile release follow-up
+
+Wrapped related problem titles with the existing lesson navigation rule. Added WebKit checks for vectors, induction, hyperbolic equations and matrices. No horizontal page overflow on the four reproductions after the change. See [acceptance](arena-night-progress.md).
