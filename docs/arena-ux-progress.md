@@ -808,3 +808,22 @@ Local baseline `33e8baa4`. Use the three numbered routes in Notes or share a sec
 All practice IDs above use the prefix `lower-0862-s7-calculating-fractions-`. The eight new checks, English labels and interactive visuals are teaching additions at 1.3.2. The eight existing worked examples now show the starting quantities and change the diagram with the solution steps. The original 44 bank items, historical checks, half-unit lab, revision sheet and marking rules remain in place. No import or schema change.
 
 Local verification covered 16 native tests, seven Edge cases and two mobile WebKit cases. Widths ranged from 360 to 1366 CSS pixels. Checks included Board, keyboard and touch, all eight example reveals and resets, section sharing, the three cup answers, exact and partial pours, guest, teacher, learner and role preview, and repeated submission of the same event. Classroom observations, physical printing, a real board and Safari remain unverified.
+
+## 2026-12-12 • Year 7 plan E3 · School puzzle challenge, 8.1–8.5
+
+Local baseline `2b669221`. On each of the five teaching pages in `0862-s7-statistics` 1.1.1, select **Start the puzzle investigation** or share `#puzzle-study`. [Teacher guide, arithmetic and observation sheet](stage7-puzzle-teacher.md) includes the discussion rubric. Schedule `#puzzle-week` from 8.5 manually. The initial prediction uses browser storage scoped to the account or guest, with paper as a fallback. The two teams use fixed fictional samples across lessons. The 95-second case changes only the comparison in 8.5.
+
+| Plan slot | Evidence |
+| --- | --- |
+| 1 · Mean | Existing `lower-0862-s7-averages-range-P01-0`, then both rows in `s7-puzzle-compare` |
+| 2 · Median | Existing `lower-0862-s7-averages-range-P02-0`, then the middle pairs in `s7-puzzle-compare` |
+| 3 · Extreme observation | `s7-puzzle-outlier` · replace 35 with 95 on a fixed 20–100 scale |
+| 4 · Construct a display | `s7-puzzle-table` and `s7-puzzle-chart` · record raw times, build paired bars or a pictogram |
+| 5 · Select a typical value | `s7-puzzle-compare` · defend a criterion, then revisit the original decision |
+| 6 · Spread and limits | `s7-puzzle-plan`, `s7-puzzle-scale` and the range fields · sample bias, misleading baseline and consistency |
+| Day 7 A | `s7-puzzle-frequency` · eight observations, middle pair 15 and 19 |
+| Day 7 B | `s7-puzzle-rethink` · a changed observation moves the mean across 25 seconds |
+
+Six new classroom checkpoints and two delayed checks. The checkers assess entries, sampling and scale choices. A teacher assesses the justification, including valid ties or different conclusions depending on the chosen measure. All 224 original bank items remain available, including the four reading-visits questions. No package import, database migration or alteration to previous keys.
+
+Local checks covered 18 native tests, seven Edge scenarios and two mobile WebKit scenarios. Verified the complete five-page path and delayed tasks, both displays, 360–1366 CSS pixels, Board, sharing, touch, keyboard, guest and signed-in flows, preview without an attempt and replay of a synthetic student’s event. Physical hardware, Safari, paper printing and classroom outcomes remain unverified.

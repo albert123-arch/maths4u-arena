@@ -115,6 +115,10 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
     <div className={styles.reading}>
       {introduction}
       {glossaryPopup.glossary}
+      {sections.some(section => section.id === "puzzle-study") && <nav aria-label="Puzzle challenge" className={styles.related}>
+        <a className="ui-button ui-button--primary" href="#puzzle-study">Start the puzzle investigation</a>
+        {sections.some(section => section.id === "puzzle-week") && <a href="#puzzle-week">One week later</a>}
+      </nav>}
       {study.sessions?.length ? <StudySessions study={study} checkpoints={checkpoints} /> : null}
       {sections.map((section, index) => {
         const previous = sections[index - 1], next = sections[index + 1];
@@ -139,7 +143,8 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
           ) : null}
           {section.studyLinks?.length ? (
             <nav aria-label="Continue this skill" className={styles.related}>
-              {section.studyLinks.map(link => <a key={link.href} href={link.href}>{link.title}</a>)}
+              {section.studyLinks.map(link => <a key={link.href} href={link.href}
+                className={section.id === "puzzle-study" && link.title.endsWith("→") ? "ui-button ui-button--primary" : undefined}>{link.title}</a>)}
             </nav>
           ) : null}
           {index === sections.length - 1 && children}
@@ -152,13 +157,13 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
               {related.map(link => <Link key={link.href} href={link.href}>{link.title}</Link>)}
             </nav>
           ) : null}
-          <nav aria-label={section.label + " navigation"} className={styles.sectionNavigation}>
+          {section.id !== "puzzle-study" && <nav aria-label={section.label + " navigation"} className={styles.sectionNavigation}>
             {previous && <a className="ui-button ui-button--outline" href={"#" + previous.id}>{"← " + previous.label}</a>}
             {next && optionalSection(next) && <a className="ui-button ui-button--outline" href={"#" + next.id}>{extensionName + " · " + next.label + " →"}</a>}
             {nextRequired
               ? <a className="ui-button ui-button--primary" href={"#" + nextRequired.id}>{"Next · " + nextRequired.label + " →"}</a>
               : <a className="ui-button ui-button--primary" href="#practice">Go to practice →</a>}
-          </nav>
+          </nav>}
         </section>;
       })}
     </div>

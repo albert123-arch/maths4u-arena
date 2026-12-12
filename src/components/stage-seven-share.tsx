@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { symmetryLessonId, symmetrySections } from "@/lib/stage-seven-navigation";
+import { puzzleStep } from "@/lib/stage7-puzzle-data";
 import { Button, Input, Select } from "./controls";
 import styles from "./stage-seven-navigation.module.css";
 
@@ -48,6 +49,7 @@ export function SymmetryNext({ uid }: { uid: string }) {
 }
 
 export function StageSevenShare({ path, questionPath, questionNumber }: { path: string; questionPath?: string; questionNumber?: number }) {
+  const investigation = puzzleStep(path.split("/").at(-1) ?? "");
   const origin = useSyncExternalStore(subscribe, browserOrigin, initialOrigin);
   const [section, setSection] = useState("practice");
   const [feedback, setFeedback] = useState("");
@@ -59,6 +61,8 @@ export function StageSevenShare({ path, questionPath, questionNumber }: { path: 
       {!questionPath && <label>Lesson section
         <Select value={section} onChange={event => { setSection(event.target.value); setFeedback(""); }}>
           <option value="notes">Notes</option>
+          {investigation >= 0 && <option value="puzzle-study">Puzzle investigation</option>}
+          {investigation === 4 && <option value="puzzle-week">One week later</option>}
           {path.endsWith("/lower-0862-s7-calculating-fractions") && fractionRoutes.map(item =>
             <option key={item.id} value={item.id}>{item.en}</option>)}
           {path.endsWith("/lower-0862-s7-polygons-symmetry") && [...symmetrySections.slice(1), ...challenges].map(item =>

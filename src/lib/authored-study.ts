@@ -158,6 +158,8 @@ import stage7WorkedGeometry from "../../content/original/0862/stage7-worked-geom
 import stage7Conditions from "../../content/original/0862/stage7-condition-editions.json";
 import { symmetryTrail } from "./stage7-symmetry";
 import { withFractionRoutes } from "./stage7-fractions";
+import { puzzleStep } from "./stage7-puzzle-data";
+import { withPuzzleStudy } from "./stage7-puzzle-study";
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
 import stage7NumberModelEditions from "../../content/original/0862/stage7-number-model-editions.json";
 import stage7RatioPilot from "../../content/original/0862/stage-7-ratio-pilot-study.json";
@@ -1064,9 +1066,11 @@ function lessonById(id: string, version?: string): AuthoredLesson | undefined {
     return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
       section.id === "hypotenuse" ? [section, stage9PythagorasInvestigation] : [section]) };
   }
-  if (id === "lower-0862-s7-sorting-tables" && version === "1.1.1") {
-    return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
-      section.id === "sorting" ? [section, stage7VennInvestigation] : [section]) };
+  const step = version === "1.1.1" ? puzzleStep(id) : -1;
+  if (step >= 0) {
+    const base = id === "lower-0862-s7-sorting-tables" ? { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
+      section.id === "sorting" ? [section, stage7VennInvestigation] : [section]) } : raw;
+    return withPuzzleStudy(base, step);
   }
   const graphInvestigation = stage7GraphInvestigations[id];
   if (graphInvestigation && version === "1.1.1") {

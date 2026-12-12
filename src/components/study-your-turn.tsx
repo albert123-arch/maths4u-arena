@@ -18,6 +18,7 @@ const FurtherLabAnswerPlot = dynamic(() => import("./further-lab-answer-plot"));
 const SymmetryFigure = dynamic(() => import("./stage-seven-symmetry").then(module => module.SymmetryFigure));
 const FractionChallenge = dynamic(() => import("./stage-seven-fractions").then(module => module.FractionChallenge));
 const CupExplorer = dynamic(() => import("./stage-seven-fractions").then(module => module.CupExplorer));
+const PuzzleWorkspace = dynamic(() => import("./stage-seven-puzzle").then(module => module.PuzzleWorkspace));
 
 export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = false }: { check: StudyCheck; lessonId: string; onCheckpoint?: RecordCheckpoint; session: StudySessionState; supplementary?: boolean }) {
   const id = useId(), lens = useView();
@@ -39,11 +40,15 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   const workspace = check.workspace;
   const symmetry = workspace?.kind === "symmetry" ? workspace : undefined;
   const fractions = workspace?.kind === "fractions" ? workspace : undefined;
-  const visual = !!(symmetry || fractions);
+  const puzzle = workspace?.kind === "puzzle" ? workspace.part : undefined;
+  const customInputs = puzzle && ["table","chart","compare","outlier"].includes(puzzle);
+  const visual = !!(symmetry || fractions || puzzle);
   const tiles = symmetry?.figure === "tiles";
   const reviewed = visual && (result?.status === "correct" || result?.status === "retry");
   const locked = busy || preview || (visual && session === "loading");
   const comparison = useRef<HTMLDivElement>(null);
+  const [restartCount, setRestartCount] = useState(0);
+  const [activeModel, setActiveModel] = useState(false);
   useEffect(() => {
     if (reviewed) comparison.current?.scrollIntoView({ block: "start" });
   }, [reviewed, result]);
@@ -73,7 +78,8 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
     }
   }
   const simple = !visual && fields.length === 1 && !["choice", "matrix"].includes(fields[0].type) && !fields[0].mixedNumber;
-  const complete = fields.every(field => answers[field.key]?.trim());
+  const complete = (puzzle !== "chart" && puzzle !== "outlier" || activeModel)
+    && fields.every(field => answers[field.key]?.trim());
   const next = result?.status === "correct" && !helpUsed
     ? check.followUp?.independent : helpUsed || result?.status === "retry" ? check.followUp?.retry : undefined;
   const actions = <>
@@ -101,6 +107,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
     setFailed(false);
   }
   function restart() {
+    if (puzzle) { setActiveModel(false); setRestartCount(n => n+1); }
     if (visual) setHistory([]);
     else if (workspace) setHistory(previous => [...previous.slice(-19), answers]);
     saveDraft({});
@@ -122,7 +129,8 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   }
   const feedback = <div id={id + "-result"} aria-live="polite">
     {result && <div className={styles.checkResult} data-status={result.status}>
-      <strong>{result.status === "correct" ? visual ? "Answer correct" : "Correct" : result.status === "format" ? "Check the format" : "Try again"}</strong>
+      <strong>{result.status === "correct" ? puzzle && ["compare","outlier","rethink"].includes(puzzle)
+        ? "Calculations correct" : visual ? "Answer correct" : "Correct" : result.status === "format" ? "Check the format" : "Try again"}</strong>
       <MathContent html={result.feedback} />
       {result.checkpoint && (!result.checkpoint.correct || result.checkpoint.helpUsed) && <p><a href="#review">See this checkpoint in Review →</a></p>}
       {result.checkpoint?.helpUsed && !check.followUp?.retry && <Button type="button" disabled={loadingSolution} onClick={restart}>Start a new attempt</Button>}
@@ -152,6 +160,10 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
     }}>
     {(!supplementary || check.title) && <h3>{check.title ?? "Your turn"}</h3>}
     <MathContent html={check.prompt} />
+    {puzzle && <PuzzleWorkspace key={(draftKey ?? "preview") + restartCount} part={puzzle} values={answers}
+      participant={draftKey ? account?.id ?? "guest" : undefined} disabled={locked} change={change}
+      activate={active => {setActiveModel(active); if (!active) setResult(null);}}
+      correct={result?.status === "correct"} />}
     {visual && <div ref={comparison} className={styles.visualComparison}>
       {symmetry && <SymmetryFigure figure={symmetry.figure} reveal={reviewed}
         disabled={locked} value={answers.tiles ?? ""} change={value => change("tiles", value)} />}
@@ -170,7 +182,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
         })}</tr></tbody>
       </table>
     </div>}
-    {!tiles && fields.filter(field=>!table?.fields.includes(field.key)).map(field => {
+    {!tiles && !customInputs && fields.filter(field=>!table?.fields.includes(field.key) && !(puzzle==="scale" && field.key==="axis")).map(field => {
       const fieldId = id + "-" + field.key;
       const format = answerFormat(field);
       const label = field.labelHtml ? <span dangerouslySetInnerHTML={{ __html: field.labelHtml }} /> : field.label.replace(/([=<>≤≥]\s*)-(?=\d)/g, "$1−");
