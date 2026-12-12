@@ -24,8 +24,8 @@ const formulas = Object.fromEntries(Object.entries(curves).map(([key, curve]) =>
   key, katex.renderToString(`f(x)=${curve.formula},\\quad m_h=\\frac{f(a+h)-f(a)}{h}\\ (h\\ne0)`, { displayMode: true }),
 ]));
 
-function SecantPlot({ curve, a, h, zoom, showTangent, clip }: {
-  curve: Curve; a: number; h: number; zoom: boolean; showTangent: boolean; clip: string;
+function SecantPlot({ curve, a, h, zoom, showTangent, normal, clip }: {
+  curve: Curve; a: number; h: number; zoom: boolean; showTangent: boolean; normal: boolean; clip: string;
 }) {
   const { value, slope, overview } = curves[curve];
   const minX = zoom ? a - zoomRadius : overviewMinX, maxX = zoom ? a + zoomRadius : overviewMaxX;
@@ -72,13 +72,15 @@ function SecantPlot({ curve, a, h, zoom, showTangent, clip }: {
         fill="none" stroke="var(--c-primary)" strokeWidth="2.4" />
       {h !== 0 && <path d={line(chord(value, a, h))} fill="none" stroke="var(--c-warning-text)" strokeWidth="2" />}
       {showTangent && <path d={line(slope(a))} fill="none" stroke="currentColor" strokeDasharray="5 4" strokeWidth="2" />}
+      {normal && showTangent && <path data-normal="" d={slope(a)===0?"M"+sx(a)+" 24V204":line(-1/slope(a))}
+        stroke="currentColor" strokeDasharray="1 4" strokeLinecap="round" strokeWidth="2.2" fill="none"/>}
       {point(a, "P", "var(--c-primary)")}
       {h !== 0 && point(a + h, "Q", "var(--c-warning-text)")}
     </g>
   </svg>;
 }
 
-export default function SecantTangentExplorer() {
+export default function SecantTangentExplorer({normal=false}:{normal?:boolean}={}) {
   const id = useId();
   const [curve, setCurve] = useState<Curve>("quadratic");
   const [values, setValues] = useState(initial);
@@ -111,12 +113,13 @@ export default function SecantTangentExplorer() {
       </Button>}
     </>}
     onReset={() => { setCurve("quadratic"); setValues(initial); setRevealed(false); }}
-    diagram={valid && <SecantPlot curve={curve} a={a} h={h} zoom={zoom} showTangent={showTangent} clip={id + "-plot"} />}
+    diagram={valid && <SecantPlot curve={curve} a={a} h={h} zoom={zoom} showTangent={showTangent} normal={normal} clip={id + "-plot"} />}
     results={valid ? <>
       <div className="math-content" dangerouslySetInnerHTML={{ __html: formulas[curve] }} />
       <div role="status">
         <p>Chord gradient: {h === 0 ? "Undefined at h = 0" : format(chord(value, a, h))}</p>
         <p>Tangent gradient: {showTangent ? format(slope(a)) : "Predict before revealing"}</p>
+        {normal && showTangent && <p>Dotted normal · {slope(a)===0?"vertical line x = "+format(a):"gradient "+format(-1/slope(a))}</p>}
         {zoom && Math.abs(h) > zoomRadius && <p>Q is outside the zoomed view.</p>}
       </div>
       <table>

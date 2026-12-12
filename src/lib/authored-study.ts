@@ -1,3 +1,5 @@
+import {additionalExperiment} from "./additional-workshop";
+import additionalStudy from "../../content/original/0606/night-study.json";
 import { statisticsCard, withStatisticsCard } from "./statistics-cards";
 import {hookePresentation,hookeInputLabels} from './hooke-math-display';
 import quadratics from "../../content/original/9709-p1/quadratics-study.json";
@@ -978,6 +980,20 @@ const stage8TileInvestigation: AuthoredLesson["sections"][number] = {
 
 function lessonById(id: string, version?: string): AuthoredLesson | undefined {
   const lesson=baseLessonById(id,version);
+  if(lesson && (!version || version==="1.1.0") && Object.hasOwn(additionalStudy,id)){
+    const extension=additionalStudy[id as keyof typeof additionalStudy];
+    const links=["short","written","mixed","diagnostic"].flatMap((group,i)=>{
+      const first=extension.practice.find(r=>r.group===group);
+      return first?[{title:["Quick check","Written practice","Mixed practice","Starting point"][i],
+        href:"/courses/maths4u-0606/topics/"+id+"?item="+encodeURIComponent(first.uid)+"#practice"}]:[];
+    });
+    return {...lesson,examples:[...lesson.examples,...extension.examples],sections:[
+      ...lesson.sections,{id:"additional-workshop",label:"Worked applications",level:"further",minutes:10,
+        title:"Choose an example, then try a new question",intro:"Predict the first step. Compare it with the working, then try a question below.",
+        blocks:[...additionalExperiment(id) as AuthoredBlock[],...extension.examples.map((_,i)=>({kind:"example" as const,index:lesson.examples.length+i,tryFirst:true}))],
+        practiceLinks:links},
+    ]};
+  }
   const card=statisticsCard(id,version);
   if(lesson && card) return withStatisticsCard(lesson,card);
   if(lesson && id.startsWith("lower-0862-s9-"))return stage9Lesson(id,version,lesson);

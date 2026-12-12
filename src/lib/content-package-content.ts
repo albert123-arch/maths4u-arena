@@ -1,3 +1,4 @@
+import additionalEditions from "../../content/original/0606/night-editions.json";
 import {hookePresentation} from './hooke-math-display';
 import {mechanicsOwnerPresentation} from './mechanics-owner-presentation';
 // Server-only registry: never import package JSON from a client component.
@@ -675,6 +676,16 @@ for (const [key, questions] of Object.entries(pureApplications)) {
   bankRevisions.set(key,revision);
   revisionHistory.push(revision);
 }
+for (const [key,edition] of Object.entries(additionalEditions)) {
+  const previous = bankRevisions.get(key)?.current ?? addmathsPackages.find(p=>p.key===key);
+  if(previous?.version!==edition.previous) throw Error("Unexpected Additional Maths edition "+key);
+  const revision=reviseLearningChapter(previous,{
+    version:edition.version,lessons:previous.lessons,questions:edition.questions,assets:edition.assets,
+    preserveAllQuestions:true,retiredQuestions:[],practicePool:true,
+  });
+  bankRevisions.set(key,revision);
+  revisionHistory.push(revision);
+}
 export function bankRevision(key:string,version?:string){return version?revisionHistory.find(r=>r.current.key===key&&r.current.version===version):bankRevisions.get(key);}
 export function packageAncestors(pack:ContentPackage){
  const result:ContentPackage[]=[],seen=new Set([pack.version]);let cursor=pack;
@@ -694,6 +705,7 @@ const geometryLegacyExtended = new Set([
 export function contentPackageVersions(key:string){const latest=contentPackages.find(p=>p.key===key);return latest?[latest,...packageAncestors(latest)]:[];}
 
 const additionalMathsReleaseKeys = new Set([
+  ...Object.keys(additionalEditions),
   "0606-functions", "0606-quadratics-simultaneous", "0606-factors-polynomials", "0606-equations-inequalities-graphs",
   "0606-logarithms-exponentials", "0606-straight-line-graphs", "0606-coordinate-circle", "0606-circular-measure",
   "0606-trigonometry", "0606-permutations-combinations",
@@ -887,7 +899,7 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
     const l = p?.lessons.find(l => l.id === key);
     if (!p || !l || version && p.version !== version) continue;
     const previous = revision?.current.version === p.version ? revision.previous.version : undefined;
-    const earlierDraftChanges = previous && (Object.hasOwn(pureApplications, p.key) && p.version === "1.2.2" || [...stage7AnswerEditions, ...stage7Conditions.editions]
+    const earlierDraftChanges = previous && (Object.hasOwn(additionalEditions,p.key) && p.version==="1.1.0" || Object.hasOwn(pureApplications, p.key) && p.version === "1.2.2" || [...stage7AnswerEditions, ...stage7Conditions.editions]
       .some(edition => edition.key === p.key && edition.version === p.version))
       ? new Set(packageTopic(key, previous)?.revisedQuestions)
       : undefined;

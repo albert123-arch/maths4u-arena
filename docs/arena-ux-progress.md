@@ -905,3 +905,7 @@ The 8 S1 chapter suites and statistics cards passed 69 tests, including the pre-
 ### 2026-12-12 · N8
 
 Admin QA simulator restricts entry to the configured test administrator without preview. Separate enable and grant, 15-minute sample access, four actions and immediate revoke. Tested race, timeout, 429, mixed funding, privilege boundaries and denial after expiry. Local memory only. TypeScript and ESLint passed before the final fixture test. Details in ARENA-TUTOR-RU.md.
+
+### 2026-12-13 · N5
+
+Owner confirmed Maths4U provenance for the five new 0606 releases. Supplied maths checks and seven local tests passed across 36 lessons, including 146 single-choice, 141 other automatic and 729 manually assessed items. The dry run expected 1016 creates, no updates or retirements. Replays made no changes. Fingerprints of twelve protected tables matched. Added motion, growth, boundary and normal experiments and staff-only papers. QA only.

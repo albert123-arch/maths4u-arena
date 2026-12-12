@@ -1,3 +1,4 @@
+import {canUseTeacherLibrary} from "@/lib/teacher-account-model";
 import { z, ZodError } from "zod";
 import { hasExamArchiveAccess } from "@/lib/exam-archive-access";
 import { db } from "@/lib/prisma";
@@ -169,7 +170,9 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
     const staffPaper = method === "GET" ? staffStudyPapers.get(route) ?? addmathsStaffAssessments.get(route) : undefined;
     if (staffPaper) {
       ensure(!requestView()?.lens, 403, "FORBIDDEN");
-      teacher(await requireActor(request));
+      const staff=await requireActor(request);
+      teacher(staff);
+      if ("protectedForm" in staffPaper && staffPaper.protectedForm) ensure(canUseTeacherLibrary(staff),403,"FORBIDDEN");
       const { anchor, packageKey, version } = staffPaper;
       const lesson = await publicLearningTopic(anchor);
       ensure(lesson?.packageKey === packageKey && lesson.version === version, 404, "NOT_FOUND");

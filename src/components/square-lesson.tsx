@@ -1,4 +1,6 @@
 "use client";
+import { assessmentChapter } from "@/lib/night-assessment-index";
+import { canUseTeacherLibrary } from "@/lib/teacher-account-model";
 import { useView } from "./view-state";
 /* eslint-disable react-hooks/set-state-in-effect -- Restore versioned drafts after authentication/hydration. */
 import { purePractice } from "@/lib/further-practice";
@@ -67,6 +69,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
   const [questionListOpened, setQuestionListOpened] = useState(false);
   const checkpoints = useStudyCheckpoints(topic.lessonId, !!study && !lesson.draft, studySession);
   const { teacher } = useStaffTools();
+  const assessment=teacher && !lens && !lesson.draft && canUseTeacherLibrary(actor) && assessmentChapter(topic.lessonId,topic.version);
   const diagnostic = lesson.questions.find(q => q.collection === "diagnostic")??lesson.questions.find(q=>q.collection==="short")??lesson.questions[0], primary = lesson.questions.filter(q => q.collection === "short");
   const navigation:NonNullable<SquareLesson["navigation"]>=lesson.navigation??{directionPath:"/learn/a-level",directionTitle:"AS & A Level",coursePath:"/courses/maths4u-9709-p1",courseTitle:"Pure 1 · 9709",courseCode:"9709",chapterTitle:"Quadratics",topics:quadraticTopics};
   const topicIndex = navigation.topics.findIndex(q => q.key === topic.key);
@@ -314,6 +317,8 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
         introduction={stageSeven && topic.lessonId === symmetryLessonId ? <SymmetrySectionLinks sections={study.sections.map(section => section.id)} />
           : stageSeven && study.sections.some(section => section.id === "fraction-week") ? <FractionSectionLinks /> : undefined}>{markRead}</LessonStudy>
       : <section className="card square-reading" id="notes"><MathContent html={lesson.notes} />{markRead}</section>}
+    {assessment && <StaffStudyAssessments key={assessment.packageKey} chapter={assessment.packageKey}
+      handoutPath="?view=assessment-handout&form=" panelId="staff-assessments" />}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-diff-tangent-estimates" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="differentiation" chapter="differentiation" />}
     {teacher && !lesson.draft && topic.lessonId === "addmaths-0606-quadratics-simultaneous-quadratic-roots" && topic.version === "1.6.0" &&
@@ -388,6 +393,13 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
         <div className="row spread"><div className="row"><Button disabled={index === 0} onClick={() => choose(ordered[index - 1])}>{t("← Назад", "← Previous")}</Button>{coreEnd ? <ButtonLink href={topic.path + "?exam=" + written.uid + "#challenge"}>Written question →</ButtonLink>
         : <Button disabled={index === ordered.length - 1} onClick={() => choose(ordered[index + 1])}>{t("Далее →", "Next →")}</Button>}</div></div>
         {(!teacher || lens) && <><progress max={group.questions.length} value={checked} aria-label={t("Проверено в этой подборке", "Questions checked in this collection")} /><p className="square-progress-label">{checked} / {group.questions.length} {t("проверено в этой подборке", "checked in this collection")}</p></>}
+        {topic.packageKey?.startsWith("0606-") && topic.version==="1.1.0" && ["Starting point","Mixed practice"].map(label=>{
+          const cards=ordered.filter(q=>q.title.startsWith(label+" · ") && !isExamQuestion(q));
+          return cards.length>0 && <details key={label} className="square-question-list">
+            <summary>{label} ({cards.length})</summary>
+            <div className="row">{cards.map(q=><Button key={q.uid} onClick={()=>choose(q)}>{q.title}</Button>)}</div>
+          </details>;
+        })}
         <details className="square-question-list" onToggle={event => { if (event.currentTarget.open) setQuestionListOpened(true); }}><summary>{t("Все вопросы", "Question list")}</summary>{questionListOpened && groups.filter(g => !examViewer || !isExamQuestion({ collection: g.key })).map(g => <div key={g.key}><h3>{collectionLabel(g.key)}</h3><ol>{g.questions.map((q, i) => <li key={q.uid}><Button variant="text" aria-current={q.uid === uid ? "step" : undefined} onClick={e => { const disclosure = e.currentTarget.closest("details"); if (disclosure) { disclosure.open = false; disclosure.querySelector("summary")?.focus({ preventScroll: true }); } choose(q); }}><span>{i + 1}. {questionTitle(q)}</span>{!!state.snapshot.seen[q.uid] && <span className="square-list-checked">{t("Проверено", "Checked")}</span>}</Button></li>)}</ol></div>)}</details>
       </div>
       </>}

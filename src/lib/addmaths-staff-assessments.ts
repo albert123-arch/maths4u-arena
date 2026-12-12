@@ -1,3 +1,4 @@
+import {assessmentChapters} from "./night-assessment-index";
 import type { StaffStudyAssessment } from "./study-lesson-model";
 
 type AddmathsAssessmentChapter = {
@@ -5,6 +6,8 @@ type AddmathsAssessmentChapter = {
   packageKey: string;
   version: string;
   panelId: string;
+  protectedForm?: boolean;
+  courseTitle?: string;
   questionsPerPage?: number;
   pageSizes?: number[];
   calculatorInstruction?: string;
@@ -89,3 +92,15 @@ export const addmathsStaffAssessments = new Map<string, AddmathsAssessmentChapte
     load: () => import("../../content/original/0606/counting-codex-assessments.json"),
   }],
 ]);
+
+for(const chapter of assessmentChapters){
+  const {anchor,packageKey,version}=chapter;
+  addmathsStaffAssessments.set("learning/"+packageKey+"-assessments",{
+    anchor,packageKey,version,panelId:"staff-assessments",protectedForm:true,questionsPerPage:2,
+    ...(packageKey==="0606-series" && {calculatorInstruction:"Work without a calculator for questions 1–4. A calculator is allowed for questions 5–8."}),
+    load:async()=>{
+      const papers:Record<string,StaffStudyAssessment[]>=(await import("../../content/original/0606/night-staff.json")).default;
+      return {default:papers[packageKey]};
+    }
+  });
+}

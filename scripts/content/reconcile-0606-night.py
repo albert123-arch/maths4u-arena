@@ -20,8 +20,10 @@ output = root / ".local/arena-night/0606-review.csv"
 subprocess.run(["git", "check-ignore", "-q", str(output)], cwd=root, check=True)
 output.parent.mkdir(exist_ok=True, parents=True)
 source = """
-const {contentPackages}=require('./src/lib/content-package-content');
-process.stdout.write(JSON.stringify(contentPackages.filter(p=>p.key.startsWith('0606-')).map(p=>[
+const {contentPackages,contentPackage}=require('./src/lib/content-package-content');
+process.stdout.write(JSON.stringify(contentPackages.filter(p=>p.key.startsWith('0606-')).map(p=>
+ ['0606-series','0606-kinematics','0606-differentiation-1','0606-differentiation-2','0606-integration'].includes(p.key)
+ ? contentPackage(p.key, ['0606-series','0606-kinematics'].includes(p.key)?'1.0.0':'1.0.1') : p).map(p=>[
  p.key,p.version,p.lessons.map(l=>l.id),p.questions.map(q=>[q.id,q.prompt_html])
 ])));
 """
@@ -32,6 +34,77 @@ legacy = {}
 fingerprints = defaultdict(set)
 routes = {}
 rows = []
+staging = []
+manifest = {}
+new_ids = set()
+forms = {}
+fingerprint_groups = defaultdict(set)
+
+
+def complete_prompt(row):
+    text = [row.get("prompt") or row.get("question") or ""]
+    text.extend(part["question"] for part in row.get("parts", []))
+    text.extend(choice["text"] for choice in row.get("options", []))
+    return " ".join(text)
+
+
+def stage_package(key, checksum, groups, examples, diagnostic, mixed, metadata):
+    """Plan identities and protected records separately. Never set a provenance grant."""
+    bank_ids = {r.get("uid") or r["id"] for r in groups["bank"]}
+    if key == "0606-series":
+        families = Counter(r["familyId"] for r in groups["bank"])
+        if len(families) != 72 or set(families.values()) != {2}:
+            raise ValueError("Series pairs")
+        if len(examples) != 16:
+            raise ValueError("Series examples")
+    elif not (mixed | diagnostic) <= bank_ids:
+        raise ValueError("Unmapped references")
+    expected = (30, 45) if key in {"0606-kinematics", "0606-differentiation-2"} else (40, 60)
+    for letter in ("A", "B"):
+        source = groups[letter]
+        info = metadata[letter]
+        marks = sum(item["marks"] for item in source)
+        minutes = info.get("duration_minutes", info.get("time_minutes", info.get("minutes")))
+        if marks != info["marks"] or marks != expected[0] or (key != "0606-series" and minutes != expected[1]):
+            raise ValueError((key, letter, marks, minutes))
+        for item in source:
+            rubric = item.get("rubric") or [c for part in item["parts"] for c in part["mark_scheme"]]
+            if sum(c["marks"] for c in rubric) != item["marks"]:
+                raise ValueError("Invalid marking totals: " + item["id"])
+        forms[key + "-" + letter] = dict(count=len(source), marks=marks, minutes=minutes)
+    counts = Counter()
+    for group, records in {**groups, "worked": examples}.items():
+        for row in records:
+            uid = row.get("uid") or row["id"]
+            if uid in new_ids:
+                raise ValueError("Repeated source UID: " + uid)
+            new_ids.add(uid)
+            protected = group in ("A", "B")
+            purpose = "diagnostic" if uid in diagnostic else group
+            counts[purpose] += 1
+            prompt = complete_prompt(row)
+            if not prompt.strip() or not (row.get("solutionSteps") or row.get("solution")):
+                raise ValueError("Missing text or solution: " + uid)
+            sig = signature(prompt)
+            fingerprint_groups[sig].add((purpose, uid))
+            if protected:
+                topic = ""
+            elif key == "0606-series":
+                topic = row["topicId"]
+            elif row["lesson"]:
+                topic = routes[key][int(row["lesson"])-1]
+            else:
+                topic = routes[key][0]
+            if not protected and topic not in routes[key]:
+                raise ValueError("Unmapped item: " + uid)
+            model = row.get("familyId") or row.get("model") or ",".join(row.get("skill_tags", []))
+            role = row.get("diagram_role", "inspect" if row.get("diagram") else "")
+            if role:
+                counts["diagram-" + role] += 1
+            staging.append([key, checksum, uid, purpose, topic, model, int(uid in mixed), role, sig])
+    manifest[key] = dict(sha256=checksum, counts=counts, priorVersion=next(p[1] for p in active if p[0]==key),
+                         routes=routes[key], source="owner-confirmed-20261213", applied=False)
+
 
 
 def signature(value):
@@ -82,6 +155,15 @@ for archive, key in archives:
                 diagnostic = set(d.get("question_ids", [])) or {r["id"] for r in d["questions"]}
                 if (mixed | diagnostic) - {r["id"] for r in bank}:
                     raise ValueError("Unresolved reference " + archive.name)
+        if key:
+            worked = read("worked_examples")
+            if isinstance(worked, dict):
+                worked = worked.get("examples") or worked["questions"]
+            if key == "0606-series":
+                metadata = {k: {"marks": v} for k, v in read("MANIFEST")["assessments"].items()}
+            else:
+                metadata = {k: read("test_" + k) for k in ("A", "B")}
+            stage_package(key, checksum, groups, worked, diagnostic, mixed, metadata)
         seen = set()
         printed = Counter()
         for group, records in groups.items():
@@ -90,7 +172,7 @@ for archive, key in archives:
                 if uid in seen:
                     raise ValueError("Repeated assessment or practice ID: " + uid)
                 seen.add(uid)
-                sig = signature(row.get("prompt") or row.get("question") or "")
+                sig = signature(complete_prompt(row) if key else row.get("prompt") or row.get("question") or "")
                 topic = row.get("topicId", "")
                 if key and group == "bank" and key != "0606-series":
                     lesson = int(row["lesson"])
@@ -118,3 +200,28 @@ with output.open("w", encoding="utf-8", newline="") as stream:
     writer.writerow("archive sha group uid family topic activePackage version diagnostic mixed promptHash samePrompt disposition".split())
     writer.writerows(rows)
 print(len(rows), "positions,", sum(r[9] for r in rows), "mixed links")
+
+decisions = Counter()
+for row in staging:
+    uid, purpose, sig = row[2], row[3], row[-1]
+    matches = fingerprint_groups[sig]
+    if purpose in ("A", "B"):
+        decision = "staff-only-review"
+    elif any(k in ("A", "B") for k, _ in matches):
+        decision = "held-out-overlap"
+    elif uid in legacy or fingerprints[sig]:
+        decision = "review-active-equivalence"
+    elif len(matches) > 1:
+        decision = "review-source-overlap"
+    else:
+        decision = "owner-confirmed-review"
+    decisions[decision] += 1
+    row.extend([decision, "|".join(sorted(fingerprints[sig] | {v for _, v in matches if v != uid}))])
+
+with output.with_name("0606-staging.csv").open("w", encoding="utf-8", newline="") as stream:
+    writer = csv.writer(stream)
+    writer.writerow("package archiveSha uid group route model mixed diagramRole fullPromptHash gate overlaps".split())
+    writer.writerows(staging)
+summary = dict(packages=manifest, assessments=forms, gates=decisions, staged=len(staging))
+output.with_name("0606-manifest.json").write_text(json.dumps(summary, sort_keys=True, indent=2), encoding="utf-8")
+print("Planned", len(staging), "positions including worked examples.", decisions)

@@ -1,5 +1,6 @@
 "use client";
 
+import {assessmentChapters} from "@/lib/night-assessment-index";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -365,6 +366,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, checkpoints, onCh
     case "igcseProbabilityLab":
     case "igcseStatisticsLab":
     case "signedArea":
+    case "additionalExperiment":
     case "secantTangent":
       return <StudyExplorer block={block} />;
     case "statisticsEnrichment":
@@ -434,12 +436,12 @@ type PaperReview = Record<string, Pick<StudyPaperQuestion, "solution" | "marking
 
 const assessmentTitles = { "addmaths-counting": "Additional Mathematics permutations and combinations", "addmaths-trigonometry": "Additional Mathematics trigonometry", "addmaths-circular-measure": "Additional Mathematics circular measure", "addmaths-circles": "Additional Mathematics coordinate geometry of the circle", "addmaths-lines": "Additional Mathematics straight line graphs", "addmaths-logarithms": "Additional Mathematics logarithms and exponentials", "addmaths-equations": "Additional Mathematics equations and graphs", "addmaths-polynomials": "Additional Mathematics polynomials", "addmaths-quadratics": "Additional Mathematics quadratics", differentiation: "Differentiation", functions: "Functions", "coordinate-geometry": "Coordinate geometry", geometry: "Geometry", mensuration: "Mensuration", trigonometry: "Trigonometry", "transformations-vectors":"Transformations and vectors", probability:"Probability", statistics:"Statistics" };
 export function StaffStudyAssessments({ chapter, handoutPath, panelId }: {
-  chapter: keyof typeof assessmentTitles; handoutPath?: string; panelId?: string;
+  chapter: keyof typeof assessmentTitles | typeof assessmentChapters[number]["packageKey"]; handoutPath?: string; panelId?: string;
 }) {
   const [papers, setPapers] = useState<StaffStudyAssessment[]>([]);
   const [loading, setLoading] = useState(false), [failed, setFailed] = useState(false);
   return <section className="card" id={panelId}>
-    <h2>{assessmentTitles[chapter]} assessments</h2>
+    <h2>{assessmentChapters.find(c=>c.packageKey===chapter)?.title ?? assessmentTitles[chapter as keyof typeof assessmentTitles]} assessments</h2>
     {!papers.length && <Button type="button" disabled={loading} onClick={async () => {
       setLoading(true);
       setFailed(false);

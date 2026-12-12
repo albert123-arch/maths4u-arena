@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import type { ExplorerBlock } from "@/lib/classroom-presentation-model";
 
+const AdditionalExperiment = dynamic(() => import("./additional-experiment"));
 const CircularExplorer = dynamic(() => import("./circular-explorer"));
 const EquilibriumExplorer = dynamic(() => import("./equilibrium-explorer"));
 const ProjectilesExplorer = dynamic(() => import("./projectiles-explorer"));
@@ -278,8 +279,10 @@ export function StudyExplorer({ block }: { block: ExplorerBlock }) {
       return <PowerExplorer lab={block.lab} />;
     case "signedArea":
       return <SignedAreaExplorer />;
+    case "additionalExperiment":
+      return <AdditionalExperiment key={block.id} mode={block.mode} />;
     case "secantTangent":
-      return <SecantTangentExplorer />;
+      return <SecantTangentExplorer normal={block.normal}/>;
     case "motionlab":
       return <MotionExplorer chapter={block.chapter} mode={block.mode} />;
     case "hooke":

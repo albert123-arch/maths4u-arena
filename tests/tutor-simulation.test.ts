@@ -106,7 +106,7 @@ test("QA entry point requires a named test owner and resets to disabled",async t
   await runTutorFixture(owner,{command:"enable"});
   await runTutorFixture(owner,grant);
   const response=await runTutorFixture(owner,{command:"ask",body:request()});
-  assert("reply" in response && response.reply.assisted);
+  assert("reply" in response && response.reply?.assisted);
   const off=await runTutorFixture(owner,{command:"disable"});
   assert(!off.status.enabled && !off.status.expires && off.status.realGrants===0);
 });

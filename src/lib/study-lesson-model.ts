@@ -52,7 +52,8 @@ export type StudyBlock =
   | { kind: "addmathsCountingLab"; id: string; studio: import("./addmaths-counting-lab").CountingStudio }
   | { kind: "seriesConvergence"; id: string }
   | { kind: "pascalBinomial"; id: string }
-  | { kind: "secantTangent"; id: string }
+  | { kind: "secantTangent"; id: string; normal?: boolean }
+  | { kind: "additionalExperiment"; id: string; mode: import("./additional-workshop").Studio }
   | { kind: "signedArea"; id: string }
   | { kind: "uniformAcceleration"; id: string }
   | { kind: "forceLab"; id: string; lab: import("./force-lab-model").ForceLab }

@@ -1,3 +1,4 @@
+import {canUseTeacherLibrary} from "./teacher-account-model";
 import type { Metadata } from "next";
 import { cache } from "react";
 import { connection } from "next/server";
@@ -142,7 +143,7 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
       item.anchor === packaged.lessonId && item.packageKey === packaged.packageKey && item.version === packaged.version);
     if (!chapter) notFound();
     const view = await resolveRequestView((await cookies()).get(COOKIE)?.value);
-    if (!view.actor || view.lens || !isTeacher(view.actor)) notFound();
+    if (!view.actor || view.lens || !isTeacher(view.actor) || (chapter.protectedForm && !canUseTeacherLibrary(view.actor))) notFound();
     await assertLessonVisible(null, packaged.lessonId);
     const { default: assessments } = await chapter.load();
     const assessment = assessments.find(form => form.id === search.form);
@@ -153,7 +154,7 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
     const calculator = chapter.calculatorInstruction ?? (assessment.calculatorPolicy.startsWith("Non-calculator")
       ? "Work without a calculator." : "You may use a calculator.");
     return <StudyPaperPrint paper={{ paperNumber: assessment.id === "A" ? 1 : 2, questions }}
-      path={path} title={assessment.title} handout={{ course: "Cambridge IGCSE Additional Mathematics 0606",
+      path={path} title={assessment.title} handout={{ course: chapter.courseTitle ?? "Cambridge IGCSE Additional Mathematics 0606",
         calculator, questionsPerPage: chapter.questionsPerPage ?? 3, pageSizes: chapter.pageSizes,
         returnAnchor: chapter.panelId }} />;
   }
