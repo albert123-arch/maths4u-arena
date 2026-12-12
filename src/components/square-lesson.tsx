@@ -249,7 +249,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     { label:"Chapter check · 3 decisions", checks:extra.filter(check=>/^decision-\d+$/.test(check.id)) },
   ];
   const remainingPractice = extra.filter(check=>!/^(entry|decision)-\d+$/.test(check.id));
-  const written = plan && lesson.questions.find(q => q.uid === plan.written);
+  const written = plan && (plan.written ? lesson.questions.find(q => q.uid === plan.written) : readyExams[0] ?? exams[0]);
   const coreEnd = written && current.uid === plan?.core.at(-1);
   const next = (plan ? group.questions : primary).find(q => !state.snapshot.states[q.family]?.correct) ?? nextExam ?? (examRoute?.starters.length ? undefined : primary[0]);
   const markRead = actor && !teacher && <Button disabled={!!lens || !state.ready || !!state.snapshot.notesRead} onClick={() => void state.markRead()}>{state.snapshot.notesRead ? t("✓ Конспект прочитан", "✓ Notes marked as read") : t("Отметить прочитанным", "Mark notes as read")}</Button>;
@@ -412,6 +412,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       <div className="square-next row">{plan ? <>
         {pilot && collection(current) === "variant" && <Button variant="text" onClick={()=>choose(groups.find(g=>g.key==="short")!.questions[0])}>Core practice</Button>}
         {collection(current) === "short" && groups.some(g=>g.key==="variant") && <Button variant="text" onClick={()=>choose(groups.find(g=>g.key==="variant")!.questions[0])}>More practice</Button>}
+        {!written && lesson.relatedWritten?.[0] && <ButtonLink href={lesson.relatedWritten[0].href}>Written question</ButtonLink>}
         {written && (pilot || !coreEnd) && <ButtonLink href={topic.path + "?exam=" + written.uid + "#challenge"}>Written question</ButtonLink>}
       </> : next && !(examViewer && isExamQuestion(next)) ? <Button onClick={() => choose(next)}>{t("Следующий шаг →", "Next step →")}</Button> : <ButtonLink href="#challenge">{t("Экзаменационная практика →", "Try exam-style practice →")}</ButtonLink>}{current.variantIndex===undefined && lesson.questions.some(q => q.family === current.family && q.uid !== current.uid) && <Button onClick={() => choose(lesson.questions.filter(q => q.family === current.family && q.uid !== current.uid).sort((a, b) => (state.snapshot.seen[a.uid] ?? 0) - (state.snapshot.seen[b.uid] ?? 0))[0])}>{t("Новый вариант", "Try a fresh variant")}</Button>}<a href="#examples">{t("Повторить метод", "Review the method")}</a></div>
       {(!teacher || lens) && <SquareSaveNotice state={state} />}

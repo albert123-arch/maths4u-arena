@@ -1142,7 +1142,7 @@ function baseLessonById(id: string, version?: string): AuthoredLesson | undefine
   }
   if (/^fm_(?:hooke|variable|momentum)_/.test(id)) return hookePresentation(raw);
   const lab = furtherLabByLesson.get(id);
-  const revisedPure = /^fp[12]_/.test(id) && (!version || version === "1.2.1" || version === "1.2.2");
+  const revisedPure = /^fp[12]_/.test(id) && (!version || version === "1.2.1" || version === "1.2.2" || version === "1.2.3");
   if (lab && (!version || version === lab.version || revisedPure)) {
     const decisions = pureDecisions(id);
     const practice = decisions.length ? {

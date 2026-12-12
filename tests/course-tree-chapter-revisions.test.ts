@@ -39,3 +39,19 @@ test('archive navigation still rejects a changed state or an unverified predeces
  await assert.rejects(syncEnabledCourseTree(fixture([],true).tx,{} as Actor,'fp1'),{code:'PACKAGE_CHANGED'});
  await assert.rejects(syncEnabledCourseTree(fixture([],false,true).tx,{} as Actor,'fp1'),{code:'PACKAGE_CHANGED'});
 });
+
+test("FP1 staging recognises exact 1.2.x siblings but excludes arbitrary ancestors",()=>{
+ for(const key of ["9231-fp1-summation","9231-fp1-matrices1"]){
+  const pack=contentPackage(key);
+  for(const version of ["1.2.0","1.2.1","1.2.2"]){
+   const fingerprint=packageFingerprint(contentPackage(key,version));
+   const state={state:"PUBLISHED",version,fingerprint};
+   assert.deepEqual(reviewedPendingTreeRevision(pack,state,true),{fromVersion:version,fromFingerprint:fingerprint});
+   assert.equal(reviewedPendingTreeRevision(pack,state,false),undefined);
+   assert.equal(reviewedPendingTreeRevision(pack,{...state,fingerprint:"a".repeat(64)},true),undefined);
+   assert.equal(reviewedPendingTreeRevision(pack,{...state,state:"DRAFT"},true),undefined);
+  }
+  const earlier=bankRevision(key,"1.2.0")!.previous;
+  assert.equal(reviewedPendingTreeRevision(pack,{state:"PUBLISHED",version:earlier.version,fingerprint:packageFingerprint(earlier)},true),undefined);
+ }
+});

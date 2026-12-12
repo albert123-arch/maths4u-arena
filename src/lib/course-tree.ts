@@ -5,7 +5,7 @@ import { admin, digest, lockUser, type Actor } from './security';
 import { ensure } from './errors';
 import { archiveAdmin } from './content-access';
 import { cambridgeTask } from './cambridge-access';
-import { contentPackages, bankRevision } from './content-package-content';
+import { contentPackages, bankRevision, packageAncestors } from './content-package-content';
 import type { ContentPackage } from './content-package-schema';
 import { notationProgressPolicy } from './content-progress-policy';
 import { buildCourseTreePlan, unallocatedId, type TreeInput } from './course-tree-plan';
@@ -21,7 +21,14 @@ export function reviewedPendingTreeRevision(pack:ContentPackage,state:InstalledC
  if(notation)return notation;
  const revision=bankRevision(pack.key);
  if(!revision||revision.current.version!==pack.version||digest(JSON.stringify(revision.current))!==digest(JSON.stringify(pack)))return;
- const previous=revision.previous,fromFingerprint=digest(JSON.stringify(previous));
+ // Both reviewed chains must coexist while sibling chapters are being installed.
+ // This only defers tree synchronisation. The caller also verifies the exact
+ // APPLIED receipt and the importer still requires every immediate predecessor.
+ const staged = pack.version==="1.2.3" && ["9231-fp1-summation","9231-fp1-matrices1"].includes(pack.key)
+   && ["1.2.0","1.2.1"].includes(state.version);
+ const previous=staged ? packageAncestors(pack).find(p=>p.version===state.version) : revision.previous;
+ if(!previous)return;
+ const fromFingerprint=digest(JSON.stringify(previous));
  if(state.version!==previous.version||state.fingerprint!==fromFingerprint)return;
  return {fromVersion:previous.version,fromFingerprint};
 }

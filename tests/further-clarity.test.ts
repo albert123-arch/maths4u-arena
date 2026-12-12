@@ -5,7 +5,7 @@ import { contentPackage, contentPackages, questionPackageVersion } from "../src/
 import { furtherClarityCounts } from "../src/lib/further-clarity";
 import { gradeSquare, squareQuestion } from "../src/lib/square-content";
 import { furtherWrittenLinks } from "../src/lib/further-written-links";
-import { furtherPractice } from "../src/lib/further-practice";
+import { furtherPractice,purePractice } from "../src/lib/further-practice";
 import { studyLayout } from "../src/lib/authored-study";
 
 const pure = contentPackages.filter(p => p.key.startsWith("9231-fp"));
@@ -14,7 +14,7 @@ const by = (suffix:string) => questions.find(q => q.id.endsWith(suffix))!;
 
 test("all Pure questions keep identity, marks, expected answers and release lineage", () => {
   assert.equal(pure.length,13);
-  assert.equal(new Set(questions.map(q=>q.id)).size,1674);
+  assert.equal(new Set(questions.map(q=>q.id)).size,1696);
   for (const [key,count] of Object.entries(furtherClarityCounts)) {
     const previous = contentPackage(key,"1.2.0"), current = contentPackage(key,"1.2.1");
     assert.equal(current.version,"1.2.1");
@@ -106,4 +106,27 @@ test("pilot fields accept independent values and reject common errors",()=>{
     assert.equal(gradeSquare(q,right).correct,true,uid);
     assert.equal(gradeSquare(q,wrong).correct,false,uid);
   }
+});
+
+test("all fifteen flagged lessons separate different reasoning from extra repetitions",()=>{
+  let lessons=0,added=0;
+  for(const p of pure.filter(p=>p.version==="1.2.3")){
+    const earlier=contentPackage(p.key,"1.2.2");
+    assert.deepEqual(p.questions.slice(0,earlier.questions.length),earlier.questions);
+    for(const l of p.lessons){
+      const plan=purePractice(l.id,p.version);
+      if(!plan)continue;
+      lessons++;
+      const core=plan.core.map(uid=>p.questions.find(q=>q.lesson===l.key && q.id===uid)!);
+      assert.equal(new Set(core.map(q=>q.family_uid)).size,3);
+      for(const q of core.filter(q=>q.id.startsWith("arena-fp1-"))){
+        const model=squareQuestion(q.id,l.id);
+        const right=Object.fromEntries(q.fields.map(f=>[f.key,String(f.expected)]));
+        assert(gradeSquare(model,right).correct,q.id);
+        assert(!gradeSquare(model,{...right,value1:"-111"}).correct,q.id);
+        added++;
+      }
+    }
+  }
+  assert.deepEqual([lessons,added],[15,22]);
 });

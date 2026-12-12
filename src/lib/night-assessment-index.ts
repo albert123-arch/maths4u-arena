@@ -2,8 +2,8 @@
 export const assessmentChapters=[
   {"packageKey":"9231-fp1-roots","anchor":"fp1_roots_coefficients","version":"1.2.1","title":"Roots of polynomial equations"},
   {"packageKey":"9231-fp1-rational","anchor":"fp1_rational_introduction","version":"1.2.0","title":"Rational functions"},
-  {"packageKey":"9231-fp1-summation","anchor":"fp1_series_power_sums","version":"1.2.2","title":"Summation of series"},
-  {"packageKey":"9231-fp1-matrices1","anchor":"fp1_matrices_operations","version":"1.2.2","title":"Matrices 1"},
+  {"packageKey":"9231-fp1-summation","anchor":"fp1_series_power_sums","version":"1.2.3","title":"Summation of series"},
+  {"packageKey":"9231-fp1-matrices1","anchor":"fp1_matrices_operations","version":"1.2.3","title":"Matrices 1"},
   {"packageKey":"9231-fp1-polar","anchor":"fp1_polar_coordinates","version":"1.2.1","title":"Polar coordinates"},
   {"packageKey":"9231-fp1-vectors","anchor":"fp1_vectors_fundamentals","version":"1.2.0","title":"Vectors"},
   {"packageKey":"9231-fp1-induction","anchor":"fp1_induction_principle","version":"1.2.1","title":"Proof by induction"},

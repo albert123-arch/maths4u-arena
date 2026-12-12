@@ -913,3 +913,9 @@ Owner confirmed Maths4U provenance for the five new 0606 releases. Supplied math
 ### 2026-12-13 · N4
 
 N4 · 131 new paper questions in protected forms. Tests verified routes, marks, unique stems, disjoint chapter family labels and KaTeX. Typecheck passed before the delayed set, focused tests and lint after it. QA Edge and WebKit 108 endpoint checks with 6 synthetic roles over 18 chapters. Sampled print on three anchors (five, five and four A4 pages), no answers in pupil copies. Repeat on the final candidate. No student outcomes measured.
+
+### 2026-12-13 · N3
+
+N3 · Summation and Matrices 1 extend the previous 1.2.2 pilot with 22 immutable short problems covering the remaining 13 lessons. Extra versions stay reachable. All 15 route tests, prior identities, grading, 80 links and 124 lesson coverage passed. Replays in QA matched with no change in 12 protected tables. A production-copy rehearsal exposed a course tree synchronisation issue when multiple FP1 siblings are awaiting revisions. Recognise precisely the two reviewed chains at 1.2.0 and 1.2.1 in addition to 1.2.2, requiring the original publication receipt. Four tree tests passed.
+
+The reproducible matrix records 409 lessons, 72 chapter packages, 381 Pure retry pairs, 261 matching numeric masks. Replacing arbitrary angle-bracket spans had hidden the inequality in M4U-9231-ODE-V2-L02-P01 and its variant. Stripping recognised HTML tags only preserves the initial-value sign. This explains the earlier 262. Reported shape similarity measures repeated practice, not identity.
