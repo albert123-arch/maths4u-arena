@@ -6,6 +6,7 @@ import { splitIndependentMatrixDisplays } from "./matrix-display";
 import extension from "../../content/original/quadratics-extension-20261105-v1.json";
 import lowerSecondaryDiagrams from "../../content/original/0862/practice-diagrams.json";
 import stage8Finish from "../../content/original/0862/stage8-finish.json";
+import {stage9View} from "./stage9-visuals";
 import stage7Rotation from "../../content/original/0862/stage-7-rotation-visuals.json";
 import additionalMathsDiagrams from "../../content/original/0606/practice-diagrams.json";
 import circularMeasurePracticeDiagrams from "../../content/original/0606/circular-measure-practice-diagrams.json";
@@ -117,6 +118,10 @@ function displayPairs(id:string, html:string) {
 function practicePrompt(question: SourceQuestion,topic:QuadraticTopic) {
   // A lesson may present the same givens in a new way without changing the
   // original prompt used for grading, assignments or historical versions.
+  const view=stage9View(topic.lessonId);
+  if(view && view.version===topic.version && Object.hasOwn(view.practice,question.id)){
+    question={...question,prompt_html:view.practice[question.id]};
+  }
   if (topic.version === "1.1.0" && topic.lessonId.startsWith("lower-0862-s8-") && Object.hasOwn(stage8Finish.practice,question.id)) {
     question = {...question,prompt_html:stage8Finish.practice[question.id as keyof typeof stage8Finish.practice]};
   }

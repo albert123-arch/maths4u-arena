@@ -56,7 +56,7 @@ Each question family was authored around an objective and reasoning pattern. The
 
 Thinking and working mathematically are practised across the lessons. Learners explain why a relation holds, compare strategies or cases, and improve a drawing, survey or conclusion in response to evidence.
 
-## Built and checked
+## Initial edition
 
 | Item | Count |
 | --- | ---: |
@@ -71,3 +71,24 @@ Thinking and working mathematically are practised across the lessons. Learners e
 | Original SVG figures referenced by these chapters | 25 |
 
 The stage generator creates the manifests and student materials from one reviewed set of teaching sections and problem families. Independent package verification validated all 1,448 bank records, all 432 study answer keys and their misconception responses, rendered maths and the linked original figures.
+
+## Local classroom edition · 12 December 2026
+
+The 32 lesson rows above reference 55 distinct framework codes. The additional Test a claim lesson brings the total to 33. The current 11 packages contain 1,555 questions. The 46 new checks are formative and separate from that count. This is a mapping to the local framework inventory. It does not measure mastery.
+
+Each lesson opens **Try a different problem** from Notes or Practice. Use the student’s written explanation alongside the check of the entered values. For a mixed return later in the week, ask for a second example below without naming a method. Keep the two timed Checkpoint papers separate.
+
+| Thinking and Working Mathematically | First task | Return in another context | Evidence to look for |
+| --- | --- | --- | --- |
+| Specialising | Expressions · Match the machine | Test a claim · Always, sometimes or never? | Tests a particular value in the original claim. |
+| Generalising | Sequencing · The missing row | Expressions · Recover the hidden length | Gives a rule and checks a different input. |
+| Conjecturing | Sequencing · Two possible rules | Compound percentages · Reverse the sale | Makes a prediction and names a test that could overturn it. |
+| Convincing | Linear systems · Why no meeting point? | Test a claim · Always, sometimes or never? | Explains why the argument works for all permitted inputs. |
+| Characterising | Equations and limits · Which bottle passes? | Inputs and rules · Two inputs, one output | Specifies an endpoint or exceptional value and explains its effect. |
+| Classifying | Number types · Can the border be exact? | Data collection · A fairer sample | Sorts possible lengths or sample designs using a stated criterion. |
+| Critiquing | Compare and question · A dramatic headline | Compound rates · The average speed trap | Identifies the false comparison and computes a valid one. |
+| Improving | Expressions · What was left out? | Bearings and construction · A wrong return bearing | Repairs a diagram or calculation and verifies the correction. |
+
+### Updating the visuals
+
+Run `node --import tsx scripts/content/prepare-0862-stage9-visuals.mjs` after reviewing a changed package. The generator reads public question statements and worked-example givens. Inspect the new statement, model, discussion prompt and final graph together before enabling a new version. Preserve existing content hashes for earlier editions. The lesson renderer applies the presentation only for the listed package version. Independent checks use stable IDs prefixed with `s9-transfer-`. Their answer keys stay on the server.

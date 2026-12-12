@@ -39,7 +39,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   const preview = lens?.mode === "USER";
   const { fields } = check;
   const workspace = check.workspace;
-  const reasoning = /^(s7-apply|s8-transfer)-/.test(check.id);
+  const reasoning = /^(s7-apply|s[89]-transfer)-/.test(check.id);
   const symmetry = workspace?.kind === "symmetry" ? workspace : undefined;
   const fractions = workspace?.kind === "fractions" ? workspace : undefined;
   const puzzle = workspace?.kind === "puzzle" ? workspace.part : undefined;

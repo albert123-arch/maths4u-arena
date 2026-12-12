@@ -30,6 +30,7 @@ const FractionExample = dynamic(() => import("./stage-seven-fractions").then(mod
 const ExampleModel = dynamic(() => import("./stage-seven-models"));
 const MiniLab = dynamic(() => import("./stage-seven-labs"));
 const StageEightStudio = dynamic(() => import("./stage-eight-studio"));
+const StageNineStudio = dynamic(() => import("./stage-nine-studio"));
 const exampleAnchor = (index: number) => "worked-example-" + (index + 1);
 const subscribeToHydration = () => () => {};
 type StudyTeaching = { topic: Pick<SquareLesson["topic"], "path" | "lessonId"> & {version?:string}; examples: SquareLesson["examples"] };
@@ -147,10 +148,11 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
             </details>}
           </nav>}
           {section.id === "symmetry-trail" && <SymmetryStart />}
-          {index===0 && !menu?.display.focused && !display?.focused && sections.some(s=>s.id==="s8-transfer") &&
-            <nav className={styles.related} aria-label="Independent work"><a href="#s8-transfer">Try a different problem →</a></nav>}
+          {index===0 && !menu?.display.focused && !display?.focused && sections.filter(s=>/^s[89]-transfer$/.test(s.id)).map(s=>
+            <nav key={s.id} className={styles.related} aria-label="Independent work"><a href={"#"+s.id}>Try a different problem →</a></nav>)}
           {section.id==="s8-transfer" && /-s8-(expressions|equations-intervals|test-a-pattern)$/.test(lesson.topic.lessonId) &&
             <StageEightStudio key={lesson.topic.lessonId} id={lesson.topic.lessonId}/>}
+          {section.id==="s9-transfer" && <StageNineStudio id={lesson.topic.lessonId}/>}
           {section.id === "apply" && <MiniLab lesson={stageSevenLessonNumbers.get(lesson.topic.lessonId)} />}
           {section.blocks.map((block, i) => (
             <Fragment key={block.kind === "check" ? block.id : i}>

@@ -349,7 +349,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
       {examRoute?.needs[current.family] && <ExamPrerequisites lesson={lesson} family={current.family} />}
       {teacher && !lens ? <TeacherLessonQuestion key={uid} topic={topic} q={current} /> : <SelectedQuestion cache={questionCache} reportReady={restored && sessionReady} topic={topic} key={topic.version + ":" + current.uid + ":" + (actor?.id ?? "guest")} q={current} enabled={restored && sessionReady && state.ready && !state.error && lens?.mode !== "USER"} onResult={async (event, result) => { await state.record(event, current.family, result); }} />}
       </>}
-      {study?.sections.some(s=>s.id==="s8-transfer") && <p><a href="#s8-transfer">Try a different problem →</a></p>}
+      {study?.sections.filter(s=>/^s[89]-transfer$/.test(s.id)).map(s=><p key={s.id}><a href={"#"+s.id}>Try a different problem →</a></p>)}
       {rotationMissions.length>0 && <details>
         <summary>Rotation workshop</summary>
         <p>{rotationMissions.filter(q=>solvedMissions.has(q.uid)).length} of {rotationMissions.length} solved · {rotationMissions.filter(q=>soloMissions.has(q.uid)).length} without a hint</p>

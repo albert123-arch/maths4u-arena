@@ -67,7 +67,7 @@ function machine(input,ops,output){
 }
 
 const xTicks = (lo,hi,step) => Array.from({length:Math.round((hi-lo)/step)+1},(_,i)=>lo+i*step);
-function axes(points,{xName="x",yName="y",timeTicks,domain=[],height=288}={}){
+export function axes(points,{xName="x",yName="y",timeTicks,domain=[],height=288}={}){
   const all=[...points,...domain];
   const allX=all.map(p=>p[0]),allY=all.map(p=>p[1]);
   const auto = (numbers,ticks) => {
@@ -94,7 +94,7 @@ function axes(points,{xName="x",yName="y",timeTicks,domain=[],height=288}={}){
   return { drawing,x,y,height };
 }
 
-function unnumberedAxes(){
+export function unnumberedAxes(){
   let drawing="";
   const left=51,top=32,unit=26;
   for(let i=0;i<=12;i++) drawing+=line([left+unit*i,top],[left+unit*i,top+7*unit],grid);

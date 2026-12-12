@@ -122,7 +122,7 @@ function symmetryFigure(text) {
 
 // Build from the given stem only. Inverse problems may show both observations.
 // An image, axis of reflection or transformed length is never calculated here.
-function figure(question) {
+export function figure(question) {
   const text = question.prompt_html.split(/<\/p>/)[0].replace(/<[^>]+>/g,"");
   const pairs = [...text.matchAll(/\((-?\d+),\s*(-?\d+)\)/g)].map(match => [Number(match[1]), Number(match[2])]);
   const requirePairs = n => assert.equal(pairs.length, n, question.id + " " + text);

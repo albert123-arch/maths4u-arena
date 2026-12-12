@@ -1,5 +1,6 @@
 // Run from the project root with node --import tsx.
 import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { contentPackage } from "../../src/lib/content-package-content.ts";
@@ -191,10 +192,12 @@ function bearings(stem) {
     + (rightAngle ? " base." : " long."), { height: 242, schematic: true });
 }
 
-const builders = {
+export const builders = {
   "circles-compound": circles, "units-volume": solids, "surface-symmetry": solids, pythagoras,
   "polygons-angles": polygonAngles, "bearings-construction": bearings,
 };
+if(process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) prepare();
+function prepare(){
 const keys = ["0862-s9-shape-and-measure", "0862-s9-angles-and-constructions"];
 const previousVersion = "1.1.0", version = "1.1.1";
 const counts = {};
@@ -231,3 +234,4 @@ assert.deepEqual(counts, {
 });
 writeFileSync(root + "/stage9-geometry-editions.json", JSON.stringify(editions, null, 2) + "\n");
 console.log(JSON.stringify(counts));
+}

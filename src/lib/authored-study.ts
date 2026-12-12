@@ -181,6 +181,7 @@ import stage8StraightLines from "../../content/original/0862/stage-8-straight-li
 import stage8StraightLinesBank from "../../content/original/0862/stage-8-straight-lines-bank.json";
 import stage8Thinking from "../../content/original/0862/stage-8-thinking-study.json";
 import stage9Study from "../../content/original/0862/stage-9-study.json";
+import {stage9Lesson} from "./stage9-learning";
 import stage9SpiralEditions from "../../content/original/0862/stage-9-spiral-editions.json";
 import stage9RatioModels from "../../content/original/0862/stage-9-ratio-models-study.json";
 import stage9RatioModelsBank from "../../content/original/0862/stage-9-ratio-models-bank.json";
@@ -975,6 +976,7 @@ const stage8TileInvestigation: AuthoredLesson["sections"][number] = {
 
 function lessonById(id: string, version?: string): AuthoredLesson | undefined {
   const lesson=baseLessonById(id,version);
+  if(lesson && id.startsWith("lower-0862-s9-"))return stage9Lesson(id,version,lesson);
   if(lesson && id.startsWith("lower-0862-s8-")){
     const extension=stage8Extension(id,version);
     return extension?{...lesson,sections:[...lesson.sections,extension]}:lesson;
