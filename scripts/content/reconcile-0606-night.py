@@ -199,6 +199,28 @@ with output.open("w", encoding="utf-8", newline="") as stream:
     writer = csv.writer(stream)
     writer.writerow("archive sha group uid family topic activePackage version diagnostic mixed promptHash samePrompt disposition".split())
     writer.writerows(rows)
+# Produce a cross-chapter history without treating an unselected variant as a missing item.
+selection = {}
+for record in rows:
+    archive, _, _, uid, family, _, target, version = record[:8]
+    if not family or not archive.startswith("0606_Chapter") or archive.startswith("0606_Chapter11"):
+        continue
+    entry = selection.setdefault((archive, family), {"ids": [], "published": []})
+    entry["ids"].append(uid)
+    if target:
+        entry["published"].append((uid,target,version))
+with output.with_name("0606-previous-families.csv").open("w", encoding="utf-8", newline="") as stream:
+    writer = csv.writer(stream)
+    writer.writerow(["archive","family","all_source_ids","mapped_ids","targets","decision"])
+    for (archive, family), entry in sorted(selection.items()):
+        exact = entry["published"]
+        decision = "retain published selection" if exact else "no direct UID, retain for model review"
+        writer.writerow([archive, family, "|".join(entry["ids"]), "|".join(v[0] for v in exact),
+                         "|".join(v[1]+"@"+v[2] for v in exact), decision])
+assert len(selection) == 562
+assert sum(bool(entry["published"]) for entry in selection.values()) == 442
+assert sum(len(entry["published"]) for entry in selection.values()) == 443
+assert legacy["M4U-0606-EIG-D10-01"][0] == "0606-logarithms-exponentials"
 print(len(rows), "positions,", sum(r[9] for r in rows), "mixed links")
 
 decisions = Counter()
