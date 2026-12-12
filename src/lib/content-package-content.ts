@@ -263,6 +263,7 @@ import stage8GraphEdition from "../../content/original/0862/stage8-graph-edition
 import stage8ModelEditions from "../../content/original/0862/stage8-model-editions.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
 import stage9SpiralEditions from "../../content/original/0862/stage-9-spiral-editions.json";
+import { clarifyFurtherQuestion, furtherClarityCounts } from "./further-clarity";
 import furtherLabEditions from "../../content/original/9231-labs/editions.json";
 import stage7Algebra from "../../content/original/0862/stage-7-algebra-v1.json";
 import stage7ShapeMeasure from "../../content/original/0862/stage-7-shape-measure-v1.json";
@@ -652,6 +653,15 @@ for (const [key, edition] of Object.entries(furtherLabEditions)) {
     retiredQuestions: [],
     preserveAllQuestions: true,
   });
+  bankRevisions.set(key, revision);
+  revisionHistory.push(revision);
+}
+for (const [key, count] of Object.entries(furtherClarityCounts)) {
+  const previous = bankRevisions.get(key)?.current;
+  if (previous?.version !== "1.2.0") throw Error("Unexpected Pure edition " + key);
+  const questions = previous.questions.flatMap(clarifyFurtherQuestion);
+  if (questions.length !== count) throw Error("Unexpected number of Pure corrections " + key);
+  const revision = reviseQuestionBank(previous, { version: "1.2.1", questions });
   bankRevisions.set(key, revision);
   revisionHistory.push(revision);
 }

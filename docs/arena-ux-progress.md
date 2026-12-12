@@ -874,3 +874,7 @@ Physical Safari and registration on an Apple device, the on-screen keyboard, the
 
 - Course links acknowledge navigation and suppress repeated taps. Question bank and lesson Practice now have distinct destinations. Added searchable book contents on published package lessons, explicit lesson starts, direct question links and history. Standard practice shows the card before browsing controls.
 - Three focused Edge cases passed across runs. One local server restart refused an initial connection, then the isolated retry passed. The directory lookup returned identical guest data for five catalogues with the indexed query result. See [night log](arena-night-progress.md) for remaining acceptance.
+
+## 2026-12-12 • Further Pure clarity corrections
+
+Eight immutable 1.2.1 editions correct 36 questions, including recurrence indices, reciprocal notation, differential equation constants, the requested quantities, angular conventions and four malformed Maclaurin exponents. Free oscillations and forced resonance have separate links. Six native checks passed. QA repeated eight dry runs as ALREADY_APPLIED with twelve preserved table hashes. TypeScript passed with a larger heap and focused lint passed. No production changes.

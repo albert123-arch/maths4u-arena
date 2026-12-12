@@ -1122,8 +1122,17 @@ function baseLessonById(id: string, version?: string): AuthoredLesson | undefine
   }
   if (/^fm_(?:hooke|variable|momentum)_/.test(id)) return hookePresentation(raw);
   const lab = furtherLabByLesson.get(id);
-  if (lab && (!version || version === lab.version)) {
-    if (id === lab.anchor) return { ...raw, sections: [...raw.sections,lab.section] };
+  const revisedPure = /^fp[12]_/.test(id) && (!version || version === "1.2.1");
+  if (lab && (!version || version === lab.version || revisedPure)) {
+    if (id === lab.anchor) {
+      const section = revisedPure && id === "fp2_ode_forcing" ? {
+        ...lab.section, practiceLinks: [
+          { title: "Apply initial conditions to free oscillations", href: lab.section.practiceLinks![0].href },
+          { title: "Try a forced equation with resonance", href: "/courses/maths4u-9231-fp2/topics/fp2_ode_oscillations?exam=m4u-9231-fp2-06-054-v1#challenge" },
+        ],
+      } : lab.section;
+      return { ...raw, sections: [...raw.sections,section] };
+    }
     return { ...raw, sections: raw.sections.map((section,index) => index === raw.sections.length-1
       ? { ...section, studyLinks: [...(section.studyLinks ?? []), { title: lab.section.title, href: lab.path }] }
       : section) };

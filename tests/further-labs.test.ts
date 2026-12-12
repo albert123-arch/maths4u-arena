@@ -14,7 +14,7 @@ test("all eighteen laboratories preserve the prior bank and connect each lesson 
   for (const [key, config] of Object.entries(study)) {
     const release = editions[key as keyof typeof editions];
     const before = contentPackage(key, release.previousVersion);
-    const current = contentPackage(key);
+    const current = contentPackage(key, config.version);
     assert.equal(current.version, config.version);
     assert.deepEqual(current.lessons, before.lessons);
     assert.deepEqual(current.questions.slice(0,before.questions.length),before.questions);
@@ -28,7 +28,7 @@ test("all eighteen laboratories preserve the prior bank and connect each lesson 
     for (const lesson of current.lessons) {
       lessons++;
       const oldTopic = packageTopic(lesson.id,before.version)!;
-      const currentTopic = packageTopic(lesson.id)!;
+      const currentTopic = packageTopic(lesson.id,current.version)!;
       assert.equal(currentTopic.path,oldTopic.path);
       assert.deepEqual(currentTopic.retiredQuestions,oldTopic.retiredQuestions);
       const sections=studyLayout(lesson.id,current.version,false)!.study.sections;
