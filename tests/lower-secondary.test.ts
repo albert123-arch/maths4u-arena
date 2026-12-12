@@ -107,57 +107,92 @@ test("whole pack capacity is the largest count that fits both stocks", () => {
   }
 });
 
-test("the optional order game keeps previous editions and uses an ordinary written transfer task", () => {
+function assertOrderGame(current: ReturnType<typeof contentPackage>) {
   const id = "lower-0862-s7-ratio-proportion";
-  const [current, pilot, base] = contentPackageVersions("0862-s7-fractions-ratio");
-  assert.deepEqual([current.version, pilot.version, base.version], ["1.2.0", "1.1.0", "1.0.0"]);
-  assert.deepEqual(current.lessons, pilot.lessons);
-  assert.deepEqual(current.questions.slice(0, -1), pilot.questions);
-  assert.equal(current.questions.length, pilot.questions.length + 1);
-  const transfer = current.questions.at(-1)!;
-  assert(!pilot.questions.some(q => q.prompt_html === transfer.prompt_html));
+  const transfer = current.questions.find(question => question.id === id + "-radio-show-0");
+  assert(transfer);
   const partRows = packageTask(current, transfer).parts;
   assert.deepEqual(partRows.map(part => [part.kind, part.maxPoints]), [["MANUAL", 4]]);
   const rubric = squareMarkingRows(squareQuestion(transfer.id, id, current.version));
   assert.deepEqual(rubric.map(row => [row.part, row.marks]), [["a", 1], ["a", 1], ["b", 1], ["b", 1]]);
   const layout = studyLayout(id, current.version, false)!;
-  const previous = studyLayout(id, pilot.version, false)!;
   const share = layout.study.sections.find(section => section.id === "share")!;
-  const oldShare = previous.study.sections.find(section => section.id === "share")!;
   const explorer = share.blocks.find(block => block.kind === "twoPartRatioLab");
   assert(explorer?.orderGame);
-  assert(explorer.orderGame.transferHref.endsWith("?item=" + transfer.id + "#practice"));
+  assert.equal(explorer.orderGame.transferHref, "/courses/maths4u-0862-stage-7/topics/" + id + "?item=" + transfer.id + "#practice");
+  assert(classroomLessonSlides("Ratio", layout, undefined, "#practice")
+    .some(slide => slide.kind === "explorer" && slide.block.kind === "twoPartRatioLab" && slide.block.orderGame));
+  return share;
+}
+
+test("the optional order game added one written task without changing the pilot bank or revision sheet", () => {
+  const id = "lower-0862-s7-ratio-proportion", key = "0862-s7-fractions-ratio";
+  const current = contentPackage(key, "1.2.0"), pilot = contentPackage(key, "1.1.0"), base = contentPackage(key, "1.0.0");
+  assert.deepEqual([current.version, pilot.version, base.version], ["1.2.0", "1.1.0", "1.0.0"]);
+  assert.deepEqual(current.lessons, pilot.lessons);
+  assert.deepEqual(current.questions.slice(0, -1), pilot.questions);
+  assert.equal(current.questions.length, pilot.questions.length + 1);
+  const transfer = current.questions.at(-1)!;
+  assert.equal(transfer.id, id + "-radio-show-0");
+  assert(!pilot.questions.some(q => q.prompt_html === transfer.prompt_html));
+  const share = assertOrderGame(current);
+  const oldShare = studyLayout(id, pilot.version, false)!.study.sections.find(section => section.id === "share")!;
   assert.deepEqual(share.blocks.map(block => block.kind === "twoPartRatioLab" ? { kind: block.kind, id: block.id } : block), oldShare.blocks);
   assert.deepEqual(share.studyLinks, oldShare.studyLinks);
   assert.deepEqual(studyRevision(id, current.version), studyRevision(id, pilot.version));
-  assert(classroomLessonSlides("Ratio", layout, undefined, "#practice")
-    .some(slide => slide.kind === "explorer" && slide.block.kind === "twoPartRatioLab" && slide.block.orderGame));
 });
 
-test("the ratio review connects existing Stage 7 sections and grades two distinct fraction questions", () => {
+test("the active order game still leads to the four-mark written task", () => {
+  assertOrderGame(contentPackage("0862-s7-fractions-ratio"));
+});
+
+test("the seven Stage 7 review links survive compatible bank revisions and start with the pilot", () => {
+  let links = 0;
   for (const [id, trail] of Object.entries(ratioStudyTrail)) {
-    const layout = studyLayout(id, packageTopic(id)!.version)!;
-    assert.deepEqual(layout.study.sections.find(section => section.id === trail.section)?.studyLinks, trail.links);
+    const topic = packageTopic(id)!;
+    const versions = contentPackageVersions(topic.packageKey!).map(pack => pack.version);
+    assert(versions.includes(trail.version));
+    assert(versions.includes(topic.version));
+    for (const version of versions) {
+      const section = studyLayout(id, version)!.study.sections.find(section => section.id === trail.section);
+      assert(section, id + " " + version);
+      const beforePilot = version === "1.0.0" && trail.version === "1.1.0";
+      assert.deepEqual(section.studyLinks, beforePilot ? undefined : trail.links, id + " " + version);
+    }
+    links += trail.links.length;
     for (const link of trail.links) {
-      if (!link.href.startsWith("/")) continue;
+      if (!link.href.startsWith("/")) {
+        assert.equal(link.href, "#review");
+        assert.equal(id, "lower-0862-s7-ratio-proportion");
+        continue;
+      }
       const [target, anchor] = link.href.split("#");
       const uid = target.split("/").at(-1)!.split("?")[0], version = packageTopic(uid)!.version;
       if (anchor?.startsWith("study-check-")) {
         const checkId = anchor.slice("study-check-".length);
         assert(studyLayout(uid, version)?.study.sections.some(s => s.blocks.some(b => b.kind === "check" && b.id === checkId)));
-      } else if (anchor !== "practice") {
+      } else if (anchor === "practice") {
+        assert.equal(link.href, ratioMixedLink.href);
+        assert.equal(squareQuestion(uid + "-camera-0", uid, version).fields.length, 0);
+      } else {
         assert(studyLayout(uid, version)?.study.sections.some(s => s.id === anchor));
       }
     }
   }
-  const id = "lower-0862-s7-ratio-proportion", version = "1.1.0";
-  assert.equal(gradeStudyCheck(id, ratioWholeCheck, "6/16", version)?.status, "correct");
-  assert.match(gradeStudyCheck(id, ratioWholeCheck, "0.6", version)?.feedback ?? "", /3 kites \+ 5 stars = 8 stickers/);
-  assert.equal(gradeStudyCheck(id, ratioWholeRetry, "4/9", version)?.status, "correct");
-  assert.equal(gradeStudyCheck(id, ratioWholeRetry, "3/8", version)?.status, "retry");
+  assert.equal(links, 7);
+});
+
+test("the ratio pilot and active lesson grade two distinct fraction questions", () => {
+  const id = "lower-0862-s7-ratio-proportion";
+  for (const version of ["1.1.0", packageTopic(id)!.version]) {
+    assert.equal(gradeStudyCheck(id, ratioWholeCheck, "6/16", version)?.status, "correct");
+    assert.match(gradeStudyCheck(id, ratioWholeCheck, "0.6", version)?.feedback ?? "", /3 kites \+ 5 stars = 8 stickers/);
+    assert.equal(gradeStudyCheck(id, ratioWholeRetry, "4/9", version)?.status, "correct");
+    assert.equal(gradeStudyCheck(id, ratioWholeRetry, "3/8", version)?.status, "retry");
+    assert.equal(squareQuestion(id + "-camera-0", id, version).fields.length, 0);
+  }
   assert.equal(gradeStudyCheck(id, ratioWholeCheck, "3/8", "1.0.0"), undefined);
   assert.match(ratioMixedLink.href, new RegExp("\\?item=" + id + "-camera-0#practice$"));
-  assert.equal(squareQuestion(id + "-camera-0", id, version).fields.length, 0);
 });
 
 test("ratio review offers a fresh check after help and dates only the latest independent success", () => {

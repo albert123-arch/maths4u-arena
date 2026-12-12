@@ -156,6 +156,7 @@ import stage7Study from "../../content/original/0862/stage-7-study.json";
 import stage7WorkedGeometry from "../../content/original/0862/stage7-worked-geometry.json";
 import stage7Conditions from "../../content/original/0862/stage7-condition-editions.json";
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
+import stage7NumberModelEditions from "../../content/original/0862/stage7-number-model-editions.json";
 import stage7RatioPilot from "../../content/original/0862/stage-7-ratio-pilot-study.json";
 import stage7RatioPilotBank from "../../content/original/0862/stage-7-ratio-pilot-bank.json";
 import stage7RatioOrdersBank from "../../content/original/0862/stage-7-ratio-orders-bank.json";
@@ -378,8 +379,18 @@ const numberStudyEditions = {
   "1.3.1": igcseMensurationStage12GStudy,
 } as unknown as Record<string, Record<string, Pick<AuthoredLesson, "sections" | "examples" | "revision" | "extraPractice">>>;
 
-const lowerSecondaryPilotEditions: Record<string, { previousVersion: string; clarityVersion: string; version: string }> = {
-  "lower-0862-s7-ratio-proportion": stage7SpiralEditions["0862-s7-fractions-ratio"],
+// These question-bank revisions retain the same lesson sections and checkpoints.
+function stage7ReviewEdition(key: keyof typeof stage7SpiralEditions) {
+  const { previousVersion, clarityVersion, version } = stage7SpiralEditions[key];
+  const diagrams = stage7NumberModelEditions.find(item => item.key === key && item.previousVersion === version);
+  return { previousVersion, clarityVersion, version, diagramVersion: diagrams?.version };
+}
+
+const lowerSecondaryPilotEditions: Record<string, { previousVersion: string; clarityVersion: string; version: string; diagramVersion?: string }> = {
+  "lower-0862-s7-fraction-links": stage7ReviewEdition("0862-s7-fractions-ratio"),
+  "lower-0862-s7-ratio-proportion": stage7ReviewEdition("0862-s7-fractions-ratio"),
+  "lower-0862-s7-explain-with-models": stage7ReviewEdition("0862-s7-mathematical-thinking"),
+  "lower-0862-s7-probability-experiments": stage7ReviewEdition("0862-s7-probability"),
   "lower-0862-s8-ratio-proportion": stage8SpiralEditions["0862-s8-fractions-ratio"],
   "lower-0862-s8-straight-lines": stage8SpiralEditions["0862-s8-sequences-graphs"],
   "lower-0862-s9-ratio-models": stage9SpiralEditions["0862-s9-fractions-ratio-proportion"],
@@ -389,7 +400,8 @@ const lowerSecondaryPilotEditions: Record<string, { previousVersion: string; cla
 
 function studyPilotVersion(id: string, version?: string) {
   const edition = lowerSecondaryPilotEditions[id];
-  return edition && (version === edition.version || version === edition.clarityVersion) ? edition.previousVersion : version;
+  return edition && version && (version === edition.version || version === edition.clarityVersion || version === edition.diagramVersion)
+    ? edition.previousVersion : version;
 }
 
 function rawLessonById(id: string, version?: string): AuthoredLesson | undefined {
@@ -1007,8 +1019,6 @@ function lessonById(id: string, version?: string): AuthoredLesson | undefined {
       ...(lesson.extraPractice && { extraPractice: lesson.extraPractice.map(reviseCheck) }),
     };
   }
-  // This visual edition of the practice bank retains the established ratio lesson.
-  if (id === "lower-0862-s7-ratio-proportion" && version === "1.3.1") version = stage7RatioOrdersBank.version;
   const coordinateVersion = id.startsWith("lower-0862-s7-") && version === "1.2.1" ? "1.2.0"
     : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
   const modelEdition = workedModelEditions[id];

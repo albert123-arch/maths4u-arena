@@ -750,3 +750,11 @@ The table uses suffixes of the existing Stage 7 question IDs. Ribbon lengths are
 The isolated imports updated 16 existing tasks, with a further version for the E01-2 illustration. The active releases replayed without changes, and the earlier algebra release fingerprint matched its receipt. Ten learner and assignment table snapshots and the earlier task versions matched.
 
 Twelve native tests, targeted lint and TypeScript passed. Edge checked the written questions, both worked examples and the retained geometry illustrations at 375 and 1280 CSS pixels. View as student opened the worked solution and marking guidance. The angle revision sheet now uses the labelled right-angle figure and renders on one A4 page. E1 and F retain the planned checks on repeated symmetry and parallel-edge tasks.
+
+## 2026-12-12 • Year 7 plan C · Ratio review
+
+At `da7ce751`, 12 of 14 lower-secondary tests passed. An outdated test selected the three newest releases as the original game editions. Separately, compatible question-bank updates had lost five links in 4.1, 5.2 and 9.1. These lessons and 4.4 now resolve their study sections through the chapter's spiral and diagram editions. All seven links work in fractions and ratio 1.3.2, probability 1.1.2 and mathematical thinking 1.1.1. The pre-pilot fraction lessons retain their original behaviour. No package or assignment changes were needed.
+
+All 16 lower-secondary tests and both number-model tests passed. They cover 23 lesson and version combinations, the 1.0.0, 1.1.0 and 1.2.0 history, and the active game's four-mark radio task. TypeScript and targeted ESLint passed.
+
+Edge and WebKit followed all seven links at 375 and 1280 CSS pixels, including the camera question in Practice. In isolated QA at 360 pixels, a pupil's assisted answer prompted a fresh check. Resending the same event created no duplicate. Independent success set a review date exactly seven days later, retained after reload. Teacher touch navigation passed at 768 pixels. View as student at 1366 pixels opened the worked solution and two marking rows without recording attempts or checkpoints. Physical Safari and classroom use remain unverified.
