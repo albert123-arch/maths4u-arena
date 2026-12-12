@@ -901,3 +901,7 @@ All 50 Further Statistics lessons have an original two-step worked data example,
 ### 2026-12-12 · N7
 
 The 8 S1 chapter suites and statistics cards passed 69 tests, including the pre-existing examples and lab checks. Edge loaded both figures and stepped solutions for Normal at 375 px and Counting at 1280 px. Counting required a retry after a dev server restart. Checked the two-slot control. TypeScript and targeted ESLint passed. This is local QA.
+
+### 2026-12-12 · N8
+
+Admin QA simulator restricts entry to the configured test administrator without preview. Separate enable and grant, 15-minute sample access, four actions and immediate revoke. Tested race, timeout, 429, mixed funding, privilege boundaries and denial after expiry. Local memory only. TypeScript and ESLint passed before the final fixture test. Details in ARENA-TUTOR-RU.md.

@@ -80,6 +80,7 @@ export function overviewStorageCapacity(info: FsCapacity | null, supportsInodes:
 }
 
 export type AdminOverviewDto = {
+  tutorSimulation?: true;
   generatedAt: string; timeZone: string; window: { kind: 'rolling7days'; from: string; to: string };
   health: {
     database: { status: 'ok' | 'unavailable'; latencyMs: number | null; checkedAt: string };

@@ -1,3 +1,4 @@
+import {isSimulationOwner} from "./tutor-simulation";
 import { readFile, stat, statfs } from 'node:fs/promises';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -150,6 +151,7 @@ export async function adminOverview(actor: Actor, options: { timeZone?: string }
   const statusCount = (status: string) => userStatuses.find(row => row.status === status)?._count ?? 0;
   const roleCount = (role: string) => userRoles.find(row => row.role === role)?._count ?? 0;
   return {
+    ...(isSimulationOwner(actor.id) && {tutorSimulation:true as const}),
     generatedAt: now.toISOString(), timeZone, window: { kind: window.kind, from: window.from, to: window.to },
     health: { database, build, backup: null, monitoring: null, errors24h: null, siteSpeed: null, google: null },
     storage: { ...capacity, originalBytes, derivativeBytes, recordedBytes: originalBytes + derivativeBytes },

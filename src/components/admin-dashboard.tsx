@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-location-assign-relative-destination -- Signing out discards account-specific state. */
 
+import { TutorSandbox } from "./tutor-sandbox";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -100,5 +101,5 @@ export function AdminDashboard({ decisionsOnly = false }: { decisionsOnly?: bool
   if (r.error) return <div className="arena-admin-overview-error"><h1>Platform administration</h1><ErrorNotice error={r.error} /><Button onClick={r.refresh}>Try again</Button></div>;
   if (!r.data) return <Loading />;
   const d = r.data;
-  return <div className="admin-dashboard"><header className="arena-admin-page-heading"><h1>{decisionsOnly ? "Needs your decision" : "Platform administration"}</h1><p className="arena-admin-meta">{date(d.generatedAt, d.timeZone)} · Maths4U Arena</p></header>{decisionsOnly ? <Decisions d={d} full /> : <><div className="arena-admin-top-grid"><SystemStatus d={d} /><Decisions d={d} /></div><Activity d={d} /><Content d={d} /><PeopleAndAudit d={d} /></>}<details className="arena-admin-definition arena-admin-data-notes"><summary>Data sources & availability</summary>{d.limitations.map((limitation, i) => <p className="arena-admin-meta" key={i}>{limitation}</p>)}<p className="arena-admin-meta">Updated <DateLabel value={d.generatedAt} /> · <Button variant="text" onClick={r.refresh}>Refresh data</Button></p></details></div>;
+  return <div className="admin-dashboard"><header className="arena-admin-page-heading"><h1>{decisionsOnly ? "Needs your decision" : "Platform administration"}</h1><p className="arena-admin-meta">{date(d.generatedAt, d.timeZone)} · Maths4U Arena</p></header>{decisionsOnly ? <Decisions d={d} full /> : <><div className="arena-admin-top-grid"><SystemStatus d={d} /><Decisions d={d} /></div><Activity d={d} /><Content d={d} /><PeopleAndAudit d={d} />{d.tutorSimulation && <TutorSandbox/>}</>}<details className="arena-admin-definition arena-admin-data-notes"><summary>Data sources & availability</summary>{d.limitations.map((limitation, i) => <p className="arena-admin-meta" key={i}>{limitation}</p>)}<p className="arena-admin-meta">Updated <DateLabel value={d.generatedAt} /> · <Button variant="text" onClick={r.refresh}>Refresh data</Button></p></details></div>;
 }

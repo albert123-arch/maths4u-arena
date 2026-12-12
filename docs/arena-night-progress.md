@@ -12,6 +12,6 @@ Base 84f72ede, origin/main 12ee9aca, branch codex/arena-night-20261212. See [pla
 | N5 | inventory | Run python scripts/content/reconcile-0606-night.py. Reviewed 2,203 source positions and resolved 350 mixed references in the ignored local report. No ZIP import yet. Review model overlap, provenance, earlier selection, worked examples and controls before accepting content. |
 | N6 | doing | b77c165d covers five lab diagrams. Added 50 pairs of data examples and checks in the active lesson layout, 12 static figures. Next inspect remaining legacy questions, print and chapter-specific lab extensions. |
 | N7 | doing | a5184541 is the 9231 card checkpoint. Added 40 S1 data pairs, 11 SVGs, linked normal scales, histogram areas, spread, probability, selections and distributions. More lab and role checks pending. |
-| N8 | pending | Owner-only tutor, simulator only, disabled. |
+| N8 | doing | Disabled test-only owner simulation. Six synthetic tests and nine overview tests pass. No real grants, provider, keys or billing. No actual learner UI enabled. QA browser access not configured. |
 | N9 | pending | Candidate acceptance, preservation, build. |
 | N10 | pending | No push until acceptance and backup. |

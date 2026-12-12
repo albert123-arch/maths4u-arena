@@ -364,6 +364,13 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
 
     if(route==='task-reports/context'&&method==='GET'){const q=Object.fromEntries(url.searchParams);delete q.lang;return json(await taskReportContext(actor,q));}
     if(route==='task-reports'&&method==='POST'){ensure(JSON.stringify(input).length<=8000,413,'BODY_TOO_LARGE');return json(await createTaskReport(actor,input),201);}
+    if(route==='admin/tutor-simulation'&&method==='POST'){
+      admin(actor);
+      const view=requestView();
+      ensure(actor.status==="ACTIVE" && !view?.lens && (!view||view.real?.id===actor.id));
+      const {runTutorFixture}=await import("@/lib/tutor-simulation");
+      return json(await runTutorFixture(actor.id,input),200,{"Cache-Control":"private, no-store"});
+    }
     if(route==='admin/overview'&&method==='GET')return json(await adminOverview(actor,Object.fromEntries(url.searchParams)));
     if(route==='admin/task-reports'&&method==='GET'){const q=Object.fromEntries(url.searchParams);delete q.lang;return json(await listTaskReports(actor,q));}
     if(parts[0]==='admin'&&parts[1]==='task-reports'&&parts.length===3){
