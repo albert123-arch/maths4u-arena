@@ -893,3 +893,7 @@ Eight immutable 1.2.1 editions correct 36 questions, including recurrence indice
 ### 2026-12-12 · N6
 
 Edge checked all five live local lab routes at 375 and 1280 px, including chart bounds and reset. The initial pre-hydration input was retried after hydration. Three model tests, focused lint and TypeScript passed. No database changes.
+
+### 2026-12-12 · N6
+
+All 50 Further Statistics lessons have an original two-step worked data example, a separate graded scenario, a practice link and their existing lab. Twelve tests passed including answer withholding, wrong and missing entries, and prior versions. Edge on 375/1280 revealed that the image filter removed the new files. An exact allowlist and regression assertions restored both images in each tested section. TS and focused lint passed before the allowlist fix.

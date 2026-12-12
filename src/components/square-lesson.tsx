@@ -391,7 +391,7 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
         <details className="square-question-list" onToggle={event => { if (event.currentTarget.open) setQuestionListOpened(true); }}><summary>{t("Все вопросы", "Question list")}</summary>{questionListOpened && groups.filter(g => !examViewer || !isExamQuestion({ collection: g.key })).map(g => <div key={g.key}><h3>{collectionLabel(g.key)}</h3><ol>{g.questions.map((q, i) => <li key={q.uid}><Button variant="text" aria-current={q.uid === uid ? "step" : undefined} onClick={e => { const disclosure = e.currentTarget.closest("details"); if (disclosure) { disclosure.open = false; disclosure.querySelector("summary")?.focus({ preventScroll: true }); } choose(q); }}><span>{i + 1}. {questionTitle(q)}</span>{!!state.snapshot.seen[q.uid] && <span className="square-list-checked">{t("Проверено", "Checked")}</span>}</Button></li>)}</ol></div>)}</details>
       </div>
       </>}
-      {study?.sections.filter(s=>/^s[89]-transfer$/.test(s.id)).map(s=><p key={s.id}><a href={"#"+s.id}>Try a different problem →</a></p>)}
+      {study?.sections.filter(s=>/^(?:s[89]|statistics)-transfer$/.test(s.id)).map(s=><p key={s.id}><a href={"#"+s.id}>Try a different problem →</a></p>)}
       {rotationMissions.length>0 && <details>
         <summary>Rotation workshop</summary>
         <p>{rotationMissions.filter(q=>solvedMissions.has(q.uid)).length} of {rotationMissions.length} solved · {rotationMissions.filter(q=>soloMissions.has(q.uid)).length} without a hint</p>
