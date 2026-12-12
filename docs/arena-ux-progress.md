@@ -889,3 +889,7 @@ Eight immutable 1.2.1 editions correct 36 questions, including recurrence indice
 - Added 3 diagnostic decisions per Pure chapter and 10 entry questions per paper. Every response was tested with accepted, incorrect and blank entries. No expected answers or solutions in initial diagnostic data. Edge rendered the chapter controls at 375 and 1280 px. TypeScript and targeted lint passed.
 - The [2026–2027 Cambridge syllabus](https://www.cambridgeinternational.org/Images/697357-2026-2027-syllabus.pdf) confirms 75 marks in two hours per Pure paper and MF19 availability. Full mock papers remain outstanding.
 - [Archive reconciliation](../scripts/content/reconcile-0606-night.py) validated the 14 local archive fingerprints, 1,124 earlier positions, 1,004 candidate bank rows, 12 extra diagnostic entries, 63 protected positions and 350 mixed references. This is an inventory, not publication approval.
+
+### 2026-12-12 · N6
+
+Edge checked all five live local lab routes at 375 and 1280 px, including chart bounds and reset. The initial pre-hydration input was retried after hydration. Three model tests, focused lint and TypeScript passed. No database changes.

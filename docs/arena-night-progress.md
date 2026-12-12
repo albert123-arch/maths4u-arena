@@ -10,7 +10,7 @@ Base 84f72ede, origin/main 12ee9aca, branch codex/arena-night-20261212. See [pla
 | N3 | doing | b3cee394 is the N1/N2 checkpoint. Eight 1.2.1 revisions applied to isolated QA, 36 corrections, no change to twelve protected tables. Use 1.2.0 → 1.2.1 in order. 59fe3761 covers corrections. Two additive 1.2.2 revisions follow 1.2.1. Pilot sequences, 80 secondary links and the 124-lesson route check pass. Next complete the pedagogical classification and chapter checks, including use by staff. |
 | N4 | doing | ee8ed0dc includes the pilot teaching sets. Added 39 chapter decisions plus 20 entrance questions. Full written A/B and mock papers remain. |
 | N5 | inventory | Run python scripts/content/reconcile-0606-night.py. Reviewed 2,203 source positions and resolved 350 mixed references in the ignored local report. No ZIP import yet. Review model overlap, provenance, earlier selection, worked examples and controls before accepting content. |
-| N6 | pending | 9231 Further Statistics. |
+| N6 | doing | Five interactive diagrams, two-sensor PGF challenge and inference p-values verified. Lesson-specific worked and practice pairs remain. |
 | N7 | pending | 9709 S1. |
 | N8 | pending | Owner-only tutor, simulator only, disabled. |
 | N9 | pending | Candidate acceptance, preservation, build. |

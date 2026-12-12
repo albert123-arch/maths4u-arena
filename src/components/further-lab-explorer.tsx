@@ -3,6 +3,8 @@
 import { useId, useState } from "react";
 import katex from "katex";
 import { furtherLab, type FurtherLabId } from "@/lib/further-lab-model";
+import { FurtherStatisticsDiagram, hasStatisticsDiagram } from "./further-statistics-diagram";
+import { PgfTwoTrials } from "./pgf-two-trials";
 import { Button } from "./controls";
 import { InteractiveExplorer, ExplorerRange } from "./interactive-explorer";
 import { displayLabValue, FurtherLabPlot } from "./further-lab-plot";
@@ -24,10 +26,10 @@ export default function FurtherLabExplorer({ model }: { model: FurtherLabId }) {
   const result = revealed && !invalid ? lab.evaluate(values) : undefined;
 
   return <div data-further-lab={model}><InteractiveExplorer model={"further-"+model} title={lab.title}
-    introduction={<p>{lab.prompt}</p>} controls={lab.controls.map(control => <ExplorerRange key={control.key}
+    introduction={<>{model==="pgf" && <PgfTwoTrials/>}<p>{lab.prompt}</p></>} controls={lab.controls.map(control => <ExplorerRange key={control.key}
       id={id+"-"+control.key} parameter={control.key} label={control.label} min={control.min} max={control.max}
       step={control.step ?? 1} value={entries[control.key]} onChange={(key,value)=>setEntries(previous=>({...previous,[key]:value}))} />)}
-    onReset={()=>{setEntries(initial());setRevealed(false);}} diagram={result?.plot && <FurtherLabPlot plot={result.plot} />}
+    onReset={()=>{setEntries(initial());setRevealed(false);}} diagram={result && hasStatisticsDiagram(model) ? <FurtherStatisticsDiagram model={model} values={values} rows={result.table.rows} /> : result?.plot && <FurtherLabPlot plot={result.plot} />}
     results={<div className="stack">
       {invalid && <p role="status">Choose values within the displayed bounds and step sizes.</p>}
       {!revealed && <div><Button type="button" disabled={invalid} onClick={()=>setRevealed(true)}>Check my prediction</Button></div>}

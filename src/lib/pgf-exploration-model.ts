@@ -18,3 +18,17 @@ export function transformDistribution(d:ProbabilityPoint[],rawA:string,rawB:stri
 export function convolutionModel(raw:string){const total=integer(raw,0,3),x=weightsDistribution(["2","3","5"]),y=[{x:0,p:fraction(3,5)},{x:1,p:fraction(2,5)}];const pairs=x.flatMap(a=>y.map(b=>({x:a.x,y:b.x,p:times(a.p,b.p),px:a.p,py:b.p,included:a.x+b.x===total})));const answer=pairs.filter(p=>p.included).reduce((a,b)=>plus(a,b.p),fraction(0));return{total,pairs,answer};}
 function choose(n:number,k:number){let a=BigInt(1);for(let i=1;i<=k;i++)a=a*BigInt(n-i+1)/BigInt(i);return a;}
 export function repeatedGeometric(rawP:string,rawN:string,rawR:string){const s=rawP.trim();if(s.length>6||!/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(s))throw Error("Use a probability from 0.05 to 1, with at most two decimal places.");const digits=s.split(".")[1]?.length??0,p=fraction(BigInt(s.replace(".","")),BigInt(10)**BigInt(digits));if(asNumber(p)<.05||asNumber(p)>1)throw Error("Use a probability from 0.05 to 1.");const n=integer(rawN,1,6),r=integer(rawR,0,18),q=plus(fraction(1),times(fraction(-1),p)),k=r-n;const coefficient=k<0?BigInt(0):choose(r-1,n-1),answer=k<0?fraction(0):times(times(power(p,n),power(q,k)),fraction(coefficient));return{p,q,n,r,k,coefficient,answer};}
+
+/** Two independent Bernoulli experiments. Sixth units keep all slider values exact. */
+export function twoTrials(k:number) {
+  if (!Number.isInteger(k) || k < 0 || k > 6) throw Error("Choose a whole number from 0 to 6.");
+  const counts=[6-k,6,k];
+  const points=counts.map((count,x)=>({x,p:fraction(count,12)}));
+  return {points,...distributionMoments(points)};
+}
+export function matchesProbability(input:string,expected:Fraction) {
+  const parts=/^([0-9]{1,6})(?:\s*\/\s*([0-9]{1,6})|\.([0-9]{1,6}))?$/.exec(input.trim());
+  if (!parts) return false;
+  const denominator=BigInt(parts[2] ?? (10**(parts[3]?.length ?? 0)));
+  return denominator>BigInt(0) && BigInt(parts[1]+(parts[3]??""))*expected.d===expected.n*denominator;
+}

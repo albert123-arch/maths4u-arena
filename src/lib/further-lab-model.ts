@@ -1,3 +1,4 @@
+import { normalCdf } from "./s1-normal-model";
 import { distributionMoments, fraction, fractionTex, pgfTex, probabilityValue } from "./pgf-exploration-model";
 
 export type LabPoint = readonly [number, number];
@@ -15,6 +16,19 @@ const sample = (a: number, b: number, point: (x: number) => LabPoint, steps = 56
   Array.from({ length: steps + 1 }, (_, k) => point(a + (b - a) * k / steps));
 const graph = (start: number, end: number, f: (x: number) => number): LabTrace =>
   ({ points: sample(start, end, x => [x, f(x)]) });
+// Integral of the t(15) density from zero to x, using composite Simpson quadrature.
+// Gamma(8) / (sqrt(15 pi) Gamma(7.5)) = 4^7 / (3432 pi sqrt(15)).
+export function inferenceP(score:number, known:number, sides:number) {
+  const x=sides===2 ? Math.abs(score) : score;
+  if (known) return sides*normalCdf(-x);
+  const h=x/128;
+  let sum=0;
+  for(let i=0;i<=128;i++){
+    sum+=(i===0||i===128?1:i%2?4:2)*(1+(i*h)**2/15)**-8;
+  }
+  return sides*(.5-h*sum/3*4**7/(3432*Math.PI*Math.sqrt(15)));
+}
+
 export const furtherLabs = {
   roots: {
     title: "Build a polynomial from its roots",
@@ -217,14 +231,14 @@ export const furtherLabs = {
     title:"Compare a test statistic with its critical region",
     prompt:"Decide whether the alternative is one-sided or two-sided. Compare the cutoffs when the normal population standard deviation is known and when it is estimated from the sample.",
     controls:[control("known","Known population standard deviation (1 = yes)",0,1,0),control("sides","Number of tails",1,2,2),
-      control("mean","Sample mean",45,55,53,.25)],
-    evaluate({known,sides,mean}) {
+      control("level","Significance level (%)",1,5,5,4),control("mean","Sample mean",45,55,53,.25)],
+    evaluate({known,sides,mean,level=5}) {
       const score=(mean-50)/(8/4);
-      const cutoff=known ? sides===1 ? 1.644854 : 1.959964 : sides===1 ? 1.75305 : 2.13145;
+      const cutoff=level===1 ? (known ? sides===1 ? 2.326348 : 2.575829 : sides===1 ? 2.60248 : 2.94671) : known ? sides===1 ? 1.644854 : 1.959964 : sides===1 ? 1.75305 : 2.13145;
       const reject=(sides===1 ? score : Math.abs(score))>cutoff;
-      return {formula:String.raw`H_0:\mu=50,\quad n=16,\quad \text{significance level}=5\%\quad H_1:\mu${sides===1 ? ">" : "\\ne"}50`,
+      return {formula:String.raw`H_0:\mu=50,\quad n=16,\quad \text{significance level}=${level}\%\quad H_1:\mu${sides===1 ? ">" : "\\ne"}50`,
         table:table(["Quantity","Value"],[["Reference distribution",known ? "Standard normal" : "t with 15 degrees of freedom"],
-          ["Standard error using 8",2],["Test statistic",score],["Positive cutoff",cutoff],["Decision",reject ? "Reject H₀" : "Insufficient evidence to reject H₀"]]),
+          ["Standard error using 8",2],["Test statistic",score],["Positive cutoff",cutoff],["p-value",inferenceP(score,known,sides)],["Decision",reject ? "Reject H₀" : "Insufficient evidence to reject H₀"]]),
         plot:{label:"Test statistic and positive cutoff on a number line",traces:[{points:[[-4,0],[4,0]]}],
           points:[{at:[score,0],label:"Statistic"},{at:[cutoff,0],label:"Cutoff"},...(sides===2 ? [{at:[-cutoff,0] as LabPoint,label:"Cutoff"}] : [])]},
         explanation:"Use the population standard deviation when known. For a normal population with an unknown standard deviation, use the sample estimate and t with n−1 degrees of freedom."};
@@ -276,7 +290,7 @@ export const furtherLabs = {
       const moment=distributionMoments(dist);
       return {formula:String.raw`G_{X+Y}(t)=${pgfTex(dist)},\quad [t^{${t}}]G_{X+Y}(t)=${fractionTex(dist[t].p)}`,
         table:table(["X","Y","Power","Product","Selected power"],[...rows,["Sum of probabilities","","",numerators.reduce((s,x)=>s+x,0)/d,"Normalisation"],
-          ["Mean","","",probabilityValue(moment.mean),"Sum distribution"]]),
+          ["Mean","","",probabilityValue(moment.mean),"Sum distribution"],["Variance","","",probabilityValue(moment.variance),"Sum distribution"]]),
         explanation:"Each coefficient sums the products from pairs with the corresponding total. Multiplication uses independence. The coefficients sum to one."};
     },
   },
