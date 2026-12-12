@@ -153,6 +153,7 @@ import addmathsDifferentiation2 from "../../content/original/0606/differentiatio
 import addmathsIntegration from "../../content/original/0606/integration-study.json";
 import addmathsKinematics from "../../content/original/0606/kinematics-study.json";
 import stage7Study from "../../content/original/0862/stage-7-study.json";
+import stage7WorkedGeometry from "../../content/original/0862/stage7-worked-geometry.json";
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
 import stage7RatioPilot from "../../content/original/0862/stage-7-ratio-pilot-study.json";
 import stage7RatioPilotBank from "../../content/original/0862/stage-7-ratio-pilot-bank.json";
@@ -907,8 +908,13 @@ const stage7GraphInvestigations: Record<string, { after: string; section: Author
 function lessonById(id: string, version?: string) {
   const coordinateVersion = id.startsWith("lower-0862-s7-") && version === "1.2.1" ? "1.2.0"
     : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
-  const raw = rawLessonById(id, coordinateVersion);
-  if (!raw) return undefined;
+  const lesson = rawLessonById(id, coordinateVersion);
+  if (!lesson) return undefined;
+  const diagramQuestions = version === "1.1.3" ? (stage7WorkedGeometry as Record<string, (string | null)[]>)[id] : undefined;
+  const raw = diagramQuestions ? {
+    ...lesson,
+    examples: lesson.examples.map((example, index) => ({ ...example, question: diagramQuestions[index] ?? example.question })),
+  } : lesson;
   const investigation = coordinateInvestigations[id];
   const stage7Geometry = version === "1.1.2" || version === "1.1.3";
   if (investigation && (version === "1.1.1" || id === "lower-0862-s7-polygons-symmetry" && stage7Geometry)) {

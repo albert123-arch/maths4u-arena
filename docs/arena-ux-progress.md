@@ -651,3 +651,7 @@ The new optional investigations let pupils identify a machine from three inputâ€
 Eight native tests passed. Five Edge scenarios exercised all four lessons at 375 and 1280 px, rule selection, feedback on an incorrect plotted point and the blank grid in written practice. TypeScript and the Git whitespace check passed.
 
 Number models and probability in Stage 7 remain in this queue. This work is local and awaits classroom observation.
+
+## 2026-12-12 â€¢ Chapter 3 worked-example figures
+
+All 40 worked examples across the six Stage 7 Shape and measure lessons now show the source figure alongside the question. The update adds 34 SVGs and retains six existing figures. Both rotating-logo examples show the repeated motif and use a clearer description of the equal sectors. Solution steps and the practice bank remain intact. The canonical lesson pages passed browser checks at 375 and 1280 px, and the new figure set passed native validation. Available in local edition 1.1.3.
