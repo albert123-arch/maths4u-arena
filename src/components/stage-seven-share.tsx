@@ -1,22 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { symmetrySections } from "@/lib/stage-seven-navigation";
 import { Button, Input, Select } from "./controls";
 import { useLocale } from "./ui";
 import styles from "./stage-seven-navigation.module.css";
 
+const subscribe = () => () => {};
+const browserOrigin = () => window.location.origin;
+const initialOrigin = () => "";
+
 export function StageSevenShare({ path, questionPath, questionNumber }: { path: string; questionPath?: string; questionNumber?: number }) {
   const { t } = useLocale();
-  const [origin, setOrigin] = useState("");
+  const origin = useSyncExternalStore(subscribe, browserOrigin, initialOrigin);
   const [section, setSection] = useState("practice");
   const [feedback, setFeedback] = useState("");
   const [qr, setQr] = useState(false);
   const url = origin + (questionPath ?? path + "#" + section);
-  return <details className={styles.share} onToggle={event => {
-    if (event.currentTarget.open) setOrigin(window.location.origin);
-  }}>
+  return <details className={styles.share}>
     <summary>{questionPath ? t("Ссылка на задание", "Share this question") + " " + questionNumber : t("Поделиться уроком", "Share lesson")}</summary>
     <div>
       {!questionPath && <label>{t("Раздел урока", "Lesson section")}
@@ -32,13 +34,13 @@ export function StageSevenShare({ path, questionPath, questionNumber }: { path: 
       </label>}
       <label>{t("Прямая ссылка", "Direct link")}<Input readOnly value={url} onFocus={event => event.currentTarget.select()} /></label>
       <div className={styles.actions}>
-        <Button onClick={async () => {
+        <Button disabled={!origin} onClick={async () => {
           try {
             await navigator.clipboard.writeText(url);
             setFeedback(t("Ссылка скопирована", "Link copied"));
           } catch { setFeedback(t("Выделите и скопируйте ссылку из поля.", "Select and copy the link from the field.")); }
         }}>{t("Копировать ссылку", "Copy link")}</Button>
-        <Button aria-pressed={qr} onClick={() => setQr(value => !value)}>{qr ? t("Скрыть QR-код", "Hide QR code") : t("Показать QR-код", "Show QR code")}</Button>
+        <Button disabled={!origin} aria-pressed={qr} onClick={() => setQr(value => !value)}>{qr ? t("Скрыть QR-код", "Hide QR code") : t("Показать QR-код", "Show QR code")}</Button>
       </div>
       <span role="status">{feedback}</span>
       {qr && origin && <QRCodeSVG value={url} size={192} marginSize={4} role="img" title={t("QR-код прямой ссылки", "Direct link QR code")} />}

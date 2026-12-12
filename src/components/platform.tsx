@@ -15,7 +15,7 @@ import { VisitorStatistics } from "./visitor-statistics";
 import { DiscoveryHome, type DiscoveryProps } from "./discovery-home";
 import { SquareLessonView } from "./square-lesson";
 import type { SquareLesson, SquareQuestionSummary } from "@/lib/square-model";
-import { CourseSelection, MyLearning } from "./learning-home";
+import { MyLearning } from "./learning-home";
 import { CourseReader, CourseReaderOverview, StandaloneLessonReader } from "./course-reader";
 import type { CourseReaderData } from "@/lib/course-reader-model";
 import { SiteHeader } from "./site-header";
@@ -29,6 +29,7 @@ import type { LanguagePair, PublicPageData } from "@/lib/public-page-model";
 import { ViewContext, setViewNonce } from "./view-state";
 import type { ViewLens } from "@/lib/request-view";
 const AdminScreen = dynamic(() => import("./admin-screen").then(m => m.AdminScreen));
+const RegistrationForm = dynamic(() => import("./registration-form").then(m => m.RegistrationForm));
 const AdminWorkspace = dynamic(() => import("./admin-dashboard").then(m => m.AdminWorkspace));
 const StructureEditor = dynamic(() => import("./structure-editor").then(m => m.StructureEditor));
 const ContentPackages = dynamic(() => import("./content-packages").then(m => m.ContentPackages));
@@ -161,44 +162,43 @@ function subscribeAuthLocation(changed: () => void) {
   };
 }
 function Auth({ mode, next }: { mode: string; next?: string }) {
-  const { t, lang } = useLocale();
+  const { t } = useLocale();
   const [remembered] = useState(readGuestCourseChoice);
-  const [selectedAccountType,setAccountType]=useState<"STUDENT"|"TEACHER"|null>(null);
   const location=useSyncExternalStore(subscribeAuthLocation,()=>window.location.search + window.location.hash,()=>"");
   const search=location.split("#", 1)[0];
   const query = new URLSearchParams(search);
-  const accountType=selectedAccountType??(mode==="register"&&query.get("accountType")==="teacher"?"TEACHER":"STUDENT");
   const register = mode === "register", recovery = mode === "recover";
   const intended = localDestination(next ? next + location : query.get("next"));
-  const origin = courseContext(intended);
-  function accountFields(courseSlugs: string[]) { return <Form primary label={recovery ? t("Сменить пароль", "Reset password") : register ? t("Создать аккаунт", "Create account") : t("Войти", "Sign in")} submit={async f => {
-      if (recovery) { await api("auth/recover", "POST", { token: str(f, "token"), password: str(f, "password") }); window.location.assign("/login"); return; }
-      if (register) await api("auth/register", "POST", { username: str(f, "username"), password: str(f, "password"), displayName: str(f, "displayName"), locale: lang, courseSlugs, accountType, ...(str(f, "email") ? { email: str(f, "email") } : {}) });
-      await api("auth/login", "POST", { username: str(f, "username"), password: str(f, "password") });
-      const destination = afterSigningIn(intended, register);
-      // A fragment on the current protected page can turn assign() into a
-      // same-document navigation. Reload the inline sign-in page with its new session.
-      if (destination === window.location.pathname + window.location.search + window.location.hash) window.location.reload();
-      else window.location.assign(destination);
-    }}>
-      {register && <Field name="displayName" label={t("Имя и фамилия", "Full name")} />}
-      {recovery ? <Field name="token" label={t("Код от администратора", "Administrator recovery code")} /> : <label>
-        {t("Логин", "Login")}
-        <Input aria-label={t("Логин", "Login")} name="username" autoComplete="username" required
-          pattern={register ? String.raw`[a-zA-Z0-9_.\-]{3,64}` : undefined}
-          aria-describedby={register ? "signup-username-help" : undefined} />
-        {register && <span className="muted" id="signup-username-help">{t("3–64 знака: латинские буквы, цифры, точки, подчёркивания или дефисы.", "3–64 characters: letters, numbers, dots, underscores or hyphens.")}</span>}
-      </label>}
-      <label>{recovery ? t("Новый пароль", "New password") : t("Пароль", "Password")}<Input aria-label={recovery ? t("Новый пароль", "New password") : t("Пароль", "Password")} name="password" type="password" required minLength={register || recovery ? 10 : 1} maxLength={72} autoComplete={register || recovery ? "new-password" : "current-password"} />{(register || recovery) && <span className="muted">{t("Не менее 10 символов.", "At least 10 characters.")}</span>}</label>
-      {register && <Field name="email" label={t("Почта (необязательно)", "Email (optional)")} type="email" required={false} />}
-    </Form>; }
+  function finishSignIn() {
+    const destination = afterSigningIn(intended, register);
+    // A fragment on the current protected page can make this a same-document navigation.
+    if (destination === window.location.pathname + window.location.search + window.location.hash) window.location.reload();
+    else window.location.assign(destination);
+  }
   return <section className={register ? "form-narrow signup-panel" : "form-narrow"}><Heading title={recovery ? t("Восстановить доступ", "Recover your account") : register ? t("Добро пожаловать", "Welcome to Maths4U") : t("С возвращением", "Welcome back")}
     subtitle={t("Один аккаунт для всего обучения.", "One account for all your learning.")} /><div className="card">
     {recovery && <p className="notice">{t("Сообщите школьному администратору свой логин. После проверки личности он выдаст одноразовый код на 60 минут. Личная почта не нужна.", "Tell your school administrator your login. After verifying your identity, they will issue a one-time code valid for 60 minutes. No personal email is required.")}</p>}
-    {register ? <>
-      <fieldset className="ae-account-type"><legend>I am a</legend><div className="row">{(["STUDENT","TEACHER"] as const).map(role=><label key={role}><Input type="radio" name="accountType" value={role} checked={accountType===role} onChange={()=>setAccountType(role)}/>{role==='TEACHER'?'Teacher':'Student'}</label>)}</div><p className="muted">{accountType==='TEACHER'?'Create private questions, set class work and mark responses. Basic accounts include 3 active classes and 100 students. AI tools require separate access.':'Learn, practise and keep your progress across courses.'}</p></fieldset>
-      <CourseSelection key={accountType + search} teacher={accountType === 'TEACHER'} origin={origin ?? remembered}>{accountFields}</CourseSelection>
-    </> : accountFields([])}
+    {register ? <RegistrationForm key={search} initialAccountType={query.get("accountType") === "teacher" ? "TEACHER" : "STUDENT"}
+      origin={courseContext(intended) ?? remembered} onSignedIn={finishSignIn} />
+    : <Form primary label={recovery ? t("Сменить пароль", "Reset password") : t("Войти", "Sign in")} submit={async f => {
+      if (recovery) {
+        await api("auth/recover", "POST", { token: str(f, "token"), password: str(f, "password") });
+        window.location.assign("/login");
+        return;
+      }
+      await api("auth/login", "POST", { username: str(f, "username"), password: str(f, "password") });
+      finishSignIn();
+    }}>
+      {recovery ? <Field name="token" label={t("Код от администратора", "Administrator recovery code")} /> : <label>
+        {t("Логин", "Login")}
+        <Input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required />
+      </label>}
+      <label>{recovery ? t("Новый пароль", "New password") : t("Пароль", "Password")}
+        <Input aria-label={recovery ? t("Новый пароль", "New password") : t("Пароль", "Password")} name="password" type="password" required minLength={recovery ? 10 : 1}
+          maxLength={72} autoComplete={recovery ? "new-password" : "current-password"} />
+        {recovery && <span className="muted">{t("Не менее 10 символов.", "At least 10 characters.")}</span>}
+      </label>
+    </Form>}
     <div className="row spread space-top-22" ><ButtonLink className="button quiet" href={authHref(register ? "login" : "register", intended)}>{register ? t("Уже есть аккаунт", "Already have an account") : t("Зарегистрироваться", "Create an account")}</ButtonLink>{!recovery && <Link href="/recover" className="muted">{t("Забыли пароль?", "Forgot password?")}</Link>}</div>
   </div></section>;
 }

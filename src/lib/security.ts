@@ -5,7 +5,9 @@ import { hashPassword, verifyPassword } from "./password";
 import { ensure } from "./errors";
 import type { Prisma } from "../generated/prisma/client";
 import { requestView } from "./request-view";
+import { passwordSchema, registrationSchema, usernameSchema } from "./registration-schema";
 
+export { passwordSchema, registrationSchema, usernameSchema } from "./registration-schema";
 export const COOKIE = "maths4u_session";
 export const userSelect = { id: true, username: true, displayName: true, status: true, roles: true, profile: true, teacherAccount: true } satisfies Prisma.UserSelect;
 export type Actor = Prisma.UserGetPayload<{ select: typeof userSelect }>;
@@ -15,14 +17,6 @@ export const isAdmin = (actor: Actor) => actor.roles.some(r => r.role === "ADMIN
 export const isTeacher = (actor: Actor) => isAdmin(actor) || actor.roles.some(r => r.role === "TEACHER");
 export function teacher(actor: Actor) { ensure(isTeacher(actor)); }
 export function admin(actor: Actor) { ensure(isAdmin(actor)); }
-export const passwordSchema = z.string().min(10).max(72).refine(v => Buffer.byteLength(v, "utf8") <= 72);
-export const usernameSchema = z.string().trim().toLowerCase().regex(/^[a-z0-9_.-]{3,64}$/);
-export const registrationSchema = z.object({
-  username: usernameSchema, password: passwordSchema, displayName: z.string().trim().min(2).max(160),
-  email: z.email().max(191).optional(), locale: z.enum(["ru", "en"]).default("en"),
-  accountType: z.enum(["STUDENT", "TEACHER"]).default("STUDENT"),
-  courseSlugs: z.array(z.string().regex(/^[a-z0-9-]{2,120}$/)).max(12).default([]),
-});
 // Arbitrary client roles are discarded. Only these two self-declared account types exist.
 export async function register(input: unknown) {
   const data = registrationSchema.parse(input);

@@ -703,3 +703,11 @@ Overview retains the same axes, ticks and curve for a selected function as the c
 The [revised Year 7 plan](ARENA-YEAR7-REVISED-PLAN-RU.md) maps the supplied 63 objectives to 31 lessons at local revision `a25a8b82`. The Rotation pilot accounts for the difference between 1,416 bank records in the spreadsheet and 1,426 locally. Embedded images appear in 1,000 task statements and 54 of 205 worked questions. This count excludes separate labs and text-only tables.
 
 Local probes reproduced the four grading examples, two practice versus assignment discrepancies and five missing ratio links. The baseline lower-secondary suite passed 12 of 14 tests. Mobile WebKit with mocked responses retried registration after a successful creation and interrupted sign-in. Testing on physical Safari and in class is pending. This step changed documentation only.
+
+## 2026-12-12 • Year 7 plan S · Registration and return to a question
+
+The registration form keeps the account creation result. If sign-in fails after creation, the next submit signs in to the existing account. If the creation response is lost, the form offers sign-in before another registration. The form prevents concurrent submits, validates fields with the server's schema and focuses the first invalid field. Course selection can be skipped when the list fails to load. The QR controls wait for the complete question link.
+
+All ten mobile browser scenarios were verified across the main run and a focused keyboard rerun in WebKit and Chromium. These covered the QR link to question 2 in Symmetry, the return after sign-in, field errors, duplicate clicks, a lost creation response and choosing courses later. An isolated MariaDB run used synthetic student and teacher accounts and the real auth handlers over loopback HTTP. It verified one user per registration, the session cookie after reload, sign-out, existing-account sign-in, duplicate rejection, Origin and rate limiting.
+
+Thirteen native tests, targeted lint and TypeScript passed. Physical Safari, device password-manager autofill and camera scanning are pending.
