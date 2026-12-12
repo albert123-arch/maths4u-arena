@@ -22,7 +22,7 @@ function Schematic({ description, shapes }: { description: string; shapes: LabRe
               stroke={shape.guide ? guide : ink} strokeDasharray={shape.guide ? "5 4" : undefined} />;
             case "text": return <text key={i} x={shape.x} y={shape.y} stroke="none" fill={ink}
               fontFamily="system-ui, sans-serif" fontSize="15" textAnchor="middle">{shape.value}</text>;
-            case "polygon": return <polygon key={i} points={shape.points} />;
+            case "polygon": return <polygon key={i} points={shape.points} fill={shape.highlight ? "#f6d487" : undefined} />;
             case "rectangle": return <rect key={i} x={shape.x} y={shape.y} width={shape.width} height={shape.height} />;
             case "ellipse": return <ellipse key={i} cx={shape.x} cy={shape.y} rx={shape.rx} ry={shape.ry}
               fill={shape.outline ? "none" : fill} />;

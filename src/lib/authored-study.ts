@@ -812,6 +812,23 @@ const stage7AreaInvestigation: AuthoredLesson["sections"][number] = {
   practiceLinks: [{ title: "Try an area problem with a diagram", href: "?item=lower-0862-s7-area-P02-0#practice" }],
 };
 
+const stage8AreaInvestigation: AuthoredLesson["sections"][number] = {
+  id: "slide-parallelogram-investigation", title: "Slide a triangle to check the area", label: "Investigate",
+  minutes: 5, level: "core", requirementStatus: "optional",
+  intro: "<p>Keep the base and perpendicular height fixed. Change the slant, then move the shaded triangle to the right. Look for the same base and height in the rectangle.</p>",
+  blocks: [
+    { kind: "igcseMensurationLab", model: "slide-parallelogram", id: "slide-the-triangle", title: "Turn the panel into a rectangle", core: true },
+    {
+      kind: "check", id: "compare-two-panel-areas", title: "Compare two new panels",
+      prompt: "<p>Both parallelogram panels have a base of 13 cm. The first panel has perpendicular height 5 cm and a sloping side of 8 cm. The second has perpendicular height 7 cm and a sloping side of 9 cm. How many square centimetres larger is the second panel?</p>",
+      field: { key: "difference", label: "Difference in area in cm²", type: "number", expected: "26" },
+      hint: "<p>Use the perpendicular height for each panel. Compare their areas.</p>",
+      solution: "<p>The areas are 13 × 5 = 65 cm² and 13 × 7 = 91 cm². The second is larger by 91 − 65 = 26 cm².</p>",
+    },
+  ],
+  practiceLinks: [{ title: "Read the dimensions on a new panel", href: "?item=lower-0862-s8-area-distance-P01-0#practice" }],
+};
+
 function lessonById(id: string, version?: string) {
   const coordinateVersion = id.startsWith("lower-0862-s7-") && version === "1.2.1" ? "1.2.0"
     : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
@@ -826,6 +843,10 @@ function lessonById(id: string, version?: string) {
   if (id === "lower-0862-s7-area" && stage7Geometry) {
     return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
       section.id === "combined" ? [section, stage7AreaInvestigation] : [section]) };
+  }
+  if (id === "lower-0862-s8-area-distance" && version === "1.1.1") {
+    return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
+      section.id === "parallelogram" ? [section, stage8AreaInvestigation] : [section]) };
   }
   if (id === "lower-0862-s7-transformations" && (version === "1.2.0" || version === "1.2.1")) {
     const workshop: AuthoredLesson["sections"][number] = {

@@ -611,3 +611,13 @@ Five lessons now have 208 additional statement figures. The edition covers congr
 The isolated package import added figures to 208 existing tasks in 1.1.2. Edition 1.1.3 corrected the visible joint on ten stepped-cuboid figures. Both editions passed repeat dry runs, and ten learner and assignment tables kept identical snapshots. The six native tests passed. Four Edge checks covered the five lessons at 375 and 1280 px and exercised both the area and the existing symmetry investigations. Fifteen representative figures were also reviewed visually.
 
 Stage 8 geometry is next in the map. Classroom observation and publication are pending.
+
+## 2026-12-12 • 0862 Stage 8 geometry, bearings and constructions
+
+The two 1.1.1 editions add 232 statement figures across five lessons. The figures include exact polygon outlines, labelled heights, prism and pyramid views, given bearing directions and starting objects for compass constructions. The bearing diagrams mark the given angle from north. The construction diagrams leave the requested vertex or bisector to the learner. Twelve distance-conversion questions remain text-based.
+
+In the new area investigation, pupils can change the slant while holding the base and height fixed, move the cut triangle and compare the areas of two new panels. The investigation is optional and links to the first illustrated panel problem.
+
+The isolated imports revised 132 and 100 existing questions with zero additions or retirements. Both packages passed repeat dry runs. Ten learner and assignment tables retained identical snapshots. Six native tests covered all 244 questions and prior visual editions. Eighteen representative figures were reviewed visually. Four Edge checks covered Practice at 375 and 1280 px, the area investigation and a written midpoint question. TypeScript and the Git whitespace check passed.
+
+Stage 9 geometry is the next batch. This work is local and awaits classroom observation.

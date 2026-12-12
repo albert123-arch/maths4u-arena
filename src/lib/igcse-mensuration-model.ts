@@ -3,7 +3,7 @@ type Values = Record<string, number>;
 type Shape =
   | { kind: "line"; x: number; y: number; endX: number; endY: number; guide: boolean }
   | { kind: "text"; x: number; y: number; value: string }
-  | { kind: "polygon"; points: string }
+  | { kind: "polygon"; points: string; highlight?: boolean }
   | { kind: "rectangle"; x: number; y: number; width: number; height: number }
   | { kind: "ellipse"; x: number; y: number; rx: number; ry: number; outline: boolean }
   | { kind: "path"; d: string };
@@ -28,7 +28,8 @@ const length = (key: string, label: string, min: number, max: number, initial: n
 const line = (x: number, y: number, endX: number, endY: number, guide = false): Shape =>
   ({ kind: "line", x, y, endX, endY, guide });
 const label = (x: number, y: number, value: string | number): Shape => ({ kind: "text", x, y, value: String(value) });
-const polygon = (...points: [number, number][]): Shape => ({ kind: "polygon", points: points.map(point => point.join(",")).join(" ") });
+const polygon = (...points: [number, number][]): Extract<Shape, { kind: "polygon" }> =>
+  ({ kind: "polygon", points: points.map(point => point.join(",")).join(" ") });
 const rectangle = (x: number, y: number, width: number, height: number): Shape => ({ kind: "rectangle", x, y, width, height });
 const ellipse = (x: number, y: number, rx: number, ry: number, outline = false): Shape => ({ kind: "ellipse", x, y, rx, ry, outline });
 const path = (d: string): Shape => ({ kind: "path", d });
@@ -95,7 +96,7 @@ export const mensurationModels = {
       const notchWidth = 3, notchHeight = 2, insideX = width - notchWidth;
       const x = (column: number) => left + column * cell;
       const y = (row: number) => top + row * cell;
-      const shapes = [polygon([x(0), y(0)], [x(insideX), y(0)], [x(insideX), y(notchHeight)],
+      const shapes: Shape[] = [polygon([x(0), y(0)], [x(insideX), y(0)], [x(insideX), y(notchHeight)],
         [x(width), y(notchHeight)], [x(width), y(height)], [x(0), y(height)])];
       for (let column = 1; column < width; column++) {
         if (column === insideX && cut === 1) continue;
@@ -113,6 +114,31 @@ export const mensurationModels = {
           ? [value("Upper rectangle", insideX * notchHeight, "cm²"), value("Lower rectangle", width * (height - notchHeight), "cm²")]
           : [];
       return { shapes, results: [...results, value("Total area", width * height - notchWidth * notchHeight, "cm²")] };
+    },
+  },
+  "slide-parallelogram": {
+    controls: [length("base", "Base", 7, 12, 9), length("height", "Perpendicular height", 3, 7, 5),
+      length("offset", "Horizontal shift of the top edge", 1, 5, 3),
+      choose("piece", "Triangle position", ["On the left", "Move to the right"], 0)],
+    ask: "Change the horizontal shift while holding the base and height fixed. Predict whether the area changes. Then move the shaded triangle to test your prediction.",
+    explain: "The cut and slide keep every part of the original shape. The rectangle has the original base and perpendicular height.",
+    figure: "A parallelogram with its left triangle highlighted, or the same pieces arranged as a rectangle",
+    evaluate({ base, height, offset, piece }) {
+      const unit = 16, left = 75, bottom = 182;
+      const width = base * unit, cut = offset * unit, top = bottom - height * unit;
+      const xCut = left + cut, right = left + width, far = right + cut;
+      const triangle = piece ? polygon([right, bottom], [far, bottom], [far, top])
+        : polygon([left, bottom], [xCut, bottom], [xCut, top]);
+      const heightX = piece ? xCut + 22 : xCut;
+      return {
+        shapes: [polygon([xCut, bottom], [right, bottom], [far, top], [xCut, top]), { ...triangle, highlight: true },
+          line(heightX, top, heightX, bottom, true),
+          line(heightX, bottom - 9, heightX + 9, bottom - 9),
+          line(heightX + 9, bottom - 9, heightX + 9, bottom),
+          label((piece ? xCut : left) + width / 2, bottom + 24, base + " cm"),
+          label(heightX + 31, (top + bottom) / 2, height + " cm")],
+        results: [value("Area", base * height, "cm²")],
+      };
     },
   },
   cuboid: {
