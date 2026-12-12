@@ -1,5 +1,6 @@
 // Run from the project root with node --import tsx.
 import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { contentPackage } from "../../src/lib/content-package-content.ts";
@@ -22,7 +23,7 @@ const canvas = (body, height, caption) => '<svg xmlns="http://www.w3.org/2000/sv
   + '" role="img" aria-labelledby="diagram-description"><title id="diagram-description">' + escape(caption)
   + '</title><rect width="440" height="' + height + '" fill="#f8fbfe"/><g font-family="system-ui,sans-serif">' + body + "</g></svg>\n";
 
-function grid(points, mirror, triangles = []) {
+export function grid(points, mirror, triangles = []) {
   const coordinates = points.map(p => p.at);
   assert(coordinates.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isInteger)));
   const samples = coordinates.concat(mirror ? [[mirror.value, mirror.value]] : []);
@@ -175,6 +176,8 @@ function figure(question) {
   assert.fail("Unrecognised visual pattern for " + question.id + ": " + text);
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) prepare();
+function prepare() {
 mkdirSync(assetRoot, { recursive: true });
 const editions = packages.map(([key, previousVersion, version, lessons, count]) => {
   const pack = contentPackage(key, previousVersion);
@@ -200,3 +203,4 @@ const editions = packages.map(([key, previousVersion, version, lessons, count]) 
 });
 writeFileSync(root + "/coordinate-visual-editions.json", JSON.stringify(editions, null, 2) + "\n");
 console.log(editions.map(e => e.key + " " + e.version + " " + e.assets.length).join("\n"));
+}

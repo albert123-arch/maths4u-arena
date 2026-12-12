@@ -170,6 +170,8 @@ import { ratioLabLink, ratioRetryLink, ratioStudyTrail, ratioTransferLink, ratio
 import stage7Thinking from "../../content/original/0862/stage-7-thinking-study.json";
 import stage8Study from "../../content/original/0862/stage-8-study.json";
 import stage8WorkedData from "../../content/original/0862/stage8-worked-data.json";
+import stage8Finish from "../../content/original/0862/stage8-finish.json";
+import { stage8Extension, stage8Version } from "./stage8-transfer";
 import stage8WorkedGraphs from "../../content/original/0862/stage8-worked-graphs.json";
 import stage8WorkedModels from "../../content/original/0862/stage8-worked-models.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
@@ -972,7 +974,12 @@ const stage8TileInvestigation: AuthoredLesson["sections"][number] = {
 };
 
 function lessonById(id: string, version?: string): AuthoredLesson | undefined {
-  return withStage7Application(id, version, baseLessonById(id, version));
+  const lesson=baseLessonById(id,version);
+  if(lesson && id.startsWith("lower-0862-s8-")){
+    const extension=stage8Extension(id,version);
+    return extension?{...lesson,sections:[...lesson.sections,extension]}:lesson;
+  }
+  return withStage7Application(id, version, lesson);
 }
 
 function baseLessonById(id: string, version?: string): AuthoredLesson | undefined {
@@ -1039,7 +1046,9 @@ function baseLessonById(id: string, version?: string): AuthoredLesson | undefine
   const modelRevision = modelEdition && modelEdition.version === version ? modelEdition : undefined;
   const lesson = rawLessonById(id, modelRevision?.previousVersion ?? coordinateVersion);
   if (!lesson) return undefined;
-  const diagramQuestions = modelRevision?.examples ?? (version ? workedExampleFigures[version]?.[id] : undefined);
+  const finished = stage8Finish.examples[id as keyof typeof stage8Finish.examples];
+  const diagramQuestions = modelRevision?.examples ?? (version ? workedExampleFigures[version]?.[id] : undefined)
+    ?? (finished && version === stage8Version(id.slice(14)) ? finished : undefined);
   const completedLines: Record<number, string> | undefined =
     id === "lower-0862-s8-linear-functions" && version === "1.2.1" ? stage8WorkedGraphs.completed : undefined;
   const raw = diagramQuestions ? {

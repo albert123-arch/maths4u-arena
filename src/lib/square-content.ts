@@ -5,6 +5,7 @@ import { splitIndependentMatrixDisplays } from "./matrix-display";
 // Server-only content. Do not import this module into a client component.
 import extension from "../../content/original/quadratics-extension-20261105-v1.json";
 import lowerSecondaryDiagrams from "../../content/original/0862/practice-diagrams.json";
+import stage8Finish from "../../content/original/0862/stage8-finish.json";
 import stage7Rotation from "../../content/original/0862/stage-7-rotation-visuals.json";
 import additionalMathsDiagrams from "../../content/original/0606/practice-diagrams.json";
 import circularMeasurePracticeDiagrams from "../../content/original/0606/circular-measure-practice-diagrams.json";
@@ -113,7 +114,12 @@ function displayPairs(id:string, html:string) {
     .replace("The singles also leave one unmatched object when put into twos.", "Exactly one counter is left over.")
     .replace("The fixed number of singles is odd, so the total is odd.", "One more than an even number is odd.");
 }
-function practicePrompt(question: SourceQuestion) {
+function practicePrompt(question: SourceQuestion,topic:QuadraticTopic) {
+  // A lesson may present the same givens in a new way without changing the
+  // original prompt used for grading, assignments or historical versions.
+  if (topic.version === "1.1.0" && topic.lessonId.startsWith("lower-0862-s8-") && Object.hasOwn(stage8Finish.practice,question.id)) {
+    question = {...question,prompt_html:stage8Finish.practice[question.id as keyof typeof stage8Finish.practice]};
+  }
   const statement = question.id.startsWith("addmaths-0606-circular-compound-circular-shapes-")
     ? question.prompt_html.replace("with a semicircle added to each shorter edge.", "with a semicircle added to each edge whose length is the stated width.")
     : question.id === "igcse-0580-mensuration-notch-E1-3"
@@ -184,7 +190,7 @@ function questionSummary(q: SourceQuestion): SquareQuestionSummary {
 }
 
 function renderSquareQuestion(q: SourceQuestion, topic: QuadraticTopic): SquareQuestion {
-  const question: SquareQuestion = { ...questionSummary(q), prompt: practicePrompt(q), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label, f.key) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.igcse_format?.kind === "statistics-chart" && { statisticsChart:f.igcse_format.chart }), ...(f.igcse_format?.kind === "probability-diagram" && { probabilityDiagram:f.igcse_format.diagram }), ...(f.igcse_format?.kind === "transformation-drawing" && { drawing:f.igcse_format.grid }), ...(f.mechanics ? {mechanicsInput:mechanicsInput(f.mechanics)} : {}), ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.complex ? { complex: true as const } : {}), ...(f.pgf ? { pgf: true as const } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.vectorMode ? { vectorMode:f.vectorMode } : {}), ...(f.geometry ? { geometry:f.geometry } : {}), ...(f.constant ? { constantKind: f.constant.kind } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })) };
+  const question: SquareQuestion = { ...questionSummary(q), prompt: practicePrompt(q,topic), fields: q.fields.map(f => ({ key: f.key, label: topic.packageKey ? displayBankFieldLabel(f.type === "ratio" ? f.label.replace(/: numerator ; denominator/i, " as a fraction") : f.label, f.key) :topic.code === "CS" ? label(f) : topicLabel(f), type: f.type, ...(f.igcse_format?.kind === "statistics-chart" && { statisticsChart:f.igcse_format.chart }), ...(f.igcse_format?.kind === "probability-diagram" && { probabilityDiagram:f.igcse_format.diagram }), ...(f.igcse_format?.kind === "transformation-drawing" && { drawing:f.igcse_format.grid }), ...(f.mechanics ? {mechanicsInput:mechanicsInput(f.mechanics)} : {}), ...(f.dimension ? { dimension: f.dimension } : {}), ...(f.complex ? { complex: true as const } : {}), ...(f.pgf ? { pgf: true as const } : {}), ...(f.rows && f.columns ? { rows: f.rows, columns: f.columns } : {}), ...(f.vectorMode ? { vectorMode:f.vectorMode } : {}), ...(f.geometry ? { geometry:f.geometry } : {}), ...(f.constant ? { constantKind: f.constant.kind } : {}), ...(f.factor_variable ? { factor_variable: f.factor_variable } : {}), ...(f.variables ? { variables: f.variables } : {}), ...(f.options ? { options: Object.fromEntries(Object.entries(f.options).map(([k,v]) => [k, renderContent(practiceChoiceText(q.id, f, k, v))])) } : {}), ...lessonAnswerPrecision(q.precisionPolicy, q.id, f, q.prompt_html) })) };
   const partMarks = q.parts?.filter(part => part.label.trim()).map(part => ({
     label: part.label.replace(/^\((.+)\)$/, "$1"), marks: part.marking_criteria.reduce((sum, criterion) => sum + criterion.marks, 0),
   }));

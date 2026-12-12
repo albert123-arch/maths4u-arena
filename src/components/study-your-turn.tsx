@@ -39,6 +39,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   const preview = lens?.mode === "USER";
   const { fields } = check;
   const workspace = check.workspace;
+  const reasoning = /^(s7-apply|s8-transfer)-/.test(check.id);
   const symmetry = workspace?.kind === "symmetry" ? workspace : undefined;
   const fractions = workspace?.kind === "fractions" ? workspace : undefined;
   const puzzle = workspace?.kind === "puzzle" ? workspace.part : undefined;
@@ -46,7 +47,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   const visual = !!(symmetry || fractions || puzzle);
   const tiles = symmetry?.figure === "tiles";
   const reviewed = visual && (result?.status === "correct" || result?.status === "retry");
-  const locked = busy || preview || ((visual || check.id.startsWith("s7-apply-")) && session === "loading");
+  const locked = busy || preview || ((visual || reasoning) && session === "loading");
   const comparison = useRef<HTMLDivElement>(null);
   const [restartCount, setRestartCount] = useState(0);
   const [activeModel, setActiveModel] = useState(false);
@@ -130,7 +131,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   }
   const feedback = <div id={id + "-result"} aria-live="polite">
     {result && <div className={styles.checkResult} data-status={result.status}>
-      <strong>{result.status === "correct" ? check.id.startsWith("s7-apply-") ? "Entries correct · Check your reasoning with a partner" : puzzle && ["compare","outlier","rethink"].includes(puzzle)
+      <strong>{result.status === "correct" ? reasoning ? "Entries correct · Check your reasoning with a partner" : puzzle && ["compare","outlier","rethink"].includes(puzzle)
         ? "Calculations correct" : visual ? "Answer correct" : "Correct" : result.status === "format" ? "Check the format" : "Try again"}</strong>
       <MathContent html={result.feedback} />
       {result.checkpoint && (!result.checkpoint.correct || result.checkpoint.helpUsed) && <p><a href="#review">See this checkpoint in Review →</a></p>}

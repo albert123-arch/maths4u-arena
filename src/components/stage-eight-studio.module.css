@@ -1,0 +1,7 @@
+.panel {margin:1rem auto; padding:1rem; max-width:34rem; min-width:0; border:1px solid var(--c-border); border-radius:.8rem; background:var(--c-surface); color:var(--c-text)}
+.panel > label,.panel > div > label {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;min-height:44px;margin:.5rem 0}
+.panel > label :is(select,input[type=range]) {font:inherit;flex-basis:100%;max-width:100%;min-height:44px;accent-color:var(--c-primary)}
+.panel input[type=checkbox] {width:1.3rem;height:1.3rem}
+.panel svg {display:block;width:100%;height:auto}
+.panel [role=status] {font-weight:600;border-left:3px solid var(--c-primary);padding-left:.6rem}
+@media print {.panel {break-inside:avoid}}

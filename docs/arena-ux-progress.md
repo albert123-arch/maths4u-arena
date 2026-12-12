@@ -850,3 +850,10 @@ Baseline `50c36ccf`. The [evidence and review register](arena-year7-evidence.md)
 **Open verification**
 
 Physical Safari and registration on an Apple device, the on-screen keyboard, the classroom board, paper output and comparison to a school diagnostic remain unverified. No pupil comprehension or mastery rate is inferred from software checks. For each class record attendance, independent opens within 30 seconds (target 90%), sign-in, navigation and wording assistance separately, unaided transfer and the matched seven-day return. Record confusing phrases without names.
+
+## 2026-12-12 • 0862 Stage 8 · Visual models, algebra and varied practice
+
+- Added diagrams or tables to 70 worked examples. All 188 now show a model before the solution. Revised the presentation of 138 bank questions. Of 1,192 existing questions, 1,144 show a model or table. The remaining 48 are independent algebra, conversion and sampling prompts. The 137 generated SVGs use public givens. Regenerating the manifest produced the same hash.
+- All 24 lessons link to “Try a different problem”. The 43 optional checks include inverse problems, error analysis, counterexamples, constructions and comparisons. Checks mark entered answers only. Pupils explain their reasoning separately. Expressions, equations and intervals, and Test a pattern each add a prediction and investigation with reset.
+- Local checks passed for 14 native tests, TypeScript, focused ESLint, all 24 guest routes, five Edge scenarios and one touch WebKit scenario. Covered 375 and 1280 px, Board, a one-page A4 algebra revision PDF, student and role preview access to worked solutions and denial of private answers. Health returned 200.
+- All ten isolated QA import plans returned `ALREADY_APPLIED`. Hashes matched for work, versions, work items, attempts, answers, reviews, independent checks, study evidence, bookmarks and lesson presentations. No production changes. Physical Safari, a real classroom board, paper output and pupil comprehension still require observation.

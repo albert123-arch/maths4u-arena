@@ -43,7 +43,8 @@ test("all 55 worked examples have a labelled drawing while their steps and lesso
   for (const [id, edition] of Object.entries(worked)) {
     const before = studyLayout(id, edition.previousVersion)!;
     const after = studyLayout(id, edition.version)!;
-    assert.deepEqual(after.study, before.study);
+    assert.equal(after.study.sections.at(-1)?.id,"s8-transfer");
+    assert.deepEqual({...after.study,sections:after.study.sections.slice(0,-1)}, before.study);
     assert.equal(after.examples.length, before.examples.length);
     for (const [i, example] of after.examples.entries()) {
       const { title, steps, question } = before.examples[i];

@@ -74,7 +74,9 @@ test("all 18 worked examples display their figures and retain the solution steps
 test("the new edition retains the existing labs and adds a formative tile check", () => {
   for (const slug of ["linear-functions", "straight-lines"]) {
     const lesson = "lower-0862-s8-" + slug;
-    assert.deepEqual(studyLayout(lesson, edition.version)!.study, studyLayout(lesson, edition.previousVersion)!.study);
+    const current=studyLayout(lesson, edition.version)!.study;
+    assert.equal(current.sections.at(-1)?.id,"s8-transfer");
+    assert.deepEqual({...current, sections:current.sections.slice(0,-1)}, studyLayout(lesson, edition.previousVersion)!.study);
   }
   const lesson = "lower-0862-s8-sequences";
   assert(studyLayout(lesson, edition.version)?.study.sections.some(section => section.id === "find-the-tile-position"));

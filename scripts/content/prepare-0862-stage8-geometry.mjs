@@ -1,5 +1,6 @@
 // Run from the project root with node --import tsx.
 import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { contentPackage } from "../../src/lib/content-package-content.ts";
@@ -116,7 +117,7 @@ function solids(stem) {
 function angles(stem) {
   const parallel = /first intersection is (\d+)°/.exec(stem);
   if (parallel) {
-    const upper = [278, 81], lower = [170, 188];
+    const upper = [278, 81];
     const slope = Math.atan2(107, 108) * 180 / Math.PI;
     // The marked angle is acute and between the parallels at the upper crossing.
     return canvas(line([45, 81], [399, 81]) + line([45, 188], [399, 188])
@@ -205,10 +206,12 @@ function constructions(stem) {
     + (separate ? ` The separate segment XY is ${separate[1]} long.` : ""), { height: separate ? 292 : 214, schematic: Boolean(separate) });
 }
 
-const builders = {
+export const builders = {
   "polygons-circles": quadrilaterals, "area-distance": areas, solids,
   "angles-bearings": angles, "constructions-midpoints": constructions,
 };
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) prepare();
+function prepare() {
 const keys = ["0862-s8-shape-measure", "0862-s8-angles-construction"];
 const previousVersion = "1.1.0", version = "1.1.1";
 const counts = {};
@@ -242,3 +245,4 @@ const editions = keys.map(key => {
 assert.deepEqual(counts, { "polygons-circles": 48, "area-distance": 36, solids: 48, "angles-bearings": 48, "constructions-midpoints": 52 });
 writeFileSync(root + "/stage8-geometry-editions.json", JSON.stringify(editions, null, 2) + "\n");
 console.log(JSON.stringify(counts));
+}
