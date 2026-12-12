@@ -162,6 +162,7 @@ import { ratioLabLink, ratioRetryLink, ratioStudyTrail, ratioTransferLink, ratio
 import stage7Thinking from "../../content/original/0862/stage-7-thinking-study.json";
 import stage8Study from "../../content/original/0862/stage-8-study.json";
 import stage8WorkedData from "../../content/original/0862/stage8-worked-data.json";
+import stage8WorkedGraphs from "../../content/original/0862/stage8-worked-graphs.json";
 import stage8SpiralEditions from "../../content/original/0862/stage-8-spiral-editions.json";
 import stage8RatioMass from "../../content/original/0862/stage-8-ratio-mass-study.json";
 import stage8RatioMassBank from "../../content/original/0862/stage-8-ratio-mass-bank.json";
@@ -418,7 +419,7 @@ function rawLessonById(id: string, version?: string): AuthoredLesson | undefined
       };
     }
   }
-  if (id === "lower-0862-s8-straight-lines" && version === stage8StraightLinesBank.version) {
+  if (id === "lower-0862-s8-straight-lines" && (version === stage8StraightLinesBank.version || version === "1.2.1")) {
     const lesson = lessons[id];
     const course = "/courses/maths4u-0862-stage-8/topics/";
     const practiceLinks = stage8StraightLinesBank.questions.filter(question => question.id.endsWith("-0")).map(question => ({
@@ -923,6 +924,29 @@ const stage8SpreadInvestigation: AuthoredLesson["sections"][number] = {
   practiceLinks: [{ title: "Compare two different groups in Practice", href: "?item=lower-0862-s8-compare-data-P02-0#practice" }],
 };
 
+const workedExampleFigures: Record<string, Record<string, (string | null)[]>> = {
+  "1.1.3": stage7WorkedGeometry,
+  "1.1.1": stage8WorkedData,
+  "1.2.1": stage8WorkedGraphs.examples,
+};
+
+const stage8TileInvestigation: AuthoredLesson["sections"][number] = {
+  id: "find-the-tile-position", title: "Find the position from the tile count", label: "Investigate",
+  minutes: 5, level: "core", requirementStatus: "optional",
+  intro: "<p>Keep the starting count and the number of tiles added fixed. Find a figure with 16 tiles. Compare the number of additions with the position of that figure.</p>",
+  blocks: [
+    { kind: "sequencesLab", lab: "pattern", id: "choose-figure-from-count", title: "Grow the pattern to a target count" },
+    {
+      kind: "check", id: "find-library-border", title: "Find the figure for a new pattern",
+      prompt: "<p>The first border has 9 tiles. Each new figure adds 4 tiles. Which figure number has 33 tiles?</p>",
+      field: { key: "position", label: "Figure number", type: "number", expected: "7" },
+      hint: "<p>Start with the 9 tiles in figure 1. How many additions of 4 reach 33?</p>",
+      solution: "<p>From 9 to 33 there are 24 more tiles. That is 6 additions of 4, so the border is figure 1 + 6 = 7.</p>",
+    },
+  ],
+  practiceLinks: [{ title: "Count tiles in a new pattern", href: "?item=lower-0862-s8-sequences-P02-0#practice" }],
+};
+
 function lessonById(id: string, version?: string) {
   // This visual edition of the practice bank retains the established ratio lesson.
   if (id === "lower-0862-s7-ratio-proportion" && version === "1.3.1") version = stage7RatioOrdersBank.version;
@@ -930,12 +954,19 @@ function lessonById(id: string, version?: string) {
     : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
   const lesson = rawLessonById(id, coordinateVersion);
   if (!lesson) return undefined;
-  const workedFigures: Record<string, (string | null)[]> | undefined =
-    version === "1.1.3" ? stage7WorkedGeometry : version === "1.1.1" ? stage8WorkedData : undefined;
-  const diagramQuestions = workedFigures?.[id];
+  const diagramQuestions = version ? workedExampleFigures[version]?.[id] : undefined;
+  const completedLines: Record<number, string> | undefined =
+    id === "lower-0862-s8-linear-functions" && version === "1.2.1" ? stage8WorkedGraphs.completed : undefined;
   const raw = diagramQuestions ? {
     ...lesson,
-    examples: lesson.examples.map((example, index) => ({ ...example, question: diagramQuestions[index] ?? example.question })),
+    examples: lesson.examples.map((example, index) => {
+      const figure = completedLines?.[index];
+      return {
+        ...example,
+        question: diagramQuestions[index] ?? example.question,
+        ...(figure && { solution: [...example.solution.slice(0, -1), example.solution.at(-1) + figure] }),
+      };
+    }),
   } : lesson;
   const investigation = coordinateInvestigations[id];
   const stage7Geometry = version === "1.1.2" || version === "1.1.3";
@@ -967,6 +998,10 @@ function lessonById(id: string, version?: string) {
   if (id === "lower-0862-s8-compare-data" && version === "1.1.1") {
     return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
       section.id === "compare" ? [section, stage8SpreadInvestigation] : [section]) };
+  }
+  if (id === "lower-0862-s8-sequences" && version === "1.2.1") {
+    return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
+      section.id === "tiles" ? [section, stage8TileInvestigation] : [section]) };
   }
   if (id === "lower-0862-s7-transformations" && (version === "1.2.0" || version === "1.2.1")) {
     const workshop: AuthoredLesson["sections"][number] = {

@@ -675,3 +675,13 @@ The four lessons now show figures in all 40 worked examples. This adds 35 SVGs a
 The isolated import revised 156 existing tasks with zero creations or retirements. Its repeat plan returned already applied and ten learner and assignment tables kept identical snapshots. Six native tests covered the figures, original bank, worked examples and formative check. Four Edge scenarios covered all four lessons in Notes and Practice at 375 and 1280 px, the spread investigation and the blank frequency grid. Fifteen representative figures were reviewed visually. TypeScript and the Git whitespace check passed.
 
 The next Stage 8 block covers sequences, functions and graphs. This work is local and awaits classroom observation.
+
+## 2026-12-12 • 0862 Stage 8 sequences, functions and straight-line graphs
+
+Edition 1.2.1 adds statement figures to all 152 variants in the three lessons. Position strips show the original fraction and integer terms, tile diagrams mark the initial count and the additions, and function machines distinguish the two operations. Coordinate diagrams show the given points and guides. The 16 journey variants give the four points for learners to connect.
+
+All 18 worked examples now have a figure with the question. Two function examples also reveal a completed plot in the last solution step, including the correction of a misplaced point. The original solution text and grading remain intact. The existing coordinate and robot-track labs remain available. The new optional tile investigation lets pupils find a position from a target number of tiles.
+
+The isolated import revised 152 existing tasks with zero creations or retirements. It was already applied on a repeat plan, and the ten learner and assignment tables kept identical snapshots. Eight native tests covered the new figures, existing marks and lesson tools, and earlier data and graph editions. Fifteen representative figures were reviewed visually. Five Edge scenarios covered Notes and Practice at 375 and 1280 px, the tile investigation, the journey construction task and the completed line reveal.
+
+TypeScript and the Git whitespace check passed. This work is local and awaits classroom observation. The remaining Stage 8 work in this queue covers number models and probability.

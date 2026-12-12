@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { blue, fixed, label, line } from "./0862-geometry-svg.mjs";
+import { blue, escape, fixed, label, line, width } from "./0862-geometry-svg.mjs";
 
 const grid = { color: "#c7d8e5", weight: 1 };
 function tableRows(html) {
@@ -38,4 +38,20 @@ function frequencyPlot(groups, { continuous, xLabel, yLabel }) {
   return drawing;
 }
 
-export { tableRows, niceStep, frequencyPlot };
+function stemFrom(html) {
+  const head = html.match(/^<p>(.*?)(?:<table|<div|<\/p>)/)?.[1];
+  assert(head, html.slice(0, 100));
+  return head;
+}
+
+function insertStatementFigure(html, src, caption, height) {
+  const table = html.indexOf("<table"), endParagraph = html.indexOf("</p>");
+  let at = endParagraph + 4;
+  if (table >= 0 && table < endParagraph) {
+    at = html.indexOf("</table>") + 8;
+    if (html.startsWith("</p>", at)) at += 4;
+  }
+  return html.slice(0, at) + `<figure><img src="${src}" alt="${escape(caption)}" width="${width}" height="${height}"></figure>` + html.slice(at);
+}
+
+export { tableRows, niceStep, frequencyPlot, stemFrom, insertStatementFigure };

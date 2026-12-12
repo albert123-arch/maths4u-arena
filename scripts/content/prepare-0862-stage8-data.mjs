@@ -4,8 +4,8 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { contentPackage } from "../../src/lib/content-package-content.ts";
 import { validatePackageSvg } from "../../src/lib/content-package-svg.ts";
-import { blue, width, escape, fixed, pair, line, label, ray, canvas } from "./0862-geometry-svg.mjs";
-import { tableRows, niceStep, frequencyPlot } from "./0862-data-svg.mjs";
+import { blue, width, fixed, pair, line, label, ray, canvas } from "./0862-geometry-svg.mjs";
+import { tableRows, niceStep, frequencyPlot, stemFrom, insertStatementFigure } from "./0862-data-svg.mjs";
 
 const root = "content/original/0862", data = root + "/data-svg";
 const publicPath = "/assets/study/0862/stage-8";
@@ -239,20 +239,6 @@ function compare(stem,html) {
 }
 
 const builders={sampling,"tables-charts":tables,"data-graphs":dataGraphs,"compare-data":compare};
-function stemFrom(html) {
-  const head = html.match(/^<p>(.*?)(?:<table|<div|<\/p>)/)?.[1];
-  assert(head,html.slice(0,100));
-  return head;
-}
-function insert(html,src,caption,height) {
-  const table = html.indexOf("<table"), endParagraph = html.indexOf("</p>");
-  let at = endParagraph+4;
-  if(table>=0&&table<endParagraph) {
-    at=html.indexOf("</table>")+8;
-    if(html.startsWith("</p>",at)) at+=4;
-  }
-  return html.slice(0,at)+`<figure><img src="${src}" alt="${escape(caption)}" width="${width}" height="${height}"></figure>`+html.slice(at);
-}
 
 const pack=contentPackage(key,previousVersion);
 assert.equal(pack.version,previousVersion);
@@ -271,7 +257,7 @@ for(const question of pack.questions){
   const file_id="pkg_data8_"+sha256, path=data+"/"+sha256+".svg";
   writeFileSync(path,bytes);
   assets.push({question_uid:question.id,role:"STATEMENT",file_id,path,sha256,size:bytes.length,width,height,mime:"image/svg+xml",caption});
-  prompts[question.id]=insert(html,"/api/files/"+file_id,caption,height);
+  prompts[question.id]=insertStatementFigure(html,"/api/files/"+file_id,caption,height);
   counts[question.lesson]=(counts[question.lesson]??0)+1;
 }
 assert.deepEqual(counts,{sampling:32,"tables-charts":38,"data-graphs":38,"compare-data":48});
@@ -287,7 +273,7 @@ for(const lesson of pack.lessons){
     const file="worked-data-"+lesson.key+"-"+(index+1)+".svg";
     writeFileSync("public"+publicPath+"/"+file,svg);
     added++;
-    return insert(question,publicPath+"/"+file,caption,height);
+    return insertStatementFigure(question,publicPath+"/"+file,caption,height);
   });
 }
 assert.equal(added,35);
