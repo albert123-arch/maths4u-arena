@@ -6,6 +6,7 @@ import { z } from "zod";
 import { statisticsFromAcceptedAnswer } from "./igcse-statistics-chart";
 import { probabilityFromAcceptedAnswer } from "./igcse-probability-answer";
 import { drawingFromAcceptedAnswer } from "./transformation-drawing";
+import { readAnswerRequirement } from "./answer-requirement";
 import { db } from "./prisma";
 import { ensure } from "./errors";
 import { type Actor, isAdmin, isTeacher, teacher, transaction, lockUser } from "./security";
@@ -233,6 +234,7 @@ export function publicVersion(v: Version, lang: string, solutions = false, revea
       const statisticsChart=p.kind==="SHORT" ? statisticsFromAcceptedAnswer(p.acceptedAnswers[0]?.value) : undefined;
       const probabilityDiagram=p.kind==="SHORT" ? probabilityFromAcceptedAnswer(p.acceptedAnswers[0]?.value) : undefined;
       const drawing=p.kind==="SHORT" ? drawingFromAcceptedAnswer(p.acceptedAnswers[0]?.value) : undefined;
+      const answerRequirement = p.kind === "SHORT" ? readAnswerRequirement(p.acceptedAnswers[0]?.value) : undefined;
       const answer = pt.answer || plainAnswer.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
       // This reviewed teaching family stores the full marking labels privately.
       // Its assignment input must not disclose an as-yet unknown eigenvalue.
@@ -241,6 +243,7 @@ export function publicVersion(v: Version, lang: string, solutions = false, revea
         : pt.prompt;
       return { id: p.id, kind: p.kind, maxPoints: p.maxPoints, prompt: render(prompt),
         ...(drawing ? {drawing} : {}),
+        ...(answerRequirement ? { answerRequirement } : {}),
         ...(probabilityDiagram ? {probabilityDiagram} : {}),
         ...(statisticsChart ? {statisticsChart} : {}),
         ...(p.kind === "NUMERIC" && isPure1ShortUid(v.sourceUid) ? {answerFormat:"number-or-fraction" as const} : {}),

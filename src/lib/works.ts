@@ -4,6 +4,7 @@ import { gradeTransformationDrawing } from "./transformation-drawing";
 import { gradeProbabilityDiagram } from "./igcse-probability-answer";
 import { gradeStatisticsChart } from "./igcse-statistics-chart";
 import { igcseNumberInput } from "./igcse-number-input";
+import { gradeRequiredAnswer } from "./answer-requirement";
 import { requireVisibleTasks, requireVisibleWork } from "./cambridge-access";
 import { z } from "zod";
 import { db } from "./prisma";
@@ -127,6 +128,9 @@ export function automaticPoints(part: ScorablePart, response: z.infer<typeof res
   if(part.kind==="SHORT"&&part.acceptedAnswers.length===1&&part.acceptedAnswers[0].value.startsWith('{"checker":"arena-exact-v1"')){
     try {
       const { field } = JSON.parse(part.acceptedAnswers[0].value);
+      if (field.answer_requirement) {
+        return gradeRequiredAnswer(field.answer_requirement, field.expected, value).status === "correct" ? part.maxPoints : 0;
+      }
       if (field.igcse_format?.kind==="statistics-chart") {
         return gradeStatisticsChart(field.igcse_format.chart,field.expected,value).automaticPoints;
       }

@@ -2,6 +2,7 @@ import type { SquareField, SquareQuestion } from "./square-model";
 import { isCoordinateField, isIntervalField, rangeOutputs, scalarLabels, setSymbol } from "./answer-notation";
 
 import { igcseClockLabel, igcsePercentageLabel, usesClassroomRatio } from "./igcse-number-input";
+import { answerRequirementFormat } from "./answer-requirement";
 
 // Display labels only: the original IDs, titles and progress keys stay intact.
 const titles: Record<string, string> = {
@@ -23,6 +24,7 @@ export function questionTitle(q: Pick<SquareQuestion, "uid" | "title">) { return
 export const exactValueFeedback = "Give the exact value. Use a fraction or sqrt(...) when needed.";
 
 export function answerFormat(f: SquareField): { en: string; ru: string; placeholder: string } {
+  if (f.answerRequirement) return answerRequirementFormat(f.answerRequirement);
   if (f.statisticsChart) return {en:"Enter the data or plot it on the chart. Zero is a value, while an empty entry is unanswered.",ru:"Введите данные или нанесите их на диаграмму. Пустое поле отличается от нуля.",placeholder:""};
   if (f.probabilityDiagram) return {en:"Complete the empty entries and confirm every relevant outcome, including an empty selection.",ru:"Заполните пустые поля и подтвердите все подходящие исходы, включая пустой выбор.",placeholder:""};
   if (f.drawing) return {en:"Place the corners in boundary order and close the polygon.",ru:"Укажите вершины по порядку и замкните многоугольник.",placeholder:""};

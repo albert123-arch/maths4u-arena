@@ -164,10 +164,27 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
   return <article className="square-question"><QuestionStatement question={q} heading={heading} interactive /><AdminArchiveLinks uid={q.uid}/>
     {!topic.lessonId.startsWith("orig_9709_p3_int_") && q.fields.some(f => /^(a|form_a)$/.test(f.key)) && <p className="square-template">{t("Введите полную форму во всех трёх полях:", "Enter the complete form using all three fields:")} <strong>{q.fields.some(f => f.key === "form_a") ? "A(x − H)² + C" : "a(x − h)² + c"}</strong>.</p>}
     {q.fields.length>0&&<form ref={form} onSubmit={async e => {
-      e.preventDefault(); const restoreFocus = preserveFocus(); setBusy(true); setError(null); setAttempted(true); save(answers, helpUsed, undefined, true);
-      onActivity?.({ attempted: true });
+      e.preventDefault();
+      const restoreFocus = preserveFocus();
+      setBusy(true);
+      setError(null);
+      const explicitAnswer = q.fields.some(field => field.answerRequirement);
+      if (!explicitAnswer) {
+        setAttempted(true);
+        save(answers, helpUsed, undefined, true);
+        onActivity?.({ attempted: true });
+      }
       const event = { eventKey: crypto.randomUUID(), uid: q.uid, answers, helpUsed, at: Date.now() };
-      try { const r = await api<CheckResult>(topic.api + "/check", "POST", { ...event, version: topic.version }); setResult(r); if (r.valid) { save(answers, helpUsed, event.at, true); await onResult(event, r); } } catch (err) { setError(err); } finally { setBusy(false); restoreFocus(); }
+      try {
+        const r = await api<CheckResult>(topic.api + "/check", "POST", { ...event, version: topic.version });
+        setResult(r);
+        if (r.valid) {
+          setAttempted(true);
+          save(answers, helpUsed, event.at, true);
+          if (explicitAnswer) onActivity?.({ attempted: true });
+          await onResult(event, r);
+        }
+      } catch (err) { setError(err); } finally { setBusy(false); restoreFocus(); }
     }}>
       {q.rotationGrid && <RotationCoordinateGrid key={q.uid} grid={q.rotationGrid} fields={q.fields}
         answers={answers} change={change} disabled={!enabled || busy} showHint={rotationHintVisible} />}
@@ -190,9 +207,9 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
             <MixedNumberInput label={f.label} labels={[t("Целая часть", "Whole number"), t("Числитель", "Numerator"), t("Знаменатель", "Denominator")]}
               value={answers[f.key] ?? ""} describedBy={helpId + " " + feedbackId} invalid={invalid || undefined}
               disabled={!enabled || busy} onChange={value => change(f.key, value)} /> :
-            <label>{f.label}<Input name={f.key} aria-invalid={invalid || undefined} aria-describedby={helpId + " " + feedbackId} value={answers[f.key] ?? ""} onChange={e => change(f.key, e.target.value)} maxLength={400} required autoComplete="off" spellCheck={false} disabled={!enabled || busy} placeholder={format.placeholder} /></label>}
+            <label>{f.label}<Input name={f.key} inputMode={f.answerRequirement?.kind === "decimal-places" ? "decimal" : undefined} aria-invalid={invalid || undefined} aria-describedby={helpId + " " + feedbackId} value={answers[f.key] ?? ""} onChange={e => change(f.key, e.target.value)} maxLength={400} required autoComplete="off" spellCheck={false} disabled={!enabled || busy} placeholder={format.placeholder} /></label>}
           {field?.intermediateCorrect !== undefined && <p role="status">{field.intermediateCorrect ? "The intermediate image is correct." : "Check the saved intermediate image."}</p>}
-          <div className="square-field-status">{!q.rotationGrid && <p className="square-field-format" id={helpId}>{t(format.ru, format.en)}</p>}<div id={feedbackId}>{field && <Feedback compact kind={field.correct ? "correct" : field.formatError ? "format" : "again"}>{(f.statisticsChart || f.probabilityDiagram || !field.correct) && (field.formatError ? t("Введите ответ в указанном формате.", "Enter the answer in the format shown.") : field.message)}</Feedback>}</div></div>
+          <div className="square-field-status">{!q.rotationGrid && <p className="square-field-format" id={helpId}>{t(format.ru, format.en)}</p>}<div id={feedbackId}>{field && <Feedback compact kind={field.correct ? "correct" : field.formatError ? "format" : "again"}>{(f.statisticsChart || f.probabilityDiagram || !field.correct) && (field.formatError && !f.answerRequirement ? t("Введите ответ в указанном формате.", "Enter the answer in the format shown.") : field.message)}</Feedback>}</div></div>
         </div>;
       })}</div>
       {!q.rotationGrid && q.fields.some(f => f.type !== "choice" && !f.probabilityDiagram && !f.statisticsChart) && <details className="square-format"><summary>{t("Полная справка по вводу ответов", "Full answer-format guide")}</summary><p>{t("Точные числа: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Множества: {1,4}. Интервалы: (3,5]; круглая скобка исключает границу. Бесконечность: inf, объединение: U, нет решений: empty. Пары и тройки координат разделяйте точкой с запятой. Выражения: 2x^2+3x-1; уравнения: x^2=3x+1 или многочлен, равный нулю. Множители: x-1 ; x+2. Дробь с параметром: числитель ; знаменатель. Целые числа перечисляйте списком.", "Exact numbers: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Sets: {1,4}. Intervals: (3,5]; a round bracket excludes the endpoint. Infinity: inf; union: U; no solutions: empty. Separate coordinate pairs or triples with semicolons. Expressions: 2x^2+3x-1; equations: x^2=3x+1 or the polynomial equal to zero. Factors: x-1 ; x+2. Parameter fraction: numerator ; denominator. List integer answers individually.")}</p></details>}
@@ -200,7 +217,7 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
     </form>}
     {q.fields.some(f=>f.drawing) && <p className="muted">Arena checks the drawing. Method marks require review.</p>}
     <ErrorNotice error={error} />
-    <div className="square-result">{result && <Feedback kind={result.correct ? "correct" : result.valid ? "again" : "format"}>{result.correct ? t("Все итоговые ответы верны.", "All final answers are correct.") + (helpUsed ? t(" Теперь попробуйте новый вариант без помощи.", " Now try a fresh variant without help.") : t(" Переходите дальше или вернитесь позже для повторения.", " Try the next step or return later for review.")) : result.valid ? t("Проверьте поля с отметкой «Попробуйте ещё».", "Look at the fields marked ‘Look again’, then try again.") : t("Некоторые ответы не удалось прочитать. Проверьте формат в отмеченных полях; результат ещё не записан.", "Some answers could not be read. Check the marked fields; no result has been recorded yet.")}</Feedback>}</div>
+    <div className="square-result">{result && <Feedback kind={result.correct ? "correct" : result.valid ? "again" : "format"}>{result.correct ? t("Все итоговые ответы верны.", "All final answers are correct.") + (helpUsed ? t(" Теперь попробуйте новый вариант без помощи.", " Now try a fresh variant without help.") : t(" Переходите дальше или вернитесь позже для повторения.", " Try the next step or return later for review.")) : result.valid ? t("Проверьте поля с отметкой «Попробуйте ещё».", "Look at the fields marked ‘Look again’, then try again.") : q.fields.some(field => field.answerRequirement) ? t("Проверьте отмеченные поля. Ответ пока не оценён.", "Check the marked fields. No result has been recorded.") : t("Некоторые ответы не удалось прочитать. Проверьте формат в отмеченных полях; результат ещё не записан.", "Some answers could not be read. Check the marked fields; no result has been recorded yet.")}</Feedback>}</div>
     {q.manual && <p className="muted">{q.fields.length?t("Проверяются только итоговые ответы. Сравните объяснение, рисунок и метод с разобранным решением; баллы за метод требуют проверки.", "The checker checks final answers only. Compare your explanation, sketch and method with the worked solution; method marks need review."):t("Решите задачу на бумаге, затем сравните работу с решением и критериями.", "Solve the complete problem on paper, then compare your working with the solution and marking guidance.")}</p>}
     <QuestionSupport storageKey={draftKey+'.support'} compatibleStorageKeys={(compatibleDraftVersions??[]).map(v=>topic.storage+".draft."+(actor?.id??"guest")+"."+v+"."+q.uid+".support")} manual={q.manual} maximum={q.marks} enabled={enabled} attempted={attempted} onPaperFinished={()=>setPaper(true)} onPaperAttempt={()=>onActivity?.({ attempted: true })} onSelfMark={points=>onActivity?.({ attempted: true, selfPoints: points })} onHelp={()=>{setHelpUsed(true);save(answers,true);}} request={requestSupport} assess={actor&&!lens?points=>api(topic.api+'/self-assess','POST',{uid:q.uid,version:topic.version,points}):undefined}/>
     <ReportError disabled={!reportReady} source={{topic:topic.key,uid:q.uid,version:topic.version}}/>

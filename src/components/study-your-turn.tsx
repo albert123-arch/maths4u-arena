@@ -165,6 +165,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
         <label htmlFor={fieldId}>{label}</label>
         <div className={simple ? styles.answerRow : styles.studyInput}>
           <Input id={fieldId} value={answers[field.key] ?? ""} readOnly={busy || preview} required maxLength={400}
+            inputMode={field.answerRequirement?.kind === "decimal-places" ? "decimal" : undefined}
             autoComplete="off" spellCheck={false} placeholder={field.inverseAngle ? "Exact value" : format.placeholder}
             aria-describedby={fieldId + "-format " + id + "-result"}
             aria-invalid={simple && result ? result.status !== "correct" : undefined}

@@ -232,6 +232,8 @@ import { monicEquationFeedback, checkExact, checkExactInverseAngle, checkRounded
 import { answerFormat, exactValueFeedback } from "./square-presentation";
 import { fourPlaceFeedback, needsFourPlaceFeedback } from "./s1-answer-precision";
 import { furtherStatisticsRoundingTip, lessonAnswerInput, lessonAnswerPrecision, studyPrecisionPolicy, type LessonPrecision } from "./lesson-answer-precision";
+import { gradeRequiredAnswer } from "./answer-requirement";
+import { stage7AnswerEditions, withAnswerInstruction } from "./stage7-answer-editions";
 import { mixedNumberFeedback } from "./mixed-number";
 import type { GeometryLabVariant, SketchCurvesVariant, StudyBlock, StudyCheck, StudyCheckResult, StudyExamPractice, StudyLesson, StudySection } from "./study-lesson-model";
 import type { SquareExample } from "./square-model";
@@ -950,7 +952,41 @@ const stage8TileInvestigation: AuthoredLesson["sections"][number] = {
   practiceLinks: [{ title: "Count tiles in a new pattern", href: "?item=lower-0862-s8-sequences-P02-0#practice" }],
 };
 
-function lessonById(id: string, version?: string) {
+function lessonById(id: string, version?: string): AuthoredLesson | undefined {
+  const answerEdition = stage7AnswerEditions.find(edition => edition.version === version
+    && edition.lessons.some(key => id === "lower-0862-s7-" + key));
+  if (answerEdition) {
+    const lesson = lessonById(id, answerEdition.previousVersion);
+    if (!lesson || id !== "lower-0862-s7-" + answerEdition.focus) return lesson;
+    function reviseCheck<T extends AuthoredCheck>(check: T): T {
+      const requirement = answerEdition?.checks.get(check.id);
+      return requirement && "field" in check ? {
+        ...check,
+        prompt: withAnswerInstruction(check.prompt, requirement),
+        field: { ...check.field, answer_requirement: requirement },
+      } : check;
+    }
+    const finalZero: AuthoredCheck = {
+      kind: "check",
+      id: "rounding-keep-tenths-zero",
+      title: "Keep the final zero",
+      prompt: "<p>A piece of ribbon is 3.01 m long. Round its length to 1 decimal place.</p>",
+      field: { key: "answer", label: "Length in metres", type: "number", expected: "3.0", answer_requirement: { kind: "decimal-places", places: 1 } },
+      hint: "<p>Look at the hundredths digit. Keep one digit after the decimal point.</p>",
+      solution: "<p>The hundredths digit is 1. The tenths digit stays at 0, so the answer is 3.0 m.</p>",
+    };
+    return {
+      ...lesson,
+      sections: lesson.sections.map(section => ({
+        ...section,
+        blocks: [
+          ...section.blocks.map(block => block.kind === "check" ? reviseCheck(block) : block),
+          ...(answerEdition.focus === "place-value" && section.id === "round" ? [finalZero] : []),
+        ],
+      })),
+      ...(lesson.extraPractice && { extraPractice: lesson.extraPractice.map(reviseCheck) }),
+    };
+  }
   // This visual edition of the practice bank retains the established ratio lesson.
   if (id === "lower-0862-s7-ratio-proportion" && version === "1.3.1") version = stage7RatioOrdersBank.version;
   const coordinateVersion = id.startsWith("lower-0862-s7-") && version === "1.2.1" ? "1.2.0"
@@ -1222,6 +1258,11 @@ function studyAnswerMatches(field: StudyField, answer: string, prompt: string) {
 }
 
 function fieldFeedback(field: StudyField, input: string, check: AuthoredCheck, policy: LessonPrecision | undefined): StudyCheckResult | undefined {
+  if (field.answer_requirement && typeof field.expected === "string") {
+    const result = gradeRequiredAnswer(field.answer_requirement, field.expected, input);
+    if (result.status === "correct") return;
+    return { status: result.status === "wrong" ? "retry" : "format", feedback: renderContent("<p>" + result.message + "</p>") };
+  }
   const format = { ...field, ...(field.mechanics && {mechanicsInput:mechanicsInput(field.mechanics)}), ...(field.constant && {constantKind:field.constant.kind}), ...lessonAnswerPrecision(policy, check.id, field, check.prompt) };
   const { significantFigures, decimalPlaces, classroom } = format;
   const mixedFeedback = mixedNumberFeedback(format.mixedNumber, input);

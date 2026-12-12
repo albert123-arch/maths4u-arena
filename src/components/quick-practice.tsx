@@ -5,6 +5,7 @@ import { Feedback } from "./feedback";
 import { useState } from "react";
 import type { CatalogDto } from "@/lib/catalog";
 import type { AttemptDto } from "@/lib/works";
+import { answerRequirementFormat } from "@/lib/answer-requirement";
 import { api, ApiError, ErrorNotice, MathContent, useLocale } from "./ui";
 
 type Task = CatalogDto["items"][number];
@@ -31,7 +32,7 @@ export function QuickPractice({ task, lessonId, changed, onAttempt }: { task: Ta
     {task.version.parts.map((p, index) => <fieldset key={p.id} disabled={busy || !!result}><legend>{t("Ваш ответ", "Your answer")}{task.version.parts.length > 1 ? ` · ${index + 1}` : ""}</legend>
       {p.prompt && <MathContent html={p.prompt} />}
       {p.kind === "CHOICE" ? p.options.map(o => <label className="quick-choice" key={o.id}><Input required type="radio" name={`choice-${p.id}`} value={o.id} checked={responses[p.id]?.optionId === o.id} onChange={() => update(p.id, "", o.id)} /><MathContent html={o.text} /></label>)
-        : <label>{p.answerFormat ? t("Число или дробь", "Number or fraction") : t("Короткий ответ", "Short answer")}<Input required type="text" inputMode={p.kind === "NUMERIC" && !p.answerFormat ? "decimal" : "text"} value={responses[p.id]?.value ?? ""} onChange={e => update(p.id, e.target.value)} /></label>}
+        : <label>{p.answerFormat ? t("Число или дробь", "Number or fraction") : t("Короткий ответ", "Short answer")}<Input required type="text" inputMode={(p.answerRequirement?.kind === "decimal-places" || p.kind === "NUMERIC" && !p.answerFormat) ? "decimal" : "text"} value={responses[p.id]?.value ?? ""} onChange={e => update(p.id, e.target.value)} />{p.answerRequirement && <span className="muted">{t(answerRequirementFormat(p.answerRequirement).ru, answerRequirementFormat(p.answerRequirement).en)}</span>}</label>}
     </fieldset>)}
     {!result && <><p className="muted">{t("Ответ сохранится после проверки.", "Your answer is saved when you check it.")}</p><Button type="submit" disabled={busy}>{busy ? t("Проверка…", "Checking…") : t("Проверить ответ", "Check answer")}</Button></>}
   </form><ErrorNotice error={error} />{!!error && attemptId && <Link href={`/attempts/${attemptId}`}>{t("Открыть сохранённую попытку", "Open saved attempt")} →</Link>}

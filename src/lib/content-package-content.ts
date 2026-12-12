@@ -256,6 +256,7 @@ import stage9GeometryEditions from "../../content/original/0862/stage9-geometry-
 import stage7DataEditions from "../../content/original/0862/stage7-data-editions.json";
 import stage7GraphEditions from "../../content/original/0862/stage7-graph-editions.json";
 import stage7NumberModelEditions from "../../content/original/0862/stage7-number-model-editions.json";
+import { stage7AnswerEditions, withAnswerInstruction } from "./stage7-answer-editions";
 import stage8DataEdition from "../../content/original/0862/stage8-data-edition.json";
 import stage8GraphEdition from "../../content/original/0862/stage8-graph-edition.json";
 import stage8ModelEditions from "../../content/original/0862/stage8-model-editions.json";
@@ -792,6 +793,37 @@ for (const edition of visualStatementEditions) {
   bankRevisions.set(edition.key, revision);
 }
 
+for (const edition of stage7AnswerEditions) {
+  const previous = bankRevisions.get(edition.key)?.current;
+  if (previous?.version !== edition.previousVersion) throw new Error("Unexpected Stage 7 answer edition base " + edition.key);
+  const questions = previous.questions.flatMap(question => {
+    const requirement = edition.questions.get(question.id);
+    if (!requirement) return [];
+    const [field] = question.fields;
+    const statement = question.prompt_html.replace(/<figure>[\s\S]*?<\/figure>/g, "");
+    if (question.fields.length !== 1 || requirement.kind === "simplest-ratio" && !statement.includes("its simplest form")
+      || requirement.kind === "fraction" && !statement.includes("as a fraction")
+      || requirement.kind === "decimal-places" && !statement.includes(`to ${requirement.places} decimal place`)) {
+      throw new Error("Unexpected answer requirement for " + question.id);
+    }
+    return [{
+      ...question,
+      prompt_html: withAnswerInstruction(question.prompt_html, requirement),
+      parts: requirement.kind === "fraction" ? question.parts.map(part => ({
+        ...part,
+        marking_criteria: part.marking_criteria.map(mark => ({
+          ...mark, guidance_html: "<p>Accept any equivalent fraction.</p>",
+        })),
+      })) : question.parts,
+      fields: [{ ...field, igcse_format: undefined, answer_requirement: requirement }],
+    }];
+  });
+  if (questions.length !== edition.questions.size) throw new Error("Unknown Stage 7 answer edition question " + edition.key);
+  const revision = reviseQuestionBank(previous, { version: edition.version, questions });
+  bankRevisions.set(edition.key, revision);
+  revisionHistory.push(revision);
+}
+
 export const contentPackages: ContentPackage[] = [...primaryPackages, ...igcsePackages, ...addmathsPackages, ...lowerSecondaryPackages]
   .map(p => bankRevision(p.key)?.current ?? contentPackageSchema.parse(p));
 export function publicChapterPath(p: ContentPackage) {
@@ -807,6 +839,9 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
     const l = p?.lessons.find(l => l.id === key);
     if (!p || !l || version && p.version !== version) continue;
     const previous = revision?.current.version === p.version ? revision.previous.version : undefined;
+    const earlierDraftChanges = previous && stage7AnswerEditions.some(edition => edition.key === p.key && edition.version === p.version)
+      ? new Set(packageTopic(key, previous)?.revisedQuestions)
+      : undefined;
     // These editions preserve the tasks and answer fields. Keep the previous draft
     // boundary for older semantic changes through consecutive figure editions.
     let draftBoundary = revision;
@@ -827,7 +862,8 @@ export function packageTopic(key: string, version?: string): QuadraticTopic | un
       ? [...new Set(ancestors.flatMap(pack=>[pack.version,...notationProgressPolicy(pack).map(r=>r.fromVersion)]))]
       : notationProgressPolicy(p).map(r => r.fromVersion),
     ...(retiredQuestions.length && { retiredQuestions }),
-    ...(previous && revision && { previousBankVersion: previous, revisedQuestions: p.questions.filter(q => q.lesson === l.key && draftBoundary?.changed.has(q.id)).map(q => q.id) })};
+    ...(previous && revision && { previousBankVersion: previous, revisedQuestions: p.questions
+      .filter(q => q.lesson === l.key && (draftBoundary?.changed.has(q.id) || earlierDraftChanges?.has(q.id))).map(q => q.id) })};
   }
 }
 /** Resolve guest evidence through exact editions or a fingerprint-approved notation-only predecessor.

@@ -47,7 +47,10 @@ test("number and chance figures retain all established assessment data", async (
     for (const lesson of current.lessons) {
       const latest = packageTopic(lesson.id)!;
       assert(latest.compatibleVersions?.includes(edition.previousVersion));
-      assert.deepEqual(latest.revisedQuestions, packageTopic(lesson.id, edition.previousVersion)!.revisedQuestions);
+      assert.deepEqual(packageTopic(lesson.id, edition.version)!.revisedQuestions, packageTopic(lesson.id, edition.previousVersion)!.revisedQuestions);
+      for (const uid of packageTopic(lesson.id, edition.version)!.revisedQuestions ?? []) {
+        assert(latest.revisedQuestions?.includes(uid), uid);
+      }
     }
   }
   assert.deepEqual(Object.fromEntries(counts), expectedCounts);

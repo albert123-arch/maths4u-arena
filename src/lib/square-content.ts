@@ -26,6 +26,7 @@ import { answerFormat, exactValueFeedback } from "./square-presentation";
 import { isCoordinateField, isIntervalField, rangeOutputs } from "./answer-notation";
 import { fourPlaceFeedback, needsFourPlaceFeedback } from "./s1-answer-precision";
 import { lessonAnswerInput, lessonAnswerPrecision, type LessonPrecision } from "./lesson-answer-precision";
+import { gradeRequiredAnswer } from "./answer-requirement";
 import { isExamQuestion, usesExamQuestionViewer } from "./question-viewer-model";
 import { gradeTransformationDrawing } from "./transformation-drawing";
 import { gradeProbabilityDiagram } from "./igcse-probability-answer";
@@ -261,6 +262,13 @@ export function gradeSquare(q: SourceQuestion, answers: Record<string,string>): 
   if (Object.keys(answers).length !== q.fields.length || Object.keys(answers).some(k => !q.fields.some(f => f.key === k))) return { valid: false, correct: false, fields, error: "Complete every labelled field." };
   let valid = true;
   for (const f of q.fields) {
+    if (f.answer_requirement && typeof f.expected === "string") {
+      const result = gradeRequiredAnswer(f.answer_requirement, f.expected, answers[f.key]);
+      const formatError = result.status === "notation" || result.status === "invalid";
+      valid &&= !formatError;
+      fields[f.key] = { correct: result.status === "correct", message: result.message, ...(formatError && { formatError: true }) };
+      continue;
+    }
     if (f.igcse_format?.kind==="statistics-chart") {
       const result=gradeStatisticsChart(f.igcse_format.chart,f.expected as string,answers[f.key]);
       fields[f.key]={correct:result.correct,message:result.message};

@@ -711,3 +711,11 @@ The registration form keeps the account creation result. If sign-in fails after 
 All ten mobile browser scenarios were verified across the main run and a focused keyboard rerun in WebKit and Chromium. These covered the QR link to question 2 in Symmetry, the return after sign-in, field errors, duplicate clicks, a lost creation response and choosing courses later. An isolated MariaDB run used synthetic student and teacher accounts and the real auth handlers over loopback HTTP. It verified one user per registration, the session cookie after reload, sign-out, existing-account sign-in, duplicate rejection, Origin and rate limiting.
 
 Thirteen native tests, targeted lint and TypeScript passed. Physical Safari, device password-manager autofill and camera scanning are pending.
+
+## 2026-12-12 • Year 7 plan A · Exact values and answer format
+
+New editions of Number and calculation 1.1.2, Fractions and ratio 1.3.2, and Probability 1.1.2 revise 24, 10 and 8 questions respectively. They state when a result must be exact, use a specified number of decimal places, be a fraction, or be a ratio in simplest form. Practice, Your turn and new assignments use the same requirement. In formative checks, equivalent values that need a different form receive a prompt without a graded attempt. The new Your turn check distinguishes 3.0 from 3 and 3.00 when rounding 3.01 to one decimal place.
+
+The isolated import created or retired no tasks. All three replays returned ALREADY_APPLIED, ten learner and assignment table snapshots matched, and four historical task versions retained their original keys and scores. Twenty targeted native tests passed. The lower-secondary suite still reports the two failures recorded at baseline. They concern the ratio revision ordering test and missing review routes scheduled for stage C.
+
+Edge at 375 and 1280 CSS pixels passed the four audited Practice cases, Review with a fresh number and the new rounding check. In the isolated database, a synthetic student's 43% entry produced no scored attempt and 301/700 produced one correct attempt. Targeted ESLint, TypeScript and the Git whitespace check passed.
