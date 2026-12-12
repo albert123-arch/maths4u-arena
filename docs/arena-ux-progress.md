@@ -697,3 +697,9 @@ Edge verified Practice and worked figures across the seven lessons at 375 and 12
 ## 2026-12-12 • 9709 Pure 1 secant and tangent explorer
 
 Overview retains the same axes, ticks and curve for a selected function as the contact point and horizontal separation change. The plot shows the axes at zero and keeps the zoom centred on P when the learner explicitly selects Zoom near P. Edge checks at 375 and 1280 px covered the reported contact values of 0.5 and −0.75, Q on either side, and returning from zoom to the fixed overview. TypeScript and the Git whitespace check passed locally.
+
+## 2026-12-12 • Year 7 audit reconciliation and registration plan
+
+The [revised Year 7 plan](ARENA-YEAR7-REVISED-PLAN-RU.md) maps the supplied 63 objectives to 31 lessons at local revision `a25a8b82`. The Rotation pilot accounts for the difference between 1,416 bank records in the spreadsheet and 1,426 locally. Embedded images appear in 1,000 task statements and 54 of 205 worked questions. This count excludes separate labs and text-only tables.
+
+Local probes reproduced the four grading examples, two practice versus assignment discrepancies and five missing ratio links. The baseline lower-secondary suite passed 12 of 14 tests. Mobile WebKit with mocked responses retried registration after a successful creation and interrupted sign-in. Testing on physical Safari and in class is pending. This step changed documentation only.
