@@ -577,3 +577,9 @@ All seven keys were recomputed and the mark totals remained 17 and 13. Twenty-si
 ## 2026-12-12 • 0862 Stage 7 Rotation
 
 Local visual pilot at the ordinary lesson route. Edition 1.1.1 adds a versioned SVG to all 48 prior questions. Edition 1.2.0 adds six interactive questions and four written variants. The isolated import retained previous identities, versions and history. The pilot includes coordinate entry, whole-triangle construction, a rotation lab and two A4 forms for classroom observation. [Pilot and checks](arena-stage7-rotation-pilot-ru.md).
+
+## 2026-12-12 • Stage 7 navigation and Symmetry
+
+The Stage 7 course opens to numbered chapters and a lesson search. Chapter 3 expands in place. The Symmetry lesson links to regular polygons, lines of symmetry and rotational symmetry with small diagrams. Practice opens at the question, with the question list and saved position available under Questions. Share links and QR codes open a section or a specific question. Lesson numbering is keyed by the existing chapter and lesson IDs.
+
+Local Edge checks covered the two-click route through Chapter 3 at 375 × 812 and 1280 × 800, search, keyboard dismissal, question history, reload, return to the expanded chapter, sharing and the saved position. Isolated student and View as student sessions opened the first question and revealed its worked solution through the existing support controls. The pilot edits the interface only. Classroom observation is pending.

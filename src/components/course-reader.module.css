@@ -47,3 +47,10 @@
 :global(body):has(.reader[data-reader-focus]) :global(#main-content) ~ footer { display:none; }
 @media (max-width:980px) { .displayControls .desktopContentsButton { display:none; } }
 @media print { .displayControls { display:none; } }
+
+.reader[data-directory] { grid-template-columns:minmax(0,1fr); }
+.reader[data-directory] .sidebar,.reader[data-directory] .drawerButton { display:none; }
+.reader[data-stage-seven]:not([data-reader-focus]) .reading { padding-bottom:0; }
+.reader[data-stage-seven] .displayControls:has(.displayMenu) { position:static;padding:0;border:0;background:none; }
+.displayMenu summary { min-height:44px;display:list-item;padding-block:var(--sp-2);cursor:pointer;color:var(--c-text-muted); }
+.displayMenu > div { display:flex;flex-wrap:wrap;gap:var(--sp-2); }

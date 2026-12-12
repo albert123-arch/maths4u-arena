@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useContext, useId, useRef, useState, type ReactNode } from "react";
 import type { CourseReaderData, ReaderChapter } from "@/lib/course-reader-model";
+import { stageSevenChapterNumbers, stageSevenLessonNumbers, stageSevenSlug } from "@/lib/stage-seven-navigation";
 import { ActionButton, ActorContext, api, useResource } from "./ui";
 import { Button } from "./controls";
 import styles from "./course-reader.module.css";
 import { ReaderDisplayContext, useReaderDisplay } from "./reader-display";
 import { CourseTools } from "./contextual-tools";
 
-function ChapterContents({ chapter, number, active, lessonId, onNavigate }: {
-  chapter: ReaderChapter; number: number; active: boolean; lessonId?: string; onNavigate?: () => void;
+function ChapterContents({ chapter, number, active, lessonId, onNavigate, stageSeven }: {
+  chapter: ReaderChapter; number: string | number; active: boolean; lessonId?: string; onNavigate?: () => void; stageSeven: boolean;
 }) {
   const [expanded, setExpanded] = useState(active);
   return <li>
@@ -20,7 +21,9 @@ function ChapterContents({ chapter, number, active, lessonId, onNavigate }: {
       {expanded && <ul>
         <li><Link href={chapter.href} prefetch={false} aria-current={active && !lessonId ? "page" : undefined} onNavigate={onNavigate}>Chapter overview</Link></li>
         {chapter.lessons.map(lesson => <li key={lesson.id}>
-          <Link href={lesson.href} prefetch={false} aria-current={lesson.id === lessonId ? "page" : undefined} onNavigate={onNavigate}>{lesson.title}</Link>
+          <Link href={lesson.href} prefetch={false} aria-current={lesson.id === lessonId ? "page" : undefined} onNavigate={onNavigate}>
+            {stageSeven && stageSevenLessonNumbers.has(lesson.id) ? stageSevenLessonNumbers.get(lesson.id) + " " : ""}{lesson.title}
+          </Link>
         </li>)}
       </ul>}
     </details>
@@ -28,9 +31,11 @@ function ChapterContents({ chapter, number, active, lessonId, onNavigate }: {
 }
 
 export function CourseContents({ reader, onNavigate }: { reader: CourseReaderData; onNavigate?: () => void }) {
+  const stageSeven = reader.slug === stageSevenSlug;
   return <nav aria-label="Course contents" className={styles.contents}>
     <ol>{reader.chapters.map((chapter, index) =>
-      <ChapterContents key={chapter.id} chapter={chapter} number={index + 1} active={reader.chapterId === chapter.id}
+      <ChapterContents key={chapter.id} chapter={chapter} number={(stageSeven && stageSevenChapterNumbers.get(chapter.id)) || index + 1}
+        active={reader.chapterId === chapter.id} stageSeven={stageSeven}
         lessonId={reader.lessonId} onNavigate={onNavigate} />)}</ol>
   </nav>;
 }
@@ -40,13 +45,29 @@ export function CourseReader({ reader, children }: { reader: CourseReaderData; c
   const [open, setOpen] = useState(false), drawerId = useId();
   const readingContent = useRef<HTMLDivElement>(null);
   const display = useReaderDisplay(!!reader.lessonId, readingContent);
+  const pathname = usePathname(), params = useSearchParams();
+  const stageSeven = reader.slug === stageSevenSlug;
+  const directory = stageSeven && !reader.lessonId && pathname.replace(/^\/ru\//, "/") === reader.href && !params.has("chapter");
   const chapter = reader.chapters.find(item => item.id === reader.chapterId)!;
+  const chapterLabel = stageSeven && stageSevenChapterNumbers.has(chapter.id)
+    ? `Chapter ${stageSevenChapterNumbers.get(chapter.id)} · ${chapter.title}`
+    : chapter.title;
   const lessons = reader.chapters.flatMap(item => item.lessons);
   const index = lessons.findIndex(lesson => lesson.id === reader.lessonId);
   const previous = index > 0 ? lessons[index - 1] : undefined;
   const next = index >= 0 ? lessons[index + 1] : undefined;
+  const displayButtons = reader.lessonId && <>
+    <Button className={styles.desktopContentsButton} variant="outline" onClick={display.toggleContents}>
+      {display.hideContents ? "Show contents" : "Hide menu"}
+    </Button>
+    <Button variant="outline" onClick={display.toggleFocus}>{display.focused ? "Exit focus" : "Focus mode"}</Button>
+    <Button variant="outline" onClick={display.screen === "normal" ? display.enterFullscreen : display.exitFullscreen}>
+      {display.screen === "normal" ? "Fullscreen" : "Exit fullscreen"}
+    </Button>
+    {display.screen === "fallback" && <span className={styles.displayNotice} role="status">Browser fullscreen is unavailable. Focus mode is active.</span>}
+  </>;
   return <div className={styles.reader} data-course-reader data-reader-focus={display.focused || undefined}
-    data-contents-hidden={display.hideContents || undefined}>
+    data-contents-hidden={display.hideContents || undefined} data-stage-seven={stageSeven || undefined} data-directory={directory || undefined}>
     <aside className={styles.sidebar}>
       <h2>Contents</h2>
       <CourseContents reader={reader} />
@@ -55,9 +76,9 @@ export function CourseReader({ reader, children }: { reader: CourseReaderData; c
       <div className={styles.toolbar}>
         <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
           <Link href="/courses" prefetch={false}>Courses</Link>
-          <Link href={reader.href} prefetch={false}>{reader.title}</Link>
-          {reader.lessonId ? <Link href={chapter.href} prefetch={false}>{chapter.title}</Link>
-            : <span aria-current="page">{chapter.title}</span>}
+          {!directory && <Link href={reader.href} prefetch={false}>{stageSeven ? "Stage 7" : reader.title}</Link>}
+          {!directory && (reader.lessonId ? <Link href={chapter.href} prefetch={false}>{chapterLabel}</Link>
+            : <span aria-current="page">{chapterLabel}</span>)}
         </nav>
         <Button className={styles.drawerButton} variant="outline" ref={trigger} aria-haspopup="dialog" aria-expanded={open} aria-controls={drawerId}
           onClick={() => { drawer.current?.showModal(); setOpen(true); }}>{reader.lessonId ? "Show contents" : "Contents"}</Button>
@@ -70,15 +91,11 @@ export function CourseReader({ reader, children }: { reader: CourseReaderData; c
           {open && <CourseContents reader={reader} onNavigate={() => drawer.current?.close()} />}
         </div>
       </dialog>
-      {reader.lessonId && <div className={styles.displayControls} role="group" aria-label="Reading display">
-        <Button className={styles.desktopContentsButton} variant="outline" onClick={display.toggleContents}>
-          {display.hideContents ? "Show contents" : "Hide menu"}
-        </Button>
-        <Button variant="outline" onClick={display.toggleFocus}>{display.focused ? "Exit focus" : "Focus mode"}</Button>
-        <Button variant="outline" onClick={display.screen === "normal" ? display.enterFullscreen : display.exitFullscreen}>
-          {display.screen === "normal" ? "Fullscreen" : "Exit fullscreen"}
-        </Button>
-        {display.screen === "fallback" && <span className={styles.displayNotice} role="status">Browser fullscreen is unavailable. Focus mode is active.</span>}
+      {displayButtons && <div className={styles.displayControls} role="group" aria-label="Reading display">
+        {stageSeven && !display.focused ? <details className={styles.displayMenu}>
+          <summary>Display options</summary>
+          <div>{displayButtons}</div>
+        </details> : displayButtons}
       </div>}
       <div ref={readingContent}><ReaderDisplayContext.Provider value={reader.lessonId ? display : null}>{children}</ReaderDisplayContext.Provider></div>
       {(previous || next) && <nav className={styles.neighbours} aria-label="Lesson navigation">

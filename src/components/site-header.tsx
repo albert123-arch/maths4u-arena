@@ -13,6 +13,7 @@ import { ViewBanner, ViewButton } from "./view-controls";
 import { useView } from "./view-state";
 import type { ViewLens } from "@/lib/request-view";
 import { SiteLanguages } from "./site-languages";
+import { isStageSeven } from "@/lib/stage-seven-navigation";
 
 export function SiteHeader({ actor, path, hidden, publicPage, languagePair, accountLanguage, changeLanguage, viewChanged }: { actor: Actor | null; path: string; hidden: boolean; publicPage: boolean; languagePair?: LanguagePair; accountLanguage: Locale; changeLanguage: (lang: Locale) => void; viewChanged: (lens: ViewLens | null) => void }) {
   const lens = useView();
@@ -26,7 +27,7 @@ export function SiteHeader({ actor, path, hidden, publicPage, languagePair, acco
   const navigation = [
     ["/", t("Главная", "Home")],
     ["/courses", t("Курсы", "Courses")],
-    ["/library", t("Практика", "Practice")],
+    ["/library", isStageSeven(path) ? t("Банк задач", "Question bank") : t("Практика", "Practice")],
     ["/exam-archive", t("Архив экзаменов", "Exam Archive")],
     ["/search", t("Поиск", "Search")],
   ];

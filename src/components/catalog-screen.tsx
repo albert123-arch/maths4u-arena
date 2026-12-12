@@ -1,4 +1,7 @@
 "use client";
+import type { CourseReaderData } from "@/lib/course-reader-model";
+import { stageSevenChapterNumbers, stageSevenSlug } from "@/lib/stage-seven-navigation";
+import { StageSevenLessons } from "./stage-seven-lessons";
 import {ReportError} from "./report-error";
 import { useView } from "./view-state";
 import { Button, ButtonLink, Input, Select } from "./controls";
@@ -122,9 +125,11 @@ function lessonCountLabel(count: number, language: string) {
   const form = new Intl.PluralRules("ru").select(count);
   return `${count} ${form === "one" ? "урок" : form === "few" ? "урока" : "уроков"}`;
 }
-export function CourseCatalogScreen({ slug, home = false, initial, readerChapterId }: {
-  slug?: string; home?: boolean; initial?: PublicPageData; readerChapterId?: string;
+export function CourseCatalogScreen({ slug, home = false, initial, reader }: {
+  slug?: string; home?: boolean; initial?: PublicPageData; reader?: CourseReaderData;
 }) {
+  const readerChapterId = reader?.chapterId;
+  const stageSeven = reader?.slug === stageSevenSlug ? reader : undefined;
   const { t, lang } = useLocale(), actor = useContext(ActorContext), publicLocale = useContext(PublicLocaleContext), prefix = publicLocale === "ru" ? "/ru" : "";
   const r = useResource<Awaited<ReturnType<typeof courseCatalog>>>("catalog/courses?" + new URLSearchParams({ ...(slug ? { slug } : {}), ...(!home ? { browse: "public" } : {}) }), initial?.courses);
   const pathname = usePathname(), params = useSearchParams();
@@ -158,8 +163,13 @@ export function CourseCatalogScreen({ slug, home = false, initial, readerChapter
     if (selectedId !== ch.id) history.pushState(null, "", e.currentTarget.href);
     const disclosure = e.currentTarget.closest("details"); if (disclosure) { disclosure.open = false; disclosure.querySelector("summary")?.focus({ preventScroll: true }); }
   }}><span>{ch.title}</span><small>{lessonCountLabel(ch.topics.length, lang)}</small></Link>;
-  const title = initial?.chapterTitle ?? (currentCourse && courseLabel(currentCourse.slug, currentCourse.title)) ?? (home && actor ? t("Мои курсы", "My courses") : t("Курсы математики", "Mathematics courses"));
-  const subtitle = initial?.chapterSummary ?? (currentCourse && lessonCountLabel(courseLessonCount(currentCourse), lang));
+  const stageSevenChapter = stageSeven && requestedChapter ? stageSeven.chapters.find(item => item.id === stageSeven.chapterId) : undefined;
+  const title = stageSeven
+    ? stageSevenChapter
+      ? [t("Глава", "Chapter"), stageSevenChapterNumbers.get(stageSevenChapter.id), "·", stageSevenChapter.title].filter(Boolean).join(" ")
+      : t("Математика · 7 класс", "Stage 7 Maths")
+    : initial?.chapterTitle ?? (currentCourse && courseLabel(currentCourse.slug, currentCourse.title)) ?? (home && actor ? t("Мои курсы", "My courses") : t("Курсы математики", "Mathematics courses"));
+  const subtitle = stageSeven ? undefined : initial?.chapterSummary ?? (currentCourse && lessonCountLabel(courseLessonCount(currentCourse), lang));
   return <>
     {slug && !readerChapterId && <Link className="course-back" href={initial?.chapterTitle ? prefix + "/courses/" + slug : "/courses"}>
       ← {initial?.chapterTitle ? t("Все главы", "All chapters") : t("Все курсы", "All courses")}
@@ -193,7 +203,9 @@ export function CourseCatalogScreen({ slug, home = false, initial, readerChapter
           <p>{t("Сейчас опубликованы одна глава, один урок и 20 письменных задач. Перед началом повторите признаки делимости, сравнения, алгоритм Евклида и тождество Безу.", "The published module contains one chapter, one lesson and 20 written problems. Revise divisibility, congruences, the Euclidean algorithm and Bézout’s identity before starting.")}</p>
           <p>{t("Дальнейшие темы курса: делимость степеней, линейные диофантовы уравнения и китайская теорема об остатках.", "Planned topics include divisibility of powers, linear Diophantine equations and the Chinese remainder theorem.")}</p>
         </section>}
-        {c.locked ? <p className="catalog-guest-note">{t("Для этого курса нужен доступ.", "This course requires access.")}</p> : <div className={readerChapterId ? undefined : "course-study-layout"}>
+        {c.locked ? <p className="catalog-guest-note">{t("Для этого курса нужен доступ.", "This course requires access.")}</p>
+          : stageSeven ? <StageSevenLessons reader={stageSeven} chapterOnly={!!stageSevenChapter} prefix={prefix} />
+          : <div className={readerChapterId ? undefined : "course-study-layout"}>
         {!readerChapterId && <>
           <section className="card course-chapters"><h2>{t("Главы", "Chapters")} ({c.chapters.length})</h2>
             <nav ref={chapterNav} className="chapter-navigation" aria-label={t("Главы курса", "Course chapters")}>{c.chapters.map(ch => chapterLink(c, ch, selected?.id))}</nav>

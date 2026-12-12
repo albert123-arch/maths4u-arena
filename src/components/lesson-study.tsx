@@ -25,9 +25,9 @@ const subscribeToHydration = () => () => {};
 type StudyTeaching = { topic: Pick<SquareLesson["topic"], "path" | "lessonId">; examples: SquareLesson["examples"] };
 type RecordCheckpoint = (checkpoint: StudyCheckpoint) => void;
 
-export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheckpoint, session = "ready", readerGlossary = false, children }: {
+export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheckpoint, session = "ready", readerGlossary = false, introduction, children }: {
   lesson: StudyTeaching; study: StudyLesson; activeId: string; checkpoints?: Record<string, StudyCheckpoint>;
-  onCheckpoint?: RecordCheckpoint; session?: StudySessionState; readerGlossary?: boolean; children?: ReactNode;
+  onCheckpoint?: RecordCheckpoint; session?: StudySessionState; readerGlossary?: boolean; introduction?: ReactNode; children?: ReactNode;
 }) {
   const { glossary, related } = study;
   const glossaryId = useId();
@@ -95,6 +95,7 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
       </details>
     </aside>
     <div className={styles.reading}>
+      {introduction}
       {glossaryPopup.glossary}
       {study.sessions?.length ? <StudySessions study={study} checkpoints={checkpoints} /> : null}
       {sections.map((section, index) => {
