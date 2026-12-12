@@ -927,3 +927,7 @@ N5 · Checked cross-chapter selection using the pinned archives. Chapter 04 cont
 ### 2026-12-13 · N9
 
 The rapid WebKit reload/back regression is fixed and tested. Confirmed the 0606 selections against earlier chapter records, including D10 in Logarithms. Validated 409 local practice routes, six role contexts, private file coverage and the 33-package update sequence. See [night run](arena-night-progress.md) for test boundaries and rollback.
+
+### 2026-12-13 · Release verification
+
+Corrected Stage 7 authoring imports after the full Linux lint run. All 116 generator output comparisons and 30 additional example navigation cases passed.

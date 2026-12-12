@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { contentPackage } from "../../src/lib/content-package-content.ts";
 import { validatePackageSvg } from "../../src/lib/content-package-svg.ts";
-import { blue, width, escape, fixed, pair, label, line, ray, canvas } from "./0862-geometry-svg.mjs";
+import { blue, width, escape, pair, label, ray, canvas } from "./0862-geometry-svg.mjs";
 import { rectangle, track, signedIntegers, fractionLinks, decimals, calculatingFractions } from "./0862-stage7-number-svg.mjs";
 
 const root = "content/original/0862";

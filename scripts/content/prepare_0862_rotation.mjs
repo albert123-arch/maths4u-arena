@@ -1,9 +1,9 @@
-// Run with node --import tsx scripts/content/prepare_0862_rotation.cjs.
+// Run with node --import tsx scripts/content/prepare_0862_rotation.mjs.
 // Read the immutable predecessor and generate versioned, content-addressed assets.
-const assert = require("node:assert/strict");
-const {createHash} = require("node:crypto");
-const {mkdirSync, writeFileSync} = require("node:fs");
-const {contentPackage} = require("../../src/lib/content-package-content");
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { contentPackage } from "../../src/lib/content-package-content.ts";
 
 const root = "content/original/0862";
 const path = root + "/rotation-svg";

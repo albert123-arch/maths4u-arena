@@ -11,7 +11,6 @@ const assetRoot = root + "/data-svg";
 const oldFigures = JSON.parse(readFileSync(root + "/practice-diagrams.json", "utf8"));
 const key = "0862-s7-sequences-graphs", previousVersion = "1.1.0", version = "1.1.1";
 const guide = { color: "#cee0ec", weight: 1 };
-const dashed = { dash: true };
 const box = (x, y, width, height, fill = light, dash = false) =>
   `<rect x="${fixed(x)}" y="${y}" width="${fixed(width)}" height="${height}" rx="5" fill="${fill}" stroke="${blue}" stroke-width="2"${dash ? ' stroke-dasharray="6 4"' : ""}/>`;
 const signed = n => String(n).replace("-", "−");
