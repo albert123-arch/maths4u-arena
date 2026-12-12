@@ -1,7 +1,7 @@
 import type { ExactField } from "./exact-answer";
 import type { Coordinate } from "./igcse-function-graphs-model";
 
-export type FunctionsLab = "notation" | "domain-range" | "inverse-linear" | "inverse-restrictions" | "inverse-quadratic" | "quadratic-modulus" | "composition" | "combining-functions";
+export type FunctionsLab = "identify-machine" | "notation" | "domain-range" | "inverse-linear" | "inverse-restrictions" | "inverse-quadratic" | "quadratic-modulus" | "composition" | "combining-functions";
 type Control = { key: string; label: string; initial: number } &
   ({ min: number; max: number; step?: number } | { options: readonly (readonly [number, string])[] });
 const range = (key: string, label: string, min: number, max: number, initial: number, step?: number): Control =>
@@ -17,6 +17,7 @@ const inverseBranch: Control[] = [
 ];
 
 export const functionsControls: Record<FunctionsLab, Control[]> = {
+  "identify-machine": [{ key: "round", label: "Machine to identify", initial: 0, options: [[0, "Machine A"], [1, "Machine B"], [2, "Machine C"]] }],
   notation: [input(-2), range("a", "Multiplier", -4, 4, 3), range("b", "Constant term", -5, 5, -1)],
   "domain-range": [range("a", "Slope", -3, 3, -2), range("b", "Intercept", -3, 3, 1),
     range("lo", "Left endpoint (included)", -4, 0, -2), range("hi", "Right endpoint (excluded)", 1, 4, 3)],
@@ -48,6 +49,7 @@ type FunctionsModel = {
   result?: string;
   machine?: MachineStep[];
   plot?: Plot;
+  examples?: readonly (readonly [number, number])[];
 };
 
 const shift = (b: number) => b < 0 ? String(b) : b ? "+" + b : "";
@@ -57,12 +59,29 @@ const numeric = (label: string, expected: number): ExactField => ({ key:"predict
 const mirror: Curve = { kind: "guide", valueAt: x => x, straight: true };
 const point = (at: Coordinate, kind: Curve["kind"], options?: Omit<Point, "at" | "kind">): Point => ({ at, kind, ...options });
 const extent = (...values: number[]) => Math.max(5, Math.ceil(Math.max(...values.map(Math.abs))) + 1);
+const machines = [
+  { id: "add", label: "Add 4", multiplier: 1, offset: 4 },
+  { id: "double", label: "Double", multiplier: 2, offset: 0 },
+  { id: "both", label: "Double, then add 4", multiplier: 2, offset: 4 },
+] as const;
 
 export function functionsModel(lab: FunctionsLab, values: Record<string, number>): FunctionsModel {
   const { a, b, u, lo, hi, c, branch, d, order, target } = values;
   const f = (x: number) => a * x + b;
   const g = (x: number) => x * x + c;
   switch (lab) {
+    case "identify-machine": {
+      const machine = machines[values.round];
+      const output = (x: number) => machine.multiplier * x + machine.offset;
+      return {
+        formula: "",
+        examples: [0, 2, 5].map(x => [x, output(x)]),
+        prediction: { key: "rule", label: "Which rule fits all three rows?", type: "choice", expected: machine.id,
+          options: Object.fromEntries(machines.map(option => [option.id, option.label])) },
+        result: String.raw`x=7\quad\Rightarrow\quad y=${output(7)}`,
+        reasoning: `${machine.label} fits all three rows. Use the same rule with the new input 7.`,
+      };
+    }
     case "notation":
       return { formula: `f(x)=${linear(a,b)},\\quad x=${u}`, prediction: numeric("Predict the output", f(u)),
         machine: [{label:"Input",value:u}, {label:`Multiply by ${a}`,value:a*u,after:true},

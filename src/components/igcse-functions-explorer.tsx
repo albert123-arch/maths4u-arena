@@ -82,7 +82,11 @@ export default function IgcseFunctionsExplorer({ lab, title }: { lab: FunctionsL
               step={control.step ?? 1} value={value} onChange={event => change(key,event.target.value)} /></>}</label>;
       })}
     </div>
-    <MathContent html={katex.renderToString(model.formula)} />
+    {model.formula && <MathContent html={katex.renderToString(model.formula)} />}
+    {model.examples && <table data-functions-examples>
+      <thead><tr><th scope="col">Input</th><th scope="col">Output</th></tr></thead>
+      <tbody>{model.examples.map(([input, output]) => <tr key={input}><th scope="row">{input}</th><td>{output}</td></tr>)}</tbody>
+    </table>}
     <form onSubmit={event => { event.preventDefault(); attempt(); }}>
       <div className={styles.controls}>
         <label>{model.prediction.label}{model.prediction.options

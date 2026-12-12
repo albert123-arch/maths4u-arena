@@ -863,6 +863,47 @@ const stage7VennInvestigation: AuthoredLesson["sections"][number] = {
   practiceLinks: [{ title: "Try a Venn problem with new counts", href: "?item=lower-0862-s7-sorting-tables-P03-0#practice" }],
 };
 
+const stage7GraphInvestigations: Record<string, { after: string; section: AuthoredLesson["sections"][number] }> = {
+  "lower-0862-s7-functions": {
+    after: "forward",
+    section: {
+      id: "identify-machine-investigation", title: "Find a rule that fits every row", label: "Investigate",
+      minutes: 5, level: "core", requirementStatus: "optional",
+      intro: "<p>Read the three inputs and outputs. Choose a rule that works for all three. Predict the output for 7 before revealing it.</p>",
+      blocks: [
+        { kind: "igcseFunctionsLab", lab: "identify-machine", id: "identify-a-machine", title: "Match the machine to its rule" },
+        {
+          kind: "check", id: "sticker-sheet-output", title: "Use a new machine",
+          prompt: "<p>A machine either adds 6, triples, or triples and then adds 6. It gives 12 for input 2 and 21 for input 5. What output does it give for input 8?</p>",
+          field: { key: "output", label: "Output for input 8", type: "number", expected: "30" },
+          hint: "<p>Try each rule on both inputs. Which rule matches both outputs?</p>",
+          solution: "<p>Tripling and adding 6 gives 3 × 2 + 6 = 12 and 3 × 5 + 6 = 21. For input 8 the output is 3 × 8 + 6 = 30.</p>",
+        },
+      ],
+      practiceLinks: [{ title: "Try a function machine in Practice", href: "?start=practice#practice" }],
+    },
+  },
+  "lower-0862-s7-straight-line-graphs": {
+    after: "values",
+    section: {
+      id: "plot-and-check-line", title: "Check a line with a third point", label: "Investigate",
+      minutes: 6, level: "core", requirementStatus: "optional",
+      intro: "<p>Use the rule to find y when x is −2, 0 and 2. Plot all three points. Change one coordinate and see where the point leaves the line.</p>",
+      blocks: [
+        { kind: "igcseCoordinatesLab", lab: "drawing-lines", id: "plot-three-points", title: "Put your points on the grid" },
+        {
+          kind: "check", id: "fix-third-coordinate", title: "Correct a plotted point",
+          prompt: String.raw`<p>A pupil plots (0, 3), (1, 5) and (2, 6) for the line \(y=2x+3\). The first two points are correct. What y-coordinate should the third point have?</p>`,
+          field: { key: "y", label: "Correct y-coordinate", type: "number", expected: "7" },
+          hint: "<p>Use x = 2 in the equation of the line.</p>",
+          solution: "<p>When x = 2, y = 2 × 2 + 3 = 7. The point should be (2, 7).</p>",
+        },
+      ],
+      practiceLinks: [{ title: "Read a horizontal line in Practice", href: "?item=lower-0862-s7-straight-line-graphs-P02-0#practice" }],
+    },
+  },
+};
+
 function lessonById(id: string, version?: string) {
   const coordinateVersion = id.startsWith("lower-0862-s7-") && version === "1.2.1" ? "1.2.0"
     : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
@@ -889,6 +930,11 @@ function lessonById(id: string, version?: string) {
   if (id === "lower-0862-s7-sorting-tables" && version === "1.1.1") {
     return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
       section.id === "sorting" ? [section, stage7VennInvestigation] : [section]) };
+  }
+  const graphInvestigation = stage7GraphInvestigations[id];
+  if (graphInvestigation && version === "1.1.1") {
+    return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
+      section.id === graphInvestigation.after ? [section, graphInvestigation.section] : [section]) };
   }
   if (id === "lower-0862-s7-transformations" && (version === "1.2.0" || version === "1.2.1")) {
     const workshop: AuthoredLesson["sections"][number] = {

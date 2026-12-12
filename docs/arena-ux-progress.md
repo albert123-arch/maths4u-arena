@@ -641,3 +641,13 @@ In the optional Venn investigation, pupils change the overlap between two fixed 
 Six native tests covered the content version, previous charts, progress compatibility and the new formative check. Five Edge scenarios covered the four lessons at 375 and 1280 px, both investigations and a written data correction. TypeScript and the Git whitespace check passed.
 
 The Stage 7 sequences, functions and graph lessons are the next block in this queue. This work is local and awaits classroom observation.
+
+## 2026-12-12 • 0862 Stage 7 sequences, function machines and graphs
+
+Edition 1.1.1 adds 148 figures in four lessons and retains 32 existing journey graphs. All 180 variants now have a visual statement. The figures show term positions, row and panel counts, given inputs and outputs, horizontal and vertical lines, and tank depth over time. Eight written plotting variants give blank axes where pupils still choose the scale and plot their points. One statement now says horizontal where the given line coincides with the x-axis. The grading and marks are unchanged.
+
+The new optional investigations let pupils identify a machine from three input–output pairs and plot three coordinates to check a line. The sequence-pattern and journey investigations remain available. Fifteen representative figures were visually reviewed, the package was reproduced byte for byte, and the isolated import updated 148 tasks with zero creations or retirements. The repeat plan returned already applied and ten learner and assignment tables retained identical snapshots.
+
+Eight native tests passed. Five Edge scenarios exercised all four lessons at 375 and 1280 px, rule selection, feedback on an incorrect plotted point and the blank grid in written practice. TypeScript and the Git whitespace check passed.
+
+Number models and probability in Stage 7 remain in this queue. This work is local and awaits classroom observation.
