@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arena · Rotation workshop • Design preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fa;color:#142e4c;font:16px/1.45 system-ui,sans-serif}
+main{max-width:910px;margin:clamp(10px,5vh,56px) auto;padding:0 16px}
+header,nav,.row,.pair{display:flex;align-items:center;gap:9px}
+header{justify-content:space-between;margin-bottom:18px;font-size:13px}
+header b{font-size:18px;letter-spacing:-.5px}
+header span,small{color:#4a617b}
+nav{gap:6px;margin:0 0 12px}
+button,input{border:1px solid #bccbdc;color:inherit;background:white;font:inherit;font-weight:600;border-radius:10px;min-height:44px}
+button{padding:8px 14px;cursor:pointer}
+nav button{flex:1;padding:7px 3px;font-size:14px}
+nav [aria-current]{color:white;background:#143867;border-color:#143867}
+section{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid #dbe3ec;border-radius:20px;background:white;padding:24px;gap:24px;box-shadow:0 16px 44px #1438670a}
+article{display:contents}
+.copy{grid-column:2;grid-row:1;align-self:end}
+h1{font-size:clamp(23px,3.4vw,31px);line-height:1.12;letter-spacing:-.6px;margin:10px 0}
+p{margin:6px 0}
+#tag{font-weight:700;color:#087366;font-size:12px;letter-spacing:1.3px}
+figure{margin:0;grid-column:1;grid-row:1/3;align-self:center;min-width:0}
+svg{width:100%;display:block;cursor:crosshair;user-select:none;touch-action:manipulation;background:#fafcff;border-radius:14px}
+svg text{font-family:inherit;pointer-events:none;paint-order:stroke;stroke:#fafcff;stroke-width:3px;stroke-linejoin:round}
+figcaption{font-size:14px;text-align:center;color:#485f79;margin-top:9px}
+.tools{grid-column:2;grid-row:2;min-width:0}
+input{min-width:0;width:68px;padding:7px 4px;text-align:center}
+label{font-weight:600}
+.row{margin-top:12px;flex-wrap:wrap}
+#check{background:#174ecd;color:white;border-color:#174ecd;flex:1}
+#help{color:#144bbd}
+button:hover{box-shadow:0 0 0 2px #8eb1f6}
+:focus-visible{outline:3px solid #a35204;outline-offset:2px}
+#feedback:not(:empty),#clue:not(:empty){border-radius:10px;background:#fff3db;padding:10px 13px;font-size:15px;margin-top:12px;color:#734409}
+#feedback.good:not(:empty){background:#e3f6f0;color:#07564c}
+#clue:not(:empty){background:#edf4ff;color:#143867}
+#progress{display:block;margin:15px 0;text-align:center}
+@media(max-width:700px){
+main{max-width:460px;padding:0 9px}header{margin:0 4px 10px}header b{font-size:16px}
+section{display:flex;flex-direction:column;padding:14px;gap:12px}
+.copy{align-self:stretch}figure{width:100%}h1{margin:4px 0 6px}
+nav button{font-size:13px}figcaption{font-size:13px;margin-top:5px}
+.pair{justify-content:center}.row{margin-top:9px}p{margin:0}button{padding:8px 10px}}
+</style>
+<main>
+<header><b>Maths4U <span>Arena</span></b><span>Rotation · Design preview</span></header>
+<nav aria-label="Choose a mission">
+<button>1 · Turn</button><button>2 · Find O</button><button>3 · Repair</button>
+</nav>
+<section>
+<article>
+<div class="copy"><div id="tag"></div><h1 id="heading"></h1><p id="task"></p></div>
+<figure><svg id="board" viewBox="0 0 380 380" role="img" aria-labelledby="description"></svg>
+<figcaption id="caption"></figcaption></figure>
+<div class="tools">
+<form>
+<div class="pair"><b id="target"></b>
+<label>x <input id="x" type="number" min="-99" max="99" step="1" required></label>
+<label>y <input id="y" type="number" min="-99" max="99" step="1" required></label></div>
+<div class="row"><button id="check">Check</button><button id="help" type="button">Hint</button><button id="reset" type="button">Reset</button></div>
+</form>
+<div id="clue" role="status"></div>
+<div id="feedback" role="status"></div>
+</div>
+</article>
+</section>
+<small id="progress"></small>
+</main>
+<script>
+const missions=[
+ {title:"Where will A land?",task:"Rotate triangle ABC 90° anticlockwise about O. Mark A′ on the grid.",a:[3,4],o:[1,-1],deg:90,tri:[[3,4],[4,4],[3,5]],desc:"A (3, 4), B (4, 4), C (3, 5). Centre O (1, −1).",hint:"Start at O. To reach A, move 2 squares right and 5 up. What happens to those two moves in a quarter turn?",why:"Two right and five up becomes five left and two up. Start at O, so A′ is (−4, 1)."},
+ {title:"Find the missing centre",task:"A half turn takes A to A′. Mark the centre O of the turn.",a:[-2,3],b:[2,1],deg:180,desc:"A (−2, 3) and A′ (2, 1).",hint:"A half turn puts A and A′ on opposite sides of O. The two distances to O must match.",why:"O is halfway between A and A′. From A, move two right and one down to reach (0, 2)."},
+ {title:"Repair the turn",task:"Sam marked S for a 90° clockwise turn of A about O. S is wrong. Mark the correct A′.",a:[2,2],o:[-1,1],deg:-90,bad:[-2,4],desc:"A (2, 2), O (−1, 1) and Sam’s point S (−2, 4).",hint:"Imagine a clock hand pointing from O to A. Which way does it sweep in 15 minutes?",why:"Sam turned anticlockwise. Three right and one up becomes one right and three down, giving (0, −2)."}
+];
+const $=id=>document.getElementById(id),board=$("board"),x=$("x"),y=$("y"),feedback=$("feedback"),buttons=[...document.querySelectorAll("nav button")];
+let helped=[false,false,false];let i=0,m,hint=false,solved=false,marks=[0,0,0];
+const px=n=>190+32*n,py=n=>190-32*n,coord=p=>px(p[0])+","+py(p[1]);
+const equal=(p,q)=>p&&q&&p[0]===q[0]&&p[1]===q[1];
+function turn([u,v],[h,k],deg){
+ const a=u-h,b=v-k;
+ return deg===90?[h-b,k+a]:deg===-90?[h+b,k-a]:[h-a,k-b]
+}
+function correct(){return m.b?m.a.map((a,j)=>(a+m.b[j])/2):turn(m.a,m.o,m.deg)}
+function chosen(){return x.value!==""&&y.value!==""&&x.validity.valid&&y.validity.valid?[+x.value,+y.value]:null}
+const blue="#164db5",green="#007664",brown="#a44708",ink="#172f4d";
+function draw(){
+ const sel=chosen(),o=m.o||(solved?correct():null),end=m.b||solved&&correct();
+ let s='<title id="description">'+m.desc+(sel?' Your mark is ('+sel.join(', ')+').':'')+'</title>';
+ function line(a,b,c,dash=""){s+='<line x1="'+px(a[0])+'" y1="'+py(a[1])+'" x2="'+px(b[0])+'" y2="'+py(b[1])+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="'+dash+'"/>'}
+ function text(u,v,t,c=ink,size=16){s+='<text x="'+u+'" y="'+v+'" font-size="'+size+'" font-weight="600" fill="'+c+'" text-anchor="middle">'+t+'</text>'}
+ function dot(p,t,c,dx=14,dy=-10){s+='<circle cx="'+px(p[0])+'" cy="'+py(p[1])+'" r="5" fill="'+c+'" stroke="white" stroke-width="1.5"/>';text(px(p[0])+dx,py(p[1])+dy,t,c,18)}
+ function poly(q,c){s+='<polygon points="'+q.map(coord).join(' ')+'" stroke="'+c+'" stroke-width="2.5" fill="'+c+'" fill-opacity=".16"/>'}
+ for(let j=-5;j<=5;j++){
+ s+='<path d="M'+px(j)+' 30v320 M30 '+py(j)+'h320" fill="none" stroke="'+(j?'#d8e4f1':'#758ba8')+'" stroke-width="'+(j?1:1.7)+'"/>';
+ text(px(j),369,j,ink,14);text(14,py(j)+5,j,ink,14)
+ }
+ text(365,195,"x");text(190,19,"y");
+ if(m.tri)poly(m.tri,blue);
+ if(m.b&&($("clue").textContent||solved))line(m.a,m.b,ink,"5 5");
+ if(o){
+ if($("clue").textContent||solved)line(o,m.a,blue,"5 4");
+ if(solved){
+ line(o,end,green,"5 4");
+ if(m.tri)poly(m.tri.map(pt=>turn(pt,o,m.deg)),green);
+ const r=Math.hypot(m.a[0]-o[0],m.a[1]-o[1])*32;
+ s+='<path d="M'+coord(m.a)+' A'+r+' '+r+' 0 0 '+(m.deg>0?0:1)+' '+coord(end)+'" stroke="'+green+'" stroke-width="2.6" stroke-dasharray="6 4" fill="none"/>';
+ }
+ dot(o,"O",ink,-14,21)
+ }
+ dot(m.a,"A",blue,-13,-7);
+ if(m.tri){dot(m.tri[1],"B",blue,14,6);dot(m.tri[2],"C",blue,-14,-6)}
+ if(m.bad)dot(m.bad,"S",brown);
+ if(end)dot(end,"A′",green,-15,-10);
+ if(sel&&!solved&&sel.every(n=>Math.abs(n)<=5)){
+ s+='<circle cx="'+px(sel[0])+'" cy="'+py(sel[1])+'" r="10" stroke="'+brown+'" stroke-width="3" fill="none"/>';
+ }
+ board.innerHTML=s;
+}
+function progress(){
+ buttons.forEach((b,j)=>{b.toggleAttribute('aria-current',j===i);if(j===i)b.setAttribute('aria-current','step');b.textContent=(marks[j]?'✓ ':'')+['1 · Turn','2 · Find O','3 · Repair'][j]});
+ $('progress').textContent=marks.filter(Boolean).length+" / 3 solved · "+marks.filter(n=>n===2).length+" without a hint · No timer"
+}
+function edit(){solved=false;feedback.textContent=chosen()?.some(n=>Math.abs(n)>5)?"Your point is outside the grid. You can still check it.":"";feedback.className="";$("check").textContent="Check";$("help").disabled=false;draw()}
+function show(j){i=j;m=missions[i];hint=helped[i];x.value=y.value="";$("clue").textContent="";$("tag").textContent=['STAGE 7  /  PRACTICE','INVERSE PROBLEM','SPOT THE ERROR'][i];$("heading").textContent=m.title;$("task").textContent=m.task;$("caption").textContent=m.desc+" Tap a grid point or enter x and y.";$("target").textContent=m.b?"O":"A′";edit();progress()}
+buttons.forEach((b,j)=>b.onclick=()=>show(j));
+board.onclick=e=>{
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse());
+ const u=Math.round((p.x-190)/32),v=Math.round((190-p.y)/32);
+ if(Math.max(Math.abs(u),Math.abs(v))>5)return;
+ x.value=u;y.value=v;edit()
+};
+x.oninput=y.oninput=edit;
+$("help").onclick=()=>{helped[i]=true;hint=true;$("clue").textContent=m.hint;draw()};
+$("reset").onclick=()=>{x.value=y.value="";$("clue").textContent="";edit()};
+document.querySelector("form").onsubmit=e=>{
+ e.preventDefault();
+ if(solved){if(i===2&&marks.every(Boolean)){marks.fill(0);helped.fill(false)}show((i+1)%3);buttons[i].focus();return}
+ const p=chosen();
+ if(equal(p,correct())){
+ solved=true;marks[i]=Math.max(marks[i],hint?1:2);progress();draw();$("clue").textContent="";feedback.className="good";feedback.textContent="Correct. "+m.why;$("help").disabled=true;$("check").textContent=i===2?(marks.every(Boolean)?"Start again":"Back to turn"):"Next mission";return
+ }
+ const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+ const message=m.b?(d2(p,m.a)===d2(p,m.b)?"The distances match. Check that your point is on the line through A and A′.":"Check the distances from your centre to A and A′. They should be equal."):
+ equal(p,turn(m.a,m.o,-m.deg))?"Right distance, opposite direction. Try the other quarter turn.":
+ equal(p,turn(m.a,[0,0],m.deg))?"You turned about (0, 0). Start at O instead.":
+ d2(p,m.o)!==d2(m.a,m.o)?"A turn keeps the distance from O the same. Compare OA with your new radius.":"The radius is right. Check that you made a quarter turn.";
+ feedback.textContent=message
+};
+show(0)
+</script>
+</html>
