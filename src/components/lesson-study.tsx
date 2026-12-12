@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import {DiagramZoom} from "./diagram-zoom";
 import { memo, useContext, useId, useMemo, useState, useSyncExternalStore } from "react";
@@ -23,6 +24,7 @@ import { CloseSidebar, LessonMenu } from "./lesson-toolbar";
 const levelNames = { core: "Core", further: "Further applications", extension: "Extension" };
 const optionalSection = (section: StudySection) =>
   section.requirementStatus === "optional" || section.level === "extension" && section.requirementStatus !== "required";
+const FractionExample = dynamic(() => import("./stage-seven-fractions").then(module => module.FractionExample));
 const exampleAnchor = (index: number) => "worked-example-" + (index + 1);
 const subscribeToHydration = () => () => {};
 type StudyTeaching = { topic: Pick<SquareLesson["topic"], "path" | "lessonId">; examples: SquareLesson["examples"] };
@@ -333,7 +335,8 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, checkpoints, onCh
     case "statisticsEnrichment":
       return <StatisticsEnrichment items={block.items}/>;
     case "example":
-      return <ExampleSteps example={lesson.examples[block.index]} id={exampleAnchor(block.index)} tryFirst={block.tryFirst} />;
+      return <ExampleSteps example={lesson.examples[block.index]} id={exampleAnchor(block.index)} tryFirst={block.tryFirst}
+        fractionIndex={block.fractionModel ? block.index : undefined} />;
     case "check":
       return <YourTurn check={block} lessonId={lesson.topic.lessonId} onCheckpoint={onCheckpoint} session={session} />;
     case "figure":
@@ -359,7 +362,7 @@ const LessonBlock = memo(function LessonBlock({ block, lesson, checkpoints, onCh
   }
 });
 
-function ExampleSteps({ example, id, tryFirst }: { example: SquareExample; id: string; tryFirst?: boolean }) {
+function ExampleSteps({ example, id, tryFirst, fractionIndex }: { example: SquareExample; id: string; tryFirst?: boolean; fractionIndex?: number }) {
   const steps = example.steps ?? [example.solution];
   const initial = tryFirst ? 0 : 1;
   const [shown, setShown] = useState(initial);
@@ -368,6 +371,7 @@ function ExampleSteps({ example, id, tryFirst }: { example: SquareExample; id: s
     <p className={styles.eyebrow}>Worked example</p>
     <h3>{example.title}</h3>
     <MathContent html={example.question} />
+    {fractionIndex !== undefined && <FractionExample index={fractionIndex} step={shown} />}
     {tryFirst && shown === 0 && <p className={styles.tryFirst}>Try it on paper first.</p>}
     <ol className={styles.steps} id={id + "-steps"} aria-live="polite" data-pending={shown === 0 ? "" : undefined}>
       {steps.map((step, i) => <li key={i} data-pending={i >= shown ? "" : undefined}><MathContent html={step} /></li>)}

@@ -16,6 +16,8 @@ type RecordCheckpoint = (checkpoint: StudyCheckpoint) => void;
 type CheckAnswers = Record<string, string>;
 const FurtherLabAnswerPlot = dynamic(() => import("./further-lab-answer-plot"));
 const SymmetryFigure = dynamic(() => import("./stage-seven-symmetry").then(module => module.SymmetryFigure));
+const FractionChallenge = dynamic(() => import("./stage-seven-fractions").then(module => module.FractionChallenge));
+const CupExplorer = dynamic(() => import("./stage-seven-fractions").then(module => module.CupExplorer));
 
 export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = false }: { check: StudyCheck; lessonId: string; onCheckpoint?: RecordCheckpoint; session: StudySessionState; supplementary?: boolean }) {
   const id = useId(), lens = useView();
@@ -36,9 +38,11 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   const { fields } = check;
   const workspace = check.workspace;
   const symmetry = workspace?.kind === "symmetry" ? workspace : undefined;
+  const fractions = workspace?.kind === "fractions" ? workspace : undefined;
+  const visual = !!(symmetry || fractions);
   const tiles = symmetry?.figure === "tiles";
-  const reviewed = symmetry && (result?.status === "correct" || result?.status === "retry");
-  const locked = busy || preview || (!!symmetry && session === "loading");
+  const reviewed = visual && (result?.status === "correct" || result?.status === "retry");
+  const locked = busy || preview || (visual && session === "loading");
   const comparison = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (reviewed) comparison.current?.scrollIntoView({ block: "start" });
@@ -68,7 +72,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
       catch { /* Checking remains available when browser storage is unavailable. */ }
     }
   }
-  const simple = !tiles && fields.length === 1 && !["choice", "matrix"].includes(fields[0].type) && !fields[0].mixedNumber;
+  const simple = !visual && fields.length === 1 && !["choice", "matrix"].includes(fields[0].type) && !fields[0].mixedNumber;
   const complete = fields.every(field => answers[field.key]?.trim());
   const next = result?.status === "correct" && !helpUsed
     ? check.followUp?.independent : helpUsed || result?.status === "retry" ? check.followUp?.retry : undefined;
@@ -97,7 +101,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
     setFailed(false);
   }
   function restart() {
-    if (symmetry) setHistory([]);
+    if (visual) setHistory([]);
     else if (workspace) setHistory(previous => [...previous.slice(-19), answers]);
     saveDraft({});
     setHint(false);
@@ -118,7 +122,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
   }
   const feedback = <div id={id + "-result"} aria-live="polite">
     {result && <div className={styles.checkResult} data-status={result.status}>
-      <strong>{result.status === "correct" ? symmetry ? "Answer correct" : "Correct" : result.status === "format" ? "Check the format" : "Try again"}</strong>
+      <strong>{result.status === "correct" ? visual ? "Answer correct" : "Correct" : result.status === "format" ? "Check the format" : "Try again"}</strong>
       <MathContent html={result.feedback} />
       {result.checkpoint && (!result.checkpoint.correct || result.checkpoint.helpUsed) && <p><a href="#review">See this checkpoint in Review →</a></p>}
       {result.checkpoint?.helpUsed && !check.followUp?.retry && <Button type="button" disabled={loadingSolution} onClick={restart}>Start a new attempt</Button>}
@@ -148,9 +152,10 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
     }}>
     {(!supplementary || check.title) && <h3>{check.title ?? "Your turn"}</h3>}
     <MathContent html={check.prompt} />
-    {symmetry && <div ref={comparison} className={styles.symmetryComparison}>
-      <SymmetryFigure figure={symmetry.figure} reveal={!!reviewed}
-        disabled={locked} value={answers.tiles ?? ""} change={value => change("tiles", value)} />
+    {visual && <div ref={comparison} className={styles.visualComparison}>
+      {symmetry && <SymmetryFigure figure={symmetry.figure} reveal={reviewed}
+        disabled={locked} value={answers.tiles ?? ""} change={value => change("tiles", value)} />}
+      {fractions && <FractionChallenge figure={fractions.figure} reveal={reviewed} />}
       {tiles && result?.status === "retry" && <p>+ Add a mark. × Remove a mark.</p>}
       {feedback}
     </div>}
@@ -210,10 +215,11 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
       text={answers[pointField.key] ?? ""} columns={pointField.columns} original={workspace.original} close={workspace.close} />}
     {!simple && <div className={styles.actions}>
       {actions}
-      {symmetry && !tiles && Object.values(answers).some(Boolean) &&
+      {visual && !tiles && Object.values(answers).some(Boolean) &&
         <Button type="button" disabled={locked} onClick={restart}>Reset challenge</Button>}
     </div>}
-    {workspace && (!symmetry || tiles) && <div className={styles.actions}>
+    {fractions?.figure === "jug" && reviewed && <CupExplorer />}
+    {workspace && (!visual || tiles) && <div className={styles.actions}>
       <Button type="button" variant="outline" disabled={busy || preview || !history.length} onClick={undo}>Undo edit</Button>
       <Button type="button" variant="outline" disabled={busy || preview || !Object.values(answers).some(Boolean)} onClick={restart}>Clear workspace</Button>
     </div>}
@@ -224,6 +230,6 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
       {solution !== null && <MathContent html={solution} />}
     </div>}
     {solutionFailed && <p role="alert">The worked solution could not be loaded. Try again.</p>}
-    {!symmetry && feedback}
+    {!visual && feedback}
   </form>;
 }

@@ -20,6 +20,7 @@ export type StudyCheck = {
   solutionAvailable?: true;
   workspace?: { kind: "form" }
     | { kind: "symmetry"; figure: "fold" | "tiles" | "badges" | "flag" | "kite" }
+    | { kind: "fractions"; figure: "rope" | "part" | "cancel" | "measure" | "story" | "jug" | "reverse" | "length" }
     | { kind: "points"; field: string; original?: [number, number][]; close?: true }
     | { kind: "table"; headings: string[]; row: string; fields: string[] };
   followUp?: { retry?: StudyLink; independent: StudyLink };
@@ -132,7 +133,7 @@ export type StudyBlock =
   | {kind:"exploration";id:string;exploration:"pgf-builder"|"pgf-convolution"|"pgf-transform"|"pgf-series";moments?:boolean}
   | { kind: "text" | "further"; title?: string; id?: string; html: string }
   | { kind: "key" | "mistake" | "tip"; html: string; figure?: StudyFigure }
-  | { kind: "example"; index: number; tryFirst?: boolean }
+  | { kind: "example"; index: number; tryFirst?: boolean; fractionModel?: true }
   | ({ kind: "check" } & StudyCheck);
 
 export type StudySection = {

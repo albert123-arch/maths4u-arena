@@ -1,0 +1,20 @@
+.model {
+  display: block;
+  width: min(100%, 28rem);
+  margin: var(--sp-3) auto;
+  fill: currentColor;
+  font: 16px system-ui, sans-serif;
+  break-inside: avoid;
+}
+.edge, .filledCell { fill: none; stroke: currentColor; stroke-width: 1.1; }
+.fill, .filledCell { fill: color-mix(in srgb, var(--c-primary) 28%, transparent); }
+.group { stroke: var(--c-primary); stroke-width: 3; fill: none; }
+.explore { margin-block: var(--sp-3); padding: var(--sp-3); border: 1px solid var(--c-border); border-radius: var(--radius-card); }
+.explore summary { cursor: pointer; font-weight: 650; padding-block: var(--sp-2); }
+.explore select { display: block; margin-top: var(--sp-1); min-height: 44px; }
+@media print {
+  .model { color: black; }
+  .group { stroke: black; }
+  .fill, .filledCell { fill: #bbb; }
+  .explore { display: none; }
+}

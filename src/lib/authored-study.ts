@@ -157,6 +157,7 @@ import { stageSevenConnections } from "./stage-seven-navigation";
 import stage7WorkedGeometry from "../../content/original/0862/stage7-worked-geometry.json";
 import stage7Conditions from "../../content/original/0862/stage7-condition-editions.json";
 import { symmetryTrail } from "./stage7-symmetry";
+import { withFractionRoutes } from "./stage7-fractions";
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
 import stage7NumberModelEditions from "../../content/original/0862/stage7-number-model-editions.json";
 import stage7RatioPilot from "../../content/original/0862/stage-7-ratio-pilot-study.json";
@@ -258,7 +259,7 @@ type AuthoredGeometryLab = Omit<Extract<StudyBlock, { kind: "igcseGeometryLab" }
 type AuthoredGuidedChecks = Omit<Extract<StudyBlock, { kind: "guidedChecks" }>, "checks"> & { checks: AuthoredCheck[] };
 type AuthoredBlock = Exclude<StudyBlock, { kind: "check" | "sketchCurvesLab" | "igcseGeometryLab" | "guidedChecks" }> |
   AuthoredCheck | AuthoredSketchLab | AuthoredGeometryLab | AuthoredGuidedChecks;
-type AuthoredLesson = Omit<StudyLesson, "sections" | "extraPractice" | "previousChecks"> & {
+export type AuthoredLesson = Omit<StudyLesson, "sections" | "extraPractice" | "previousChecks"> & {
   updatedOn: string;
   description: string;
   sections: (Omit<StudySection, "blocks" | "intro"> & { intro?: string; blocks: AuthoredBlock[] })[];
@@ -994,6 +995,7 @@ function lessonById(id: string, version?: string): AuthoredLesson | undefined {
     && edition.lessons.some(key => id === "lower-0862-s7-" + key));
   if (answerEdition) {
     const lesson = lessonById(id, answerEdition.previousVersion);
+    if (lesson && id === "lower-0862-s7-calculating-fractions" && version === "1.3.2") return withFractionRoutes(lesson);
     if (!lesson || id !== "lower-0862-s7-" + answerEdition.focus) return lesson;
     function reviseCheck<T extends AuthoredCheck>(check: T): T {
       const requirement = answerEdition?.checks.get(check.id);
@@ -1365,6 +1367,9 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
   const policy = studyPrecisionPolicy(lessonId);
   for (const field of fields) {
     const result = fieldFeedback(field, values[field.key], block, policy);
+    if (block.workspace?.kind === "fractions" && result?.status === "retry") {
+      return { status: "retry", feedback: renderContent("<p>Check <strong>" + field.label + "</strong>.</p>" + block.solution) };
+    }
     if (block.workspace?.kind === "symmetry" && result?.status === "retry") {
       return { status: "retry", feedback: renderContent(block.solution) };
     }

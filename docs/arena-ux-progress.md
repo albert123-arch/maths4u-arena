@@ -789,3 +789,22 @@ From `0de3de1b`, Stage 7 Maths → 3.1 → **Six challenges** (`#symmetry-trail`
 The bank already covered the counts and the off-origin turn. P12 repeats the nine-sector approach. The five gaps use independently authored formative checks on the 1.1.4 teaching page. The original four sections, six worked examples, 44 bank questions, historical versions, keys and marking remain intact. No package import or schema change. The worked overlays appear after a valid submission. For TWM.03–04, collect the reasoning before the reveal and assess it separately. The 90% unaided start in 30 seconds remains a classroom target.
 
 Local checks covered 13 native tests, seven Edge scenarios including the corrected Board menu selector on rerun, and two mobile WebKit scenarios. Sampled widths were 360, 375, 768, 1280 and 1366 CSS pixels. Checked touch, keyboard, Board, the delayed QR link, guest and authenticated roles, the preview response without a checkpoint and identical checkpoint replay for a synthetic student. The teacher sheet rendered on one A4 page in Edge. Physical printing, Safari, classroom hardware, pupil wording and day-seven data are unverified.
+
+## 2026-12-12 • Year 7 plan E2 · Calculating with fractions, 4.3
+
+Local baseline `33e8baa4`. Use the three numbered routes in Notes or share a section from Lesson menu. [Teacher guide and observation record](stage7-fractions-teacher.md) includes the independent arithmetic checks. Schedule the day-seven link manually. The automatic check only assesses the submitted values or selections. Collect the pupil’s explanation before revealing the solution.
+
+| Slot | Action and new formative ID | Entry / source |
+| --- | --- | --- |
+| 1 | Predict an extra whole · `s7-fraction-rope` | `#mixed` → calculate the original P01-0 total |
+| 2 | Compare and find a share of a share · `s7-fraction-part` | `#multiply` · P02-0 quantities in a garden grid → P06-0 |
+| 3 | Explain a false cancellation and repair it · `s7-fraction-repair` | `#shortcuts` → P08-0 |
+| 4 | Compare a quantity with a slightly larger measure · `s7-fraction-measure` | `#divide` · P03-0 on a common scale → P07-0 |
+| 5 | Choose a calculation independently · `s7-fraction-story` | `#fraction-transfer` · no operation, diagram or choices before the attempt |
+| 6 | Distinguish full cups, litres left and fraction of the next cup · `s7-fraction-jug` | `#study-check-s7-fraction-jug` · check by recombining, then vary cup capacity |
+| Day 7 A | Recover the whole from three equal sections · `s7-fraction-reverse` | `#fraction-week` · banner |
+| Day 7 B | Measure a decimal length in fractional units · `s7-fraction-length` | `#fraction-week` · no strip |
+
+All practice IDs above use the prefix `lower-0862-s7-calculating-fractions-`. The eight new checks, English labels and interactive visuals are teaching additions at 1.3.2. The eight existing worked examples now show the starting quantities and change the diagram with the solution steps. The original 44 bank items, historical checks, half-unit lab, revision sheet and marking rules remain in place. No import or schema change.
+
+Local verification covered 16 native tests, seven Edge cases and two mobile WebKit cases. Widths ranged from 360 to 1366 CSS pixels. Checks included Board, keyboard and touch, all eight example reveals and resets, section sharing, the three cup answers, exact and partial pours, guest, teacher, learner and role preview, and repeated submission of the same event. Classroom observations, physical printing, a real board and Safari remain unverified.

@@ -23,6 +23,12 @@
   border:1px solid var(--c-border);border-radius:var(--radius-control);background:var(--c-surface);font-weight:650;
 }
 .sections svg { flex:none;width:32px;height:32px;color:var(--c-primary); }
+.routes { display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-block-end:var(--sp-4); }
+.routes a { display:flex; align-items:center; padding:var(--sp-2); min-height:44px; }
+.routes a:nth-child(-n+3) {
+  flex:1 1 11rem; font-weight:650; background:var(--c-surface);
+  border:1px solid var(--c-border); border-radius:var(--radius-control);
+}
 .share { max-width:100%; }
 .share summary { cursor:pointer;min-height:44px;padding-block:var(--sp-2); }
 .share label { display:grid;gap:var(--sp-1);margin-block:var(--sp-2); }

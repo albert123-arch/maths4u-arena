@@ -18,7 +18,7 @@ import { SelectedQuestion, TeacherLessonQuestion } from "./square-question";
 import { SquareExamViewer, SquareSetViewer, useQuestionAccountStatus } from "./square-set-viewer";
 import { isExamQuestion, usesExamQuestionViewer } from "@/lib/question-viewer-model";
 import { isStageSeven, stageSevenLessonNumbers, symmetryLessonId } from "@/lib/stage-seven-navigation";
-import { StageSevenShare, SymmetrySectionLinks } from "./stage-seven-share";
+import { FractionSectionLinks, StageSevenShare, SymmetrySectionLinks } from "./stage-seven-share";
 import { ReaderDisplayContext } from "./reader-display";
 import { LessonMenu, LessonToolbar } from "./lesson-toolbar";
 
@@ -278,7 +278,8 @@ export function SquareLessonView({ lesson, sessionReady, studySession = "ready",
     {study
       ? <LessonStudy readerGlossary={inCourseReader} lesson={lesson} study={study} activeId={activeNote} checkpoints={checkpoints.checks} onCheckpoint={checkpoints.record} session={studySession}
         menuRef={lessonMenu} menu={toolbar ? { title: [lessonNumber, topic.title].filter(Boolean).join(" "), links: sectionLinks, display: toolbar } : undefined}
-        introduction={stageSeven && topic.lessonId === symmetryLessonId ? <SymmetrySectionLinks sections={study.sections.map(section => section.id)} /> : undefined}>{markRead}</LessonStudy>
+        introduction={stageSeven && topic.lessonId === symmetryLessonId ? <SymmetrySectionLinks sections={study.sections.map(section => section.id)} />
+          : stageSeven && study.sections.some(section => section.id === "fraction-week") ? <FractionSectionLinks /> : undefined}>{markRead}</LessonStudy>
       : <section className="card square-reading" id="notes"><MathContent html={lesson.notes} />{markRead}</section>}
     {teacher && !lesson.draft && topic.lessonId === "igcse-0580-diff-tangent-estimates" && topic.version === "1.1.0" &&
       <StaffStudyAssessments key="differentiation" chapter="differentiation" />}

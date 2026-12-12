@@ -13,6 +13,21 @@ const challenges = [
   { id: "symmetry-trail", en: "Six challenges" },
   { id: "symmetry-week", en: "One week later" },
 ];
+const fractionRoutes = [
+  { id: "mixed", en: "1 · Mixed numbers" },
+  { id: "multiply", en: "2 · Part of a part" },
+  { id: "divide", en: "3 · How many measures?" },
+  { id: "shortcuts", en: "Check a shortcut" },
+  { id: "study-check-s7-fraction-jug", en: "Juice lab" },
+  { id: "fraction-transfer", en: "Try on your own" },
+  { id: "fraction-week", en: "One week later" },
+];
+
+export function FractionSectionLinks() {
+  return <nav aria-label="Fraction routes" className={styles.routes}>
+    {fractionRoutes.map(item => <a key={item.id} href={"#" + item.id}>{item.en}</a>)}
+  </nav>;
+}
 const warmups = [symmetryLessonId + "-P01-0", symmetryLessonId + "-P03-0"];
 const warmupLink = (index: number) => "?trail=symmetry&item=" + warmups[index] + "#practice";
 const onTrail = () => new URLSearchParams(window.location.search).get("trail") === "symmetry";
@@ -44,6 +59,8 @@ export function StageSevenShare({ path, questionPath, questionNumber }: { path: 
       {!questionPath && <label>Lesson section
         <Select value={section} onChange={event => { setSection(event.target.value); setFeedback(""); }}>
           <option value="notes">Notes</option>
+          {path.endsWith("/lower-0862-s7-calculating-fractions") && fractionRoutes.map(item =>
+            <option key={item.id} value={item.id}>{item.en}</option>)}
           {path.endsWith("/lower-0862-s7-polygons-symmetry") && [...symmetrySections.slice(1), ...challenges].map(item =>
             <option key={item.id} value={item.id}>{item.en}</option>)}
           <option value="examples">Examples</option>
