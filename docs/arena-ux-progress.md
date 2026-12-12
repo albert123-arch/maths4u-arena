@@ -621,3 +621,13 @@ In the new area investigation, pupils can change the slant while holding the bas
 The isolated imports revised 132 and 100 existing questions with zero additions or retirements. Both packages passed repeat dry runs. Ten learner and assignment tables retained identical snapshots. Six native tests covered all 244 questions and prior visual editions. Eighteen representative figures were reviewed visually. Four Edge checks covered Practice at 375 and 1280 px, the area investigation and a written midpoint question. TypeScript and the Git whitespace check passed.
 
 Stage 9 geometry is the next batch. This work is local and awaits classroom observation.
+
+## 2026-12-12 • 0862 Stage 9 geometry and measurement
+
+The two 1.1.1 editions add 260 figures across six lessons. Compound-shape diagrams distinguish a shared edge, a removed corner and the boundaries of a ring. Solid diagrams separate radius, vertical height and face height. The bearing and compass diagrams show the starting information. Sixteen unit-conversion variants stay text-based.
+
+The Pythagoras investigation draws a square on each side of a right-angled triangle, with the square on the hypotenuse highlighted. Pupils can change the side lengths, turn the triangle, check the areas and try a new problem about a diagonal brace. The section is optional.
+
+The isolated imports updated 164 and 96 questions with zero creations or retirements. Both packages passed repeat dry runs and ten learner and assignment tables retained identical snapshots. Eight native tests covered the geometry bank, the square areas in both orientations and prior visual editions. Four Edge scenarios exercised Practice at 375 and 1280 px, the investigation and written reverse bearings. Eighteen representative statement figures were reviewed visually. The Stage 8 and Stage 9 assets were reproduced byte for byte. TypeScript and the Git whitespace check passed.
+
+The geometry queue for Stage 7–9 now has 744 illustrated variants across 17 lessons. This work is local and awaits classroom observation. The next queue is graphs, data and models.

@@ -141,6 +141,41 @@ export const mensurationModels = {
       };
     },
   },
+  "pythagoras-squares": {
+    controls: [length("base", "First shorter side", 3, 8, 3), length("height", "Second shorter side", 3, 8, 4),
+      choose("turn", "Triangle position", ["Flat base", "Turned"], 0)],
+    ask: "Find the areas of the squares on the two shorter sides. Predict the area of the square on the longest side. Turn the picture and identify that side again.",
+    explain: "The square on the side opposite the right angle has the same area as the other two squares combined.",
+    figure: "A right-angled triangle with a square built on each side. The square opposite the right angle is highlighted.",
+    evaluate({ base, height, turn }) {
+      const a: [number, number] = [0, 0], b: [number, number] = [base, 0], c: [number, number] = [0, -height];
+      const onLegA: [number, number][] = [a, b, [base, base], [0, base]];
+      const onLegB: [number, number][] = [a, c, [-height, -height], [-height, 0]];
+      const onLongest: [number, number][] = [b, c, [height, -height - base], [base + height, -base]];
+      const angle = turn ? Math.PI / 5 : 0;
+      const rotate = ([x, y]: [number, number]): [number, number] =>
+        [x * Math.cos(angle) - y * Math.sin(angle), x * Math.sin(angle) + y * Math.cos(angle)];
+      const extent = [...onLegA, ...onLegB, ...onLongest].map(rotate);
+      const xs = extent.map(point => point[0]), ys = extent.map(point => point[1]);
+      const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+      const scale = Math.min(318 / (maxX - minX), 182 / (maxY - minY));
+      const at = (point: [number, number]): [number, number] => {
+        const [x, y] = rotate(point);
+        return [210 + (x - (maxX + minX) / 2) * scale, 121 + (y - (maxY + minY) / 2) * scale];
+      };
+      const [labelAx, labelAy] = at([base / 2, base / 2]);
+      const [labelBx, labelBy] = at([-height / 2, -height / 2]);
+      const [labelCx, labelCy] = at([(base + height) / 2, -(base + height) / 2]);
+      const one = at([0, -0.65]), two = at([0.65, -0.65]), three = at([0.65, 0]);
+      return {
+        shapes: [polygon(...onLegA.map(at)), polygon(...onLegB.map(at)), { ...polygon(...onLongest.map(at)), highlight: true },
+          line(...one, ...two), line(...two, ...three),
+          label(labelAx, labelAy + 4, base + " cm"), label(labelBx, labelBy + 4, height + " cm"), label(labelCx, labelCy + 4, "? cm²")],
+        results: [value("First square", base ** 2, "cm²"), value("Second square", height ** 2, "cm²"),
+          value("Square on the longest side", base ** 2 + height ** 2, "cm²")],
+      };
+    },
+  },
   cuboid: {
     controls: [length("l", "Length", 2, 10, 5), length("w", "Width", 2, 8, 4), length("h", "Height", 1, 8, 3)],
     ask: "How many cubes are in the bottom layer? Predict how many more are needed for the next layer.",

@@ -829,6 +829,23 @@ const stage8AreaInvestigation: AuthoredLesson["sections"][number] = {
   practiceLinks: [{ title: "Read the dimensions on a new panel", href: "?item=lower-0862-s8-area-distance-P01-0#practice" }],
 };
 
+const stage9PythagorasInvestigation: AuthoredLesson["sections"][number] = {
+  id: "pythagoras-squares-investigation", title: "See what stays the same when the triangle turns", label: "Investigate",
+  minutes: 5, level: "core", requirementStatus: "optional",
+  intro: "<p>Start with shorter sides of 3 cm and 4 cm. Predict the area of the highlighted square, then turn the triangle. Find the right-angle mark to check which side is still the hypotenuse.</p>",
+  blocks: [
+    { kind: "igcseMensurationLab", model: "pythagoras-squares", id: "squares-on-three-sides", title: "Compare the three squares", core: true },
+    {
+      kind: "check", id: "find-diagonal-brace", title: "Find the length of a brace",
+      prompt: "<p>A 9 cm vertical support and a 12 cm horizontal support meet at a right angle. A straight brace joins their free ends. How long is the brace in centimetres?</p>",
+      field: { key: "length", label: "Brace length in cm", type: "number", expected: "15" },
+      hint: "<p>The brace is opposite the right angle. Add the squares of the two support lengths and take the square root.</p>",
+      solution: "<p>The square on the brace has area 81 + 144 = 225 cm². A square of this area has side length 15 cm, so the brace is 15 cm long.</p>",
+    },
+  ],
+  practiceLinks: [{ title: "Find a direct distance on a route", href: "?item=lower-0862-s9-pythagoras-P01-0#practice" }],
+};
+
 function lessonById(id: string, version?: string) {
   const coordinateVersion = id.startsWith("lower-0862-s7-") && version === "1.2.1" ? "1.2.0"
     : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
@@ -847,6 +864,10 @@ function lessonById(id: string, version?: string) {
   if (id === "lower-0862-s8-area-distance" && version === "1.1.1") {
     return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
       section.id === "parallelogram" ? [section, stage8AreaInvestigation] : [section]) };
+  }
+  if (id === "lower-0862-s9-pythagoras" && version === "1.1.1") {
+    return { ...raw, updatedOn: "2026-12-12", sections: raw.sections.flatMap(section =>
+      section.id === "hypotenuse" ? [section, stage9PythagorasInvestigation] : [section]) };
   }
   if (id === "lower-0862-s7-transformations" && (version === "1.2.0" || version === "1.2.1")) {
     const workshop: AuthoredLesson["sections"][number] = {
