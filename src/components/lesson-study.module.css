@@ -153,6 +153,16 @@
 .checkChoices legend { font-weight: 650; }
 .checkChoices label { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); }
 .checkChoices label input { flex: none; }
+.symmetryComparison { scroll-margin-top: calc(var(--lesson-header-height) + var(--lesson-nav-height) + var(--sp-4)); }
+@media screen {
+  .symmetryComparison ~ .checkChoices label {
+    display: inline-flex;
+    margin: 0 var(--sp-4) 0 0;
+    min-height: 44px;
+    min-width: 44px;
+    cursor: pointer;
+  }
+}
 .extraPractice { margin-top: var(--sp-4); }
 .extraPractice summary { padding-block: var(--sp-2); font-weight: 650; cursor: pointer; }
 .extraPractice > div { display: grid; gap: var(--sp-3); margin-top: var(--sp-2); }

@@ -17,7 +17,7 @@ import { useLessonGlossary } from "./lesson-glossary";
 import { StatisticsEnrichment } from "./statistics-enrichment";
 import { StudyExplorer } from "./study-explorer";
 import { ReaderDisplayContext, type useReaderDisplay } from "./reader-display";
-import { StageSevenShare } from "./stage-seven-share";
+import { StageSevenShare, SymmetryStart } from "./stage-seven-share";
 import { CloseSidebar, LessonMenu } from "./lesson-toolbar";
 
 const levelNames = { core: "Core", further: "Further applications", extension: "Extension" };
@@ -124,6 +124,7 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
             <h2 id={section.id + "-title"}>{section.title}</h2>
             <MathContent html={section.intro} />
           </header>
+          {section.id === "symmetry-trail" && <SymmetryStart />}
           {section.blocks.map((block, i) => (
             <LessonBlock key={block.kind === "check" ? block.id : i} block={block} lesson={lesson}
               checkpoints={block.kind === "guidedChecks" ? checkpoints : undefined} onCheckpoint={onCheckpoint} session={session} />

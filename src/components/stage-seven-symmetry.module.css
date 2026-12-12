@@ -1,0 +1,49 @@
+.figure, .mosaic {
+  display: block;
+  margin: var(--sp-3) auto;
+  width: min(100%, 26rem);
+}
+
+.labels {
+  font: 600 17px system-ui, sans-serif;
+  fill: currentColor;
+  stroke: none;
+  text-anchor: middle;
+}
+
+.shape {
+  stroke: var(--c-primary);
+  fill: color-mix(in srgb, var(--c-primary) 9%, transparent);
+}
+
+.trace { stroke: currentColor; stroke-width: 3; }
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 21rem);
+}
+.mosaic > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mosaic > div:first-child { border-right: 2px solid currentColor; }
+.mosaic > div:last-child { border-left: 2px solid currentColor; }
+.mosaic span, .mosaic button {
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  background: var(--c-surface);
+  color: var(--c-primary);
+  font-size: 1.35rem;
+  padding: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 40px;
+}
+.mosaic button { cursor: pointer; touch-action: manipulation; }
+.mosaic button:focus-visible { outline: 3px solid currentColor; outline-offset: -5px; }
+.mosaic strong { font-size: 1.5rem; color: var(--c-text); }
+@media print {
+  .figure, .mosaic { break-inside: avoid; }
+  .shape, .mosaic button, .mosaic span { color: black; stroke: black; background: white; }
+}

@@ -46,7 +46,11 @@ test("the corrected packages retain identities, earlier editions, marks and unre
     for (const id of edition.lessons) {
       const old = studyLayout(id, edition.previousVersion)!;
       const revised = studyLayout(id, edition.version)!;
-      assert.deepEqual(revised.study, old.study);
+      if (id === topicId("polygons-symmetry") && edition.version === "1.1.4") {
+        const { sections, ...study } = revised.study;
+        assert.deepEqual(sections.slice(-2).map(section => section.id), ["symmetry-trail", "symmetry-week"]);
+        assert.deepEqual({ ...study, sections: sections.slice(0, -2) }, old.study);
+      } else assert.deepEqual(revised.study, old.study);
       if (id !== topicId("angle-reasoning")) assert.deepEqual(revised.examples, old.examples);
     }
   }

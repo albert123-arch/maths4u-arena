@@ -2,13 +2,35 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { symmetrySections } from "@/lib/stage-seven-navigation";
+import { symmetryLessonId, symmetrySections } from "@/lib/stage-seven-navigation";
 import { Button, Input, Select } from "./controls";
 import styles from "./stage-seven-navigation.module.css";
 
 const subscribe = () => () => {};
 const browserOrigin = () => window.location.origin;
 const initialOrigin = () => "";
+const challenges = [
+  { id: "symmetry-trail", en: "Six challenges" },
+  { id: "symmetry-week", en: "One week later" },
+];
+const warmups = [symmetryLessonId + "-P01-0", symmetryLessonId + "-P03-0"];
+const warmupLink = (index: number) => "?trail=symmetry&item=" + warmups[index] + "#practice";
+const onTrail = () => new URLSearchParams(window.location.search).get("trail") === "symmetry";
+
+export function SymmetryStart() {
+  return <nav className={styles.actions} aria-label="Symmetry warm-up">
+    <a className="ui-button ui-button--primary" href={warmupLink(0)}>1 · Find mirror lines</a>
+    <a className="ui-button" href={warmupLink(1)}>2 · Turn the logo</a>
+  </nav>;
+}
+
+export function SymmetryNext({ uid }: { uid: string }) {
+  const active = useSyncExternalStore(subscribe, onTrail, () => false);
+  if (!active || !warmups.includes(uid)) return null;
+  return <p>{uid === warmups[0]
+    ? <a className="ui-button ui-button--primary" href={warmupLink(1)}>Next challenge · 2 · Turn the logo →</a>
+    : <a className="ui-button ui-button--primary" href="#study-check-s7-symmetry-fold">Next challenge · 3 · Test Sam’s fold →</a>}</p>;
+}
 
 export function StageSevenShare({ path, questionPath, questionNumber }: { path: string; questionPath?: string; questionNumber?: number }) {
   const origin = useSyncExternalStore(subscribe, browserOrigin, initialOrigin);
@@ -22,7 +44,7 @@ export function StageSevenShare({ path, questionPath, questionNumber }: { path: 
       {!questionPath && <label>Lesson section
         <Select value={section} onChange={event => { setSection(event.target.value); setFeedback(""); }}>
           <option value="notes">Notes</option>
-          {path.endsWith("/lower-0862-s7-polygons-symmetry") && symmetrySections.slice(1).map(item =>
+          {path.endsWith("/lower-0862-s7-polygons-symmetry") && [...symmetrySections.slice(1), ...challenges].map(item =>
             <option key={item.id} value={item.id}>{item.en}</option>)}
           <option value="examples">Examples</option>
           <option value="practice">Practice</option>
@@ -48,8 +70,10 @@ export function StageSevenShare({ path, questionPath, questionNumber }: { path: 
 
 export function SymmetrySectionLinks({ sections }: { sections: readonly string[] }) {
   return <nav className={styles.sections} aria-label="Symmetry topics">
-    {symmetrySections.filter(section => sections.includes(section.id)).map(section => <a key={section.id} href={"#" + section.id}>
+    {[...symmetrySections, ...challenges].filter(section => sections.includes(section.id)).map(section => <a key={section.id} href={"#" + section.id}>
       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
+        {section.id === "symmetry-trail" && <path d="M4 6H28V26H4ZM4 16H28M12 6V26M20 6V26" />}
+        {section.id === "symmetry-week" && <path d="M5 7H27V27H5ZM5 13H27M10 3V10M22 3V10M11 19L15 23L21 16" />}
         {section.id === "regular" && <path d="M16 3 28.36 12 23.64 26.53H8.36L3.64 12Z" />}
         {section.id === "mirror" && <><path d="M5 16 16 5 27 16 16 27Z" /><path d="M16 1V31" strokeDasharray="2.5 2" /></>}
         {section.id === "rotation" && <><path d="M16 10 21 21H11Z" /><path d="M4 14a12 12 0 1 1 8 13M14 30l-2-3 4-2" /></>}

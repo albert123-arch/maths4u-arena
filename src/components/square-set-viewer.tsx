@@ -13,7 +13,7 @@ import { loadSquareQuestions, QuestionStatement, SelectedQuestion, TeacherLesson
 import { QuestionViewer } from "./question-viewer";
 import styles from "./question-viewer.module.css";
 import { isStageSeven } from "@/lib/stage-seven-navigation";
-import { StageSevenShare } from "./stage-seven-share";
+import { StageSevenShare, SymmetryNext } from "./stage-seven-share";
 
 type AccountRecords = Record<string, QuestionAccountStatus>;
 
@@ -165,6 +165,7 @@ export function SquareSetViewer({ lesson, sessionReady, enabled, reportReady = s
             });
           }}
           onResult={(event, result) => onResult(question, event, result)} />}
+      {topic.lessonId === "lower-0862-s7-polygons-symmetry" && <SymmetryNext uid={question.uid} />}
     </>}
   </QuestionViewer>;
 }

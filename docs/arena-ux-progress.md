@@ -770,3 +770,22 @@ Teacher phone walkthrough — Open Stage 7 Maths, search for “median” and ta
 Local checks covered 21 native cases, 11 Edge cases and four WebKit cases. The final English-only controls were rechecked in WebKit on both directory and lesson pages. The teacher's QR decoded to the same question before and after Board. Mobile WebKit retained it through sign-in. Sampled widths ranged from 360 to 1366 CSS pixels. A physical phone, classroom board and pupil timings remain unverified.
 
 Editorial follow-up for 9.1 — `lower-0862-s7-explain-with-models-P03-0` still says “1 books on their own”. The search entry for pairs stays linked to notes only. Leave the versioned correction for the content review.
+
+## 2026-12-12 • Year 7 plan E1 · Symmetry in 3.1 and transfer to 7.2
+
+From `0de3de1b`, Stage 7 Maths → 3.1 → **Six challenges** (`#symmetry-trail`). Use Lesson menu → Share lesson to copy this link or **One week later** (`#symmetry-week`). Schedule the second link manually. [Teacher guide and blank observation sheet](stage7-symmetry-teacher.html) includes local shortcuts and a 40-minute lesson. Show the fold in Board at `#study-check-s7-symmetry-fold`.
+
+| Slot | Pupil action | Source and ID |
+| --- | --- | --- |
+| 1 | Count mirror lines of a regular triangle | 3.1 bank 1.1.4 · `lower-0862-s7-polygons-symmetry-P01-0` |
+| 2 | Find rotational order from the logo | 3.1 bank 1.1.4 · `lower-0862-s7-polygons-symmetry-P03-0` |
+| 3 | Predict the image of B under a fold and a half turn | New 3.1 check · `s7-symmetry-fold` |
+| 4 | Complete a reflection on a blank half-grid | New 3.1 check · `s7-symmetry-tiles` |
+| 5 | Track two marks, choose a move and classify a non-square rhombus | New 3.1 check · `s7-symmetry-badges` |
+| 6 | Disprove the equal-area claim on a flag | New 3.1 check · `s7-symmetry-flag` |
+| Day 7 A | Find both mirror lines and rotational order for a marked kite | New 3.1 check · `s7-symmetry-kite` |
+| Day 7 B | Mark an image after a quarter turn about (1, −1) | 7.2 bank 1.2.1 · `s7-rotation-quarter-turn` |
+
+The bank already covered the counts and the off-origin turn. P12 repeats the nine-sector approach. The five gaps use independently authored formative checks on the 1.1.4 teaching page. The original four sections, six worked examples, 44 bank questions, historical versions, keys and marking remain intact. No package import or schema change. The worked overlays appear after a valid submission. For TWM.03–04, collect the reasoning before the reveal and assess it separately. The 90% unaided start in 30 seconds remains a classroom target.
+
+Local checks covered 13 native tests, seven Edge scenarios including the corrected Board menu selector on rerun, and two mobile WebKit scenarios. Sampled widths were 360, 375, 768, 1280 and 1366 CSS pixels. Checked touch, keyboard, Board, the delayed QR link, guest and authenticated roles, the preview response without a checkpoint and identical checkpoint replay for a synthetic student. The teacher sheet rendered on one A4 page in Edge. Physical printing, Safari, classroom hardware, pupil wording and day-seven data are unverified.

@@ -19,6 +19,7 @@ export type StudyCheck = {
   hint: string;
   solutionAvailable?: true;
   workspace?: { kind: "form" }
+    | { kind: "symmetry"; figure: "fold" | "tiles" | "badges" | "flag" | "kite" }
     | { kind: "points"; field: string; original?: [number, number][]; close?: true }
     | { kind: "table"; headings: string[]; row: string; fields: string[] };
   followUp?: { retry?: StudyLink; independent: StudyLink };

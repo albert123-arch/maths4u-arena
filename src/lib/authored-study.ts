@@ -156,6 +156,7 @@ import stage7Study from "../../content/original/0862/stage-7-study.json";
 import { stageSevenConnections } from "./stage-seven-navigation";
 import stage7WorkedGeometry from "../../content/original/0862/stage7-worked-geometry.json";
 import stage7Conditions from "../../content/original/0862/stage7-condition-editions.json";
+import { symmetryTrail } from "./stage7-symmetry";
 import stage7SpiralEditions from "../../content/original/0862/stage-7-spiral-editions.json";
 import stage7NumberModelEditions from "../../content/original/0862/stage7-number-model-editions.json";
 import stage7RatioPilot from "../../content/original/0862/stage-7-ratio-pilot-study.json";
@@ -244,7 +245,7 @@ import type { SquareExample } from "./square-model";
 import {mechanicsInput} from "./mechanics-answer-spec";
 type Retry = { answer: string; feedback: string }[];
 type StudyField = ExactField & { inverseAngle?: InverseAngle; retry?: Retry; schoolDecimalPlaces?: 0 | 1 | 2 };
-type AuthoredCheck = { kind: "check"; solution: string } & Omit<StudyCheck, "fields"> & (
+export type AuthoredCheck = { kind: "check"; solution: string } & Omit<StudyCheck, "fields"> & (
   | { field: ExactField; retry?: Retry }
   | { fields: StudyField[] }
 );
@@ -970,6 +971,9 @@ function lessonById(id: string, version?: string): AuthoredLesson | undefined {
   const conditionEdition = stage7Conditions.editions.find(edition => edition.version === version && edition.lessons.includes(id));
   if (conditionEdition) {
     const lesson = lessonById(id, conditionEdition.previousVersion);
+    if (lesson && id === "lower-0862-s7-polygons-symmetry" && version === "1.1.4") {
+      return { ...lesson, sections: [...lesson.sections, ...symmetryTrail] };
+    }
     if (!lesson || id !== "lower-0862-s7-angle-reasoning") return lesson;
     return {
       ...lesson,
@@ -1361,6 +1365,9 @@ export function gradeStudyCheck(lessonId: string, id: string, answers: string | 
   const policy = studyPrecisionPolicy(lessonId);
   for (const field of fields) {
     const result = fieldFeedback(field, values[field.key], block, policy);
+    if (block.workspace?.kind === "symmetry" && result?.status === "retry") {
+      return { status: "retry", feedback: renderContent(block.solution) };
+    }
     if (result) return fields.length === 1 ? result : {
       ...result, feedback: renderContent("<p><strong>" + field.label + "</strong></p>") + result.feedback,
     };
