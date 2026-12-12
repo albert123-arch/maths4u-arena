@@ -655,3 +655,13 @@ Number models and probability in Stage 7 remain in this queue. This work is loca
 ## 2026-12-12 • Chapter 3 worked-example figures
 
 All 40 worked examples across the six Stage 7 Shape and measure lessons now show the source figure alongside the question. The update adds 34 SVGs and retains six existing figures. Both rotating-logo examples show the repeated motif and use a clearer description of the equal sectors. Solution steps and the practice bank remain intact. The canonical lesson pages passed browser checks at 375 and 1280 px, and the new figure set passed native validation. Available in local edition 1.1.3.
+
+## 2026-12-12 • 0862 Stage 7 number models and chance
+
+The three visual editions add 318 figures across seven lessons. They show starting points on integer and decimal scales, equal wholes for comparing fractions, separate quantities in ratio problems, labelled spinner sectors and observed trial counts. Ten symbolic problems about calculations with brackets remain text-based. Two decimal prompts now specify the direction of change as recorded in their existing solutions. The ratio game and its links remain in edition 1.3.1.
+
+The existing probability simulation now puts theory and observed frequency on the same 0–1 scale. Eighteen representative figures were reviewed visually. Isolated imports updated 44, 182 and 92 tasks. They added and retired no questions. Repeat plans returned already applied and ten learner and assignment tables kept identical snapshots.
+
+Seven native tests covered the revised bank, the ratio game and related Stage 7 material. Four Edge checks covered the seven lessons at 375 and 1280 px, the simulation and the written route exercise. TypeScript and the Git whitespace check passed.
+
+This finishes the Stage 7 visual batches in the graphs, data and models queue. The next batch is Stage 8. The Stage 7 work is local and awaits classroom observation.

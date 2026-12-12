@@ -906,6 +906,8 @@ const stage7GraphInvestigations: Record<string, { after: string; section: Author
 };
 
 function lessonById(id: string, version?: string) {
+  // This visual edition of the practice bank retains the established ratio lesson.
+  if (id === "lower-0862-s7-ratio-proportion" && version === "1.3.1") version = stage7RatioOrdersBank.version;
   const coordinateVersion = id.startsWith("lower-0862-s7-") && version === "1.2.1" ? "1.2.0"
     : /^lower-0862-s[89]-(translations-reflections|rotations-enlargements|rigid-moves|scale-and-area)$/.test(id) && version === "1.1.1" ? "1.1.0" : version;
   const lesson = rawLessonById(id, coordinateVersion);

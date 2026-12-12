@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { probabilityFraction as fraction, twoDrawModel, type ProbabilityModel } from "@/lib/igcse-probability-model";
 import { Button } from "./controls";
+import { DiagramZoom } from "./diagram-zoom";
 import { ProbabilityText, VennCanvas } from "./probability-diagram-input";
 import styles from "./probability-diagram.module.css";
 
@@ -17,6 +18,37 @@ function SingleEvent() {
     <p role="status">Red <ProbabilityText value={fraction(red,10)}/> · Not red <ProbabilityText value={fraction(10-red,10)}/>. The two probabilities add to 1.</p></>;
 }
 
+function FrequencyComparison({ chance, trials, hits }: { chance: number; trials: number; hits: number }) {
+  const left = 92, length = 296;
+  const observed = trials ? hits / trials : undefined;
+  return <div style={{ maxWidth: 420 }}><DiagramZoom>
+    <svg viewBox="0 0 420 146" width="420" height="146" role="img" data-frequency-comparison
+      aria-label={`Theoretical probability ${chance} per cent. ${trials ? `Observed: ${hits} successes in ${trials} trials.` : "No trials yet."}`}
+      style={{ width: "100%", height: "auto", display: "block" }}>
+      <rect width="420" height="146" rx="5" fill="#f8fbfe" />
+      <g fontFamily="system-ui, sans-serif" fontSize="15" fill="#173650">
+        <text x="12" y="42">Theory</text>
+        <text x="12" y="81">Observed</text>
+        <rect x={left} y="23" width={length} height="24" fill="white" />
+        <rect x={left} y="62" width={length} height="24" fill="white" />
+        <rect x={left} y="23" width={length * chance / 100} height="24" fill="#9ccded" />
+        {observed === undefined ? <text x={left + 11} y="80">Run a batch to compare</text>
+          : <rect x={left} y="62" width={length * observed} height="24" fill="#f6d487" />}
+        <rect x={left} y="23" width={length} height="24" fill="none" stroke="#225778" strokeWidth="2" />
+        <rect x={left} y="62" width={length} height="24" fill="none" stroke="#225778" strokeWidth="2" strokeDasharray="6 4" />
+        <line x1={left} y1="107" x2={left + length} y2="107" stroke="#225778" strokeWidth="2" />
+        {[0, .25, .5, .75, 1].map(tick => {
+          const x = left + length * tick;
+          return <g key={tick} textAnchor="middle">
+            <line x1={x} y1="103" x2={x} y2="112" stroke="#225778" />
+            <text x={x} y="133">{tick}</text>
+          </g>;
+        })}
+      </g>
+    </svg>
+  </DiagramZoom></div>;
+}
+
 function Frequency() {
   const [chance,setChance]=useState(40);
   const [{n,hits},setTally]=useState({n:0,hits:0});
@@ -27,6 +59,7 @@ function Frequency() {
   return <><Slider label="Theoretical success chance (%)" value={chance} max={100} onChange={value=>{setChance(value);setTally({n:0,hits:0});}} />
     <div className={styles.simulation}>{[10,100,1000].map(n=><Button key={n} onClick={()=>run(n)}>Run {n}</Button>)}
       <Button onClick={()=>setTally({n:0,hits:0})}>Reset</Button></div>
+    <FrequencyComparison chance={chance} trials={n} hits={hits} />
     <p role="status">Trials {n} · Successes {hits} · Observed <ProbabilityText value={n ? fraction(hits,n) : "—"}/> · Expected successes {n*chance/100}</p></>;
 }
 
