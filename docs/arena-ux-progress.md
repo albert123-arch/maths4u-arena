@@ -1053,3 +1053,7 @@ Across the seven batches completed since the June 2012 Paper 1 review, the final
 ## 2026-12-13 · Presentation library and Arena development plan
 
 Planning only. The [integration and development plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md) covers a seven-deck pilot, owner-managed access including room 301, theme preferences and future teaching workflows. Static checks resolved 157 presentations, three index pages and all 83 Year 12 schedule entries. The room account still needs confirmation. No content imported, permissions granted, application changes or deployment.
+
+### 2026-12-13 · Private classroom material and independent learning
+
+Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to keep classroom files owner-only unless explicitly shared. Proposed independent study and practice entries, optional video and tutor help, and two public lesson pilots using Arena originals. Seven offline Edge runs measured the local Year 12 planner and S1 8.1 file at 78 ms and 213 ms median respectively. These are [local HTML benchmarks](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#speed). Website benchmarking remains part of the proposed pilot. Documentation only.
