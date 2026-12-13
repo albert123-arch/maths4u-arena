@@ -947,3 +947,7 @@ Checked all 383 lesson routes and 10,874 question mappings in isolated QA. Corre
 ### 2026-12-13 · Further Mathematics archive
 
 Verified 63 image-based schemes and their solutions locally. Restored a matrix and a missing frequency table, clarified mobile mark labels and checked 14 new solutions without creating schemes. The [batch report](audit/arena-9231-ms-20261213.md) records 411 pending images, private review files and the test scope. PDF-only questions were excluded. No deployment.
+
+### 2026-12-13 · Further Mathematics archive, second review
+
+Verified another 87 image-based schemes and their solutions in local QA. The running total is 150 of 474. The [follow-up report](audit/arena-9231-ms-followup-20261213.md) records the corrections, 261 layout checks, the private comparison view and the remaining 324 images. PDF-only cards and questions without schemes were unchanged. No deployment.
