@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Local preview · Maths4U Arena</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/shelf.css">
+  <script src="/shelf.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 2 2 4v15q5-2 10 1 5-3 10-1V4q-6-2-10 2v14"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z"/></symbol>
+    <symbol id="arrow-back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+  </svg>
+  <div id="notice" hidden role="status"></div>
+  <p id="gate" role="status">Opening your library…</p>
+  <main id="library" hidden>
+    <header>
+      <span class="brand"><svg><use href="#book"/></svg>Maths4U <i>Arena</i></span>
+      <span class="privacy"><svg><use href="#lock"/></svg>Private preview</span>
+      <button id="close">End session</button>
+    </header>
+    <div class="spread">
+      <aside>
+        <div class="label">Personal library</div>
+        <h1>Presentations</h1>
+        <hr>
+        <label for="course" class="label">Contents</label>
+        <select id="course"></select>
+        <nav aria-label="Courses" id="courses"></nav>
+        <div class="foot"><svg><use href="#book"/></svg><span id="total"></span></div>
+      </aside>
+      <section class="contents" aria-label="Course presentations">
+        <div class="headline">
+          <div><div id="code" class="label"></div><h2 id="title" lang="en"></h2></div>
+          <svg class="art" viewBox="0 0 172 106" aria-hidden="true">
+            <g id="pure">
+              <path class="grid" d="M4 87H167M38 102V4"/>
+              <path d="M14 16A75 75 0 0 1 112 100M38 87 99 43H158M38 87H99V43"/>
+              <path class="accent" d="M38 87 99 43V87Z"/>
+              <path d="M91 87V79H99M60 87Q60 80 56 74"/>
+              <circle cx="99" cy="43" r="3" fill="currentColor"/>
+              <text x="65" y="79">θ</text>
+            </g>
+            <g id="statistics" hidden>
+              <path class="accent" d="M86 85V13C99 13 106 28 114 48V85Z"/>
+              <path d="M4 85C66 85 58 13 86 13S106 85 168 85"/>
+              <path class="grid" d="M4 85H168M86 8V92"/>
+            </g>
+            <g id="log" hidden>
+              <path class="grid" d="M9 61H164M38 101V5"/>
+              <path d="M39 102C43 66 48 40 154 13"/>
+              <text x="84" y="60">log x</text>
+            </g>
+            <g id="shapes" hidden>
+              <path class="accent" d="M86 95 19 29 52 8 86 25Z"/>
+              <path d="M86 95 153 29 120 8 86 25"/>
+              <path stroke-dasharray="4 4" d="M86 2V104"/>
+            </g>
+          </svg>
+        </div>
+        <button id="resume" hidden><svg><use href="#bookmark"/></svg><span></span><b>→</b></button>
+        <div id="rows"></div>
+      </section>
+    </div>
+    <template id="row">
+      <div class="lesson">
+        <button class="start">
+          <span class="number"></span><span class="name" lang="en"></span>
+          <span class="play"><svg><use href="#play"/></svg></span>
+        </button>
+        <button class="short">40 min</button>
+      </div>
+    </template>
+  </main>
+  <section id="viewer" aria-label="Presentation" hidden>
+    <div class="toolbar">
+      <button id="back"><svg><use href="#arrow-back"/></svg>Contents</button>
+      <strong id="heading"></strong>
+      <button id="next" hidden>Next lesson →</button>
+      <button id="shade" aria-pressed="false">Blank screen</button>
+    </div>
+    <div id="stage"><p id="loading" role="status">Opening lesson…</p></div>
+  </section>
+</body>
+</html>
