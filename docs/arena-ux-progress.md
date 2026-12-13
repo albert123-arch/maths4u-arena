@@ -1039,3 +1039,7 @@ Completed [Papers 41–43](audit/arena-9709-ms-p4-2010-11.md) in local QA. Verif
 ### 2026-12-13 · 9709 Paper 5, June 2020
 
 Completed [Papers 51–53](audit/arena-9709-ms-p5-2020-06.md) in local QA. Checked 21 image schemes, 150 marks and 147 mathematical checks. Preserved the printed three-column layout and recorded the four source corrections. All 63 comparison layouts and 42 learner visits passed. The queue has 95 Paper 5 cards and 3,161 overall remaining. November 2020 is next for Paper 5.
+
+### 2026-12-13 · 9709 Paper 1, November 2012
+
+Completed [Papers 11–13](audit/arena-9709-ms-p1-2012-11.md) in local QA. All 32 image schemes, 216 marks, 157 mathematical checks and 64 learner visits passed. A further MS revision corrected the vector notation in 11 Q9. Paper 12 Q9 remains PDF-only. The queue has 833 Paper 1 cards and 3,129 overall remaining. The next available Paper 1 series is June 2013.
