@@ -88,18 +88,18 @@ test('components: keyboard menu, focus, language and account controls',async({pa
   await page.keyboard.press('Space');await expect(page.locator('.square-question .feedback--again').last()).toContainText('Look again');
 });
 
-test('components: theme picker persists System, Light, Dark and synchronizes tabs',async({page,context})=>{
+test('components: theme picker persists all five choices and synchronizes tabs',async({page,context})=>{
   await page.setViewportSize({width:390,height:844});await page.emulateMedia({colorScheme:'dark'});await ready(page,lesson);
   const second=await context.newPage();await ready(second,'/');
   await page.locator('.discovery-account summary').click();
-  for(const[name,value]of [['Light','light'],['Dark','dark'],['System','system']]){
+  for(const[name,value]of [['Academic','light'],['Night','dark'],['Paper','paper'],['Graphite','graphite'],['System','system']]){
     await page.getByRole('radio',{name,exact:true}).check();
     expect(await page.evaluate(()=>localStorage.getItem('maths4u_theme'))).toBe(value);
     expect((await context.cookies()).find(c=>c.name==='maths4u_theme')?.value).toBe(value);
     if(value==='system'){await expect(page.locator('html')).not.toHaveAttribute('data-theme');await expect(second.locator('html')).not.toHaveAttribute('data-theme');}
     else{await expect(page.locator('html')).toHaveAttribute('data-theme',value);await expect(second.locator('html')).toHaveAttribute('data-theme',value);}
   }
-  await page.getByRole('radio',{name:'Dark',exact:true}).check();await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await page.getByRole('radio',{name:'Night',exact:true}).check();await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
   expect(await (await page.request.get(lesson)).text()).not.toMatch(/<html[^>]*data-theme=/);
   expect(await (await page.request.get(lesson)).text()).toContain('theme-before-paint');
   await page.locator('.discovery-account summary').click();await page.screenshot({path:`${root}/after/account-dark.png`,fullPage:false});

@@ -1,7 +1,7 @@
-/* Design foundation. All owner-editable visual values live here. */
-:root {
+/* Design foundation. Shared values support screen themes and light print. */
+:root, .theme-preview[data-palette="light"] {
   color-scheme: light;
-  /* Р±СЂРµРЅРґ Рё РїРѕРІРµСЂС…РЅРѕСЃС‚Рё */
+  /* Academic */
   --c-header: #12306B;
   --c-primary: #2457D6;
   --c-primary-hover: #1D47B3;
@@ -10,18 +10,18 @@
   --c-surface: #FFFFFF;
   --c-surface-muted: #EEF2F8;
   --c-border: #DDE3EE;
-  --c-border-strong: #808CA4;
+  --c-border-strong: #77839B;
   --c-text: #172033;
   --c-text-muted: #5A6478;
   --c-focus: #2457D6;
 
-  /* РѕР±СЂР°С‚РЅР°СЏ СЃРІСЏР·СЊ РІ РїСЂР°РєС‚РёРєРµ */
+  /* Practice feedback */
   --c-success: #15803D; --c-success-bg: #E8F5EC; --c-success-text: #14532D;
   --c-warning: #B45309; --c-warning-bg: #FFF4E0; --c-warning-text: #7C2D12;
   --c-hint: #4F46E5;    --c-hint-bg: #EEF0FF;    --c-hint-text: #312E81;
   --c-danger: #B91C1C;  --c-danger-bg: #FDECEC;  --c-danger-text: #7F1D1D;
 
-  /* РїСЂРѕРіСЂР°РјРјС‹: С‚РѕР»СЊРєРѕ РїРѕР»РѕСЃРєР° Рё РёРєРѕРЅРєР° РєР°СЂС‚РѕС‡РєРё */
+  /* Programme markers */
   --c-prog-igcse: #0F766E;
   --c-prog-additional: #6D28D9;
   --c-prog-alevel: #2457D6;
@@ -29,18 +29,21 @@
   --c-prog-school: #475569;
   --c-prog-olympiad: #9A3412;
 
-  /* С‚РёРїРѕРіСЂР°С„РёРєР° */
+}
+
+:root {
+  /* Typography */
   --font-sans: var(--font-inter), "Inter", "Segoe UI", Roboto, system-ui, -apple-system, Arial, sans-serif;
-  --fs-meta: 0.8125rem;  /* 13px вЂ” РјРёРЅРёРјСѓРј, С‚РѕР»СЊРєРѕ СЃР»СѓР¶РµР±РЅС‹Рµ РїРѕРґРїРёСЃРё */
+  --fs-meta: 0.8125rem;  /* 13px */
   --fs-small: 0.9375rem; /* 15px */
   --fs-body: 1.0625rem;  /* 17px */
   --fs-h3: 1.25rem;      /* 20px */
   --fs-h2: 1.625rem;     /* 26px */
-  --fs-h1: clamp(1.75rem, 4vw, 2.125rem); /* 28вЂ“34px */
+  --fs-h1: clamp(1.75rem, 4vw, 2.125rem); /* 28-34px */
   --lh-body: 1.6;
   --lh-heading: 1.2;
 
-  /* РѕС‚СЃС‚СѓРїС‹, СЂР°РґРёСѓСЃС‹, СЂР°Р·РјРµСЂС‹ */
+  /* Spacing, corners and sizes */
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
   --radius-control: 8px;
   --radius-card: 12px;
@@ -71,33 +74,82 @@
   --discovery-dark: var(--c-header);
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --c-header: #0B1426;
-  --c-primary: #7BA4FF; --c-primary-hover: #9BBBFF; --c-on-primary: #0B1A3A;
-  --c-page: #0F1626; --c-surface: #172036; --c-surface-muted: #1D2842;
-  --c-border: #2A3552; --c-border-strong: #647292;
-  --c-text: #E8ECF5; --c-text-muted: #A3AEC7; --c-focus: #7BA4FF;
-  --c-success: #3FA868; --c-success-bg: #12301F; --c-success-text: #A7E3BC;
-  --c-warning: #D98324; --c-warning-bg: #3A2A12; --c-warning-text: #FCD9A0;
-  --c-hint: #818CF8;    --c-hint-bg: #24274F;    --c-hint-text: #C9CCFF;
-  --c-danger: #E06666;  --c-danger-bg: #3A1616;  --c-danger-text: #F7B4B4;
+/* Restrict screen palettes to screens so documents always print on light paper. */
+@media screen {
+  :root[data-theme="dark"], .theme-preview[data-palette="dark"] {
+    color-scheme: dark;
+    --c-header: #0B1426; --c-header-selected: #223D6D;
+    --c-primary: #7BA4FF; --c-primary-hover: #9BBBFF; --c-on-primary: #0B1A3A;
+    --c-page: #0F1626; --c-surface: #172036; --c-surface-muted: #1D2842;
+    --c-border: #35425D; --c-border-strong: #7889AD;
+    --c-text: #E8ECF5; --c-text-muted: #A3AEC7; --c-focus: #9BBBFF;
+    --c-success: #5CC989; --c-success-bg: #12301F; --c-success-text: #A7E3BC;
+    --c-warning: #F0AE56; --c-warning-bg: #3A2A12; --c-warning-text: #FCD9A0;
+    --c-hint: #A0ADFF; --c-hint-bg: #24274F; --c-hint-text: #D2D5FF;
+    --c-danger: #FF8989; --c-danger-bg: #3A1616; --c-danger-text: #F7B4B4;
+    --c-prog-igcse: #56C8B9; --c-prog-additional: #B9A1FF; --c-prog-alevel: #7BA4FF;
+    --c-prog-further: #F38FB6; --c-prog-school: #ACC0E0; --c-prog-olympiad: #FFAF78;
+    --c-overlay: #0209179C; --c-shadow: #00000055;
+  }
+
+  :root[data-theme="paper"], .theme-preview[data-palette="paper"] {
+    color-scheme: light;
+    --c-header: #103F38; --c-header-selected: #235D52;
+    --c-header-link: #E2F2E9; --c-header-border: #98BEB0;
+    --c-primary: #116457; --c-primary-hover: #084B42; --c-on-primary: #FFFFFF;
+    --c-page: #FAF7EF; --c-surface: #FFFDF7; --c-surface-muted: #F1EEE3;
+    --c-border: #DAD7C9; --c-border-strong: #777E72;
+    --c-text: #282E2A; --c-text-muted: #585F55; --c-focus: #086555;
+    --c-success: #24663B; --c-success-bg: #E5F1DF; --c-success-text: #184925;
+    --c-warning: #94500E; --c-warning-bg: #F9ECD0; --c-warning-text: #693607;
+    --c-hint: #435A85; --c-hint-bg: #E9EFF6; --c-hint-text: #293D61;
+    --c-danger: #A13127; --c-danger-bg: #FBE9E1; --c-danger-text: #782118;
+    --c-prog-igcse: #167268; --c-prog-additional: #69528A; --c-prog-alevel: #395D8C;
+    --c-prog-further: #973E63; --c-prog-school: #4F6158; --c-prog-olympiad: #944412;
+    --c-overlay: #192A245C; --c-shadow: #332F201C;
+    --c-board: #102A27; --c-board-toolbar: #153B34; --c-board-text: #F7F4E9;
+    --c-board-muted: #BCCFC4; --c-board-border: #7D9E93;
+  }
+
+  :root[data-theme="graphite"], .theme-preview[data-palette="graphite"] {
+    color-scheme: dark;
+    --c-header: #101519; --c-header-selected: #24423F;
+    --c-header-link: #E2F5F1; --c-header-border: #7BABA3;
+    --c-primary: #68D6C3; --c-primary-hover: #91E6D8; --c-on-primary: #092A26;
+    --c-page: #161B20; --c-surface: #20272D; --c-surface-muted: #2A333B;
+    --c-border: #414D55; --c-border-strong: #82929D;
+    --c-text: #F3F5F7; --c-text-muted: #B5C0C9; --c-focus: #83EAD6;
+    --c-success: #79DB98; --c-success-bg: #16392D; --c-success-text: #AFF2BD;
+    --c-warning: #F2B569; --c-warning-bg: #42311D; --c-warning-text: #FFDBAC;
+    --c-hint: #9CBEFF; --c-hint-bg: #24354D; --c-hint-text: #D3E4FF;
+    --c-danger: #FF9292; --c-danger-bg: #432427; --c-danger-text: #FFBEBA;
+    --c-prog-igcse: #68D6C3; --c-prog-additional: #C8ADFF; --c-prog-alevel: #8BBFFA;
+    --c-prog-further: #F79FBC; --c-prog-school: #B5C0C9; --c-prog-olympiad: #FFBC86;
+    --c-overlay: #030708A3; --c-shadow: #00000061;
+    --c-board: #11161B; --c-board-toolbar: #20272D; --c-board-text: #F3F5F7;
+    --c-board-muted: #B5C0C9; --c-board-border: #82929D;
+  }
 }
 
-
-/* System preference is used only when no explicit light theme is selected. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-  color-scheme: dark;
-  --c-header: #0B1426;
-  --c-primary: #7BA4FF; --c-primary-hover: #9BBBFF; --c-on-primary: #0B1A3A;
-  --c-page: #0F1626; --c-surface: #172036; --c-surface-muted: #1D2842;
-  --c-border: #2A3552; --c-border-strong: #647292;
-  --c-text: #E8ECF5; --c-text-muted: #A3AEC7; --c-focus: #7BA4FF;
-  --c-success: #3FA868; --c-success-bg: #12301F; --c-success-text: #A7E3BC;
-  --c-warning: #D98324; --c-warning-bg: #3A2A12; --c-warning-text: #FCD9A0;
-  --c-hint: #818CF8;    --c-hint-bg: #24274F;    --c-hint-text: #C9CCFF;
-  --c-danger: #E06666;  --c-danger-bg: #3A1616;  --c-danger-text: #F7B4B4;
-
+@media screen and (prefers-color-scheme: dark) {
+  /* Same Night palette as the explicit option. No script is needed for System. */
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --c-header: #0B1426; --c-header-selected: #223D6D;
+    --c-primary: #7BA4FF; --c-primary-hover: #9BBBFF; --c-on-primary: #0B1A3A;
+    --c-page: #0F1626; --c-surface: #172036; --c-surface-muted: #1D2842;
+    --c-border: #35425D; --c-border-strong: #7889AD;
+    --c-text: #E8ECF5; --c-text-muted: #A3AEC7; --c-focus: #9BBBFF;
+    --c-success: #5CC989; --c-success-bg: #12301F; --c-success-text: #A7E3BC;
+    --c-warning: #F0AE56; --c-warning-bg: #3A2A12; --c-warning-text: #FCD9A0;
+    --c-hint: #A0ADFF; --c-hint-bg: #24274F; --c-hint-text: #D2D5FF;
+    --c-danger: #FF8989; --c-danger-bg: #3A1616; --c-danger-text: #F7B4B4;
+    --c-prog-igcse: #56C8B9; --c-prog-additional: #B9A1FF; --c-prog-alevel: #7BA4FF;
+    --c-prog-further: #F38FB6; --c-prog-school: #ACC0E0; --c-prog-olympiad: #FFAF78;
+    --c-overlay: #0209179C; --c-shadow: #00000055;
   }
+}
+
+@media print {
+  :root { color-scheme: only light; --c-page: #FFFFFF; --c-shadow: transparent; }
 }

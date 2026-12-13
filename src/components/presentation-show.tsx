@@ -7,7 +7,19 @@ import styles from "./presentation-screen.module.css";
 export function sessionHeaders(session: string) {
   return { "X-Presentation-Session": session };
 }
-function themeKey(session: string) { return "arena.show.theme." + session; }
+// Keep the projector palette independent from both the site and lesson progress.
+const showThemeKey = "maths4u_presentation_theme";
+const showThemes = ["sea", "night", "chalk", "paper"];
+function showTheme(session: string) {
+  try {
+    const saved = localStorage.getItem(showThemeKey);
+    if (saved && showThemes.includes(saved)) return saved;
+  } catch { /* Storage may be disabled on a shared device. */ }
+  try {
+    const previous = sessionStorage.getItem("arena.show.theme." + session);
+    if (previous && showThemes.includes(previous)) return previous;
+  } catch { /* Use the original deck palette. */ }
+}
 
 type Props = {
   library: PresentationLibrary;
@@ -55,16 +67,18 @@ export function PresentationShow({ library, show, open, close, save, denied }: P
         ready = true;
         setLoaded(true);
         window.clearTimeout(loading);
-        let theme;
-        try { theme = sessionStorage.getItem(themeKey(library.session)); } catch { /* Optional */ }
+        const theme = showTheme(library.session);
         // The frame is opaque. Never send a session identifier to it.
         player.contentWindow.postMessage({ theme, slide, question }, "*");
         return;
       }
       if (!ready) return;
       if (type === "position" && Number.isInteger(value) && value > 0 && value < 1000) actionsNow.save({ item, mode, slide: value });
-      if (type === "theme" && ["sea", "night", "chalk", "paper"].includes(value)) {
-        try { sessionStorage.setItem(themeKey(library.session), value); } catch { /* Optional */ }
+      if (type === "theme" && showThemes.includes(value)) {
+        try { localStorage.setItem(showThemeKey, value); }
+        catch {
+          try { sessionStorage.setItem("arena.show.theme." + library.session, value); } catch { /* Optional */ }
+        }
       }
       if (type === "home") actionsNow.close();
       if (type === "external") notify("External links are disabled during a private presentation.");

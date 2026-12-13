@@ -74,9 +74,11 @@ export function SiteHeader({ actor, path, hidden, publicPage, languagePair, acco
               <ViewButton role="TEACHER" next="/">View as teacher</ViewButton>
             </div>
           </>}
-          <details className="account-settings">
+          <details className="account-settings" onToggle={e => {
+            if (e.currentTarget.open) e.currentTarget.scrollIntoView({ block: "nearest" });
+          }}>
             <summary>{t("Настройки", "Settings")}</summary>
-            {!isStageSeven(path) && <fieldset disabled={!!lens}><legend>{t("Язык аккаунта", "Account language")}</legend>{(["en", "ru"] as const).map(value =>
+            {!isStageSeven(path) && <fieldset className="account-language" disabled={!!lens}><legend>{t("Язык аккаунта", "Account language")}</legend>{(["en", "ru"] as const).map(value =>
               <label key={value}><Input type="radio" name="account-language" value={value} checked={accountLanguage === value} onChange={() => changeLanguage(value)} />{value === "en" ? "English" : "Русский"}</label>)}</fieldset>}
             <fieldset className="view-form-fields" disabled={!!lens}><ThemePicker /></fieldset>
             <Link href="/access">{t("Мой доступ", "My access")}</Link>

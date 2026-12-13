@@ -24,7 +24,7 @@ test("foundation: local production mobile performance samples",async({browser})=
         await page.getByRole("button",{name:"RU",exact:true}).click();await page.getByRole("button",{name:"EN",exact:true}).click();
       } else {
         await page.locator('.mobile-nav-toggle').click();await page.locator('.mobile-nav-toggle').click();
-        await page.locator('.discovery-account summary').click();await page.getByRole('radio',{name:'Dark',exact:true}).check();await page.getByRole('radio',{name:'Light',exact:true}).check();
+        await page.locator('.discovery-account summary').click();await page.getByRole('radio',{name:'Night',exact:true}).check();await page.getByRole('radio',{name:'Academic',exact:true}).check();
       }
       await page.waitForTimeout(200);
       const measurement=await page.evaluate(()=>{
