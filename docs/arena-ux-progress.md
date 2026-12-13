@@ -999,3 +999,7 @@ Completed the final 17 Further Pure 2 image schemes from 2018 and 2019 in local 
 ### 2026-12-13 · Further Mathematics archive, fourteenth review
 
 Completed the last three Further Mechanics drafts in local QA. The [fourteenth review](audit/arena-9231-ms-batch14-20261213.md) records 109 of 109 Mechanics image schemes and 474 of 474 across the 9231 queue. Restored the clipped 2017 total and checked all six marking methods against the original schemes. All 44 archive tests, nine layout checks and six student visits passed. PDF-only cards and records without schemes remain unchanged. No deployment.
+
+### 2026-12-13 · Mathematics 9709 archive, first review
+
+Completed the 29 image-based Pure Mathematics 1 schemes from June 2010 in local QA. The [first review](audit/arena-9709-ms-batch01-20261213.md) records 69 parts, 207 rows, 113 maths checks and 18 revised solutions. All 44 archive tests, 87 layout checks and 58 learner visits passed. The next available series starts at November 2010 Paper 11 Q1. The 164 older Paper 1 cards await full original schemes. PDF-only and missing-MS records are unchanged. No deployment.
