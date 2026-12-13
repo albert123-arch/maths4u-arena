@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { z } from "zod";
 import { ensure } from "./errors";
 import { libraryId, type PresentationAccess } from "./presentation-access";
-import { readPinned, renderDeck, shelf, sources } from "./presentation-decks";
-import type { PresentationLibrary } from "./presentation-model";
+import { catalogue, courses, modeParameters, readPinned, renderDeck, sources } from "./presentation-decks";
+import type { PresentationLibrary, PresentationMode } from "./presentation-model";
 import { transaction } from "./security";
 import { privateStorageRoot } from "./storage-config";
 
@@ -28,13 +28,13 @@ const changes = z.discriminatedUnion("type", [
   z.object({ type: z.literal("room"), revision, enabled: z.boolean(), expires: wallTime.nullable() }).strict(),
 ]);
 
-export function libraryData({ library, session, role }: PresentationAccess): PresentationLibrary {
+export function libraryData({ library, session, role, archive0606 }: PresentationAccess): PresentationLibrary {
   const { roomId, roomEnabled, roomExpiresAt, pinnedId, revision } = library;
-  const chapters: Record<string, Record<string, string>> = shelf.chapters;
+  const items = catalogue.filter(item => !item.archive || (item.archive === "0606" && archive0606));
   return {
-    courses: shelf.courses.map(([key, [name]]) => [key, name]),
-    items: shelf.items.map(item => ({ ...item, chapter: chapters[item.course][item.section.split(".")[0]] })),
-    pinnedId, revision, session,
+    courses: courses.map(([key, [name]]) => [key, name]),
+    items, revision, session, archive0606,
+    pinnedId: items.some(item => item.id === pinnedId) ? pinnedId : null,
     ...(role === "owner" && { room: {
       bound: !!roomId, enabled: roomEnabled && (!roomExpiresAt || roomExpiresAt > new Date()),
       expires: roomExpiresAt ? new Date(roomExpiresAt.getTime() + 5 * 3600000).toISOString().slice(0, 16) : null,
@@ -48,6 +48,9 @@ export async function updateLibrary(access: PresentationAccess, input: unknown) 
   const result = changes.safeParse(input);
   ensure(result.success, 400, "INVALID_CHANGE");
   const change = result.data;
+  if (change.type === "pin" && change.id) {
+    ensure(libraryData(access).items.some(item => item.id === change.id), 404, "NOT_FOUND");
+  }
   ensure(change.revision === library.revision, 409, "REVISION_CHANGED");
   const expires = change.type === "room" && change.enabled && change.expires
     ? new Date(change.expires + ":00+05:00") : null;
@@ -71,10 +74,14 @@ export async function updateLibrary(access: PresentationAccess, input: unknown) 
   return libraryData({ ...access, library: updated });
 }
 
-export async function presentationDocument(key: string, mode: string) {
+export async function presentationDocument(access: PresentationAccess, key: string, mode: string, archive = false) {
   const source = sources.find(s => s.id === key);
-  ensure(source && (mode === "full" || (mode === "short" && source.short)), 404, "NOT_FOUND");
+  ensure(source && Object.hasOwn(modeParameters(source), mode), 404, "NOT_FOUND");
+  // Examination content has one delivery route, inside Exam Archive.
+  ensure(archive ? source.archive === "0606" && access.archive0606 : !source.archive, 404, "NOT_FOUND");
   const origin = new URL(process.env.APP_URL || "http://localhost:3000").origin;
   const input = await readPinned(presentationRoot(), source);
-  return renderDeck(input, source, mode === "short", randomBytes(24).toString("base64"), origin);
+  return renderDeck(input, source, mode as PresentationMode, randomBytes(24).toString("base64"), origin, {
+    archive0606: access.archive0606,
+  });
 }

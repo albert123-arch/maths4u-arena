@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, Input, Select } from "./controls";
 import { PresentationShow, sessionHeaders } from "./presentation-show";
-import { lessonLabel, type PresentationLibrary, type PresentationChange,
-  type PresentationItem, type Show } from "@/lib/presentation-model";
+import { lessonLabel, modeLabel, type PresentationLibrary, type PresentationChange,
+  type PresentationItem, type PresentationMode, type Show } from "@/lib/presentation-model";
 import styles from "./presentation-screen.module.css";
 
 const lastKey = (session: string) => "arena.show.last." + session;
@@ -14,7 +14,8 @@ function readLast(library: PresentationLibrary) {
     const previous = JSON.parse(sessionStorage.getItem(lastKey(library.session)) || "null");
     const item = library.items.find(x => x.id === previous?.id && x.revision === previous.revision);
     if (item && Number.isInteger(previous.slide) && previous.slide > 0 && previous.slide < 1000) {
-      return { item, short: !!previous.short && item.hasShort, slide: Number(previous.slide) };
+      const mode: PresentationMode = previous.mode ?? (previous.short ? "short" : "full");
+      if (item.modes.includes(mode)) return { item, mode, slide: Number(previous.slide) };
     }
   } catch { /* Storage is optional. */ }
   return null;
@@ -86,6 +87,7 @@ function RoomAccess({ room, save, close }: {
 export function PresentationScreen({ session }: { session: string }) {
   const [library, setLibrary] = useState<PresentationLibrary>();
   const [selected, select] = useState("");
+  const [chapter, setChapter] = useState(0);
   const [query, search] = useState("");
   const [last, setLast] = useState<Show | null>(null);
   const [show, setShow] = useState<Show | null>(null);
@@ -94,6 +96,7 @@ export function PresentationScreen({ session }: { session: string }) {
   const [blocked, setBlocked] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const current = useRef(0);
+  const archive = useRef(false);
   const [viewerKey, setViewerKey] = useState(0);
   const denied = useCallback(() => {
     setBlocked(true);
@@ -118,7 +121,10 @@ export function PresentationScreen({ session }: { session: string }) {
           if (controller.signal.aborted || seq !== sequence) return;
           if (ping.status === 404 || ping.status === 403) return denied();
           if (!ping.ok) throw Error();
-          if ((await ping.json()).revision === current.current) {
+          const state = await ping.json();
+          if (controller.signal.aborted || seq !== sequence) return;
+          if (state.archive0606 !== archive.current) return denied();
+          if (state.revision === current.current) {
             root.current?.removeAttribute("data-covered");
             return;
           }
@@ -133,8 +139,12 @@ export function PresentationScreen({ session }: { session: string }) {
           const saved = readLast(data);
           setLast(saved);
           const pinned = data.items.find(item => item.id === data.pinnedId);
-          select(pinned?.course ?? saved?.item.course ?? data.items[0].course);
+          const initial = pinned ?? saved?.item ?? data.items[0];
+          select(initial.course);
+          setChapter(initial.chapterNumber);
         }
+        if (current.current && data.archive0606 !== archive.current) return denied();
+        archive.current = data.archive0606;
         current.current = data.revision;
         setLibrary(data);
         setIssue("");
@@ -168,24 +178,31 @@ export function PresentationScreen({ session }: { session: string }) {
   if (blocked) return <p>Access unavailable.</p>;
   if (!library) return <p role="status">{issue || "Opening your presentations…"}</p>;
   const data = library;
-  const suggested = data.items.find(x => x.id === data.pinnedId) ?? (last?.item.course === selected ? last.item : data.items.find(item => item.course === selected)!);
+  const courseItems = data.items.filter(item => item.course === selected);
+  const chapters = [...new Map(courseItems.map(item => [item.chapterNumber, item.chapter])).entries()];
+  const chapterIndex = chapters.findIndex(([number]) => number === chapter);
+  const chapterItems = courseItems.filter(item => item.chapterNumber === chapter);
+  const pinned = data.items.find(item => item.id === data.pinnedId);
+  const suggested = pinned ?? chapterItems.find(item => item.id === last?.item.id) ?? chapterItems[0];
   const course = data.courses.find(([code]) => selected === code)!;
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const results = data.items.filter(item => {
-    if (!terms.length) return item.course === selected;
+  const results = !terms.length ? chapterItems : data.items.filter(item => {
     const name = data.courses.find(([code]) => code === item.course)?.[1];
-    const text = [item.course, name, item.chapter, lessonLabel(item)].join(" ").toLowerCase();
+    const text = [item.course, name, item.chapter, item.section, lessonLabel(item), item.focus,
+      item.archive && "Exam Archive", ...item.modes.map(mode => modeLabel(item, mode))].join(" ").toLowerCase();
     return terms.every(q => text.includes(q));
   });
   function play(lesson: Show) {
     setSettings(false);
+    select(lesson.item.course);
+    setChapter(lesson.item.chapterNumber);
     setViewerKey(previous => previous + 1);
     setShow(lesson);
   }
   function remember(value: Show) {
     setLast(value);
     const { id, revision } = value.item;
-    try { sessionStorage.setItem(lastKey(session), JSON.stringify({ id, revision, short: value.short, slide: value.slide })); }
+    try { sessionStorage.setItem(lastKey(session), JSON.stringify({ id, revision, mode: value.mode, slide: value.slide })); }
     catch { /* In-memory resume still works. */ }
   }
   async function save(change: PresentationChange) {
@@ -203,12 +220,16 @@ export function PresentationScreen({ session }: { session: string }) {
       return true;
     } catch { return false; }
   }
-  function choose(code: string) { select(code); search(""); }
-  function start(item: PresentationItem, short = false) { play({ item, short, slide: 0 }); }
+  function choose(code: string) {
+    select(code);
+    setChapter(data.items.find(item => item.course === code)!.chapterNumber);
+    search("");
+  }
+  function start(item: PresentationItem, mode: PresentationMode = "full") { play({ item, mode, slide: 0 }); }
 
   return <div ref={root} className={styles.library} lang="en">
     <aside>
-      <div className={styles.eyebrow}>Private library</div>
+      <div className={styles.eyebrow}>Private library · {data.items.length} lessons</div>
       <h1>Presentations</h1>
       <Input type="search" aria-label="Search presentations" placeholder="Find a number or topic" value={query} onChange={e => search(e.target.value)}/>
       <div className={styles.caption}>Contents</div>
@@ -227,21 +248,33 @@ export function PresentationScreen({ session }: { session: string }) {
     <section className={styles.contents}>
       <div className={styles.flex}>
         <div>
-          <div className={styles.eyebrow}>{terms.length ? "All courses" : course[0]}</div>
+          <div className={styles.eyebrow}>{terms.length ? "All courses" : course[0]} · {results.length} {results.length === 1 ? "lesson" : "lessons"}</div>
           <h2>{terms.length ? "Search results" : course[1]}</h2>
         </div>
         {!terms.length && <CourseMark course={selected}/>}
       </div>
       {!terms.length && <>
+        {chapters.length > 1 && <div className={styles.chapters}>
+          <Button aria-label="Previous chapter" disabled={chapterIndex === 0} onClick={() => setChapter(chapters[chapterIndex-1][0])}>←</Button>
+          <div className={styles.chapterPicker}>
+            <span aria-hidden="true">{String(chapter).padStart(2, "0")} · {chapters[chapterIndex][1]}</span>
+            <Select aria-label="Chapter" value={chapter} onChange={e => setChapter(Number(e.target.value))}>
+              {chapters.map(([number, name]) => <option key={number} value={number}>
+                {String(number).padStart(2, "0")} · {name}
+              </option>)}
+            </Select>
+          </div>
+          <Button aria-label="Next chapter" disabled={chapterIndex === chapters.length-1} onClick={() => setChapter(chapters[chapterIndex+1][0])}>→</Button>
+        </div>}
         <div className={styles.feature}>
           <div>
-            <div className={styles.eyebrow}>{data.pinnedId ? "Pinned" : "Quick start"} · {suggested.course}</div>
+            <div className={styles.eyebrow}>{pinned ? "Pinned" : "Quick start"} · {suggested.course}</div>
             <strong>{lessonLabel(suggested)}</strong>
           </div>
           <Button variant="primary" onClick={() => start(suggested)}>Start show</Button>
         </div>
         {last && <button className={styles.resume} onClick={() => play(last)}>
-          Resume {last.item.course} · {last.item.section}{last.item.part && " · Part " + last.item.part}{last.short && " · 40 min"} · Question {last.slide} →
+          Resume {last.item.course} · {last.item.section}{last.item.part && " · Part " + last.item.part}{last.mode !== "full" && " · " + modeLabel(last.item, last.mode)} · Question {last.slide} →
         </button>}
       </>}
       {!!issue && <p role="alert">{issue}</p>}
@@ -249,15 +282,22 @@ export function PresentationScreen({ session }: { session: string }) {
       {results.map((item, i) => {
         const pinned = item.id === data.pinnedId;
         return <div key={item.id}>
-          {item.chapter !== results[i-1]?.chapter && <h3>{terms.length ? item.course + " · " : ""}{item.section.split(".")[0].padStart(2,"0")} · {item.chapter}</h3>}
+          {item.chapter !== results[i-1]?.chapter && (terms.length > 0 || chapters.length === 1) &&
+            <h3>{terms.length ? item.course + " · " : ""}{String(item.chapterNumber).padStart(2,"0")} · {item.chapter}</h3>}
           <div className={styles.row}>
             <button className={styles.start} onClick={() => start(item)} aria-label={"Start " + lessonLabel(item)}>
-              <b>{item.section}</b>
-              <span>{item.title}{item.part && <small>Part {item.part}</small>}</span>
+              <b className={/^\d/.test(item.section) ? undefined : styles.review}>{item.section}</b>
+              <span>{item.title}
+                {(item.part || item.focus || item.archive) && <small>{[item.part && "Part " + item.part, item.focus,
+                  item.archive && "Exam Archive"].filter(Boolean).join(" · ")}</small>}
+              </span>
               <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" stroke="currentColor" fill="none"/>
                 <path fill="currentColor" d="M15 12v12l9-6Z"/></svg>
             </button>
-            {item.hasShort && <Button aria-label={lessonLabel(item) + " · 40 min"} onClick={() => start(item, true)}>40 min</Button>}
+            {item.modes.length > 1 && <div className={styles.modes}>
+              {item.modes.slice(1).map(mode => <Button key={mode} aria-label={lessonLabel(item) + " · " + modeLabel(item, mode)}
+                onClick={() => start(item, mode)}>{modeLabel(item, mode)}</Button>)}
+            </div>}
             {data.room && <button className={styles.pin} aria-pressed={pinned} title={pinned ? "Unpin lesson" : "Pin lesson"}
               aria-label={(pinned ? "Unpin " : "Pin ") + lessonLabel(item)} onClick={async () => {
                 if (!await save({ type: "pin", id: pinned ? null : item.id })) setIssue("Could not save this pin. Refresh and try again.");

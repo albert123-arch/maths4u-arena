@@ -2,64 +2,64 @@ import { createHash } from "node:crypto";
 import { readFile, realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve } from "node:path";
 
-// Shared with the offline preview. Only this server module knows the paths and hashes.
-const trigonometry = "9709/Pure 1/05 Trigonometry/";
-export const sources = [
-  {
-    id: "angles-1", course: "9709 P1", section: "5.1", title: "Angles between 0° and 90°", part: 1,
-    path: trigonometry + "01 - 5.1 Angles between 0° and 90° - Part 1.html",
-    sha: "f4e57a2871427bd22cab1b3544ad5a2be6f9ce6595b2ed7b5df4082b1f56c978",
-  },
-  {
-    id: "angles-2", course: "9709 P1", section: "5.1", title: "Angles between 0° and 90°", part: 2,
-    path: trigonometry + "02 - 5.1 Angles between 0° and 90° - Part 2.html",
-    sha: "2ee106e7d73844221b50b81df61c6fd88dab7f8795aa2730ee3fedc3078f722b",
-  },
-  {
-    id: "angles-3", course: "9709 P1", section: "5.2", title: "The general definition of an angle",
-    path: trigonometry + "03 - 5.2 The general definition of an angle.html",
-    sha: "d6c813e23447115f983ceb1594230e20ab4f2a2786e993245e8b9ff846f21efb",
-  },
-  {
-    id: "integration", course: "9709 P1", section: "9.1", title: "Integration as the reverse of differentiation", part: 1,
-    path: "9709/Pure 1/09 Integration/01 - 9.1 Integration as the reverse of differentiation - Part 1.html",
-    sha: "f26ddedd4dd18acccd477cba2f7285474114576cfbaba42db54fc4181ff9d9cb", short: "fast=1",
-  },
-  {
-    id: "data", course: "9709 S1", section: "1.1", title: "Types of data",
-    path: "9709/Statistics 1/01 Representation of data/01 - 1.1 Types of data.html",
-    sha: "27e82a541e3e3eb043f7df90b7cec088b663bc9d518812b879c9f58cd1a0269c", short: "fast=1",
-  },
-  {
-    id: "logarithms", course: "0606", section: "5.1", title: "Logarithms to base 10",
-    path: "0606/Year 11/05 Logarithmic and exponential functions/01 - 5.1 Logarithms to base 10.html",
-    sha: "b7db15e416bf7e94b6f841597ee375e07bfc7696df4f92467bd38d9041b72b91", short: "route=class",
-  },
-  {
-    id: "symmetry", course: "0862", section: "8.1", title: "Mirror lines and turns",
-    path: "0862/Stage 7/08 Shapes and symmetry/01 - 8.1 Identifying the symmetry of 2D shapes - Mirror lines and turns.html",
-    sha: "71950c95404eebb6bfc5cad3b269103f180c7cd0b3d611e1ecbc6e6764fa3652",
-  },
-];
+import manifest from "./presentation-manifest.json";
+import type { PresentationMode } from "./presentation-model";
 
-export const shelf = {
-  courses: [
-    ["9709 P1", ["Pure Mathematics 1", "Paper 1", "pure"]],
-    ["9709 S1", ["Statistics 1", "Paper 5", "statistics"]],
-    ["0606", ["Additional Mathematics", "Year 11", "log"]],
-    ["0862", ["Stage 7", "Lower Secondary", "shapes"]],
-  ] as [string, [string, string, string]][],
-  chapters: {
-    "9709 P1": { 5: "Trigonometry", 9: "Integration" },
-    "9709 S1": { 1: "Representation of data" },
-    "0606": { 5: "Logarithmic and exponential functions" },
-    "0862": { 8: "Shapes and symmetry" },
+// Only metadata and SHA-256 digests are checked in. Never enumerate the
+// operator's files at request time, or accept a path or query from a client.
+export type Source = {
+  id: string; course: string; chapterNumber: number; n: number; section: string;
+  title: string; focus?: string; part?: number; short?: string; archive?: string;
+  path: string; sha: string;
+};
+export const sources: Source[] = manifest;
+const previewIds = new Set(["angles-1", "angles-2", "angles-3", "integration", "data", "logarithms", "symmetry"]);
+export const pilotSources = sources.filter(item => previewIds.has(item.id));
+
+export const courses: [string, [string, string, string]][] = [
+  ["9709 P1", ["Pure Mathematics 1", "Paper 1", "pure"]],
+  ["9709 S1", ["Statistics 1", "Paper 5", "statistics"]],
+  ["0606", ["Additional Mathematics", "Year 11", "log"]],
+  ["0862", ["Stage 7", "Lower Secondary", "shapes"]],
+];
+const chapters: Record<string, Record<number, string>> = {
+  "9709 P1": { 5: "Trigonometry", 9: "Integration" },
+  "9709 S1": {
+    1: "Representation of data", 2: "Measures of central tendency", 3: "Measures of variation",
+    4: "Probability", 5: "Permutations and combinations", 6: "Probability distributions",
+    7: "The binomial and geometric distributions", 8: "The normal distribution",
   },
-  items: sources.map(({ id, title, part, course, section, sha, short }) =>
+  "0606": { 5: "Logarithmic and exponential functions" },
+  "0862": { 8: "Shapes and symmetry" },
+};
+
+// The independent one-use preview stays limited to the seven pilot lessons.
+export const shelf = {
+  courses, chapters,
+  items: pilotSources.map(({ id, title, part, course, section, sha, short }) =>
     ({ id, title, part, course, section, revision: sha.slice(0, 16), hasShort: !!short })),
 };
 
-export type Source = typeof sources[number];
+export function modeParameters(source: Source): Partial<Record<PresentationMode, string>> {
+  const modes: Partial<Record<PresentationMode, string>> = { full: "" };
+  if (source.short) modes.short = source.short;
+  if (source.course === "9709 P1" && source.chapterNumber === 5 && source.n >= 19) modes.book = "book=1";
+  if (source.course === "9709 P1" && source.chapterNumber === 9 && source.n === 24) modes.test = "test=1";
+  if (source.course === "9709 S1" && source.n === 87) {
+    modes.test = "test=1";
+    modes["test-1"] = "test=1&part=1";
+    modes["test-2"] = "test=1&part=2";
+  }
+  return modes;
+}
+
+export const catalogue = sources.map(source => {
+  const { id, course, chapterNumber, n, section, title, part, focus, archive, sha } = source;
+  return {
+    id, course, chapterNumber, n, section, title, part, focus, archive, revision: sha.slice(0, 16),
+    chapter: chapters[course][chapterNumber], modes: Object.keys(modeParameters(source)) as PresentationMode[],
+  };
+});
 
 export async function readPinned(root: string, source: Source) {
   const directory = await realpath(resolve(root));
@@ -75,27 +75,33 @@ export async function readPinned(root: string, source: Source) {
   return bytes.toString("utf8");
 }
 
-// Each pinned original is a self-contained page with a JSON literal, KaTeX and a player.
-// Restrict its directory to the pilot. Keep the teaching data, CSS and drawing code intact.
-function narrowDirectory(json: string, source: Source) {
+// Keep the source directory for cross-chapter links, without dates, planner or
+// references to an archive-only deck for a viewer with no matching grant.
+type Scope = { preview?: boolean; archive0606?: boolean };
+function directoryConfig(json: string, source: Source, scope: Scope) {
   const config = JSON.parse(json);
-  const trig = source.path.startsWith(trigonometry);
-  config.all = config.all.slice(0, trig ? 4 : 2);
-  if (source.id === "integration") config.routes = config.routes.slice(0, 1);
-  if (source.id === "data") {
-    config.order = [1];
-    config.routes = config.routes.slice(0, 1);
-    config.chapters = config.chapters.slice(0, 2);
+  if (scope.preview) {
+    config.all = config.all.slice(0, source.id.startsWith("angles-") ? 4 : 2);
+    if (source.id === "integration") config.routes = config.routes.slice(0, 1);
+  }
+  if (source.course === "0606" && !scope.archive0606) config.all = config.all.slice(0, 12);
+  if (source.course === "9709 S1") {
+    if (scope.preview) {
+      config.order = [1];
+      config.routes = config.routes.slice(0, 1);
+      config.chapters = config.chapters.slice(0, 2);
+    }
     delete config.slots;
     delete config.planner;
+    for (const route of [...config.routes, config.fast]) {
+      if (route) { delete route.slot; delete route.late; }
+    }
   }
   return JSON.stringify(config).replaceAll("<", "\\u003c");
 }
 
-// The Statistics player embeds a year planner, even in its short route.
-// Remove its navigation and date labels without changing lesson content.
-function withoutPlanner(script: string) {
-  const player = script
+function withoutPlanner(script: string, preview: boolean) {
+  let player = script
     .replace(/^const daytag=.*$/m, "")
     .replace(",late=params.get('late')==='1'", "")
     .replace(/^const lost=.*?,displayRef=/m, "const displayRef=")
@@ -104,6 +110,8 @@ function withoutPlanner(script: string) {
     .replace("+' <small>'+daytag(classSlots[34+r.no])+'</small></a>'", "+'</a>'")
     .replace("short?daytag(slot)+' / '+cfg.focus:cfg.focus", "cfg.focus")
     .replace("daytag(slot)+' &nbsp;·&nbsp; '+cfg.span", "cfg.span")
+    .replaceAll("'Year plan'", "'Contents'");
+  if (preview) player = player
     .replace(/^const following=.*$/m, "const following=null,forwardName=()=>'Contents';")
     .replaceAll("38 lessons", "Short lessons")
     .replace("Full course  /  75 lessons  /  50 hours", "Presentations")
@@ -112,23 +120,38 @@ function withoutPlanner(script: string) {
   return player;
 }
 
-export function renderDeck(html: string, source: Source, short: boolean, nonce: string, origin: string) {
+export function renderDeck(html: string, source: Source, mode: PresentationMode, nonce: string, origin: string, scope: Scope = {}) {
   const start = /<script>const (cfg|source)=/.exec(html);
   const end = html.indexOf(";\n!function", start?.index);
-  if (!start || end < 0 || (short && !source.short)) throw Error("Unsupported deck");
-  const config = narrowDirectory(html.slice(start.index + start[0].length, end), source);
+  const params = modeParameters(source)[mode];
+  if (!start || end < 0 || typeof params !== "string" || (scope.preview && !previewIds.has(source.id)) ||
+      (source.archive && !scope.archive0606)) throw Error("Unsupported deck");
+  const config = directoryConfig(html.slice(start.index + start[0].length, end), source, scope);
   const head = html.slice(0, start.index).replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="' +
     "default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'nonce-" + nonce + "'\">");
-  // These are the only browser dependencies of the seven approved players.
-  // Replace storage and navigation, never evaluate the source on the server.
+  // Preserve the original teaching and drawing code. The parent resolves only
+  // known lesson numbers, modes and question labels within this directory.
   const script = html.slice(end)
-    .replace("new URLSearchParams(location.search)", "new URLSearchParams(" + JSON.stringify(short ? source.short : "") + ")")
+    .replace("new URLSearchParams(location.search)", "new URLSearchParams(" + JSON.stringify(params) + ")")
     .replace(/^const safeGet=.*$/m, "const safeGet=()=>null,save=(k,v)=>pilotSend(k==='theme'?'theme':'position',v);")
-    .replace(/,url=\(i,extras=''\)=>.*?,link=\(i,name/, ",url=(i,extras='')=>'#lesson-'+i+(extras.includes('fast=')?'-short':''),link=(i,name")
-    .replace(/location\.href=[^;\r\n]+/g, "pilotSend('next')");
-  if (/location\.|localStorage|<script/i.test(script) || !script.includes("#lesson-")) throw Error("Unknown player");
+    .replace(/,url=\(i,extras=''\)=>.*?,link=\(i,name/, ",url=pilotHref,link=(i,name")
+    .replace(/location\.href=([^;\r\n]+)/g, (_, destination: string) => {
+      if (scope.preview) return "pilotSend('next')";
+      if (destination.includes("source.planner")) return "pilotSend('home')";
+      return "pilotNavigate(" + destination + ")";
+    });
+  const player = source.course === "9709 S1" ? withoutPlanner(script, !!scope.preview)
+    : source.course === "0606" ? script.replaceAll("n<12?", "n<all.length-1?") : script;
+  if (/location\.|localStorage|<script/i.test(player) || !player.includes("url=pilotHref")) throw Error("Unknown player");
   const bridge = [
     "const pilotSend=(type,value)=>parent.postMessage({type,value}," + JSON.stringify(origin) + ");",
+    "const pilotNavigate=href=>href.startsWith('#lesson-')?pilotSend('lesson',href):pilotSend('home');",
+    "const pilotHref=(i,extras='')=>{",
+    " const p=new URLSearchParams(extras);",
+    " const suffix=p.has('test')?'-test'+(p.has('part')?'-'+p.get('part'):''):p.has('book')?'-book':",
+    "   p.has('fast')" + (source.course === "0606" && !scope.preview ? "||brief" : "") + "?'-short':'';",
+    " return '#lesson-'+i+suffix+(p.has('q')?'?q='+encodeURIComponent(p.get('q')):'');",
+    "};",
     "document.addEventListener('click',event=>{",
     " const a=event.target.closest('a'); if(!a)return; event.preventDefault();",
     " const href=a.getAttribute('href')||'';",
@@ -141,12 +164,13 @@ export function renderDeck(html: string, source: Source, short: boolean, nonce: 
     "window.addEventListener('error',()=>pilotSend('error'));",
     "window.addEventListener('message',e=>{",
     " if(e.source!==parent||e.origin!==" + JSON.stringify(origin) + ")return;",
-    " const {theme,slide}=e.data||{};",
+    " const {theme,slide,question}=e.data||{};",
     " if(Object.hasOwn(palettes,theme))setTheme(theme);",
-    " if(Number.isInteger(slide)&&slide>0&&slide<=len)go(slide);",
+    " if(typeof question==='string'){const j=data.findIndex(v=>v.id===question||v.code===question);if(j>=0)go(j+1);}",
+    " else if(Number.isInteger(slide)&&slide>0&&slide<=len)go(slide);",
     "});",
     "window.addEventListener('load',()=>pilotSend('ready'));",
   ].join("\n");
   return head + '<script nonce="' + nonce + '">' + bridge + "\nconst " + start[1] + "=" + config +
-    (source.id === "data" ? withoutPlanner(script) : script);
+    player;
 }

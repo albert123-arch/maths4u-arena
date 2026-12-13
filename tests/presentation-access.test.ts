@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { presentationRole, privateHeaders, type PresentationAccess } from "../src/lib/presentation-access";
-import { libraryData, updateLibrary } from "../src/lib/presentation-library";
+import { libraryData, presentationDocument, updateLibrary } from "../src/lib/presentation-library";
 import { AppError } from "../src/lib/errors";
 
 const now = Date.UTC(2026, 11, 13, 4);
@@ -32,17 +32,35 @@ test("expiration is exclusive, revocation and unlinking do not affect the owner"
 
 const access = {
   library: { ...library, roomExpiresAt: null, pinnedId: null, revision: 1 },
-  role: "owner", actor: owner, session: "current-tab",
+  role: "owner", actor: owner, session: "current-tab", archive0606: true,
 } as PresentationAccess;
 
 test("the private catalogue excludes paths, account identifiers, timetable and room settings", () => {
   const catalogue = libraryData({ ...access, role: "room" });
-  assert.equal(catalogue.items.length, 7);
-  assert.equal(catalogue.items.filter(item => item.hasShort).length, 3);
+  assert.equal(catalogue.items.length, 157);
+  assert.equal(catalogue.items.filter(item => item.modes.includes("short")).length, 64);
   assert.doesNotMatch(JSON.stringify(catalogue), /\.html|\.pdf|\.pptx|ownerId|roomId|"room"|calendar|slots|schedule|planner/i);
   assert.equal(libraryData(access).room?.enabled, true);
   assert.match(privateHeaders["Cache-Control"], /private, no-store/);
   assert.match(privateHeaders["X-Robots-Tag"], /noindex/);
+});
+
+test("the past-paper presentation requires both grants and its dedicated archive route", async () => {
+  const restricted = libraryData(access).items.filter(item => item.archive);
+  assert.deepEqual(restricted.map(item => item.id), ["logarithms-12"]);
+  const key = restricted[0].id;
+  const limited = { ...access, archive0606: false, library: { ...access.library, pinnedId: key } };
+  const view = libraryData(limited);
+  assert.equal(view.items.length, 156);
+  assert.equal(view.pinnedId, null);
+  assert.doesNotMatch(JSON.stringify(view), /logarithms-12|Past paper questions/);
+  for (const mode of ["full", "short"]) {
+    await assert.rejects(presentationDocument(access, key, mode), /NOT_FOUND/);
+    await assert.rejects(presentationDocument(limited, key, mode, true), /NOT_FOUND/);
+  }
+  await assert.rejects(presentationDocument(access, "angles-1", "full", true), /NOT_FOUND/);
+  await assert.rejects(presentationDocument(access, "angles-1", "constructor"), /NOT_FOUND/);
+  await assert.rejects(updateLibrary(limited, { type: "pin", id: key, revision: 1 }), /NOT_FOUND/);
 });
 
 test("reject room writes, arbitrary accounts, stale versions, unapproved decks and schedules before writing", async () => {

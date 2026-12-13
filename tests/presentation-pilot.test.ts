@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 import { chromium, type Frame, type Page } from "playwright";
-import { readPinned, renderDeck, sources } from "../src/lib/presentation-decks";
+import { readPinned, renderDeck, pilotSources as sources } from "../src/lib/presentation-decks";
 import { startPreview } from "../scripts/presentations/server";
 
 const root = process.env.ARENA_PRESENTATION_ROOT || "E:/my folder/arena presentations";
@@ -53,7 +53,7 @@ test("the Statistics player excludes all planner data and links in both modes", 
   const source = sources.find(s => s.id === "data")!;
   const input = await readPinned(root, source);
   for (const short of [true, false]) {
-    const page = renderDeck(input, source, short, "test", "http://localhost");
+    const page = renderDeck(input, source, short ? "short" : "full", "test", "http://localhost");
     assert.ok(!/Year plan|classSlots|daytag|scheduleQuery|"planner":|"slots":/i.test(page));
   }
 });

@@ -13,9 +13,9 @@ async function handle(request: Request, { params }: { params: Promise<{ path: st
     const [action, key, mode] = path;
     if (request.method === "GET") {
       if (path.length === 1 && action === "library") return json(libraryData(access));
-      if (path.length === 1 && action === "active") return json({ revision: access.library.revision });
+      if (path.length === 1 && action === "active") return json({ revision: access.library.revision, archive0606: access.archive0606 });
       if (path.length === 3 && action === "deck") {
-        const html = await presentationDocument(key, mode);
+        const html = await presentationDocument(access, key, mode);
         return new Response(html, { headers: {
           ...privateHeaders, "Content-Type": "text/plain; charset=utf-8",
           "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'; sandbox",

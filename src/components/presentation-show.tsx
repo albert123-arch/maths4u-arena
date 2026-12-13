@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { lessonLabel, type PresentationLibrary, type Show } from "@/lib/presentation-model";
+import { lessonLabel, linkedPresentation, modeLabel, nextPresentation, type PresentationLibrary, type Show } from "@/lib/presentation-model";
 import styles from "./presentation-screen.module.css";
 
 export function sessionHeaders(session: string) {
@@ -26,11 +26,10 @@ export function PresentationShow({ library, show, open, close, save, denied }: P
   const [message, setMessage] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
-  const { item, short, slide } = show;
-  const siblings = library.items.filter(x => x.course === item.course && x.chapter === item.chapter);
-  const next = siblings[siblings.findIndex(x => x.id === item.id) + 1];
-  const actions = useRef({ open, close, save, denied, siblings, next });
-  useEffect(() => { actions.current = { open, close, save, denied, siblings, next }; });
+  const { item, mode, slide, question } = show;
+  const next = nextPresentation(library.items, show);
+  const actions = useRef({ open, close, save, denied, items: library.items });
+  useEffect(() => { actions.current = { open, close, save, denied, items: library.items }; });
   useEffect(() => {
     if (loaded && !blank && !failed) frame.current?.focus();
   }, [loaded, blank, failed]);
@@ -59,29 +58,26 @@ export function PresentationShow({ library, show, open, close, save, denied }: P
         let theme;
         try { theme = sessionStorage.getItem(themeKey(library.session)); } catch { /* Optional */ }
         // The frame is opaque. Never send a session identifier to it.
-        player.contentWindow.postMessage({ theme, slide }, "*");
+        player.contentWindow.postMessage({ theme, slide, question }, "*");
         return;
       }
       if (!ready) return;
-      if (type === "position" && Number.isInteger(value) && value > 0 && value < 1000) actionsNow.save({ item, short, slide: value });
+      if (type === "position" && Number.isInteger(value) && value > 0 && value < 1000) actionsNow.save({ item, mode, slide: value });
       if (type === "theme" && ["sea", "night", "chalk", "paper"].includes(value)) {
         try { sessionStorage.setItem(themeKey(library.session), value); } catch { /* Optional */ }
       }
       if (type === "home") actionsNow.close();
       if (type === "external") notify("External links are disabled during a private presentation.");
-      if (type === "next") {
-        if (actionsNow.next) actionsNow.open({ item: actionsNow.next, short: false, slide: 0 });
-        else actionsNow.close();
-      }
       if (type === "lesson" && typeof value === "string") {
-        const match = /^#lesson-(\d+)(-short)?$/.exec(value);
-        const target = match && actionsNow.siblings[Number(match[1]) - 1];
-        if (match && target && (!match[2] || target.hasShort)) actionsNow.open({ item: target, short: !!match[2], slide: 0 });
+        const target = linkedPresentation(actionsNow.items, item, value);
+        if (target) actionsNow.open(target);
         else notify("This lesson is not in your library.");
       }
     }
     window.addEventListener("message", receive);
-    fetch("/api/presentations/deck/" + item.id + (short ? "/short" : "/full"), {
+    const path = item.id + "/" + mode;
+    if (item.archive) player.src = "/exam-archive/presentations/" + path;
+    else fetch("/api/presentations/deck/" + path, {
       cache: "no-store", headers: sessionHeaders(library.session), signal: controller.signal,
     }).then(async response => {
       if (response.status === 404 || response.status === 403) return actions.current.denied();
@@ -96,14 +92,14 @@ export function PresentationShow({ library, show, open, close, save, denied }: P
       window.removeEventListener("message", receive);
       modal.close();
     };
-  }, [item, short, slide, library.session]);
+  }, [item, mode, slide, question, library.session]);
 
   return <dialog aria-label="Presentation" ref={dialog} className={styles.show} onCancel={e => { e.preventDefault(); close(); }}>
     <div className={styles.tools}>
       <button onClick={close}>← Contents</button>
-      <span>{lessonLabel(item)}{short ? " · 40 min" : ""}</span>
-      {next && <button onClick={() => open({ item: next, short: false, slide: 0 })}>
-        {item.section === next.section ? "Next part" : "Next lesson"} →
+      <span>{lessonLabel(item)}{mode !== "full" && " · " + modeLabel(item, mode)}</span>
+      {next && <button onClick={() => open(next)}>
+        {item.section === next.item.section && item.part ? "Next part" : "Next lesson"} →
       </button>}
       <button aria-pressed={blank} onClick={() => setBlank(!blank)}>{blank ? "Show" : "Blank screen"}</button>
     </div>

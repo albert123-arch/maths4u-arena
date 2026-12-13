@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer, type ServerResponse } from "node:http";
-import { readPinned, renderDeck, shelf, sources } from "../../src/lib/presentation-decks";
+import { readPinned, renderDeck, shelf, pilotSources as sources } from "../../src/lib/presentation-decks";
 
 const secret = () => randomBytes(32).toString("base64url");
 const assets = new Map([
@@ -60,7 +60,7 @@ export async function startPreview(root: string, closeOnExit = false) {
       const html = await readPinned(root, source);
       if (!session) return send(403);
       // Always text/plain. Only the sandboxed srcdoc frame executes a lesson.
-      send(200, renderDeck(html, source, match[2] === "short", nonce, origin));
+      send(200, renderDeck(html, source, match[2] === "short" ? "short" : "full", nonce, origin, { preview: true }));
     } catch {
       send(409, "Source unavailable or revision changed");
     }

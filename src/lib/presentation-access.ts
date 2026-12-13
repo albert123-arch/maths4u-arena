@@ -2,6 +2,7 @@ import { db } from "./prisma";
 import { digest, type Actor } from "./security";
 import { ensure } from "./errors";
 import { resolveRequestView } from "./view-lens";
+import { hasExamArchiveAccess } from "./exam-archive-access";
 import type { ClassPresentationLibrary } from "../generated/prisma/client";
 
 export const libraryId = "classroom";
@@ -45,7 +46,8 @@ export async function requirePresentationAccess(token: string | undefined, heade
   const session = digest("presentations:" + view.sessionId + ":" + view.actor.id);
   const expected = headers.get("x-presentation-session");
   ensure(!expected || expected === session, 404, "NOT_FOUND");
-  return { role, actor: view.actor, session, library };
+  const archive0606 = await hasExamArchiveAccess(view.actor, "0606");
+  return { role, actor: view.actor, session, library, archive0606 };
 }
 
 export type PresentationAccess = Awaited<ReturnType<typeof requirePresentationAccess>>;
