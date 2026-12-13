@@ -1023,3 +1023,7 @@ Completed all 31 image schemes from the June 2012 Pure Mathematics 1 papers in l
 ### 2026-12-13 · 9709 Paper 5, March 2020
 
 Completed [Paper 52 Q1–7](audit/arena-9709-ms-p5-2020-03.md) in local QA. Verified 50 marks and 56 mathematical checks, removed two repeated extracts and restored the trees and graphs. All 21 comparison layouts and 14 learner visits passed. The image queue has 116 Paper 5 cards and 3,245 overall remaining. The next Paper 5 series is June 2020.
+
+### 2026-12-13 · 9709 Paper 4, June 2010
+
+Completed [Papers 41 and 43](audit/arena-9709-ms-p4-2010-06.md) in local QA. Verified 14 image schemes, 100 marks and 83 mathematical checks. Recovered clipped marking rules and the missing friction coefficient. All 42 comparison layouts and 28 learner visits passed. The queue has 658 Paper 4 cards and 3,231 overall remaining. The next available Paper 4 series is November 2010.
