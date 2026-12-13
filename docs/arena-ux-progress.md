@@ -1019,3 +1019,7 @@ Completed 30 November 2011 Pure Mathematics 1 image schemes in local QA. The [fo
 ### 2026-12-13 · Mathematics 9709 archive, fifth review
 
 Completed all 31 image schemes from the June 2012 Pure Mathematics 1 papers in local QA. The [fifth review](audit/arena-9709-ms-batch05-20261213.md) covers 65 parts, 206 rows, 19 revised solutions and five protected SVGs. Paper 12 Q10 distinguishes the printed interval from the separate zero case. All 141 maths checks, 44 archive tests, 93 layouts and 62 learner visits passed on final verification. Paper 13 Q5 remains PDF-only. The queue has 151 of 3,403 reviewed. November 2012 Paper 11 Q1 is next. No deployment.
+
+### 2026-12-13 · 9709 Paper 5, March 2020
+
+Completed [Paper 52 Q1–7](audit/arena-9709-ms-p5-2020-03.md) in local QA. Verified 50 marks and 56 mathematical checks, removed two repeated extracts and restored the trees and graphs. All 21 comparison layouts and 14 learner visits passed. The image queue has 116 Paper 5 cards and 3,245 overall remaining. The next Paper 5 series is June 2020.
