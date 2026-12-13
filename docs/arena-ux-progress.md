@@ -967,3 +967,7 @@ Verified 39 more schemes and worked solutions in local QA. The [fifth review](au
 ### 2026-12-13 · Further Mathematics archive, sixth review
 
 Verified 35 more image-based schemes and their worked solutions in local QA. The [sixth review](audit/arena-9231-ms-batch6-20261213.md) records 327 of 474 images complete and 147 left. Recovered clipped marks, separated four June 2017 Q11 alternatives and checked the underlying mathematics. All 44 archive tests and 105 layout checks passed. PDF-only cards and cards without schemes were unchanged. No deployment.
+
+### 2026-12-13 · Further Mathematics archive, seventh review
+
+Verified 33 more schemes and solutions in local QA. The [seventh review](audit/arena-9231-ms-batch7-20261213.md) brings the image total to 360 of 474, including all 102 Further Statistics cards. Corrected an invalid final integral formula, checked eight pairs of alternatives and restored a clipped subtotal. All 44 archive tests, 99 layout checks and 66 student browser visits passed. The remaining 114 cards are in Further Pure 2 and Further Mechanics. PDF-only cards and cards without schemes were unchanged. No deployment.
