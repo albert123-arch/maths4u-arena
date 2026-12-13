@@ -975,3 +975,7 @@ Verified 33 more schemes and solutions in local QA. The [seventh review](audit/a
 ### 2026-12-13 · Further Mathematics archive, eighth review
 
 Completed the remaining 25 Further Pure 2 image schemes from 2008 and 2009 in local QA. The [eighth review](audit/arena-9231-ms-batch8-20261213.md) records 385 of 474 image cards verified. Corrected two displayed mark totals, recovered clipped lines and completed missing working for both alternatives. All 44 tests, 75 layout checks and 50 student visits passed after one mobile adjustment. The next 86 Pure 2 cards start in June 2010. Three Mechanics cards also remain. No deployment.
+
+### 2026-12-13 · Further Mathematics archive, ninth review
+
+Completed the 19 remaining Further Pure 2 image schemes from 2010 and 2011 in local QA. The [ninth review](audit/arena-9231-ms-batch9-20261213.md) records 404 of 474 image cards verified. Restored the missing November 2011 Paper 13 alternative, repaired a derivative and missing vector entries, and corrected five maxima to 14 marks each. All 44 tests, 57 layout checks and 38 student visits passed. The remaining 67 Pure 2 cards start with June 2012 Paper 13 Q4 and Q11. Three Mechanics cards remain. No deployment.
