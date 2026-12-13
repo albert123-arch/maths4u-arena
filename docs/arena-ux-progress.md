@@ -995,3 +995,7 @@ Completed all 14 outstanding Further Pure 2 image schemes from 2016 and 2017 in 
 ### 2026-12-13 · Further Mathematics archive, thirteenth review
 
 Completed the final 17 Further Pure 2 image schemes from 2018 and 2019 in local QA. The [thirteenth review](audit/arena-9231-ms-batch13-20261213.md) records all 263 Pure 2 cards and 471 of 474 across 9231. Restored the missing Q11 OR option, corrected four reviewed maxima, two trigonometric root sets and two eigenvectors, and added five private SVGs. All 44 archive tests, 51 layout checks and 34 student visits passed. Three Mechanics drafts remain. No deployment.
+
+### 2026-12-13 · Further Mathematics archive, fourteenth review
+
+Completed the last three Further Mechanics drafts in local QA. The [fourteenth review](audit/arena-9231-ms-batch14-20261213.md) records 109 of 109 Mechanics image schemes and 474 of 474 across the 9231 queue. Restored the clipped 2017 total and checked all six marking methods against the original schemes. All 44 archive tests, nine layout checks and six student visits passed. PDF-only cards and records without schemes remain unchanged. No deployment.
