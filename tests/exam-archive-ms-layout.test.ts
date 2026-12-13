@@ -72,3 +72,35 @@ test("historical Part Marks headers keep criterion codes separate from totals", 
   assert.equal(totals.length,1);
   assert.equal(textContent(totals[0]),"[3]");
 });
+
+test("unheaded MS keep each printed subtotal next to its criterion without adding a column", () => {
+  const raw = '<table class="archive-ms-modern4"><tbody>'
+    + '<tr><td rowspan="2">3</td><td>First step</td><td>M1 A1</td><td>[2]</td></tr>'
+    + '<tr><td>Check</td><td>B1 FT</td><td>[1]</td></tr></tbody></table>';
+  const doc = parseDocument(renderArchiveMarkScheme(raw));
+  const cells = findAll(n => n.name === "td", doc.children);
+  assert.deepEqual(cells.map(c => c.attribs["data-ms-label"]),
+    ["Question", "Solution", "Marks", "Part total", "Solution", "Marks", "Part total"]);
+  assert.deepEqual(cells.map(textContent), ["3", "First step", "M1 A1", "[2]", "Check", "B1 FT", "[1]"]);
+  assert.equal(cells[0].attribs.rowspan, "2");
+  const named = parseDocument(renderArchiveMarkScheme(four.replace("Use the restriction.", "[2]")));
+  const guidance = findAll(n => n.attribs["data-ms-label"] === "Guidance", named.children);
+  assert.equal(textContent(guidance[0]), "[2]");
+});
+
+test("three-column MS distinguish subtotals, a single total and a total already labelled in the source", () => {
+  const sample = (values: string[]) => {
+    const rows = values.map((v, i) =>
+      '<tr>' + (i ? "" : '<td rowspan="' + values.length + '">4</td>') + '<td></td><td>' + v + '</td></tr>').join("");
+    const doc = parseDocument(renderArchiveMarkScheme('<table class="archive-ms-three"><tbody>' + rows + '</tbody></table>'));
+    return findAll(n => n.name === "td" && /archive-ms-(?:total|part-total)/.test(n.attribs.class), doc.children)
+      .map(c => [textContent(c), c.attribs["data-ms-label"]]);
+  };
+  assert.deepEqual(sample(["[4]", "[2]"]), [["[4]", "Part total"], ["[2]", "Part total"]]);
+  assert.deepEqual(sample(["[6]"]), [["[6]", "Total"]]);
+  assert.deepEqual(sample(["(4)", "(2)", "Total: 6"]), [["(4)", "Part total"], ["(2)", "Part total"], ["Total: 6", undefined]]);
+  const separate = '<table class="archive-ms-three"><tbody>'
+    + '<tr><td>1</td><td>First</td><td>[2]</td></tr><tr><td>2</td><td>Second</td><td>[3]</td></tr></tbody></table>';
+  const totals = findAll(n => n.attribs["data-ms-label"] === "Total", parseDocument(renderArchiveMarkScheme(separate)).children);
+  assert.deepEqual(totals.map(textContent), ["[2]", "[3]"]);
+});

@@ -943,3 +943,7 @@ Arena b238f33d live. All 33 package receipts matched after refresh. The guest fi
 ### 2026-12-13 · Further Mathematics and 9709 audit
 
 Checked all 383 lesson routes and 10,874 question mappings in isolated QA. Corrected two projectile derivations in edition 1.1.1, clarified worked steps and practice wording, scoped translation queries and fixed mobile force controls. Both courses now wait for the account context before accepting lab input. The slow sign-in test reproduces the former reset. The [audit report](arena-audit-9231-9709-20261213.md) separates local results from the anonymous live checks. No deployment.
+
+### 2026-12-13 · Further Mathematics archive
+
+Verified 63 image-based schemes and their solutions locally. Restored a matrix and a missing frequency table, clarified mobile mark labels and checked 14 new solutions without creating schemes. The [batch report](audit/arena-9231-ms-20261213.md) records 411 pending images, private review files and the test scope. PDF-only questions were excluded. No deployment.
