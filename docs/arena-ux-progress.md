@@ -1027,3 +1027,7 @@ Completed [Paper 52 Q1–7](audit/arena-9709-ms-p5-2020-03.md) in local QA. Veri
 ### 2026-12-13 · 9709 Paper 4, June 2010
 
 Completed [Papers 41 and 43](audit/arena-9709-ms-p4-2010-06.md) in local QA. Verified 14 image schemes, 100 marks and 83 mathematical checks. Recovered clipped marking rules and the missing friction coefficient. All 42 comparison layouts and 28 learner visits passed. The queue has 658 Paper 4 cards and 3,231 overall remaining. The next available Paper 4 series is November 2010.
+
+### 2026-12-13 · 9709 Paper 3, June 2010
+
+Completed [Papers 31, 32 and 33](audit/arena-9709-ms-p3-2010-06.md) in local QA. Checked 28 image schemes, 199 marks and 134 mathematical checks. Paper 31 Q10 retains its two stored parts. Two PDF-only questions remain untouched. All 84 comparison layouts and 56 learner visits passed. The queue has 796 Paper 3 cards and 3,203 overall remaining. November 2010 is the next available Paper 3 series.
