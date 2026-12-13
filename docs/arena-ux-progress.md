@@ -1011,3 +1011,7 @@ Completed all 30 November 2010 Pure Mathematics 1 image schemes in local QA. The
 ### 2026-12-13 · Mathematics 9709 archive, third review
 
 Completed 31 June 2011 Pure Mathematics 1 image schemes in local QA. The [third review](audit/arena-9709-ms-batch03-20261213.md) covers 66 parts, 188 rows, 18 revised solutions and four protected SVGs. All 116 mathematical checks, 44 archive tests, 93 layouts and 62 learner visits passed. Both browsers also verified the final 13 Q9 mark labels. Paper 12 Q9 remains PDF-only. The queue has 90 of 3,403 reviewed. Next available is November 2011 Paper 11 Q1. No deployment.
+
+### 2026-12-13 · Mathematics 9709 archive, fourth review
+
+Completed 30 November 2011 Pure Mathematics 1 image schemes in local QA. The [fourth review](audit/arena-9709-ms-batch04-20261213.md) covers 72 parts, 198 rows, 19 revised solutions and six protected SVGs. All 124 mathematical checks, 44 archive tests, 90 layouts and 60 learner visits passed. Both browsers rechecked the final 12 Q9 solution. Paper 12 Q6 remains PDF-only. The queue has 120 of 3,403 reviewed. The next available series starts at June 2012 Paper 11 Q1. No deployment.
