@@ -1043,3 +1043,9 @@ Completed [Papers 51–53](audit/arena-9709-ms-p5-2020-06.md) in local QA. Check
 ### 2026-12-13 · 9709 Paper 1, November 2012
 
 Completed [Papers 11–13](audit/arena-9709-ms-p1-2012-11.md) in local QA. All 32 image schemes, 216 marks, 157 mathematical checks and 64 learner visits passed. A further MS revision corrected the vector notation in 11 Q9. Paper 12 Q9 remains PDF-only. The queue has 833 Paper 1 cards and 3,129 overall remaining. The next available Paper 1 series is June 2013.
+
+### 2026-12-13 · 9709 Paper 3, November 2010 and local stopping point
+
+Completed [Papers 31 and 33](audit/arena-9709-ms-p3-2010-11.md) in local QA. All 18 schemes, 95 mathematical checks and 36 learner visits passed. Paper 31 Q7 retains its two scanned parts worth five marks. Twelve PDF-only questions remain untouched.
+
+Across the seven batches completed since the June 2012 Paper 1 review, the final readback confirmed 141 distinct cards, 168 MS scans, 299 marking groups and 1,000 marks. All 801 mathematical checks, 423 offline layout checks and 282 authorised learner visits passed. All 2,194 pre-existing revision IDs and hashes were preserved. Two printed third parts remain outside the scanned cards in 2010 Paper 31, June Q10 and November Q7. The remaining image queue is 833 for Paper 1, 99 for Paper 2, 778 for Paper 3, 637 for Paper 4, 95 for Paper 5, 668 for Paper 6 and one unlinked record. No further session was started.
