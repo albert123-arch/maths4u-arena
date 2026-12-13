@@ -1031,3 +1031,7 @@ Completed [Papers 41 and 43](audit/arena-9709-ms-p4-2010-06.md) in local QA. Ver
 ### 2026-12-13 · 9709 Paper 3, June 2010
 
 Completed [Papers 31, 32 and 33](audit/arena-9709-ms-p3-2010-06.md) in local QA. Checked 28 image schemes, 199 marks and 134 mathematical checks. Paper 31 Q10 retains its two stored parts. Two PDF-only questions remain untouched. All 84 comparison layouts and 56 learner visits passed. The queue has 796 Paper 3 cards and 3,203 overall remaining. November 2010 is the next available Paper 3 series.
+
+### 2026-12-13 · 9709 Paper 4, November 2010
+
+Completed [Papers 41–43](audit/arena-9709-ms-p4-2010-11.md) in local QA. Verified 21 schemes, 150 marks and 129 mathematical checks. The evidence records four printed corrections. All 63 comparison layouts and 42 learner visits passed. The queue has 637 Paper 4 cards and 3,182 overall remaining. The next available Paper 4 series is June 2011.
