@@ -963,3 +963,7 @@ Verified another 41 image-based schemes and their worked solutions in local QA. 
 ### 2026-12-13 · Further Mathematics archive, fifth review
 
 Verified 39 more schemes and worked solutions in local QA. The [fifth review](audit/arena-9231-ms-batch5-20261213.md) records 292 of 474 images complete and 182 left. Rejoined the split June 2017 and June 2021 Paper 23 questions and corrected two reviewed mark totals for November 2017 Paper 11. All 44 archive tests and 117 layout checks passed. PDF-only cards and cards without schemes were unchanged. No deployment.
+
+### 2026-12-13 · Further Mathematics archive, sixth review
+
+Verified 35 more image-based schemes and their worked solutions in local QA. The [sixth review](audit/arena-9231-ms-batch6-20261213.md) records 327 of 474 images complete and 147 left. Recovered clipped marks, separated four June 2017 Q11 alternatives and checked the underlying mathematics. All 44 archive tests and 105 layout checks passed. PDF-only cards and cards without schemes were unchanged. No deployment.
