@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve } from "node:path";
 
-// Stage 1 only. No discovery of arbitrary files, no database import, no client paths.
+// Shared with the offline preview. Only this server module knows the paths and hashes.
 const trigonometry = "9709/Pure 1/05 Trigonometry/";
 export const sources = [
   {
@@ -48,7 +48,7 @@ export const shelf = {
     ["9709 S1", ["Statistics 1", "Paper 5", "statistics"]],
     ["0606", ["Additional Mathematics", "Year 11", "log"]],
     ["0862", ["Stage 7", "Lower Secondary", "shapes"]],
-  ],
+  ] as [string, [string, string, string]][],
   chapters: {
     "9709 P1": { 5: "Trigonometry", 9: "Integration" },
     "9709 S1": { 1: "Representation of data" },
@@ -86,11 +86,30 @@ function narrowDirectory(json: string, source: Source) {
     config.order = [1];
     config.routes = config.routes.slice(0, 1);
     config.chapters = config.chapters.slice(0, 2);
-    // The first fast class uses slot 35. Keep its date, not the class calendar.
-    config.slots = Array(35).fill(null).concat([config.slots[35]]);
-    config.planner = "";
+    delete config.slots;
+    delete config.planner;
   }
   return JSON.stringify(config).replaceAll("<", "\\u003c");
+}
+
+// The Statistics player embeds a year planner, even in its short route.
+// Remove its navigation and date labels without changing lesson content.
+function withoutPlanner(script: string) {
+  const player = script
+    .replace(/^const daytag=.*$/m, "")
+    .replace(",late=params.get('late')==='1'", "")
+    .replace(/^const lost=.*?,displayRef=/m, "const displayRef=")
+    .replace(/\+scheduleQuery\),calendar=.*$/m, ");")
+    .replaceAll("calendar()+", "")
+    .replace("+' <small>'+daytag(classSlots[34+r.no])+'</small></a>'", "+'</a>'")
+    .replace("short?daytag(slot)+' / '+cfg.focus:cfg.focus", "cfg.focus")
+    .replace("daytag(slot)+' &nbsp;·&nbsp; '+cfg.span", "cfg.span")
+    .replace(/^const following=.*$/m, "const following=null,forwardName=()=>'Contents';")
+    .replaceAll("38 lessons", "Short lessons")
+    .replace("Full course  /  75 lessons  /  50 hours", "Presentations")
+    .replace(/\+link\(87,'(?:Practice paper|Paper 5)','&test=1'\)/g, "");
+  if (/daytag|classSlots|scheduleQuery|calendar\(|Year plan|source\.planner/.test(player)) throw Error("Unknown planner");
+  return player;
 }
 
 export function renderDeck(html: string, source: Source, short: boolean, nonce: string, origin: string) {
@@ -128,5 +147,6 @@ export function renderDeck(html: string, source: Source, short: boolean, nonce: 
     "});",
     "window.addEventListener('load',()=>pilotSend('ready'));",
   ].join("\n");
-  return head + '<script nonce="' + nonce + '">' + bridge + "\nconst " + start[1] + "=" + config + script;
+  return head + '<script nonce="' + nonce + '">' + bridge + "\nconst " + start[1] + "=" + config +
+    (source.id === "data" ? withoutPlanner(script) : script);
 }

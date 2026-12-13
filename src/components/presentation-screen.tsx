@@ -1,0 +1,272 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Button, Input, Select } from "./controls";
+import { PresentationShow, sessionHeaders } from "./presentation-show";
+import { lessonLabel, type PresentationLibrary, type PresentationChange,
+  type PresentationItem, type Show } from "@/lib/presentation-model";
+import styles from "./presentation-screen.module.css";
+
+const lastKey = (session: string) => "arena.show.last." + session;
+
+function readLast(library: PresentationLibrary) {
+  try {
+    const previous = JSON.parse(sessionStorage.getItem(lastKey(library.session)) || "null");
+    const item = library.items.find(x => x.id === previous?.id && x.revision === previous.revision);
+    if (item && Number.isInteger(previous.slide) && previous.slide > 0 && previous.slide < 1000) {
+      return { item, short: !!previous.short && item.hasShort, slide: Number(previous.slide) };
+    }
+  } catch { /* Storage is optional. */ }
+  return null;
+}
+function Pin({ filled }: { filled: boolean }) {
+  return <svg aria-hidden="true" width="19" height="22" viewBox="0 0 20 24" stroke="currentColor" strokeWidth="1.6"
+    fill={filled ? "currentColor" : "none"}><path d="M4 3h12v18l-6-4-6 4z" strokeLinejoin="round"/></svg>;
+}
+
+function CourseMark({ course }: { course: string }) {
+  return <svg viewBox="0 0 174 100" aria-hidden="true" className={styles.art}>
+    {course === "9709 P1" ? <>
+      <path className={styles.axis} d="M6 83h161M36 96V4"/>
+      <path className={styles.amber} d="M36 83 96 38V83Z"/>
+      <path d="M12 12A75 75 0 0 1 110 95M36 83 96 38M88 83v-8h8M56 83q0-7-4-12"/>
+      <circle cx="96" cy="38" r="3" fill="currentColor"/><text x="61" y="77">θ</text>
+    </> : course === "9709 S1" ? <>
+      <path className={styles.amber} d="M87 84V14C99 14 106 29 114 48V84Z"/>
+      <path d="M3 84C66 84 57 14 87 14S108 84 171 84"/><path className={styles.axis} d="M3 84H171M87 7V92"/>
+    </> : course === "0606" ? <>
+      <path className={styles.axis} d="M9 61H164M38 98V5"/><path d="M39 98C43 66 48 40 154 13"/><text x="88" y="62">log x</text>
+    </> : <>
+      <path className={styles.amber} d="M86 94 19 29 52 8 86 25Z"/><path d="M86 94 153 29 120 8 86 25"/>
+      <path strokeDasharray="4 4" d="M86 1V99"/>
+    </>}
+  </svg>;
+}
+
+function RoomAccess({ room, save, close }: {
+  room: NonNullable<PresentationLibrary["room"]>; close: () => void;
+  save: (change: PresentationChange) => Promise<boolean>;
+}) {
+  const modal = useRef<HTMLDialogElement>(null);
+  const [until, setUntil] = useState(room.enabled ? room.expires ?? "" : "");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const dialog = modal.current!;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+  async function apply(change: PresentationChange) {
+    setBusy(true);
+    const ok = await save(change);
+    setError(!ok);
+    setBusy(false);
+    if (ok) close();
+  }
+  return <dialog ref={modal} aria-labelledby="panel-title" className={styles.panel} onCancel={close}>
+    <div className={styles.flex}>
+      <h2 id="panel-title">Room 301 access</h2>
+      <Button variant="text" onClick={close}>Close</Button>
+    </div>
+    <p>Room 301 can open and present every lesson in this library. Only you can pin a lesson or change access.</p>
+    {!room.bound ? <p>No classroom account linked.</p> :
+        <form onSubmit={e => { e.preventDefault(); void apply({ type: "room", enabled: true, expires: until || null }); }}>
+          <label>Access ends · Tashkent time (optional)
+            <Input type="datetime-local" value={until} onChange={e => setUntil(e.target.value)}/></label>
+          <div className={styles.actions}>
+            <Button variant="primary" disabled={busy}>{room.enabled ? "Save access" : "Allow access"}</Button>
+            {room.enabled && <Button type="button" disabled={busy}
+              onClick={() => void apply({ type: "room", enabled: false, expires: null })}>Revoke access</Button>}
+          </div>
+        </form>}
+    {error && <p role="alert">Access was not updated. Check the expiry time and try again.</p>}
+  </dialog>;
+}
+
+export function PresentationScreen({ session }: { session: string }) {
+  const [library, setLibrary] = useState<PresentationLibrary>();
+  const [selected, select] = useState("");
+  const [query, search] = useState("");
+  const [last, setLast] = useState<Show | null>(null);
+  const [show, setShow] = useState<Show | null>(null);
+  const [settings, setSettings] = useState(false);
+  const [issue, setIssue] = useState("");
+  const [blocked, setBlocked] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const current = useRef(0);
+  const [viewerKey, setViewerKey] = useState(0);
+  const denied = useCallback(() => {
+    setBlocked(true);
+    setShow(null);
+    setLibrary(undefined);
+    try { sessionStorage.removeItem(lastKey(session)); } catch { /* Optional */ }
+    window.location.reload();
+  }, [session]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let sequence = 0;
+    async function load() {
+      const seq = ++sequence;
+      const read = (action: string) => fetch("/api/presentations/" + action, {
+        cache: "no-store", headers: sessionHeaders(session),
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(6000)]),
+      });
+      try {
+        if (current.current) {
+          const ping = await read("active");
+          if (controller.signal.aborted || seq !== sequence) return;
+          if (ping.status === 404 || ping.status === 403) return denied();
+          if (!ping.ok) throw Error();
+          if ((await ping.json()).revision === current.current) {
+            root.current?.removeAttribute("data-covered");
+            return;
+          }
+        }
+        const res = await read("library");
+        if (controller.signal.aborted || seq !== sequence) return;
+        if (res.status === 404 || res.status === 403) return denied();
+        if (!res.ok) throw Error();
+        const data: PresentationLibrary = await res.json();
+        if (controller.signal.aborted || seq !== sequence || data.revision < current.current) return;
+        if (!current.current) {
+          const saved = readLast(data);
+          setLast(saved);
+          const pinned = data.items.find(item => item.id === data.pinnedId);
+          select(pinned?.course ?? saved?.item.course ?? data.items[0].course);
+        }
+        current.current = data.revision;
+        setLibrary(data);
+        setIssue("");
+        root.current?.removeAttribute("data-covered");
+      } catch {
+        if (!controller.signal.aborted && seq === sequence) {
+          current.current = 0;
+          setLibrary(undefined);
+          setShow(null);
+          setSettings(false);
+          setIssue("Could not verify access. Reconnecting…");
+        }
+      }
+    }
+    const cover = () => { sequence++; root.current?.setAttribute("data-covered", ""); };
+    const resume = () => { if (!document.hidden) void load(); else cover(); };
+    void load();
+    const heartbeat = window.setInterval(() => { if (!document.hidden) void load(); }, 15000);
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("pagehide", cover);
+    window.addEventListener("pageshow", resume);
+    return () => {
+      controller.abort();
+      clearInterval(heartbeat);
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("pagehide", cover);
+      window.removeEventListener("pageshow", resume);
+    };
+  }, [session, denied]);
+
+  if (blocked) return <p>Access unavailable.</p>;
+  if (!library) return <p role="status">{issue || "Opening your presentations…"}</p>;
+  const data = library;
+  const suggested = data.items.find(x => x.id === data.pinnedId) ?? (last?.item.course === selected ? last.item : data.items.find(item => item.course === selected)!);
+  const course = data.courses.find(([code]) => selected === code)!;
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const results = data.items.filter(item => {
+    if (!terms.length) return item.course === selected;
+    const name = data.courses.find(([code]) => code === item.course)?.[1];
+    const text = [item.course, name, item.chapter, lessonLabel(item)].join(" ").toLowerCase();
+    return terms.every(q => text.includes(q));
+  });
+  function play(lesson: Show) {
+    setSettings(false);
+    setViewerKey(previous => previous + 1);
+    setShow(lesson);
+  }
+  function remember(value: Show) {
+    setLast(value);
+    const { id, revision } = value.item;
+    try { sessionStorage.setItem(lastKey(session), JSON.stringify({ id, revision, short: value.short, slide: value.slide })); }
+    catch { /* In-memory resume still works. */ }
+  }
+  async function save(change: PresentationChange) {
+    try {
+      const response = await fetch("/api/presentations/library", {
+        method: "POST", cache: "no-store", headers: { ...sessionHeaders(session), "Content-Type": "application/json" },
+        body: JSON.stringify({ ...change, revision: data.revision }),
+      });
+      if (response.status === 404 || response.status === 403) denied();
+      if (!response.ok) return false;
+      const updated: PresentationLibrary = await response.json();
+      current.current = updated.revision;
+      setLibrary(updated);
+      setIssue("");
+      return true;
+    } catch { return false; }
+  }
+  function choose(code: string) { select(code); search(""); }
+  function start(item: PresentationItem, short = false) { play({ item, short, slide: 0 }); }
+
+  return <div ref={root} className={styles.library} lang="en">
+    <aside>
+      <div className={styles.eyebrow}>Private library</div>
+      <h1>Presentations</h1>
+      <Input type="search" aria-label="Search presentations" placeholder="Find a number or topic" value={query} onChange={e => search(e.target.value)}/>
+      <div className={styles.caption}>Contents</div>
+      <nav aria-label="Presentation courses">
+        {data.courses.map(([code,name]) => <button key={code} aria-current={!terms.length && selected === code} onClick={() => choose(code)}>
+          <span>{code.slice(0,4)}</span>{name}
+        </button>)}
+      </nav>
+      <Select aria-label="Course" value={selected} onChange={e => choose(e.target.value)}>
+        {data.courses.map(([code,name]) => <option key={code} value={code}>{code} · {name}</option>)}
+      </Select>
+      {data.room && <div className={styles.manage}>
+        <button onClick={() => setSettings(true)}>Room 301 <span>{data.room.enabled ? "Access on" : "Access off"}</span></button>
+      </div>}
+    </aside>
+    <section className={styles.contents}>
+      <div className={styles.flex}>
+        <div>
+          <div className={styles.eyebrow}>{terms.length ? "All courses" : course[0]}</div>
+          <h2>{terms.length ? "Search results" : course[1]}</h2>
+        </div>
+        {!terms.length && <CourseMark course={selected}/>}
+      </div>
+      {!terms.length && <>
+        <div className={styles.feature}>
+          <div>
+            <div className={styles.eyebrow}>{data.pinnedId ? "Pinned" : "Quick start"} · {suggested.course}</div>
+            <strong>{lessonLabel(suggested)}</strong>
+          </div>
+          <Button variant="primary" onClick={() => start(suggested)}>Start show</Button>
+        </div>
+        {last && <button className={styles.resume} onClick={() => play(last)}>
+          Resume {last.item.course} · {last.item.section}{last.item.part && " · Part " + last.item.part}{last.short && " · 40 min"} · Question {last.slide} →
+        </button>}
+      </>}
+      {!!issue && <p role="alert">{issue}</p>}
+      {!results.length && <p role="status">No matching presentations. Try a course code or a topic number.</p>}
+      {results.map((item, i) => {
+        const pinned = item.id === data.pinnedId;
+        return <div key={item.id}>
+          {item.chapter !== results[i-1]?.chapter && <h3>{terms.length ? item.course + " · " : ""}{item.section.split(".")[0].padStart(2,"0")} · {item.chapter}</h3>}
+          <div className={styles.row}>
+            <button className={styles.start} onClick={() => start(item)} aria-label={"Start " + lessonLabel(item)}>
+              <b>{item.section}</b>
+              <span>{item.title}{item.part && <small>Part {item.part}</small>}</span>
+              <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" stroke="currentColor" fill="none"/>
+                <path fill="currentColor" d="M15 12v12l9-6Z"/></svg>
+            </button>
+            {item.hasShort && <Button aria-label={lessonLabel(item) + " · 40 min"} onClick={() => start(item, true)}>40 min</Button>}
+            {data.room && <button className={styles.pin} aria-pressed={pinned} title={pinned ? "Unpin lesson" : "Pin lesson"}
+              aria-label={(pinned ? "Unpin " : "Pin ") + lessonLabel(item)} onClick={async () => {
+                if (!await save({ type: "pin", id: pinned ? null : item.id })) setIssue("Could not save this pin. Refresh and try again.");
+              }}><Pin filled={pinned}/></button>}
+          </div>
+        </div>;
+      })}
+    </section>
+    {settings && data.room && <RoomAccess room={data.room} close={() => setSettings(false)} save={save}/>}
+    {show && <PresentationShow key={viewerKey} library={data} show={show} open={play} close={() => setShow(null)} save={remember} denied={denied}/>}
+  </div>;
+}

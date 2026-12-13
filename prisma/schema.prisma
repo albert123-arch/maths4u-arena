@@ -116,6 +116,8 @@ model User {
   progress             LearningProgress[]
   taskBasket           TaskBasket?
   presentations        LessonPresentation[]
+  presentationOwner    ClassPresentationLibrary[] @relation("PresentationOwner")
+  presentationRoom     ClassPresentationLibrary[] @relation("PresentationRoom")
   bookmarks            TaskBookmark[]
   followedCourses      CourseFollow[]
   independentChecks    IndependentCheck[]
@@ -301,6 +303,24 @@ model Lesson {
   examArchiveTopics ExamArchiveTopic[]
 
   @@index([topicId])
+}
+
+// Separate from teacher-authored Google links. Only the designated library
+// owner and its one bound classroom account can ever open the private decks.
+model ClassPresentationLibrary {
+  id            String    @id @db.VarChar(40)
+  ownerId       String
+  roomId        String?
+  roomEnabled   Boolean   @default(false)
+  roomExpiresAt DateTime?
+  pinnedId      String?   @db.VarChar(48)
+  revision      Int       @default(1)
+  updatedAt     DateTime  @updatedAt
+  owner         User      @relation("PresentationOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  room          User?     @relation("PresentationRoom", fields: [roomId], references: [id], onDelete: SetNull)
+
+  @@index([ownerId])
+  @@index([roomId])
 }
 
 // Teaching resources are never included in student/public course responses.

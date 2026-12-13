@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 import { chromium, type Frame, type Page } from "playwright";
-import { readPinned, sources } from "../scripts/presentations/decks";
+import { readPinned, renderDeck, sources } from "../src/lib/presentation-decks";
 import { startPreview } from "../scripts/presentations/server";
 
 const root = process.env.ARENA_PRESENTATION_ROOT || "E:/my folder/arena presentations";
@@ -47,6 +47,15 @@ test("read-only, pinned and English source files", local, async () => {
   assert.equal(new Set(sources.map(item => item.sha)).size, 7);
   for (const source of sources) assert.doesNotMatch(await readPinned(root, source), /[\u0400-\u04ff]{2,}/u);
   await assert.rejects(readPinned(root, { ...sources[0], sha: "changed" }), /Revision mismatch/);
+});
+
+test("the Statistics player excludes all planner data and links in both modes", local, async () => {
+  const source = sources.find(s => s.id === "data")!;
+  const input = await readPinned(root, source);
+  for (const short of [true, false]) {
+    const page = renderDeck(input, source, short, "test", "http://localhost");
+    assert.ok(!/Year plan|classSlots|daytag|scheduleQuery|"planner":|"slots":/i.test(page));
+  }
 });
 
 // Compare all prompts, first/full/hidden solutions, mathematical notation and figure geometry.

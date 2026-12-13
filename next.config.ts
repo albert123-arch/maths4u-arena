@@ -8,7 +8,8 @@ const nextConfig: NextConfig = {
       { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
       { key: "Referrer-Policy", value: "no-referrer" },
     ];
-    return ["/exam-archive/:path*", "/ru/exam-archive/:path*", "/api/exam-archive/:path*"].map(source => ({ source, headers }));
+    return ["/exam-archive/:path*", "/ru/exam-archive/:path*", "/api/exam-archive/:path*",
+      "/presentations/:path*", "/api/presentations/:path*"].map(source => ({ source, headers }));
   },
   async redirects() {
     return [{

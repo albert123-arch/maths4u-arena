@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer, type ServerResponse } from "node:http";
-import { readPinned, renderDeck, shelf, sources } from "./decks";
+import { readPinned, renderDeck, shelf, sources } from "../../src/lib/presentation-decks";
 
 const secret = () => randomBytes(32).toString("base64url");
 const assets = new Map([

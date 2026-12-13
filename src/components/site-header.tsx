@@ -15,7 +15,7 @@ import type { ViewLens } from "@/lib/request-view";
 import { SiteLanguages } from "./site-languages";
 import { isStageSeven } from "@/lib/stage-seven-navigation";
 
-export function SiteHeader({ actor, path, hidden, publicPage, languagePair, accountLanguage, changeLanguage, viewChanged }: { actor: Actor | null; path: string; hidden: boolean; publicPage: boolean; languagePair?: LanguagePair; accountLanguage: Locale; changeLanguage: (lang: Locale) => void; viewChanged: (lens: ViewLens | null) => void }) {
+export function SiteHeader({ actor, path, hidden, publicPage, languagePair, accountLanguage, changeLanguage, viewChanged, presentations }: { actor: Actor | null; path: string; hidden: boolean; publicPage: boolean; languagePair?: LanguagePair; accountLanguage: Locale; changeLanguage: (lang: Locale) => void; viewChanged: (lens: ViewLens | null) => void; presentations?: boolean }) {
   const lens = useView();
   const { lang, t: translate } = useLocale(), [open, setOpen] = useState(false);
   const [guestDestination, setGuestDestination] = useState<string | null>(null);
@@ -29,6 +29,7 @@ export function SiteHeader({ actor, path, hidden, publicPage, languagePair, acco
     ["/courses", t("Курсы", "Courses")],
     ["/library", t("Банк задач", "Question bank")],
     ["/exam-archive", t("Архив экзаменов", "Exam Archive")],
+    ...(presentations && actor && !lens ? [["/presentations", "Presentations"]] : []),
     ["/search", t("Поиск", "Search")],
   ];
   const showLanguages = publicPage || ["/login", "/register", "/recover"].includes(path);
@@ -46,7 +47,7 @@ export function SiteHeader({ actor, path, hidden, publicPage, languagePair, acco
     <nav id="site-navigation" className="nav" data-open={open} aria-label={t("Основная навигация", "Main navigation")}>
       {navigation.map(([href, label]) => <Link key={href} href={href}
         aria-current={path === href || href !== "/" && path.startsWith(href + "/") ? "page" : undefined}
-        prefetch={href === "/exam-archive" ? false : undefined} onClick={close}>{label}</Link>)}
+        prefetch={href === "/exam-archive" || href === "/presentations" ? false : undefined} onClick={close}>{label}</Link>)}
       {showLanguages && <SiteLanguages className="mobile-locale" languagePair={languagePair} onNavigate={close} />}
     </nav>
     <div className="account">{showLanguages && <SiteLanguages className="desktop-locale" languagePair={languagePair} onNavigate={close} />}<details className="discovery-account" ref={account} onToggle={e => {

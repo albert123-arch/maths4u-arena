@@ -61,16 +61,18 @@ function TaskEditorRoute({id}:{id:string}){
 }
 
 
-export function Platform({ discovery, square, squareRevision, publicData, languagePair, archive, reader }: { discovery?: DiscoveryProps; square?: SquareLesson<SquareQuestionSummary>; squareRevision?: boolean; publicData?: PublicPageData; languagePair?: LanguagePair; archive?: React.ReactNode; reader?: CourseReaderData }) {
+export function Platform({ discovery, square, squareRevision, publicData, languagePair, archive, reader, presentations }: { discovery?: DiscoveryProps; square?: SquareLesson<SquareQuestionSummary>; squareRevision?: boolean; publicData?: PublicPageData; languagePair?: LanguagePair; archive?: React.ReactNode; reader?: CourseReaderData; presentations?: React.ReactNode }) {
   const rawPath = usePathname(), path = publicPath(rawPath), parts = path.split("/").filter(Boolean), publicLearning = isPublicLearningPath(path);
   const initialLocale = useContext(LocaleContext);
   const [actor, setActor] = useState<Actor | null>(null), [ready, setReady] = useState(false), [lang, setLang] = useState<"ru" | "en">(initialLocale);
   const [error, setError] = useState<unknown>(null);
   const [accountLanguage, setAccountLanguage] = useState<"ru" | "en">("en");
   const [lens, setLens] = useState<ViewLens | null>(null);
+  const [canPresent, setCanPresent] = useState(false);
   useEffect(() => {
-    api<{ user: Actor | null; lens: ViewLens | null }>("auth/me").then(({ user, lens }) => {
+    api<{ user: Actor | null; lens: ViewLens | null; presentations: boolean }>("auth/me").then(({ user, lens, presentations }) => {
       setError(null);
+      setCanPresent(!!presentations && !lens);
       setViewNonce(lens?.nonce ?? ""); setLens(lens);
       setActor(user);
       const preferred = user?.profile?.locale ?? (!publicLearning ? storedLocale() : undefined) ?? initialLocale;
@@ -81,7 +83,7 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   const admin = actor?.roles.some(r => r.role === "ADMIN"), teacher = admin || actor?.roles.some(r => r.role === "TEACHER");
   const teacherWorkspace = teacher && (parts[0] === 'teacher' || parts[0] === 'works' || parts[0] === 'attempts');
   const adminWorkspace = !!admin && parts[0] === 'admin';
-  const workspaceLanguage = ["login","register","recover"].includes(parts[0]) || adminWorkspace || teacherWorkspace || actor && !teacher && (!publicLearning || !parts.length) ? "en" : lang;
+  const workspaceLanguage = presentations || ["login","register","recover"].includes(parts[0]) || adminWorkspace || teacherWorkspace || actor && !teacher && (!publicLearning || !parts.length) ? "en" : lang;
   const t = (ru: string, en: string) => workspaceLanguage === "ru" ? ru : en;
   // Restoring account preferences also writes html.lang; reapply the workspace
   // language after the actor arrives even when that language remains English.
@@ -93,6 +95,7 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   const markingPage = teacher && (parts[0] === 'attempts' && parts[2] === 'review' || parts[0] === 'teacher' && parts[1] === 'classes' && parts[5] === 'attempts' && !!parts[6]);
   let content;
   if (archive) content = archive;
+  else if (presentations) content = !ready ? <Loading /> : canPresent && actor && !lens && !error ? presentations : <p>Access unavailable.</p>;
   else if (!ready && !discovery && !square && !publicData && !reader) content = <Loading />;
   else if (error && !discovery && !square && !publicData && !reader) content = <ErrorNotice error={error} />;
   else if (!publicPage && !actor) content = <Auth mode="login" next={rawPath} />;
@@ -139,7 +142,7 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   else if (["student", "teacher"].includes(parts[0])) content = <Dashboard manage={parts[0] === "teacher"} />;
   else content = <div className="card"><h1>404</h1><Link href="/">{t("На главную", "Go home")}</Link></div>;
   return <LocaleContext.Provider value={workspaceLanguage}><ActorContext.Provider value={actor}><ViewContext.Provider value={lens}><PublicLocaleContext.Provider value={publicLearning ? initialLocale : null}><TaskBasketProvider key={(actor?.id ?? "guest") + (lens?.nonce ?? "")} enabled={!boardPage}>
-    <SiteHeader key={"header:" + rawPath} actor={actor} path={path} hidden={(!!boardPage || !!markingPage || adminWorkspace) && !lens} publicPage={publicLearning || !!archive} languagePair={languagePair} accountLanguage={accountLanguage} viewChanged={setLens} changeLanguage={value => { if (lens) return; setAccountLanguage(value); if (!publicLearning) setLang(value); rememberLocale(value); if (publicLearning) document.documentElement.lang = initialLocale; if (actor) void api("profile", "PATCH", { locale: value }).catch(() => {}); }} />
+    <SiteHeader key={"header:" + rawPath} actor={actor} path={path} presentations={canPresent && !error} hidden={(!!boardPage || !!markingPage || adminWorkspace) && !lens} publicPage={publicLearning || !!archive} languagePair={languagePair} accountLanguage={accountLanguage} viewChanged={setLens} changeLanguage={value => { if (lens) return; setAccountLanguage(value); if (!publicLearning) setLang(value); rememberLocale(value); if (publicLearning) document.documentElement.lang = initialLocale; if (actor) void api("profile", "PATCH", { locale: value }).catch(() => {}); }} />
     <main className={"container" + (adminWorkspace ? " admin-container" : teacherWorkspace ? " teacher-workspace" : "")} id="main-content" data-home={!parts.length} key={"page:" + path}>
       {(discovery || square) && !!error && <ErrorNotice error={error} />}
       {reader ? <CourseReader key={reader.chapterId} reader={reader} lessonToolbar={square ? !square.draft : parts[0] === "courses" && parts[2] === "topics" && !!parts[3]}>{content}</CourseReader>
@@ -150,7 +153,7 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
     <GuestCourseVisit enabled={ready && !actor && !lens && !error} level={discovery?.direction}
       slug={square?.topic.path.split("/")[2] ?? publicData?.topic?.course.slug ?? reader?.slug ?? publicData?.courses?.find(c => c.slug === parts[1] && !c.locked)?.slug}
       lessonHref={square || publicData?.topic ? rawPath : undefined} lessonTitle={square?.title ?? publicData?.topic?.title} />
-    <VisitorStatistics path={path} eligible={ready && !actor && !error && !archive} language={lang} />
+    <VisitorStatistics path={path} eligible={ready && !actor && !error && !archive && !presentations} language={lang} />
   </TaskBasketProvider></PublicLocaleContext.Provider></ViewContext.Provider></ActorContext.Provider></LocaleContext.Provider>;
 }
 function subscribeAuthLocation(changed: () => void) {
