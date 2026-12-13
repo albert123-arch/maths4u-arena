@@ -1049,3 +1049,7 @@ Completed [Papers 11–13](audit/arena-9709-ms-p1-2012-11.md) in local QA. All 3
 Completed [Papers 31 and 33](audit/arena-9709-ms-p3-2010-11.md) in local QA. All 18 schemes, 95 mathematical checks and 36 learner visits passed. Paper 31 Q7 retains its two scanned parts worth five marks. Twelve PDF-only questions remain untouched.
 
 Across the seven batches completed since the June 2012 Paper 1 review, the final readback confirmed 141 distinct cards, 168 MS scans, 299 marking groups and 1,000 marks. All 801 mathematical checks, 423 offline layout checks and 282 authorised learner visits passed. All 2,194 pre-existing revision IDs and hashes were preserved. Two printed third parts remain outside the scanned cards in 2010 Paper 31, June Q10 and November Q7. The remaining image queue is 833 for Paper 1, 99 for Paper 2, 778 for Paper 3, 637 for Paper 4, 95 for Paper 5, 668 for Paper 6 and one unlinked record. No further session was started.
+
+## 2026-12-13 · Presentation library and Arena development plan
+
+Planning only. The [integration and development plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md) covers a seven-deck pilot, owner-managed access including room 301, theme preferences and future teaching workflows. Static checks resolved 157 presentations, three index pages and all 83 Year 12 schedule entries. The room account still needs confirmation. No content imported, permissions granted, application changes or deployment.
