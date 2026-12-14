@@ -148,6 +148,9 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
   // Preserve the original teaching and drawing code. The parent resolves only
   // known lesson numbers, modes and question labels within this directory.
   const script = html.slice(end)
+    // The standalone player runs in a sandbox, outside the site's browser compatibility layer.
+    .replaceAll("Object.hasOwn(palettes,", "Object.prototype.hasOwnProperty.call(palettes,")
+    .replace(/\b(lines\(\)|route\(\)|cfg\.list|regions|vs|sum|history|t)\.at\(-1\)/g, "pilotLast($1)")
     .replace("new URLSearchParams(location.search)", "new URLSearchParams(" + JSON.stringify(params) + ")")
     .replace(/^const safeGet=.*$/m, "const safeGet=()=>null,save=(k,v)=>pilotSend(k==='theme'?'theme':'position',v);")
     .replace(/,url=\(i,extras=''\)=>.*?,link=\(i,name/, ",url=pilotHref,link=(i,name")
@@ -162,6 +165,7 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
     : script;
   if (/location\.|localStorage|<script/i.test(player) || !player.includes("url=pilotHref")) throw Error("Unknown player");
   const bridge = [
+    "const pilotLast=items=>items[items.length-1];",
     "const pilotSend=(type,value)=>parent.postMessage({type,value}," + JSON.stringify(origin) + ");",
     "const pilotNavigate=href=>href.startsWith('#lesson-')?pilotSend('lesson',href):pilotSend('home');",
     "const pilotHref=(i,extras='')=>{",
@@ -183,7 +187,7 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
     "window.addEventListener('message',e=>{",
     " if(e.source!==parent||e.origin!==" + JSON.stringify(origin) + ")return;",
     " const {theme,slide,question}=e.data||{};",
-    " if(Object.hasOwn(palettes,theme))setTheme(theme);",
+    " if(Object.prototype.hasOwnProperty.call(palettes,theme))setTheme(theme);",
     " if(typeof question==='string'){const j=data.findIndex(v=>v.id===question||v.code===question);if(j>=0)go(j+1);}",
     " else if(Number.isInteger(slide)&&slide>0&&slide<=len)go(slide);",
     "});",

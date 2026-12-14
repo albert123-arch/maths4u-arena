@@ -1096,3 +1096,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Added Chapter 6 Vectors for 9231 FP1. The 23 English lessons retain the coursebook sequence and the 40-minute selection. Only the catalogue and SHA-256 digests enter Git. The existing 157 presentations keep their identifiers and files.
 - Lessons 21 and 23 require both classroom access and an active 9231 grant. Only the dedicated Exam Archive frame serves these lessons. Without that grant the library and player omit both entries, linking lesson 20 to 22. Access to 0606 remains independent.
 - Local Edge comparisons matched 46 runs and 187 question positions. The owner at 1280 px and Room 301 at 375 px played both archive lessons in both modes and reopened the 0606 review. All 25 focused tests passed. This release needs no database migration or change to account grants.
+
+### 2026-12-14 · Room 301 browser compatibility
+
+- Reproduced the reconnect loop before the first catalogue request with the static AbortSignal helpers unavailable. Use a cancellable browser timer for access checks. Hide private lessons on failed checks and discard stale responses on return to the tab.
+- Verified the classroom account locally with those helpers disabled. Vectors lessons 1 and 21 opened, solutions worked, the player resumed after a tab switch and a failed access check hid the lesson until reconnection. The sandbox also handles older browsers without Object.hasOwn or Array.at. The 25 focused tests passed. Grants and lesson files are unchanged.

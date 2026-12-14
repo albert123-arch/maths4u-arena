@@ -115,13 +115,19 @@ export function PresentationScreen({ session }: { session: string }) {
   }, [session]);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let pending: AbortController | undefined;
     let sequence = 0;
     async function load() {
       const seq = ++sequence;
+      pending?.abort();
+      const controller = new AbortController();
+      pending = controller;
+      // Classroom browsers may have AbortController but neither static AbortSignal helper.
+      // Keep the access heartbeat short, allowing extra time for the initial catalogue.
+      const timeout = window.setTimeout(() => controller.abort(), current.current ? 6000 : 12000);
       const read = (action: string) => fetch("/api/presentations/" + action, {
         cache: "no-store", headers: sessionHeaders(session),
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(6000)]),
+        signal: controller.signal,
       });
       try {
         if (current.current) {
@@ -158,16 +164,19 @@ export function PresentationScreen({ session }: { session: string }) {
         setIssue("");
         root.current?.removeAttribute("data-covered");
       } catch {
-        if (!controller.signal.aborted && seq === sequence) {
+        if (seq === sequence) {
           current.current = 0;
           setLibrary(undefined);
           setShow(null);
           setSettings(false);
           setIssue("Could not verify access. Reconnecting…");
         }
+      } finally {
+        window.clearTimeout(timeout);
+        if (pending === controller) pending = undefined;
       }
     }
-    const cover = () => { sequence++; root.current?.setAttribute("data-covered", ""); };
+    const cover = () => { sequence++; pending?.abort(); root.current?.setAttribute("data-covered", ""); };
     const resume = () => { if (!document.hidden) void load(); else cover(); };
     void load();
     const heartbeat = window.setInterval(() => { if (!document.hidden) void load(); }, 15000);
@@ -175,7 +184,8 @@ export function PresentationScreen({ session }: { session: string }) {
     window.addEventListener("pagehide", cover);
     window.addEventListener("pageshow", resume);
     return () => {
-      controller.abort();
+      sequence++;
+      pending?.abort();
       clearInterval(heartbeat);
       document.removeEventListener("visibilitychange", resume);
       window.removeEventListener("pagehide", cover);

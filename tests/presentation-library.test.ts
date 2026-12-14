@@ -68,6 +68,7 @@ test("each registered chapter is pinned once, with English controls and no calen
     const doc = renderDeck(original, source, "full", "test", "http://localhost", { archive0606: true, archive9231: true });
     assert.ok(!/Year plan|scheduleQuery|daytag|classSlots|"slots?":|"late":|202[67]-\d\d-\d\d|[\u0400-\u04ff]{2}|<script src=/i.test(doc), source.id);
     assert.ok(doc.includes("Content-Security-Policy") && doc.includes("url=pilotHref"), source.id);
+    assert.doesNotMatch(doc, /Object\.hasOwn\(palettes,|\.at\(-1\)/, source.id);
     if (source.archive) {
       assert.throws(() => renderDeck(original, source, "full", "test", "http://localhost"), /Unsupported deck/);
       assert.throws(() => renderDeck(original, source, "full", "test", "http://localhost",
