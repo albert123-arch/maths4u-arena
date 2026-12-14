@@ -1101,3 +1101,7 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Reproduced the reconnect loop before the first catalogue request with the static AbortSignal helpers unavailable. Use a cancellable browser timer for access checks. Hide private lessons on failed checks and discard stale responses on return to the tab.
 - Verified the classroom account locally with those helpers disabled. Vectors lessons 1 and 21 opened, solutions worked, the player resumed after a tab switch and a failed access check hid the lesson until reconnection. The sandbox also handles older browsers without Object.hasOwn or Array.at. The 25 focused tests passed. Grants and lesson files are unchanged.
+
+### 2026-12-14 · Classroom display height
+
+- With dynamic viewport units disabled, the classroom dialog measured 44 px and its lesson frame 0 px. The viewport fallback restored a 1036 px frame at 1920 × 1080 and a 676 px frame at 1280 × 720. The lesson body and its overlays now have compatible heights too. Verified the first Vectors slide, solutions, the archived lesson and return to the tab locally. All 25 focused tests passed.

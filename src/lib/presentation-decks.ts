@@ -143,7 +143,10 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
   if (!start || end < 0 || typeof params !== "string" || (scope.preview && !previewIds.has(source.id)) ||
       (source.archive && !canReadArchive(source.archive, scope))) throw Error("Unsupported deck");
   const config = directoryConfig(html.slice(start.index + start[0].length, end), source, scope);
-  const head = html.slice(0, start.index).replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="' +
+  // A sandbox has its own viewport. Older boards need the fallback inside the lesson too.
+  const head = html.slice(0, start.index)
+    .replace(/\b((?:min-|max-)?height):(\d+)dvh\b/g, "$1:$2vh;$1:$2dvh")
+    .replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="' +
     "default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'nonce-" + nonce + "'\">");
   // Preserve the original teaching and drawing code. The parent resolves only
   // known lesson numbers, modes and question labels within this directory.
