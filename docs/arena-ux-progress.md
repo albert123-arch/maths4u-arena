@@ -1105,3 +1105,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 ### 2026-12-14 · Classroom display height
 
 - With dynamic viewport units disabled, the classroom dialog measured 44 px and its lesson frame 0 px. The viewport fallback restored a 1036 px frame at 1920 × 1080 and a 676 px frame at 1280 × 720. The lesson body and its overlays now have compatible heights too. Verified the first Vectors slide, solutions, the archived lesson and return to the tab locally. All 25 focused tests passed.
+
+### 2026-12-14 · Vectors notation in classroom presentations
+
+- Updated the local digests for the 23 private 9231 FP1 Vectors lessons. Lesson 10 now gives the two lines in unit-vector notation, identifies the independent parameters and asks for the coordinates of the two points. The other exit questions, worked steps, lab labels and answer prompts use the same conventions. Identifiers, paths and programme access are unchanged.
+- Compared the offline files and local Arena frames in both modes across 187 question positions. Checked opening and hiding the exit answers at 375 and 1280 pixels, plus lesson 10 at 1920 pixels. Both archive lessons still require a 9231 grant. No production changes.
