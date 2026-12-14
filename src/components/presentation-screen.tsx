@@ -8,6 +8,9 @@ import { lessonLabel, modeLabel, type PresentationLibrary, type PresentationChan
 import styles from "./presentation-screen.module.css";
 
 const lastKey = (session: string) => "arena.show.last." + session;
+type ArchiveFlags = Pick<PresentationLibrary, "archive0606" | "archive9231">;
+const sameArchive = (a: ArchiveFlags, b: ArchiveFlags | null) =>
+  a.archive0606 === b?.archive0606 && a.archive9231 === b?.archive9231;
 
 function readLast(library: PresentationLibrary) {
   try {
@@ -35,6 +38,11 @@ function CourseMark({ course }: { course: string }) {
     </> : course === "9709 S1" ? <>
       <path className={styles.amber} d="M87 84V14C99 14 106 29 114 48V84Z"/>
       <path d="M3 84C66 84 57 14 87 14S108 84 171 84"/><path className={styles.axis} d="M3 84H171M87 7V92"/>
+    </> : course === "9231 FP1" ? <>
+      <path className={styles.amber} d="M12 73 65 43 161 61 108 91Z"/>
+      <path className={styles.axis} strokeDasharray="4 4" d="M86 66 151 78M86 66 46 89"/>
+      <path d="M86 66V9m-5 8 5-8 5 8M86 66l40 7-8-6m8 6-10 3M86 66 58 82l5-9m-5 9 10 1"/>
+      <path d="M86 57l9 2v9"/><text x="96" y="19">n</text>
     </> : course === "0606" ? <>
       <path className={styles.axis} d="M9 61H164M38 98V5"/><path d="M39 98C43 66 48 40 154 13"/><text x="88" y="62">log x</text>
     </> : <>
@@ -96,7 +104,7 @@ export function PresentationScreen({ session }: { session: string }) {
   const [blocked, setBlocked] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const current = useRef(0);
-  const archive = useRef(false);
+  const archive = useRef<ArchiveFlags | null>(null);
   const [viewerKey, setViewerKey] = useState(0);
   const denied = useCallback(() => {
     setBlocked(true);
@@ -123,7 +131,7 @@ export function PresentationScreen({ session }: { session: string }) {
           if (!ping.ok) throw Error();
           const state = await ping.json();
           if (controller.signal.aborted || seq !== sequence) return;
-          if (state.archive0606 !== archive.current) return denied();
+          if (!sameArchive(state, archive.current)) return denied();
           if (state.revision === current.current) {
             root.current?.removeAttribute("data-covered");
             return;
@@ -143,8 +151,8 @@ export function PresentationScreen({ session }: { session: string }) {
           select(initial.course);
           setChapter(initial.chapterNumber);
         }
-        if (current.current && data.archive0606 !== archive.current) return denied();
-        archive.current = data.archive0606;
+        if (current.current && !sameArchive(data, archive.current)) return denied();
+        archive.current = { archive0606: data.archive0606, archive9231: data.archive9231 };
         current.current = data.revision;
         setLibrary(data);
         setIssue("");
@@ -239,7 +247,9 @@ export function PresentationScreen({ session }: { session: string }) {
         </button>)}
       </nav>
       <Select aria-label="Course" value={selected} onChange={e => choose(e.target.value)}>
-        {data.courses.map(([code,name]) => <option key={code} value={code}>{code} · {name}</option>)}
+        {data.courses.map(([code,name]) => <option key={code} value={code}>
+          {code} · {code === "9231 FP1" ? "Further Pure 1" : name}
+        </option>)}
       </Select>
       {data.room && <div className={styles.manage}>
         <button onClick={() => setSettings(true)}>Room 301 <span>{data.room.enabled ? "Access on" : "Access off"}</span></button>

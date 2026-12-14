@@ -28,6 +28,7 @@ export type Show = { item: PresentationItem; mode: PresentationMode; slide: numb
 export type PresentationLibrary = {
   items: PresentationItem[];
   archive0606: boolean;
+  archive9231: boolean;
   courses: [string, string][];
   pinnedId: string | null;
   revision: number;

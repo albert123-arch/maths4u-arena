@@ -16,7 +16,7 @@ declare function current(): { id: string; core?: boolean } | undefined;
 
 async function fingerprint(frame: Frame, brief: boolean) {
   return frame.evaluate(async brief => {
-    // Each of the five source players implements the same question controls.
+    // Each source player implements the same question controls.
     const rows: unknown[] = [];
     for (let i = 1; i < 1000; i++) {
       go(i);
@@ -65,7 +65,7 @@ async function verify() {
         const label = source.id + "/" + mode;
         try {
           path.search = query;
-          const doc = renderDeck(html, source, mode as PresentationMode, "test", origin, { archive0606: true });
+          const doc = renderDeck(html, source, mode as PresentationMode, "test", origin, { archive0606: true, archive9231: true });
           await Promise.all([
             original.goto(path.href),
             arena.evaluate(doc => new Promise<void>(resolve => {
@@ -78,7 +78,7 @@ async function verify() {
               document.body.replaceChildren(iframe);
             }), doc),
           ]);
-          const brief = query === "route=class";
+          const brief = query === "route=class" || (source.course === "9231 FP1" && query === "fast=1");
           const [fromFile, fromLibrary] = await Promise.all([fingerprint(original.mainFrame(), brief), fingerprint(arena.frames()[1], brief)]);
           assert.ok(fromFile.count > 0 && fromFile.count < 999, label);
           assert.deepEqual(fromLibrary, fromFile, label);

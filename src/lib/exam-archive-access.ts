@@ -40,10 +40,14 @@ async function examArchiveAccess(actor: Actor | null): Promise<ExamArchiveAccess
   return syllabuses.length ? { actor, admin: false, syllabuses } : null;
 }
 
+export async function activeExamArchiveSyllabuses(actor: Actor | null) {
+  if (requestView()?.lens) return [];
+  return (await examArchiveAccess(actor))?.syllabuses ?? [];
+}
+
 export async function hasExamArchiveAccess(actor: Actor | null, syllabus?: ExamArchiveSyllabus) {
-  if (requestView()?.lens) return false;
-  const access = await examArchiveAccess(actor);
-  return !!access && (!syllabus || access.syllabuses.includes(syllabus));
+  const active = await activeExamArchiveSyllabuses(actor);
+  return syllabus ? active.includes(syllabus) : active.length > 0;
 }
 
 export async function requireExamArchiveAccess(request: Request): Promise<ExamArchiveAccess> {

@@ -13,7 +13,9 @@ async function handle(request: Request, { params }: { params: Promise<{ path: st
     const [action, key, mode] = path;
     if (request.method === "GET") {
       if (path.length === 1 && action === "library") return json(libraryData(access));
-      if (path.length === 1 && action === "active") return json({ revision: access.library.revision, archive0606: access.archive0606 });
+      if (path.length === 1 && action === "active") return json({
+        revision: access.library.revision, archive0606: access.archive0606, archive9231: access.archive9231,
+      });
       if (path.length === 3 && action === "deck") {
         const html = await presentationDocument(access, key, mode);
         return new Response(html, { headers: {

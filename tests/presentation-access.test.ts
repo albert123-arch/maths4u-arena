@@ -32,13 +32,13 @@ test("expiration is exclusive, revocation and unlinking do not affect the owner"
 
 const access = {
   library: { ...library, roomExpiresAt: null, pinnedId: null, revision: 1 },
-  role: "owner", actor: owner, session: "current-tab", archive0606: true,
+  role: "owner", actor: owner, session: "current-tab", archive0606: true, archive9231: true,
 } as PresentationAccess;
 
 test("the private catalogue excludes paths, account identifiers, timetable and room settings", () => {
   const catalogue = libraryData({ ...access, role: "room" });
-  assert.equal(catalogue.items.length, 157);
-  assert.equal(catalogue.items.filter(item => item.modes.includes("short")).length, 64);
+  assert.equal(catalogue.items.length, 180);
+  assert.equal(catalogue.items.filter(item => item.modes.includes("short")).length, 87);
   assert.doesNotMatch(JSON.stringify(catalogue), /\.html|\.pdf|\.pptx|ownerId|roomId|"room"|calendar|slots|schedule|planner/i);
   assert.equal(libraryData(access).room?.enabled, true);
   assert.match(privateHeaders["Cache-Control"], /private, no-store/);
@@ -47,11 +47,11 @@ test("the private catalogue excludes paths, account identifiers, timetable and r
 
 test("the past-paper presentation requires both grants and its dedicated archive route", async () => {
   const restricted = libraryData(access).items.filter(item => item.archive);
-  assert.deepEqual(restricted.map(item => item.id), ["logarithms-12"]);
+  assert.deepEqual(restricted.map(item => item.id), ["logarithms-12", "fm9231-fp1-c06-l21", "fm9231-fp1-c06-l23"]);
   const key = restricted[0].id;
   const limited = { ...access, archive0606: false, library: { ...access.library, pinnedId: key } };
   const view = libraryData(limited);
-  assert.equal(view.items.length, 156);
+  assert.equal(view.items.length, 179);
   assert.equal(view.pinnedId, null);
   assert.doesNotMatch(JSON.stringify(view), /logarithms-12|Past paper questions/);
   for (const mode of ["full", "short"]) {
@@ -61,6 +61,24 @@ test("the past-paper presentation requires both grants and its dedicated archive
   await assert.rejects(presentationDocument(access, "angles-1", "full", true), /NOT_FOUND/);
   await assert.rejects(presentationDocument(access, "angles-1", "constructor"), /NOT_FOUND/);
   await assert.rejects(updateLibrary(limited, { type: "pin", id: key, revision: 1 }), /NOT_FOUND/);
+});
+
+test("0606 and 9231 grants never unlock one another or expose hidden pins", async () => {
+  for (const archive0606 of [true, false]) for (const archive9231 of [true, false]) {
+    const scope = { ...access, archive0606, archive9231 };
+    const items = libraryData(scope).items;
+    assert.equal(items.length, 177 + Number(archive0606) + 2 * Number(archive9231));
+    for (const [id, allowed] of [["logarithms-12", archive0606], ["fm9231-fp1-c06-l21", archive9231],
+      ["fm9231-fp1-c06-l23", archive9231]] as const) {
+      assert.equal(items.some(x => x.id === id), allowed);
+      assert.equal(libraryData({ ...scope, library: { ...scope.library, pinnedId: id } }).pinnedId, allowed ? id : null);
+      for (const mode of ["full", "short"]) {
+        await assert.rejects(presentationDocument(scope, id, mode), /NOT_FOUND/);
+        if (!allowed) await assert.rejects(presentationDocument(scope, id, mode, true), /NOT_FOUND/);
+      }
+      if (!allowed) await assert.rejects(updateLibrary(scope, { type: "pin", id, revision: 1 }), /NOT_FOUND/);
+    }
+  }
 });
 
 test("reject room writes, arbitrary accounts, stale versions, unapproved decks and schedules before writing", async () => {

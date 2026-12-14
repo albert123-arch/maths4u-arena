@@ -19,10 +19,12 @@ export const pilotSources = sources.filter(item => previewIds.has(item.id));
 export const courses: [string, [string, string, string]][] = [
   ["9709 P1", ["Pure Mathematics 1", "Paper 1", "pure"]],
   ["9709 S1", ["Statistics 1", "Paper 5", "statistics"]],
+  ["9231 FP1", ["Further Pure Mathematics 1", "Paper 1", "vectors"]],
   ["0606", ["Additional Mathematics", "Year 11", "log"]],
   ["0862", ["Stage 7", "Lower Secondary", "shapes"]],
 ];
 const chapters: Record<string, Record<number, string>> = {
+  "9231 FP1": { 6: "Vectors" },
   "9709 P1": { 5: "Trigonometry", 9: "Integration" },
   "9709 S1": {
     1: "Representation of data", 2: "Measures of central tendency", 3: "Measures of variation",
@@ -35,7 +37,8 @@ const chapters: Record<string, Record<number, string>> = {
 
 // The independent one-use preview stays limited to the seven pilot lessons.
 export const shelf = {
-  courses, chapters,
+  courses: courses.filter(([key]) => pilotSources.some(item => item.course === key)),
+  chapters: Object.fromEntries(Object.entries(chapters).filter(([key]) => pilotSources.some(item => item.course === key))),
   items: pilotSources.map(({ id, title, part, course, section, sha, short }) =>
     ({ id, title, part, course, section, revision: sha.slice(0, 16), hasShort: !!short })),
 };
@@ -77,7 +80,12 @@ export async function readPinned(root: string, source: Source) {
 
 // Keep the source directory for cross-chapter links, without dates, planner or
 // references to an archive-only deck for a viewer with no matching grant.
-type Scope = { preview?: boolean; archive0606?: boolean };
+type Scope = { preview?: boolean; archive0606?: boolean; archive9231?: boolean };
+export function canReadArchive(programme: string, scope: Scope) {
+  return !scope.preview && ((programme === "0606" && scope.archive0606 === true) ||
+    (programme === "9231" && scope.archive9231 === true));
+}
+
 function directoryConfig(json: string, source: Source, scope: Scope) {
   const config = JSON.parse(json);
   if (scope.preview) {
@@ -85,6 +93,14 @@ function directoryConfig(json: string, source: Source, scope: Scope) {
     if (source.id === "integration") config.routes = config.routes.slice(0, 1);
   }
   if (source.course === "0606" && !scope.archive0606) config.all = config.all.slice(0, 12);
+  if (source.course === "9231 FP1") {
+    // Preserve all[n] for links across gaps. Only send authorised directory entries.
+    const available = new Set(sources.filter(row => row.course === source.course &&
+      row.chapterNumber === source.chapterNumber && (!row.archive || canReadArchive(row.archive, scope)))
+      .map(row => row.n));
+    config.all = config.all.map((row: { n: number } | null, i: number) =>
+      row?.n === i && available.has(i) ? row : null);
+  }
   if (source.course === "9709 S1") {
     if (scope.preview) {
       config.order = [1];
@@ -125,7 +141,7 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
   const end = html.indexOf(";\n!function", start?.index);
   const params = modeParameters(source)[mode];
   if (!start || end < 0 || typeof params !== "string" || (scope.preview && !previewIds.has(source.id)) ||
-      (source.archive && !scope.archive0606)) throw Error("Unsupported deck");
+      (source.archive && !canReadArchive(source.archive, scope))) throw Error("Unsupported deck");
   const config = directoryConfig(html.slice(start.index + start[0].length, end), source, scope);
   const head = html.slice(0, start.index).replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="' +
     "default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'nonce-" + nonce + "'\">");
@@ -141,7 +157,9 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
       return "pilotNavigate(" + destination + ")";
     });
   const player = source.course === "9709 S1" ? withoutPlanner(script, !!scope.preview)
-    : source.course === "0606" ? script.replaceAll("n<12?", "n<all.length-1?") : script;
+    : source.course === "0606" ? script.replaceAll("n<12?", "n<all.length-1?")
+    : source.course === "9231 FP1" ? script.replace("all.slice(1).filter(a=>offline||!a.archive)", "all.slice(1).filter(Boolean)")
+    : script;
   if (/location\.|localStorage|<script/i.test(player) || !player.includes("url=pilotHref")) throw Error("Unknown player");
   const bridge = [
     "const pilotSend=(type,value)=>parent.postMessage({type,value}," + JSON.stringify(origin) + ");",

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { ensure } from "./errors";
 import { libraryId, type PresentationAccess } from "./presentation-access";
-import { catalogue, courses, modeParameters, readPinned, renderDeck, sources } from "./presentation-decks";
+import { canReadArchive, catalogue, courses, modeParameters, readPinned, renderDeck, sources } from "./presentation-decks";
 import type { PresentationLibrary, PresentationMode } from "./presentation-model";
 import { transaction } from "./security";
 import { privateStorageRoot } from "./storage-config";
@@ -28,12 +28,13 @@ const changes = z.discriminatedUnion("type", [
   z.object({ type: z.literal("room"), revision, enabled: z.boolean(), expires: wallTime.nullable() }).strict(),
 ]);
 
-export function libraryData({ library, session, role, archive0606 }: PresentationAccess): PresentationLibrary {
+export function libraryData(access: PresentationAccess): PresentationLibrary {
+  const { library, session, role, archive0606, archive9231 } = access;
   const { roomId, roomEnabled, roomExpiresAt, pinnedId, revision } = library;
-  const items = catalogue.filter(item => !item.archive || (item.archive === "0606" && archive0606));
+  const items = catalogue.filter(item => !item.archive || canReadArchive(item.archive, access));
   return {
     courses: courses.map(([key, [name]]) => [key, name]),
-    items, revision, session, archive0606,
+    items, revision, session, archive0606, archive9231,
     pinnedId: items.some(item => item.id === pinnedId) ? pinnedId : null,
     ...(role === "owner" && { room: {
       bound: !!roomId, enabled: roomEnabled && (!roomExpiresAt || roomExpiresAt > new Date()),
@@ -78,10 +79,10 @@ export async function presentationDocument(access: PresentationAccess, key: stri
   const source = sources.find(s => s.id === key);
   ensure(source && Object.hasOwn(modeParameters(source), mode), 404, "NOT_FOUND");
   // Examination content has one delivery route, inside Exam Archive.
-  ensure(archive ? source.archive === "0606" && access.archive0606 : !source.archive, 404, "NOT_FOUND");
+  ensure(archive ? source.archive && canReadArchive(source.archive, access) : !source.archive, 404, "NOT_FOUND");
   const origin = new URL(process.env.APP_URL || "http://localhost:3000").origin;
   const input = await readPinned(presentationRoot(), source);
   return renderDeck(input, source, mode as PresentationMode, randomBytes(24).toString("base64"), origin, {
-    archive0606: access.archive0606,
+    archive0606: access.archive0606, archive9231: access.archive9231,
   });
 }

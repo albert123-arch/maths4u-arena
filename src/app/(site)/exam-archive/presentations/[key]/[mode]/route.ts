@@ -1,6 +1,7 @@
 import { AppError, ensure } from "@/lib/errors";
 import { logExamArchiveAccess, requireExamArchiveAccess } from "@/lib/exam-archive-access";
 import { privateHeaders, requirePresentationAccess } from "@/lib/presentation-access";
+import { sources } from "@/lib/presentation-decks";
 import { presentationDocument } from "@/lib/presentation-library";
 import { tokenFrom } from "@/lib/security";
 
@@ -13,9 +14,10 @@ export async function GET(request: Request, context: { params: Promise<{ key: st
     ensure(request.headers.get("sec-fetch-dest") === "iframe" &&
       request.headers.get("sec-fetch-site") === "same-origin", 404, "NOT_FOUND");
     const archive = await requireExamArchiveAccess(request);
-    ensure(archive.syllabuses.includes("0606"), 404, "NOT_FOUND");
-    const access = await requirePresentationAccess(tokenFrom(request), request.headers);
     const { key, mode } = await context.params;
+    const programme = sources.find(item => item.id === key)?.archive;
+    ensure(archive.syllabuses.some(code => code === programme), 404, "NOT_FOUND");
+    const access = await requirePresentationAccess(tokenFrom(request), request.headers);
     const html = await presentationDocument(access, key, mode, true);
     await logExamArchiveAccess(archive, "PRESENTATION", key);
     return new Response(html, { headers: {
