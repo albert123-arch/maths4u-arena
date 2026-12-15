@@ -8,9 +8,9 @@ import { lessonLabel, modeLabel, type PresentationLibrary, type PresentationChan
 import styles from "./presentation-screen.module.css";
 
 const lastKey = (session: string) => "arena.show.last." + session;
-type ArchiveFlags = Pick<PresentationLibrary, "archive0606" | "archive9231">;
+type ArchiveFlags = Pick<PresentationLibrary, "archive0606" | "archive9231" | "archive9709">;
 const sameArchive = (a: ArchiveFlags, b: ArchiveFlags | null) =>
-  a.archive0606 === b?.archive0606 && a.archive9231 === b?.archive9231;
+  a.archive0606 === b?.archive0606 && a.archive9231 === b?.archive9231 && a.archive9709 === b?.archive9709;
 
 function readLast(library: PresentationLibrary) {
   try {
@@ -43,6 +43,18 @@ function CourseMark({ course }: { course: string }) {
       <path className={styles.axis} strokeDasharray="4 4" d="M86 66 151 78M86 66 46 89"/>
       <path d="M86 66V9m-5 8 5-8 5 8M86 66l40 7-8-6m8 6-10 3M86 66 58 82l5-9m-5 9 10 1"/>
       <path d="M86 57l9 2v9"/><text x="96" y="19">n</text>
+    </> : course === "9231 FP2" ? <>
+      <path className={styles.amber} d="M56 81V62Q100 79 136 30V81Z"/>
+      <path className={styles.axis} d="M7 81H168M34 96V4"/>
+      <path d="M14 12Q73 127 157 6"/><text x="87" y="45">∫</text>
+    </> : course === "9231 FM" ? <>
+      <path className={styles.axis} d="M12 84H164M22 93V7"/>
+      <path d="M22 84Q87-49 152 84" strokeDasharray="5 4"/>
+      <path d="M22 84L49 29l2 12m-2-12-11 5"/><circle className={styles.amber} cx="87" cy="17.5" r="6"/>
+    </> : course === "9231 FS" ? <>
+      <path className={styles.axis} d="M10 81H166M28 96V5"/>
+      <path className={styles.amber} d="M28 81V16C63 16 66 61 104 72V81Z"/>
+      <path d="M28 16C63 16 66 61 104 72Q129 79 162 79"/>
     </> : course === "0606" ? <>
       <path className={styles.axis} d="M9 61H164M38 98V5"/><path d="M39 98C43 66 48 40 154 13"/><text x="88" y="62">log x</text>
     </> : <>
@@ -158,7 +170,7 @@ export function PresentationScreen({ session }: { session: string }) {
           setChapter(initial.chapterNumber);
         }
         if (current.current && !sameArchive(data, archive.current)) return denied();
-        archive.current = { archive0606: data.archive0606, archive9231: data.archive9231 };
+        archive.current = { archive0606: data.archive0606, archive9231: data.archive9231, archive9709: data.archive9709 };
         current.current = data.revision;
         setLibrary(data);
         setIssue("");
@@ -258,7 +270,7 @@ export function PresentationScreen({ session }: { session: string }) {
       </nav>
       <Select aria-label="Course" value={selected} onChange={e => choose(e.target.value)}>
         {data.courses.map(([code,name]) => <option key={code} value={code}>
-          {code} · {code === "9231 FP1" ? "Further Pure 1" : name}
+          {code} · {name.replace("Further Pure Mathematics", "Further Pure")}
         </option>)}
       </Select>
       {data.room && <div className={styles.manage}>

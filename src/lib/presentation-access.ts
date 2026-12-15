@@ -48,7 +48,7 @@ export async function requirePresentationAccess(token: string | undefined, heade
   ensure(!expected || expected === session, 404, "NOT_FOUND");
   const active = await activeExamArchiveSyllabuses(view.actor);
   return { role, actor: view.actor, session, library,
-    archive0606: active.includes("0606"), archive9231: active.includes("9231") };
+    archive0606: active.includes("0606"), archive9231: active.includes("9231"), archive9709: active.includes("9709") };
 }
 
 export type PresentationAccess = Awaited<ReturnType<typeof requirePresentationAccess>>;

@@ -20,11 +20,26 @@ export const courses: [string, [string, string, string]][] = [
   ["9709 P1", ["Pure Mathematics 1", "Paper 1", "pure"]],
   ["9709 S1", ["Statistics 1", "Paper 5", "statistics"]],
   ["9231 FP1", ["Further Pure Mathematics 1", "Paper 1", "vectors"]],
+  ["9231 FP2", ["Further Pure Mathematics 2", "Paper 2", "calculus"]],
+  ["9231 FM", ["Further Mechanics", "Paper 3", "mechanics"]],
+  ["9231 FS", ["Further Statistics", "Paper 4", "probability"]],
   ["0606", ["Additional Mathematics", "Year 11", "log"]],
   ["0862", ["Stage 7", "Lower Secondary", "shapes"]],
 ];
 const chapters: Record<string, Record<number, string>> = {
-  "9231 FP1": { 6: "Vectors" },
+  "9231 FP1": {
+    1: "Roots of polynomial equations", 2: "Rational functions", 3: "Summation of series", 4: "Matrices 1",
+    5: "Polar coordinates", 6: "Vectors", 7: "Proof by induction",
+  },
+  "9231 FP2": { 19: "Hyperbolic functions", 20: "Matrices 2", 21: "Differentiation" },
+  "9231 FM": {
+    13: "Projectiles", 14: "Equilibrium of a rigid body", 15: "Circular motion", 16: "Hooke’s law",
+    17: "Linear motion under a variable force", 18: "Momentum",
+  },
+  "9231 FS": {
+    8: "Continuous random variables", 9: "Inferential statistics", 10: "Chi-squared tests",
+    11: "Non-parametric tests", 12: "Probability generating functions",
+  },
   "9709 P1": { 5: "Trigonometry", 9: "Integration" },
   "9709 S1": {
     1: "Representation of data", 2: "Measures of central tendency", 3: "Measures of variation",
@@ -66,9 +81,21 @@ export const catalogue = sources.map(source => {
 
 export async function readPinned(root: string, source: Source) {
   const directory = await realpath(resolve(root));
-  const file = await realpath(join(directory, source.path));
+  // Immutable revisions can be staged before a release without replacing a
+  // live file. Originals and earlier releases keep their book-relative paths.
+  let candidate = join(directory, source.path);
+  if (/^[a-f0-9]{64}$/.test(source.sha)) {
+    const revision = join(directory, "by-sha256", source.sha + ".html");
+    try {
+      await stat(revision);
+      candidate = revision;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
+  }
+  const file = await realpath(candidate);
   const local = relative(directory, file);
-  if (isAbsolute(local) || local.startsWith("..") || local !== relative(directory, join(directory, source.path))) {
+  if (isAbsolute(local) || local.startsWith("..") || local !== relative(directory, candidate)) {
     throw Error("Invalid source path");
   }
   const info = await stat(file);
@@ -80,10 +107,11 @@ export async function readPinned(root: string, source: Source) {
 
 // Keep the source directory for cross-chapter links, without dates, planner or
 // references to an archive-only deck for a viewer with no matching grant.
-type Scope = { preview?: boolean; archive0606?: boolean; archive9231?: boolean };
+type Scope = { preview?: boolean; archive0606?: boolean; archive9231?: boolean; archive9709?: boolean };
 export function canReadArchive(programme: string, scope: Scope) {
   return !scope.preview && ((programme === "0606" && scope.archive0606 === true) ||
-    (programme === "9231" && scope.archive9231 === true));
+    (programme === "9231" && scope.archive9231 === true) ||
+    (programme === "9709" && scope.archive9709 === true));
 }
 
 function directoryConfig(json: string, source: Source, scope: Scope) {
@@ -93,7 +121,7 @@ function directoryConfig(json: string, source: Source, scope: Scope) {
     if (source.id === "integration") config.routes = config.routes.slice(0, 1);
   }
   if (source.course === "0606" && !scope.archive0606) config.all = config.all.slice(0, 12);
-  if (source.course === "9231 FP1") {
+  if (source.course.startsWith("9231 ")) {
     // Preserve all[n] for links across gaps. Only send authorised directory entries.
     const available = new Set(sources.filter(row => row.course === source.course &&
       row.chapterNumber === source.chapterNumber && (!row.archive || canReadArchive(row.archive, scope)))
@@ -153,7 +181,7 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
   const script = html.slice(end)
     // The standalone player runs in a sandbox, outside the site's browser compatibility layer.
     .replaceAll("Object.hasOwn(palettes,", "Object.prototype.hasOwnProperty.call(palettes,")
-    .replace(/\b(lines\(\)|route\(\)|cfg\.list|regions|vs|sum|history|t)\.at\(-1\)/g, "pilotLast($1)")
+    .replace(/\b(lines\(\)|route\(\)|(?:\w+\.)*\w+)\.at\(-([12])\)/g, "pilotLast($1,$2)")
     .replace("new URLSearchParams(location.search)", "new URLSearchParams(" + JSON.stringify(params) + ")")
     .replace(/^const safeGet=.*$/m, "const safeGet=()=>null,save=(k,v)=>pilotSend(k==='theme'?'theme':'position',v);")
     .replace(/,url=\(i,extras=''\)=>.*?,link=\(i,name/, ",url=pilotHref,link=(i,name")
@@ -164,11 +192,11 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
     });
   const player = source.course === "9709 S1" ? withoutPlanner(script, !!scope.preview)
     : source.course === "0606" ? script.replaceAll("n<12?", "n<all.length-1?")
-    : source.course === "9231 FP1" ? script.replace("all.slice(1).filter(a=>offline||!a.archive)", "all.slice(1).filter(Boolean)")
+    : source.course.startsWith("9231 ") ? script.replace("all.slice(1).filter(a=>offline||!a.archive)", "all.slice(1).filter(Boolean)")
     : script;
   if (/location\.|localStorage|<script/i.test(player) || !player.includes("url=pilotHref")) throw Error("Unknown player");
   const bridge = [
-    "const pilotLast=items=>items[items.length-1];",
+    "const pilotLast=(items,offset)=>items[items.length-offset];",
     "const pilotSend=(type,value)=>parent.postMessage({type,value}," + JSON.stringify(origin) + ");",
     "const pilotNavigate=href=>href.startsWith('#lesson-')?pilotSend('lesson',href):pilotSend('home');",
     "const pilotHref=(i,extras='')=>{",
@@ -177,7 +205,20 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
     "   p.has('fast')" + (source.course === "0606" && !scope.preview ? "||brief" : "") + "?'-short':'';",
     " return '#lesson-'+i+suffix+(p.has('q')?'?q='+encodeURIComponent(p.get('q')):'');",
     "};",
+    // Browsers block native submission before the lesson's onsubmit handler in
+    // an allow-scripts-only frame. Run only the local handler, including for
+    // controls rebuilt by Clear answers, question changes or the model editor.
+    "const pilotCheck=(event,form)=>{",
+    " if(!form||!form.onsubmit||!['checkForm','fields','setValues'].includes(form.id))return;",
+    " event.preventDefault();",
+    " if(form.reportValidity())form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));",
+    "};",
+    "document.addEventListener('keydown',event=>{",
+    " if(event.key==='Enter'&&!event.isComposing&&event.target.tagName==='INPUT')pilotCheck(event,event.target.form);",
+    "});",
     "document.addEventListener('click',event=>{",
+    " const button=event.target.closest('button,input');",
+    " if(button&&button.type==='submit')pilotCheck(event,button.form);",
     " const a=event.target.closest('a'); if(!a)return; event.preventDefault();",
     " const href=a.getAttribute('href')||'';",
     " if(href.startsWith('#lesson-'))pilotSend('lesson',href);",

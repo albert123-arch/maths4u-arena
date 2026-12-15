@@ -29,6 +29,7 @@ export type PresentationLibrary = {
   items: PresentationItem[];
   archive0606: boolean;
   archive9231: boolean;
+  archive9709: boolean;
   courses: [string, string][];
   pinnedId: string | null;
   revision: number;

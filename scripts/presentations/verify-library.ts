@@ -65,7 +65,9 @@ async function verify() {
         const label = source.id + "/" + mode;
         try {
           path.search = query;
-          const doc = renderDeck(html, source, mode as PresentationMode, "test", origin, { archive0606: true, archive9231: true });
+          const doc = renderDeck(html, source, mode as PresentationMode, "test", origin, {
+            archive0606: true, archive9231: true, archive9709: true,
+          });
           await Promise.all([
             original.goto(path.href),
             arena.evaluate(doc => new Promise<void>(resolve => {
@@ -78,7 +80,7 @@ async function verify() {
               document.body.replaceChildren(iframe);
             }), doc),
           ]);
-          const brief = query === "route=class" || (source.course === "9231 FP1" && query === "fast=1");
+          const brief = query === "route=class" || (source.course.startsWith("9231 ") && query === "fast=1");
           const [fromFile, fromLibrary] = await Promise.all([fingerprint(original.mainFrame(), brief), fingerprint(arena.frames()[1], brief)]);
           assert.ok(fromFile.count > 0 && fromFile.count < 999, label);
           assert.deepEqual(fromLibrary, fromFile, label);

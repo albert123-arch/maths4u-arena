@@ -1110,3 +1110,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Updated the local digests for the 23 private 9231 FP1 Vectors lessons. Lesson 10 now gives the two lines in unit-vector notation, identifies the independent parameters and asks for the coordinates of the two points. The other exit questions, worked steps, lab labels and answer prompts use the same conventions. Identifiers, paths and programme access are unchanged.
 - Compared the offline files and local Arena frames in both modes across 187 question positions. Checked opening and hiding the exit answers at 375 and 1280 pixels, plus lesson 10 at 1920 pixels. Both archive lessons still require a 9231 grant. No production changes.
+
+### 2026-12-15 · Classroom answer checks and Further Mathematics
+
+- Reproduced the blocked Check button on Stage 7 Mirror lines and turns. Click, touch and Enter now invoke the local answer handler inside the sandbox. Native form submission remains blocked.
+- Registered the 21 verified 9231 chapters (577 lessons including 23 revised Vectors lessons). Private files can be staged by digest without replacing the previous release. Archive lessons require the matching 0606, 9709 or 9231 grant.
+- Matched 1,382 offline and classroom runs across 6,789 question positions. Local owner and Room 301 tests covered 1280 and 375 px, including feedback, worked solutions and 84 API checks.

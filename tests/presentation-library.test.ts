@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { existsSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { catalogue, sources, readPinned, renderDeck } from "../src/lib/presentation-decks";
 import { directory, linkedPresentation, nextPresentation } from "../src/lib/presentation-model";
@@ -9,12 +12,40 @@ const root = process.env.ARENA_PRESENTATION_ROOT || "E:/my folder/arena presenta
 const local = { skip: !existsSync(root) && "Requires local presentation originals" };
 const item = (id: string) => catalogue.find(x => x.id === id)!;
 
+test("staging a private revision keeps the previous release usable and rejects bad bytes", async t => {
+  const dir = await mkdtemp(join(tmpdir(), "arena-private-test-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const hash = (value: string) => createHash("sha256").update(value).digest("hex");
+  const old = { ...sources[0], path: "file.html", sha: hash("old") };
+  const updated = { ...old, sha: hash("revised") };
+  await writeFile(join(dir, old.path), "old");
+  await mkdir(join(dir, "by-sha256"));
+  const file = join(dir, "by-sha256", updated.sha + ".html");
+  await writeFile(file, "revised");
+  assert.equal(await readPinned(dir, updated), "revised");
+  assert.equal(await readPinned(dir, old), "old");
+  await writeFile(file, "unexpected");
+  await assert.rejects(readPinned(dir, updated), /Revision mismatch/);
+});
+
+test("the mixed Circular motion directory skips only the lessons outside the current grant", local, async () => {
+  const source = sources.find(x => x.id === "fm9231-fm-c15-l25")!;
+  const input = await readPinned(root, source);
+  for (const archive9709 of [true, false]) for (const archive9231 of [true, false]) {
+    const doc = renderDeck(input, source, "short", "test", "http://localhost", { archive9709, archive9231 });
+    const entries = JSON.parse(doc.split("const cfg=")[1].split(";\n!function")[0]).all;
+    assert.deepEqual(entries.slice(25).map(Boolean), [true, archive9231, true, archive9709, archive9709, archive9231]);
+  }
+});
+
 test("the catalogue keeps source numbers, chapter order and short routes distinct", () => {
-  assert.equal(new Set(sources.map(row => row.sha)).size, 180);
-  assert.equal(new Set(catalogue.map(row => row.id)).size, 180);
-  assert.equal(new Set(catalogue.map(row => row.chapter)).size, 13);
-  assert.equal(catalogue.flatMap(row => row.modes).length, 274);
-  for (const [course, count] of [["9709 P1", 45], ["9709 S1", 87], ["9231 FP1", 23], ["0606", 12], ["0862", 13]] as const) {
+  assert.equal(new Set(sources.map(row => row.sha)).size, 734);
+  assert.equal(new Set(catalogue.map(row => row.id)).size, 734);
+  assert.equal(new Set(catalogue.map(row => row.chapter)).size, 33);
+  assert.equal(catalogue.flatMap(row => row.modes).length, 1382);
+  for (const [course, count] of [["9709 P1", 45], ["9709 S1", 87],
+    ["9231 FP1", 158], ["9231 FP2", 114], ["9231 FM", 180], ["9231 FS", 125],
+    ["0606", 12], ["0862", 13]] as const) {
     assert.equal(catalogue.filter(x => x.course === course).length, count);
   }
   for (const entry of catalogue) {
@@ -39,7 +70,7 @@ test("the catalogue keeps source numbers, chapter order and short routes distinc
 });
 
 test("Vectors follows book order and skips archived lessons without a 9231 grant", () => {
-  const vectors = catalogue.filter(x => x.course === "9231 FP1");
+  const vectors = catalogue.filter(x => x.course === "9231 FP1" && x.chapterNumber === 6);
   assert.deepEqual(vectors.map(x => x.n), Array.from({ length: 23 }, (_, i) => i + 1));
   assert.ok(vectors.every(x => x.chapterNumber === 6 && x.chapter === "Vectors"));
   assert.deepEqual(vectors.filter(x => x.archive).map(x => x.n), [21, 23]);
@@ -65,20 +96,26 @@ test("each registered chapter is pinned once, with English controls and no calen
   assert.deepEqual(paths.sort(), sources.map(row => row.path).sort());
   for (const source of sources) {
     const original = await readPinned(root, source);
-    const doc = renderDeck(original, source, "full", "test", "http://localhost", { archive0606: true, archive9231: true });
-    assert.ok(!/Year plan|scheduleQuery|daytag|classSlots|"slots?":|"late":|202[67]-\d\d-\d\d|[\u0400-\u04ff]{2}|<script src=/i.test(doc), source.id);
+    const doc = renderDeck(original, source, "full", "test", "http://localhost", { archive0606: true, archive9231: true, archive9709: true });
+    assert.ok(!/Year plan|scheduleQuery|daytag|classSlots|"slots":|"late":|202[67]-\d\d-\d\d|[\u0400-\u04ff]{2}|<script src=/i.test(doc), source.id);
+    // S1 uses slot for its calendar. In mechanics lab.slot selects a part of a composite solid.
+    if (source.course === "9709 S1") assert.doesNotMatch(doc, /"slot":/, source.id);
     assert.ok(doc.includes("Content-Security-Policy") && doc.includes("url=pilotHref"), source.id);
-    assert.doesNotMatch(doc, /Object\.hasOwn\(palettes,|\.at\(-1\)/, source.id);
+    assert.doesNotMatch(doc, /Object\.hasOwn\(palettes,|\.at\(-[12]\)/, source.id);
     if (source.archive) {
       assert.throws(() => renderDeck(original, source, "full", "test", "http://localhost"), /Unsupported deck/);
       assert.throws(() => renderDeck(original, source, "full", "test", "http://localhost",
-        { archive0606: source.archive === "9231", archive9231: source.archive === "0606" }), /Unsupported deck/);
-    } else if (source.course === "9231 FP1") {
+        { archive0606: source.archive !== "0606", archive9231: source.archive !== "9231",
+          archive9709: source.archive !== "9709" }), /Unsupported deck/);
+    } else if (source.course.startsWith("9231 ")) {
       assert.equal(source.short, "fast=1");
       const limited = renderDeck(original, source, "short", "test", "http://localhost", { archive0606: true });
       const dir = (text: string) => JSON.parse(text.split("const cfg=")[1].split(";\n!function")[0]).all;
-      assert.ok(!dir(limited)[21] && !dir(limited)[23] && dir(limited)[22].n === 22);
-      assert.ok(dir(doc)[21].archive && dir(doc)[23].archive);
+      const allowed = dir(doc), visible = dir(limited);
+      for (const row of directory(catalogue, item(source.id))) {
+        assert.equal(allowed[row.n]?.n, row.n);
+        assert.equal(visible[row.n]?.n, row.archive ? undefined : row.n);
+      }
       assert.ok(limited.includes("all.slice(1).filter(Boolean)"));
     } else if (source.course === "0606") {
       const limited = renderDeck(original, source, "full", "test", "http://localhost");

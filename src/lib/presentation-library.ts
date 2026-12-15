@@ -29,12 +29,12 @@ const changes = z.discriminatedUnion("type", [
 ]);
 
 export function libraryData(access: PresentationAccess): PresentationLibrary {
-  const { library, session, role, archive0606, archive9231 } = access;
+  const { library, session, role, archive0606, archive9231, archive9709 } = access;
   const { roomId, roomEnabled, roomExpiresAt, pinnedId, revision } = library;
   const items = catalogue.filter(item => !item.archive || canReadArchive(item.archive, access));
   return {
     courses: courses.map(([key, [name]]) => [key, name]),
-    items, revision, session, archive0606, archive9231,
+    items, revision, session, archive0606, archive9231, archive9709,
     pinnedId: items.some(item => item.id === pinnedId) ? pinnedId : null,
     ...(role === "owner" && { room: {
       bound: !!roomId, enabled: roomEnabled && (!roomExpiresAt || roomExpiresAt > new Date()),
@@ -83,6 +83,6 @@ export async function presentationDocument(access: PresentationAccess, key: stri
   const origin = new URL(process.env.APP_URL || "http://localhost:3000").origin;
   const input = await readPinned(presentationRoot(), source);
   return renderDeck(input, source, mode as PresentationMode, randomBytes(24).toString("base64"), origin, {
-    archive0606: access.archive0606, archive9231: access.archive9231,
+    archive0606: access.archive0606, archive9231: access.archive9231, archive9709: access.archive9709,
   });
 }
