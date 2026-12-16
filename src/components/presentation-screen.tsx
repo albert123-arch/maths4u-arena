@@ -35,6 +35,10 @@ function CourseMark({ course }: { course: string }) {
       <path className={styles.amber} d="M36 83 96 38V83Z"/>
       <path d="M12 12A75 75 0 0 1 110 95M36 83 96 38M88 83v-8h8M56 83q0-7-4-12"/>
       <circle cx="96" cy="38" r="3" fill="currentColor"/><text x="61" y="77">θ</text>
+    </> : course === "9709 P2 & P3" ? <>
+      <path className={styles.axis} d="M6 81H168M47 96V5"/>
+      <path d="M8 77C32 75 54 71 76 61S119 29 131 7"/>
+      <circle cx="47" cy="71" r="3" fill="currentColor"/><text x="64" y="35">y = eˣ</text>
     </> : course === "9709 S1" ? <>
       <path className={styles.amber} d="M87 84V14C99 14 106 29 114 48V84Z"/>
       <path d="M3 84C66 84 57 14 87 14S108 84 171 84"/><path className={styles.axis} d="M3 84H171M87 7V92"/>
@@ -314,7 +318,7 @@ export function PresentationScreen({ session }: { session: string }) {
       {results.map((item, i) => {
         const pinned = item.id === data.pinnedId;
         return <div key={item.id}>
-          {item.chapter !== results[i-1]?.chapter && (terms.length > 0 || chapters.length === 1) &&
+          {(item.course !== results[i-1]?.course || item.chapterNumber !== results[i-1]?.chapterNumber) && (terms.length > 0 || chapters.length === 1) &&
             <h3>{terms.length ? item.course + " · " : ""}{String(item.chapterNumber).padStart(2,"0")} · {item.chapter}</h3>}
           <div className={styles.row}>
             <button className={styles.start} onClick={() => start(item)} aria-label={"Start " + lessonLabel(item)}>

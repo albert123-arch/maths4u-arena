@@ -1116,3 +1116,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Reproduced the blocked Check button on Stage 7 Mirror lines and turns. Click, touch and Enter now invoke the local answer handler inside the sandbox. Native form submission remains blocked.
 - Registered the 21 verified 9231 chapters (577 lessons including 23 revised Vectors lessons). Private files can be staged by digest without replacing the previous release. Archive lessons require the matching 0606, 9709 or 9231 grant.
 - Matched 1,382 offline and classroom runs across 6,789 question positions. Local owner and Room 301 tests covered 1280 and 375 px, including feedback, worked solutions and 84 API checks.
+
+### 2026-12-16 · Private classroom presentations
+
+- Registered 273 files from 12 verified chapters. Further Pure 2 now includes chapters 22–24. Pure 1 adds 1–4 and 6–8 alongside the original chapters 5 and 9. Pure Mathematics 2 & 3 opens with Algebra and Logarithmic and exponential functions. Its unfinished Trigonometry chapter stays local.
+- Preserved all 734 earlier entries. The 40 additional archive files require the matching programme grant. Short practice labels use the supplied duration. Chapter links and search results distinguish courses with the same chapter title.
+- All 20 focused tests passed. Compared 546 new player runs with the originals across 4,204 question positions. Checked answer submission and lab controls in all 12 chapters, plus 48 local player visits as the owner and Room 301 at 1280 and 375 px.

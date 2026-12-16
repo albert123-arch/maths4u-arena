@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium, type Frame } from "playwright";
-import { sources, modeParameters, readPinned, renderDeck } from "../../src/lib/presentation-decks";
+import { sources, modeParameters, readPinned, renderDeck, usesChapterPlayer } from "../../src/lib/presentation-decks";
 import type { PresentationMode } from "../../src/lib/presentation-model";
 
 const root = process.env.ARENA_PRESENTATION_ROOT || "E:/my folder/arena presentations";
@@ -80,7 +80,7 @@ async function verify() {
               document.body.replaceChildren(iframe);
             }), doc),
           ]);
-          const brief = query === "route=class" || (source.course.startsWith("9231 ") && query === "fast=1");
+          const brief = query === "route=class" || (usesChapterPlayer(source) && query === "fast=1");
           const [fromFile, fromLibrary] = await Promise.all([fingerprint(original.mainFrame(), brief), fingerprint(arena.frames()[1], brief)]);
           assert.ok(fromFile.count > 0 && fromFile.count < 999, label);
           assert.deepEqual(fromLibrary, fromFile, label);

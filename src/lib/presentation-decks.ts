@@ -10,7 +10,7 @@ import type { PresentationMode } from "./presentation-model";
 export type Source = {
   id: string; course: string; chapterNumber: number; n: number; section: string;
   title: string; focus?: string; part?: number; short?: string; archive?: string;
-  path: string; sha: string;
+  path: string; sha: string; minutes?: number;
 };
 export const sources: Source[] = manifest;
 const previewIds = new Set(["angles-1", "angles-2", "angles-3", "integration", "data", "logarithms", "symmetry"]);
@@ -18,6 +18,7 @@ export const pilotSources = sources.filter(item => previewIds.has(item.id));
 
 export const courses: [string, [string, string, string]][] = [
   ["9709 P1", ["Pure Mathematics 1", "Paper 1", "pure"]],
+  ["9709 P2 & P3", ["Pure Mathematics 2 & 3", "Papers 2 & 3", "exponential"]],
   ["9709 S1", ["Statistics 1", "Paper 5", "statistics"]],
   ["9231 FP1", ["Further Pure Mathematics 1", "Paper 1", "vectors"]],
   ["9231 FP2", ["Further Pure Mathematics 2", "Paper 2", "calculus"]],
@@ -31,7 +32,10 @@ const chapters: Record<string, Record<number, string>> = {
     1: "Roots of polynomial equations", 2: "Rational functions", 3: "Summation of series", 4: "Matrices 1",
     5: "Polar coordinates", 6: "Vectors", 7: "Proof by induction",
   },
-  "9231 FP2": { 19: "Hyperbolic functions", 20: "Matrices 2", 21: "Differentiation" },
+  "9231 FP2": {
+    19: "Hyperbolic functions", 20: "Matrices 2", 21: "Differentiation",
+    22: "Integration", 23: "Complex numbers", 24: "Differential equations",
+  },
   "9231 FM": {
     13: "Projectiles", 14: "Equilibrium of a rigid body", 15: "Circular motion", 16: "Hooke’s law",
     17: "Linear motion under a variable force", 18: "Momentum",
@@ -40,7 +44,11 @@ const chapters: Record<string, Record<number, string>> = {
     8: "Continuous random variables", 9: "Inferential statistics", 10: "Chi-squared tests",
     11: "Non-parametric tests", 12: "Probability generating functions",
   },
-  "9709 P1": { 5: "Trigonometry", 9: "Integration" },
+  "9709 P1": {
+    1: "Quadratics", 2: "Functions", 3: "Coordinate geometry", 4: "Circular measure", 5: "Trigonometry",
+    6: "Series", 7: "Differentiation", 8: "Further differentiation", 9: "Integration",
+  },
+  "9709 P2 & P3": { 1: "Algebra", 2: "Logarithmic and exponential functions" },
   "9709 S1": {
     1: "Representation of data", 2: "Measures of central tendency", 3: "Measures of variation",
     4: "Probability", 5: "Permutations and combinations", 6: "Probability distributions",
@@ -72,9 +80,9 @@ export function modeParameters(source: Source): Partial<Record<PresentationMode,
 }
 
 export const catalogue = sources.map(source => {
-  const { id, course, chapterNumber, n, section, title, part, focus, archive, sha } = source;
+  const { id, course, chapterNumber, n, section, title, part, focus, archive, sha, minutes } = source;
   return {
-    id, course, chapterNumber, n, section, title, part, focus, archive, revision: sha.slice(0, 16),
+    id, course, chapterNumber, n, section, title, part, focus, archive, minutes, revision: sha.slice(0, 16),
     chapter: chapters[course][chapterNumber], modes: Object.keys(modeParameters(source)) as PresentationMode[],
   };
 });
@@ -114,6 +122,12 @@ export function canReadArchive(programme: string, scope: Scope) {
     (programme === "9709" && scope.archive9709 === true));
 }
 
+// These chapter players share a one-based lesson directory and a core route.
+// The original P1 chapters 5 and 9 use a different player and numbering scheme.
+export function usesChapterPlayer(source: Source) {
+  return source.course.startsWith("9231 ") || source.id.startsWith("m9709-");
+}
+
 function directoryConfig(json: string, source: Source, scope: Scope) {
   const config = JSON.parse(json);
   if (scope.preview) {
@@ -121,7 +135,7 @@ function directoryConfig(json: string, source: Source, scope: Scope) {
     if (source.id === "integration") config.routes = config.routes.slice(0, 1);
   }
   if (source.course === "0606" && !scope.archive0606) config.all = config.all.slice(0, 12);
-  if (source.course.startsWith("9231 ")) {
+  if (usesChapterPlayer(source)) {
     // Preserve all[n] for links across gaps. Only send authorised directory entries.
     const available = new Set(sources.filter(row => row.course === source.course &&
       row.chapterNumber === source.chapterNumber && (!row.archive || canReadArchive(row.archive, scope)))
@@ -192,7 +206,7 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
     });
   const player = source.course === "9709 S1" ? withoutPlanner(script, !!scope.preview)
     : source.course === "0606" ? script.replaceAll("n<12?", "n<all.length-1?")
-    : source.course.startsWith("9231 ") ? script.replace("all.slice(1).filter(a=>offline||!a.archive)", "all.slice(1).filter(Boolean)")
+    : usesChapterPlayer(source) ? script.replace(/all\.slice\(1\)\.filter\(a=>offline\|\|!a\.archive(?:\|\|a\.n===n)?\)/, "all.slice(1).filter(Boolean)")
     : script;
   if (/location\.|localStorage|<script/i.test(player) || !player.includes("url=pilotHref")) throw Error("Unknown player");
   const bridge = [

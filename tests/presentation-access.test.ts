@@ -37,8 +37,8 @@ const access = {
 
 test("the private catalogue excludes paths, account identifiers, timetable and room settings", () => {
   const catalogue = libraryData({ ...access, role: "room" });
-  assert.equal(catalogue.items.length, 734);
-  assert.equal(catalogue.items.filter(item => item.modes.includes("short")).length, 641);
+  assert.equal(catalogue.items.length, 1007);
+  assert.equal(catalogue.items.filter(item => item.modes.includes("short")).length, 914);
   assert.doesNotMatch(JSON.stringify(catalogue), /\.html|\.pdf|\.pptx|ownerId|roomId|"room"|calendar|slots|schedule|planner/i);
   assert.equal(libraryData(access).room?.enabled, true);
   assert.match(privateHeaders["Cache-Control"], /private, no-store/);
@@ -47,14 +47,14 @@ test("the private catalogue excludes paths, account identifiers, timetable and r
 
 test("the past-paper presentation requires both grants and its dedicated archive route", async () => {
   const restricted = libraryData(access).items.filter(item => item.archive);
-  assert.equal(restricted.length, 57);
-  assert.equal(restricted.filter(item => item.archive === "9231").length, 39);
-  assert.equal(restricted.filter(item => item.archive === "9709").length, 17);
-  assert.equal(restricted[0].id, "logarithms-12");
-  const key = restricted[0].id;
+  assert.equal(restricted.length, 97);
+  assert.equal(restricted.filter(item => item.archive === "9231").length, 53);
+  assert.equal(restricted.filter(item => item.archive === "9709").length, 43);
+  const key = "logarithms-12";
+  assert.deepEqual(restricted.filter(item => item.archive === "0606").map(item => item.id), [key]);
   const limited = { ...access, archive0606: false, library: { ...access.library, pinnedId: key } };
   const view = libraryData(limited);
-  assert.equal(view.items.length, 733);
+  assert.equal(view.items.length, 1006);
   assert.equal(view.pinnedId, null);
   assert.doesNotMatch(JSON.stringify(view), /logarithms-12/);
   for (const mode of ["full", "short"]) {
@@ -71,9 +71,11 @@ test("each paper requires its own grant for catalogue, direct links, pins and bo
     const archive0606 = !!(mask & 1), archive9231 = !!(mask & 2), archive9709 = !!(mask & 4);
     const scope = { ...access, archive0606, archive9231, archive9709 };
     const items = libraryData(scope).items;
-    assert.equal(items.length, 677 + Number(archive0606) + 39 * Number(archive9231) + 17 * Number(archive9709));
+    assert.equal(items.length, 910 + Number(archive0606) + 53 * Number(archive9231) + 43 * Number(archive9709));
     for (const [id, allowed] of [["logarithms-12", archive0606], ["fm9231-fp1-c06-l21", archive9231],
-      ["fm9231-fm-c15-l26", archive9231], ["fm9231-fm-c15-l28", archive9709]] as const) {
+      ["fm9231-fm-c15-l26", archive9231], ["fm9231-fm-c15-l28", archive9709],
+      ["fm9231-fp2-c24-l54", archive9231], ["m9709-p1-c04-l07", archive9709],
+      ["m9709-p23-c02-l14", archive9709]] as const) {
       assert.equal(items.some(x => x.id === id), allowed);
       assert.equal(libraryData({ ...scope, library: { ...scope.library, pinnedId: id } }).pinnedId, allowed ? id : null);
       for (const mode of ["full", "short"]) {

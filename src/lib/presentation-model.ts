@@ -17,6 +17,7 @@ export type PresentationItem = {
   chapterNumber: number;
   n: number;
   focus?: string;
+  minutes?: number;
   part?: number;
   modes: PresentationMode[];
   archive?: string;
@@ -46,6 +47,7 @@ export function lessonLabel(item: PresentationItem) {
 }
 
 export function modeLabel(item: PresentationItem, mode: PresentationMode) {
+  if (mode === "short" && item.minutes) return item.minutes + " min";
   return mode === "test" ? (item.course === "9709 P1" ? "30 min test" : "75 min test") : presentationModes[mode];
 }
 

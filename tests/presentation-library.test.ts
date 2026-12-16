@@ -6,7 +6,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { catalogue, sources, readPinned, renderDeck } from "../src/lib/presentation-decks";
-import { directory, linkedPresentation, nextPresentation } from "../src/lib/presentation-model";
+import { directory, linkedPresentation, modeLabel, nextPresentation } from "../src/lib/presentation-model";
 
 const root = process.env.ARENA_PRESENTATION_ROOT || "E:/my folder/arena presentations";
 const local = { skip: !existsSync(root) && "Requires local presentation originals" };
@@ -39,12 +39,12 @@ test("the mixed Circular motion directory skips only the lessons outside the cur
 });
 
 test("the catalogue keeps source numbers, chapter order and short routes distinct", () => {
-  assert.equal(new Set(sources.map(row => row.sha)).size, 734);
-  assert.equal(new Set(catalogue.map(row => row.id)).size, 734);
-  assert.equal(new Set(catalogue.map(row => row.chapter)).size, 33);
-  assert.equal(catalogue.flatMap(row => row.modes).length, 1382);
-  for (const [course, count] of [["9709 P1", 45], ["9709 S1", 87],
-    ["9231 FP1", 158], ["9231 FP2", 114], ["9231 FM", 180], ["9231 FS", 125],
+  assert.equal(new Set(sources.map(row => row.sha)).size, 1007);
+  assert.equal(new Set(catalogue.map(row => row.id)).size, 1007);
+  assert.equal(new Set(catalogue.map(row => row.course + "/" + row.chapterNumber)).size, 45);
+  assert.equal(catalogue.flatMap(row => row.modes).length, 1928);
+  for (const [course, count] of [["9709 P1", 157], ["9709 P2 & P3", 29], ["9709 S1", 87],
+    ["9231 FP1", 158], ["9231 FP2", 246], ["9231 FM", 180], ["9231 FS", 125],
     ["0606", 12], ["0862", 13]] as const) {
     assert.equal(catalogue.filter(x => x.course === course).length, count);
   }
@@ -67,6 +67,23 @@ test("the catalogue keeps source numbers, chapter order and short routes distinc
   assert.equal(linkedPresentation(catalogue, item("angles-1"), "#lesson-87-test"), null);
   assert.equal(linkedPresentation(catalogue, item("data"), "#lesson-2-short"), null);
   assert.equal(linkedPresentation(catalogue.filter(x => !x.archive), item("logarithms"), "#lesson-12"), null);
+});
+
+test("completed chapters follow book order, preserving the original P1 chapters and separate timed practice", () => {
+  const chapters = (course: string) => [...new Set(catalogue.filter(x => x.course === course).map(x => x.chapterNumber))];
+  assert.deepEqual(chapters("9709 P1"), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  assert.deepEqual(chapters("9709 P2 & P3"), [1, 2]);
+  assert.deepEqual(chapters("9231 FP2"), [19, 20, 21, 22, 23, 24]);
+  assert.equal(item("angles-1").chapter, "Trigonometry");
+  assert.equal(item("integration").chapter, "Integration");
+  assert.equal(modeLabel(item("m9709-p1-c04-l07"), "short"), "20 min");
+  assert.equal(modeLabel(item("m9709-p23-c02-l14"), "short"), "10 min");
+  assert.equal(modeLabel(item("m9709-p23-c02-l15"), "short"), "40 min");
+  const limited = catalogue.filter(x => x.archive !== "9709");
+  const start = { item: item("m9709-p23-c02-l13"), mode: "short", slide: 0 } as const;
+  assert.equal(nextPresentation(catalogue, start)?.item.n, 14);
+  assert.equal(nextPresentation(limited, start)?.item.n, 15);
+  assert.equal(linkedPresentation(limited, start.item, "#lesson-14-short"), null);
 });
 
 test("Vectors follows book order and skips archived lessons without a 9231 grant", () => {
@@ -107,7 +124,7 @@ test("each registered chapter is pinned once, with English controls and no calen
       assert.throws(() => renderDeck(original, source, "full", "test", "http://localhost",
         { archive0606: source.archive !== "0606", archive9231: source.archive !== "9231",
           archive9709: source.archive !== "9709" }), /Unsupported deck/);
-    } else if (source.course.startsWith("9231 ")) {
+    } else if (source.course.startsWith("9231 ") || source.id.startsWith("m9709-")) {
       assert.equal(source.short, "fast=1");
       const limited = renderDeck(original, source, "short", "test", "http://localhost", { archive0606: true });
       const dir = (text: string) => JSON.parse(text.split("const cfg=")[1].split(";\n!function")[0]).all;
