@@ -65,7 +65,11 @@ const chapters: Record<string, Record<number, string>> = {
     7: "The binomial and geometric distributions", 8: "The normal distribution",
   },
   "0606": {
-    2: "Simultaneous equations and quadratics", 5: "Logarithmic and exponential functions", 6: "Straight-line graphs",
+    1: "Functions", 2: "Simultaneous equations and quadratics", 3: "Factors and polynomials",
+    4: "Equations, inequalities and graphs", 5: "Logarithmic and exponential functions", 6: "Straight-line graphs",
+    7: "Coordinate geometry of the circle", 8: "Circular measure", 9: "Trigonometry",
+    10: "Permutations and combinations", 11: "Series", 12: "Calculus – Differentiation 1",
+    13: "Vectors", 14: "Calculus – Differentiation 2", 15: "Calculus – Integration", 16: "Kinematics",
   },
   "0862": { 8: "Shapes and symmetry" },
 };

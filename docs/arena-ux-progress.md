@@ -1128,3 +1128,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Added 261 lessons and 65 restricted practice files from Pure Mathematics 2 & 3 chapters 3–11, Mechanics 1–9 and Additional Mathematics 2 and 6. All 1,007 previous entries retain their identifiers and digests. The unfinished Additional Mathematics chapter 3 stays local.
 - Limited the original eleven-lesson cutoff to Additional Mathematics 5. The new chapter menus respect programme grants and preserve links across gaps. Kept the drawing layer inside the writing area and gave zoomed diagrams more space on short landscape screens.
 - All 20 focused tests passed. Matched 652 player runs against the originals across 6,415 question positions. Checked answer submission and lab controls in all 20 chapters and opened 76 routes with local owner and Room 301 sessions at 1280 and 375 px.
+
+### 2026-12-17 · Complete Additional Mathematics classroom library
+
+- Registered the 13 remaining 0606 chapters in book order. All 16 chapters now contain 258 files, including the Functions Challenge and five 20-minute reviews. Preserved the previous 1,333 catalogue entries and their digests.
+- Added 170 private presentations and 46 past paper files. All 52 Additional Mathematics archive files require a separate active 0606 grant. Chapter menus retain access to ordinary practice after restricted files.
+- Passed 21 focused tests and matched 432 player runs against the originals across 4,983 question positions. Checked 720 menu links, 3,457 zoom states, and answer submission and lab controls in each new chapter. Opened 100 local routes as the owner and Room 301 across 375 and 1280 px.

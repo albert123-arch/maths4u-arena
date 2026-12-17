@@ -39,13 +39,13 @@ test("the mixed Circular motion directory skips only the lessons outside the cur
 });
 
 test("the catalogue keeps source numbers, chapter order and short routes distinct", () => {
-  assert.equal(new Set(sources.map(row => row.sha)).size, 1333);
-  assert.equal(new Set(catalogue.map(row => row.id)).size, 1333);
-  assert.equal(new Set(catalogue.map(row => row.course + "/" + row.chapterNumber)).size, 65);
-  assert.equal(catalogue.flatMap(row => row.modes).length, 2580);
+  assert.equal(new Set(sources.map(row => row.sha)).size, 1549);
+  assert.equal(new Set(catalogue.map(row => row.id)).size, 1549);
+  assert.equal(new Set(catalogue.map(row => row.course + "/" + row.chapterNumber)).size, 78);
+  assert.equal(catalogue.flatMap(row => row.modes).length, 3012);
   for (const [course, count] of [["9709 P1", 157], ["9709 P2 & P3", 227], ["9709 M", 98], ["9709 S1", 87],
     ["9231 FP1", 158], ["9231 FP2", 246], ["9231 FM", 180], ["9231 FS", 125],
-    ["0606", 42], ["0862", 13]] as const) {
+    ["0606", 258], ["0862", 13]] as const) {
     assert.equal(catalogue.filter(x => x.course === course).length, count);
   }
   for (const entry of catalogue) {
@@ -74,7 +74,7 @@ test("completed chapters follow book order, preserving the original P1 chapters 
   assert.deepEqual(chapters("9709 P1"), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
   assert.deepEqual(chapters("9709 P2 & P3"), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
   assert.deepEqual(chapters("9709 M"), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
-  assert.deepEqual(chapters("0606"), [2, 5, 6]);
+  assert.deepEqual(chapters("0606"), Array.from({ length: 16 }, (_, i) => i + 1));
   assert.deepEqual(chapters("9231 FP2"), [19, 20, 21, 22, 23, 24]);
   assert.equal(item("angles-1").chapter, "Trigonometry");
   assert.equal(item("integration").chapter, "Integration");
@@ -86,6 +86,22 @@ test("completed chapters follow book order, preserving the original P1 chapters 
   assert.equal(nextPresentation(catalogue, start)?.item.n, 14);
   assert.equal(nextPresentation(limited, start)?.item.n, 15);
   assert.equal(linkedPresentation(limited, start.item, "#lesson-14-short"), null);
+});
+
+test("Additional Mathematics keeps short reviews and non-exam practice accessible across archive gaps", () => {
+  const lessons = catalogue.filter(row => row.course === "0606");
+  assert.deepEqual(lessons.filter(row => modeLabel(row, "short") === "20 min").map(row => row.id),
+    ["am0606-c08-l11", "am0606-c09-l23", "am0606-c10-l08", "am0606-c11-l23", "am0606-c13-l08"]);
+  const limited = lessons.filter(row => !row.archive);
+  for (const mode of ["full", "short"] as const) {
+    for (const [from, to] of [["am0606-c01-l15", 19], ["am0606-c04-l08", 10],
+      ["am0606-c11-l23", 27], ["am0606-c15-l12", 14], ["am0606-c15-l14", 19]] as const) {
+      const start = { item: item(from), mode, slide: 0 };
+      assert.equal(nextPresentation(lessons, start)?.item.n, start.item.n + 1);
+      assert.equal(nextPresentation(limited, start)?.item.n, to);
+      assert.equal(linkedPresentation(limited, start.item, "#lesson-" + (start.item.n + 1)), null);
+    }
+  }
 });
 
 test("Vectors follows book order and skips archived lessons without a 9231 grant", () => {

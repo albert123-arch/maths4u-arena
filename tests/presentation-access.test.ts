@@ -37,8 +37,8 @@ const access = {
 
 test("the private catalogue excludes paths, account identifiers, timetable and room settings", () => {
   const catalogue = libraryData({ ...access, role: "room" });
-  assert.equal(catalogue.items.length, 1333);
-  assert.equal(catalogue.items.filter(item => item.modes.includes("short")).length, 1240);
+  assert.equal(catalogue.items.length, 1549);
+  assert.equal(catalogue.items.filter(item => item.modes.includes("short")).length, 1456);
   assert.doesNotMatch(JSON.stringify(catalogue), /\.html|\.pdf|\.pptx|ownerId|roomId|"room"|calendar|slots|schedule|planner/i);
   assert.equal(libraryData(access).room?.enabled, true);
   assert.match(privateHeaders["Cache-Control"], /private, no-store/);
@@ -47,15 +47,21 @@ test("the private catalogue excludes paths, account identifiers, timetable and r
 
 test("the past-paper presentation requires both grants and its dedicated archive route", async () => {
   const restricted = libraryData(access).items.filter(item => item.archive);
-  assert.equal(restricted.length, 162);
+  assert.equal(restricted.length, 208);
   assert.equal(restricted.filter(item => item.archive === "9231").length, 53);
   assert.equal(restricted.filter(item => item.archive === "9709").length, 103);
   const key = "logarithms-12";
-  assert.deepEqual(restricted.filter(item => item.archive === "0606").map(item => item.id),
-    ["am0606-c02-l18", "am0606-c02-l19", "am0606-c02-l20", key, "am0606-c06-l09", "am0606-c06-l10"]);
+  const additional = restricted.filter(item => item.archive === "0606");
+  const practice = [
+    [16, 17, 18], [18, 19, 20], [9, 10], [9], [12], [9, 10], [], [12, 13, 14],
+    [24, 25, 26, 27], [9, 10, 11, 12], [24, 25, 26, 29, 30], [21, 22, 23, 24, 25, 26],
+    [9, 10, 11, 12], [11, 12, 13, 14, 15], [13, 15, 16, 17, 18], [7, 8, 9, 10],
+  ];
+  assert.deepEqual(additional.map(item => [item.course, item.chapterNumber, item.n]),
+    practice.flatMap((numbers, index) => numbers.map(n => ["0606", index + 1, n])));
   const limited = { ...access, archive0606: false, library: { ...access.library, pinnedId: key } };
   const view = libraryData(limited);
-  assert.equal(view.items.length, 1327);
+  assert.equal(view.items.length, 1497);
   assert.equal(view.pinnedId, null);
   assert.doesNotMatch(JSON.stringify(view), /logarithms-12/);
   for (const mode of ["full", "short"]) {
@@ -72,12 +78,13 @@ test("each paper requires its own grant for catalogue, direct links, pins and bo
     const archive0606 = !!(mask & 1), archive9231 = !!(mask & 2), archive9709 = !!(mask & 4);
     const scope = { ...access, archive0606, archive9231, archive9709 };
     const items = libraryData(scope).items;
-    assert.equal(items.length, 1171 + 6 * Number(archive0606) + 53 * Number(archive9231) + 103 * Number(archive9709));
+    assert.equal(items.length, 1341 + 52 * Number(archive0606) + 53 * Number(archive9231) + 103 * Number(archive9709));
     for (const [id, allowed] of [["logarithms-12", archive0606], ["fm9231-fp1-c06-l21", archive9231],
       ["fm9231-fm-c15-l26", archive9231], ["fm9231-fm-c15-l28", archive9709],
       ["fm9231-fp2-c24-l54", archive9231], ["m9709-p1-c04-l07", archive9709],
       ["m9709-p23-c02-l14", archive9709], ["m9709-p23-c03-l15", archive9709],
-      ["m9709-m-c06-l08", archive9709], ["am0606-c02-l18", archive0606], ["am0606-c06-l09", archive0606]] as const) {
+      ["m9709-m-c06-l08", archive9709], ["am0606-c02-l18", archive0606], ["am0606-c06-l09", archive0606],
+      ["am0606-c01-l16", archive0606], ["am0606-c11-l29", archive0606], ["am0606-c16-l07", archive0606]] as const) {
       assert.equal(items.some(x => x.id === id), allowed);
       assert.equal(libraryData({ ...scope, library: { ...scope.library, pinnedId: id } }).pinnedId, allowed ? id : null);
       for (const mode of ["full", "short"]) {
