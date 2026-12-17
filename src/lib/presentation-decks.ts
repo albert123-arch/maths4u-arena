@@ -19,6 +19,7 @@ export const pilotSources = sources.filter(item => previewIds.has(item.id));
 export const courses: [string, [string, string, string]][] = [
   ["9709 P1", ["Pure Mathematics 1", "Paper 1", "pure"]],
   ["9709 P2 & P3", ["Pure Mathematics 2 & 3", "Papers 2 & 3", "exponential"]],
+  ["9709 M", ["Mechanics", "Paper 4", "mechanics"]],
   ["9709 S1", ["Statistics 1", "Paper 5", "statistics"]],
   ["9231 FP1", ["Further Pure Mathematics 1", "Paper 1", "vectors"]],
   ["9231 FP2", ["Further Pure Mathematics 2", "Paper 2", "calculus"]],
@@ -48,13 +49,24 @@ const chapters: Record<string, Record<number, string>> = {
     1: "Quadratics", 2: "Functions", 3: "Coordinate geometry", 4: "Circular measure", 5: "Trigonometry",
     6: "Series", 7: "Differentiation", 8: "Further differentiation", 9: "Integration",
   },
-  "9709 P2 & P3": { 1: "Algebra", 2: "Logarithmic and exponential functions" },
+  "9709 P2 & P3": {
+    1: "Algebra", 2: "Logarithmic and exponential functions", 3: "Trigonometry", 4: "Differentiation",
+    5: "Integration", 6: "Numerical solutions of equations", 7: "Further algebra", 8: "Further calculus",
+    9: "Vectors", 10: "Differential equations", 11: "Complex numbers",
+  },
+  "9709 M": {
+    1: "Velocity and acceleration", 2: "Force and motion in one dimension", 3: "Forces in two dimensions",
+    4: "Friction", 5: "Connected particles", 6: "General motion in a straight line", 7: "Momentum",
+    8: "Work and energy", 9: "The work–energy principle and power",
+  },
   "9709 S1": {
     1: "Representation of data", 2: "Measures of central tendency", 3: "Measures of variation",
     4: "Probability", 5: "Permutations and combinations", 6: "Probability distributions",
     7: "The binomial and geometric distributions", 8: "The normal distribution",
   },
-  "0606": { 5: "Logarithmic and exponential functions" },
+  "0606": {
+    2: "Simultaneous equations and quadratics", 5: "Logarithmic and exponential functions", 6: "Straight-line graphs",
+  },
   "0862": { 8: "Shapes and symmetry" },
 };
 
@@ -123,9 +135,9 @@ export function canReadArchive(programme: string, scope: Scope) {
 }
 
 // These chapter players share a one-based lesson directory and a core route.
-// The original P1 chapters 5 and 9 use a different player and numbering scheme.
+// The original P1 chapters 5 and 9 and Additional Mathematics 5 have older players.
 export function usesChapterPlayer(source: Source) {
-  return source.course.startsWith("9231 ") || source.id.startsWith("m9709-");
+  return source.course.startsWith("9231 ") || source.id.startsWith("m9709-") || source.id.startsWith("am0606-");
 }
 
 function directoryConfig(json: string, source: Source, scope: Scope) {
@@ -134,7 +146,9 @@ function directoryConfig(json: string, source: Source, scope: Scope) {
     config.all = config.all.slice(0, source.id.startsWith("angles-") ? 4 : 2);
     if (source.id === "integration") config.routes = config.routes.slice(0, 1);
   }
-  if (source.course === "0606" && !scope.archive0606) config.all = config.all.slice(0, 12);
+  if (source.course === "0606" && source.chapterNumber === 5 && !scope.archive0606) {
+    config.all = config.all.slice(0, 12);
+  }
   if (usesChapterPlayer(source)) {
     // Preserve all[n] for links across gaps. Only send authorised directory entries.
     const available = new Set(sources.filter(row => row.course === source.course &&
@@ -178,6 +192,15 @@ function withoutPlanner(script: string, preview: boolean) {
   return player;
 }
 
+// Keep the writing canvas from intercepting the toolbar after scrolling.
+// On short landscape boards the zoomed SVG needs more space than its normal minimum.
+const boardStyle = `<style>
+#right #paper { overflow: hidden; overflow: clip; }
+@media (min-width: 861px) and (min-aspect-ratio: 11/10) {
+  .bigModel #model #picture { min-height: 265px; flex-basis: 265px; }
+}
+</style>`;
+
 export function renderDeck(html: string, source: Source, mode: PresentationMode, nonce: string, origin: string, scope: Scope = {}) {
   const start = /<script>const (cfg|source)=/.exec(html);
   const end = html.indexOf(";\n!function", start?.index);
@@ -187,6 +210,7 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
   const config = directoryConfig(html.slice(start.index + start[0].length, end), source, scope);
   // A sandbox has its own viewport. Older boards need the fallback inside the lesson too.
   const head = html.slice(0, start.index)
+    .replace("</head>", (usesChapterPlayer(source) ? boardStyle : "") + "</head>")
     .replace(/\b((?:min-|max-)?height):(\d+)dvh\b/g, "$1:$2vh;$1:$2dvh")
     .replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="' +
     "default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'nonce-" + nonce + "'\">");
@@ -205,8 +229,8 @@ export function renderDeck(html: string, source: Source, mode: PresentationMode,
       return "pilotNavigate(" + destination + ")";
     });
   const player = source.course === "9709 S1" ? withoutPlanner(script, !!scope.preview)
-    : source.course === "0606" ? script.replaceAll("n<12?", "n<all.length-1?")
     : usesChapterPlayer(source) ? script.replace(/all\.slice\(1\)\.filter\(a=>offline\|\|!a\.archive(?:\|\|a\.n===n)?\)/, "all.slice(1).filter(Boolean)")
+    : source.course === "0606" ? script.replaceAll("n<12?", "n<all.length-1?")
     : script;
   if (/location\.|localStorage|<script/i.test(player) || !player.includes("url=pilotHref")) throw Error("Unknown player");
   const bridge = [

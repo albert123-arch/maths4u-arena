@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
-import { catalogue, sources, readPinned, renderDeck } from "../src/lib/presentation-decks";
+import { catalogue, sources, readPinned, renderDeck, usesChapterPlayer } from "../src/lib/presentation-decks";
 import { directory, linkedPresentation, modeLabel, nextPresentation } from "../src/lib/presentation-model";
 
 const root = process.env.ARENA_PRESENTATION_ROOT || "E:/my folder/arena presentations";
@@ -39,13 +39,13 @@ test("the mixed Circular motion directory skips only the lessons outside the cur
 });
 
 test("the catalogue keeps source numbers, chapter order and short routes distinct", () => {
-  assert.equal(new Set(sources.map(row => row.sha)).size, 1007);
-  assert.equal(new Set(catalogue.map(row => row.id)).size, 1007);
-  assert.equal(new Set(catalogue.map(row => row.course + "/" + row.chapterNumber)).size, 45);
-  assert.equal(catalogue.flatMap(row => row.modes).length, 1928);
-  for (const [course, count] of [["9709 P1", 157], ["9709 P2 & P3", 29], ["9709 S1", 87],
+  assert.equal(new Set(sources.map(row => row.sha)).size, 1333);
+  assert.equal(new Set(catalogue.map(row => row.id)).size, 1333);
+  assert.equal(new Set(catalogue.map(row => row.course + "/" + row.chapterNumber)).size, 65);
+  assert.equal(catalogue.flatMap(row => row.modes).length, 2580);
+  for (const [course, count] of [["9709 P1", 157], ["9709 P2 & P3", 227], ["9709 M", 98], ["9709 S1", 87],
     ["9231 FP1", 158], ["9231 FP2", 246], ["9231 FM", 180], ["9231 FS", 125],
-    ["0606", 12], ["0862", 13]] as const) {
+    ["0606", 42], ["0862", 13]] as const) {
     assert.equal(catalogue.filter(x => x.course === course).length, count);
   }
   for (const entry of catalogue) {
@@ -72,7 +72,9 @@ test("the catalogue keeps source numbers, chapter order and short routes distinc
 test("completed chapters follow book order, preserving the original P1 chapters and separate timed practice", () => {
   const chapters = (course: string) => [...new Set(catalogue.filter(x => x.course === course).map(x => x.chapterNumber))];
   assert.deepEqual(chapters("9709 P1"), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
-  assert.deepEqual(chapters("9709 P2 & P3"), [1, 2]);
+  assert.deepEqual(chapters("9709 P2 & P3"), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual(chapters("9709 M"), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  assert.deepEqual(chapters("0606"), [2, 5, 6]);
   assert.deepEqual(chapters("9231 FP2"), [19, 20, 21, 22, 23, 24]);
   assert.equal(item("angles-1").chapter, "Trigonometry");
   assert.equal(item("integration").chapter, "Integration");
@@ -124,9 +126,9 @@ test("each registered chapter is pinned once, with English controls and no calen
       assert.throws(() => renderDeck(original, source, "full", "test", "http://localhost",
         { archive0606: source.archive !== "0606", archive9231: source.archive !== "9231",
           archive9709: source.archive !== "9709" }), /Unsupported deck/);
-    } else if (source.course.startsWith("9231 ") || source.id.startsWith("m9709-")) {
-      assert.equal(source.short, "fast=1");
-      const limited = renderDeck(original, source, "short", "test", "http://localhost", { archive0606: true });
+    } else if (usesChapterPlayer(source)) {
+      assert.equal(source.short, source.course === "0606" ? "route=class" : "fast=1");
+      const limited = renderDeck(original, source, "short", "test", "http://localhost");
       const dir = (text: string) => JSON.parse(text.split("const cfg=")[1].split(";\n!function")[0]).all;
       const allowed = dir(doc), visible = dir(limited);
       for (const row of directory(catalogue, item(source.id))) {

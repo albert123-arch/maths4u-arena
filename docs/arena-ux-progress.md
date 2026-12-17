@@ -1122,3 +1122,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Registered 273 files from 12 verified chapters. Further Pure 2 now includes chapters 22–24. Pure 1 adds 1–4 and 6–8 alongside the original chapters 5 and 9. Pure Mathematics 2 & 3 opens with Algebra and Logarithmic and exponential functions. Its unfinished Trigonometry chapter stays local.
 - Preserved all 734 earlier entries. The 40 additional archive files require the matching programme grant. Short practice labels use the supplied duration. Chapter links and search results distinguish courses with the same chapter title.
 - All 20 focused tests passed. Compared 546 new player runs with the originals across 4,204 question positions. Checked answer submission and lab controls in all 12 chapters, plus 48 local player visits as the owner and Room 301 at 1280 and 375 px.
+
+### 2026-12-17 · Private classroom presentations
+
+- Added 261 lessons and 65 restricted practice files from Pure Mathematics 2 & 3 chapters 3–11, Mechanics 1–9 and Additional Mathematics 2 and 6. All 1,007 previous entries retain their identifiers and digests. The unfinished Additional Mathematics chapter 3 stays local.
+- Limited the original eleven-lesson cutoff to Additional Mathematics 5. The new chapter menus respect programme grants and preserve links across gaps. Kept the drawing layer inside the writing area and gave zoomed diagrams more space on short landscape screens.
+- All 20 focused tests passed. Matched 652 player runs against the originals across 6,415 question positions. Checked answer submission and lab controls in all 20 chapters and opened 76 routes with local owner and Room 301 sessions at 1280 and 375 px.

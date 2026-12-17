@@ -39,6 +39,11 @@ function CourseMark({ course }: { course: string }) {
       <path className={styles.axis} d="M6 81H168M47 96V5"/>
       <path d="M8 77C32 75 54 71 76 61S119 29 131 7"/>
       <circle cx="47" cy="71" r="3" fill="currentColor"/><text x="64" y="35">y = eˣ</text>
+    </> : course === "9709 M" ? <>
+      <path className={styles.axis} d="M8 84H168M22 94V8"/>
+      <path className={styles.amber} d="M22 84 66 30H112L148 84Z"/>
+      <path d="M22 84 66 30H112L148 84"/><path strokeDasharray="4 4" d="M66 30V84M112 30V84"/>
+      <text x="7" y="20">v</text><text x="158" y="98">t</text>
     </> : course === "9709 S1" ? <>
       <path className={styles.amber} d="M87 84V14C99 14 106 29 114 48V84Z"/>
       <path d="M3 84C66 84 57 14 87 14S108 84 171 84"/><path className={styles.axis} d="M3 84H171M87 7V92"/>
