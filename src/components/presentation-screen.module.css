@@ -83,6 +83,10 @@
 .tools span {color:var(--c-header-link);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;margin-right:auto}
 .stage {position:relative;flex:1 1 0px;min-height:0;min-width:0;display:grid;place-items:center}
 .stage iframe {position:absolute;top:0;left:0;inset:0;width:100%;height:100%;border:none;background:white}
+.opening {position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:12px;padding:18px;background:var(--c-board-toolbar,#142c50);color:white;text-align:center}
+.opening p {margin:0;color:inherit}
+.opening button {min-height:44px;padding:8px 24px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.opening button:hover,.opening button:focus-visible {background:var(--c-header-selected)}
 .message {position:absolute;bottom:16px;background:var(--c-header);color:white;border-radius:6px;padding:10px 18px}
 @media(max-width:980px) {
   .library {grid-template-columns:260px minmax(0,1fr)}

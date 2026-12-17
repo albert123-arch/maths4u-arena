@@ -37,6 +37,7 @@ export function PresentationShow({ library, show, open, close, save, denied }: P
   const [blank, setBlank] = useState(false);
   const [message, setMessage] = useState("");
   const [loaded, setLoaded] = useState(false);
+  const [slow, setSlow] = useState(false);
   const [failed, setFailed] = useState(false);
   const { item, mode, slide, question } = show;
   const next = nextPresentation(library.items, show);
@@ -51,7 +52,8 @@ export function PresentationShow({ library, show, open, close, save, denied }: P
     modal.showModal();
     const controller = new AbortController();
     let ready = false;
-    const loading = window.setTimeout(() => setFailed(true), 15000);
+    // A slow connection can deliver a valid lesson after the warning appears.
+    const loading = window.setTimeout(() => setSlow(true), 15000);
     let clear = 0;
     function notify(text: string) {
       setMessage(text);
@@ -118,8 +120,11 @@ export function PresentationShow({ library, show, open, close, save, denied }: P
       <button aria-pressed={blank} onClick={() => setBlank(!blank)}>{blank ? "Show" : "Blank screen"}</button>
     </div>
     <div className={styles.stage}>
-      {!blank && (failed ? <p role="alert">This lesson could not open. Return to Contents and check the file version.</p>
-        : !loaded && <p role="status">Opening lesson…</p>)}
+      {!blank && (failed || !loaded) && <div className={styles.opening}>
+        {failed ? <p role="alert">This lesson could not open. Try again or return to Contents.</p>
+          : <p role="status">{slow ? "This lesson is taking longer than usual. You can wait or retry." : "Opening lesson…"}</p>}
+        {(failed || slow) && <button onClick={() => open(show)}>Retry</button>}
+      </div>}
       <iframe hidden={blank || failed} ref={frame} title={item.title} sandbox="allow-scripts" allow="fullscreen" referrerPolicy="no-referrer"/>
       {!!message && !blank && <div role="status" className={styles.message}>{message}</div>}
     </div>
