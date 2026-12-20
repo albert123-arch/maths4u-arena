@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
+import { z } from "zod";
 import { catalogue, sources, readPinned, renderDeck, usesChapterPlayer } from "../src/lib/presentation-decks";
 import { directory, linkedPresentation, modeLabel, nextPresentation } from "../src/lib/presentation-model";
 
@@ -38,14 +39,44 @@ test("the mixed Circular motion directory skips only the lessons outside the cur
   }
 });
 
+test("every private manifest row conforms to the source contract", () => {
+  const text = z.string().min(1);
+  const positive = z.number().int().positive();
+  const row = z.object({
+    id: text.max(48), course: text, chapterNumber: positive, n: positive,
+    section: text, title: text, focus: text.optional(), part: positive.optional(),
+    short: z.string().regex(/^(fast=[1-9]\d*|route=class)$/).optional(),
+    archive: z.enum(["0606", "9231", "9709"]).optional(),
+    path: text.endsWith(".html"), sha: z.string().regex(/^[a-f0-9]{64}$/),
+    minutes: positive.optional(),
+  }).strict();
+  row.array().parse(sources);
+});
+
+test("Lower Secondary links keep the stage and chapter even when lesson numbers overlap", () => {
+  for (const [course, stage, chapters] of [["0862", 7, 16], ["0862 S8", 8, 16], ["0862 S9", 9, 30]] as const) {
+    const rows = catalogue.filter(item => item.course === course);
+    assert.deepEqual([...new Set(rows.map(item => item.chapterNumber))],
+      Array.from({ length: chapters }, (_, index) => index + 1));
+    assert.ok(rows.every(item => !item.archive));
+    const first = item(`ls0862-s${stage}-c01-l01`);
+    assert.equal(first.course, course);
+    const link = linkedPresentation(catalogue, first, "#lesson-2-short");
+    assert.equal(link?.item.id, `ls0862-s${stage}-c01-l02`);
+    assert.equal(link?.mode, "short");
+  }
+  assert.equal(item("symmetry").chapterNumber, 8);
+  assert.equal(directory(catalogue, item("symmetry")).length, 13);
+});
+
 test("the catalogue keeps source numbers, chapter order and short routes distinct", () => {
-  assert.equal(new Set(sources.map(row => row.sha)).size, 1549);
-  assert.equal(new Set(catalogue.map(row => row.id)).size, 1549);
-  assert.equal(new Set(catalogue.map(row => row.course + "/" + row.chapterNumber)).size, 78);
-  assert.equal(catalogue.flatMap(row => row.modes).length, 3012);
+  assert.equal(new Set(sources.map(row => row.sha)).size, 2204);
+  assert.equal(new Set(catalogue.map(row => row.id)).size, 2204);
+  assert.equal(new Set(catalogue.map(row => row.course + "/" + row.chapterNumber)).size, 139);
+  assert.equal(catalogue.flatMap(row => row.modes).length, 4322);
   for (const [course, count] of [["9709 P1", 157], ["9709 P2 & P3", 227], ["9709 M", 98], ["9709 S1", 87],
     ["9231 FP1", 158], ["9231 FP2", 246], ["9231 FM", 180], ["9231 FS", 125],
-    ["0606", 258], ["0862", 13]] as const) {
+    ["0606", 258], ["0862", 216], ["0862 S8", 224], ["0862 S9", 228]] as const) {
     assert.equal(catalogue.filter(x => x.course === course).length, count);
   }
   for (const entry of catalogue) {

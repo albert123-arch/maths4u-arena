@@ -27,6 +27,8 @@ export const courses: [string, [string, string, string]][] = [
   ["9231 FS", ["Further Statistics", "Paper 4", "probability"]],
   ["0606", ["Additional Mathematics", "Year 11", "log"]],
   ["0862", ["Stage 7", "Lower Secondary", "shapes"]],
+  ["0862 S8", ["Stage 8", "Lower Secondary", "shapes"]],
+  ["0862 S9", ["Stage 9", "Lower Secondary", "shapes"]],
 ];
 const chapters: Record<string, Record<number, string>> = {
   "9231 FP1": {
@@ -71,7 +73,74 @@ const chapters: Record<string, Record<number, string>> = {
     10: "Permutations and combinations", 11: "Series", 12: "Calculus – Differentiation 1",
     13: "Vectors", 14: "Calculus – Differentiation 2", 15: "Calculus – Integration", 16: "Kinematics",
   },
-  "0862": { 8: "Shapes and symmetry" },
+  "0862": {
+    1: "Integers",
+    2: "Expressions, formulae and equations",
+    3: "Place value and rounding",
+    4: "Decimals",
+    5: "Angles and constructions",
+    6: "Collecting data",
+    7: "Fractions",
+    8: "Shapes and symmetry",
+    9: "Sequences and functions",
+    10: "Percentages",
+    11: "Graphs",
+    12: "Ratio and proportion",
+    13: "Probability",
+    14: "Position and transformation",
+    15: "Shapes, area and volume",
+    16: "Interpreting results",
+  },
+  "0862 S8": {
+    1: "Integers",
+    2: "Expressions, formulae and equations",
+    3: "Place value and rounding",
+    4: "Decimals",
+    5: "Angles and constructions",
+    6: "Collecting data",
+    7: "Fractions",
+    8: "Shapes and symmetry",
+    9: "Sequences and functions",
+    10: "Percentages",
+    11: "Graphs",
+    12: "Ratio and proportion",
+    13: "Probability",
+    14: "Position and transformation",
+    15: "Distance, area and volume",
+    16: "Interpreting and discussing results",
+  },
+  "0862 S9": {
+    1: "Indices and standard form",
+    2: "Pythagoras’ theorem",
+    3: "Data collection and sampling",
+    4: "Area and circumference of a circle",
+    5: "Order of operations with algebra",
+    6: "Large and small units",
+    7: "Record, organise and represent data",
+    8: "Surface area and volume of prisms",
+    9: "Rational and irrational numbers",
+    10: "Mutually exclusive events",
+    11: "Rounding and estimating numbers",
+    12: "Further data interpretation",
+    13: "Further transformations",
+    14: "Further fractions and decimals",
+    15: "Manipulating algebraic expressions",
+    16: "Combined events",
+    17: "Further constructions, polygons and angles",
+    18: "Further algebraic expressions and formulae",
+    19: "Probability – expected and relative frequency",
+    20: "Further algebraic equations and inequalities",
+    21: "Linear and quadratic sequences",
+    22: "Compound percentages",
+    23: "Scale and area factors of enlargement",
+    24: "Functions and their representation",
+    25: "Coordinates and straight-line segments",
+    26: "Estimating surds",
+    27: "Linear functions and solving simultaneous linear equations",
+    28: "Bearings and scale drawings",
+    29: "Direct and inverse proportion",
+    30: "Compound measures and graphs",
+  },
 };
 
 // The independent one-use preview stays limited to the seven pilot lessons.
@@ -141,7 +210,8 @@ export function canReadArchive(programme: string, scope: Scope) {
 // These chapter players share a one-based lesson directory and a core route.
 // The original P1 chapters 5 and 9 and Additional Mathematics 5 have older players.
 export function usesChapterPlayer(source: Source) {
-  return source.course.startsWith("9231 ") || source.id.startsWith("m9709-") || source.id.startsWith("am0606-");
+  return source.course.startsWith("9231 ") || source.id.startsWith("m9709-") ||
+    source.id.startsWith("am0606-") || source.id.startsWith("ls0862-");
 }
 
 function directoryConfig(json: string, source: Source, scope: Scope) {

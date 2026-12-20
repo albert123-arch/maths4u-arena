@@ -1136,3 +1136,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Passed 21 focused tests and matched 432 player runs against the originals across 4,983 question positions. Checked 720 menu links, 3,457 zoom states, and answer submission and lab controls in each new chapter. Opened 100 local routes as the owner and Room 301 across 375 and 1280 px.
 - Verified the live catalogue after release, including all 16 chapter openers, each chapter with exam practice, all five 20-minute reviews and Functions Challenge. All 84 protected guest requests returned 404.
 - Fixed a loading issue found during these checks. The player now accepts a lesson that arrives after 15 seconds and offers Retry for the same lesson and mode. Verified with a delayed 4.09 exam lesson and a simulated 503 followed by a successful 4.10 lab load. Access checks and the iframe sandbox remain in force.
+
+### 2026-12-20 · Lower Secondary classroom presentations
+
+- Added 655 verified lessons in 61 chapters. The library now covers all 16 Stage 7 chapters, 16 Stage 8 chapters and 30 Stage 9 chapters. Kept the original 13 Shapes and symmetry links and all 1,549 existing file pins. Each stage has a separate chapter menu.
+- Matched 1,310 full and short player runs against the originals across 14,333 question positions. Checked 1,188 menu links, answer submission and interactive models in all 61 new chapters.
+- Verified 244 local chapter openings as the owner and Room 301 at 375 and 1280 px, 21 access cases and 24 API checks. Private HTML stays outside Git. Stage the files in private storage before promoting the catalogue to main.

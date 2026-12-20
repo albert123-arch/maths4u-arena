@@ -37,8 +37,8 @@ const access = {
 
 test("the private catalogue excludes paths, account identifiers, timetable and room settings", () => {
   const catalogue = libraryData({ ...access, role: "room" });
-  assert.equal(catalogue.items.length, 1549);
-  assert.equal(catalogue.items.filter(item => item.modes.includes("short")).length, 1456);
+  assert.equal(catalogue.items.length, 2204);
+  assert.equal(catalogue.items.filter(item => item.modes.includes("short")).length, 2111);
   assert.doesNotMatch(JSON.stringify(catalogue), /\.html|\.pdf|\.pptx|ownerId|roomId|"room"|calendar|slots|schedule|planner/i);
   assert.equal(libraryData(access).room?.enabled, true);
   assert.match(privateHeaders["Cache-Control"], /private, no-store/);
@@ -61,7 +61,7 @@ test("the past-paper presentation requires both grants and its dedicated archive
     practice.flatMap((numbers, index) => numbers.map(n => ["0606", index + 1, n])));
   const limited = { ...access, archive0606: false, library: { ...access.library, pinnedId: key } };
   const view = libraryData(limited);
-  assert.equal(view.items.length, 1497);
+  assert.equal(view.items.length, 2152);
   assert.equal(view.pinnedId, null);
   assert.doesNotMatch(JSON.stringify(view), /logarithms-12/);
   for (const mode of ["full", "short"]) {
@@ -78,7 +78,7 @@ test("each paper requires its own grant for catalogue, direct links, pins and bo
     const archive0606 = !!(mask & 1), archive9231 = !!(mask & 2), archive9709 = !!(mask & 4);
     const scope = { ...access, archive0606, archive9231, archive9709 };
     const items = libraryData(scope).items;
-    assert.equal(items.length, 1341 + 52 * Number(archive0606) + 53 * Number(archive9231) + 103 * Number(archive9709));
+    assert.equal(items.length, 1996 + 52 * Number(archive0606) + 53 * Number(archive9231) + 103 * Number(archive9709));
     for (const [id, allowed] of [["logarithms-12", archive0606], ["fm9231-fp1-c06-l21", archive9231],
       ["fm9231-fm-c15-l26", archive9231], ["fm9231-fm-c15-l28", archive9709],
       ["fm9231-fp2-c24-l54", archive9231], ["m9709-p1-c04-l07", archive9709],
