@@ -305,8 +305,8 @@ model Lesson {
   @@index([topicId])
 }
 
-// Separate from teacher-authored Google links. Only the designated library
-// owner and its one bound classroom account can ever open the private decks.
+// Separate from teacher-authored Google links. Full library access is bound
+// here. Limited student access also requires active membership in an approved class.
 model ClassPresentationLibrary {
   id            String    @id @db.VarChar(40)
   ownerId       String

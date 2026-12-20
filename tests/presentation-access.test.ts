@@ -9,7 +9,7 @@ const library = { ownerId: "first", roomId: "second", roomEnabled: true, roomExp
 const owner = { id: "first", status: "ACTIVE" } as const;
 const room = { id: "second", status: "ACTIVE" } as const;
 
-test("only the two bound, active accounts can present outside preview", () => {
+test("only the two bound, active accounts receive full access outside preview", () => {
   assert.equal(presentationRole(library, owner, false, now), "owner");
   assert.equal(presentationRole(library, room, false, now), "room");
   assert.equal(presentationRole(null, owner, false, now), null);
@@ -43,6 +43,32 @@ test("the private catalogue excludes paths, account identifiers, timetable and r
   assert.equal(libraryData(access).room?.enabled, true);
   assert.match(privateHeaders["Cache-Control"], /private, no-store/);
   assert.match(privateHeaders["X-Robots-Tag"], /noindex/);
+});
+
+test("Further Maths students can only read the four 9231 courses, including via direct links", async () => {
+  const student: PresentationAccess = {
+    ...access, role: "furtherStudent", archive0606: false, archive9709: false, archive9231: false,
+    library: { ...access.library, pinnedId: "symmetry" },
+  };
+  const view = libraryData(student);
+  assert.deepEqual(view.courses.map(([code]) => code), ["9231 FP1", "9231 FP2", "9231 FM", "9231 FS"]);
+  assert.equal(view.items.length, 639);
+  assert.ok(view.items.every(item => item.course.startsWith("9231 ") && !item.archive));
+  assert.equal(view.room, undefined);
+  assert.equal(view.pinnedId, null);
+  const withArchive = libraryData({ ...student, archive9231: true });
+  assert.equal(withArchive.items.length, 692);
+  assert.equal(withArchive.items.filter(item => item.archive === "9231").length, 53);
+  for (const mode of ["short", "full"]) {
+    for (const id of ["symmetry", "ls0862-s9-c30-l01", "am0606-c01-l01", "m9709-p1-c01-l01"]) {
+      await assert.rejects(presentationDocument(student, id, mode), /NOT_FOUND/);
+    }
+    await assert.rejects(presentationDocument(student, "fm9231-fp1-c06-l21", mode, true), /NOT_FOUND/);
+    await assert.rejects(presentationDocument({ ...student, archive9231: true }, "fm9231-fp1-c06-l21", mode), /NOT_FOUND/);
+    await assert.rejects(presentationDocument({ ...student, archive0606: true }, "logarithms-12", mode, true), /NOT_FOUND/);
+  }
+  await assert.rejects(updateLibrary(student, { type: "pin", id: "fm9231-fp1-c06-l01", revision: 1 }), /OWNER_ONLY/);
+  await assert.rejects(updateLibrary(student, { type: "room", enabled: false, expires: null, revision: 1 }), /OWNER_ONLY/);
 });
 
 test("the past-paper presentation requires both grants and its dedicated archive route", async () => {

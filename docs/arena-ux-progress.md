@@ -1142,3 +1142,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Added 655 verified lessons in 61 chapters. The library now covers all 16 Stage 7 chapters, 16 Stage 8 chapters and 30 Stage 9 chapters. Kept the original 13 Shapes and symmetry links and all 1,549 existing file pins. Each stage has a separate chapter menu.
 - Matched 1,310 full and short player runs against the originals across 14,333 question positions. Checked 1,188 menu links, answer submission and interactive models in all 61 new chapters.
 - Verified 244 local chapter openings as the owner and Room 301 at 375 and 1280 px, 21 access cases and 24 API checks. Private HTML stays outside Git. Stage the files in private storage before promoting the catalogue to main.
+
+### 2026-12-20 · Further Maths classroom access
+
+- Limited student access to the owner's two approved 2026–27 Further Maths classes. Active members can read the four 9231 courses. The server checks membership for the page, catalogue, heartbeat and lesson requests. Leaving a class or archiving it removes that class's access.
+- Preserved full access for the owner and Room 301. Students see 639 ordinary lessons and up to 53 more with a separate active 9231 Exam Archive grant. No archive grants changed.
+- Passed 25 presentation tests, TypeScript and ESLint. Locally checked both class IDs, an unrelated class with the same title, revocation, cross-course requests and read-only controls. Opened lessons in all four courses at 375 and 1280 px with a temporary student account.

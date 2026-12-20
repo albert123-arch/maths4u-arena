@@ -28,12 +28,18 @@ const changes = z.discriminatedUnion("type", [
   z.object({ type: z.literal("room"), revision, enabled: z.boolean(), expires: wallTime.nullable() }).strict(),
 ]);
 
+function allowedCourse(role: PresentationAccess["role"], course: string) {
+  if (role === "owner" || role === "room") return true;
+  return role === "furtherStudent" && ["9231 FP1", "9231 FP2", "9231 FM", "9231 FS"].includes(course);
+}
+
 export function libraryData(access: PresentationAccess): PresentationLibrary {
   const { library, session, role, archive0606, archive9231, archive9709 } = access;
   const { roomId, roomEnabled, roomExpiresAt, pinnedId, revision } = library;
-  const items = catalogue.filter(item => !item.archive || canReadArchive(item.archive, access));
+  const items = catalogue.filter(item => allowedCourse(role, item.course) &&
+    (!item.archive || canReadArchive(item.archive, access)));
   return {
-    courses: courses.map(([key, [name]]) => [key, name]),
+    courses: courses.filter(([key]) => allowedCourse(role, key)).map(([key, [name]]) => [key, name]),
     items, revision, session, archive0606, archive9231, archive9709,
     pinnedId: items.some(item => item.id === pinnedId) ? pinnedId : null,
     ...(role === "owner" && { room: {
@@ -77,7 +83,7 @@ export async function updateLibrary(access: PresentationAccess, input: unknown) 
 
 export async function presentationDocument(access: PresentationAccess, key: string, mode: string, archive = false) {
   const source = sources.find(s => s.id === key);
-  ensure(source && Object.hasOwn(modeParameters(source), mode), 404, "NOT_FOUND");
+  ensure(source && allowedCourse(access.role, source.course) && Object.hasOwn(modeParameters(source), mode), 404, "NOT_FOUND");
   // Examination content has one delivery route, inside Exam Archive.
   ensure(archive ? source.archive && canReadArchive(source.archive, access) : !source.archive, 404, "NOT_FOUND");
   const origin = new URL(process.env.APP_URL || "http://localhost:3000").origin;
