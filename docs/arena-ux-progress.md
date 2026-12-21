@@ -1155,3 +1155,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Preserved all 2,204 previous entries. Matched all 668 Lower Secondary lessons against the originals and the catalogue in `origin/main` at `c0d8b8a8`. The 16 Stage 7 chapters include the original 13 Shapes and symmetry lessons. Stages 8 and 9 have 16 and 30 chapters respectively. Verified the saved release archive for the other 655 lessons.
 - Matched 744 local player runs to the originals across 7,907 full and 4,038 short question positions. Checked 1,338 directory links and answer entry in all 24 chapters. Local browser tests at 375 and 1280 px used simulated roles and the Arena renderer for 260 lesson openings across 0580 and 0862. All 26 presentation tests, scoped TypeScript and ESLint passed.
 - Only metadata and hashes are in Git. Stage the 372 private HTML files in Arena storage before promoting this catalogue to main.
+
+### 2026-12-21 · Public lessons and independent practice planning
+
+- Recorded the [public lesson and practice plan](ARENA-PUBLIC-LESSONS-AND-PRACTICE-PLAN-RU.md). The proposal keeps in-lesson practice unchanged and gives visitors a separate way to solve questions directly. Read and Presentation share a 60-minute lesson. Tutor access remains a separate owner-controlled decision.
+- Indexed 107 units and 601 source entries from 14 local schemes of work in a separate planning workbook. The entries await syllabus and public-content review. Proposed 32 experiments and an initial 0580 solids audit.
+- Checked the standalone English concept in Chrome at 320, 375, 736 and 1280 px with keyboard and simulated touch. Sample hints are predefined. No Arena code, data, access, provider or production changes.
