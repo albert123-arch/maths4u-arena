@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useState } from "react";
-import {course,readingLinks} from "@/lib/public-lesson";
+import {chapterOf,chapters,chapterStarts,course,readingLinks} from "@/lib/public-lesson";
 import {useDeck} from "./deck-context";
 import s from "./show.module.css";
 
@@ -27,6 +27,7 @@ export function Book({go,last,marks,toggle,theme}:Props){
   const deck=useDeck();
   const {fullLesson,hour,groups,name:lessonName,section}=deck;
   const [search,find]=useState(""),[saved,filter]=useState(false),[index,choose]=useState(0);
+  const chapter=chapterOf(section);
   const term=search.trim().toLowerCase();
   const group=groups[index];
   const {reader,revision}=readingLinks(deck,group);
@@ -46,10 +47,15 @@ export function Book({go,last,marks,toggle,theme}:Props){
     </aside>
     <section className={s.right}>
       <div className={s.row}>
-        <div><div className={s.kicker}>IGCSE Mathematics · Core &amp; Extended</div><h2>Number</h2></div>
+        <div><div className={s.kicker}>IGCSE Mathematics · Core &amp; Extended</div><h2>{chapters[chapter]}</h2></div>
         <div className={s.actions}><Spiral/>{theme}</div>
       </div>
-      <nav className={s.lessonPicker} aria-label="Number lessons">{course.map(item=>
+      <nav className={s.chapterPicker} aria-label="Chapters">{chapterStarts.map(item=>{
+        const number=chapterOf(item.section);
+        return <Link key={number} prefetch={false} aria-current={chapter===number?"true":undefined}
+          href={item.path}>{number} · {chapters[number]}</Link>;
+      })}</nav>
+      <nav className={s.lessonPicker} aria-label={chapters[chapter]+" lessons"}>{course.filter(item=>chapterOf(item.section)===chapter).map(item=>
         <Link key={item.id} href={item.path} prefetch={false} aria-current={item.section===section?"page":undefined}>{item.section} {item.name}</Link>)}</nav>
       <div className={s.jump}>
         <button aria-label="Previous section" disabled={!index} onClick={()=>select(index-1)}>←</button>

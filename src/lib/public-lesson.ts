@@ -9,8 +9,13 @@ export const course=[
   {name:"Working with directed numbers",section:"1.5",path:lessonPath+"/working-with-directed-numbers",anchor:"show",id:"directed",topic:"operations-signed"},
   {name:"Order of operations",section:"1.6",path:lessonPath+"/order-of-operations",anchor:"show",id:"order",topic:"operations-operation-order"},
   {name:"Rounding numbers",section:"1.7",path:lessonPath+"/rounding-numbers",anchor:"show",id:"rounding",topic:"estimation-rounding-places"},
-  {name:"Chapter review",section:"1.R",path:lessonPath+"/number-review",anchor:"show",id:"review",topic:"classify"}
+  {name:"Chapter review",section:"1.R",path:lessonPath+"/number-review",anchor:"show",id:"review",topic:"classify"},
+  {name:"Using letters to represent unknown values",section:"2.1",path:lessonPath+"/using-letters",anchor:"show",id:"letters",topic:"intro-algebra-letters"}
 ] as const;
+
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra"};
+export const chapterOf=(section:string)=>section.split(".")[0];
+export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
 export type NumberModel="tally"|"labels"|"pairs"|"fraction"|"root"|"line"|"digits";
 export type FactorModel="track"|"cycles"|"array"|"common"|"cuts"|"kits"|"mystery";
@@ -20,14 +25,20 @@ export type Model=NumberModel|FactorModel|PrimeModel|PowerModel|ActivityModel;
 export type Card={
   n:number; title:string; prompt:string; model:Model; seed:number[];
   choices?:string[]; answer:string; hint:string; steps:string[];
-  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product"|"precision";
+  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product"|"precision"|"expression";
 };
 export const powerReaders=["squares","cubes","higher","mixed"] as const;
 export const pathLessons={
   "operations-signed":"directed","ordering-signed-values":"directed","time-clocks":"directed",
   "operations-operation-order":"order",
-  "estimation-rounding-places":"rounding","estimation-significant-figures":"rounding","estimation-estimate-calculations":"rounding","estimation-appropriate-accuracy":"rounding"
+  "estimation-rounding-places":"rounding","estimation-significant-figures":"rounding","estimation-estimate-calculations":"rounding","estimation-appropriate-accuracy":"rounding",
+  "intro-algebra-letters":"letters"
 } as const satisfies Record<string,typeof course[number]["id"]>;
+export function publicLessonFor(topicId:string){
+  const key=topicId.replace(/^igcse-0580-/,"");
+  if(!Object.hasOwn(pathLessons,key))return;
+  return course.find(item=>item.id===pathLessons[key as keyof typeof pathLessons]);
+}
 type NumberReviewReader="number-classify"|"number-factors"|"number-prime-products"|"powers-mixed";
 export type Section={reading?:typeof powerReaders[number]|keyof typeof pathLessons|NumberReviewReader;title:string;min:number;start:number;picks:number[];aim:string};
 export type Deck=typeof course[number] & {

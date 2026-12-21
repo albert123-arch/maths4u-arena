@@ -5,6 +5,7 @@ import {assessProduct,isPrimeModel,primeLabs} from "./public-prime-tools";
 import {factorLabs,isFactorModel,firstMeeting} from "./public-factor-tools";
 
 export const inputGuide = {
+  expression:"Use the letters in the question. Type 3x or 3*x, (x+1)/2 for a fraction and x^2 for a square. Equivalent expressions are accepted.",
   precision:"Write the decimal as requested, including any required final zeros. Use a decimal point and no units.",
   product:"Write the prime product in any order. Use ×, x or * and ^ for powers, for example 2^3 × 5.",
   pick:"Choose every correct card. Tap again to remove a choice.",
@@ -31,6 +32,7 @@ export function assess(c:Card,values:string[]):Result {
   const yes={correct:true,message:"Correct. Can you justify your answer?"};
   const retry=no(c.hint);
   if(!values.length||values.some(s=>!s.trim()))return no(c.choices?"Choose at least one card.":"Complete each answer box.");
+  if(c.format==="expression")return no(inputGuide.expression);
   if(c.format==="product")return assessProduct(c.answer,values);
   if(c.choices) {
     const target=c.answer.split("|");

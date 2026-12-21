@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import katex from "katex";
 import {readingLinks,sectionIndex,type Deck} from "../src/lib/public-lesson";
+import {assessExpression} from "../src/lib/public-expression-check";
 import {primeList} from "../src/lib/public-prime-tools";
 import {assess,limits} from "../src/lib/public-number-tools";
 import {activities,isActivity} from "../src/lib/public-activities";
@@ -29,11 +30,12 @@ export function checkLesson(deck:Deck,expected:(string|number|number[])[],starts
     assert.equal(q.answer,String(expected[i]),label);
     const values=q.format==="product"?[primeList(Number(q.answer)).join("*")]:q.answer.split(q.choices?"|":",");
     if(q.choices)assert.ok(values.every(v=>q.choices!.includes(v)),label);
-    assert.ok(assess(q,values).correct,label);
-    assert.ok(!assess(q,[]).correct,label);
-    assert.ok(!assess(q,["?"]).correct,label);
-    if(values.length>1)assert.ok(!assess(q,values.slice(1)).correct,label);
-    if(q.format==="ordered"&&new Set(values).size>1)assert.ok(!assess(q,[...values.slice(1),values[0]]).correct,label);
+    const check=q.format==="expression"?assessExpression:assess;
+    assert.ok(check(q,values).correct,label);
+    assert.ok(!check(q,[]).correct,label);
+    assert.ok(!check(q,["?"]).correct,label);
+    if(values.length>1)assert.ok(!check(q,values.slice(1)).correct,label);
+    if(q.format==="ordered"&&new Set(values).size>1)assert.ok(!check(q,[...values.slice(1),values[0]]).correct,label);
     content.push(q.title,q.prompt,q.hint,...q.steps,...q.choices||[]);
     assert.ok(q.hint&&q.steps.length>=2&&q.steps.every(s=>s.trim()),label);
     const fields=limits(q.model,q.seed);

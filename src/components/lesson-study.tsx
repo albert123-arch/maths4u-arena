@@ -1,6 +1,7 @@
 "use client";
 
 import {assessmentChapters} from "@/lib/night-assessment-index";
+import { publicLessonFor } from "@/lib/public-lesson";
 import { numberEdition } from "@/lib/number-path";
 import { measurementTopic, measurementTitles } from "@/lib/measurement-index";
 import { normalPilot, prismPilot, publicPilot, rootsPilot, symmetryPilot } from "@/lib/lesson-pilots";
@@ -72,6 +73,7 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   const igcse0580 = lesson.topic.path.startsWith("/courses/maths4u-0580/");
   const conePilot = igcse0580 && lesson.topic.lessonId === "igcse-0580-mensuration-cones";
   const pathLesson=igcse0580 && numberEdition(lesson.topic.lessonId,lesson.topic.version);
+  const publicLesson=igcse0580&&!pathLesson&&publicLessonFor(lesson.topic.lessonId);
   const pilot = publicPilot(lesson.topic.lessonId);
   const measure = igcse0580 ? measurementTopic(lesson.topic.lessonId) : undefined;
   const extensionName = additionalMaths ? "Further practice" : igcse0580 ? "Extra practice" : levelNames.extension;
@@ -160,6 +162,10 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
       </details>
     </aside>}
     <div className={styles.reading}>
+      {publicLesson&&<div data-reading-extra className={styles.actions}>
+        <Link className="button" href={publicLesson.path+"#"+publicLesson.anchor+"/60"} prefetch={false}>{publicLesson.name} · Start 60 min lesson →</Link>
+        <Link className="button secondary" href={publicLesson.path} prefetch={false}>Public lessons</Link>
+      </div>}
       {introduction}
       {glossaryPopup.glossary}
       {sections.some(section => section.id === "puzzle-study") && <nav aria-label="Puzzle challenge" className={styles.related}>

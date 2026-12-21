@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import {readingLinks,sectionIndex,type Deck} from "@/lib/public-lesson";
+import {chapterOf,chapters,readingLinks,sectionIndex,type Deck} from "@/lib/public-lesson";
 import {factorLabs,isFactorModel} from "@/lib/public-factor-tools";
 import {isPrimeModel,primeLabs} from "@/lib/public-prime-tools";
 import {isPowerModel,powerLabs} from "@/lib/public-power-tools";
@@ -16,7 +16,7 @@ import s from "./show.module.css";
 
 const themeKey="arena.public.0580.theme";
 const panels={plan:"60 minute plan",notes:"Method notes",list:"Questions",timer:"Lesson timer",guide:"Lab guide",
-  route:"Choose a route",help:"Controls",reset:"Reset self-checks?",finish:"Lesson complete",contents:"Chapter 1 · Number"};
+  route:"Choose a route",help:"Controls",reset:"Reset self-checks?",finish:"Lesson complete",contents:"Chapter"};
 type Panel=keyof typeof panels;
 type Settings={palette:string;marks:number[];last:Visit|null;checks:boolean};
 const defaults:Settings={palette:"Jade",marks:[],last:null,checks:true};
@@ -73,6 +73,7 @@ function useTimer(){
 
 export default function NumberShow({deck}:{deck:Deck}){
   const {id,anchor,name:lessonName,fullLesson,allNumbers,hour,section}=deck;
+  const chapter=chapterOf(section);
   const key="arena.public.0580."+id+".v1";
   const exit=deck.groups.at(-1)!.picks;
   const visit=readVisit(useSyncExternalStore(watch,()=>location.hash,()=>""),deck);
@@ -226,7 +227,7 @@ export default function NumberShow({deck}:{deck:Deck}){
       <div className={s.work} key={n}>
         <article className={s.question}>
           {!q?<div className={s.cover}>
-            <div className={s.kicker}>0580 · Number · Core &amp; Extended</div>
+            <div className={s.kicker}>0580 · {chapters[chapter]} · Core &amp; Extended</div>
             <h1>{lessonName}</h1>
             <p className={s.subtitle}>{deck.hook}</p>
             <h3>Lesson objective</h3>
@@ -252,7 +253,7 @@ export default function NumberShow({deck}:{deck:Deck}){
       </footer>
       <dialog ref={modal} className={s.modal} aria-labelledby="lesson-panel" onCancel={()=>open(null)}
         onClick={e=>{if(e.target===e.currentTarget)open(null);}}>
-        {panel&&<div><header><h2 id="lesson-panel">{panels[panel]}</h2><button aria-label="Close" onClick={()=>open(null)}>×</button></header>{overlay()}</div>}
+        {panel&&<div><header><h2 id="lesson-panel">{panel==="contents"?"Chapter "+chapter+" · "+chapters[chapter]:panels[panel]}</h2><button aria-label="Close" onClick={()=>open(null)}>×</button></header>{overlay()}</div>}
       </dialog>
     </main>}
   </div></DeckContext.Provider>;

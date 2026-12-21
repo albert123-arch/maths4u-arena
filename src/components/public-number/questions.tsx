@@ -1,3 +1,4 @@
+import {useEffect,useRef,useState} from "react";
 import { Text } from "./text";
 import {type Card,sectionIndex} from "@/lib/public-lesson";
 import {useDeck} from "./deck-context";
@@ -11,7 +12,30 @@ export function Question({card:q,attempt,patch,check,marked,toggle}:Props){
   const {groups,examples}=useDeck();
   const index=sectionIndex(groups,q.n),example=examples[index];
   const {shown=0,values=q.choices?[]:q.answer.split(",").map(()=>""),result,hint}=attempt;
-  const change=(values:string[])=>patch({values,result:undefined});
+  const request=useRef(0);
+  const [busy,checking]=useState(false);
+  useEffect(()=>()=>{request.current++;},[]);
+  function change(values:string[]){
+    request.current++;
+    checking(false);
+    patch({values,result:undefined});
+  }
+  async function submit(){
+    if(q.format!=="expression"||!values[0]?.trim()){
+      patch({result:assess(q,values)});
+      return;
+    }
+    const id=++request.current;
+    checking(true);
+    try{
+      const {assessExpression}=await import("@/lib/public-expression-check");
+      if(id===request.current)patch({result:assessExpression(q,values)});
+    }catch{
+      if(id===request.current)patch({result:{correct:false,message:"The expression checker could not load. Please retry."}});
+    }finally{
+      if(id===request.current)checking(false);
+    }
+  }
   return <>
     <div className={s.row}>
       <div className={s.kicker}>{groups[index].title} · Q{String(q.n).padStart(2,"0")}</div>
@@ -23,20 +47,20 @@ export function Question({card:q,attempt,patch,check,marked,toggle}:Props){
       <summary>Worked example · {example[0]}</summary>
       <p><Text value={example[1]}/></p>
     </details>}
-    {check&&<form className={s.check} onSubmit={e=>{e.preventDefault();patch({result:assess(q,values)});}}>
+    {check&&<form className={s.check} onSubmit={e=>{e.preventDefault();void submit();}}>
       <div className={s.row}><h3>Self-check</h3><details><summary>Input help</summary>{inputGuide[q.format]}</details></div>
       {q.choices?<div className={s.options} role="group" aria-label="Answer cards">
         {q.choices.map(opt=><button type="button" key={opt} aria-pressed={values.includes(opt)}
           onClick={()=>change(values.includes(opt)?values.filter(v=>v!==opt):[...values,opt])}><Text value={opt}/></button>)}
       </div>:<div className={s.fields}>
         {values.map((v,i)=><label key={i}>{q.format==="product"?"Product of primes":q.model==="tally"&&q.n===1?"Row "+"ABC"[i]:values.length>1?"Value "+(i+1):q.format==="words"?"In words":q.format==="digits"?"In digits":q.format==="simplest"?"Fraction in lowest terms":"Your answer"}
-          <input type="text" autoComplete="off" inputMode={q.format==="digits"?"numeric":"text"} placeholder={q.format==="product"?"e.g. 2^3 × 5":q.format==="simplest"?"a/b":""}
+          <input type="text" autoComplete="off" inputMode={q.format==="digits"?"numeric":"text"} placeholder={q.format==="expression"?"e.g. 3(x+1)":q.format==="product"?"e.g. 2^3 × 5":q.format==="simplest"?"a/b":""}
             value={v} maxLength={140} onChange={e=>change(values.map((old,k)=>k===i?e.target.value:old))}/>
         </label>)}
       </div>}
-      <div className={s.actions}><button className={s.solid} type="submit">Check</button>
+      <div className={s.actions}><button className={s.solid} type="submit" disabled={busy}>{busy?"Checking…":"Check"}</button>
         <button type="button" onClick={()=>patch({hint:!hint})}>{hint?"Hide hint":"Hint"}</button>
-        <button type="button" onClick={()=>patch({hint:false,result:undefined,values:undefined})}>Try again</button></div>
+        <button type="button" onClick={()=>{request.current++;checking(false);patch({hint:false,result:undefined,values:undefined});}}>Try again</button></div>
       <div role="status" aria-live="polite">
         {result&&<p data-correct={result.correct} className={s.result}>{!result.correct&&<strong>Try again. </strong>}{result.message}</p>}
         {hint&&result?.message!==q.hint&&<p className={s.hint}>{q.hint}</p>}

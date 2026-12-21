@@ -2,9 +2,10 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import {orderDeck} from "../../src/lib/public-order-deck";
 import {roundingDeck} from "../../src/lib/public-rounding-deck";
 import {reviewDeck} from "../../src/lib/public-review-deck";
+import {lettersDeck} from "../../src/lib/public-letters-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
-import {powerReaders} from "../../src/lib/public-lesson";
+import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
 import {primesDeck} from "../../src/lib/public-prime-deck";
 import {powerText,primeList} from "../../src/lib/public-prime-tools";
 import {factorsDeck} from "../../src/lib/public-factor-deck";
@@ -18,7 +19,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -236,6 +237,40 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   await ctx.close();
 });
 
+checkPublicRoute(lettersDeck,["intro-algebra-letters"],[
+  [1,[5,3,4],/3 × 5 \+ 4 = 19/],[8,[-3,4],/Product -12.*Sum 1.*Square 9/],
+  [11,[3,2,5,4],/product 9.*group 45.*Total 180/],[16,[4,5,2],/area 20.*area 40.*perimeter 18/],
+  [23,[-3,2,7],/add 1.*multiply 8.*product 13/],[30,[4,3],/sum 49.*squaring 19/],
+  [32,[21,-6,3],/shared ≈ 5/],[39,[4,2],/row 13.*rows 26/],
+  [45,[5,3,2],/units 2.*units 17/],[49,[7,3,2,4],/Adults 14.*Students 12.*26/],
+  [52,[6,2,5,17],/Left 17.*Right 17.*Balanced/]
+]);
+
+test("2.1 different algebra forms, comparison, balance and chapter return",async({page})=>{
+  await page.goto(lettersDeck.path+"#show/full/24");
+  const q=page.locator("article");
+  await q.getByRole("textbox").fill("4x+7");
+  await button(q,"Check").click();
+  await expect(q.locator("[data-correct=false]")).toBeVisible();
+  await q.getByRole("textbox").fill("28+4*x");
+  await button(q,"Check").click();
+  await expect(q.locator("[data-correct=true]")).toBeVisible();
+  await button(page,"Chapter and lesson menu").click();
+  await expect(page.getByRole("dialog")).toContainText("Chapter 2 · Making sense of algebra");
+  await button(page,"Close").click();
+  await page.goto(lettersDeck.path+"#show/full/1");
+  const lab=page.locator("[data-lab]");
+  await button(lab,"Open bags").click();
+  await expect(lab.locator("svg[role=img] circle")).toHaveCount(32);
+  await page.goto(lettersDeck.path+"#show/full/52");
+  await lab.getByRole("slider").first().press("ArrowRight");
+  await expect(lab.getByRole("slider").first()).toHaveValue("4");
+  await page.goto(lettersDeck.path+"#contents");
+  await page.getByRole("navigation",{name:"Chapters"}).getByRole("link",{name:"1 · Number"}).click();
+  await expect(page).toHaveURL(new RegExp(lessonPath+"$"));
+  await expect(page.getByRole("link",{name:"1.1 Different types of numbers"})).toBeVisible();
+});
+
 checkPublicRoute(reviewDeck,[
   ["number-classify",typesDeck],["number-factors",factorsDeck],["number-prime-products",primesDeck],
   ["powers-mixed",rootsDeck],["operations-signed",directedDeck],["operations-operation-order",orderDeck],
@@ -334,6 +369,11 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
   test(section+" book, public theme, reading selection and timed route",async({page})=>{
     await page.goto(lessonPath);
     await page.getByLabel("Colour theme").selectOption("Linen");
+    const chapter=chapterOf(section);
+    if(chapter!=="1"){
+      await page.getByRole("navigation",{name:"Chapters"}).getByRole("link",{name:chapter+" · "+chapters[chapter]}).click();
+      await expect(page.getByRole("heading",{name:chapters[chapter],exact:true})).toBeVisible();
+    }
     await page.getByRole("link",{name:section+" "+deck.name}).click();
     await expect(page).toHaveURL(new RegExp(path+"$"));
     await expect(page.getByRole("link",{name:section+" "+deck.name})).toHaveAttribute("aria-current","page");
