@@ -2,6 +2,10 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-calc-enter-expressions":["12","The numerator is 84 and the denominator is 7. The quotient is 12."],
+  "igcse-0580-calc-read-display":["0.608","The display represents 0.000608 m. This is 0.608 mm."],
+  "igcse-0580-calc-precision-and-checking":["168","The multiplier 39 cancels the divisor 13 and leaves a factor of 3. Three times 56 is 168."],
+  "igcse-0580-calc-money-and-time-display":["147","Two hours give 120 minutes and 0.45 hour gives 27 minutes. Together they give 147 minutes."],
   "igcse-0580-percentages-amounts":["276","The extra 15% is 36 parcels. Adding this to 240 gives 276."],
   "igcse-0580-percentages-increase-decrease":["42.3","The profit is 6.30 dollars. Add it to the cost to obtain 42.30 dollars."],
   "igcse-0580-percentages-change-and-points":["25","The increase is 8 percentage points. Relative to 32 this is one quarter, or 25%."],

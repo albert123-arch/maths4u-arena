@@ -2,6 +2,30 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-calc-enter-expressions":{
+    objective:"Enter the entire denominator",tier:"Core & Extended",
+    prediction:"Compare dividing by a sum with dividing by the first number and then adding the second. Which entry matches the fraction bar?",
+    prompt:"Evaluate the expression. Enter it on one line using brackets around each complete part of the fraction.", tex:"\\frac{93-9}{2+5}",
+    hints:["What does the fraction bar group together?","Work out both the entire numerator and the entire denominator. Then divide.","For the sum of 10 and 14 divided by the sum of 2 and 4, enter (10 + 14) ÷ (2 + 4) to get 4."],
+  },
+  "igcse-0580-calc-read-display":{
+    objective:"Interpret a calculator exponent",tier:"Core & Extended",
+    prediction:"How can you predict the size of a number before converting its display? Compare a positive and a negative exponent.",
+    prompt:"A calculator shows 6.08E−4 for a length in metres. Enter this length in millimetres.",
+    hints:["E−4 multiplies by which power of ten?","First read the value in metres, then multiply by 1000 for millimetres.","For 2.5E−3 metres the length is 0.0025 metres, or 2.5 millimetres."],
+  },
+  "igcse-0580-calc-precision-and-checking":{
+    objective:"Preserve a stored result",tier:"Core & Extended",
+    prediction:"When does rounding a quotient before multiplying it change the final answer? Compare the stored value with its rounded display.",
+    prompt:"Divide 56 by 13, then multiply the result by 39. Keep the full value between steps. What is the exact answer?", tex:"(56\\div13)\\times39",
+    hints:["What happens if you reuse the stored answer?","Notice how many times 13 divides into 39. That gives an exact check.","Keeping one seventh until multiplying by 21 gives 3. Using 0.14 too early gives only 2.94."],
+  },
+  "igcse-0580-calc-money-and-time-display":{
+    objective:"Distinguish decimal time from money",tier:"Core & Extended",
+    prediction:"If the display ends in .45, does it represent the same number of minutes as cents? Compare both readings.",
+    prompt:"A journey time appears as 2.45 hours. Convert the whole journey to minutes.",
+    hints:["How many minutes correspond to one whole hour?","Treat the fractional part as a fraction of sixty minutes.","For 1.2 hours, the fraction is one fifth of 60 minutes. The full time is 72 minutes."],
+  },
   "igcse-0580-percentages-amounts":{
     objective:"Choose the whole for a percentage",tier:"Core & Extended",
     prediction:"What could a percentage over 100 represent? Test a target and a result above it.",

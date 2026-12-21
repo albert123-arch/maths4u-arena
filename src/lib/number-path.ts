@@ -7,6 +7,10 @@ export type Investigation = {
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-calc-enter-expressions":{chapter:"0580-number-calculator",version:"1.1.0"},
+  "igcse-0580-calc-read-display":{chapter:"0580-number-calculator",version:"1.1.0"},
+  "igcse-0580-calc-precision-and-checking":{chapter:"0580-number-calculator",version:"1.1.0"},
+  "igcse-0580-calc-money-and-time-display":{chapter:"0580-number-calculator",version:"1.1.0"},
   "igcse-0580-percentages-amounts":{chapter:"0580-number-percentages",version:"1.1.0"},
   "igcse-0580-percentages-increase-decrease":{chapter:"0580-number-percentages",version:"1.1.0"},
   "igcse-0580-percentages-change-and-points":{chapter:"0580-number-percentages",version:"1.1.0"},

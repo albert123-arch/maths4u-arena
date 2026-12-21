@@ -125,3 +125,11 @@ Syllabus C1.13 and E1.13, pages 15 and 35. SoW table.row 3.3. Include shares abo
 5 public routes, 50 worked examples, 6 published experiments and 36 existing ungraded prompts in the lesson sequence. Added 5 independent applications with progressive hints and separate analogies. Practice retained 237 tasks (23 choice, 91 short, 123 written).
 
 Local checks passed with 17 native tests and 6 browser scenarios. Last checked item successive · ig0580-new-ch13-v1-100. Next is Using a calculator · 1.1.0 · enter-expressions. Check the next syllabus and SoW rows before release.
+
+## 14 · Using a calculator · 0580-number-calculator 1.1.0
+
+Syllabus C1.14 and E1.14, pages 16 and 35. SoW table.row 7.12. Use the published calculator routes on Papers 3 and 4. Enter complete fractions, interpret scientific displays, retain unrounded values and distinguish decimal money from decimal hours.
+
+4 public routes, 40 worked examples, 6 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 208 tasks (36 choice, 69 short, 103 written).
+
+Local checks passed with 18 native tests and 5 browser scenarios. Last checked item money-and-time-display · ig0580-new-ch14-v1-100. Next is Time · 1.1.0 · units. Check the next syllabus and SoW rows before release.
