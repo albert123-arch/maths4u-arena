@@ -20,6 +20,7 @@ import {organisingDeck} from "../../src/lib/public-organising-deck";
 import {chartsDeck} from "../../src/lib/public-charts-deck";
 import {statisticsReviewDeck} from "../../src/lib/public-statistics-review-deck";
 import {equivalentDeck} from "../../src/lib/public-equivalent-deck";
+import {fractionsDeck} from "../../src/lib/public-fractions-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -36,7 +37,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -252,6 +253,34 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(fractionsDeck,["operations-fraction-add-subtract","operations-fraction-multiply-divide"],[
+  [1,[11,12,48],/One part 4 · 11 parts 44/],[4,[4,5,5,1],/Overlap 20 of 54 cells · product 10\/27/],
+  [9,[-5,12,9,10],/Product -3\/8/],[16,[19,5],/3 whole.*3 4\/5/],
+  [31,[7,12,-3,8,1],/Common denominator 24 · difference 23\/24/],
+  [37,[3,2,4,8,2],/First result 3\/32 · final value 19\/32/],
+  [45,[16,3,3,4],/Full groups 7.*another 1\/9.*quotient 64\/9/],
+  [66,[5,7,85],/One part 17 · whole 204 · unmarked amount 119/],
+  [74,[1,5,1,3],/first 1\/6 · next 5\/24 · left 5\/8/]
+]);
+test("5.2 switch between operations, fraction groups and bracket order",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(fractionsDeck.path+"#show/full/33");
+  await button(lab,"Add").press("Enter");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("sum 5/24");
+  await button(lab,"Subtract").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("difference 23/24");
+  await page.goto(fractionsDeck.path+"#show/full/37");
+  await button(lab,"A × B + C").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("final value 19/32");
+  await page.goto(fractionsDeck.path+"#show/full/62");
+  await button(lab,"Try a unit fraction divisor").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("quotient 64/3");
 });
 
 checkPublicRoute(equivalentDeck,["fdp-fraction-forms","fdp-terminating-decimals"],[

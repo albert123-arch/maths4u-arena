@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isFractionsModel} from "@/lib/public-fractions-tools";
 import {isEquivalentModel} from "@/lib/public-equivalent-tools";
 import {isChartsModel} from "@/lib/public-charts-tools";
 import {isOrganisingModel} from "@/lib/public-organising-tools";
@@ -34,6 +35,7 @@ const CollectingLab=dynamic(()=>import("./collecting-lab"));
 const OrganisingLab=dynamic(()=>import("./organising-lab"));
 const ChartsLab=dynamic(()=>import("./charts-lab"));
 const EquivalentLab=dynamic(()=>import("./equivalent-lab"));
+const FractionsLab=dynamic(()=>import("./fractions-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -53,6 +55,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isOrganisingModel(model))return <OrganisingLab model={model} values={values} change={change}/>;
   if(isChartsModel(model))return <ChartsLab model={model} values={values} change={change}/>;
   if(isEquivalentModel(model))return <EquivalentLab model={model} values={values} change={change}/>;
+  if(isFractionsModel(model))return <FractionsLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }
