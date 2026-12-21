@@ -2,6 +2,10 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-standard-form-large-numbers":["8","The coefficient is 3.08. The decimal point moves eight places, so the exponent is 8."],
+  "igcse-0580-standard-form-small-numbers":["-5","Moving the point five places to the right gives 8.06. Scaling it back requires an exponent of −5."],
+  "igcse-0580-standard-form-multiply-divide":["4","The first product is 28 times ten cubed. Exchanging 28 for 2.8 increases the exponent by one."],
+  "igcse-0580-standard-form-add-subtract":["7","The difference is 10.3 minus 9.6 ten-thousands, or 7000. In standard form the coefficient is 7."],
   "igcse-0580-indices-integer-laws":["10","Squaring a group of three fives gives six fives. Four more give ten."],
   "igcse-0580-indices-zero-negative":["36","The numerator is 1 and the divisor is one thirty-sixth. The quotient is 36."],
   "igcse-0580-indices-mixed-integer":["4","There are twelve factors of 2 in the numerator and ten in the denominator. Two factors remain, giving 4."],

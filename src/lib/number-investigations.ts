@@ -2,6 +2,30 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-standard-form-large-numbers":{
+    objective:"Choose the exponent for a large count",tier:"Core & Extended",
+    prediction:"Slide the decimal point one place to the left. What must happen to the power of ten if the value is to stay fixed?",
+    prompt:"A camera records 308 000 000 pixels. Write the count in standard form. What is the exponent on ten?",
+    hints:["Which digit should be the only one before the decimal point?","Move the point until the first factor is at least 1 and less than 10. Count the places moved.","For 51 000 the first factor is 5.1. Four places give an exponent of 4."],
+  },
+  "igcse-0580-standard-form-small-numbers":{
+    objective:"Choose the exponent for a small reading",tier:"Core & Extended",
+    prediction:"Which is larger if two equal positive coefficients have exponents −4 and −5? Compare their decimal forms.",
+    prompt:"A membrane is 0.0000806 metres thick. Write the measurement in standard form and give the signed exponent.",
+    hints:["Is the measurement greater or less than one metre?","Find the decimal shift that produces 8.06. Decide which sign restores the small number.","For 0.0032 the coefficient is 3.2. Dividing by a thousand restores the value, so the exponent is −3."],
+  },
+  "igcse-0580-standard-form-multiply-divide":{
+    objective:"Renormalise after a product",tier:"Core & Extended",
+    prediction:"When you multiply two numbers in standard form, must the final index be the sum of the starting indices? Test coefficients whose product exceeds 10.",
+    prompt:"Multiply the two values below. Write the result in standard form and enter the final exponent.", tex:"(4\\times10^6)(7\\times10^{-3})",
+    hints:["Check the product of the two coefficients first.","Combine the powers, then adjust the index if the coefficient is outside the allowed interval.","A coefficient of 18 beside ten cubed becomes 1.8 beside ten to the fourth power."],
+  },
+  "igcse-0580-standard-form-add-subtract":{
+    objective:"Align the powers before subtracting",tier:"Core & Extended",
+    prediction:"Does the larger exponent always survive a subtraction? Try two quantities that are close together.",
+    prompt:"Find the difference below in standard form. What is the coefficient of the result?", tex:"1.03\\times10^5-9.6\\times10^4",
+    hints:["What power of ten would make the subtraction easiest?","Express both terms in ten-thousands, then subtract their coefficients.","Thirty-two thousand minus twenty-seven thousand leaves five thousand. The exponent falls from 4 to 3."],
+  },
   "igcse-0580-indices-integer-laws":{
     objective:"Distinguish products from powers of powers",tier:"Core & Extended",
     prediction:"Do two groups of five identical factors produce the same index as five groups of two? Compare with multiplying the two separate powers.",

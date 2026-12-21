@@ -77,3 +77,11 @@ Syllabus C1.7 and E1.7, pages 14 and 33. SoW table.row 2.4. Separate multiplicat
 4 public routes, 46 worked examples, 9 published experiments and 34 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 205 tasks (24 choice, 75 short, 106 written).
 
 Local checks passed with 11 native tests and 5 browser scenarios. Last checked item fractional-extended · ig0580-new-ind1-v1-100. Next is Standard form · 1.1.0 · large-numbers. Check the next syllabus and SoW rows before release.
+
+## 8 · Standard form · 0580-number-standard-form 1.1.0
+
+Syllabus C1.8 and E1.8, pages 14 and 33. SoW table.row 9.2. Normalise large and small values. Recheck the exponent after a product or difference. Calculation routes support Papers 2, 3 and 4 only. For Core use Paper 3 for calculations. A development process recycled during the first browser run. The complete check was repeated on the fresh runtime.
+
+4 public routes, 40 worked examples, 9 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 210 tasks (24 choice, 81 short, 105 written).
+
+Local checks passed with 12 native tests and 5 browser scenarios. Last checked item add-subtract · ig0580-new-sf-v1-100. Next is Estimation · 1.1.0 · rounding-places. Check the next syllabus and SoW rows before release.
