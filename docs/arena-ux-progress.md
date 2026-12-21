@@ -1161,3 +1161,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Recorded the [public lesson and practice plan](ARENA-PUBLIC-LESSONS-AND-PRACTICE-PLAN-RU.md). The proposal keeps in-lesson practice unchanged and gives visitors a separate way to solve questions directly. Read and Presentation share a 60-minute lesson. Tutor access remains a separate owner-controlled decision.
 - Indexed 107 units and 601 source entries from 14 local schemes of work in a separate planning workbook. The entries await syllabus and public-content review. Proposed 32 experiments and an initial 0580 solids audit.
 - Checked the standalone English concept in Chrome at 320, 375, 736 and 1280 px with keyboard and simulated touch. Sample hints are predefined. No Arena code, data, access, provider or production changes.
+
+### 2026-12-21 · 0580 Mensuration public lesson audit
+
+- Recorded the [C5.4 and E5.4 audit](arena-0580-mensuration-sow-audit.md) against the 2025–2027 syllabus and scheme of work. Opened all 13 routes and mapped 24 combinations of solid, quantity and level. Evidence covers 13 proposed task scenarios directly and 11 through related examples. The first unresolved task is Solids 11, cylinder capacity from a diameter.
+- Verified the existing guest route to a question, local draft recovery, three consecutive checks and the sign-in prompt in Question bank. Checked 24 primary and three additional worked solutions at both 375 and 1280 px. Student and teacher preview checks used the server role context without creating login sessions.
+- Added coverage for the 24 selected tasks and isolated the 369 Mensuration model states within the shared registry. All seven native tests and 17 selected browser tests passed. Checksums for 22 local tables matched. No changes to lesson practice, application code, data, access, AI or production.

@@ -103,8 +103,50 @@ test("paper views preserve the shared sector work without returning Extended or 
   assert.deepEqual(papers.map(p=>[p.questions.length,p.marks,p.coreMarks]),[[14,35,28],[14,35,28]]);
 });
 
+test("C5.4 and E5.4 retain a surface and volume task for each solid on the selected paper",()=>{
+  const bank = new Map(current.questions.map(q=>[q.id,q.id]));
+  // Pin both entry points independently of the package data being checked.
+  // Each row gives the solid, measure, topic and the Core and Extended links.
+  const pairs = [
+    ["Cuboid", "Surface area", "prism-surface", ["09-Q001", 1, "item"], ["09-Q022", 2, "exam"]],
+    ["Cuboid", "Volume", "prisms", ["08-Q013", 1, "exam"], ["08-Q014", 2, "exam"]],
+    ["Prism", "Surface area", "prism-surface", ["09-Q017", 1, "exam"], ["09-Q018", 2, "exam"]],
+    ["Prism", "Volume", "prisms", ["08-Q001", 1, "item"], ["08-Q017", 2, "exam"]],
+    ["Cylinder", "Surface area", "prism-surface", ["09-Q005", 1, "item"], ["09-Q021", 2, "exam"]],
+    ["Cylinder", "Volume", "prisms", ["08-Q005", 1, "item"], ["08-Q021", 4, "exam"]],
+    ["Sphere", "Surface area", "spheres", ["igcse-0580-mensuration-spheres-P2-0", 1, "item"], ["11-Q014", 2, "exam"]],
+    ["Sphere", "Volume", "spheres", ["11-Q001", 1, "item"], ["11-Q017", 2, "exam"]],
+    ["Pyramid", "Surface area", "cones", ["10-Q013", 1, "exam"], ["10-Q014", 2, "exam"]],
+    ["Pyramid", "Volume", "cones", ["10-Q009", 1, "item"], ["10-Q010", 2, "item"]],
+    ["Cone", "Surface area", "cones", ["10-Q005", 1, "item"], ["10-Q006", 2, "item"]],
+    ["Cone", "Volume", "cones", ["10-Q001", 1, "item"], ["10-Q018", 2, "exam"]],
+  ] as const;
+  const checked = new Set<string>();
+  for (const [solid,measure,key,core,extended] of pairs) {
+    const t = topic(key);
+    for (const [suffix,paper,mode] of [core,extended]) {
+      const id = suffix.startsWith("igcse-") ? suffix : prefix+suffix;
+      const q = current.questions.find(row=>row.id===id);
+      const label = [solid,measure,id].join(" ");
+      assert.ok(q,label);
+      assert.equal(q.lesson,key,label);
+      const written = mode==="exam";
+      const view = squarePublicLesson(t,bank,written ? {paper,exam:id} : {paper,item:id});
+      assert.equal(written ? view.initialExamUid : view.initialUid,id,label);
+      assert.equal(view.questions.find(row=>row.uid===id)?.manual,written,label);
+      assert.ok(q.solution_html.trim(),label);
+      checked.add(id);
+    }
+  }
+  assert.equal(checked.size,24);
+  assert.equal(squarePublicQuestion(topic("prisms"),prefix+"08-Q021",2),undefined);
+});
+
 test("all native model control endpoints produce finite diagrams and results",()=>{
-  let states = 0;
+  // Lower Secondary shares the model registry. Exercise every model, but
+  // keep the 0580 baseline tied to the models used by this chapter.
+  const chapterModels = new Set<string>(current.lessons.map(lesson => lesson.key));
+  let chapterStates = 0;
   for(const id of Object.keys(mensurationModels) as MensurationModel[]) {
     for(const core of id==="sectors" ? [false,true] : [false]) {
       const controls = mensurationControls(id,core);
@@ -118,12 +160,12 @@ test("all native model control endpoints produce finite diagrams and results",()
         const figure = mensurationModels[id].evaluate(values);
         assert.ok(figure.shapes.length && figure.results.every(r=>Number.isFinite(r.amount)),id);
         assert.doesNotMatch(JSON.stringify(figure),/NaN|Infinity|undefined/);
-        states++;
+        if (chapterModels.has(id)) chapterStates++;
       }
       check(0,{});
     }
   }
-  assert.equal(states,369);
+  assert.equal(chapterStates,369);
   assert.ok(coreSectorAngles.every(angle=>360%angle===0));
   const results = (id:MensurationModel,values:Record<string,number>)=>mensurationModels[id].evaluate(values).results.map(r=>r.amount);
   assert.deepEqual(results("units",{factor:100,power:2}),[100,10000]);
