@@ -12,7 +12,8 @@ export const course=[
   {name:"Chapter review",section:"1.R",path:lessonPath+"/number-review",anchor:"show",id:"review",topic:"classify"},
   {name:"Using letters to represent unknown values",section:"2.1",path:lessonPath+"/using-letters",anchor:"show",id:"letters",topic:"intro-algebra-letters"},
   {name:"Substitution",section:"2.2",path:lessonPath+"/substitution",anchor:"show",id:"substitution",topic:"intro-algebra-substitution"},
-  {name:"Simplifying expressions",section:"2.3",path:lessonPath+"/simplifying-expressions",anchor:"show",id:"simplifying",topic:"manipulation-collect-like-terms"}
+  {name:"Simplifying expressions",section:"2.3",path:lessonPath+"/simplifying-expressions",anchor:"show",id:"simplifying",topic:"manipulation-collect-like-terms"},
+  {name:"Working with brackets",section:"2.4",path:lessonPath+"/working-with-brackets",anchor:"show",id:"brackets",topic:"manipulation-single-brackets"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra"};
@@ -36,7 +37,8 @@ export const pathLessons={
   "estimation-rounding-places":"rounding","estimation-significant-figures":"rounding","estimation-estimate-calculations":"rounding","estimation-appropriate-accuracy":"rounding",
   "intro-algebra-letters":"letters",
   "intro-algebra-substitution":"substitution","intro-algebra-formulae":"substitution",
-  "manipulation-collect-like-terms":"simplifying","af-factorise-and-restrict":"simplifying"
+  "manipulation-collect-like-terms":"simplifying","af-factorise-and-restrict":"simplifying",
+  "manipulation-single-brackets":"brackets","manipulation-double-brackets":"brackets","manipulation-extended-products":"brackets"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");

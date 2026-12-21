@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isBracketsModel} from "@/lib/public-brackets-tools";
 import {isSimplifyingModel} from "@/lib/public-simplifying-tools";
 import {isSubstitutionModel} from "@/lib/public-substitution-tools";
 import {isLettersModel} from "@/lib/public-letters-tools";
@@ -10,6 +11,7 @@ const RoundingLab=dynamic(()=>import("./rounding-lab"));
 const LettersLab=dynamic(()=>import("./letters-lab"));
 const SubstitutionLab=dynamic(()=>import("./substitution-lab"));
 const SimplifyingLab=dynamic(()=>import("./simplifying-lab"));
+const BracketsLab=dynamic(()=>import("./brackets-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -17,6 +19,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isLettersModel(model))return <LettersLab model={model} values={values} change={change}/>;
   if(isSubstitutionModel(model))return <SubstitutionLab model={model} values={values} change={change}/>;
   if(isSimplifyingModel(model))return <SimplifyingLab model={model} values={values} change={change}/>;
+  if(isBracketsModel(model))return <BracketsLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }

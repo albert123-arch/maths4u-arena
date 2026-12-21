@@ -5,6 +5,7 @@ import {reviewDeck} from "../../src/lib/public-review-deck";
 import {lettersDeck} from "../../src/lib/public-letters-deck";
 import {substitutionDeck} from "../../src/lib/public-substitution-deck";
 import {simplifyingDeck} from "../../src/lib/public-simplifying-deck";
+import {bracketsDeck} from "../../src/lib/public-brackets-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -21,7 +22,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -237,6 +238,29 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(bracketsDeck,["manipulation-single-brackets","manipulation-double-brackets","manipulation-extended-products"],[
+  [1,[-2,3,-4,1],/Expanded · −6x\+8/],[18,[6,9,-4],/Area 6x−24.*54 − 24 = 30/],
+  [27,[-3,2,-5,1,2],/−6x²\+15xy/],[37,[-1,4,-3,2,3],/−4x\+3y−2/],
+  [45,[3,-4,-3,5],/Collected · −27/],[55,[2,-5,3,2,2],/6x²−11x−10/],
+  [68,[3,5,6,1],/Product 24.*claim 22.*counterexample/],[77,[2,3,1,-2,4],/2x²−xy−6y²/],
+  [81,[1,2,3,6],/x³\+6x²\+11x\+6/]
+]);
+
+test("2.4 select an individual product and challenge a claim with the keyboard",async({page})=>{
+  const lab=page.locator("[data-lab]"),image=lab.getByRole("img");
+  await page.goto(bracketsDeck.path+"#show/full/55");
+  await button(lab,"Product 2").click();
+  await expect(image).toHaveAccessibleName("x times 5 equals 5x");
+  await lab.getByRole("slider",{name:"Trace product"}).press("ArrowRight");
+  await expect(image).toHaveAccessibleName("3 times x equals 3x");
+  await page.goto(bracketsDeck.path+"#show/full/68");
+  await button(lab,"Check model").click();
+  await expect(lab.locator('[role="status"]')).toContainText("same here only");
+  await button(lab,"x = 1").press("Enter");
+  await button(lab,"Check model").click();
+  await expect(lab.locator('[role="status"]')).toContainText("counterexample");
 });
 
 checkPublicRoute(simplifyingDeck,["manipulation-collect-like-terms","af-factorise-and-restrict"],[
