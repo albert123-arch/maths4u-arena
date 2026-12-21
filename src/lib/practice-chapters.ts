@@ -9,6 +9,7 @@ export const practiceChapters = [
   {slug:"number-four-operations", title:"The four operations", anchor:"igcse-0580-operations-signed", topic:"signed", paper:0},
   {slug:"number-indices", title:"Indices I", anchor:"igcse-0580-indices-integer-laws", topic:"integer-laws", paper:0},
   {slug:"number-standard-form", title:"Standard form", anchor:"igcse-0580-standard-form-large-numbers", topic:"large-numbers", paper:1},
+  {slug:"number-estimation", title:"Estimation", anchor:"igcse-0580-estimation-rounding-places", topic:"rounding-places", paper:1},
 ];
 
 export const practiceChapter=(slug:unknown)=>practiceChapters.find(item=>item.slug===slug);

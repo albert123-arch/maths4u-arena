@@ -7,6 +7,10 @@ export type Investigation = {
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-estimation-rounding-places":{chapter:"0580-number-estimation",version:"1.1.0"},
+  "igcse-0580-estimation-significant-figures":{chapter:"0580-number-estimation",version:"1.1.0"},
+  "igcse-0580-estimation-estimate-calculations":{chapter:"0580-number-estimation",version:"1.1.0"},
+  "igcse-0580-estimation-appropriate-accuracy":{chapter:"0580-number-estimation",version:"1.1.0"},
   "igcse-0580-standard-form-large-numbers":{chapter:"0580-number-standard-form",version:"1.1.0"},
   "igcse-0580-standard-form-small-numbers":{chapter:"0580-number-standard-form",version:"1.1.0"},
   "igcse-0580-standard-form-multiply-divide":{chapter:"0580-number-standard-form",version:"1.1.0"},

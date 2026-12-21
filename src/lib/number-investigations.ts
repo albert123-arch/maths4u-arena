@@ -2,6 +2,30 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-estimation-rounding-places":{
+    objective:"Read the midpoint before rounding",tier:"Core & Extended",
+    prediction:"Move just below and then just above a midpoint on a number line. Which neighbouring value is nearer each time?",
+    prompt:"A trail is measured as 12.946 km. Round it to the nearest tenth of a kilometre.",
+    hints:["Which digit gives the tenths?","Compare the hundredths digit with 5. Avoid rounding the thousandths first.","7.349 is below the midpoint 7.35. To one decimal place it is 7.3."],
+  },
+  "igcse-0580-estimation-significant-figures":{
+    objective:"Count from the first non-zero digit",tier:"Core & Extended",
+    prediction:"Keep the significant digits fixed and move the decimal point. Does the number of decimal places stay fixed too?",
+    prompt:"A signal lasts 0.007964 seconds. Round the time to three significant figures.",
+    hints:["Where does the first non-zero digit occur?","Count from the 7 and inspect the next digit after the first three significant digits.","0.004572 to three significant figures is 0.00457. Leading zeroes do not count."],
+  },
+  "igcse-0580-estimation-estimate-calculations":{
+    objective:"Estimate with one significant figure",tier:"Core & Extended",
+    prediction:"If both the numerator and denominator are rounded up, must the quotient increase? Compare before deciding.",
+    prompt:"Estimate the calculation below by rounding every input to one significant figure first.", tex:"\\frac{47.6\\times82.1}{21.3}",
+    hints:["Can you choose easy numbers near each of the three inputs?","Round the two factors and the divisor independently. Work mentally with the rounded values.","For 28 times 19 divided by 6.2, use 30 times 20 divided by 6 to estimate 100."],
+  },
+  "igcse-0580-estimation-appropriate-accuracy":{
+    objective:"Match the rounding rule to the decision",tier:"Core & Extended",
+    prediction:"When can rounding to the nearest whole unit leave a job unfinished? Compare buying containers and filling them completely.",
+    prompt:"A mural needs 16.2 litres of paint. Each tin contains 4 litres. Find the smallest number of full tins to buy.",
+    hints:["Will a fraction of a tin be available to buy?","After division, test whether the smaller whole count provides enough paint.","If 19 pupils travel in cars of capacity 6, three cars leave one pupil behind. Four cars are needed."],
+  },
   "igcse-0580-standard-form-large-numbers":{
     objective:"Choose the exponent for a large count",tier:"Core & Extended",
     prediction:"Slide the decimal point one place to the left. What must happen to the power of ten if the value is to stay fixed?",

@@ -85,3 +85,11 @@ Syllabus C1.8 and E1.8, pages 14 and 33. SoW table.row 9.2. Normalise large and 
 4 public routes, 40 worked examples, 9 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 210 tasks (24 choice, 81 short, 105 written).
 
 Local checks passed with 12 native tests and 5 browser scenarios. Last checked item add-subtract · ig0580-new-sf-v1-100. Next is Estimation · 1.1.0 · rounding-places. Check the next syllabus and SoW rows before release.
+
+## 9 · Estimation · 0580-number-estimation 1.1.0
+
+Syllabus C1.9 and E1.9, pages 14 and 34. SoW table.row 4.3. Check midpoints, leading zeroes and one-significant-figure estimates. Use whole containers to distinguish a practical decision from nearest-integer rounding.
+
+4 public routes, 40 worked examples, 9 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 210 tasks (40 choice, 66 short, 104 written).
+
+Local checks passed with 13 native tests and 5 browser scenarios. Last checked item appropriate-accuracy · ig0580-new-est-v1-099. Next is Limits of accuracy · 1.1.0 · single-measurements. Check the next syllabus and SoW rows before release.

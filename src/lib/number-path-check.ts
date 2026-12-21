@@ -2,6 +2,10 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-estimation-rounding-places":["12.9","The midpoint between 12.9 and 13.0 is 12.95. The measured value lies just below it."],
+  "igcse-0580-estimation-significant-figures":["0.00796","Keep 7, 9 and 6. The following digit is 4, so the rounded value is 0.00796."],
+  "igcse-0580-estimation-estimate-calculations":["200","The estimate is 50 times 80 divided by 20, giving 200."],
+  "igcse-0580-estimation-appropriate-accuracy":["5","Four tins hold only 16 litres. Five tins cover the whole mural."],
   "igcse-0580-standard-form-large-numbers":["8","The coefficient is 3.08. The decimal point moves eight places, so the exponent is 8."],
   "igcse-0580-standard-form-small-numbers":["-5","Moving the point five places to the right gives 8.06. Scaling it back requires an exponent of −5."],
   "igcse-0580-standard-form-multiply-divide":["4","The first product is 28 times ten cubed. Exchanging 28 for 2.8 increases the exponent by one."],
