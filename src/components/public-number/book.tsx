@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useState } from "react";
-import { fullLesson, groups, hour, lessonName, reader } from "@/lib/public-number-deck";
+import {course} from "@/lib/public-lesson";
+import {useDeck} from "./deck-context";
 import s from "./show.module.css";
 
 export const palettes=["Jade","Lake","Linen","Night"];
@@ -23,13 +24,14 @@ export function Bookmark({on,toggle,label}:{on:boolean;toggle:()=>void;label:str
 export type Visit={n:number;full:boolean};
 type Props={go:(n:number,full:boolean)=>void;last:Visit|null;marks:number[];toggle:(n:number)=>void;theme:React.ReactNode};
 export function Book({go,last,marks,toggle,theme}:Props){
+  const {fullLesson,hour,groups,reader,name:lessonName,section}=useDeck();
   const [search,find]=useState(""),[saved,filter]=useState(false),[index,choose]=useState(0);
   const term=search.trim().toLowerCase();
   const group=groups[index];
   const items=fullLesson.filter(q=> (!saved||marks.includes(q.n))&&
-    (term?(q.title+" "+q.prompt).toLowerCase().includes(term)||q.n===Number(term):saved||q.n>=group.start&&q.n<(groups[index+1]?.start??61)));
+    (term?(q.title+" "+q.prompt).toLowerCase().includes(term)||q.n===Number(term):saved||q.n>=group.start&&q.n<(groups[index+1]?.start??Infinity)));
   function select(i:number){choose(i);find("");filter(false);}
-  const showMain=(!saved||marks.includes(0))&&(!term||("1.1 "+lessonName).toLowerCase().includes(term));
+  const showMain=(!saved||marks.includes(0))&&(!term||(section+" "+lessonName).toLowerCase().includes(term));
   return <main className={s.library}><section className={s.spread}>
     <aside className={s.left}>
       <div className={s.kicker}>Public library · 0580</div>
@@ -45,6 +47,8 @@ export function Book({go,last,marks,toggle,theme}:Props){
         <div><div className={s.kicker}>IGCSE Mathematics · Core &amp; Extended</div><h2>Number</h2></div>
         <div className={s.actions}><Spiral/>{theme}</div>
       </div>
+      <nav className={s.lessonPicker} aria-label="Number lessons">{course.map(item=>
+        <Link key={item.id} href={item.path} prefetch={false} aria-current={item.section===section?"page":undefined}>{item.section} {item.name}</Link>)}</nav>
       <div className={s.jump}>
         <button aria-label="Previous section" disabled={!index} onClick={()=>select(index-1)}>←</button>
         <select aria-label="Section" value={index} onChange={e=>select(+e.target.value)}>{groups.map((g,i)=><option key={g.title} value={i}>{String(i+1).padStart(2,"0")} · {g.title}</option>)}</select>
@@ -52,7 +56,7 @@ export function Book({go,last,marks,toggle,theme}:Props){
       </div>
       {showMain&&<>
         <div className={s.quick}>
-          <div><div className={s.kicker}>Quick start · 60 min</div><h3>1.1 {lessonName}</h3></div>
+          <div><div className={s.kicker}>Quick start · 60 min</div><h3>{section} {lessonName}</h3></div>
           <button className={s.solid} onClick={()=>go(0,false)}>Start lesson →</button>
         </div>
         {last&&<button className={s.resume} onClick={()=>go(last.n,last.full)}>Resume {last.full?"full lesson":"60 min"} · Question {last.n} →</button>}

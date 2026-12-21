@@ -49,6 +49,9 @@
 .tabs{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
 .shell .tabs button{border:0;border-bottom:2px solid transparent;background:none;box-shadow:none;padding:4px 0;color:var(--muted);border-radius:0}
 .shell .tabs button[aria-pressed=true]{color:var(--jade);border-color:var(--jade)}
+.lessonPicker{display:flex;flex-wrap:wrap;margin-top:18px;gap:0 22px;border-bottom:1px solid var(--edge)}
+.lessonPicker a{display:flex;align-items:center;min-height:44px;padding:9px 0;color:var(--muted);border-bottom:3px solid transparent;text-decoration:none}
+.lessonPicker a[aria-current=page],.lessonPicker a:hover{color:var(--jade);border-color:var(--jade)}
 .jump{display:grid;grid-template-columns:46px 1fr 46px;gap:9px;margin:23px 0}
 .shell .jump select{font-weight:640}
 .spiral{width:clamp(74px,9vw,138px)}
@@ -126,6 +129,15 @@
 .slider{display:grid;grid-template-columns:minmax(74px,auto) minmax(60px,1fr) minmax(36px,auto);align-items:center;gap:12px;line-height:1.2;font-weight:550;font-size:14px}
 .slider output{text-align:right;font-variant-numeric:tabular-nums}
 .shell .slider input[type=range]{border:0;min-width:0;height:38px;width:100%;padding:0;box-shadow:none;background:transparent;cursor:grab}
+.factorRows{display:grid;gap:10px;margin:15px 0}
+.factorRows>div>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.factorRows button{padding:6px;min-width:42px;font-size:16px}
+.factorRows>strong{color:var(--deep)}
+.targets{border-collapse:collapse;width:100%;margin:14px 0;font-variant-numeric:tabular-nums;color:var(--ink)}
+.targets caption{font:700 22px/1.5 var(--serif);color:var(--deep)}
+.targets :is(th,td){padding:10px 4px;text-align:center;border-bottom:1px solid var(--edge);background:var(--page)}
+.targets td[data-match]{font-weight:700;color:var(--copper)}
+.targets td[data-match=true]{color:var(--deep);background:var(--tint)}
 .lab .actions,.edit{margin-top:12px}
 .columns{margin:25px 0 20px}
 .columns>div:first-child{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:22px}
@@ -203,6 +215,8 @@
   .columns>div:first-child{grid-template-columns:repeat(2,1fr)}
   .columns>div:first-child button{min-height:45px}
   .slider{gap:5px;font-size:13px}
+  .jump{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px}
+  .shell .jump select{padding:8px 4px}
   .quick{flex-wrap:wrap;padding:16px}
   .quick .solid{font-size:15px}
   .launch{gap:7px;flex-wrap:wrap}
@@ -218,6 +232,10 @@
   .shell .tabs button{font-size:13px}
   .shell .left .tabs{flex-wrap:nowrap}
   .info,.plan{padding:16px}
+}
+@media(max-width:360px){
+  .jump{grid-template-columns:1fr 1fr}
+  .jump select{grid-column:1/-1;grid-row:1}
 }
 @media print{
   .shell .board,.shell .head,.shell .foot,.shell button{display:none}

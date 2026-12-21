@@ -1,7 +1,7 @@
 // Original public self-study material. These are ungraded teaching cards, never Task versions.
-export const lessonName = "Different types of numbers";
-export const lessonPath = "/lessons/0580";
-export const reader = "/courses/maths4u-0580/topics/igcse-0580-number-classify";
+import {assemble,course,type Card,type NumberModel as Model} from "./public-lesson";
+export {lessonPath,type Card,type Model} from "./public-lesson";
+export const lessonName=course[0].name;
 export const groups = [
   {title:"Counting and grouping", min:6, start:1, picks:[1,6], aim:"Read tallies in groups and test a remainder."},
   {title:"Number families", min:10, start:9, picks:[9,12,17], aim:"Apply several labels to one value, including zero."},
@@ -16,12 +16,6 @@ export function section(n:number) {
   return groups.filter(g=>g.start<=n).at(-1) ?? groups[0];
 }
 
-export type Model="tally"|"labels"|"pairs"|"fraction"|"root"|"line"|"digits";
-export type Card={
-  n:number; title:string; prompt:string; model:Model; seed:number[];
-  choices?:string[]; answer:string; hint:string; steps:string[];
-  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set";
-};
 const cards: Card[]=[];
 function task(title:string,prompt:string,model:Model,seed:number[],answer:string,hint:string,
   reasoning:string,conclusion:string,format:Card["format"]="value",choices?:string[]){
@@ -110,7 +104,20 @@ task("Exit · Restore the counter","A museum’s visitor counter is read as one 
 
 export const fullLesson:readonly Card[]=cards;
 export const allNumbers=cards.map(q=>q.n);
-export const labNames:Record<Model,string>={
-  tally:"Tally workshop",labels:"Number cards",pairs:"Pair the counters",fraction:"Fraction strips",
-  line:"Compare two points",digits:"Place value columns",root:"Square root explorer"
-};
+
+export const typesDeck=assemble(course[0],groups,fullLesson,{model:"labels",seed:[0]},{
+  hook:"Can zero be even, square and a cube at the same time?",
+  objective:"Classify exact values, compare them using symbols and read or write large numbers up to billions.",
+  success:"I can justify each label, find every true comparison and keep empty place-value groups.",
+  codes:"C1.1 / E1.1 · C1.5 / E1.5",
+  homework:"Choose a number that belongs to at least four families. Justify every label and write a comparison with another card that is true for three different signs.",
+  examples:[
+  ["Read a tally", "A diagonal closes a group of five. With four complete groups and three more strokes, count ~4\\times5+3=23~. Check by regrouping into pairs. One stroke is left over."],
+  ["Classify a card", "Try each definition separately. For example, ~36=6^2=2\\times18~. It is natural, an even integer, square and rational. It is not prime because 6 divides it. It lies between ~3^3~ and ~4^3~."],
+  ["Use a factor pair", "With 28 counters you can make rows of 4 with no spare counters. So 4 is a factor of 28 and 28 is a multiple of 4. Each complete row contains two pairs, making the total even."],
+  ["Test an exact value", "A rational number can be written as a fraction of integers with a non-zero denominator. For example, ~0.125=\\frac{125}{1000}=\\frac18~. A repeating decimal is rational too. In contrast, ~\\sqrt{10}~ is irrational because 10 is a positive integer that is not a square."],
+  ["Compare in a common form", "Write ~\\frac34~ as 0.75. It lies to the right of 0.7, so it is greater. The symbols ~>~, ~\\geq~ and ~\\ne~ are all true. Read in the other direction, ~0.7<\\frac34~."],
+  ["Read a large number", "Split ~7\\,005\\,000\\,012~ into groups of three from the right. The groups stand for billions, millions, thousands and units. Read it as seven billion, five million and twelve. The silent thousands still take three places."],
+]
+});
+export const reader=typesDeck.reader;

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import {course} from "@/lib/public-lesson";
 import type { NumberPilot, NumberPrompt } from "@/lib/number-lesson-index";
 import { numberLessons, numberSupport } from "@/lib/number-lessons";
 import { Button } from "./controls";
@@ -69,10 +70,11 @@ export default function NumberLesson({pilot,path}:{pilot:NumberPilot;path:string
       </>;
     }
   }
+  const launch=course.find(item=>item.topic===topic);
   return <>
-    {topic==="classify" && pilot.version==="1.2.0" && <div className={styles.actions}>
-      <Link className="button" href="/lessons/0580#different-types-of-numbers/60" prefetch={false}>Different types of numbers · Start 60 min lesson →</Link>
-      <Link className="button secondary" href="/lessons/0580" prefetch={false}>Public lessons</Link>
+    {launch && pilot.version==="1.2.0" && <div className={styles.actions}>
+      <Link className="button" href={launch.path+"#"+launch.anchor+"/60"} prefetch={false}>{launch.name} · Start 60 min lesson →</Link>
+      <Link className="button secondary" href={launch.path} prefetch={false}>Public lessons</Link>
     </div>}
     <LessonFormats {...pilot} path={path} renderStep={renderStep}/>
   </>;

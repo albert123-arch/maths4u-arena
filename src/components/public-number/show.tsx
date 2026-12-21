@@ -2,26 +2,27 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { allNumbers, fullLesson, hour, lessonName, type Card, reader } from "@/lib/public-number-deck";
+import type {Deck} from "@/lib/public-lesson";
+import {factorLabs,isFactorModel} from "@/lib/public-factor-tools";
+import {DeckContext} from "./deck-context";
 import { Book, palettes, Theme, type Visit } from "./book";
 import { Board, type Pad } from "./board";
 import { experiments } from "./lab";
 import { List, Notes, Plan, Question, type Attempt } from "./questions";
 import s from "./show.module.css";
 
-const anchor="different-types-of-numbers";
-const key="arena.public.0580.types.v1";
+const themeKey="arena.public.0580.theme";
 const panels={plan:"60 minute plan",notes:"Method notes",list:"Questions",timer:"Lesson timer",guide:"Lab guide",
   route:"Choose a route",help:"Controls",reset:"Reset self-checks?",finish:"Lesson complete",contents:"Chapter 1 · Number"};
 type Panel=keyof typeof panels;
 type Settings={palette:string;marks:number[];last:Visit|null;checks:boolean};
 const defaults:Settings={palette:"Jade",marks:[],last:null,checks:true};
-function readSettings():Settings {
+function readSettings(key:string,allNumbers:number[]):Settings {
   try{
-    const obj=JSON.parse(localStorage.getItem(key)??"null");
-    if(!obj||typeof obj!=="object")return defaults;
+    const obj=JSON.parse(localStorage.getItem(key)??"null")??{};
+    const theme=localStorage.getItem(themeKey)??obj.palette;
     return {
-      palette:palettes.includes(obj.palette)?obj.palette:defaults.palette,
+      palette:palettes.includes(theme)?theme:defaults.palette,
       marks:Array.isArray(obj.marks)?[0,...allNumbers].filter(n=>obj.marks.includes(n)):[],
       last:obj.last&&allNumbers.includes(obj.last.n)&&typeof obj.last.full==="boolean"?obj.last:null,
       checks:obj.checks!==false
@@ -32,7 +33,7 @@ const watch=(fn:()=>void)=>{
   window.addEventListener("hashchange",fn);
   return ()=>window.removeEventListener("hashchange",fn);
 };
-function readVisit(hash:string):Visit|null {
+function readVisit(hash:string,{anchor,allNumbers,hour}:Deck):Visit|null {
   const [,name,mode,part]=hash.match(/^#([\w-]+)(?:\/(full|60)(?:\/(\d{1,2}))?)?$/)??[];
   if(name!==anchor)return null;
   const n=Number(part)||0;
@@ -67,8 +68,11 @@ function useTimer(){
   </div>};
 }
 
-export default function NumberShow(){
-  const visit=readVisit(useSyncExternalStore(watch,()=>location.hash,()=>""));
+export default function NumberShow({deck}:{deck:Deck}){
+  const {id,anchor,name:lessonName,fullLesson,allNumbers,hour,reader,section}=deck;
+  const key="arena.public.0580."+id+".v1";
+  const exit=deck.groups.at(-1)!.picks;
+  const visit=readVisit(useSyncExternalStore(watch,()=>location.hash,()=>""),deck);
   const n=visit?.n??0,full=visit?.full??false;
   const [settings,configure]=useState<Settings>(defaults);
   const [attempts,answer]=useState<Record<number,Attempt>>({});
@@ -81,14 +85,19 @@ export default function NumberShow(){
   const pos=list.indexOf(n);
   const attempt=attempts[n]??{},pad=pads[n]??{};
   const q=fullLesson[n-1];
-  const current:Card=q??{...fullLesson[8],model:"labels",seed:[0]};
+  const current=q??deck.intro;
+  const guidance=isFactorModel(current.model)?factorLabs[current.model].guide:experiments[current.model];
   const shown=attempt.shown??0;
   const timer=useTimer();
   const score=(numbers:number[])=>numbers.reduce((sum,i)=>sum+Number(attempts[i]?.result?.correct===true),0);
   const attempted=(numbers:number[])=>numbers.filter(i=>attempts[i]?.result!==undefined).length;
   function persist(change:Partial<Settings>){
     const next={...settings,...change};
-    configure(next);try{localStorage.setItem(key,JSON.stringify(next));}catch{/* Private browsing may disallow storage. */}
+    configure(next);
+    try{
+      localStorage.setItem(key,JSON.stringify(next));
+      if(change.palette)localStorage.setItem(themeKey,change.palette);
+    }catch{/* Private browsing may disallow storage. */}
   }
   function toggle(i:number){persist({marks:marks.includes(i)?marks.filter(m=>m!==i):[...marks,i]});}
   const theme=<Theme value={palette} change={value=>persist({palette:value})}/>;
@@ -97,10 +106,10 @@ export default function NumberShow(){
   function go(to:number,route=full){
     open(null);
     if(to<0){location.hash="contents";return;}
-    if(to>60){open("finish");return;}
+    if(to>fullLesson.length){open("finish");return;}
     location.hash=anchor+"/"+(route?"full":"60")+(to?"/"+to:"");
   }
-  function next(){go(list[pos+1]??61);}
+  function next(){go(list[pos+1]??fullLesson.length+1);}
   function back(){go(n?list[pos-1]??0:-1);}
   function reveal(){if(!n)next();else patch({shown:Math.min(shown+1,q.steps.length)});}
   async function fullscreen(){
@@ -113,7 +122,7 @@ export default function NumberShow(){
   }
   useEffect(()=>{
     function sync(){
-      const stored=readSettings(),route=readVisit(location.hash);
+      const stored=readSettings(key,allNumbers),route=readVisit(location.hash,deck);
       if(route?.n){
         stored.last=route;
         try{localStorage.setItem(key,JSON.stringify(stored));}catch{/* Use memory only. */}
@@ -125,7 +134,7 @@ export default function NumberShow(){
     sync();document.addEventListener("fullscreenchange",size);
     window.addEventListener("hashchange",sync);
     return ()=>{document.removeEventListener("fullscreenchange",size);window.removeEventListener("hashchange",sync);};
-  },[]);
+  },[allNumbers,deck,key]);
   useEffect(()=>{
     const d=modal.current;
     if(!d)return;
@@ -155,11 +164,11 @@ export default function NumberShow(){
     return ()=>document.removeEventListener("keydown",keys);
   });
   const summary=<div className={s.info}><h3>{score(list)} correct from {attempted(list)} attempted</h3>
-    <p>Exit check · {score([58,59,60])} of 3 correct. These self-checks do not affect your marks.</p>
-    <p>Independent work · Choose a number that belongs to at least four families. Justify every label and write a comparison with another card that is true for three different signs.</p>
+    <p>Exit check · {score(exit)} of {exit.length} correct. These self-checks do not affect your marks.</p>
+    <p>Independent work · {deck.homework}</p>
     <div className={s.actions}>
       {list.some(i=>!attempts[i]?.result?.correct)&&<button onClick={()=>go(list.find(i=>!attempts[i]?.result?.correct)!)}>Review first unfinished</button>}
-      <button onClick={()=>go(58)}>Retry exit</button>
+      <button onClick={()=>go(exit[0])}>Retry exit</button>
       <Link className={s.solid} href={reader+"#practice"}>Practice →</Link>
       <button onClick={()=>go(-1)}>Lessons</button>
     </div>
@@ -174,14 +183,14 @@ export default function NumberShow(){
       case "notes":return <Notes notes={pad.note??""} write={note=>updatePad({note})}/>;
       case "route":return <div className={s.info}>
         <div className={s.actions}>{[false,true].map(mode=><button key={String(mode)} aria-pressed={full===mode}
-          onClick={()=>go(mode||!n?n:hour.find(i=>i>=n)??60,mode)}>{mode?"Full lesson · 60 questions":"60 min · 19 questions"}</button>)}</div>
+          onClick={()=>go(mode||!n?n:hour.find(i=>i>=n)??fullLesson.length,mode)}>{mode?"Full lesson · "+fullLesson.length+" questions":"60 min · "+hour.length+" questions"}</button>)}</div>
         <p>The full lesson includes every question. The timed route moves to the next selected question if this one is outside the selection.</p>
         <label><input type="checkbox" checked={checks} onChange={e=>persist({checks:e.target.checked})}/> Show self-check fields</label>
       </div>;
-      case "guide":return <div className={s.info}>{experiments[current.model].map((line,i)=><section key={line}><h3>{["Predict","Explore","Explain"][i]}</h3><p>{line}</p></section>)}
+      case "guide":return <div className={s.info}>{guidance.map((line,i)=><section key={line}><h3>{["Predict","Explore","Explain"][i]}</h3><p>{line}</p></section>)}
         <p>Use Edit to enter exact values. Check model reveals the result of the experiment. Reset restores the starting values for this screen.</p></div>;
       case "contents":return <div className={s.info}>
-        <h3>1.1 {lessonName}</h3>
+        <h3>{section} {lessonName}</h3>
         <div className={s.actions}><button onClick={()=>go(-1)}>Lessons</button><button onClick={()=>go(0)}>Objectives</button>
           <button onClick={()=>open("plan")}>60 min plan</button><button onClick={()=>open("list")}>Questions</button>
           <button onClick={()=>open("help")}>Help</button></div>
@@ -195,11 +204,11 @@ export default function NumberShow(){
       </div>;
     }
   }
-  return <div ref={shell} data-palette={palette} className={s.shell}>
+  return <DeckContext.Provider value={deck}><div ref={shell} data-palette={palette} className={s.shell}>
     {!visit?<Book go={go} theme={theme} last={settings.last} marks={marks} toggle={toggle}/>:<main className={s.stage} data-focus={fallback}>
       <header className={s.head}>
         <button aria-label="Chapter and lesson menu" onClick={()=>open("contents")}>☰ <span>0580</span></button>
-        <div className={s.identity}><small>Public lesson · 1.1</small><b>{lessonName}</b></div>
+        <div className={s.identity}><small>Public lesson · {section}</small><b>{lessonName}</b></div>
         <div className={s.topTools}>
           <button onClick={()=>open("route")}>{full?"Full lesson":"60 min"} ▾</button>
           <button aria-label="Lesson timer" data-alarm={timer.label==="00:00"} onClick={()=>open("timer")}>◷ {timer.label}</button>
@@ -212,12 +221,12 @@ export default function NumberShow(){
           {!q?<div className={s.cover}>
             <div className={s.kicker}>0580 · Number · Core &amp; Extended</div>
             <h1>{lessonName}</h1>
-            <p className={s.subtitle}>Can zero be even, square and a cube at the same time?</p>
+            <p className={s.subtitle}>{deck.hook}</p>
             <h3>Lesson objective</h3>
-            <p>Classify exact values, compare them using symbols and read or write large numbers up to billions.</p>
+            <p>{deck.objective}</p>
             <h3>Success check</h3>
-            <p>I can justify each label, find every true comparison and keep empty place-value groups.</p>
-            <small>C1.1 / E1.1 · C1.5 / E1.5 · {hour.length} selected · {allNumbers.length} total</small>
+            <p>{deck.success}</p>
+            <small>{deck.codes} · {hour.length} selected · {allNumbers.length} total</small>
             <div className={s.actions}><button onClick={()=>open("plan")}>60 min plan</button><button onClick={()=>open("list")}>Questions</button>
               <button onClick={()=>go(-1)}>Chapter</button></div>
           </div>:<Question card={q} attempt={attempt} patch={patch} check={checks} marked={marks.includes(n)} toggle={()=>toggle(n)}/>}
@@ -232,12 +241,12 @@ export default function NumberShow(){
           <button className={s.reveal} disabled={shown===q.steps.length} onClick={reveal}>{shown===q.steps.length?"Revealed":"Reveal "+(shown+1)+" / "+q.steps.length}</button>
           <button onClick={()=>patch({shown:q.steps.length})}>All</button>
         </div>}
-        <button className={s.solid} onClick={next}>{n===60?"Finish":n?"Next":"Start lesson"} →</button>
+        <button className={s.solid} onClick={next}>{n===fullLesson.length?"Finish":n?"Next":"Start lesson"} →</button>
       </footer>
       <dialog ref={modal} className={s.modal} aria-labelledby="lesson-panel" onCancel={()=>open(null)}
         onClick={e=>{if(e.target===e.currentTarget)open(null);}}>
         {panel&&<div><header><h2 id="lesson-panel">{panels[panel]}</h2><button aria-label="Close" onClick={()=>open(null)}>×</button></header>{overlay()}</div>}
       </dialog>
     </main>}
-  </div>;
+  </div></DeckContext.Provider>;
 }

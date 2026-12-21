@@ -1,9 +1,15 @@
 import { useRef, useState, type PointerEvent } from "react";
 import { LessonFormula as MathText } from "../lesson-formula";
-import { type Card, type Model, labNames } from "@/lib/public-number-deck";
+import type {Card,NumberModel as Model} from "@/lib/public-lesson";
+import {factorLabs,isFactorModel,factorResult} from "@/lib/public-factor-tools";
+import {FactorLab} from "./factor-lab";
 import { decimal, groupsOf, labels, limits, places, spoken } from "@/lib/public-number-tools";
 import s from "./show.module.css";
 
+const labNames:Record<Model,string>={
+  tally:"Tally workshop",labels:"Number cards",pairs:"Pair the counters",fraction:"Fraction strips",
+  line:"Compare two points",digits:"Place value columns",root:"Square root explorer"
+};
 const count=(n:number)=>Array.from({length:n},(_,i)=>i);
 export const experiments:Record<Model,[string,string,string]>={
   tally:["How many bundles of five can you see?","Change a row by one mark. Watch what happens at the fifth mark.","Why does crossing four strokes represent five objects?"],
@@ -36,10 +42,11 @@ function position(e:PointerEvent<SVGSVGElement>){
 type LabProps={card:Card;values:number[];update:(values:number[])=>void;guide:()=>void};
 export function Lab({card,values,update,guide}:LabProps){
   const {model,seed}=card;
+  const factorMode=isFactorModel(model);
   const [show,setShow]=useState(false),[editing,edit]=useState(false),[unit,select]=useState(0);
   const [draft,write]=useState<string[]>([]),[joined,join]=useState(false);
   const drag=useRef<number|null>(null);
-  const fields=limits(model,seed);
+  const fields=limits(model,model==="cycles"?(editing?draft.map(Number):values):seed);
   const [a,b]=values;
   function change(i:number,n:number){
     const copy=values.slice();
@@ -76,6 +83,7 @@ export function Lab({card,values,update,guide}:LabProps){
     }
   };
   const answer=()=>{
+    if(factorMode)return factorResult(model,values,seed);
     if(factor)return <>{factor.names.join(" · ")}<br/>{a>0?"Positive factors of "+a+" · "+factor.factors.join(", "):a===0?"Every positive integer divides zero.":"Parity also applies to negative integers."}</>;
     if(div)return <><MathText tex={"\\frac{"+a+"}{"+b+"}="+div.whole+(div.digits||div.repeat?".":"")+div.digits+(div.repeat?"\\overline{"+div.repeat+"}":"")}/> · {div.repeat?"Recurring":"Terminating"}</>;
     if(model==="digits")return spoken(a);
@@ -90,9 +98,9 @@ export function Lab({card,values,update,guide}:LabProps){
     return !!draft[i]?.trim()&&v>=min&&v<=max&&Math.abs(v/step-Math.round(v/step))<1e-7;
   });
   return <div className={s.lab} data-lab={model}>
-    <div className={s.row}><h3>{labNames[model]}</h3><button onClick={guide}>Lab guide</button></div>
-    <p>{model==="digits"&&seed[0]===0?"Use Edit to build the reading. Which group stays empty?":experiments[model][0]}</p>
-    {model==="digits"?<div className={s.columns}>
+    <div className={s.row}><h3>{factorMode?factorLabs[model].title:labNames[model]}</h3><button onClick={guide}>Lab guide</button></div>
+    <p>{model==="digits"&&seed[0]===0?"Use Edit to build the reading. Which group stays empty?":factorMode?factorLabs[model].guide[0]:experiments[model][0]}</p>
+    {factorMode?<FactorLab model={model} values={values} seed={seed} change={change}/>:model==="digits"?<div className={s.columns}>
       <div>{groupsOf(a).map((group,i)=><div key={i}><small>{places[i]}</small><div>{group.split("").map((digit,j)=>{
         const power=11-3*i-j;
         return <button key={j} disabled={power>9} aria-pressed={unit===power} aria-label={digit+" in place 10 to the power "+power} onClick={()=>select(power)}>{power>9?"":digit}</button>;
@@ -155,7 +163,7 @@ export function Lab({card,values,update,guide}:LabProps){
       {fields.map(([name,min,max,step],i)=><label key={name}>{name}<input type="number" min={min} max={max} step={step} required value={draft[i]??""} onChange={e=>write(draft.map((v,k)=>k===i?e.target.value:v))}/></label>)}
       <button className={s.solid} disabled={!valid}>Apply</button><button type="button" onClick={()=>edit(false)}>Cancel</button>
     </form>:model!=="digits"&&fields.map(([name,min,max,step],i)=><label className={s.slider} key={name}>
-      <span>{name}</span><input type="range" aria-label={name} min={min} max={max} step={step} value={values[i]} onChange={e=>change(i,+e.target.value)}/><output>{card.n===1&&!show?"?":values[i]}</output>
+      <span>{name}</span><input type="range" aria-label={name} min={min} max={max} step={step} value={values[i]} onChange={e=>change(i,+e.target.value)}/><output>{model==="tally"&&card.n===1&&!show?"?":values[i]}</output>
     </label>)}
     <div className={s.actions}>
       {!editing&&<button onClick={()=>{write(values.map(String));edit(true);}}>Edit</button>}

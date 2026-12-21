@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import {fullLesson, hour, lessonPath, reader} from "../../src/lib/public-number-deck";
+import {factorsDeck} from "../../src/lib/public-factor-deck";
+import {fullLesson, hour, lessonPath, typesDeck} from "../../src/lib/public-number-deck";
 
 const route=lessonPath+"#different-types-of-numbers/";
 const button=(scope:Page|Locator,name:string)=>scope.getByRole("button",{name,exact:true});
@@ -9,7 +10,8 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const width of [375,1280])test("full public lesson · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+  const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
   page.on("pageerror",e=>errors.push(e.message));
@@ -18,7 +20,7 @@ for(const width of [375,1280])test("full public lesson · every question and mod
     if(url.origin===new URL(page.url()).origin && (request.method()==="POST"||url.pathname.startsWith("/api/presentations")))errors.push(url.pathname);
   });
   await page.setViewportSize({width,height:820});
-  await page.goto(route+"full/1");
+  await page.goto(deck.path+"#"+deck.anchor+"/full/1");
   const left=page.locator("article"),right=page.locator("[data-lab]");
   await expect(left.getByRole("heading",{level:1})).toHaveText(fullLesson[0].title);
   if(width===375)await page.getByLabel("Colour theme").selectOption("Night");
@@ -38,17 +40,17 @@ for(const width of [375,1280])test("full public lesson · every question and mod
     }
     await check.click();
     await expect(left.locator("[data-correct=true]")).toHaveCount(1);
-    if(q.n<58)await left.locator("summary").first().click();
+    if(q.n<deck.groups.at(-1)!.start)await left.locator("summary").first().click();
     await button(right,"Check model").click();
     await expect(right.getByRole("button",{name:"Hide result"})).toBeVisible();
     await button(page,"All").click();
     await expect(left.locator("[data-working] p")).toHaveCount(q.steps.length);
     await expect(page.locator(".katex-error")).toHaveCount(0);
     await expectWidth(page);
-    if(q.n<60)await button(page,"Next →").click();
+    if(q.n<fullLesson.length)await button(page,"Next →").click();
   }
   await button(page,"Finish →").click();
-  await expect(page.getByRole("dialog")).toContainText("60 correct from 60 attempted");
+  await expect(page.getByRole("dialog")).toContainText(fullLesson.length+" correct from "+fullLesson.length+" attempted");
   expect(errors).toEqual([]);
 });
 
@@ -138,12 +140,88 @@ test("classroom touch, model editing, pen, zoom, keyboard and notes",async({brow
   expect(errors).toEqual([]);await ctx.close();
 });
 
-test("original reading route and public handout",async({page})=>{
+for(const deck of [typesDeck,factorsDeck])test("original reading route and public handout "+deck.section,async({page})=>{
+  const {reader}=deck;
   await page.goto(reader+"#number-recall");
-  await expect(page.getByRole("link",{name:/Different types of numbers · Start/})).toHaveAttribute("href",route+"60");
-  await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id","igcse-0580-number-classify-P1-0");
+  await expect(page.getByRole("link",{name:deck.name+" · Start 60 min lesson →"})).toHaveAttribute("href",deck.path+"#"+deck.anchor+"/60");
+  await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id","igcse-0580-number-"+deck.topic+"-P1-0");
   await page.goto(reader+"?view=number-summary");
   await expect(page.locator("article").first()).toBeVisible();
   const pdf=(await page.pdf({format:"A4",preferCSSPageSize:true})).toString("latin1");
   expect([...pdf.matchAll(/\/Type\s*\/Page\b/g)]).toHaveLength(1);
+});
+
+test("1.2 book shares theme, keeps separate bookmarks and follows the full hour",async({page})=>{
+  const {path,hour,fullLesson}=factorsDeck;
+  await page.goto(lessonPath);
+  await page.getByLabel("Colour theme").selectOption("Linen");
+  await button(page,"Bookmark question 1").click();
+  await page.getByRole("link",{name:"1.2 Multiples and factors"}).click();
+  await expect(page).toHaveURL(new RegExp(path+"$"));
+  await expect(page.getByLabel("Colour theme")).toHaveValue("Linen");
+  await expect(button(page,"Bookmark question 1")).toHaveAttribute("aria-pressed","false");
+  await button(page,"Bookmark question 5").click();
+  await button(page,"Start lesson →").click();
+  await expect(page.locator("article")).toContainText("21 selected · 97 total");
+  await button(page,"60 min plan").click();
+  await expect(page.getByRole("dialog")).toContainText("53–60 min");
+  await button(page,"Close").click();
+  await button(page,"Start lesson →").click();
+  for(const n of hour){
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fullLesson[n-1].title);
+    if(n!==97)await page.keyboard.press("ArrowRight");
+  }
+  await button(page,"Finish →").click();
+  const dialog=page.getByRole("dialog");
+  await button(dialog,"Retry exit").click();
+  await expect(page).toHaveURL(/show\/60\/95$/);
+  await button(page,"Chapter and lesson menu").click();
+  await button(dialog,"Lessons").click();
+  await page.reload();
+  await expect(page.getByText(/Resume 60 min · Question 95/)).toBeVisible();
+  await expect(button(page,"Bookmark question 5")).toHaveAttribute("aria-pressed","true");
+  await page.getByRole("link",{name:"1.1 Different types of numbers"}).click();
+  await expect(button(page,"Bookmark question 1")).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByText(/Resume/)).toHaveCount(0);
+});
+
+test("1.2 touch experiments, exact edits, resets and reversals",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:1366,height:768}});
+  const p=await ctx.newPage();
+  const errors:string[]=[];
+  p.on("pageerror",e=>errors.push(e.message));
+  const lab=p.locator("[data-lab]");
+  const samples:[number,number[],RegExp][]=[
+    [1,[6,5],/5 × 6 = 30/],[15,[4,6,12],/Both fire here/],[29,[36,6],/6 complete rows/],
+    [45,[24,36,12],/12 divides both/],[65,[36,60,12],/8 pieces/],
+    [70,[32,48,16],/2 of A and 3 of B/],[85,[12,20],/Both targets met/]
+  ];
+  for(const [n,inputs,result] of samples){
+    await p.goto(factorsDeck.path+"#show/60/"+n);
+    const q=factorsDeck.fullLesson[n-1];
+    await expect(lab).toHaveAttribute("data-lab",q.model);
+    await button(lab,"Lab guide").tap();
+    await expect(p.getByRole("dialog")).toContainText("Predict");
+    await button(p,"Close").tap();
+    await button(lab,"Edit").tap();
+    const fields=lab.getByRole("spinbutton");
+    await expect(fields).toHaveCount(inputs.length);
+    for(const [i,v] of inputs.entries())await fields.nth(i).fill(String(v));
+    await button(lab,"Apply").tap();
+    await button(lab,"Check model").tap();
+    await expect(lab.getByRole("status").last()).toHaveText(result);
+    await button(lab,"Reset").tap();
+    const sliders=lab.getByRole("slider");
+    for(const i of inputs.keys())await expect(sliders.nth(i)).toHaveValue(String(q.seed[i]));
+    if(n===45){
+      await button(lab,"Test 12 in row A").tap();
+      await expect(button(lab,"Test 12 in row B")).toHaveAttribute("aria-pressed","true");
+    }else if(n!==85){
+      const svg=lab.getByRole("img"),size=await svg.boundingBox();
+      await svg.tap({position:{x:size!.width*0.38,y:size!.height*0.25}});
+      await expect(sliders.last()).not.toHaveValue(String(q.seed[inputs.length-1]));
+    }
+  }
+  expect(errors).toEqual([]);
+  await ctx.close();
 });

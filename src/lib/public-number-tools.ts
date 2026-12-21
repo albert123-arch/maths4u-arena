@@ -1,4 +1,5 @@
-import { type Card, type Model } from "./public-number-deck";
+import { type Card, type Model } from "./public-lesson";
+import {factorLabs,isFactorModel,firstMeeting} from "./public-factor-tools";
 
 export const inputGuide = {
   pick:"Choose every correct card. Tap again to remove a choice.",
@@ -87,6 +88,13 @@ export function decimal(n:number,d:number) {
 }
 export type Limit=[label:string,min:number,max:number,step:number];
 export function limits(model:Model,seed:number[]):Limit[] {
+  if(model==="cycles"){
+    const [a,b,t]=seed;
+    const period=[a,b].every(v=>Number.isInteger(v)&&v>=1&&v<=30)?firstMeeting(a,b):0;
+    const max=Math.ceil(Math.max(factorLabs.cycles.fields[2][2],period,Math.min(900,t||0))/60)*60;
+    return [...factorLabs.cycles.fields.slice(0,2),["Time",0,max,1]];
+  }
+  if(isFactorModel(model))return factorLabs[model].fields;
   switch(model){
     case "digits":return [["Reading",0,9999999999,1]];
     case "tally":return ["Row A","Row B","Row C"].map(s=>[s,0,35,1]);
