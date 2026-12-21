@@ -1551,3 +1551,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/probability-review` for C8.1–8.3/E8.1–8.3. Seven worked examples and all 18 models support 31 mixed questions, 14 original exam-style problems and three exits. The 60-minute route selects 24. Chapter 8 now contains 184 checks across six lessons, including 119 timed choices.
 - Recalculated 40 numerical answers and checked 112 choice combinations and 84 SVG states. Across Chapter 8, 188 altered inputs failed as expected and 123 equivalent fractions passed. Webpack, TypeScript, lint, 161 native and five Edge tests passed. Verified 3,011 unique prompts, keyboard and touch controls, 375/1280, no-JS, A4 and all ten Practice snapshots. All 465 mappings and 22 local checksums matched. Local only.
+
+### 2026-12-22 · Public lesson 9.1 · 0580 Sequences
+
+- Opened Chapter 9 at `/lessons/0580/sequences`. Five strands cover C2.7/E2.7 from the 2025–27 SoW (table 9, row 8) and syllabus pp. 18 and 39. The 60-minute route selects 23 of 112 original checks, with 13 examples and nine models. Explore six growing designs, differences, fractional terms, combined rules and subscripts. Model rules can be revealed after trying a pattern. Sequence expression help uses n.
+- Recalculated 72 numerical keys, 25 symbolic expressions and 15 selections. Checked 224 choice combinations, 127 SVG states and 192 independently counted diagrams. Webpack, TypeScript, ESLint, 162 native and seven Edge tests passed. Checked 3,123 unique prompts, six A4 readers, no-JS, keyboard, touch, 375/1280 and the earlier algebra input. Twelve Practice snapshots, 300 mappings and 22 local checksums matched. Local only.

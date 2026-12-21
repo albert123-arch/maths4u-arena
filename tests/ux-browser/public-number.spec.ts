@@ -41,6 +41,7 @@ import {complementDeck} from "../../src/lib/public-complement-deck";
 import {spacesDeck} from "../../src/lib/public-spaces-deck";
 import {eventsDeck} from "../../src/lib/public-events-deck";
 import {probabilityReviewDeck} from "../../src/lib/public-probability-review-deck";
+import {sequencesDeck} from "../../src/lib/public-sequences-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -57,7 +58,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -273,6 +274,37 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+test("9.1 let pupils try the pattern first and offer input help in n",async({page})=>{
+  await page.goto(sequencesDeck.path+"#show/full/63");
+  const rule=page.locator("[data-lab] details").filter({hasText:"Model rule"});
+  await expect(rule.locator("p")).toBeHidden();
+  await rule.locator("summary").click();
+  await expect(rule.locator("p")).toHaveText("2n² + 3n + 2");
+  await expect(page.locator("article").getByRole("textbox")).toHaveAttribute("placeholder","e.g. 3(n+1)");
+  await page.getByText("Input help",{exact:true}).click();
+  await expect(page.locator("article")).toContainText("Write the rule in n.");
+});
+
+checkPublicRoute(sequencesDeck,["sequences-patterns","sequences-linear-nth","sequences-simple-powers","sequences-higher-differences","sequences-exponential","sequences-combined-sequences"],[
+  [1,[81,11,0,6],/Term 6 = 1\/3/],[18,[1,4,6],/Term 6 = 23/],
+  [26,[4,5,100],/Term 100 = 405/],[35,[8,3,122],/No position for 122/],
+  [63,[2,-2,6,3,4],/Term 4 = 126/],[55,[2,0,2,2,11],/Term 11 = 11\/12/],
+  [75,[2,1,7],/Table seats · Term 7 = 16/],[92,[2,1,0,5],/Term 5 = 25.*Next term = 36/],
+  [70,[3,1,3,0,5],/Term 5 = 47/]
+]);
+test("9.1 grow a pattern and verify table differences",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(sequencesDeck.path+"#show/full/75");
+  await button(lab,"Table seats").click();
+  await expect(lab.locator("circle")).toHaveCount(10);
+  await button(lab,"Next term").click();
+  await expect(lab.locator("circle")).toHaveCount(12);
+  await button(lab,"Square border").click();
+  await expect(lab.locator("circle")).toHaveCount(24);
+  await page.goto(sequencesDeck.path+"#show/full/65");
+  await expect(lab.getByRole("table").locator("tbody tr").first().locator("td")).toHaveText(["3","10","12","6"]);
 });
 
 checkPublicRoute(probabilityReviewDeck,[
@@ -1296,6 +1328,7 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
       await page.goto(reader+"#notes");
       await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
       const practiceKey=key==="af-factorise-and-restrict"?"M4U-0580-AF-factorise-and-restrict":
+        key.startsWith("sequences-")?"M4U-0580-SEQ-"+key.slice(10):
         key.startsWith("prob-")?"M4U-0580-PR-"+key.slice(5):
         key.startsWith("calc-")?"M4U-0580-CALC-"+key.slice(5):
         key.startsWith("indices-")&&!key.startsWith("indices-ii-")?"M4U-0580-I1-"+key.slice(8):id;

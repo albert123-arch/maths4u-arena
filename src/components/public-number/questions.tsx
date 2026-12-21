@@ -3,6 +3,7 @@ import { Text } from "./text";
 import {type Card,sectionIndex} from "@/lib/public-lesson";
 import {useDeck} from "./deck-context";
 import { assess, inputGuide, usesExpressionCheck, type Result } from "@/lib/public-number-tools";
+import {isSequencesModel} from "@/lib/public-sequences-tools";
 import { Bookmark } from "./book";
 import s from "./show.module.css";
 
@@ -12,6 +13,7 @@ export function Question({card:q,attempt,patch,check,marked,toggle}:Props){
   const {groups,examples}=useDeck();
   const index=sectionIndex(groups,q.n),example=examples[index];
   const {shown=0,values=q.choices?[]:q.answer.split(",").map(()=>""),result,hint}=attempt;
+  const sequenceRule=q.format==="expression"&&isSequencesModel(q.model);
   const request=useRef(0);
   const [busy,checking]=useState(false);
   useEffect(()=>()=>{request.current++;},[]);
@@ -48,13 +50,13 @@ export function Question({card:q,attempt,patch,check,marked,toggle}:Props){
       <p><Text value={example[1]}/></p>
     </details>}
     {check&&<form className={s.check} onSubmit={e=>{e.preventDefault();void submit();}}>
-      <div className={s.row}><h3>Self-check</h3><details><summary>Input help</summary>{inputGuide[q.format]}</details></div>
+      <div className={s.row}><h3>Self-check</h3><details><summary>Input help</summary>{sequenceRule?"Write the rule in n. Use 3n or 3*n for multiplication, n^2 for a square and brackets for a group. Equivalent expressions are accepted.":inputGuide[q.format]}</details></div>
       {q.choices?<div className={s.options} role="group" aria-label="Answer cards">
         {q.choices.map(opt=><button type="button" key={opt} aria-pressed={values.includes(opt)}
           onClick={()=>change(values.includes(opt)?values.filter(v=>v!==opt):[...values,opt])}><Text value={opt}/></button>)}
       </div>:<div className={s.fields}>
         {values.map((v,i)=><label key={i}>{q.format==="product"?"Product of primes":q.model==="tally"&&q.n===1?"Row "+"ABC"[i]:values.length>1?"Value "+(i+1):q.format==="words"?"In words":q.format==="digits"?"In digits":q.format==="simplest"?"Fraction in lowest terms":"Your answer"}
-          <input type="text" autoComplete="off" inputMode={q.format==="digits"?"numeric":"text"} placeholder={q.format==="collected"?"e.g. 6x^2 - 5":q.format==="factorised"?"e.g. 3x(2x - 5)":q.format==="expression"?"e.g. 3(x+1)":q.format==="product"?"e.g. 2^3 × 5":q.format==="simplest"?"a/b":""}
+          <input type="text" autoComplete="off" inputMode={q.format==="digits"?"numeric":"text"} placeholder={sequenceRule?"e.g. 3(n+1)":q.format==="collected"?"e.g. 6x^2 - 5":q.format==="factorised"?"e.g. 3x(2x - 5)":q.format==="expression"?"e.g. 3(x+1)":q.format==="product"?"e.g. 2^3 × 5":q.format==="simplest"?"a/b":""}
             value={v} maxLength={140} onChange={e=>change(values.map((old,k)=>k===i?e.target.value:old))}/>
         </label>)}
       </div>}

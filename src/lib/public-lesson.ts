@@ -48,10 +48,11 @@ export const course=[
   {name:"The probability that an event does not happen",section:"8.3",path:lessonPath+"/the-probability-that-an-event-does-not-happen",anchor:"show",id:"complement",topic:"prob-single-events"},
   {name:"Possibility diagrams",section:"8.4",path:lessonPath+"/possibility-diagrams",anchor:"show",id:"spaces",topic:"prob-sample-spaces"},
   {name:"Combining independent and mutually exclusive events",section:"8.5",path:lessonPath+"/combining-independent-and-mutually-exclusive-events",anchor:"show",id:"events",topic:"prob-two-set-venn"},
-  {name:"Chapter review",section:"8.R",path:lessonPath+"/probability-review",anchor:"show",id:"probabilityReview",topic:"prob-single-events"}
+  {name:"Chapter review",section:"8.R",path:lessonPath+"/probability-review",anchor:"show",id:"probabilityReview",topic:"prob-single-events"},
+  {name:"Sequences",section:"9.1",path:lessonPath+"/sequences",anchor:"show",id:"sequences",topic:"sequences-patterns"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -95,7 +96,8 @@ export const pathLessons={
   "mensuration-prisms":"solids","mensuration-prism-surface":"solids","mensuration-cones":"solids","mensuration-spheres":"solids","mensuration-solids":"solids","mensuration-frustum":"solids",
   "prob-single-events":"chance","prob-relative-frequency":"chance",
   "prob-sample-spaces":"spaces",
-  "prob-two-set-venn":"events","prob-trees-with-replacement":"events"
+  "prob-two-set-venn":"events","prob-trees-with-replacement":"events",
+  "sequences-patterns":"sequences","sequences-linear-nth":"sequences","sequences-simple-powers":"sequences","sequences-higher-differences":"sequences","sequences-exponential":"sequences","sequences-combined-sequences":"sequences"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
