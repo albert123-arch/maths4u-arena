@@ -85,6 +85,10 @@ export function DiscoveryHome({ data, view, direction, query = "", resumeLessons
       </section>}
       <header className="discovery-hero"><h1>{t("Математика Cambridge от Stage 7 до A Level", "Cambridge Maths from Stage 7 to A Level")}</h1>
         <p className="discovery-lead">{t("Изучайте тему на разобранных примерах, проверяйте ответы и возвращайтесь к сложным задачам.", "Learn with worked examples, check your answers and revisit the skills you need.")}</p>
+        <div className="discovery-actions">
+          <ButtonLink variant="primary" href="/courses">Courses <Arrow /></ButtonLink>
+          <ButtonLink href="/practice" prefetch={false}>Practice <Arrow /></ButtonLink>
+        </div>
       </header>
       {directionCards}
       {searchForm}

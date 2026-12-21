@@ -234,7 +234,7 @@ export function squarePublicLesson(topic: QuadraticTopic = quadraticTopic(), vis
   return /^fm_(?:hooke|variable|momentum)_/.test(topic.lessonId) ? hookeInputLabels(dto) : dto;
 }
 
-function questionSummary(q: SourceQuestion): SquareQuestionSummary {
+export function questionSummary(q: SourceQuestion): SquareQuestionSummary {
   return { uid: q.id, family: q.family_uid, title: q.title, collection: q.collection, ...(q.variant_index!==undefined?{variantIndex:q.variant_index}:{}), marks: q.marks, manual: usesWrittenPractice(q) };
 }
 

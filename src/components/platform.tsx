@@ -28,6 +28,8 @@ import { isPublicLearningPath, publicPath } from "@/lib/public-presentation";
 import type { LanguagePair, PublicPageData } from "@/lib/public-page-model";
 import { ViewContext, setViewNonce } from "./view-state";
 import type { ViewLens } from "@/lib/request-view";
+import type { PracticeProps } from "./standalone-practice";
+const StandalonePractice = dynamic(() => import("./standalone-practice").then(m => m.StandalonePractice));
 const AdminScreen = dynamic(() => import("./admin-screen").then(m => m.AdminScreen));
 const RegistrationForm = dynamic(() => import("./registration-form").then(m => m.RegistrationForm));
 const AdminWorkspace = dynamic(() => import("./admin-dashboard").then(m => m.AdminWorkspace));
@@ -61,7 +63,7 @@ function TaskEditorRoute({id}:{id:string}){
 }
 
 
-export function Platform({ discovery, square, squareRevision, publicData, languagePair, archive, reader, presentations }: { discovery?: DiscoveryProps; square?: SquareLesson<SquareQuestionSummary>; squareRevision?: boolean; publicData?: PublicPageData; languagePair?: LanguagePair; archive?: React.ReactNode; reader?: CourseReaderData; presentations?: React.ReactNode }) {
+export function Platform({ discovery, square, squareRevision, publicData, languagePair, archive, reader, presentations, practice }: { discovery?: DiscoveryProps; square?: SquareLesson<SquareQuestionSummary>; squareRevision?: boolean; publicData?: PublicPageData; languagePair?: LanguagePair; archive?: React.ReactNode; reader?: CourseReaderData; presentations?: React.ReactNode; practice?: PracticeProps }) {
   const rawPath = usePathname(), path = publicPath(rawPath), parts = path.split("/").filter(Boolean), publicLearning = isPublicLearningPath(path);
   const initialLocale = useContext(LocaleContext);
   const [actor, setActor] = useState<Actor | null>(null), [ready, setReady] = useState(false), [lang, setLang] = useState<"ru" | "en">(initialLocale);
@@ -95,6 +97,7 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   const markingPage = teacher && (parts[0] === 'attempts' && parts[2] === 'review' || parts[0] === 'teacher' && parts[1] === 'classes' && parts[5] === 'attempts' && !!parts[6]);
   let content;
   if (archive) content = archive;
+  else if (practice) content = <StandalonePractice {...practice} sessionReady={ready && !error} sessionError={error} />;
   else if (presentations) content = !ready ? <Loading /> : canPresent && actor && !lens && !error ? presentations : <p>Access unavailable.</p>;
   else if (!ready && !discovery && !square && !publicData && !reader) content = <Loading />;
   else if (error && !discovery && !square && !publicData && !reader) content = <ErrorNotice error={error} />;

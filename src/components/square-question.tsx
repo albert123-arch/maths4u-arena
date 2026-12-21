@@ -56,7 +56,7 @@ export function TeacherLessonQuestion({ topic, q, heading }: { topic: QuadraticT
 
 const pendingQuestions = new WeakMap<Map<string, SquareQuestion>, Map<string, Promise<SquareQuestion | undefined>>>();
 
-export function loadSquareQuestions(topic: Pick<QuadraticTopic, "api" | "version">, cache: Map<string, SquareQuestion>, uids: string[], batch = false) {
+export function loadSquareQuestions(topic: Pick<QuadraticTopic, "api" | "version">, cache: Map<string, SquareQuestion>, uids: string[], batch = false, paper?: number) {
   let requests = pendingQuestions.get(cache);
   if (!requests) {
     requests = new Map();
@@ -69,6 +69,7 @@ export function loadSquareQuestions(topic: Pick<QuadraticTopic, "api" | "version
     const query = new URLSearchParams({ version: topic.version });
     missing.forEach(uid => query.append("uid", uid));
     if (batch) query.set("batch", "1");
+    if (paper) query.set("paper", String(paper));
     const url = topic.api + "/question?" + query;
     const response = batch ? api<SquareQuestion[]>(url) : api<SquareQuestion>(url).then(question => [question]);
     for (const uid of missing) {
@@ -83,8 +84,8 @@ export function loadSquareQuestions(topic: Pick<QuadraticTopic, "api" | "version
   return Promise.all(uids.map(uid => cache.get(key(uid)) ?? pending.get(key(uid))));
 }
 
-export function SelectedQuestion({ q, cache, ...props }: Omit<Parameters<typeof SquareQuestionForm>[0], "q"> & {
-  q: SquareQuestionSummary; cache: Map<string, SquareQuestion>;
+export function SelectedQuestion({ q, cache, paper, ...props }: Omit<Parameters<typeof SquareQuestionForm>[0], "q"> & {
+  q: SquareQuestionSummary; cache: Map<string, SquareQuestion>; paper?: number;
 }) {
   const { t } = useLocale();
   const preloaded = "prompt" in q ? q as SquareQuestion : undefined;
@@ -96,19 +97,19 @@ export function SelectedQuestion({ q, cache, ...props }: Omit<Parameters<typeof 
   useEffect(() => {
     if (preloaded) return;
     let live = true;
-    loadSquareQuestions({ api: topic.api, version: topic.version }, cache, [q.uid]).then(([result]) => {
+    loadSquareQuestions({ api: topic.api, version: topic.version }, cache, [q.uid], false, paper).then(([result]) => {
       if (!result) throw new ApiError("NOT_FOUND", 404);
       if (live) setQuestion(result);
     }).catch(err => { if (live) setError(err); });
     return () => { live = false; };
-  }, [preloaded, cache, key, q.uid, topic.api, topic.version, retry]);
+  }, [preloaded, cache, key, q.uid, topic.api, topic.version, retry, paper]);
   if (question) return <SquareQuestionForm {...props} q={question} />;
   if (error) return <><ErrorNotice error={error} /><Button onClick={() => { setError(null); setRetry(value => value + 1); }}>{t("Повторить", "Retry")}</Button></>;
   return <Loading />;
 }
 
-function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading, onActivity }: {
-  heading?: string; reportReady: boolean; topic: QuadraticTopic; q: SquareQuestion; enabled: boolean;
+function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading, onActivity, temporary = false }: {
+  heading?: string; temporary?: boolean; reportReady: boolean; topic: QuadraticTopic; q: SquareQuestion; enabled: boolean;
   onResult: (event: CheckEvent, result: CheckResult) => Promise<void>;
   onActivity?: (activity: QuestionActivity) => void;
 }) {
@@ -131,7 +132,7 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
     if (focused.isConnected && form.current?.contains(focused) && (document.activeElement === document.body || document.activeElement === focused)) focused.focus({ preventScroll: true });
   });
   useEffect(() => {
-    if (!enabled || lens) return;
+    if (!enabled || lens || temporary) return;
     try {
       const d = JSON.parse(firstStoredValue(localStorage,[draftKey,...(compatibleDraftVersions??[]).map(v=>topic.storage+".draft."+(actor?.id??"guest")+"."+v+"."+q.uid)]) ?? "null");
       if (d && typeof d.answers === "object" && !(Number.isFinite(d.checkedAt) && Date.now() - d.checkedAt >= 86400000)) {
@@ -143,8 +144,8 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
         setHelpUsed(d.helpUsed === true); setAttempted(d.attempted === true || Number.isFinite(d.checkedAt));
       }
     } catch { setStorageIssue(true); }
-  }, [enabled, draftKey, q.fields, lens, actor?.id, q.uid, compatibleDraftVersions, topic.storage]);
-  function save(values: Record<string, string>, used: boolean, checkedAt?: number, didAttempt = attempted) { if (lens) return; try { localStorage.setItem(draftKey, JSON.stringify({ answers: values, helpUsed: used, checkedAt, attempted: didAttempt })); } catch { setStorageIssue(true); } }
+  }, [enabled, draftKey, q.fields, lens, temporary, actor?.id, q.uid, compatibleDraftVersions, topic.storage]);
+  function save(values: Record<string, string>, used: boolean, checkedAt?: number, didAttempt = attempted) { if (lens || temporary) return; try { localStorage.setItem(draftKey, JSON.stringify({ answers: values, helpUsed: used, checkedAt, attempted: didAttempt })); } catch { setStorageIssue(true); } }
   function change(k: string, value: string) {
     const next = { ...answers, [k]: value };
     setAnswers(next); setResult(null); save(next, helpUsed);
@@ -183,7 +184,7 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
       }
       const event = { eventKey: crypto.randomUUID(), uid: q.uid, answers, helpUsed, at: Date.now() };
       try {
-        const r = await api<CheckResult>(topic.api + "/check", "POST", { ...event, version: topic.version });
+        const r = await api<CheckResult>(topic.api + "/check", "POST", { ...event, version: topic.version }, temporary ? "omit" : "same-origin");
         setResult(r);
         if (r.valid) {
           setAttempted(true);
@@ -227,7 +228,7 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
     <ErrorNotice error={error} />
     <div className="square-result">{result && <Feedback kind={result.correct ? "correct" : result.valid ? "again" : "format"}>{result.correct ? t("Все итоговые ответы верны.", "All final answers are correct.") + (helpUsed ? t(" Теперь попробуйте новый вариант без помощи.", " Now try a fresh variant without help.") : t(" Переходите дальше или вернитесь позже для повторения.", " Try the next step or return later for review.")) : result.valid ? t("Проверьте поля с отметкой «Попробуйте ещё».", "Look at the fields marked ‘Look again’, then try again.") : q.fields.some(field => field.answerRequirement) ? t("Проверьте отмеченные поля. Ответ пока не оценён.", "Check the marked fields. No result has been recorded.") : t("Некоторые ответы не удалось прочитать. Проверьте формат в отмеченных полях; результат ещё не записан.", "Some answers could not be read. Check the marked fields; no result has been recorded yet.")}</Feedback>}</div>
     {q.manual && <p className="muted">{q.fields.length?t("Проверяются только итоговые ответы. Сравните объяснение, рисунок и метод с разобранным решением; баллы за метод требуют проверки.", "The checker checks final answers only. Compare your explanation, sketch and method with the worked solution; method marks need review."):t("Решите задачу на бумаге, затем сравните работу с решением и критериями.", "Solve the complete problem on paper, then compare your working with the solution and marking guidance.")}</p>}
-    <QuestionSupport storageKey={draftKey+'.support'} compatibleStorageKeys={(compatibleDraftVersions??[]).map(v=>topic.storage+".draft."+(actor?.id??"guest")+"."+v+"."+q.uid+".support")} manual={q.manual} maximum={q.marks} enabled={enabled} attempted={attempted} onPaperFinished={()=>setPaper(true)} onPaperAttempt={()=>onActivity?.({ attempted: true })} onSelfMark={points=>onActivity?.({ attempted: true, selfPoints: points })} onHelp={()=>{setHelpUsed(true);save(answers,true);}} request={requestSupport} assess={actor&&!lens?points=>api(topic.api+'/self-assess','POST',{uid:q.uid,version:topic.version,points}):undefined}/>
+    <QuestionSupport storageKey={temporary ? null : draftKey+'.support'} compatibleStorageKeys={(compatibleDraftVersions??[]).map(v=>topic.storage+".draft."+(actor?.id??"guest")+"."+v+"."+q.uid+".support")} manual={q.manual} maximum={q.marks} enabled={enabled} attempted={attempted} onPaperFinished={()=>setPaper(true)} onPaperAttempt={()=>onActivity?.({ attempted: true })} onSelfMark={points=>onActivity?.({ attempted: true, selfPoints: points })} onHelp={()=>{setHelpUsed(true);save(answers,true);}} request={requestSupport} assess={actor&&!lens&&!temporary?points=>api(topic.api+'/self-assess','POST',{uid:q.uid,version:topic.version,points}):undefined}/>
     <ReportError disabled={!reportReady} source={{topic:topic.key,uid:q.uid,version:topic.version}}/>
     {storageIssue && <p role="alert">{t("Не удалось сохранить черновик в браузере. Не закрывайте страницу до окончания работы.", "This draft could not be saved in your browser. Keep the page open until you finish.")}</p>}
   </article>;
