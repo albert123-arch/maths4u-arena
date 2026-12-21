@@ -43,7 +43,8 @@ export const course=[
   {name:"Three-dimensional objects",section:"7.2",path:lessonPath+"/three-dimensional-objects",anchor:"show",id:"nets",topic:"geometry-solids-circle-terms"},
   {name:"Surface areas and volumes of solids",section:"7.3",path:lessonPath+"/surface-areas-and-volumes-of-solids",anchor:"show",id:"solids",topic:"mensuration-prisms"},
   {name:"Chapter review",section:"7.R",path:lessonPath+"/mensuration-review",anchor:"show",id:"mensurationReview",topic:"mensuration-flat"},
-  {name:"Basic probability",section:"8.1",path:lessonPath+"/basic-probability",anchor:"show",id:"chance",topic:"prob-single-events"}
+  {name:"Basic probability",section:"8.1",path:lessonPath+"/basic-probability",anchor:"show",id:"chance",topic:"prob-single-events"},
+  {name:"Theoretical probability",section:"8.2",path:lessonPath+"/theoretical-probability",anchor:"show",id:"theory",topic:"prob-single-events"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability"};
@@ -108,7 +109,8 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "geometry-geometrical-constructions":["triangles","construction","nets"],
   "geometry-solids-circle-terms":["nets"],
   "geometry-angle-facts":["triangles","quads","polygons"],
-  "geometry-parallel-line-angles":["triangles","quads"]
+  "geometry-parallel-line-angles":["triangles","quads"],
+  "prob-single-events":["theory"],"prob-relative-frequency":["theory"]
 };
 export function publicLessonsFor(topicId:string){
   const first=publicLessonFor(topicId);
