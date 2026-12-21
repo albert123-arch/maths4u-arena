@@ -14,6 +14,7 @@ import {quadsDeck} from "../../src/lib/public-quads-deck";
 import {polygonsDeck} from "../../src/lib/public-polygons-deck";
 import {circlesDeck} from "../../src/lib/public-circles-deck";
 import {constructionDeck} from "../../src/lib/public-construction-deck";
+import {geometryReviewDeck} from "../../src/lib/public-geometry-review-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -30,7 +31,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -247,6 +248,18 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(geometryReviewDeck,[
+  ["geometry-angle-facts",anglesDeck],["geometry-parallel-line-angles",anglesDeck],
+  ["geometry-plane-figures",anglesDeck],["geometry-plane-symmetry",quadsDeck],
+  ["geometry-polygon-angles",polygonsDeck],["geometry-solids-circle-terms",circlesDeck],
+  ["geometry-circle-core-theorems",circlesDeck],["geometry-geometrical-constructions",anglesDeck]
+],[
+  [1,[13,132,1,1],/132° · exact match/],[9,[92,0,1,1],/A 92° · E 92° · corresponding · parallel/],
+  [12,[45,75,1],/Exterior 105°/],[16,[90,10,1],/Square · A 90°/],
+  [30,[4,6,12],/360° · Exact fit/],[31,[148,3],/Minor sector · turn 148°/],
+  [36,[35,1],/OTP 90° · TOP 35° · OPT 55°/],[41,[74,39,4],/AM = MB = 37 mm/]
+]);
 
 checkPublicRoute(constructionDeck,["geometry-geometrical-constructions","geometry-circle-chords-tangents"],[
   [1,[11,86],/75 mm · 7.5 cm/],[2,[65,65,3],/Exact copy · 65 mm/],

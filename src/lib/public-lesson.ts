@@ -21,7 +21,8 @@ export const course=[
   {name:"Quadrilaterals",section:"3.3",path:lessonPath+"/quadrilaterals",anchor:"show",id:"quads",topic:"geometry-plane-figures"},
   {name:"Polygons",section:"3.4",path:lessonPath+"/polygons",anchor:"show",id:"polygons",topic:"geometry-polygon-angles"},
   {name:"Circles",section:"3.5",path:lessonPath+"/circles",anchor:"show",id:"circles",topic:"geometry-solids-circle-terms"},
-  {name:"Construction",section:"3.6",path:lessonPath+"/construction",anchor:"show",id:"construction",topic:"geometry-geometrical-constructions"}
+  {name:"Construction",section:"3.6",path:lessonPath+"/construction",anchor:"show",id:"construction",topic:"geometry-geometrical-constructions"},
+  {name:"Chapter review",section:"3.R",path:lessonPath+"/geometry-review",anchor:"show",id:"geometryReview",topic:"geometry-angle-facts"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes"};
