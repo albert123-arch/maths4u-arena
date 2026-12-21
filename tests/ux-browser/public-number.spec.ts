@@ -32,6 +32,7 @@ import {factorisingDeck} from "../../src/lib/public-factorising-deck";
 import {rearrangementDeck} from "../../src/lib/public-rearrangement-deck";
 import {equationsReviewDeck} from "../../src/lib/public-equations-review-deck";
 import {perimeterDeck} from "../../src/lib/public-perimeter-deck";
+import {netsDeck} from "../../src/lib/public-nets-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -48,7 +49,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -264,6 +265,28 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(netsDeck,["geometry-solids-circle-terms","geometry-geometrical-constructions","geometry-nets-of-solids"],[
+  [1,[8,0,140],/10 faces · 24 edges · 16 vertices/],
+  [2,[4,1,10],/5 faces · 8 edges · 5 vertices/],
+  [7,[2,90,215,6],/F is opposite E.*D bottom.*C bottom right and D bottom left/]
+]);
+test("7.2 change a flap, follow a vertex and expose an overlap",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(netsDeck.path+"#show/full/7");
+  await expect(lab.locator("svg text")).toHaveCount(6);
+  await button(lab,"F below D").click();
+  await button(lab,"F").press("Enter");
+  await button(lab,"Half fold").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/Fold 45°.*corner of F/);
+  await button(lab,"Close cube").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("C bottom right and D bottom left");
+  await button(lab,"F above D").click();
+  await expect(lab.locator("svg text").filter({hasText:"E/F"})).toHaveCount(1);
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("E and F overlap");
 });
 
 checkPublicRoute(perimeterDeck,["mensuration-metric","mensuration-units","mensuration-flat","mensuration-edges","mensuration-notch","mensuration-circles","mensuration-sectors"],[

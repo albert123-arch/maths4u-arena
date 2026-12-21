@@ -39,7 +39,8 @@ export const course=[
   {name:"Factorising algebraic expressions",section:"6.3",path:lessonPath+"/factorising-algebraic-expressions",anchor:"show",id:"factorising",topic:"manipulation-common-factors"},
   {name:"Rearrangement of a formula",section:"6.4",path:lessonPath+"/rearrangement-of-a-formula",anchor:"show",id:"rearrangement",topic:"equations-formulae"},
   {name:"Chapter review",section:"6.R",path:lessonPath+"/equations-review",anchor:"show",id:"equationsReview",topic:"equations-linear"},
-  {name:"Perimeter and area in two dimensions",section:"7.1",path:lessonPath+"/perimeter-and-area-in-two-dimensions",anchor:"show",id:"perimeter",topic:"mensuration-metric"}
+  {name:"Perimeter and area in two dimensions",section:"7.1",path:lessonPath+"/perimeter-and-area-in-two-dimensions",anchor:"show",id:"perimeter",topic:"mensuration-metric"},
+  {name:"Three-dimensional objects",section:"7.2",path:lessonPath+"/three-dimensional-objects",anchor:"show",id:"nets",topic:"geometry-solids-circle-terms"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume"};
@@ -67,7 +68,7 @@ export const pathLessons={
   "manipulation-single-brackets":"brackets","manipulation-double-brackets":"brackets","manipulation-extended-products":"brackets",
   "indices-integer-laws":"indices","indices-zero-negative":"indices","indices-mixed-integer":"indices","indices-fractional-extended":"indices","indices-ii-products-quotients":"indices","indices-ii-zero-negative-powers":"indices","indices-ii-direct-index-equations":"indices","indices-ii-algebraic-fractional":"indices","indices-ii-common-base-equations":"indices",
   "geometry-plane-figures":"angles","geometry-geometrical-constructions":"angles","geometry-angle-facts":"angles","geometry-parallel-line-angles":"angles",
-  "geometry-plane-symmetry":"quads",
+  "geometry-plane-symmetry":"quads","geometry-nets-of-solids":"nets",
   "geometry-polygon-angles":"polygons",
   "geometry-solids-circle-terms":"circles","geometry-circle-core-theorems":"circles",
   "geometry-circle-chords-tangents":"construction",
@@ -99,7 +100,8 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "indices-ii-direct-index-equations":["equations"],"indices-ii-common-base-equations":["equations"],
   "statistics-data-and-tables":["organising"],"statistics-frequency-tables":["organising"],
   "geometry-plane-figures":["triangles","quads","polygons"],
-  "geometry-geometrical-constructions":["triangles","construction"],
+  "geometry-geometrical-constructions":["triangles","construction","nets"],
+  "geometry-solids-circle-terms":["nets"],
   "geometry-angle-facts":["triangles","quads","polygons"],
   "geometry-parallel-line-angles":["triangles","quads"]
 };
