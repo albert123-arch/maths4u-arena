@@ -37,7 +37,8 @@ export const course=[
   {name:"Further expansions of brackets",section:"6.1",path:lessonPath+"/further-expansions-of-brackets",anchor:"show",id:"expansions",topic:"manipulation-double-brackets"},
   {name:"Solving linear equations",section:"6.2",path:lessonPath+"/solving-linear-equations",anchor:"show",id:"equations",topic:"equations-linear"},
   {name:"Factorising algebraic expressions",section:"6.3",path:lessonPath+"/factorising-algebraic-expressions",anchor:"show",id:"factorising",topic:"manipulation-common-factors"},
-  {name:"Rearrangement of a formula",section:"6.4",path:lessonPath+"/rearrangement-of-a-formula",anchor:"show",id:"rearrangement",topic:"equations-formulae"}
+  {name:"Rearrangement of a formula",section:"6.4",path:lessonPath+"/rearrangement-of-a-formula",anchor:"show",id:"rearrangement",topic:"equations-formulae"},
+  {name:"Chapter review",section:"6.R",path:lessonPath+"/equations-review",anchor:"show",id:"equationsReview",topic:"equations-linear"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae"};
