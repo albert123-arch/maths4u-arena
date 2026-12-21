@@ -44,7 +44,8 @@ export const course=[
   {name:"Surface areas and volumes of solids",section:"7.3",path:lessonPath+"/surface-areas-and-volumes-of-solids",anchor:"show",id:"solids",topic:"mensuration-prisms"},
   {name:"Chapter review",section:"7.R",path:lessonPath+"/mensuration-review",anchor:"show",id:"mensurationReview",topic:"mensuration-flat"},
   {name:"Basic probability",section:"8.1",path:lessonPath+"/basic-probability",anchor:"show",id:"chance",topic:"prob-single-events"},
-  {name:"Theoretical probability",section:"8.2",path:lessonPath+"/theoretical-probability",anchor:"show",id:"theory",topic:"prob-single-events"}
+  {name:"Theoretical probability",section:"8.2",path:lessonPath+"/theoretical-probability",anchor:"show",id:"theory",topic:"prob-single-events"},
+  {name:"The probability that an event does not happen",section:"8.3",path:lessonPath+"/the-probability-that-an-event-does-not-happen",anchor:"show",id:"complement",topic:"prob-single-events"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability"};
@@ -110,7 +111,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "geometry-solids-circle-terms":["nets"],
   "geometry-angle-facts":["triangles","quads","polygons"],
   "geometry-parallel-line-angles":["triangles","quads"],
-  "prob-single-events":["theory"],"prob-relative-frequency":["theory"]
+  "prob-single-events":["theory","complement"],"prob-relative-frequency":["theory","complement"]
 };
 export function publicLessonsFor(topicId:string){
   const first=publicLessonFor(topicId);

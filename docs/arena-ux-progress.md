@@ -1530,3 +1530,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Added `/lessons/0580/theoretical-probability` with 19 original tasks (15 numerical, four selections), 17 in 60 minutes including three exits and four examples. SoW 2025–27 table 7 rows 2–3, C8.1 / E8.1 and C8.2 / E8.2.
 - Change the selection rule on numbered cards, add counters with repeated symbols and replay a twelve-sector wheel. Compare a theoretical probability with a sample and investigate a game that cannot have the advertised odds. Both readers retain Basic probability.
 - Verified 15 numerical keys, 64 choice combinations, 24 SVG cases, all 49 wheel layouts and 2,865 distinct prompts. Webpack, TypeScript, ESLint, 150 native tests and seven Edge scenarios passed. Checked 375 and 1280 px, touch, keyboard, A4, no-JS, resume, four Practice snapshots, 465 mappings and 22 local checksums with guest and simulated student access. No physical panel or production testing.
+
+### 2026-12-22 · Public lesson 8.3 · 0580 The probability that an event does not happen
+
+- Added `/lessons/0580/the-probability-that-an-event-does-not-happen` with 23 original tasks (19 numerical and four selections), 19 in 60 minutes, three exits and four worked examples. SoW 2025–27 table 7 rows 2–3 and a supporting overlap example from table 9 row 7, C/E8.1–8.3.
+- Change the counts in an event and its complement, exclude a row of a semantic frequency table and compare expected counts on a common scale. Includes inverse questions and an impossible target. Both readers keep the 8.1 and 8.2 launches.
+- Verified all 19 numerical keys, 64 choice combinations, 29 SVG cases and 2,888 distinct prompts. Webpack, TypeScript, ESLint, 153 native tests and eight Edge scenarios passed. Checked 375 and 1280 px, touch, keyboard, A4, no-JS, resume, four Practice snapshots, 465 mappings and 22 checksums with local guest and simulated student access. No physical panel or production testing.
