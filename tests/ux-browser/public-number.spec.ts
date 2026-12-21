@@ -19,6 +19,7 @@ import {collectingDeck} from "../../src/lib/public-collecting-deck";
 import {organisingDeck} from "../../src/lib/public-organising-deck";
 import {chartsDeck} from "../../src/lib/public-charts-deck";
 import {statisticsReviewDeck} from "../../src/lib/public-statistics-review-deck";
+import {equivalentDeck} from "../../src/lib/public-equivalent-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -35,7 +36,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -251,6 +252,32 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(equivalentDeck,["fdp-fraction-forms","fdp-terminating-decimals"],[
+  [1,[2,5,3],/2\/7 = 6\/21/],[3,[2,3,3,6],/6 cm and 12 cm/],[4,[6,9,14,21],/cross-products 126 and 126/],
+  [11,[5,8,30],/No whole numerator.*multiple of 8/],[16,[42,63,21],/2\/3 in lowest terms/],
+  [22,[30,8],/3 whole.*6 left over.*3 3\/4/],[27,[85,4],/85% = 0.85 = 17\/20/]
+]);
+test("5.1 cut, regroup and require an exact fraction in lowest terms",async({page})=>{
+  const lab=page.locator("[data-lab]"),left=page.locator("article");
+  await page.goto(equivalentDeck.path+"#show/full/6");
+  await button(lab,"Split into 6 rows").press("Enter");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("2/5 = 12/30");
+  await page.goto(equivalentDeck.path+"#show/full/17");
+  await left.getByRole("textbox").fill("6/10");
+  await button(left,"Check").click();
+  await expect(left).toContainText("Reduce to a fraction");
+  await left.getByRole("textbox").fill("3/5");
+  await button(left,"Check").click();
+  await expect(left.locator("[data-correct=true]")).toHaveCount(1);
+  await button(lab,"Divide by 6").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("3/5 in lowest terms");
+  await page.goto(equivalentDeck.path+"#show/full/27");
+  await button(lab,"Group by 4").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/Groups of 4 with 0 coloured squares left over/);
 });
 
 checkPublicRoute(statisticsReviewDeck,[
