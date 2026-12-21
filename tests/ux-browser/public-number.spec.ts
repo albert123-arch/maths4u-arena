@@ -10,6 +10,7 @@ import {indicesDeck} from "../../src/lib/public-indices-deck";
 import {algebraReviewDeck} from "../../src/lib/public-algebra-review-deck";
 import {anglesDeck} from "../../src/lib/public-angles-deck";
 import {trianglesDeck} from "../../src/lib/public-triangles-deck";
+import {quadsDeck} from "../../src/lib/public-quads-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -26,7 +27,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -242,6 +243,37 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(quadsDeck,["geometry-plane-figures","geometry-plane-symmetry","geometry-angle-facts","geometry-parallel-line-angles"],[
+  [1,[7,3],/Isosceles trapezium · 1 parallel pair/],
+  [9,[6,6,5,5,90],/Rhombus · unequal lengths · perpendicular · both bisected/],
+  [13,[45,32,54,63,1],/A 99° · B 103° · C 95° · D 63°/],
+  [17,[55,91],/A 55° · B 91° · C 89° · D 125°/],
+  [18,[90,10,1],/Square · A 90° · B 90° · C 90° · D 90°/]
+]);
+test("3.3 hinge drag, independent bisections and split angle table",async({page})=>{
+  const path=quadsDeck.path+"#show/full/",lab=page.locator("[data-lab]");
+  await page.goto(path+18);
+  const svg=lab.getByRole("img");
+  await svg.scrollIntoViewIfNeeded();
+  const [ax,dx,dy]=await svg.evaluate((el:SVGSVGElement)=>{
+    const [a,,,d]=[...el.querySelector("polygon")!.points].map(p=>new DOMPoint(p.x,p.y).matrixTransform(el.getScreenCTM()!));
+    return [a.x,d.x,d.y];
+  });
+  await page.mouse.move(dx,dy);await page.mouse.down();await page.mouse.move(ax,dy,{steps:8});await page.mouse.up();
+  await expect(lab.getByRole("slider",{name:"Angle A",exact:true})).toHaveValue("90");
+  await button(lab,"Match AB").press("Space");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Square · A 90°");
+  await page.goto(path+22);
+  await button(lab,"Set OC = OA").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Rhombus · unequal lengths");
+  await page.goto(path+13);
+  await button(lab,"Show split").press("Enter");
+  await expect(lab.getByRole("table")).toContainText("102°");
+  await expect(lab.getByRole("table")).toContainText("86°");
 });
 
 checkPublicRoute(trianglesDeck,["geometry-plane-figures","geometry-geometrical-constructions","geometry-angle-facts","geometry-parallel-line-angles"],[
