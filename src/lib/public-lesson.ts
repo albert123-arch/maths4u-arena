@@ -22,10 +22,11 @@ export const course=[
   {name:"Polygons",section:"3.4",path:lessonPath+"/polygons",anchor:"show",id:"polygons",topic:"geometry-polygon-angles"},
   {name:"Circles",section:"3.5",path:lessonPath+"/circles",anchor:"show",id:"circles",topic:"geometry-solids-circle-terms"},
   {name:"Construction",section:"3.6",path:lessonPath+"/construction",anchor:"show",id:"construction",topic:"geometry-geometrical-constructions"},
-  {name:"Chapter review",section:"3.R",path:lessonPath+"/geometry-review",anchor:"show",id:"geometryReview",topic:"geometry-angle-facts"}
+  {name:"Chapter review",section:"3.R",path:lessonPath+"/geometry-review",anchor:"show",id:"geometryReview",topic:"geometry-angle-facts"},
+  {name:"Collecting and classifying data",section:"4.1",path:lessonPath+"/collecting-and-classifying-data",anchor:"show",id:"collecting",topic:"statistics-data-and-tables"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -53,14 +54,15 @@ export const pathLessons={
   "geometry-plane-symmetry":"quads",
   "geometry-polygon-angles":"polygons",
   "geometry-solids-circle-terms":"circles","geometry-circle-core-theorems":"circles",
-  "geometry-circle-chords-tangents":"construction"
+  "geometry-circle-chords-tangents":"construction",
+  "statistics-data-and-tables":"collecting","statistics-frequency-tables":"collecting"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
   if(!Object.hasOwn(pathLessons,key))return;
   return course.find(item=>item.id===pathLessons[key as keyof typeof pathLessons]);
 }
-// Some geometry readers support several sections of the public book.
+// Some readers support several sections of the public book.
 // The original link remains first and the learner can also enter a more specific lesson.
 const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof course[number]["id"][]>>={
   "geometry-plane-figures":["triangles","quads","polygons"],

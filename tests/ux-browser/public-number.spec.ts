@@ -15,6 +15,7 @@ import {polygonsDeck} from "../../src/lib/public-polygons-deck";
 import {circlesDeck} from "../../src/lib/public-circles-deck";
 import {constructionDeck} from "../../src/lib/public-construction-deck";
 import {geometryReviewDeck} from "../../src/lib/public-geometry-review-deck";
+import {collectingDeck} from "../../src/lib/public-collecting-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -31,7 +32,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -247,6 +248,37 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(collectingDeck,["statistics-data-and-tables","statistics-frequency-tables"],[
+  [1,[2],/Categorical · a number used as a label/],[16,[4,2],/9 possible totals/],
+  [22,[2,48],/4\.8 cm · to the nearest cm 5 cm · continuous/],[26,[2,4],/4 days · 2 matching groups/],
+  [33,[6,1,4],/11 observations · highest frequency 6 · Circle/],
+  [39,[6],/Secondary data · user Reporter/],[46,[4,4],/Suitable match · Experiment/],
+  [53,[2,7],/2 of 8 walk · 25%/],[66,[7,9,8,4],/Morning 16 · afternoon 12 · indoor 15 · outdoor 13 · total 28/],
+  [73,[10,10,12,12],/Same proportion/],[78,[15,2,14,2],/17 replies out of 31 · supporters from 15 to 29/]
+]);
+
+test("4.1 run a fresh tally, change selection and investigate non-response",async({page})=>{
+  const path=collectingDeck.path+"#show/full/",lab=page.locator("[data-lab]");
+  await page.goto(path+36);
+  for(let i=0;i<10;i++)await button(lab,"Draw at random").press("Enter");
+  await expect(lab).toContainText("Observations · 10");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("10 observations");
+  await button(lab,"Reset").click();
+  await expect(lab).toContainText("Observations · 0");
+  await page.goto(path+58);
+  await button(lab,"Both areas").click();
+  await button(lab,"Shift start").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("4 of 8 walk");
+  await page.goto(path+78);
+  await button(lab,"Assume none").press("Space");
+  await expect(lab).toContainText("Yes 16 · No 64");
+  await button(lab,"Assume all").click();
+  await expect(lab).toContainText("Yes 76 · No 4");
+  await expect(lab).toContainText("Actual replies · 20 of 80");
 });
 
 checkPublicRoute(geometryReviewDeck,[
@@ -691,7 +723,7 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
       await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
       const practiceKey=key==="af-factorise-and-restrict"?"M4U-0580-AF-factorise-and-restrict":
         key.startsWith("indices-")&&!key.startsWith("indices-ii-")?"M4U-0580-I1-"+key.slice(8):id;
-      await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",practiceKey+"-P1-0");
+      await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",practiceKey+(key.startsWith("statistics-")?"-Q1":"-P1-0"));
       await page.goto(reader+(key.startsWith("number-")?"?view=number-summary":"?view=revision"));
       await expect(page.locator("article").first()).toBeVisible();
       const pdf=(await page.pdf({format:"A4",preferCSSPageSize:true})).toString("latin1");
