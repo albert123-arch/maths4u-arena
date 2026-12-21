@@ -13,6 +13,7 @@ import {trianglesDeck} from "../../src/lib/public-triangles-deck";
 import {quadsDeck} from "../../src/lib/public-quads-deck";
 import {polygonsDeck} from "../../src/lib/public-polygons-deck";
 import {circlesDeck} from "../../src/lib/public-circles-deck";
+import {constructionDeck} from "../../src/lib/public-construction-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -29,7 +30,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -245,6 +246,41 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(constructionDeck,["geometry-geometrical-constructions","geometry-circle-chords-tangents"],[
+  [1,[11,86],/75 mm · 7.5 cm/],[2,[65,65,3],/Exact copy · 65 mm/],
+  [4,[80,35,45,4],/One contact on the baseline · no triangle/],
+  [11,[75,43,4],/AM = MB = 37.5 mm/],[15,[90,55,4],/four sides of 55 mm · perimeter 220 mm/],
+  [17,[59,3],/Both bisectors meet at the centre/]
+]);
+
+test("3.6 drag a ruler mark and complete the compass stages with the keyboard",async({page})=>{
+  const path=constructionDeck.path+"#show/full/",lab=page.locator("[data-lab]");
+  await page.goto(path+1);
+  const svg=lab.getByRole("img");
+  await svg.scrollIntoViewIfNeeded();
+  const [ax,tx,y]=await svg.evaluate((el:SVGSVGElement)=>{
+    const p=new DOMPoint(35+17*4.5,60).matrixTransform(el.getScreenCTM()!);
+    const q=new DOMPoint(35+25*4.5,60).matrixTransform(el.getScreenCTM()!);
+    return [p.x,q.x,p.y];
+  });
+  await page.mouse.move(ax,y);await page.mouse.down();await page.mouse.move(tx,y,{steps:6});await page.mouse.up();
+  await expect(lab.getByRole("slider",{name:"A reading"})).toHaveValue("25");
+  await page.goto(path+3);
+  await button(lab,"Move to P").press("Enter");await button(lab,"Mark Q").press("Space");
+  await expect(svg).toHaveAccessibleName(/Arc cuts the ray at Q/);
+  await page.goto(path+4);
+  await button(lab,"Arc at A").click();await button(lab,"Arc at B").click();
+  await expect(lab).toContainText("Mark both crossings");
+  await button(lab,"Join ABC").press("Enter");
+  await expect(svg.locator("polygon")).toHaveCount(1);
+  await page.goto(path+15);
+  await button(lab,"Join sides").click();
+  await expect(svg.locator("polygon")).toHaveCount(1);
+  await page.goto(path+17);
+  await button(lab,"Bisect both").click();
+  await expect(svg).toHaveAccessibleName(/pass through O/);
 });
 
 checkPublicRoute(circlesDeck,["geometry-solids-circle-terms","geometry-circle-core-theorems"],[

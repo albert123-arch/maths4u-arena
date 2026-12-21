@@ -20,7 +20,8 @@ export const course=[
   {name:"Triangles",section:"3.2",path:lessonPath+"/triangles",anchor:"show",id:"triangles",topic:"geometry-plane-figures"},
   {name:"Quadrilaterals",section:"3.3",path:lessonPath+"/quadrilaterals",anchor:"show",id:"quads",topic:"geometry-plane-figures"},
   {name:"Polygons",section:"3.4",path:lessonPath+"/polygons",anchor:"show",id:"polygons",topic:"geometry-polygon-angles"},
-  {name:"Circles",section:"3.5",path:lessonPath+"/circles",anchor:"show",id:"circles",topic:"geometry-solids-circle-terms"}
+  {name:"Circles",section:"3.5",path:lessonPath+"/circles",anchor:"show",id:"circles",topic:"geometry-solids-circle-terms"},
+  {name:"Construction",section:"3.6",path:lessonPath+"/construction",anchor:"show",id:"construction",topic:"geometry-geometrical-constructions"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes"};
@@ -50,7 +51,8 @@ export const pathLessons={
   "geometry-plane-figures":"angles","geometry-geometrical-constructions":"angles","geometry-angle-facts":"angles","geometry-parallel-line-angles":"angles",
   "geometry-plane-symmetry":"quads",
   "geometry-polygon-angles":"polygons",
-  "geometry-solids-circle-terms":"circles","geometry-circle-core-theorems":"circles"
+  "geometry-solids-circle-terms":"circles","geometry-circle-core-theorems":"circles",
+  "geometry-circle-chords-tangents":"construction"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
@@ -61,7 +63,7 @@ export function publicLessonFor(topicId:string){
 // The original link remains first and the learner can also enter a more specific lesson.
 const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof course[number]["id"][]>>={
   "geometry-plane-figures":["triangles","quads","polygons"],
-  "geometry-geometrical-constructions":["triangles"],
+  "geometry-geometrical-constructions":["triangles","construction"],
   "geometry-angle-facts":["triangles","quads","polygons"],
   "geometry-parallel-line-angles":["triangles","quads"]
 };

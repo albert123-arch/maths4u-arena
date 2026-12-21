@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isConstructionModel} from "@/lib/public-construction-tools";
 import {isCirclesModel} from "@/lib/public-circles-tools";
 import {isPolygonsModel} from "@/lib/public-polygons-tools";
 import {isQuadsModel} from "@/lib/public-quads-tools";
@@ -24,6 +25,7 @@ const TrianglesLab=dynamic(()=>import("./triangles-lab"));
 const QuadsLab=dynamic(()=>import("./quads-lab"));
 const PolygonsLab=dynamic(()=>import("./polygons-lab"));
 const CirclesLab=dynamic(()=>import("./circles-lab"));
+const ConstructionLab=dynamic(()=>import("./construction-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -38,6 +40,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isQuadsModel(model))return <QuadsLab model={model} values={values} change={change}/>;
   if(isPolygonsModel(model))return <PolygonsLab model={model} values={values} change={change}/>;
   if(isCirclesModel(model))return <CirclesLab model={model} values={values} change={change}/>;
+  if(isConstructionModel(model))return <ConstructionLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }
