@@ -4,6 +4,8 @@ import type {Card,NumberModel as Model} from "@/lib/public-lesson";
 import {factorLabs,isFactorModel,factorResult} from "@/lib/public-factor-tools";
 import {isPrimeModel,primeLabs,primeResult} from "@/lib/public-prime-tools";
 import {isPowerModel,powerLabs,powerResult} from "@/lib/public-power-tools";
+import {activities,isActivity} from "@/lib/public-activities";
+import {ActivityLab} from "./activity-lab";
 import {PowerLab} from "./power-lab";
 import {PrimeLab} from "./prime-lab";
 import {FactorLab} from "./factor-lab";
@@ -47,7 +49,8 @@ type LabProps={card:Card;values:number[];update:(values:number[])=>void;guide:()
 export function Lab({card,values,update,guide}:LabProps){
   const {model,seed}=card;
   const factorMode=isFactorModel(model),primeMode=isPrimeModel(model),powerMode=isPowerModel(model);
-  const info=powerMode?powerLabs[model]:primeMode?primeLabs[model]:factorMode?factorLabs[model]:
+  const activity=isActivity(model);
+  const info=activity?activities[model]:powerMode?powerLabs[model]:primeMode?primeLabs[model]:factorMode?factorLabs[model]:
     {title:labNames[model],guide:experiments[model]};
   const [show,setShow]=useState(false),[editing,edit]=useState(false),[unit,select]=useState(0);
   const [draft,write]=useState<string[]>([]),[joined,join]=useState(false);
@@ -90,6 +93,7 @@ export function Lab({card,values,update,guide}:LabProps){
     }
   };
   const answer=()=>{
+    if(activity)return activities[model].result(values);
     if(powerMode)return powerResult(model,values);
     if(primeMode)return primeResult(model,values);
     if(factorMode)return factorResult(model,values,seed);
@@ -109,7 +113,7 @@ export function Lab({card,values,update,guide}:LabProps){
   return <div className={s.lab} data-lab={model}>
     <div className={s.row}><h3>{info.title}</h3><button onClick={guide}>Lab guide</button></div>
     <p>{model==="digits"&&seed[0]===0?"Use Edit to build the reading. Which group stays empty?":info.guide[0]}</p>
-    {powerMode?<PowerLab model={model} values={values} change={change}/>:primeMode?<PrimeLab model={model} values={values} change={change}/>:factorMode?<FactorLab model={model} values={values} seed={seed} change={change}/>:model==="digits"?<div className={s.columns}>
+    {activity?<ActivityLab model={model} values={values} change={change}/>:powerMode?<PowerLab model={model} values={values} change={change}/>:primeMode?<PrimeLab model={model} values={values} change={change}/>:factorMode?<FactorLab model={model} values={values} seed={seed} change={change}/>:model==="digits"?<div className={s.columns}>
       <div>{groupsOf(a).map((group,i)=><div key={i}><small>{places[i]}</small><div>{group.split("").map((digit,j)=>{
         const power=11-3*i-j;
         return <button key={j} disabled={power>9} aria-pressed={unit===power} aria-label={digit+" in place 10 to the power "+power} onClick={()=>select(power)}>{power>9?"":digit}</button>;

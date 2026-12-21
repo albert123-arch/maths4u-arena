@@ -6,6 +6,7 @@ import {readingLinks,sectionIndex,type Deck} from "@/lib/public-lesson";
 import {factorLabs,isFactorModel} from "@/lib/public-factor-tools";
 import {isPrimeModel,primeLabs} from "@/lib/public-prime-tools";
 import {isPowerModel,powerLabs} from "@/lib/public-power-tools";
+import {activities,isActivity} from "@/lib/public-activities";
 import {DeckContext} from "./deck-context";
 import { Book, palettes, Theme, type Visit } from "./book";
 import { Board, type Pad } from "./board";
@@ -89,7 +90,8 @@ export default function NumberShow({deck}:{deck:Deck}){
   const q=fullLesson[n-1];
   const current=q??deck.intro;
   const {reader,revision}=readingLinks(deck,deck.groups[sectionIndex(deck.groups,n)]);
-  const guidance=isPowerModel(current.model)?powerLabs[current.model].guide:
+  const guidance=isActivity(current.model)?activities[current.model].guide:
+    isPowerModel(current.model)?powerLabs[current.model].guide:
     isPrimeModel(current.model)?primeLabs[current.model].guide:
     isFactorModel(current.model)?factorLabs[current.model].guide:experiments[current.model];
   const shown=attempt.shown??0;

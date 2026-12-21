@@ -1,0 +1,57 @@
+import assert from "node:assert/strict";
+import katex from "katex";
+import {readingLinks,sectionIndex,type Deck} from "../src/lib/public-lesson";
+import {assess,limits} from "../src/lib/public-number-tools";
+import {activities,isActivity} from "../src/lib/public-activities";
+
+export function checkLesson(deck:Deck,expected:(string|number|number[])[],starts:number[],hour:number[],models:number){
+  const {fullLesson:cards,groups}=deck;
+  assert.equal(cards.length,expected.length);
+  assert.deepEqual(groups.map(g=>g.start),starts);
+  assert.equal(groups.reduce((s,g)=>s+g.min,0),60);
+  assert.deepEqual(deck.hour,hour);
+  assert.deepEqual(deck.hour.slice(-3),[cards.length-2,cards.length-1,cards.length]);
+  assert.equal(new Set(cards.map(q=>q.model)).size,models);
+  assert.equal(new Set(cards.map(q=>q.title)).size,cards.length);
+  assert.equal(new Set(cards.map(q=>q.prompt)).size,cards.length);
+  assert.equal(deck.examples.length,groups.length-1);
+  const content=[deck.objective,deck.hook,deck.success,deck.homework,...deck.examples.flat(),...deck.notes!.flat()];
+  for(const [i,q] of cards.entries()){
+    const label=deck.section+" Q"+(i+1);
+    assert.equal(q.n,i+1,label);
+    const group=groups[sectionIndex(groups,q.n)];
+    assert.equal(group.picks.includes(q.n),deck.hour.includes(q.n),label);
+    assert.equal(q.title.startsWith("Exit"),q.n>=starts.at(-1)!,label);
+    const {reader,revision}=readingLinks(deck,group);
+    assert.equal(reader,"/courses/maths4u-0580/topics/igcse-0580-"+group.reading,label);
+    assert.equal(revision,reader+"?view=revision");
+    assert.equal(q.answer,String(expected[i]),label);
+    const values=q.answer.split(q.choices?"|":",");
+    if(q.choices)assert.ok(values.every(v=>q.choices!.includes(v)),label);
+    assert.ok(assess(q,values).correct,label);
+    assert.ok(!assess(q,[]).correct,label);
+    assert.ok(!assess(q,["?"]).correct,label);
+    if(values.length>1)assert.ok(!assess(q,values.slice(1)).correct,label);
+    if(q.format==="ordered"&&new Set(values).size>1)assert.ok(!assess(q,[...values.slice(1),values[0]]).correct,label);
+    content.push(q.title,q.prompt,q.hint,...q.steps,...q.choices||[]);
+    assert.ok(q.hint&&q.steps.length>=2&&q.steps.every(s=>s.trim()),label);
+    const fields=limits(q.model,q.seed);
+    assert.equal(fields.length,q.seed.length,label);
+    fields.forEach(([,lo,hi,step],j)=>{
+      const v=q.seed[j];
+      assert.ok(lo<=v&&v<=hi&&Math.abs(v/step-Math.round(v/step))<1e-7,label);
+    });
+    if(isActivity(q.model)){
+      const spec=activities[q.model];
+      for(const values of [q.seed,fields.map(f=>f[1]),fields.map(f=>f[2])]){
+        assert.doesNotMatch(spec.result(values),/NaN|undefined|Infinity/,label);
+      }
+    }
+  }
+  for(const s of content){
+    assert.doesNotMatch(s,/[\u0400-\u04FF]|private presentations|textbook|worked example \d+\./i);
+    const parts=s.split("~");
+    assert.equal(parts.length%2,1,s);
+    parts.forEach((x,i)=>{if(i%2)katex.renderToString(x,{throwOnError:true,strict:"error"});});
+  }
+}

@@ -1,23 +1,29 @@
+import type {ActivityModel} from "./public-activities";
+
 export const lessonPath="/lessons/0580";
 export const course=[
   {name:"Different types of numbers",section:"1.1",path:lessonPath,anchor:"different-types-of-numbers",id:"types",topic:"classify"},
   {name:"Multiples and factors",section:"1.2",path:lessonPath+"/multiples-and-factors",anchor:"show",id:"factors",topic:"factors"},
   {name:"Prime numbers",section:"1.3",path:lessonPath+"/prime-numbers",anchor:"show",id:"primes",topic:"prime-products"},
-  {name:"Powers and roots",section:"1.4",path:lessonPath+"/powers-and-roots",anchor:"show",id:"roots",topic:"powers-squares"}
+  {name:"Powers and roots",section:"1.4",path:lessonPath+"/powers-and-roots",anchor:"show",id:"roots",topic:"powers-squares"},
+  {name:"Working with directed numbers",section:"1.5",path:lessonPath+"/working-with-directed-numbers",anchor:"show",id:"directed",topic:"operations-signed"}
 ] as const;
 
 export type NumberModel="tally"|"labels"|"pairs"|"fraction"|"root"|"line"|"digits";
 export type FactorModel="track"|"cycles"|"array"|"common"|"cuts"|"kits"|"mystery";
 export type PrimeModel="trial"|"sieve"|"twoSquares"|"tree"|"ladder"|"powers"|"overlap"|"divisibility";
 export type PowerModel="tiles"|"odds"|"mirror"|"stack"|"brackets"|"ratio"|"machine"|"rootPacks"|"bounds"|"order";
-export type Model=NumberModel|FactorModel|PrimeModel|PowerModel;
+export type Model=NumberModel|FactorModel|PrimeModel|PowerModel|ActivityModel;
 export type Card={
   n:number; title:string; prompt:string; model:Model; seed:number[];
   choices?:string[]; answer:string; hint:string; steps:string[];
   format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product";
 };
 export const powerReaders=["squares","cubes","higher","mixed"] as const;
-export type Section={reading?:typeof powerReaders[number];title:string;min:number;start:number;picks:number[];aim:string};
+export const pathLessons={
+  "operations-signed":"directed","ordering-signed-values":"directed","time-clocks":"directed"
+} as const satisfies Record<string,typeof course[number]["id"]>;
+export type Section={reading?:typeof powerReaders[number]|keyof typeof pathLessons;title:string;min:number;start:number;picks:number[];aim:string};
 export type Deck=typeof course[number] & {
   reader:string; groups:Section[]; fullLesson:readonly Card[]; hour:number[]; allNumbers:number[];
   intro:Card; hook:string; objective:string; success:string; codes:string; homework:string;
@@ -25,13 +31,14 @@ export type Deck=typeof course[number] & {
 };
 const topicBase="/courses/maths4u-0580/topics/igcse-0580-";
 export function readingLinks(deck:Deck,group:Section){
-  const reader=group.reading?topicBase+"powers-"+group.reading:deck.reader;
+  const topic=group.reading;
+  const reader=topic?topicBase+(Object.hasOwn(pathLessons,topic)?topic:"powers-"+topic):deck.reader;
   return {reader,revision:reader+(group.reading?"?view=revision":"?view=number-summary")};
 }
 export function assemble(lesson:typeof course[number],groups:Section[],cards:readonly Card[],
   intro:Pick<Card,"model"|"seed">,words:Pick<Deck,"hook"|"objective"|"success"|"codes"|"homework"|"examples"|"notes">):Deck{
   return {...lesson, ...words, groups, fullLesson:cards, allNumbers:cards.map(q=>q.n),
     hour:groups.flatMap(g=>g.picks),intro:{...cards[0],n:0,...intro},
-    reader:topicBase+(lesson.id==="roots"?"":"number-")+lesson.topic};
+    reader:topicBase+(lesson.id==="roots"||Object.hasOwn(pathLessons,lesson.topic)?"":"number-")+lesson.topic};
 }
 export const sectionIndex=(groups:Section[],n:number)=>Math.max(0,groups.filter(g=>g.start<=n).length-1);

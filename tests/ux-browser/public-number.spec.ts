@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {powerReaders} from "../../src/lib/public-lesson";
 import {primesDeck} from "../../src/lib/public-prime-deck";
@@ -14,7 +15,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -231,6 +232,85 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+function checkPublicRoute(deck:typeof directedDeck,links:string[],cases:[number,number[],RegExp][]){
+  const {path,groups,section,hour,fullLesson}=deck;
+  test(section+" reader links, unchanged practice identities and A4",async({page})=>{
+    for(const key of links){
+      const id="igcse-0580-"+key,reader="/courses/maths4u-0580/topics/"+id;
+      await page.goto(reader+"#notes");
+      await expect(page.getByRole("link",{name:deck.name+" · Start 60 min lesson →"})).toHaveAttribute("href",path+"#show/60");
+      await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",id+"-P1-0");
+      await page.goto(reader+"?view=revision");
+      await expect(page.locator("article").first()).toBeVisible();
+      const pdf=(await page.pdf({format:"A4",preferCSSPageSize:true})).toString("latin1");
+      expect([...pdf.matchAll(/\/Type\s*\/Page\b/g)]).toHaveLength(1);
+    }
+  });
+  test(section+" book, public theme, reading selection and timed route",async({page})=>{
+    await page.goto(lessonPath);
+    await page.getByLabel("Colour theme").selectOption("Linen");
+    await page.getByRole("link",{name:section+" "+deck.name}).click();
+    await expect(page.getByLabel("Colour theme")).toHaveValue("Linen");
+    for(const [i,g] of groups.entries()){
+      await page.getByRole("combobox",{name:"Section",exact:true}).selectOption(String(i));
+      await expect(page.getByRole("link",{name:"Practice",exact:true})).toHaveAttribute("href",new RegExp("0580-"+g.reading+"#practice$"));
+    }
+    await button(page,"Start lesson →").click();
+    await expect(page.locator("article")).toContainText(hour.length+" selected · "+fullLesson.length+" total");
+    await button(page,"60 min plan").click();
+    await expect(page.getByRole("dialog")).toContainText((60-groups.at(-1)!.min)+"–60 min");
+    await button(page,"Close").click();
+    await button(page,"Start lesson →").click();
+    for(const n of hour){
+      await expect(page.getByRole("heading",{level:1})).toHaveText(fullLesson[n-1].title);
+      if(n===hour[1])await button(page,"Bookmark question").click();
+      if(n<fullLesson.length)await button(page,"Next →").click();
+    }
+    await button(page,"Finish →").click();
+    await button(page.getByRole("dialog"),"Retry exit").click();
+    const exit=groups.at(-1)!.start;
+    await expect(page).toHaveURL(new RegExp("show/60/"+exit+"$"));
+    await page.goto(path+"#contents");
+    await page.reload();
+    await expect(page.getByText("Resume 60 min · Question "+exit,{exact:false})).toBeVisible();
+    await button(page,"Saved (1)").click();
+    await expect(button(page,"Bookmark question "+hour[1])).toHaveAttribute("aria-pressed","true");
+  });
+  test(section+" touchscreen, model guide, exact edits and reset",async({browser,baseURL})=>{
+    const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:1366,height:768}});
+    const p=await ctx.newPage(),errors:string[]=[];
+    p.on("pageerror",e=>errors.push(e.message));
+    const lab=p.locator("[data-lab]");
+    for(const [n,values,expected] of cases){
+      const q=fullLesson[n-1];
+      await p.goto(path+"#show/full/"+n);
+      await expect(lab).toHaveAttribute("data-lab",q.model);
+      await expect(lab.locator("svg[role=img]").first()).toHaveAccessibleName(/.+/);
+      await button(lab,"Lab guide").tap();
+      await expect(p.getByRole("dialog")).toContainText("Explain");
+      await button(p,"Close").tap();
+      await button(lab,"Edit").tap();
+      const fields=lab.getByRole("spinbutton");
+      for(const [i,v] of values.entries())await fields.nth(i).fill(String(v));
+      await button(lab,"Apply").tap();
+      await button(lab,"Check model").tap();
+      await expect(lab).toContainText(expected);
+      await button(lab,"Reset").tap();
+      for(const [i,v] of q.seed.entries())await expect(lab.getByRole("slider").nth(i)).toHaveValue(String(v));
+      await expectWidth(p);
+    }
+    expect(errors).toEqual([]);
+    await ctx.close();
+  });
+}
+
+checkPublicRoute(directedDeck,["operations-signed","ordering-signed-values","time-clocks"],[
+  [1,[-6,-12],/\+6.*above/],[8,[1.5,-4],/−5.5.*5.5/],[15,[3,-7,6],/\+2.*−1.*13/],
+  [23,[5,9,4],/−4.*1 positive.*5 negative/],[29,[-12,-6,-3],/\+18.*09:00.*\+6/],
+  [37,[-8,1,10,-6],/\+2.*18.*\+9, \+9, −16/],[45,[12,-25,26],/\+13.*\+1.*−13/],
+  [52,[2,10,5.5,-3],/17:40, previous day/]
+]);
 
 test("1.4 reader links preserve all four practice routes and A4 sheets",async({page})=>{
   for(const key of powerReaders){

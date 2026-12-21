@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import {course,powerReaders} from "@/lib/public-lesson";
+import {course,pathLessons,powerReaders} from "@/lib/public-lesson";
 import { createPortal } from "react-dom";
 import type { ExplorerBlock } from "@/lib/classroom-presentation-model";
 import type { SquareExample } from "@/lib/square-model";
@@ -156,7 +156,9 @@ export default function NumberPathLesson({id,path,study,examples,session}:{
       <p>Compare your explanation with your prediction. Which observation supports your conclusion?</p>
     </>,
   ];
-  const launch=powerReaders.some(key=>id==="igcse-0580-powers-"+key)?course.find(item=>item.id==="roots"):undefined;
+  const showId=powerReaders.some(key=>id==="igcse-0580-powers-"+key)?"roots":
+    Object.entries(pathLessons).find(([key])=>id==="igcse-0580-"+key)?.[1];
+  const launch=showId&&course.find(item=>item.id===showId);
   return <>
     {launch&&<div className={styles.actions}>
       <Link className="button" href={launch.path+"#"+launch.anchor+"/60"} prefetch={false}>{launch.name} · Start 60 min lesson →</Link>
