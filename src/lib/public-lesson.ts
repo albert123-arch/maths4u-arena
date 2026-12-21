@@ -36,7 +36,8 @@ export const course=[
   {name:"Chapter review",section:"5.R",path:lessonPath+"/fractions-review",anchor:"show",id:"fractionsReview",topic:"fdp-fraction-forms"},
   {name:"Further expansions of brackets",section:"6.1",path:lessonPath+"/further-expansions-of-brackets",anchor:"show",id:"expansions",topic:"manipulation-double-brackets"},
   {name:"Solving linear equations",section:"6.2",path:lessonPath+"/solving-linear-equations",anchor:"show",id:"equations",topic:"equations-linear"},
-  {name:"Factorising algebraic expressions",section:"6.3",path:lessonPath+"/factorising-algebraic-expressions",anchor:"show",id:"factorising",topic:"manipulation-common-factors"}
+  {name:"Factorising algebraic expressions",section:"6.3",path:lessonPath+"/factorising-algebraic-expressions",anchor:"show",id:"factorising",topic:"manipulation-common-factors"},
+  {name:"Rearrangement of a formula",section:"6.4",path:lessonPath+"/rearrangement-of-a-formula",anchor:"show",id:"rearrangement",topic:"equations-formulae"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae"};
@@ -77,7 +78,8 @@ export const pathLessons={
   "standard-form-large-numbers":"standard","standard-form-small-numbers":"standard","standard-form-multiply-divide":"standard","standard-form-add-subtract":"standard",
   "calc-enter-expressions":"calculator","calc-read-display":"calculator","calc-precision-and-checking":"calculator",
   "equations-model":"equations","equations-linear":"equations","equations-fractional":"equations",
-  "manipulation-common-factors":"factorising","manipulation-grouping-identities":"factorising","manipulation-quadratic-cubic-factors":"factorising"
+  "manipulation-common-factors":"factorising","manipulation-grouping-identities":"factorising","manipulation-quadratic-cubic-factors":"factorising",
+  "equations-formulae":"rearrangement","equations-advanced-formulae":"rearrangement"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
