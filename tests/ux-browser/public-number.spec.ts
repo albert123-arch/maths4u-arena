@@ -23,6 +23,7 @@ import {equivalentDeck} from "../../src/lib/public-equivalent-deck";
 import {fractionsDeck} from "../../src/lib/public-fractions-deck";
 import {percentagesDeck} from "../../src/lib/public-percentages-deck";
 import {standardDeck} from "../../src/lib/public-standard-deck";
+import {calculatorDeck} from "../../src/lib/public-calculator-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -39,7 +40,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -255,6 +256,26 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(calculatorDeck,["calc-enter-expressions","calc-read-display","calc-precision-and-checking"],[
+  [1,[5.07,-4,1],/5.07 × 10⁻⁴ = 0.000507/],[8,[4.6,7,1,1],/4.6 E−06 = 0.0000046/],
+  [15,[9.6,-2,3.2,-6,1],/Chain = 3 × 10⁻⁸/],[21,[1.47,3,6.8,2,0],/1.00 × 10⁶/],
+  [33,[4,7,7,4],/Ans → 4.00 × 10⁴ · retyped → 3.99 × 10⁴/]
+]);
+test("5.5 keyboard exponent sign and extra factor, chain and grouped entries",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(calculatorDeck.path+"#show/full/8");
+  await button(lab,"(−) Sign").press("Enter");
+  await button(lab,"Exponent digit 5").press("Space");
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/4.6 E−05 = 0.000046/);
+  await button(lab,"Insert extra ×10").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/4.6 E−04 = 0.00046/);
+  await page.goto(calculatorDeck.path+"#show/full/15");
+  await button(lab,"Left to right").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName("Chain = 2 × 10⁹");
+  await button(lab,"Grouped divisor").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName("Grouped divisor = 2 × 10³");
 });
 
 checkPublicRoute(standardDeck,["standard-form-large-numbers","standard-form-small-numbers","standard-form-multiply-divide","standard-form-add-subtract"],[
@@ -926,6 +947,7 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
       await page.goto(reader+"#notes");
       await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
       const practiceKey=key==="af-factorise-and-restrict"?"M4U-0580-AF-factorise-and-restrict":
+        key.startsWith("calc-")?"M4U-0580-CALC-"+key.slice(5):
         key.startsWith("indices-")&&!key.startsWith("indices-ii-")?"M4U-0580-I1-"+key.slice(8):id;
       if(key.startsWith("money-")){
         await button(page.locator("#practice"),"Copy link").first().click();
