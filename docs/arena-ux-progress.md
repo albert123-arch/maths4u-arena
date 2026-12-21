@@ -1536,3 +1536,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Added `/lessons/0580/the-probability-that-an-event-does-not-happen` with 23 original tasks (19 numerical and four selections), 19 in 60 minutes, three exits and four worked examples. SoW 2025–27 table 7 rows 2–3 and a supporting overlap example from table 9 row 7, C/E8.1–8.3.
 - Change the counts in an event and its complement, exclude a row of a semantic frequency table and compare expected counts on a common scale. Includes inverse questions and an impossible target. Both readers keep the 8.1 and 8.2 launches.
 - Verified all 19 numerical keys, 64 choice combinations, 29 SVG cases and 2,888 distinct prompts. Webpack, TypeScript, ESLint, 153 native tests and eight Edge scenarios passed. Checked 375 and 1280 px, touch, keyboard, A4, no-JS, resume, four Practice snapshots, 465 mappings and 22 checksums with local guest and simulated student access. No physical panel or production testing.
+
+### 2026-12-22 · Public lesson 8.4 · 0580 Possibility diagrams
+
+- Added `/lessons/0580/possibility-diagrams` for C8.3/E8.3 with a relative frequency link to C8.2/E8.2. Six worked examples support 21 checks in 60 minutes or all 37 in order, including three exit questions. Four interactive models explore ordered pairs, events, repeated labels and simulated frequencies.
+- Recalculated all 32 numerical keys and tested 80 choice combinations and 41 diagram states. Webpack, TypeScript, lint, 157 native tests and nine Edge checks passed. Verified 2,925 unique prompts, keyboard and touch controls, 375/1280 layouts, printable and script-free access and unchanged Practice snapshots, mappings and package hashes. Local only.

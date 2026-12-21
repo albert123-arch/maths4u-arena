@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isSpacesModel} from "@/lib/public-spaces-tools";
 import {isComplementModel} from "@/lib/public-complement-tools";
 import {isTheoryModel} from "@/lib/public-theory-tools";
 import {isChanceModel} from "@/lib/public-chance-tools";
@@ -64,6 +65,7 @@ const SolidsLab=dynamic(()=>import("./solids-lab"));
 const ChanceLab=dynamic(()=>import("./chance-lab"));
 const TheoryLab=dynamic(()=>import("./theory-lab"));
 const ComplementLab=dynamic(()=>import("./complement-lab"));
+const SpacesLab=dynamic(()=>import("./spaces-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -98,6 +100,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isChanceModel(model))return <ChanceLab model={model} values={values} change={change}/>;
   if(isTheoryModel(model))return <TheoryLab model={model} values={values} change={change}/>;
   if(isComplementModel(model))return <ComplementLab model={model} values={values} change={change}/>;
+  if(isSpacesModel(model))return <SpacesLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }

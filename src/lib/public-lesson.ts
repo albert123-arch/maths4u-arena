@@ -45,7 +45,8 @@ export const course=[
   {name:"Chapter review",section:"7.R",path:lessonPath+"/mensuration-review",anchor:"show",id:"mensurationReview",topic:"mensuration-flat"},
   {name:"Basic probability",section:"8.1",path:lessonPath+"/basic-probability",anchor:"show",id:"chance",topic:"prob-single-events"},
   {name:"Theoretical probability",section:"8.2",path:lessonPath+"/theoretical-probability",anchor:"show",id:"theory",topic:"prob-single-events"},
-  {name:"The probability that an event does not happen",section:"8.3",path:lessonPath+"/the-probability-that-an-event-does-not-happen",anchor:"show",id:"complement",topic:"prob-single-events"}
+  {name:"The probability that an event does not happen",section:"8.3",path:lessonPath+"/the-probability-that-an-event-does-not-happen",anchor:"show",id:"complement",topic:"prob-single-events"},
+  {name:"Possibility diagrams",section:"8.4",path:lessonPath+"/possibility-diagrams",anchor:"show",id:"spaces",topic:"prob-sample-spaces"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability"};
@@ -90,7 +91,8 @@ export const pathLessons={
   "equations-formulae":"rearrangement","equations-advanced-formulae":"rearrangement",
   "mensuration-metric":"perimeter","mensuration-units":"perimeter","mensuration-flat":"perimeter","mensuration-edges":"perimeter","mensuration-notch":"perimeter","mensuration-circles":"perimeter","mensuration-sectors":"perimeter",
   "mensuration-prisms":"solids","mensuration-prism-surface":"solids","mensuration-cones":"solids","mensuration-spheres":"solids","mensuration-solids":"solids","mensuration-frustum":"solids",
-  "prob-single-events":"chance","prob-relative-frequency":"chance"
+  "prob-single-events":"chance","prob-relative-frequency":"chance",
+  "prob-sample-spaces":"spaces"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
@@ -111,7 +113,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "geometry-solids-circle-terms":["nets"],
   "geometry-angle-facts":["triangles","quads","polygons"],
   "geometry-parallel-line-angles":["triangles","quads"],
-  "prob-single-events":["theory","complement"],"prob-relative-frequency":["theory","complement"]
+  "prob-single-events":["theory","complement"],"prob-relative-frequency":["theory","complement","spaces"]
 };
 export function publicLessonsFor(topicId:string){
   const first=publicLessonFor(topicId);

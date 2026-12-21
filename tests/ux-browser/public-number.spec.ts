@@ -38,6 +38,7 @@ import {mensurationReviewDeck} from "../../src/lib/public-mensuration-review-dec
 import {chanceDeck} from "../../src/lib/public-chance-deck";
 import {theoryDeck} from "../../src/lib/public-theory-deck";
 import {complementDeck} from "../../src/lib/public-complement-deck";
+import {spacesDeck} from "../../src/lib/public-spaces-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -54,7 +55,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -270,6 +271,27 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(spacesDeck,["prob-sample-spaces","prob-relative-frequency"],[
+  [1,[4,5,1,5],/4 of 20 ordered pairs.*1\/5/],[19,[6,6,4,5],/10 of 36.*5\/18/],
+  [25,[2,2,1,4],/12 of 36.*1\/3/],[30,[7,360,1],/1\/6.*expected 60 · observed 49/]
+]);
+test("8.4 score selection, repeated labels and an inclusive row or column",async({page})=>{
+  const lab=page.locator("[data-lab]"),base=spacesDeck.path+"#show/full/";
+  await page.goto(base+7);
+  const grid=lab.getByRole("table");
+  await expect(grid.getByRole("button",{pressed:true})).toHaveCount(6);
+  await grid.getByRole("button",{name:"Row 1, column 1. 1 and 1, score 2"}).press("Enter");
+  await expect(grid.getByRole("button",{pressed:true})).toHaveCount(1);
+  await page.goto(base+19);
+  await expect(grid.locator('td[data-hit="true"]')).toHaveCount(11);
+  await button(lab,"Exactly one k").click();
+  await expect(grid.locator('td[data-hit="true"]')).toHaveCount(10);
+  await page.goto(base+29);
+  await button(lab,"Next row die").click();
+  await button(lab,"Next column die").click();
+  await expect(grid.getByRole("button",{pressed:true})).toHaveCount(12);
 });
 
 checkPublicRoute(complementDeck,["prob-single-events","prob-relative-frequency"],[
