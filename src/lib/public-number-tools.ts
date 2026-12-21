@@ -5,6 +5,7 @@ import {assessProduct,isPrimeModel,primeLabs} from "./public-prime-tools";
 import {factorLabs,isFactorModel,firstMeeting} from "./public-factor-tools";
 
 export const inputGuide = {
+  factorised:"Write a product of factors. Take out every common integer and letter, for example 3x(2x - 5). Use brackets and ^ for powers.",
   collected:"Collect like terms and multiply the numbers. Write each letter once per term, using powers where needed. For example, type 6x^2y - 5 or -5 + 6yx^2.",
   expression:"Use the letters in the question. Type 3x or 3*x, (x+1)/2 for a fraction and x^2 for a square. Equivalent expressions are accepted.",
   precision:"Write the decimal as requested, including any required final zeros. Use a decimal point and no units.",
@@ -28,12 +29,13 @@ function ratio(value:string) {
   return [BigInt(v.replace(".","")),BigInt("1"+"0".repeat(v.split(".")[1]?.length??0))];
 }
 export type Result={correct:boolean;message:string};
+export const usesExpressionCheck=(c:Card)=>c.format==="expression"||c.format==="collected"||c.format==="factorised";
 export function assess(c:Card,values:string[]):Result {
   const no=(message:string)=>({correct:false,message});
   const yes={correct:true,message:"Correct. Can you justify your answer?"};
   const retry=no(c.hint);
   if(!values.length||values.some(s=>!s.trim()))return no(c.choices?"Choose at least one card.":"Complete each answer box.");
-  if(c.format==="expression"||c.format==="collected")return no(inputGuide[c.format]);
+  if(usesExpressionCheck(c))return no(inputGuide[c.format]);
   if(c.format==="product")return assessProduct(c.answer,values);
   if(c.choices) {
     const target=c.answer.split("|");

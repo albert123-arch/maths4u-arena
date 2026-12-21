@@ -28,6 +28,7 @@ import {estimationDeck} from "../../src/lib/public-estimation-deck";
 import {fractionsReviewDeck} from "../../src/lib/public-fractions-review-deck";
 import {expansionsDeck} from "../../src/lib/public-expansions-deck";
 import {equationsDeck} from "../../src/lib/public-equations-deck";
+import {factorisingDeck} from "../../src/lib/public-factorising-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -44,7 +45,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -260,6 +261,32 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(factorisingDeck,["manipulation-common-factors","manipulation-grouping-identities","manipulation-quadratic-cubic-factors"],[
+  [1,[28,42,1,14],/Both divide exactly · HCF 14 · 14\(2x−3\)/],
+  [8,[27,36,1,3],/9x³\(3x−4\)/],[15,[14,14,1,1,3],/14xy³\(x−y\)/],
+  [21,[4,6,7,7,1],/2\(x\+7\)\(2x−3\)/],[27,[3,4,1,0,1],/\(a\+4b\)\(x−3y\)/],
+  [32,[5,1,7],/5x\(x−7\)\(x\+7\)/]
+]);
+test("6.3 change divisor, group by either letter and require a full product",async({page})=>{
+  const lab=page.locator("[data-lab]"),left=page.locator("article");
+  await page.goto(factorisingDeck.path+"#show/full/1");
+  await button(lab,"Try the HCF").press("Enter");
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/Both divide exactly · HCF 12/);
+  await page.goto(factorisingDeck.path+"#show/full/23");
+  await button(lab,"Match brackets").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName("(x+3)(4x−5)");
+  await page.goto(factorisingDeck.path+"#show/full/27");
+  await button(lab,"Group by x and y").press("Space");
+  await expect(lab.getByRole("button",{name:"Group by x and y"})).toHaveAttribute("aria-pressed","true");
+  await page.goto(factorisingDeck.path+"#show/full/33");
+  await left.getByRole("textbox").fill("4x(x²−9)");
+  await button(left,"Check").click();
+  await expect(left.locator("[data-correct=false]")).toContainText("every common factor");
+  await left.getByRole("textbox").fill("(x+3)(x-3)4x");
+  await button(left,"Check").click();
+  await expect(left.locator("[data-correct=true]")).toBeVisible();
 });
 
 checkPublicRoute(equationsDeck,["equations-model","equations-linear","equations-fractional","indices-ii-direct-index-equations","indices-ii-common-base-equations"],[

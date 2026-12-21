@@ -3,7 +3,7 @@ import katex from "katex";
 import {readingLinks,sectionIndex,type Deck} from "../src/lib/public-lesson";
 import {assessExpression} from "../src/lib/public-expression-check";
 import {primeList} from "../src/lib/public-prime-tools";
-import {assess,limits} from "../src/lib/public-number-tools";
+import {assess,limits,usesExpressionCheck} from "../src/lib/public-number-tools";
 import {activities,isActivity} from "../src/lib/public-activities";
 
 export function checkLesson(deck:Deck,expected:(string|number|number[])[],starts:number[],hour:number[],models:number){
@@ -30,7 +30,7 @@ export function checkLesson(deck:Deck,expected:(string|number|number[])[],starts
     assert.equal(q.answer,String(expected[i]),label);
     const values=q.format==="product"?[primeList(Number(q.answer)).join("*")]:q.answer.split(q.choices?"|":",");
     if(q.choices)assert.ok(values.every(v=>q.choices!.includes(v)),label);
-    const check=q.format==="expression"||q.format==="collected"?assessExpression:assess;
+    const check=usesExpressionCheck(q)?assessExpression:assess;
     assert.ok(check(q,values).correct,label);
     assert.ok(!check(q,[]).correct,label);
     assert.ok(!check(q,["?"]).correct,label);

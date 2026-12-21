@@ -35,7 +35,8 @@ export const course=[
   {name:"Estimation",section:"5.6",path:lessonPath+"/estimation",anchor:"show",id:"estimation",topic:"estimation-estimate-calculations"},
   {name:"Chapter review",section:"5.R",path:lessonPath+"/fractions-review",anchor:"show",id:"fractionsReview",topic:"fdp-fraction-forms"},
   {name:"Further expansions of brackets",section:"6.1",path:lessonPath+"/further-expansions-of-brackets",anchor:"show",id:"expansions",topic:"manipulation-double-brackets"},
-  {name:"Solving linear equations",section:"6.2",path:lessonPath+"/solving-linear-equations",anchor:"show",id:"equations",topic:"equations-linear"}
+  {name:"Solving linear equations",section:"6.2",path:lessonPath+"/solving-linear-equations",anchor:"show",id:"equations",topic:"equations-linear"},
+  {name:"Factorising algebraic expressions",section:"6.3",path:lessonPath+"/factorising-algebraic-expressions",anchor:"show",id:"factorising",topic:"manipulation-common-factors"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae"};
@@ -50,7 +51,7 @@ export type Model=NumberModel|FactorModel|PrimeModel|PowerModel|ActivityModel;
 export type Card={
   n:number; title:string; prompt:string; model:Model; seed:number[];
   choices?:string[]; answer:string; hint:string; steps:string[];
-  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product"|"precision"|"expression"|"collected";
+  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product"|"precision"|"expression"|"factorised"|"collected";
 };
 export const powerReaders=["squares","cubes","higher","mixed"] as const;
 export const pathLessons={
@@ -75,7 +76,8 @@ export const pathLessons={
   "fdp-percentages":"percentages","fdp-recurring":"percentages","percentages-amounts":"percentages","percentages-increase-decrease":"percentages","percentages-change-and-points":"percentages","percentages-reverse":"percentages","percentages-successive":"percentages","money-simple-interest":"percentages","money-compound-interest":"percentages",
   "standard-form-large-numbers":"standard","standard-form-small-numbers":"standard","standard-form-multiply-divide":"standard","standard-form-add-subtract":"standard",
   "calc-enter-expressions":"calculator","calc-read-display":"calculator","calc-precision-and-checking":"calculator",
-  "equations-model":"equations","equations-linear":"equations","equations-fractional":"equations"
+  "equations-model":"equations","equations-linear":"equations","equations-fractional":"equations",
+  "manipulation-common-factors":"factorising","manipulation-grouping-identities":"factorising","manipulation-quadratic-cubic-factors":"factorising"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
