@@ -6,6 +6,7 @@ import {lettersDeck} from "../../src/lib/public-letters-deck";
 import {substitutionDeck} from "../../src/lib/public-substitution-deck";
 import {simplifyingDeck} from "../../src/lib/public-simplifying-deck";
 import {bracketsDeck} from "../../src/lib/public-brackets-deck";
+import {indicesDeck} from "../../src/lib/public-indices-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -22,7 +23,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -240,6 +241,33 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   await ctx.close();
 });
 
+checkPublicRoute(indicesDeck,["indices-integer-laws","indices-zero-negative","indices-mixed-integer","indices-fractional-extended","indices-ii-products-quotients","indices-ii-zero-negative-powers","indices-ii-direct-index-equations","indices-ii-algebraic-fractional","indices-ii-common-base-equations"],[
+  [1,[3,4],/Power 81.*multiple 12/],[14,[0,0,1],/Undefined/],
+  [27,[54,4],/Complete.*54/],[50,[5,1,2,2],/Multiply by 6.*14400/],
+  [52,[7,8],/x¹⁵.*15 factors/],[69,[5,7],/Index -2.*1 \/ \(x²\).*x ≠ 0/],
+  [86,[5,-3],/5⁻³ = 1\/125/],[96,[-2,3,3],/Coefficient -8.*index 9/],
+  [110,[2,3,5,1,1],/Indices -3, 2.*y² \/ \(x³\)/],[142,[-4,-6,1],/Index 2.*x²/],
+  [161,[4,3,-2],/Base 64.*root 4.*value 1\/16/],[176,[-9,2,-3],/No real root.*test power 9/],
+  [196,[3,2,0,0,3,1.5],/x = 3\/2/]
+]);
+
+test("2.5 move a minus sign, step through zero and test a half-integer solution",async({page})=>{
+  const path=indicesDeck.path+"#show/full/",lab=page.locator("[data-lab]");
+  await page.goto(path+14);
+  await button(lab,"Move minus outside").click();
+  await button(lab,"Check model").click();
+  await expect(lab.locator('[role="status"]')).toContainText("Value · -36");
+  await page.goto(path+86);
+  await button(lab,"÷ 6").click();
+  await button(lab,"÷ 6").click();
+  await expect(lab.getByRole("slider",{name:"Index",exact:true})).toHaveValue("-1");
+  await page.goto(path+196);
+  await button(lab,"x + 0.5").press("Enter");
+  await lab.getByRole("slider",{name:"Test x"}).press("ArrowRight");
+  await button(lab,"x + 0.5").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/exponents 3 and 3 at x = 1.5/);
+});
+
 checkPublicRoute(bracketsDeck,["manipulation-single-brackets","manipulation-double-brackets","manipulation-extended-products"],[
   [1,[-2,3,-4,1],/Expanded · −6x\+8/],[18,[6,9,-4],/Area 6x−24.*54 − 24 = 30/],
   [27,[-3,2,-5,1,2],/−6x²\+15xy/],[37,[-1,4,-3,2,3],/−4x\+3y−2/],
@@ -435,7 +463,8 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
       const id="igcse-0580-"+key,reader="/courses/maths4u-0580/topics/"+id;
       await page.goto(reader+"#notes");
       await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
-      const practiceKey=key==="af-factorise-and-restrict"?"M4U-0580-AF-factorise-and-restrict":id;
+      const practiceKey=key==="af-factorise-and-restrict"?"M4U-0580-AF-factorise-and-restrict":
+        key.startsWith("indices-")&&!key.startsWith("indices-ii-")?"M4U-0580-I1-"+key.slice(8):id;
       await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",practiceKey+"-P1-0");
       await page.goto(reader+(key.startsWith("number-")?"?view=number-summary":"?view=revision"));
       await expect(page.locator("article").first()).toBeVisible();
@@ -489,7 +518,15 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
       const q=fullLesson[n-1];
       await p.goto(path+"#show/full/"+n);
       await expect(lab).toHaveAttribute("data-lab",q.model);
-      await expect(lab.locator("svg[role=img]").first()).toHaveAccessibleName(/.+/);
+      if(q.model==="ladder"){
+        await button(lab,"Divide once").tap();
+        await expect(lab.getByRole("slider",{name:"Divisions"})).toHaveValue(String(q.seed[1]+1));
+        await button(lab,"Back one").tap();
+      }else if(q.model==="powers"){
+        await button(lab,"Remove a 2").tap();
+        await expect(lab.getByRole("slider",{name:"Twos"})).toHaveValue(String(q.seed[0]-1));
+        await button(lab,"Add a 2").tap();
+      }else await expect(lab.locator("svg[role=img]").first()).toHaveAccessibleName(/.+/);
       await button(lab,"Lab guide").tap();
       await expect(p.getByRole("dialog")).toContainText("Explain");
       await button(p,"Close").tap();

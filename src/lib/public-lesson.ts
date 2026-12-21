@@ -13,7 +13,8 @@ export const course=[
   {name:"Using letters to represent unknown values",section:"2.1",path:lessonPath+"/using-letters",anchor:"show",id:"letters",topic:"intro-algebra-letters"},
   {name:"Substitution",section:"2.2",path:lessonPath+"/substitution",anchor:"show",id:"substitution",topic:"intro-algebra-substitution"},
   {name:"Simplifying expressions",section:"2.3",path:lessonPath+"/simplifying-expressions",anchor:"show",id:"simplifying",topic:"manipulation-collect-like-terms"},
-  {name:"Working with brackets",section:"2.4",path:lessonPath+"/working-with-brackets",anchor:"show",id:"brackets",topic:"manipulation-single-brackets"}
+  {name:"Working with brackets",section:"2.4",path:lessonPath+"/working-with-brackets",anchor:"show",id:"brackets",topic:"manipulation-single-brackets"},
+  {name:"Indices",section:"2.5",path:lessonPath+"/indices",anchor:"show",id:"indices",topic:"indices-integer-laws"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra"};
@@ -38,7 +39,8 @@ export const pathLessons={
   "intro-algebra-letters":"letters",
   "intro-algebra-substitution":"substitution","intro-algebra-formulae":"substitution",
   "manipulation-collect-like-terms":"simplifying","af-factorise-and-restrict":"simplifying",
-  "manipulation-single-brackets":"brackets","manipulation-double-brackets":"brackets","manipulation-extended-products":"brackets"
+  "manipulation-single-brackets":"brackets","manipulation-double-brackets":"brackets","manipulation-extended-products":"brackets",
+  "indices-integer-laws":"indices","indices-zero-negative":"indices","indices-mixed-integer":"indices","indices-fractional-extended":"indices","indices-ii-products-quotients":"indices","indices-ii-zero-negative-powers":"indices","indices-ii-direct-index-equations":"indices","indices-ii-algebraic-fractional":"indices","indices-ii-common-base-equations":"indices"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
