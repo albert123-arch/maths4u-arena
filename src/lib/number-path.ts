@@ -2,11 +2,17 @@ import type { StudyBlock, StudyLesson, StudySection } from "./study-lesson-model
 
 export type Investigation = {
   objective:string; tier:"Core & Extended"|"Extended"; prediction:string;
-  prompt:string; hints:[meaning:string, connection:string, analogy:string];
+  prompt:string; tex?:string; hints:[meaning:string, connection:string, analogy:string];
 };
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-operations-signed":{chapter:"0580-number-four-operations",version:"1.1.0"},
+  "igcse-0580-operations-decimal-add-subtract":{chapter:"0580-number-four-operations",version:"1.1.0"},
+  "igcse-0580-operations-decimal-multiply-divide":{chapter:"0580-number-four-operations",version:"1.1.0"},
+  "igcse-0580-operations-fraction-add-subtract":{chapter:"0580-number-four-operations",version:"1.1.0"},
+  "igcse-0580-operations-fraction-multiply-divide":{chapter:"0580-number-four-operations",version:"1.1.0"},
+  "igcse-0580-operations-operation-order":{chapter:"0580-number-four-operations",version:"1.1.0"},
   "igcse-0580-ordering-signed-values":{chapter:"0580-number-ordering",version:"1.1.0"},
   "igcse-0580-ordering-same-form":{chapter:"0580-number-ordering",version:"1.1.0"},
   "igcse-0580-ordering-mixed-forms":{chapter:"0580-number-ordering",version:"1.1.0"},
@@ -41,6 +47,6 @@ export function lessonMaterials(study:StudyLesson) {
 }
 
 export function tier(section:StudySection) {
-  return section.syllabusTier==="extended" || section.level==="extension" || /extended/i.test(section.label)
+  return section.syllabusTier==="extended" || section.level==="extension" || /extended/i.test(section.title+" "+section.label)
     ? "Extended" : "Core & Extended";
 }

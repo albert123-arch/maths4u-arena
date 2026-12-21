@@ -2,6 +2,12 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-operations-signed":["-2","The uncorrected temperature is 5 degrees. Taking away 7 gives −2 degrees."],
+  "igcse-0580-operations-decimal-add-subtract":["1.675","In millilitres the calculation is 2050 minus 675 plus 300. The result is 1675 millilitres."],
+  "igcse-0580-operations-decimal-multiply-divide":["60","Both lengths can be converted to millimetres. Dividing 2700 by 45 gives 60."],
+  "igcse-0580-operations-fraction-add-subtract":["41","The walk covers 56 twenty-fourths, with 15 on the bridge. Subtract to obtain 41."],
+  "igcse-0580-operations-fraction-multiply-divide":["12","There are 60 sixteenths of a metre. Five per frame gives 12 frames."],
+  "igcse-0580-operations-operation-order":["-10","The bracket gives 36. Dividing by 6 gives 6. Subtracting 16 leaves −10."],
   "igcse-0580-ordering-signed-values":["5","The permitted values are −6, −5, −4, −3 and −2."],
   "igcse-0580-ordering-same-form":["805","The three lengths in ascending order are 800, 805 and 810 mm."],
   "igcse-0580-ordering-mixed-forms":["62.45","In ascending order the percentages are 62.4, 62.45 and 62.5."],

@@ -1218,3 +1218,7 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 ### 2026-12-21 · Stage 6 · 0580 Number · 5 · Ordering
 
 - 3 public 60-minute lessons and standalone Practice. 162 in-lesson tasks retained. 9 native tests and 4 browser scenarios passed. [Scope and verification](arena-0580-number-lessons.md). Local only.
+
+### 2026-12-21 · Stage 6 · 0580 Number · 6 · The four operations
+
+- 6 public 60-minute lessons and standalone Practice. 283 in-lesson tasks retained. 10 native tests and 7 browser scenarios passed. [Scope and verification](arena-0580-number-lessons.md). Local only.

@@ -6,6 +6,7 @@ export const practiceChapters = [
   {slug:"number-powers", title:"Powers and roots", anchor:"igcse-0580-powers-squares", topic:"squares", paper:0},
   {slug:"number-equivalent-forms", title:"Fractions, decimals and percentages", anchor:"igcse-0580-fdp-fraction-forms", topic:"fractions", paper:0},
   {slug:"number-ordering", title:"Ordering", anchor:"igcse-0580-ordering-signed-values", topic:"signed-values", paper:0},
+  {slug:"number-four-operations", title:"The four operations", anchor:"igcse-0580-operations-signed", topic:"signed", paper:0},
 ];
 
 export const practiceChapter=(slug:unknown)=>practiceChapters.find(item=>item.slug===slug);

@@ -61,3 +61,11 @@ Syllabus C1.5 and E1.5, pages 13 and 33. SoW table.row 4.2. Compare signed numbe
 3 public routes, 31 worked examples, 6 published experiments and 21 existing ungraded prompts in the lesson sequence. Added 3 independent applications with progressive hints and separate analogies. Practice retained 162 tasks (41 choice, 40 short, 81 written).
 
 Local checks passed with 9 native tests and 4 browser scenarios. Last checked item mixed-forms · ig0580-new-order-v1-085. Next is The four operations · 1.1.0 · signed. Check the next syllabus and SoW rows before release.
+
+## 6 · The four operations · 0580-number-four-operations 1.1.0
+
+Syllabus C1.6 and E1.6, pages 14 and 33. SoW table.row 2.3. Use signed temperature changes, decimals in context, mixed and improper fractions and the order of operations. An additional place-value experiment compares tenths, hundredths and thousandths using integer arithmetic.
+
+6 public routes, 60 worked examples, 8 published experiments and 43 existing ungraded prompts in the lesson sequence. Added 6 independent applications with progressive hints and separate analogies. Practice retained 283 tasks (30 choice, 99 short, 154 written).
+
+Local checks passed with 10 native tests and 7 browser scenarios. Last checked item operation-order · ig0580-new-ops-v1-120. Next is Indices I · 1.1.0 · integer-laws. Check the next syllabus and SoW rows before release.

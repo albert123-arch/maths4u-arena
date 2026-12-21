@@ -8,6 +8,8 @@ import type { StudyLesson } from "@/lib/study-lesson-model";
 import { investigations } from "@/lib/number-investigations";
 import { lessonMaterials, tier } from "@/lib/number-path";
 import { LessonFormats, useLessonCheck } from "./lesson-formats";
+import DecimalColumns from "./number-decimal-columns";
+import { LessonFormula as M } from "./lesson-formula";
 import { StudyExplorer } from "./study-explorer";
 import { YourTurn } from "./study-your-turn";
 import { Button, Input, Select } from "./controls";
@@ -56,6 +58,7 @@ export default function NumberPathLesson({id,path,study,examples,session}:{
   id:string;path:string;study:StudyLesson;examples:SquareExample[];session:StudySessionState;
 }) {
   const lesson=investigations[id];
+  const level=(section:Parameters<typeof tier>[0])=>lesson.tier==="Extended"?lesson.tier:tier(section);
   const {labs,checks,examples:methods,keys,errors}=useMemo(()=>lessonMaterials(study),[study]);
   const [regions]=useState(()=>steps.map(region));
   const [prediction,setPrediction]=useState("");
@@ -71,7 +74,7 @@ export default function NumberPathLesson({id,path,study,examples,session}:{
   const prompt=(i:number)=>{
     const {block,section}=checks[i];
     return <div data-path-check={i} key={block.id}>
-      <small>{tier(section)} · {section.title}</small>
+      <small>{level(section)} · {section.title}</small>
       <YourTurn check={block} lessonId={id} session={session} teachingCopy/>
     </div>;
   };
@@ -91,18 +94,19 @@ export default function NumberPathLesson({id,path,study,examples,session}:{
       {prediction && <div className={styles.finding}>Your prediction · {prediction}</div>}
       {labs.length>1 && <label>Experiment
         <Select value={model} onChange={e=>pick(+e.target.value)}>{labs.map(({section},i)=>
-          <option value={i} key={i}>{i+1} · {tier(section)} · {section.title}</option>)}</Select>
+          <option value={i} key={i}>{i+1} · {level(section)} · {section.title}</option>)}</Select>
       </label>}
       {labs.map(({block,section},i)=><div hidden={i!==model} key={i} data-investigation={i}>
-        <small>{tier(section)} · {section.title}</small>
+        <small>{level(section)} · {section.title}</small>
         <StudyExplorer block={block as ExplorerBlock}/>
       </div>)}
+      {id==="igcse-0580-operations-decimal-add-subtract" && <DecimalColumns/>}
       <Notebook/>
     </div>,
     <div key="method" className={styles.stack}>
       <label>Worked example
         <Select value={idx} onChange={e=>{choose(+e.target.value);reveal(0);}}>
-          {methods.map(({section,block},i)=><option value={i} key={i}>{i+1} · {tier(section)} · {examples[block.index].title}</option>)}
+          {methods.map(({section,block},i)=><option value={i} key={i}>{i+1} · {level(section)} · {examples[block.index].title}</option>)}
         </Select>
       </label>
       <MathContent html={example.question}/>
@@ -118,12 +122,13 @@ export default function NumberPathLesson({id,path,study,examples,session}:{
     <div key="guide" className={styles.stack}>
       <label>Guided question
         <Select value={exercise} onChange={e=>select(+e.target.value)}>{checks.slice(1,-1).map(({section,block},i)=>
-          <option value={i+1} key={block.id}>{i+1} · {tier(section)} · {block.title ?? section.title}</option>)}</Select>
+          <option value={i+1} key={block.id}>{i+1} · {level(section)} · {block.title ?? section.title}</option>)}</Select>
       </label>
       {checks.slice(1,-1).map(({block},i)=><div key={block.id} hidden={i+1!==exercise}>{prompt(i+1)}</div>)}
     </div>,
     <>
       <p>{lesson.prompt}</p>
+      {lesson.tex && <M tex={lesson.tex}/>}
       {check("apply","Your answer","Exact value, without units")}
       <div className={styles.actions}>
         {help<3 && <Button onClick={()=>show(help+1)}>{["Give me a hint","Another hint","Show a similar example"][help]}</Button>}

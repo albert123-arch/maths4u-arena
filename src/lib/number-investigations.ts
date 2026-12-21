@@ -2,6 +2,42 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-operations-signed":{
+    objective:"Follow a sequence of signed changes",tier:"Core & Extended",
+    prediction:"If you subtract a negative change, which way should the marker move? Compare it with adding a positive change.",
+    prompt:"An overnight temperature of −8 degrees rises by 13 degrees. A sensor correction then subtracts 7 degrees. What is the corrected temperature?",
+    hints:["What temperature is reached before the correction?","Keep the signs on both changes. Start from the initial reading.","A reading of −4 rises by 9 to 5. A downward correction of 2 gives 3."],
+  },
+  "igcse-0580-operations-decimal-add-subtract":{
+    objective:"Line up decimal places before calculating",tier:"Core & Extended",
+    prediction:"How much does adding seven tenths change a reading compared with adding seven hundredths? Keep the starting number fixed.",
+    prompt:"A bottle contains 2.05 litres. After 0.675 litres are poured out, 0.3 litres are added. How many litres are there now?",
+    hints:["Which changes increase the amount?","Write each amount to three decimal places. Line up the decimal points.","For 1.2 minus 0.035, align 1.200 above 0.035. The difference is 1.165."],
+  },
+  "igcse-0580-operations-decimal-multiply-divide":{
+    objective:"Track the decimal point in a quotient",tier:"Core & Extended",
+    prediction:"When the divisor is positive and below one, can the quotient exceed the dividend? Test two divisors.",
+    prompt:"A printer lays down 0.045 metres of tape on each label. How many complete labels can it make from 2.7 metres if there is no waste?",
+    hints:["How many pieces of the shorter length fit?","Express both lengths in the same whole-number unit before dividing.","For pieces of 0.025 m from a 0.5 m strip, divide 500 mm by 25 mm to obtain 20 pieces."],
+  },
+  "igcse-0580-operations-fraction-add-subtract":{
+    objective:"Build a common unit for fractions",tier:"Core & Extended",
+    prediction:"Does adding the denominators make a sensible result? Compare the sum with the larger addend on the model.",
+    prompt:"A walk of 2 and one third kilometres includes 5 eighths of a kilometre on a bridge. How many twenty-fourths of a kilometre are off the bridge?", tex:"2\\frac13-\\frac58",
+    hints:["How many twenty-fourths make the whole distance?","Each third contains eight twenty-fourths. Each eighth contains three.","One and a half minus a third is nine sixths minus two sixths. Seven sixths remain."],
+  },
+  "igcse-0580-operations-fraction-multiply-divide":{
+    objective:"Interpret division by a fraction",tier:"Core & Extended",
+    prediction:"If you halve the size of each share, what happens to the number of shares? Keep the total fixed.",
+    prompt:"A workshop has 3 and three quarters of a metre of wire. Each frame needs five sixteenths of a metre. How many complete frames can be made?", tex:"3\\frac34\\div\\frac5{16}",
+    hints:["How many sixteenths are available?","Divide the available number of sixteenths by the number per frame.","Two metres is 16 eighths of a metre. With two eighths per loop, this makes eight loops."],
+  },
+  "igcse-0580-operations-operation-order":{
+    objective:"Choose brackets to control the order",tier:"Core & Extended",
+    prediction:"Will moving a pair of brackets always change the value? Find a case where it does and one where it does not.",
+    prompt:"A game combines 27 and 9 by addition, divides their sum by 6 and then subtracts the square of 4. Calculate the score.", tex:"(27+9)\\div6-4^2",
+    hints:["Which two numbers make the sum?","Write brackets around that sum. Square the 4 before the final subtraction.","For the sum of 8 and 4 divided by 3, then minus the square of 2, calculate 12 divided by 3 minus 4."],
+  },
   "igcse-0580-ordering-signed-values":{
     objective:"Decide which endpoints count",tier:"Core & Extended",
     prediction:"On a number line, how does changing a strict inequality to one that includes equality affect the allowed integers?",

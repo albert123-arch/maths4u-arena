@@ -28,6 +28,14 @@ for(const [id,{chapter}] of Object.entries(numberEditions)) {
         else if(tag==="BUTTON") await control.click();
         else await control.press("ArrowRight");
       }
+      if (id==="igcse-0580-operations-decimal-add-subtract") {
+        await experiment.getByLabel("Starting value").selectOption("2050");
+        await experiment.getByLabel("Amount of change").selectOption("70");
+        await button(experiment,"Subtract").click();
+        await expect(experiment.getByRole("img")).toHaveAccessibleName(/1\.980/);
+        await button(experiment,"Reset").click();
+        await expect(experiment.getByRole("img")).toHaveAccessibleName(/2\.120/);
+      }
       const note=read.getByLabel(/What changed/);
       await note.fill("First observation");
       await button(read,"Record trial").click();

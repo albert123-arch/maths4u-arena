@@ -1,4 +1,5 @@
 import test from "node:test";
+import katex from "katex";
 import assert from "node:assert/strict";
 import { contentPackage,packageTopic } from "../src/lib/content-package-content";
 import { studyLayout,studyRevision } from "../src/lib/authored-study";
@@ -11,6 +12,7 @@ import { practiceSet } from "../src/lib/mensuration-practice";
 import { practiceChapters } from "../src/lib/practice-chapters";
 
 const solutions:Record<string,number[]>={
+  "number-four-operations":[-8+13-7,1675/1000,2700/45,2*24+8-15,(3*16+12)/5,(27+9)/6-4**2],
   "number-ordering":[-2-(-7),0.805*1000,6245/100],
   "number-equivalent-forms":[3*8+5,11/16,18/48*100,990/9],
   "number-powers":[15**2-14**2,5**2*4,Math.sqrt(Math.sqrt(625)),(-3)**3+(-4)**2],
@@ -29,6 +31,7 @@ for(const entry of practiceChapters.filter(c=>Object.hasOwn(solutions,c.slug))) 
       assert.equal(numberEdition(id,topic.version)?.chapter,chapter);
       const investigation=investigations[id];
       assert.equal(new Set(investigation.hints).size,3);
+      if(investigation.tex) katex.renderToString(investigation.tex,{throwOnError:true});
       assert.doesNotMatch(JSON.stringify(investigation),/textbook|^teacher|paperTest|assignment|[а-я]/i);
       const answer=solutions[entry.slug][i];
       const check=(value:string)=>checkInvestigation(id,chapter,topic.version,value);
