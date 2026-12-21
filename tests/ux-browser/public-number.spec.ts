@@ -39,6 +39,7 @@ import {chanceDeck} from "../../src/lib/public-chance-deck";
 import {theoryDeck} from "../../src/lib/public-theory-deck";
 import {complementDeck} from "../../src/lib/public-complement-deck";
 import {spacesDeck} from "../../src/lib/public-spaces-deck";
+import {eventsDeck} from "../../src/lib/public-events-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -55,7 +56,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -271,6 +272,25 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(eventsDeck,["prob-two-set-venn","prob-trees-with-replacement"],[
+  [1,[5,2,4,1,3],/Exactly one · probability 3\/4/],
+  [13,[2,3,4,1,5],/Different · probability 14\/25/],
+  [25,[3,3,3,3],/Both 1\/4 · product 1\/4 · independent/],
+  [31,[1,2,3,4],/Exactly one in 3 spins · probability 4\/9/]
+]);
+test("8.5 switch between disjoint paths, inclusive or and exactly one",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(eventsDeck.path+"#show/full/7");
+  await button(lab,"Exactly one").click();
+  await expect(lab).toContainText("21 out of 40");
+  await button(lab,"A or B").click();
+  await expect(lab).toContainText("28 out of 40");
+  await page.goto(eventsDeck.path+"#show/full/19");
+  await button(lab,"Same").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("probability 5/12");
 });
 
 checkPublicRoute(spacesDeck,["prob-sample-spaces","prob-relative-frequency"],[

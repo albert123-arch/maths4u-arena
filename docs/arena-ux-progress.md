@@ -1541,3 +1541,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/possibility-diagrams` for C8.3/E8.3 with a relative frequency link to C8.2/E8.2. Six worked examples support 21 checks in 60 minutes or all 37 in order, including three exit questions. Four interactive models explore ordered pairs, events, repeated labels and simulated frequencies.
 - Recalculated all 32 numerical keys and tested 80 choice combinations and 41 diagram states. Webpack, TypeScript, lint, 157 native tests and nine Edge checks passed. Verified 2,925 unique prompts, keyboard and touch controls, 375/1280 layouts, printable and script-free access and unchanged Practice snapshots, mappings and package hashes. Local only.
+
+### 2026-12-22 · Public lesson 8.5 · 0580 Combining independent and mutually exclusive events
+
+- Added `/lessons/0580/combining-independent-and-mutually-exclusive-events` for C8.3/E8.3. The 60-minute route uses 21 of 38 original checks. Six examples and four interactive models cover overlapping regions, independent branches, two-way tables and longer trials. Three exit checks separate the rules for adding and multiplying probabilities.
+- Recomputed 31 numerical keys, checked all 96 choice combinations and 90 diagram states. Webpack, TypeScript, lint, 160 native and six Edge tests passed. Checked all 2,963 prompts for duplicates, both reader launches, A4, no-JS, touch and keyboard at 375/1280. Four Practice snapshots, 465 mappings and 22 local checksums matched. Local only.
