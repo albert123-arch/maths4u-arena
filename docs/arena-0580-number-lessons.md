@@ -101,3 +101,11 @@ Syllabus C1.10 and E1.10, pages 14 and 34. SoW table.row 10.5. Distinguish a hal
 4 public routes, 40 worked examples, 8 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 209 tasks (28 choice, 70 short, 111 written).
 
 Local checks passed with 14 native tests and 5 browser scenarios. Last checked item quotients-decisions · ig0580-new-ch10-v1-099. Next is Ratio and proportion · 1.1.0 · simplifying. Check the next syllabus and SoW rows before release.
+
+## 11 · Ratio and proportion · 0580-number-ratio-proportion 1.1.0
+
+Syllabus C1.11 and E1.11, pages 15 and 34. SoW table.row 6.7. Use common units, a difference of shares, a map scale and two unit prices. The recipe and strip models support proportional reasoning.
+
+4 public routes, 40 worked examples, 10 published experiments and 29 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 204 tasks (30 choice, 55 short, 119 written).
+
+Local checks passed with 15 native tests and 5 browser scenarios. Last checked item best-value · ig0580-new-ch11-v1-100. Next is Rates · 1.1.0 · pay-exchange. Check the next syllabus and SoW rows before release.

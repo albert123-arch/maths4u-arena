@@ -2,6 +2,10 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-ratio-simplifying":["8","Dividing 450, 1200 and 150 by 150 gives 3 to 8 to 1."],
+  "igcse-0580-ratio-sharing":["98","The difference of four parts is 28. Fourteen parts at 7 tickets each give 98 tickets."],
+  "igcse-0580-ratio-scale":["1.9","The trail is 190 000 cm long. Dividing by 100 000 gives 1.9 km."],
+  "igcse-0580-ratio-best-value":["20","The unit costs are 440 and 420 cents per kilogram. The larger bag saves 20 cents per kilogram."],
   "igcse-0580-bounds-single-measurements":["18.35","Half of 0.1 is 0.05. Subtracting it from 18.4 gives 18.35 metres."],
   "igcse-0580-bounds-error-intervals":["654","The possible values start at 645 g and stay below 655 g. The greatest whole value is 654 g."],
   "igcse-0580-bounds-sums-products":["1168.75","The upper endpoints are 42.5 and 27.5. Their product is 1168.75. The true area is strictly below that value."],

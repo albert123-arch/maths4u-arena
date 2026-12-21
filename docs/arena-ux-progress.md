@@ -1238,3 +1238,7 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 ### 2026-12-21 · Stage 6 · 0580 Number · 10 · Limits of accuracy
 
 - 4 public 60-minute lessons and standalone Practice. 209 in-lesson tasks retained. 14 native tests and 5 browser scenarios passed. [Scope and verification](arena-0580-number-lessons.md). Local only.
+
+### 2026-12-21 · Stage 6 · 0580 Number · 11 · Ratio and proportion
+
+- 4 public 60-minute lessons and standalone Practice. 204 in-lesson tasks retained. 15 native tests and 5 browser scenarios passed. [Scope and verification](arena-0580-number-lessons.md). Local only.

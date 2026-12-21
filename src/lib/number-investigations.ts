@@ -2,6 +2,30 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-ratio-simplifying":{
+    objective:"Compare amounts in the same unit",tier:"Core & Extended",
+    prediction:"What changes in a strip model when all three parts are doubled? Does the simplest ratio change?",
+    prompt:"A mixture contains 450 ml of juice, 1.2 litres of water and 150 ml of syrup. Write their ratio in that order in its simplest integer form. What is the middle term?",
+    hints:["Are the amounts expressed in the same unit?","Convert litres to millilitres and divide all three terms by their greatest common factor.","A blend with amounts 90, 210 and 30 ml simplifies to 3 to 7 to 1 after division by 30."],
+  },
+  "igcse-0580-ratio-sharing":{
+    objective:"Use the difference between shares",tier:"Core & Extended",
+    prediction:"If two shares stay in the same ratio but the difference doubles, how does the total change?",
+    prompt:"A club shares tickets in the ratio 5 to 9. One group receives 28 more tickets than the other. How many tickets are shared?",
+    hints:["Does 28 represent all the parts or the gap?","Find the value of the difference in parts, then use the total number of parts.","In a ratio of 2 to 5 a gap of 12 means three parts are worth 12. One part is 4."],
+  },
+  "igcse-0580-ratio-scale":{
+    objective:"Carry a scale across units",tier:"Core & Extended",
+    prediction:"If the length on the map is halved while the real distance stays fixed, what happens to the scale denominator?",
+    prompt:"On a map with scale 1 to 25 000, a trail is 7.6 cm long. What is its real length in kilometres?",
+    hints:["Which unit does the scale give you first?","Multiply the map length by the scale denominator. Then convert centimetres to kilometres.","On a 1 to 10 000 map, 3 cm means 30 000 cm, or 0.3 km."],
+  },
+  "igcse-0580-ratio-best-value":{
+    objective:"Choose a fair unit for best value",tier:"Core & Extended",
+    prediction:"Is the cheaper pack always the better value? Compare the same mass in both offers.",
+    prompt:"A 750 g bag costs 3.30 dollars and a 1.2 kg bag costs 5.04 dollars. How many cents per kilogram are saved by buying the better value bag?",
+    hints:["How much does each bag cost per kilogram?","Divide each cost in cents by its mass in kilograms. Compare before rounding.","A 500 g pack at 180 cents costs 360 cents per kilogram. A kilogram pack at 350 cents saves 10 cents per kilogram."],
+  },
   "igcse-0580-bounds-single-measurements":{
     objective:"Build the interval around a measurement",tier:"Core & Extended",
     prediction:"When the rounding unit becomes ten times smaller, what happens to the width of the interval?",
