@@ -2,6 +2,30 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-indices-integer-laws":{
+    objective:"Distinguish products from powers of powers",tier:"Core & Extended",
+    prediction:"Do two groups of five identical factors produce the same index as five groups of two? Compare with multiplying the two separate powers.",
+    prompt:"Write the expression as one power of five. Give the index.", tex:"(5^3)^2\\times5^4",
+    hints:["How many copies of five are in the squared part?","Multiply indices for a power of a power. Then count the extra factors.","The cube of two squared gives six factors of two. Multiplying by two cubed gives nine factors."],
+  },
+  "igcse-0580-indices-zero-negative":{
+    objective:"Explain the zero and negative powers",tier:"Core & Extended",
+    prediction:"Start with a positive power and step down by one index at a time. Does the pattern of division stop at zero?",
+    prompt:"Divide the zeroth power of 6 by the power of 6 with index −2. Give the value of the quotient.", tex:"6^0\\div6^{-2}",
+    hints:["What is the value of any non-zero base to power zero?","The negative index gives the reciprocal of the square. Divide one by that fraction.","For base 3 the quotient of the zeroth power and the power with index −1 is 1 divided by one third, or 3."],
+  },
+  "igcse-0580-indices-mixed-integer":{
+    objective:"Combine powers using a common base",tier:"Core & Extended",
+    prediction:"Can you combine the indices of 4 and 8 directly? First rewrite both as powers of two.",
+    prompt:"Divide the fourth power of 8 by the fifth power of 4. What is the value?", tex:"\\frac{8^4}{4^5}",
+    hints:["What single base can describe 8 and 4?","Multiply the indices within each power. Subtract only after both bases match.","The square of 8 has six factors of 2. Divide by the square of 4 and two factors remain."],
+  },
+  "igcse-0580-indices-fractional-extended":{
+    objective:"Read the root inside a fractional index",tier:"Extended",
+    prediction:"Try applying a root before a power and then reverse the order. Do you get the same result for a positive base?",
+    prompt:"Find the value of 125 raised to the power negative two thirds. Give an exact fraction.", tex:"125^{-2/3}",
+    hints:["Which root does the denominator indicate?","Take a cube root, square it, then take the reciprocal.","For 27 to the power negative two thirds, the cube root is 3 and its square is 9. The answer is one ninth."],
+  },
   "igcse-0580-operations-signed":{
     objective:"Follow a sequence of signed changes",tier:"Core & Extended",
     prediction:"If you subtract a negative change, which way should the marker move? Compare it with adding a positive change.",

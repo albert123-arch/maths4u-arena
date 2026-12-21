@@ -2,6 +2,10 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-indices-integer-laws":["10","Squaring a group of three fives gives six fives. Four more give ten."],
+  "igcse-0580-indices-zero-negative":["36","The numerator is 1 and the divisor is one thirty-sixth. The quotient is 36."],
+  "igcse-0580-indices-mixed-integer":["4","There are twelve factors of 2 in the numerator and ten in the denominator. Two factors remain, giving 4."],
+  "igcse-0580-indices-fractional-extended":["1/25","The cube root of 125 is 5. Squaring gives 25, then the negative sign on the index gives its reciprocal."],
   "igcse-0580-operations-signed":["-2","The uncorrected temperature is 5 degrees. Taking away 7 gives −2 degrees."],
   "igcse-0580-operations-decimal-add-subtract":["1.675","In millilitres the calculation is 2050 minus 675 plus 300. The result is 1675 millilitres."],
   "igcse-0580-operations-decimal-multiply-divide":["60","Both lengths can be converted to millimetres. Dividing 2700 by 45 gives 60."],

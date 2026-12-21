@@ -7,6 +7,10 @@ export type Investigation = {
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-indices-integer-laws":{chapter:"0580-number-indices",version:"1.1.0"},
+  "igcse-0580-indices-zero-negative":{chapter:"0580-number-indices",version:"1.1.0"},
+  "igcse-0580-indices-mixed-integer":{chapter:"0580-number-indices",version:"1.1.0"},
+  "igcse-0580-indices-fractional-extended":{chapter:"0580-number-indices",version:"1.1.0"},
   "igcse-0580-operations-signed":{chapter:"0580-number-four-operations",version:"1.1.0"},
   "igcse-0580-operations-decimal-add-subtract":{chapter:"0580-number-four-operations",version:"1.1.0"},
   "igcse-0580-operations-decimal-multiply-divide":{chapter:"0580-number-four-operations",version:"1.1.0"},

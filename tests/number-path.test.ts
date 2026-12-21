@@ -12,6 +12,7 @@ import { practiceSet } from "../src/lib/mensuration-practice";
 import { practiceChapters } from "../src/lib/practice-chapters";
 
 const solutions:Record<string,number[]>={
+  "number-indices":[2*3+4,6**0/(6**(-2)),8**4/4**5,1/Math.cbrt(125)**2],
   "number-four-operations":[-8+13-7,1675/1000,2700/45,2*24+8-15,(3*16+12)/5,(27+9)/6-4**2],
   "number-ordering":[-2-(-7),0.805*1000,6245/100],
   "number-equivalent-forms":[3*8+5,11/16,18/48*100,990/9],

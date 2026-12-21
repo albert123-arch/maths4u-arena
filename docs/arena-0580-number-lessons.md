@@ -69,3 +69,11 @@ Syllabus C1.6 and E1.6, pages 14 and 33. SoW table.row 2.3. Use signed temperatu
 6 public routes, 60 worked examples, 8 published experiments and 43 existing ungraded prompts in the lesson sequence. Added 6 independent applications with progressive hints and separate analogies. Practice retained 283 tasks (30 choice, 99 short, 154 written).
 
 Local checks passed with 10 native tests and 7 browser scenarios. Last checked item operation-order · ig0580-new-ops-v1-120. Next is Indices I · 1.1.0 · integer-laws. Check the next syllabus and SoW rows before release.
+
+## 7 · Indices I · 0580-number-indices 1.1.0
+
+Syllabus C1.7 and E1.7, pages 14 and 33. SoW table.row 2.4. Separate multiplication of powers from repeated groups. Check zero and negative powers on non-zero bases. Fractional indices use positive bases and are labelled Extended.
+
+4 public routes, 46 worked examples, 9 published experiments and 34 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 205 tasks (24 choice, 75 short, 106 written).
+
+Local checks passed with 11 native tests and 5 browser scenarios. Last checked item fractional-extended · ig0580-new-ind1-v1-100. Next is Standard form · 1.1.0 · large-numbers. Check the next syllabus and SoW rows before release.
