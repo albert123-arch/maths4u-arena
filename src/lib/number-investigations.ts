@@ -2,6 +2,30 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-exponential-growth-decay-growth":{
+    objective:"Compare constant additions with repeated growth",tier:"Extended",
+    prediction:"If a population doubles every three years, will it increase by the same number in each three-year interval?",
+    prompt:"A fictional city has 8000 residents. Its population grows by 5% at the end of each year. What population does the model predict after two years?",
+    hints:["What proportion of one year’s population forms the next?","Use the same multiplier twice. The second increase uses a larger population.","A population of 1000 rising by 10% becomes 1100 and then 1210 after two intervals."],
+  },
+  "igcse-0580-exponential-growth-decay-decay":{
+    objective:"Model a falling value",tier:"Extended",
+    prediction:"When a fixed percentage is lost each year, is the cash loss constant? Compare the first and third years.",
+    prompt:"A machine is valued at 6250 dollars. It loses 20% of its current value at the end of each year. Find its value in dollars after three years.",
+    hints:["What percentage of the value is retained each year?","Use the retained fraction as the multiplier for all three intervals.","A 10% loss each year changes 500 dollars to 450 dollars and then to 405 dollars."],
+  },
+  "igcse-0580-exponential-growth-decay-recover-model":{
+    objective:"Recover a multiplier from equal intervals",tier:"Extended",
+    prediction:"Do equal differences or equal ratios indicate exponential change? Compare both tests on successive data points.",
+    prompt:"A quantity follows an exponential model. It is 320 at the start and 500 exactly two months later. What is the monthly percentage increase? Enter the number before the percent sign.",
+    hints:["How many equal growth intervals are there?","Take the positive square root of the ratio of final to initial values. Then recover the rate.","A change from 100 to 121 in two equal intervals has overall factor 1.21. Each multiplier is 1.1, giving 10% growth."],
+  },
+  "igcse-0580-exponential-growth-decay-thresholds":{
+    objective:"Locate the first threshold crossing",tier:"Extended",
+    prediction:"If a target is exactly reached, does that count as going below it? Compare strict and inclusive thresholds.",
+    prompt:"A light filter transmits 80% of the light reaching it. Starting with 1000 units, how many identical filters are needed for the transmitted light to fall strictly below 512 units?",
+    hints:["What value is still allowed immediately before the first crossing?","Build a short table by multiplying by 0.8 each time. Check the strict inequality.","Halving 80 gives 40 and then 20. A target below 20 needs one more halving."],
+  },
   "igcse-0580-money-totals-and-change":{
     objective:"Check a bill and the change",tier:"Core & Extended",
     prediction:"Does splitting one item into two equal charges ever affect the total after rounding? Start with whole cents.",

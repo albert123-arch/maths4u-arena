@@ -2,6 +2,10 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-exponential-growth-decay-growth":["8820","The first increase gives 8400. The next adds 420 for a population of 8820."],
+  "igcse-0580-exponential-growth-decay-decay":["3200","Retaining four fifths gives successive values of 5000, 4000 and 3200 dollars."],
+  "igcse-0580-exponential-growth-decay-recover-model":["25","The two-month factor is 1.5625. Its positive square root is 1.25, corresponding to a 25% increase."],
+  "igcse-0580-exponential-growth-decay-thresholds":["4","After three filters exactly 512 units remain. The fourth leaves 409.6 units, the first result below 512."],
   "igcse-0580-money-totals-and-change":["5.9","The two lines cost 5.55 and 4.80 dollars. After the voucher the bill is 9.10 dollars, leaving 5.90 dollars."],
   "igcse-0580-money-exchange-rates":["92","The conversion gives 95 crowns. Deducting 3 crowns leaves 92."],
   "igcse-0580-money-simple-interest":["102","The annual addition is 34 dollars. Three additions give 102 dollars in interest."],

@@ -12,6 +12,7 @@ import { practiceSet } from "../src/lib/mensuration-practice";
 import { practiceChapters } from "../src/lib/practice-chapters";
 
 const solutions:Record<string,number[]>={
+  "number-exponential-growth-decay":[8000*105**2/10000,6250*4**3/5**3,100*(Math.sqrt(500/320)-1),[1000,800,640,512,409.6].findIndex(x=>x<512)],
   "number-money":[(1500-3*185-2*240+125)/100,152/1.6-3,850*4*3/100,1200*105**2/10000],
   "number-time":[3*60+48+2*60+37,2*60+8*5,(24*60-22*60-46)+60+19,12*60+18-(9*60+25+110+45)],
   "number-calculator":[(93-9)/(2+5),608/1000,56*3,120+45*60/100],

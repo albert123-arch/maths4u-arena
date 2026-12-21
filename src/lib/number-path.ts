@@ -7,6 +7,10 @@ export type Investigation = {
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-exponential-growth-decay-growth":{chapter:"0580-number-exponential-growth-decay",version:"1.1.0"},
+  "igcse-0580-exponential-growth-decay-decay":{chapter:"0580-number-exponential-growth-decay",version:"1.1.0"},
+  "igcse-0580-exponential-growth-decay-recover-model":{chapter:"0580-number-exponential-growth-decay",version:"1.1.0"},
+  "igcse-0580-exponential-growth-decay-thresholds":{chapter:"0580-number-exponential-growth-decay",version:"1.1.0"},
   "igcse-0580-money-totals-and-change":{chapter:"0580-number-money",version:"1.1.0"},
   "igcse-0580-money-exchange-rates":{chapter:"0580-number-money",version:"1.1.0"},
   "igcse-0580-money-simple-interest":{chapter:"0580-number-money",version:"1.1.0"},

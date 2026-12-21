@@ -149,3 +149,11 @@ Syllabus C1.16 and E1.16, pages 16 and 36. SoW table.row 2.11. C1.16 and E1.16 c
 4 public routes, 40 worked examples, 6 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 209 tasks (24 choice, 81 short, 104 written).
 
 Local checks passed with 20 native tests and 5 browser scenarios. Last checked item compound-interest · M4U-0580-MNY-compound-interest-W5-3. Next is Exponential growth and decay (Extended) · 1.1.0 · growth. Check the next syllabus and SoW rows before release.
+
+## 17 · Exponential growth and decay (Extended) · 0580-number-exponential-growth-decay 1.1.0
+
+Syllabus E1.17, pages 36. SoW table.row 3.4. Extended only. Use discrete multipliers, a two-interval reverse problem and a strict threshold, with no need for the natural exponential function.
+
+4 public routes, 40 worked examples, 6 published experiments and 29 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 210 tasks (24 choice, 82 short, 104 written).
+
+Local checks passed with 21 native tests and 5 browser scenarios. Last checked item thresholds · ig0580-new-ch17-v1-100. Next is Surds · 1.1.0 · exact-roots. Check the next syllabus and SoW rows before release.
