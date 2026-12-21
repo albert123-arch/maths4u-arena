@@ -2,6 +2,11 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-percentages-amounts":["276","The extra 15% is 36 parcels. Adding this to 240 gives 276."],
+  "igcse-0580-percentages-increase-decrease":["42.3","The profit is 6.30 dollars. Add it to the cost to obtain 42.30 dollars."],
+  "igcse-0580-percentages-change-and-points":["25","The increase is 8 percentage points. Relative to 32 this is one quarter, or 25%."],
+  "igcse-0580-percentages-reverse":["81","The payment represents 85% of the original. Dividing 68.85 by 0.85 gives 81 dollars."],
+  "igcse-0580-percentages-successive":["391","The new total is 460. The fall removes 69 members, leaving 391."],
   "igcse-0580-rates-pay-exchange":["41.4","Two hours earn 36.80 dollars and a quarter of an hour adds 4.60 dollars. The total is 41.40 dollars."],
   "igcse-0580-rates-flow-fuel":["9","The trip needs 21.6 litres. At 2.4 litres per minute it takes 9 minutes to supply that volume."],
   "igcse-0580-rates-compound-measures":["4500","Dividing 540 by 0.12 gives 4500 newtons per square metre, or 4500 pascals."],

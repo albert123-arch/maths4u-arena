@@ -117,3 +117,11 @@ Syllabus C1.12 and E1.12, pages 15 and 35. SoW table.row 6.8. Include pay, excha
 5 public routes, 50 worked examples, 11 published experiments and 35 existing ungraded prompts in the lesson sequence. Added 5 independent applications with progressive hints and separate analogies. Practice retained 236 tasks (24 choice, 81 short, 131 written).
 
 Local checks passed with 16 native tests and 6 browser scenarios. Last checked item average-journeys · ig0580-new-ch12-v1-092. Next is Percentages · 1.1.0 · amounts. Check the next syllabus and SoW rows before release.
+
+## 13 · Percentages · 0580-number-percentages 1.1.0
+
+Syllabus C1.13 and E1.13, pages 15 and 35. SoW table.row 3.3. Include shares above 100%, profit and loss, deposits and both interest methods. Distinguish point and relative changes. Reverse and successive changes use the Extended routes.
+
+5 public routes, 50 worked examples, 6 published experiments and 36 existing ungraded prompts in the lesson sequence. Added 5 independent applications with progressive hints and separate analogies. Practice retained 237 tasks (23 choice, 91 short, 123 written).
+
+Local checks passed with 17 native tests and 6 browser scenarios. Last checked item successive · ig0580-new-ch13-v1-100. Next is Using a calculator · 1.1.0 · enter-expressions. Check the next syllabus and SoW rows before release.

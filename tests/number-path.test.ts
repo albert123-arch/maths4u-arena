@@ -12,6 +12,7 @@ import { practiceSet } from "../src/lib/mensuration-practice";
 import { practiceChapters } from "../src/lib/practice-chapters";
 
 const solutions:Record<string,number[]>={
+  "number-percentages":[240+240*15/100,36*1175/1000,8/32*100,6885/85,400*115*85/10000],
   "number-rates":[4140/100,216/24,540/0.12,660/48*3.6,(16+9)*60/(40+15+20)],
   "number-ratio-proportion":[1200/150,28/(9-5)*(9+5),190000/100000,330/0.75-504/1.2],
   "number-limits-of-accuracy":[1835/100,650+10/2-1,42.5*27.5,84.5/6.5],

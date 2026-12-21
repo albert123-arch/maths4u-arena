@@ -13,6 +13,7 @@ export const practiceChapters = [
   {slug:"number-limits-of-accuracy", title:"Limits of accuracy", anchor:"igcse-0580-bounds-single-measurements", topic:"single-measurements", paper:1},
   {slug:"number-ratio-proportion", title:"Ratio and proportion", anchor:"igcse-0580-ratio-simplifying", topic:"simplifying", paper:1},
   {slug:"number-rates", title:"Rates", anchor:"igcse-0580-rates-pay-exchange", topic:"pay-exchange", paper:1},
+  {slug:"number-percentages", title:"Percentages", anchor:"igcse-0580-percentages-amounts", topic:"amounts", paper:1},
 ];
 
 export const practiceChapter=(slug:unknown)=>practiceChapters.find(item=>item.slug===slug);

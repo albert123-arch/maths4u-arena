@@ -2,6 +2,36 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-percentages-amounts":{
+    objective:"Choose the whole for a percentage",tier:"Core & Extended",
+    prediction:"What could a percentage over 100 represent? Test a target and a result above it.",
+    prompt:"A team aims to sort 240 parcels. It sorts 115% of its target. How many parcels does it sort?",
+    hints:["What number represents 100%?","Split the achieved percentage into the target and the extra part.","For a goal of 80, reaching 125% means adding one quarter of 80 to the target."],
+  },
+  "igcse-0580-percentages-increase-decrease":{
+    objective:"Follow a change from the original price",tier:"Core & Extended",
+    prediction:"A sale reduces a price by 15%. Which fraction of the original price is still payable? Compare two starting prices.",
+    prompt:"A shop buys a lamp for 36 dollars and sells it at a profit of 17.5% of the cost price. What is the selling price in dollars?",
+    hints:["Which price is the base for the profit?","Include the original cost along with the percentage profit.","A 12% profit on a cost of 50 dollars adds 6 dollars, giving 56 dollars."],
+  },
+  "igcse-0580-percentages-change-and-points":{
+    objective:"Distinguish a relative change from a point change",tier:"Core & Extended",
+    prediction:"Compare a change from 20% to 30% with a change from 50% to 60%. Are the relative increases equal?",
+    prompt:"The proportion travelling by train rises from 32% to 40%. What is the relative percentage increase? Enter the number before the percent sign.",
+    hints:["What is the difference in percentage points?","Divide that difference by the original percentage, then scale by 100.","A rise from 60% to 66% adds six points. Six divided by sixty is a relative increase of 10%."],
+  },
+  "igcse-0580-percentages-reverse":{
+    objective:"Recover a price before a change",tier:"Extended",
+    prediction:"Does adding the discount percentage back to the sale price restore the original price? Test it with two discounts.",
+    prompt:"A climbing pass costs 68.85 dollars after a 15% discount. Find the price before the sale in dollars.",
+    hints:["The price paid represents what percentage of the original?","Divide the sale price by the fraction of the original that remains.","After a 20% discount a price of 56 dollars represents four fifths. Dividing 56 by 0.8 gives 70 dollars."],
+  },
+  "igcse-0580-percentages-successive":{
+    objective:"Track successive changes of the base",tier:"Extended",
+    prediction:"Predict the effect of a percentage rise followed by an equal percentage fall. Compare the two amounts of change.",
+    prompt:"A music club has 400 members. Membership rises by 15% and then falls by 15% of the new total. How many members remain?",
+    hints:["Which total is used for the decrease?","Apply the increase first. Multiply the resulting total by the proportion that remains.","Start at 100 and increase by 10% to 110. A 10% decrease now removes 11, leaving 99."],
+  },
   "igcse-0580-rates-pay-exchange":{
     objective:"Turn a time interval into a payment",tier:"Core & Extended",
     prediction:"Does doubling the number of minutes always double the payment? Investigate a fixed hourly rate without a starting fee.",
