@@ -4,6 +4,7 @@ export const practiceChapters = [
   {slug:"number-types", title:"Types of number", anchor:"igcse-0580-number-classify", topic:"classify", paper:0},
   {slug:"number-sets", title:"Sets and Venn diagrams", anchor:"igcse-0580-sets-notation", topic:"notation", paper:0},
   {slug:"number-powers", title:"Powers and roots", anchor:"igcse-0580-powers-squares", topic:"squares", paper:0},
+  {slug:"number-equivalent-forms", title:"Fractions, decimals and percentages", anchor:"igcse-0580-fdp-fraction-forms", topic:"fractions", paper:0},
 ];
 
 export const practiceChapter=(slug:unknown)=>practiceChapters.find(item=>item.slug===slug);

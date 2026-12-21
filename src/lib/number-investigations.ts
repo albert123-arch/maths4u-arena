@@ -2,6 +2,30 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-fdp-fraction-forms":{
+    objective:"Regroup parts into whole units",tier:"Core & Extended",
+    prediction:"A fraction is larger than one. Does changing it to a mixed number change the shaded length? Test by joining strips.",
+    prompt:"A baker has 3 whole trays and 5 eighths of another tray. How many eighths are there altogether?",
+    hints:["How many eighths fill a tray?","Express each whole in eighths before adding the leftover pieces.","Two and three fifths has ten fifths in its two wholes. Add three to get thirteen fifths."],
+  },
+  "igcse-0580-fdp-terminating-decimals":{
+    objective:"Identify a terminating decimal",tier:"Core & Extended",
+    prediction:"Which denominators produce a decimal that stops? Compare exact results for eighths and fifths with thirds.",
+    prompt:"A gauge marks one whole turn as 1. Write the reading for 11 sixteenths of a turn as a decimal.",
+    hints:["How could you make the denominator a power of ten?","Multiply both parts by the number that changes 16 to 10 000.","For 3 eighths, multiply by 125 above and below. This gives 375 thousandths."],
+  },
+  "igcse-0580-fdp-percentages":{
+    objective:"Compare equivalent shares",tier:"Core & Extended",
+    prediction:"Does a larger numerator guarantee a larger percentage? Keep one share fixed and vary the total.",
+    prompt:"A display uses 18 of its 48 spaces for photographs. What percentage of the spaces show photographs? Give the number before the percent sign.",
+    hints:["Which number represents the whole?","Simplify the fraction, then multiply the share by 100.","For 9 out of 40, each unit is worth 2.5 percentage points. Nine are worth 22.5."],
+  },
+  "igcse-0580-fdp-recurring":{
+    objective:"Remove a repeating block",tier:"Extended",
+    prediction:"What happens to the recurring tail when you multiply by 10 or 100? Find a shift that lines up two copies of the same tail.",
+    prompt:"A decimal starts with 0.2 followed by the digits 45 repeating forever. Express the decimal as a fraction in lowest terms. What is its denominator?",
+    hints:["Which digit occurs just once before the repetition starts?","For x equal to the decimal, subtract 10x from 1000x. The two recurring tails cancel.","For 0.1333… subtract 10x from 100x. The difference is 12, so the fraction is 12 over 90, or 2 over 15."],
+  },
   "igcse-0580-powers-squares":{
     objective:"Find the jump between square numbers",tier:"Core & Extended",
     prediction:"If you add a border to two adjacent sides of a square, does the area always grow by an even number? Build consecutive squares.",

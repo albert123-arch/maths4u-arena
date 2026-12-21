@@ -7,6 +7,10 @@ export type Investigation = {
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-fdp-fraction-forms":{chapter:"0580-number-equivalent-forms",version:"1.1.0"},
+  "igcse-0580-fdp-terminating-decimals":{chapter:"0580-number-equivalent-forms",version:"1.1.0"},
+  "igcse-0580-fdp-percentages":{chapter:"0580-number-equivalent-forms",version:"1.1.0"},
+  "igcse-0580-fdp-recurring":{chapter:"0580-number-equivalent-forms",version:"1.1.0"},
   "igcse-0580-powers-squares":{chapter:"0580-number-powers",version:"1.1.0"},
   "igcse-0580-powers-cubes":{chapter:"0580-number-powers",version:"1.1.0"},
   "igcse-0580-powers-higher":{chapter:"0580-number-powers",version:"1.1.0"},

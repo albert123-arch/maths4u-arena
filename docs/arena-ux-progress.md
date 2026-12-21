@@ -1210,3 +1210,7 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 ### 2026-12-21 · Stage 6 · 0580 Number · 3 · Powers and roots
 
 - 4 public 60-minute lessons and standalone Practice. 204 in-lesson tasks retained. 7 native tests and 5 browser scenarios passed. [Scope and verification](arena-0580-number-lessons.md). Local only.
+
+### 2026-12-21 · Stage 6 · 0580 Number · 4 · Fractions, decimals and percentages
+
+- 4 public 60-minute lessons and standalone Practice. 205 in-lesson tasks retained. 8 native tests and 5 browser scenarios passed. [Scope and verification](arena-0580-number-lessons.md). Local only.

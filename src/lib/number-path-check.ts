@@ -2,6 +2,10 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-fdp-fraction-forms":["29","Three trays contain 24 eighths. The extra five give 29 eighths."],
+  "igcse-0580-fdp-terminating-decimals":["0.6875","Multiply both parts by 625 to obtain 6875 ten-thousandths, or 0.6875."],
+  "igcse-0580-fdp-percentages":["37.5","The share is three eighths. Three eighths of 100 is 37.5."],
+  "igcse-0580-fdp-recurring":["110","The difference is 243, so 990x equals 243. Dividing numerator and denominator by 9 gives 27 over 110."],
   "igcse-0580-powers-squares":["29","The side grows from 14 to 15. The difference between 225 and 196 is 29."],
   "igcse-0580-powers-cubes":["100","A layer holds 25 blocks. Four layers remain, giving 100 blocks."],
   "igcse-0580-powers-higher":["5","The square root of 625 is 25 and the square root of 25 is 5."],

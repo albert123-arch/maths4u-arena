@@ -45,3 +45,11 @@ Syllabus C1.3 and E1.3, pages 13 and 32. SoW table.row 2.5. Recall squares throu
 4 public routes, 40 worked examples, 10 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 204 tasks (23 choice, 76 short, 105 written).
 
 Local checks passed with 7 native tests and 5 browser scenarios. Last checked item mixed · ig0580-new-powers-v1-100. Next is Fractions, decimals and percentages · 1.1.0 · fractions. Check the next syllabus and SoW rows before release.
+
+## 4 · Fractions, decimals and percentages · 0580-number-equivalent-forms 1.1.0
+
+Syllabus C1.4 and E1.4, pages 13 and 33. SoW table.row 3.2. Compare equivalent forms using strips and grids. Simplify improper and mixed fractions, identify terminating decimals and recover a recurring fraction algebraically in the Extended lesson.
+
+4 public routes, 44 worked examples, 9 published experiments and 24 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 205 tasks (36 choice, 64 short, 105 written).
+
+Local checks passed with 8 native tests and 5 browser scenarios. Last checked item repeat · ig0580-new-fdp-v1-100. Next is Ordering · 1.1.0 · signed-values. Check the next syllabus and SoW rows before release.
