@@ -1518,3 +1518,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Added `/lessons/0580/mensuration-review` with 24 mixed originals, six original exam-style tasks and three exits. 26 numerical and seven selection questions, 22 in 60 minutes, six worked examples. SoW 2025–27 C/E5.1–5.5, C/E4.1–4.2, E4.4 and a C/E6.1 check on measured sides.
 - All 18 models from 7.1–7.3 are used. Chapter 7 totals 245 distinct tasks, 85 timed across four hours, 32 selections and 24 worked examples. Seven reader links still launch their earlier lessons.
 - Recalculated 26 numerical answers and checked 120 choice combinations, 69 SVG cases and 2,827 distinct prompts. Webpack, TypeScript, ESLint, 149 native tests and five Edge scenarios passed. Verified 375 and 1280 px, touch rotation, keyboard limits, A4, no-JS and resume. Matched 14 Practice snapshots, 1,326 mappings and 22 checksums with local guest and simulated student access. No physical panel or production testing.
+
+### 2026-12-22 · Public lesson 8.1 · 0580 Basic probability
+
+- Added `/lessons/0580/basic-probability` with 19 original tasks (14 numerical and five selections), 17 in 60 minutes including three exits and four worked examples. SoW 2025–27 table 7 rows 2–3, C8.1 / E8.1 and C8.2 / E8.2.
+- Place a chance on a scale, record hits and misses, pool unequal samples and extend or replay a simulated run of up to 500 trials. The tally distinguishes no observations from an observed share of zero.
+- Recalculated 14 answers, checked 128 choice combinations, 26 SVG cases, 450,000 reproducible draws and 2,846 distinct prompts. Webpack, TypeScript, ESLint, 147 native tests and six Edge scenarios passed. Checked 375 and 1280 px, touch, keyboard, singular labels, A4, no-JS and resume. Matched four Practice snapshots, 465 mappings and 22 local checksums with guest and simulated student access. No physical panel or production testing.

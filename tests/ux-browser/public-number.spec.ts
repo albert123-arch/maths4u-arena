@@ -35,6 +35,7 @@ import {perimeterDeck} from "../../src/lib/public-perimeter-deck";
 import {netsDeck} from "../../src/lib/public-nets-deck";
 import {solidsDeck} from "../../src/lib/public-solids-deck";
 import {mensurationReviewDeck} from "../../src/lib/public-mensuration-review-deck";
+import {chanceDeck} from "../../src/lib/public-chance-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -51,7 +52,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -267,6 +268,27 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(chanceDeck,["prob-single-events","prob-relative-frequency"],[
+  [1,[50,50],/Circle 1\/2 · diamond 1\/2 · equally likely/],
+  [5,[3,7],/3 hits in 10 trials.*3\/10/],[9,[14,11,48,27],/62 out of 100 = 31\/50/],
+  [13,[40,100,1],/Expected 40 · observed 42 · observed share 21\/50/]
+]);
+test("8.1 record the first miss and replay the second experiment",async({page})=>{
+  const go=chanceDeck.path+"#show/full/",lab=page.locator("[data-lab]");
+  await page.goto(go+7);
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("No estimate is possible before the first trial");
+  await button(lab,"Miss +1").press("Enter");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("relative frequency = 0.");
+  await page.goto(go+14);
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/Run 1.*10 hits from 40/);
+  await button(lab,"New run").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/Run 2.*8 hits from 40/);
+  await button(lab,"Reset").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/Run 1.*10 hits from 40/);
 });
 
 checkPublicRoute(mensurationReviewDeck,[
@@ -1188,6 +1210,7 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
       await page.goto(reader+"#notes");
       await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
       const practiceKey=key==="af-factorise-and-restrict"?"M4U-0580-AF-factorise-and-restrict":
+        key.startsWith("prob-")?"M4U-0580-PR-"+key.slice(5):
         key.startsWith("calc-")?"M4U-0580-CALC-"+key.slice(5):
         key.startsWith("indices-")&&!key.startsWith("indices-ii-")?"M4U-0580-I1-"+key.slice(8):id;
       if(key.startsWith("money-")){

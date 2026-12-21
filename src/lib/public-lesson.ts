@@ -42,10 +42,11 @@ export const course=[
   {name:"Perimeter and area in two dimensions",section:"7.1",path:lessonPath+"/perimeter-and-area-in-two-dimensions",anchor:"show",id:"perimeter",topic:"mensuration-metric"},
   {name:"Three-dimensional objects",section:"7.2",path:lessonPath+"/three-dimensional-objects",anchor:"show",id:"nets",topic:"geometry-solids-circle-terms"},
   {name:"Surface areas and volumes of solids",section:"7.3",path:lessonPath+"/surface-areas-and-volumes-of-solids",anchor:"show",id:"solids",topic:"mensuration-prisms"},
-  {name:"Chapter review",section:"7.R",path:lessonPath+"/mensuration-review",anchor:"show",id:"mensurationReview",topic:"mensuration-flat"}
+  {name:"Chapter review",section:"7.R",path:lessonPath+"/mensuration-review",anchor:"show",id:"mensurationReview",topic:"mensuration-flat"},
+  {name:"Basic probability",section:"8.1",path:lessonPath+"/basic-probability",anchor:"show",id:"chance",topic:"prob-single-events"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -86,7 +87,8 @@ export const pathLessons={
   "manipulation-common-factors":"factorising","manipulation-grouping-identities":"factorising","manipulation-quadratic-cubic-factors":"factorising",
   "equations-formulae":"rearrangement","equations-advanced-formulae":"rearrangement",
   "mensuration-metric":"perimeter","mensuration-units":"perimeter","mensuration-flat":"perimeter","mensuration-edges":"perimeter","mensuration-notch":"perimeter","mensuration-circles":"perimeter","mensuration-sectors":"perimeter",
-  "mensuration-prisms":"solids","mensuration-prism-surface":"solids","mensuration-cones":"solids","mensuration-spheres":"solids","mensuration-solids":"solids","mensuration-frustum":"solids"
+  "mensuration-prisms":"solids","mensuration-prism-surface":"solids","mensuration-cones":"solids","mensuration-spheres":"solids","mensuration-solids":"solids","mensuration-frustum":"solids",
+  "prob-single-events":"chance","prob-relative-frequency":"chance"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
