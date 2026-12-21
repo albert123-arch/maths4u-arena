@@ -73,7 +73,7 @@ export function LessonFormats({ path, prefix, subject, title, outcome, reference
     return (presenting ? "present-" : "") + prefix + "-" + steps[i][0];
   }, [prefix,steps]);
 
-  function go(i: number, presenting = show) {
+  const go = useCallback((i: number, presenting = show) => {
     if (!steps[i]) return;
     const hash = "#" + anchor(i, presenting);
     if (presenting && !show) history.pushState(null, "", hash);
@@ -83,10 +83,10 @@ export function LessonFormats({ path, prefix, subject, title, outcome, reference
     present(presenting);
     if (i === step && show === presenting) {
       moved.current = false;
-      if (show) slide.current?.scrollTo(0,0);
+      if (show) slide.current?.scrollTo?.(0,0);
       else document.getElementById(anchor(i,false))?.scrollIntoView();
     }
-  }
+  }, [anchor,show,step,steps]);
 
   useEffect(() => {
     function restore() {
@@ -116,11 +116,32 @@ export function LessonFormats({ path, prefix, subject, title, outcome, reference
   useEffect(() => {
     const modal = dialog.current;
     if (show) {
-      if (!modal?.open) modal?.showModal();
-      slide.current?.scrollTo(0,0);
+      if (modal && !modal.hasAttribute("open")) {
+        try { modal.showModal(); }
+        catch {
+          // Some classroom webviews lack native modal dialogs.
+          modal.setAttribute("data-inline","");
+          modal.setAttribute("open","");
+        }
+      }
+      slide.current?.scrollTo?.(0,0);
       slide.current?.focus({preventScroll:true});
+      if (modal?.hasAttribute("data-inline")) {
+        // A disabled Check button can leave focus on the document.
+        function exitInline(event: KeyboardEvent) {
+          if (event.key !== "Escape") return;
+          event.preventDefault();
+          event.stopPropagation();
+          go(step,false);
+        }
+        document.addEventListener("keydown",exitInline,true);
+        return () => document.removeEventListener("keydown",exitInline,true);
+      }
     } else {
-      modal?.close();
+      if (modal?.hasAttribute("data-inline")) {
+        modal.removeAttribute("open");
+        modal.removeAttribute("data-inline");
+      } else modal?.close?.();
       if (ownsScreen.current && document.fullscreenElement) void document.exitFullscreen().catch(()=>{});
       ownsScreen.current = false;
       if (moved.current) {
@@ -130,7 +151,7 @@ export function LessonFormats({ path, prefix, subject, title, outcome, reference
         section?.focus({preventScroll:true});
       }
     }
-  }, [show,step,anchor]);
+  }, [show,step,anchor,go]);
 
   async function fullscreen() {
     try {

@@ -1187,3 +1187,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Added two 60-minute English lessons to the existing S1 8.1 and P1 1.1 pages. They share the Read and Presentation controls with Cones. The new labs explore a fixed normal cutoff, repeatable samples and parabola intersections. Each lesson has ungraded checks and a one-page A4 summary.
 - The P1 zero-root example includes a local clip, English captions, a transcript and a separate question. Video loads only on request. The existing practice and revision flows are unchanged.
 - [Scope, verification and timing results](arena-9709-public-pilots.md) cover 36 native tests, 19 browser scenarios and checks against the prior local build. Desktop P1 showed intermittent slow first loads. No push, deployment, database writes or AI calls.
+
+### 2026-12-21 · Stage 4 · 0862 Symmetry and Triangular prisms
+
+- Added two 60-minute English sequences with Read, Presentation and A4 summaries. Pupils can test a fold, place reflected points by touch or keyboard, rotate and join prisms, and compare measurements. Added an in-window fallback for browsers without native modal support.
+- [Curriculum decisions, verification and timings](arena-0862-public-pilots.md) cover 27 native tests, 32 browser scenarios and comparison with the previous build. All 92 task mappings and 22 local table checksums matched. Classroom hardware and pupil trials remain unverified. Local only.

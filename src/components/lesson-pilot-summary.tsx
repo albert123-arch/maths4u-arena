@@ -1,4 +1,5 @@
-import { normalPilot, rootsPilot } from "@/lib/lesson-pilots";
+import type { publicPilot } from "@/lib/lesson-pilots";
+import { MirrorNotes, PrismNotes } from "./shape-notes";
 import { delayModel, parabola } from "@/lib/lesson-pilot-models";
 import { ButtonLink } from "./controls";
 import { LessonFormula as M } from "./lesson-formula";
@@ -61,7 +62,8 @@ function RootsNotes() {
   </>;
 }
 
-export function PilotSummary({ path, pilot }: { path: string; pilot: typeof normalPilot | typeof rootsPilot }) {
+export function PilotSummary({ path, pilot }: { path: string; pilot: NonNullable<ReturnType<typeof publicPilot>> }) {
+  const Notes = {area:NormalNotes, roots:RootsNotes, fold:MirrorNotes, layers:PrismNotes}[pilot.prefix];
   return <main className={styles.revisionPage}>
     <div className={styles.toolbar}>
       <ButtonLink href={path+"#"+pilot.prefix+"-lesson"}>← Back to the lesson</ButtonLink>
@@ -69,7 +71,7 @@ export function PilotSummary({ path, pilot }: { path: string; pilot: typeof norm
     </div>
     <article className={styles.sheet}>
       <header className={styles.heading}><p>{pilot.subject}</p><h1>{pilot.title}</h1></header>
-      <div className={sheet.body}>{pilot.id===normalPilot.id ? <NormalNotes/> : <RootsNotes/>}</div>
+      <div className={sheet.body}><Notes/></div>
       <footer className={styles.footer}><span>Maths4U</span><span>arena.maths4u.sbs</span></footer>
     </article>
   </main>;

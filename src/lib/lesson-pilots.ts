@@ -35,6 +35,48 @@ export const rootsPilot = {
   ],
 } as const;
 
+export const symmetryPilot = {
+  id: "lower-0862-s7-polygons-symmetry", packageKey: "0862-s7-shape-measure",
+  prefix: "fold", subject: "0862 · Stage 7",
+  title: "Symmetry · Will the two halves match?",
+  outcome: "Test a fold, find a mirror image on a grid and count the turns that make a shape match.",
+  reference: "Regular polygons and symmetry",
+  steps: [
+    ["test", "Which fold works?", 0, 5],
+    ["predict", "Where will the dot land?", 5, 12],
+    ["move", "What moves when the mirror moves?", 12, 23],
+    ["turn", "How many times does it match?", 23, 31],
+    ["axes", "How do I reflect a point in an axis?", 31, 38],
+    ["make", "Can you reflect a whole triangle?", 38, 49],
+    ["diagonal", "Extra challenge · A sloping mirror", 49, 55],
+    ["finish", "Can you find the missing mirror?", 55, 60],
+  ],
+} as const;
+
+export const prismPilot = {
+  id: "lower-0862-s8-solids", packageKey: "0862-s8-shape-measure",
+  prefix: "layers", subject: "0862 · Stage 8",
+  title: "Triangular prisms · How much fits inside?",
+  outcome: "Build a box from two matching prisms. Use the area of an end and the distance between the ends to find volume.",
+  reference: "3D views, area and volume",
+  steps: [
+    ["end", "Which triangle do I measure?", 0, 5],
+    ["box", "How many prisms make a box?", 5, 13],
+    ["change", "What happens when the prism gets longer?", 13, 25],
+    ["rule", "Why does end area times length work?", 25, 35],
+    ["slope", "Which height belongs to the triangle?", 35, 43],
+    ["reverse", "Can I find the missing length?", 43, 50],
+    ["compare", "Can different prisms hold the same amount?", 50, 55],
+    ["finish", "Can you spot the extra factor of two?", 55, 60],
+  ],
+} as const;
+
+const pilots = [normalPilot, rootsPilot, symmetryPilot, prismPilot];
+
+export function isPilotSummary(view?: string | string[]) {
+  return pilots.some(pilot => view === pilot.prefix + "-summary");
+}
+
 export function publicPilot(id: string) {
-  return id === normalId ? normalPilot : id === rootsId ? rootsPilot : undefined;
+  return pilots.find(pilot => pilot.id === id);
 }
