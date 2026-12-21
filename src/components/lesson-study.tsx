@@ -1,6 +1,7 @@
 "use client";
 
 import {assessmentChapters} from "@/lib/night-assessment-index";
+import { normalPilot, publicPilot, rootsPilot } from "@/lib/lesson-pilots";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -33,6 +34,8 @@ const MiniLab = dynamic(() => import("./stage-seven-labs"));
 const StageEightStudio = dynamic(() => import("./stage-eight-studio"));
 const StageNineStudio = dynamic(() => import("./stage-nine-studio"));
 const ConeLesson = dynamic(() => import("./cone-lesson"));
+const NormalAreaLesson = dynamic(() => import("./normal-area-lesson"));
+const QuadraticRootsLesson = dynamic(() => import("./quadratic-roots-lesson"));
 const exampleAnchor = (index: number) => "worked-example-" + (index + 1);
 const subscribeToHydration = () => () => {};
 type StudyTeaching = { topic: Pick<SquareLesson["topic"], "path" | "lessonId"> & {version?:string}; examples: SquareLesson["examples"] };
@@ -61,8 +64,9 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   const additionalMaths = lesson.topic.lessonId.startsWith("addmaths-0606-");
   const igcse0580 = lesson.topic.path.startsWith("/courses/maths4u-0580/");
   const conePilot = igcse0580 && lesson.topic.lessonId === "igcse-0580-mensuration-cones";
+  const pilot = publicPilot(lesson.topic.lessonId);
   const extensionName = additionalMaths ? "Further practice" : igcse0580 ? "Extra practice" : levelNames.extension;
-  const duration = conePilot ? "60 min + reference" : extensionMinutes === totalMinutes
+  const duration = conePilot || pilot ? "60 min + reference" : extensionMinutes === totalMinutes
     ? "About " + totalMinutes + " min · " + extensionName
     : extensionMinutes
     ? (totalMinutes - extensionMinutes) + " min lesson + " + extensionMinutes + " min " + extensionName
@@ -79,6 +83,9 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   const sectionInfo = (section: StudySection) => level(section) + " · about " + section.minutes + " min";
   function contents(fullTitles = false) {
     return <nav aria-label="In this lesson"><ol className={styles.contents}>
+      {pilot && <li><a href={"#"+pilot.prefix+"-lesson"} onClick={event=>event.currentTarget.closest("details")?.removeAttribute("open")}>
+        <span className={styles.sectionNumber} aria-hidden="true">→</span><span>{pilot.title}<small>Read or present · 60 min</small></span>
+      </a></li>}
       {conePilot && <li><a href="#cone-lesson" onClick={event=>event.currentTarget.closest("details")?.removeAttribute("open")}>
         <span className={styles.sectionNumber} aria-hidden="true">→</span><span>Which height matters?<small>Cones · 60 min</small></span>
       </a></li>}
@@ -103,6 +110,8 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   return <section id="notes" className={styles.notesLayout} aria-label="Lesson notes" data-interactive={interactive ? "" : undefined}
     onClick={readerGlossary ? glossaryPopup.handleInlineClick : undefined}>
     {conePilot && <ConeLesson path={lesson.topic.path} />}
+    {pilot === normalPilot && <NormalAreaLesson path={lesson.topic.path}/>}
+    {pilot === rootsPilot && <QuadraticRootsLesson path={lesson.topic.path}/>}
     {menu && menuRef && <LessonMenu menu={menuRef} title={menu.title} links={menu.links} display={menu.display} revision={revision}>
         {contents(true)}
         {glossary.length > 0 && <details><summary>{t("Словарь урока", "Lesson glossary")}</summary>{words}</details>}

@@ -16,6 +16,8 @@ import { arenaOrigin, publicChapters, chapterMetadata, matchPublicChapter, furth
 import { Platform } from "@/components/platform";
 import { StudyRevision } from "@/components/study-revision";
 import { ConeSummary } from "@/components/cone-summary";
+import { PilotSummary } from "@/components/lesson-pilot-summary";
+import { publicPilot } from "./lesson-pilots";
 import { coneLessonId } from "./cone-lesson";
 import { StudyPaperPrint } from "@/components/study-paper-print";
 import { GeometryConstructionSheet } from "@/components/geometry-construction-sheet";
@@ -103,7 +105,7 @@ export async function pageMetadata({ params,searchParams }: PageProps, locale: L
     : path === '/' ? 'Study Cambridge Maths from Stage 7 to A Level: 0862, 0580, 0606, 9709 and 9231. Choose a course for notes, worked examples and practice with feedback.' : description);
   return {
     title: finalTitle, description: finalDescription, alternates,
-    ...(path === "/search" || query.view === "revision" || query.view === "cone-summary" || query.view === "construction" || query.view === "paper" || process.env.MATHS4U_ENV !== "production" ? { robots: { index: false, follow: true } } : {}),
+    ...(path === "/search" || query.view === "revision" || query.view === "cone-summary" || query.view === "area-summary" || query.view === "roots-summary" || query.view === "construction" || query.view === "paper" || process.env.MATHS4U_ENV !== "production" ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title: finalTitle, description: finalDescription, url: canonical, siteName: "Maths4U", type: "website", images: [shareImage] },
     twitter: { card: "summary_large_image", title: finalTitle, description: finalDescription, images: [shareImage] },
   };
@@ -193,6 +195,13 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   if (search.view === "cone-summary" && locale === "en" && packaged?.path === path && packaged.lessonId === coneLessonId) {
     await assertLessonVisible(null, packaged.lessonId);
     return <ConeSummary path={path} />;
+  }
+  if (locale === "en" && packaged?.path === path && (search.view === "area-summary" || search.view === "roots-summary")) {
+    const pilot = publicPilot(packaged.lessonId);
+    if (pilot && search.view === pilot.prefix+"-summary") {
+      await assertLessonVisible(null, packaged.lessonId);
+      return <PilotSummary path={path} pilot={pilot}/>;
+    }
   }
   if (search.view === "revision" && locale === "en" && packaged?.path === path && lessonChapter) {
     if ((packaged.packageKey === "0580-mensuration" || packaged.packageKey === "0580-trigonometry"

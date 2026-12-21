@@ -4,8 +4,8 @@ import { useState } from "react";
 import { coneRules, measureCone } from "@/lib/cone-lesson";
 import { ConeNet, ConePour } from "./cone-figures";
 import { Button, Input, Select } from "./controls";
-import { ConeMath as M } from "./cone-math";
-import styles from "./cone-lesson.module.css";
+import { LessonFormula as M } from "./lesson-formula";
+import styles from "./lesson-formats.module.css";
 
 export function useConeLab() {
   const [height, setHeight] = useState(8);

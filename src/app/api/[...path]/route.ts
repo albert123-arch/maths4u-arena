@@ -46,6 +46,8 @@ import { gradeStudyCheck, hasOriginalRevisionStudy, studyCheckSolution, studyPap
 import { readStudyCheckpoints, recordStudyCheckpoint, studyCheckpointLesson, studyCheckpointRequest } from "@/lib/study-checkpoints";
 import { coneLessonId } from "@/lib/cone-lesson";
 import { checkConeStep } from "@/lib/cone-lesson-check";
+import { publicPilot } from "@/lib/lesson-pilots";
+import { checkPilotStep } from "@/lib/lesson-pilot-check";
 import { inRequestView, requestView, rolePreview } from "@/lib/request-view";
 import { resolveRequestView, guardViewRequest, enterView, exitView, touchView } from "@/lib/view-lens";
 import { previewMaterial, checkPreview } from "@/lib/view-preview";
@@ -235,6 +237,13 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
         const check = checkConeStep(id, answer);
         ensure(check, 404, "NOT_FOUND");
         return json(check);
+      }
+      const pilot = publicPilot(lessonId);
+      if (pilot && id.startsWith(pilot.prefix+"-pilot-")) {
+        ensure(lesson?.packageKey === pilot.packageKey && answer && !event, 400, "INVALID_INPUT");
+        const result = checkPilotStep(lessonId, id.slice((pilot.prefix+"-pilot-").length), answer);
+        ensure(result, 404, "NOT_FOUND");
+        return json(result);
       }
       const result = gradeStudyCheck(lessonId, id, answer ?? answers!, lesson?.version);
       ensure(result, 404, "NOT_FOUND");

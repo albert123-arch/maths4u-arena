@@ -1,4 +1,7 @@
 .lesson {
+  margin: 0;
+  padding: 0;
+  border: none;
   grid-column: 1 / -1;
   width: 100%;
   min-width: 0;
@@ -71,6 +74,10 @@
 .slide h3 { font-size: clamp(1.45rem, 2.6vw, 2.4rem); }
 .slide .figure svg { max-height: 42vh; }
 .slide .stack label, .slide .check label { font-size: 1rem; }
+.video { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+.video video { width: min(100%, 760px); height: auto; aspect-ratio: 16 / 9; max-height: 55vh; margin: auto; background: #122e33; }
+.card > p, .working li { overflow-wrap: anywhere; }
+.card > .actions { margin-block: var(--sp-2); }
 @media (max-width: 760px) {
   .columns { grid-template-columns: minmax(0,1fr); gap: var(--sp-3); }
   .lesson .contents { flex-basis: 100%; }

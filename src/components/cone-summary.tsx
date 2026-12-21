@@ -1,10 +1,10 @@
 import { coneRules } from "@/lib/cone-lesson";
 import { ConeSection, ConeNet, ConePour } from "./cone-figures";
-import { ConeMath as M } from "./cone-math";
+import { LessonFormula as M } from "./lesson-formula";
 import { ButtonLink } from "./controls";
 import { PrintRevision } from "./print-revision";
 import styles from "./study-revision.module.css";
-import sheet from "./cone-summary.module.css";
+import sheet from "./lesson-summary.module.css";
 
 export function ConeSummary({ path }: { path: string }) {
   return <main className={styles.revisionPage}>
