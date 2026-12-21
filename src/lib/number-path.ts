@@ -7,6 +7,11 @@ export type Investigation = {
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-surds-exact-roots":{chapter:"0580-number-surds",version:"1.1.0"},
+  "igcse-0580-surds-surds-operations":{chapter:"0580-number-surds",version:"1.1.0"},
+  "igcse-0580-surds-surds-brackets":{chapter:"0580-number-surds",version:"1.1.0"},
+  "igcse-0580-surds-single-denominators":{chapter:"0580-number-surds",version:"1.1.0"},
+  "igcse-0580-surds-conjugates":{chapter:"0580-number-surds",version:"1.1.0"},
   "igcse-0580-exponential-growth-decay-growth":{chapter:"0580-number-exponential-growth-decay",version:"1.1.0"},
   "igcse-0580-exponential-growth-decay-decay":{chapter:"0580-number-exponential-growth-decay",version:"1.1.0"},
   "igcse-0580-exponential-growth-decay-recover-model":{chapter:"0580-number-exponential-growth-decay",version:"1.1.0"},

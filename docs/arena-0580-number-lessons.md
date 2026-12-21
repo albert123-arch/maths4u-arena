@@ -157,3 +157,27 @@ Syllabus E1.17, pages 36. SoW table.row 3.4. Extended only. Use discrete multipl
 4 public routes, 40 worked examples, 6 published experiments and 29 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 210 tasks (24 choice, 82 short, 104 written).
 
 Local checks passed with 21 native tests and 5 browser scenarios. Last checked item thresholds · ig0580-new-ch17-v1-100. Next is Surds · 1.1.0 · exact-roots. Check the next syllabus and SoW rows before release.
+
+## 18 · Surds · 0580-number-surds 1.1.0
+
+Syllabus E1.18, pages 36. SoW table.row 5.4. Extended only. Simplify square factors, collect like surds, expand products and rationalise single-term and binomial denominators. Verify the sign of the conjugate term.
+
+5 public routes, 50 worked examples, 7 published experiments and 36 existing ungraded prompts in the lesson sequence. Added 5 independent applications with progressive hints and separate analogies. Practice retained 238 tasks (30 choice, 85 short, 123 written).
+
+Local checks passed with 23 native tests and 6 browser scenarios. Last checked item conjugates · ig0580-new-ch18-v1-100. End of the Number queue.
+
+## Number completion · local verification only
+
+All 18 chapters follow the subject order. The 77 one-hour routes offer Read and Presentation in English. Use the tier labels for Core or Extended. The two final chapters are Extended. The time is a suggested study session, including a selection of examples. It is not a compulsory 77-hour timetable.
+
+| Preserved questions | Choice | Short | Written | Solution samples |
+|---:|---:|---:|---:|---:|
+| 3897 | 522 | 1343 | 2032 | 228 |
+
+Added 30 teaching checks in Types of number and 72 original applications across the remaining chapters. The lesson sequences bring together 738 worked examples and 139 experiment placements counted in the chapter totals. In addition, the decimal column model appears in one lesson and the comparative interest graph in two. Counts include previously published materials and repeat uses. The view switch keeps current work in memory. Reloading can reset it.
+
+The independent Practice selector covers every Number chapter. The default still opens Mensuration. Checked question IDs and version mappings against an isolated read-only database. Compared sample solutions as guest, synthetic learner and simulated View as student. The checksums of 22 local tables matched the baseline. The classroom library, its permissions and the existing in-lesson practice flow are unchanged.
+
+Chapter checks covered 375 and 1280 px, correct and incorrect inputs, hints, format switching, A4 and the original practice entries. The final Webpack build passed TypeScript. ESLint passed on the 29 changed TypeScript files. The final run included Surds, 28 browser cases for standalone practice and regression checks, and five Chrome touch simulations at 1366 × 768 with fullscreen, navigation, retry feedback and return to Read. At this height longer experiments scroll within the slide. Confirmed the observation button remained reachable in four such sessions. On both interest routes a slider change clears the current explanation. Showing it again renders the new graph. Local health returned 200. No live accounts, physical panel, publication or production writes.
+
+21 December 2026, approximately 14:51–16:20 Tashkent. The last chapter includes the final build and cross-chapter checks. No remaining Number chapter. Stop here before a new area.

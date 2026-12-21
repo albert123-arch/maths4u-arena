@@ -12,6 +12,7 @@ import { practiceSet } from "../src/lib/mensuration-practice";
 import { practiceChapters } from "../src/lib/practice-chapters";
 
 const solutions:Record<string,number[]>={
+  "number-surds":[Math.sqrt(432/3),10-2*3+3,4*2-3,42/7,-24/(25-13)],
   "number-exponential-growth-decay":[8000*105**2/10000,6250*4**3/5**3,100*(Math.sqrt(500/320)-1),[1000,800,640,512,409.6].findIndex(x=>x<512)],
   "number-money":[(1500-3*185-2*240+125)/100,152/1.6-3,850*4*3/100,1200*105**2/10000],
   "number-time":[3*60+48+2*60+37,2*60+8*5,(24*60-22*60-46)+60+19,12*60+18-(9*60+25+110+45)],
@@ -73,6 +74,17 @@ for(const entry of practiceChapters.filter(c=>Object.hasOwn(solutions,c.slug))) 
     assert.equal(seen.size,known.size);
   });
 }
+
+test("surds · substitute each coefficient back into the full expression",()=>{
+  const [a,b,c,d,e]=solutions["number-surds"];
+  const root=Math.sqrt;
+  const equal=(actual:number,expected:number)=>assert.ok(Math.abs(actual-expected)<1e-12);
+  equal(root(432),a*root(3));
+  equal(root(500)-2*root(45)+3*root(5),b*root(5));
+  equal((4+root(3))*(2-root(3)),c-2*root(3));
+  equal(42/root(7),d*root(7));
+  equal(24/(5+root(13)),10+e*root(13));
+});
 
 test("only registered public lessons have transfer checks",()=>{
   for(const index of [cases,investigations]) assert.deepEqual(Object.keys(index).sort(),Object.keys(numberEditions).sort());

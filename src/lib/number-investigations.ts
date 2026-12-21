@@ -2,6 +2,36 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-surds-exact-roots":{
+    objective:"Extract the largest square factor",tier:"Extended",
+    prediction:"Can two different first square factors produce the same simplest surd? Compare two routes for one radicand.",
+    prompt:"Write the root below in simplest form. Find the positive integer coefficient a.", tex:"\\sqrt{432}=a\\sqrt3",
+    hints:["Which square numbers divide the radicand?","Extract a square factor and keep checking the part under the root until it is square-free.","For the square root of 72, extract 36. Its square root is 6, leaving a factor of the square root of 2."],
+  },
+  "igcse-0580-surds-surds-operations":{
+    objective:"Simplify before collecting terms",tier:"Extended",
+    prediction:"Two different radicands are shown. Can the terms become like surds after simplification? Test by extracting square factors.",
+    prompt:"Collect all like surds in the expression below and find the integer coefficient a.", tex:"\\sqrt{500}-2\\sqrt{45}+3\\sqrt5=a\\sqrt5",
+    hints:["Which terms can be rewritten with the same square-free radicand?","Write 500 as 100 times 5 and 45 as 9 times 5. Keep the signs and the multiplier of the second term.","Start with twice the square root of 8. That gives four copies of the square root of 2. Subtract one copy and three copies remain."],
+  },
+  "igcse-0580-surds-surds-brackets":{
+    objective:"Expand a product of surds",tier:"Extended",
+    prediction:"Which terms in the product of two binomials can become rational? Compare a conjugate pair with a general pair.",
+    prompt:"Expand and simplify. Find the rational part a in the form shown below.", tex:"(4+\\sqrt3)(2-\\sqrt3)=a+b\\sqrt3",
+    hints:["Which two products contain no remaining root after simplification?","Multiply each term by each term. The product of two copies of the same square root is the radicand.","For the square of one plus the square root of 2, the rational part is 1 plus 2, or 3."],
+  },
+  "igcse-0580-surds-single-denominators":{
+    objective:"Remove a single root from the denominator",tier:"Extended",
+    prediction:"Which factor turns a square-root denominator into an integer? Why must the numerator change too?",
+    prompt:"Rationalise the denominator and find the coefficient a in the simplified result.", tex:"\\frac{42}{\\sqrt7}=a\\sqrt7",
+    hints:["Which root is already in the denominator?","Multiply the numerator and denominator by that root. Simplify the rational coefficient.","Twelve divided by the square root of 3 becomes twelve times the square root of 3 divided by 3, giving coefficient 4."],
+  },
+  "igcse-0580-surds-conjugates":{
+    objective:"Use a conjugate to cancel the middle terms",tier:"Extended",
+    prediction:"What happens when only the sign between the two denominator terms is reversed? Test the product before simplifying.",
+    prompt:"Rationalise and simplify the expression. Find the coefficient b, including its sign.", tex:"\\frac{24}{5+\\sqrt{13}}=a+b\\sqrt{13}",
+    hints:["Which conjugate will remove the root from the denominator?","Multiply above and below by the conjugate. The denominator becomes a difference of squares.","To simplify 1 divided by the sum of 3 and the square root of 7, use their difference as the conjugate. The new denominator is 9 minus 7."],
+  },
   "igcse-0580-exponential-growth-decay-growth":{
     objective:"Compare constant additions with repeated growth",tier:"Extended",
     prediction:"If a population doubles every three years, will it increase by the same number in each three-year interval?",

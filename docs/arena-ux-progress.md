@@ -1266,3 +1266,7 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 ### 2026-12-21 · Stage 6 · 0580 Number · 17 · Exponential growth and decay (Extended)
 
 - 4 public 60-minute lessons and standalone Practice. 210 in-lesson tasks retained. 21 native tests and 5 browser scenarios passed. [Scope and verification](arena-0580-number-lessons.md). Local only.
+
+### 2026-12-21 · Stage 6 · 0580 Number · 18 · Surds
+
+- 5 public 60-minute lessons and standalone Practice. 238 in-lesson tasks retained. 23 native tests and 6 browser scenarios passed. [Scope and verification](arena-0580-number-lessons.md). Local only.

@@ -2,6 +2,11 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-surds-exact-roots":["12","The radicand is 144 times 3. Taking the square root of 144 gives 12."],
+  "igcse-0580-surds-surds-operations":["7","The coefficients after simplification are 10, negative 6 and positive 3. Their sum is 7."],
+  "igcse-0580-surds-surds-brackets":["5","The rational terms are 4 times 2 and negative 3. The remaining terms give negative two times the square root of 3."],
+  "igcse-0580-surds-single-denominators":["6","Multiplying by the square root of 7 above and below gives a denominator of 7. The coefficient is 42 divided by 7."],
+  "igcse-0580-surds-conjugates":["-2","The conjugate gives a denominator of 25 minus 13, or 12. The result is 10 minus twice the square root of 13."],
   "igcse-0580-exponential-growth-decay-growth":["8820","The first increase gives 8400. The next adds 420 for a population of 8820."],
   "igcse-0580-exponential-growth-decay-decay":["3200","Retaining four fifths gives successive values of 5000, 4000 and 3200 dollars."],
   "igcse-0580-exponential-growth-decay-recover-model":["25","The two-month factor is 1.5625. Its positive square root is 1.25, corresponding to a 25% increase."],
