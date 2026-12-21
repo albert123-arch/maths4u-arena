@@ -34,7 +34,8 @@ export const course=[
   {name:"Your calculator and standard form",section:"5.5",path:lessonPath+"/your-calculator-and-standard-form",anchor:"show",id:"calculator",topic:"calc-read-display"},
   {name:"Estimation",section:"5.6",path:lessonPath+"/estimation",anchor:"show",id:"estimation",topic:"estimation-estimate-calculations"},
   {name:"Chapter review",section:"5.R",path:lessonPath+"/fractions-review",anchor:"show",id:"fractionsReview",topic:"fdp-fraction-forms"},
-  {name:"Further expansions of brackets",section:"6.1",path:lessonPath+"/further-expansions-of-brackets",anchor:"show",id:"expansions",topic:"manipulation-double-brackets"}
+  {name:"Further expansions of brackets",section:"6.1",path:lessonPath+"/further-expansions-of-brackets",anchor:"show",id:"expansions",topic:"manipulation-double-brackets"},
+  {name:"Solving linear equations",section:"6.2",path:lessonPath+"/solving-linear-equations",anchor:"show",id:"equations",topic:"equations-linear"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae"};
@@ -73,7 +74,8 @@ export const pathLessons={
   "operations-fraction-add-subtract":"fractions","operations-fraction-multiply-divide":"fractions",
   "fdp-percentages":"percentages","fdp-recurring":"percentages","percentages-amounts":"percentages","percentages-increase-decrease":"percentages","percentages-change-and-points":"percentages","percentages-reverse":"percentages","percentages-successive":"percentages","money-simple-interest":"percentages","money-compound-interest":"percentages",
   "standard-form-large-numbers":"standard","standard-form-small-numbers":"standard","standard-form-multiply-divide":"standard","standard-form-add-subtract":"standard",
-  "calc-enter-expressions":"calculator","calc-read-display":"calculator","calc-precision-and-checking":"calculator"
+  "calc-enter-expressions":"calculator","calc-read-display":"calculator","calc-precision-and-checking":"calculator",
+  "equations-model":"equations","equations-linear":"equations","equations-fractional":"equations"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
@@ -87,6 +89,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "estimation-estimate-calculations":["estimation"],"estimation-appropriate-accuracy":["estimation"],
   "manipulation-single-brackets":["expansions"],"manipulation-double-brackets":["expansions"],
   "manipulation-extended-products":["expansions"],
+  "indices-ii-direct-index-equations":["equations"],"indices-ii-common-base-equations":["equations"],
   "statistics-data-and-tables":["organising"],"statistics-frequency-tables":["organising"],
   "geometry-plane-figures":["triangles","quads","polygons"],
   "geometry-geometrical-constructions":["triangles","construction"],

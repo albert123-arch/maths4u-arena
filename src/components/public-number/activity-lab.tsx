@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isEquationsModel} from "@/lib/public-equations-tools";
 import {isExpansionsModel} from "@/lib/public-expansions-tools";
 import {isEstimationModel} from "@/lib/public-estimation-tools";
 import {isCalculatorModel} from "@/lib/public-calculator-tools";
@@ -46,6 +47,7 @@ const StandardLab=dynamic(()=>import("./standard-lab"));
 const CalculatorLab=dynamic(()=>import("./calculator-lab"));
 const EstimationLab=dynamic(()=>import("./estimation-lab"));
 const ExpansionsLab=dynamic(()=>import("./expansions-lab"));
+const EquationsLab=dynamic(()=>import("./equations-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -71,6 +73,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isCalculatorModel(model))return <CalculatorLab model={model} values={values} change={change}/>;
   if(isEstimationModel(model))return <EstimationLab model={model} values={values} change={change}/>;
   if(isExpansionsModel(model))return <ExpansionsLab model={model} values={values} change={change}/>;
+  if(isEquationsModel(model))return <EquationsLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }

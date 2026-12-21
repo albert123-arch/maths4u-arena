@@ -27,6 +27,7 @@ import {calculatorDeck} from "../../src/lib/public-calculator-deck";
 import {estimationDeck} from "../../src/lib/public-estimation-deck";
 import {fractionsReviewDeck} from "../../src/lib/public-fractions-review-deck";
 import {expansionsDeck} from "../../src/lib/public-expansions-deck";
+import {equationsDeck} from "../../src/lib/public-equations-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -43,7 +44,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -259,6 +260,31 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(equationsDeck,["equations-model","equations-linear","equations-fractional","indices-ii-direct-index-equations","indices-ii-common-base-equations"],[
+  [1,[4,3,24,0],/x = 21\/4/],[8,[6,2,6,-9,4],/No solution/],
+  [9,[7,-4,3,3,7,4],/33\/4 = 33\/4 · x = 7\/4/],
+  [28,[-4,2,-3,3,1,1,5],/x = 9\/11/],[35,[2,1,6,1,-4,9,5],/x = -11\/4/],
+  [41,[2,2,-2,0,-3,-0.5],/x = -1\/2/]
+]);
+test("6.2 inverse steps, a fractional trial and denominator clearing",async({page})=>{
+  const lab=page.locator("[data-lab]"),img=lab.getByRole("img");
+  await page.goto(equationsDeck.path+"#show/full/6");
+  await button(lab,"Add first").press("Enter");
+  await expect(img).toHaveAccessibleName(/Divide by 4 to get 6. Subtract 3/);
+  await button(lab,"Multiply first").press("Space");
+  await expect(img).toHaveAccessibleName(/Subtract 3 to get 21. Divide by 4/);
+  await page.goto(equationsDeck.path+"#show/full/18");
+  await expect(img).toHaveAccessibleName(/Try x = 6\/4 = 3\/2/);
+  await button(lab,"Top + 1").press("Enter");
+  await expect(img).toHaveAccessibleName(/33\/4 = 33\/4/);
+  await page.goto(equationsDeck.path+"#show/full/37");
+  await button(lab,"Next line").click();
+  await expect(img).toHaveAccessibleName("Multiply both sides by 18. 6x+3 = 2x−8");
+  for(let j=0;j<3;j++)await button(lab,"Next line").click();
+  await expect(img).toHaveAccessibleName(/x = -11\/4/);
+  await expect(button(lab,"Next line")).toBeDisabled();
 });
 
 checkPublicRoute(expansionsDeck,["manipulation-single-brackets","manipulation-double-brackets","manipulation-extended-products"],[
