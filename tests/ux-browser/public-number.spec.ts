@@ -26,6 +26,7 @@ import {standardDeck} from "../../src/lib/public-standard-deck";
 import {calculatorDeck} from "../../src/lib/public-calculator-deck";
 import {estimationDeck} from "../../src/lib/public-estimation-deck";
 import {fractionsReviewDeck} from "../../src/lib/public-fractions-review-deck";
+import {expansionsDeck} from "../../src/lib/public-expansions-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -42,7 +43,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -258,6 +259,30 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(expansionsDeck,["manipulation-single-brackets","manipulation-double-brackets","manipulation-extended-products"],[
+  [1,[4,3,-1,-5,2,-7,2],/Collected · 2x\+31/],[9,[-4,3,-2,1,-6,2],/Collected · −4x−48/],
+  [16,[7,6,-2,3,-4,2],/7x²\+8/],[22,[3,-2,2,5,2],/6x²\+11x−10/],
+  [29,[4,-3,-2,5,1,1],/Collected · −2x−2/],[36,[3,-5,2,0],/same here only/],
+  [42,[3,-2,4,5,2],/12x²\+7xy−10y²/],[44,[1,-4,4,16,3],/Collected · x³−64/]
+]);
+test("6.1 trace a column, flip a negative multiplier and contrast addition with subtraction",async({page})=>{
+  const lab=page.locator("[data-lab]"),img=lab.getByRole("img");
+  await page.goto(expansionsDeck.path+"#show/full/1");
+  await expect(img).toHaveAccessibleName(/Constant column. −4 plus 35 gives 31/);
+  await button(lab,"Reverse second multiplier").press("Enter");
+  await expect(img).toHaveAccessibleName(/−4 plus −35 gives −39/);
+  await button(lab,"Trace x").press("Space");
+  await expect(img).toHaveAccessibleName(/12x plus 10x gives 22x/);
+  await page.goto(expansionsDeck.path+"#show/full/29");
+  await button(lab,"Add products").click();
+  await expect(img).toHaveAccessibleName(/x² plus x² gives 2x²/);
+  await button(lab,"Subtract products").click();
+  await expect(img).toHaveAccessibleName(/x² plus −x² gives 0/);
+  await page.goto(expansionsDeck.path+"#show/full/46");
+  await button(lab,"Trace Constant").click();
+  await expect(img).toHaveAccessibleName(/0 plus −64 gives −64/);
 });
 
 checkPublicRoute(fractionsReviewDeck,[

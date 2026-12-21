@@ -33,10 +33,11 @@ export const course=[
   {name:"Standard form",section:"5.4",path:lessonPath+"/standard-form",anchor:"show",id:"standard",topic:"standard-form-large-numbers"},
   {name:"Your calculator and standard form",section:"5.5",path:lessonPath+"/your-calculator-and-standard-form",anchor:"show",id:"calculator",topic:"calc-read-display"},
   {name:"Estimation",section:"5.6",path:lessonPath+"/estimation",anchor:"show",id:"estimation",topic:"estimation-estimate-calculations"},
-  {name:"Chapter review",section:"5.R",path:lessonPath+"/fractions-review",anchor:"show",id:"fractionsReview",topic:"fdp-fraction-forms"}
+  {name:"Chapter review",section:"5.R",path:lessonPath+"/fractions-review",anchor:"show",id:"fractionsReview",topic:"fdp-fraction-forms"},
+  {name:"Further expansions of brackets",section:"6.1",path:lessonPath+"/further-expansions-of-brackets",anchor:"show",id:"expansions",topic:"manipulation-double-brackets"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -84,6 +85,8 @@ export function publicLessonFor(topicId:string){
 const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof course[number]["id"][]>>={
   "estimation-rounding-places":["estimation"],"estimation-significant-figures":["estimation"],
   "estimation-estimate-calculations":["estimation"],"estimation-appropriate-accuracy":["estimation"],
+  "manipulation-single-brackets":["expansions"],"manipulation-double-brackets":["expansions"],
+  "manipulation-extended-products":["expansions"],
   "statistics-data-and-tables":["organising"],"statistics-frequency-tables":["organising"],
   "geometry-plane-figures":["triangles","quads","polygons"],
   "geometry-geometrical-constructions":["triangles","construction"],

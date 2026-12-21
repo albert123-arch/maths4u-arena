@@ -19,6 +19,7 @@ import {percentagesLabs} from "./public-percentages-tools";
 import {standardLabs} from "./public-standard-tools";
 import {calculatorLabs} from "./public-calculator-tools";
 import {estimationLabs} from "./public-estimation-tools";
+import {expansionsLabs} from "./public-expansions-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -32,6 +33,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...expansionsLabs,
   ...estimationLabs,
   ...calculatorLabs,
   ...standardLabs,
