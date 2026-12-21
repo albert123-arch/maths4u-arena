@@ -9,6 +9,7 @@ import {bracketsDeck} from "../../src/lib/public-brackets-deck";
 import {indicesDeck} from "../../src/lib/public-indices-deck";
 import {algebraReviewDeck} from "../../src/lib/public-algebra-review-deck";
 import {anglesDeck} from "../../src/lib/public-angles-deck";
+import {trianglesDeck} from "../../src/lib/public-triangles-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -25,7 +26,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -241,6 +242,34 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(trianglesDeck,["geometry-plane-figures","geometry-geometrical-constructions","geometry-angle-facts","geometry-parallel-line-angles"],[
+  [1,[3,4,5],/scalene · right-angled/],[11,[260,96],/C 90°/],
+  [14,[51,69,3],/C 60° · total 180°/],[18,[100,82],/No triangle/],
+  [22,[49],/A 65.5° · B 65.5°/],[23,[71,80,1],/Exterior 100° · A \+ C = 100°/]
+]);
+test("3.2 drag vertex, use keyboard controls and complete the proof",async({page})=>{
+  const path=trianglesDeck.path+"#show/full/",lab=page.locator("[data-lab]");
+  await page.goto(path+11);
+  const svg=lab.getByRole("img");
+  await svg.scrollIntoViewIfNeeded();
+  const [x,y]=await svg.evaluate((el:SVGSVGElement)=>{
+    const p=new DOMPoint(90,94).matrixTransform(el.getScreenCTM()!);
+    return [p.x,p.y];
+  });
+  await page.mouse.move(x+50,y);await page.mouse.down();await page.mouse.move(x,y,{steps:5});await page.mouse.up();
+  await expect(lab.getByRole("slider",{name:"Horizontal position"})).toHaveValue("90");
+  await button(lab,"Raise C").press("Enter");
+  await expect(lab.getByRole("slider",{name:"Vertical position"})).toHaveValue("74");
+  await page.goto(path+16);
+  await button(lab,"Match A").click();
+  await expect(lab).toContainText("AC cuts both lines");
+  await button(lab,"Match B").press("Space");
+  await expect(lab).toContainText("form a straight line");
+  await page.goto(path+23);
+  await button(lab,"Mark exterior angle").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/CBD is highlighted/);
 });
 
 checkPublicRoute(anglesDeck,["geometry-plane-figures","geometry-geometrical-constructions","geometry-angle-facts","geometry-parallel-line-angles"],[

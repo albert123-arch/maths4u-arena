@@ -16,7 +16,8 @@ export const course=[
   {name:"Working with brackets",section:"2.4",path:lessonPath+"/working-with-brackets",anchor:"show",id:"brackets",topic:"manipulation-single-brackets"},
   {name:"Indices",section:"2.5",path:lessonPath+"/indices",anchor:"show",id:"indices",topic:"indices-integer-laws"},
   {name:"Chapter review",section:"2.R",path:lessonPath+"/algebra-review",anchor:"show",id:"algebraReview",topic:"intro-algebra-letters"},
-  {name:"Lines and angles",section:"3.1",path:lessonPath+"/lines-and-angles",anchor:"show",id:"angles",topic:"geometry-plane-figures"}
+  {name:"Lines and angles",section:"3.1",path:lessonPath+"/lines-and-angles",anchor:"show",id:"angles",topic:"geometry-plane-figures"},
+  {name:"Triangles",section:"3.2",path:lessonPath+"/triangles",anchor:"show",id:"triangles",topic:"geometry-plane-figures"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes"};
@@ -49,6 +50,21 @@ export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
   if(!Object.hasOwn(pathLessons,key))return;
   return course.find(item=>item.id===pathLessons[key as keyof typeof pathLessons]);
+}
+// Some geometry readers support several sections of the public book.
+// The original link remains first and the learner can also enter a more specific lesson.
+const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof course[number]["id"][]>>={
+  "geometry-plane-figures":["triangles"],
+  "geometry-geometrical-constructions":["triangles"],
+  "geometry-angle-facts":["triangles"],
+  "geometry-parallel-line-angles":["triangles"]
+};
+export function publicLessonsFor(topicId:string){
+  const first=publicLessonFor(topicId);
+  if(!first)return [];
+  const key=topicId.replace(/^igcse-0580-/,"") as keyof typeof pathLessons;
+  const related=relatedLessons[key];
+  return related?[first,...course.filter(item=>related.includes(item.id))]:[first];
 }
 type NumberReviewReader="number-classify"|"number-factors"|"number-prime-products"|"powers-mixed";
 export type Section={reading?:typeof powerReaders[number]|keyof typeof pathLessons|NumberReviewReader;title:string;min:number;start:number;picks:number[];aim:string};
