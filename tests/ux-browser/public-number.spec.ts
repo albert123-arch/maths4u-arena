@@ -16,6 +16,7 @@ import {circlesDeck} from "../../src/lib/public-circles-deck";
 import {constructionDeck} from "../../src/lib/public-construction-deck";
 import {geometryReviewDeck} from "../../src/lib/public-geometry-review-deck";
 import {collectingDeck} from "../../src/lib/public-collecting-deck";
+import {organisingDeck} from "../../src/lib/public-organising-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -32,7 +33,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -248,6 +249,37 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(organisingDeck,[
+  ["statistics-data-and-tables",collectingDeck],["statistics-frequency-tables",collectingDeck],
+  "statistics-stem-and-leaf","statistics-averages-and-range","statistics-grouped-data"
+],[
+  [1,[20],/A, B, C · 8, 7, 5 · total 20/],[12,[16,1],/Frequencies 2, 3, 6, 3, 2 · sum of values 32/],
+  [17,[10,1],/Frequencies 6, 7, 3 · total 16/],[22,[10,0],/Midpoint estimate 15 · exact mean 14.625/],
+  [26,[4,12,1],/median 2.25 · range 2.4/],[39,[2],/A median 22.5 · B median 23/],
+  [46,[20,1],/Morning 10 · afternoon 10 · venue totals 7, 6, 7/],
+  [54,[7,11,13,9],/Morning 18 · afternoon 22/],[67,[8,2,12,18],/Higher in A/],[69,[2,3,1],/Adult · East · 420 cents/]
+]);
+test("4.2 build a tally, change boundaries and decode both directions of a stem",async({page})=>{
+  const path=organisingDeck.path+"#show/full/",lab=page.locator("[data-lab]");
+  await page.goto(path+1);
+  await button(lab,"Next record").press("Space");
+  await expect(lab).toContainText("Processed 2 of 20 · latest response B");
+  await button(lab,"Take all").click();
+  await expect(lab).toContainText("Processed 20");
+  await page.goto(path+17);
+  await button(lab,"Include upper end").press("Enter");
+  await expect(lab.getByRole("table")).toContainText("0 < x ≤ 10");
+  await page.goto(path+39);
+  await expect(lab.getByRole("table")).toContainText("9 7 4 1 1");
+  await button(lab,"A only").click();
+  await expect(lab.getByRole("table")).toContainText("1 1 4 7 9");
+  await page.goto(path+69);
+  await button(lab,"Tue").click();
+  await button(lab,"Elm").press("Space");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Tue · Elm · 25 seats");
 });
 
 checkPublicRoute(collectingDeck,["statistics-data-and-tables","statistics-frequency-tables"],[
