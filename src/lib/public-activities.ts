@@ -12,6 +12,7 @@ import {circlesLabs} from "./public-circles-tools";
 import {constructionLabs} from "./public-construction-tools";
 import {collectingLabs} from "./public-collecting-tools";
 import {organisingLabs} from "./public-organising-tools";
+import {chartsLabs} from "./public-charts-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -25,6 +26,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...chartsLabs,
   ...organisingLabs,
   ...collectingLabs,
   ...constructionLabs,

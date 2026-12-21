@@ -17,6 +17,7 @@ import {constructionDeck} from "../../src/lib/public-construction-deck";
 import {geometryReviewDeck} from "../../src/lib/public-geometry-review-deck";
 import {collectingDeck} from "../../src/lib/public-collecting-deck";
 import {organisingDeck} from "../../src/lib/public-organising-deck";
+import {chartsDeck} from "../../src/lib/public-charts-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -33,7 +34,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -249,6 +250,35 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(chartsDeck,["statistics-bar-charts-and-pictograms","statistics-pie-charts"],[
+  [1,[8,7,2,0],/Counts 14, 4, 0 · total 18/],[11,[10,8,2,3],/180, 144, 36/],
+  [16,[4,2,4],/Tue · morning 8 · afternoon 16 · total 24/],[25,[45,60,40],/Change 15.*height 4×/],
+  [30,[3,2,4],/120, 80, 160/],[31,[7,12,210,180],/210°.*exact/],
+  [43,[40,60,120,30],/24 of 40.*36 of 120/],[47,[5,3,1],/Wed to Fri · net change 9/]
+]);
+
+test("4.3 draw a pictogram, stack bars and turn a sector using the keyboard",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(chartsDeck.path+"#show/full/1");
+  await button(lab,"Add ¼ to A").press("Enter");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Counts 36, 24, 15");
+  await page.goto(chartsDeck.path+"#show/full/11");
+  for(const name of ["Bars","Sectors","Symbols"]){
+    await button(lab,name).click();
+    await expect(lab).toContainText("Bus 18 · Walk 14 · Cycle 8");
+  }
+  await page.goto(chartsDeck.path+"#show/full/16");
+  await button(lab,"Stacked").click();
+  await button(lab,"Tue").click();
+  await expect(lab.getByRole("row").filter({hasText:"Tue"})).toHaveAttribute("aria-current","true");
+  await expect(lab.locator("svg rect")).toHaveCount(6);
+  await page.goto(chartsDeck.path+"#show/full/32");
+  for(let i=0;i<3;i++)await button(lab,"+10°").press("Enter");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText(/210°.*exact/);
 });
 
 checkPublicRoute(organisingDeck,[
