@@ -1,4 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import {primesDeck} from "../../src/lib/public-prime-deck";
+import {powerText,primeList} from "../../src/lib/public-prime-tools";
 import {factorsDeck} from "../../src/lib/public-factor-deck";
 import {fullLesson, hour, lessonPath, typesDeck} from "../../src/lib/public-number-deck";
 
@@ -10,7 +12,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -34,7 +36,9 @@ for(const deck of [typesDeck,factorsDeck])for(const width of [375,1280])test("fu
       const options=left.getByRole("group",{name:"Answer cards"}).locator("button");
       for(const value of q.answer.split("|"))await options.nth(q.choices.indexOf(value)).click();
     }else{
-      const values=q.answer.split(",");
+      const values=q.format==="product"
+        ?[width===375?primeList(Number(q.answer)).reverse().join("*"):powerText(primeList(Number(q.answer))).replaceAll("\\times "," × ").replace(/[{}]/g,"")]
+        :q.answer.split(",");
       const boxes=left.getByRole("textbox");
       for(const [i,value] of values.entries())await boxes.nth(i).fill(value);
     }
@@ -140,7 +144,7 @@ test("classroom touch, model editing, pen, zoom, keyboard and notes",async({brow
   expect(errors).toEqual([]);await ctx.close();
 });
 
-for(const deck of [typesDeck,factorsDeck])test("original reading route and public handout "+deck.section,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck])test("original reading route and public handout "+deck.section,async({page})=>{
   const {reader}=deck;
   await page.goto(reader+"#number-recall");
   await expect(page.getByRole("link",{name:deck.name+" · Start 60 min lesson →"})).toHaveAttribute("href",deck.path+"#"+deck.anchor+"/60");
@@ -221,6 +225,98 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
       await svg.tap({position:{x:size!.width*0.38,y:size!.height*0.25}});
       await expect(sliders.last()).not.toHaveValue(String(q.seed[inputs.length-1]));
     }
+  }
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+test("1.3 book, timed selection, product feedback and saved position",async({page})=>{
+  const {path,fullLesson,hour}=primesDeck;
+  await page.goto(factorsDeck.path);
+  await page.getByLabel("Colour theme").selectOption("Lake");
+  await page.getByRole("link",{name:"1.3 Prime numbers"}).click();
+  await expect(page).toHaveURL(new RegExp(path+"$"));
+  await expect(page.getByRole("heading",{name:"1.3 Prime numbers"})).toBeVisible();
+  await expect(page.getByLabel("Colour theme")).toHaveValue("Lake");
+  await button(page,"Start lesson →").click();
+  await expect(page.locator("article")).toContainText("21 selected · 82 total");
+  await button(page,"60 min plan").click();
+  await expect(page.getByRole("dialog")).toContainText("54–60 min");
+  await button(page,"Close").click();
+  await button(page,"Start lesson →").click();
+  for(const n of hour){
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fullLesson[n-1].title);
+    if(n===26){
+      const article=page.locator("article"),answer=article.getByRole("textbox");
+      await button(page,"Bookmark question").click();
+      await answer.fill("4×3×7");
+      await button(article,"Check").click();
+      await expect(article.locator("[data-correct=false]")).toContainText("4 is composite");
+      await answer.fill("7 × 2² × 3");
+      await button(article,"Check").click();
+      await expect(article.locator("[data-correct=true]")).toBeVisible();
+    }
+    if(n<82)await button(page,"Next →").click();
+  }
+  await button(page,"Finish →").click();
+  const dialog=page.getByRole("dialog");
+  await expect(dialog).toContainText("1 correct from 1 attempted");
+  await button(dialog,"Retry exit").click();
+  await expect(page).toHaveURL(/show\/60\/80$/);
+  await page.goto(path);
+  await expect(page.getByText(/Resume 60 min · Question 80/)).toBeVisible();
+  await button(page,"Saved (1)").click();
+  await expect(button(page,"Bookmark question 26")).toHaveAttribute("aria-pressed","true");
+});
+
+test("1.3 touch, all eight models, prime grids and branching",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:1366,height:768}});
+  const page=await ctx.newPage(),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const lab=page.locator("[data-lab]");
+  const cases:[number,number[],RegExp][]=[
+    [9,[169,13],/13 × 13/],[11,[3,49],/survived so far/],[20,[4,5],/41 is prime/],
+    [26,[84,7,5],/2 × 2 × 3 × 7/],[38,[126,4],/Complete/],[51,[2,3,0,2],/Multiply by 3/],
+    [57,[72,90],/HCF = 18 · LCM = 360/],[77,[5364,12],/division is exact/]
+  ];
+  for(const [n,values,expected] of cases){
+    const q=primesDeck.fullLesson[n-1];
+    await page.goto(primesDeck.path+"#show/60/"+n);
+    await expect(lab).toHaveAttribute("data-lab",q.model);
+    await button(lab,"Lab guide").tap();
+    await expect(page.getByRole("dialog")).toContainText("Explore");
+    await button(page,"Close").tap();
+    await button(lab,"Edit").tap();
+    const inputs=lab.getByRole("spinbutton");
+    for(const [i,v] of values.entries())await inputs.nth(i).fill(String(v));
+    await button(lab,"Apply").tap();
+    await button(lab,"Check model").tap();
+    await expect(lab.getByRole("status").last()).toHaveText(expected);
+    if(n===11){
+      await button(lab,"Sieve through 7").tap();
+      await expect(button(lab,"Inspect 49")).toHaveAttribute("data-state","new");
+      await button(lab,"Inspect 97").tap();
+      await button(lab,"Check model").tap();
+      await expect(lab.getByRole("status").last()).toContainText("97 is prime");
+    }
+    if(n===26){
+      await button(lab,"6 × 14").tap();
+      await expect(lab.locator("svg circle")).toHaveCount(4);
+      await expect(lab.locator("svg")).toContainText("14");
+    }
+    if(n===38){
+      await button(lab,"Back one").tap();
+      await expect(lab.getByRole("slider",{name:"Divisions"})).toHaveValue("3");
+      await button(lab,"Divide once").tap();
+    }
+    if(n===51)await button(lab,"Add a 3").tap();
+    if(n===77)await button(lab,"Divide by 9").tap();
+    await button(lab,"Reset").tap();
+    if(q.model==="sieve"){
+      await expect(button(lab,"Start sieve")).toHaveAttribute("aria-pressed","true");
+      await expect(button(lab,"Inspect 2")).toHaveAttribute("aria-pressed","true");
+    }else for(const [i,v] of q.seed.entries())await expect(lab.getByRole("slider").nth(i)).toHaveValue(String(v));
+    await expectWidth(page);
   }
   expect(errors).toEqual([]);
   await ctx.close();

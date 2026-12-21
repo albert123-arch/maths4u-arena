@@ -2,6 +2,8 @@ import { useRef, useState, type PointerEvent } from "react";
 import { LessonFormula as MathText } from "../lesson-formula";
 import type {Card,NumberModel as Model} from "@/lib/public-lesson";
 import {factorLabs,isFactorModel,factorResult} from "@/lib/public-factor-tools";
+import {isPrimeModel,primeLabs,primeResult} from "@/lib/public-prime-tools";
+import {PrimeLab} from "./prime-lab";
 import {FactorLab} from "./factor-lab";
 import { decimal, groupsOf, labels, limits, places, spoken } from "@/lib/public-number-tools";
 import s from "./show.module.css";
@@ -42,7 +44,7 @@ function position(e:PointerEvent<SVGSVGElement>){
 type LabProps={card:Card;values:number[];update:(values:number[])=>void;guide:()=>void};
 export function Lab({card,values,update,guide}:LabProps){
   const {model,seed}=card;
-  const factorMode=isFactorModel(model);
+  const factorMode=isFactorModel(model),primeMode=isPrimeModel(model);
   const [show,setShow]=useState(false),[editing,edit]=useState(false),[unit,select]=useState(0);
   const [draft,write]=useState<string[]>([]),[joined,join]=useState(false);
   const drag=useRef<number|null>(null);
@@ -83,6 +85,7 @@ export function Lab({card,values,update,guide}:LabProps){
     }
   };
   const answer=()=>{
+    if(primeMode)return primeResult(model,values);
     if(factorMode)return factorResult(model,values,seed);
     if(factor)return <>{factor.names.join(" · ")}<br/>{a>0?"Positive factors of "+a+" · "+factor.factors.join(", "):a===0?"Every positive integer divides zero.":"Parity also applies to negative integers."}</>;
     if(div)return <><MathText tex={"\\frac{"+a+"}{"+b+"}="+div.whole+(div.digits||div.repeat?".":"")+div.digits+(div.repeat?"\\overline{"+div.repeat+"}":"")}/> · {div.repeat?"Recurring":"Terminating"}</>;
@@ -98,9 +101,9 @@ export function Lab({card,values,update,guide}:LabProps){
     return !!draft[i]?.trim()&&v>=min&&v<=max&&Math.abs(v/step-Math.round(v/step))<1e-7;
   });
   return <div className={s.lab} data-lab={model}>
-    <div className={s.row}><h3>{factorMode?factorLabs[model].title:labNames[model]}</h3><button onClick={guide}>Lab guide</button></div>
-    <p>{model==="digits"&&seed[0]===0?"Use Edit to build the reading. Which group stays empty?":factorMode?factorLabs[model].guide[0]:experiments[model][0]}</p>
-    {factorMode?<FactorLab model={model} values={values} seed={seed} change={change}/>:model==="digits"?<div className={s.columns}>
+    <div className={s.row}><h3>{primeMode?primeLabs[model].title:factorMode?factorLabs[model].title:labNames[model]}</h3><button onClick={guide}>Lab guide</button></div>
+    <p>{model==="digits"&&seed[0]===0?"Use Edit to build the reading. Which group stays empty?":primeMode?primeLabs[model].guide[0]:factorMode?factorLabs[model].guide[0]:experiments[model][0]}</p>
+    {primeMode?<PrimeLab model={model} values={values} change={change}/>:factorMode?<FactorLab model={model} values={values} seed={seed} change={change}/>:model==="digits"?<div className={s.columns}>
       <div>{groupsOf(a).map((group,i)=><div key={i}><small>{places[i]}</small><div>{group.split("").map((digit,j)=>{
         const power=11-3*i-j;
         return <button key={j} disabled={power>9} aria-pressed={unit===power} aria-label={digit+" in place 10 to the power "+power} onClick={()=>select(power)}>{power>9?"":digit}</button>;
@@ -162,7 +165,7 @@ export function Lab({card,values,update,guide}:LabProps){
     {editing?<form className={s.edit} onSubmit={e=>{e.preventDefault();if(valid){update(draft.map(Number));setShow(false);edit(false);}}}>
       {fields.map(([name,min,max,step],i)=><label key={name}>{name}<input type="number" min={min} max={max} step={step} required value={draft[i]??""} onChange={e=>write(draft.map((v,k)=>k===i?e.target.value:v))}/></label>)}
       <button className={s.solid} disabled={!valid}>Apply</button><button type="button" onClick={()=>edit(false)}>Cancel</button>
-    </form>:model!=="digits"&&fields.map(([name,min,max,step],i)=><label className={s.slider} key={name}>
+    </form>:model!=="digits"&&model!=="sieve"&&fields.map(([name,min,max,step],i)=><label className={s.slider} key={name}>
       <span>{name}</span><input type="range" aria-label={name} min={min} max={max} step={step} value={values[i]} onChange={e=>change(i,+e.target.value)}/><output>{model==="tally"&&card.n===1&&!show?"?":values[i]}</output>
     </label>)}
     <div className={s.actions}>

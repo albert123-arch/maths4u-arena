@@ -1,16 +1,18 @@
 export const lessonPath="/lessons/0580";
 export const course=[
   {name:"Different types of numbers",section:"1.1",path:lessonPath,anchor:"different-types-of-numbers",id:"types",topic:"classify"},
-  {name:"Multiples and factors",section:"1.2",path:lessonPath+"/multiples-and-factors",anchor:"show",id:"factors",topic:"factors"}
+  {name:"Multiples and factors",section:"1.2",path:lessonPath+"/multiples-and-factors",anchor:"show",id:"factors",topic:"factors"},
+  {name:"Prime numbers",section:"1.3",path:lessonPath+"/prime-numbers",anchor:"show",id:"primes",topic:"prime-products"}
 ] as const;
 
 export type NumberModel="tally"|"labels"|"pairs"|"fraction"|"root"|"line"|"digits";
 export type FactorModel="track"|"cycles"|"array"|"common"|"cuts"|"kits"|"mystery";
-export type Model=NumberModel|FactorModel;
+export type PrimeModel="trial"|"sieve"|"twoSquares"|"tree"|"ladder"|"powers"|"overlap"|"divisibility";
+export type Model=NumberModel|FactorModel|PrimeModel;
 export type Card={
   n:number; title:string; prompt:string; model:Model; seed:number[];
   choices?:string[]; answer:string; hint:string; steps:string[];
-  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set";
+  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product";
 };
 export type Section={title:string;min:number;start:number;picks:number[];aim:string};
 export type Deck=typeof course[number] & {

@@ -1,7 +1,9 @@
 import { type Card, type Model } from "./public-lesson";
+import {assessProduct,isPrimeModel,primeLabs} from "./public-prime-tools";
 import {factorLabs,isFactorModel,firstMeeting} from "./public-factor-tools";
 
 export const inputGuide = {
+  product:"Write the prime product in any order. Use ×, x or * and ^ for powers, for example 2^3 × 5.",
   pick:"Choose every correct card. Tap again to remove a choice.",
   ordered:"Enter one value per box, in the order requested.",
   set:"Give one value per box, in any order. Use each value once.",
@@ -26,6 +28,7 @@ export function assess(c:Card,values:string[]):Result {
   const yes={correct:true,message:"Correct. Can you justify your answer?"};
   const retry=no(c.hint);
   if(!values.length||values.some(s=>!s.trim()))return no(c.choices?"Choose at least one card.":"Complete each answer box.");
+  if(c.format==="product")return assessProduct(c.answer,values);
   if(c.choices) {
     const target=c.answer.split("|");
     if(new Set(values).size!==values.length||values.some(s=>!target.includes(s)))return retry;
@@ -88,6 +91,7 @@ export function decimal(n:number,d:number) {
 }
 export type Limit=[label:string,min:number,max:number,step:number];
 export function limits(model:Model,seed:number[]):Limit[] {
+  if(isPrimeModel(model))return primeLabs[model].fields;
   if(model==="cycles"){
     const [a,b,t]=seed;
     const period=[a,b].every(v=>Number.isInteger(v)&&v>=1&&v<=30)?firstMeeting(a,b):0;

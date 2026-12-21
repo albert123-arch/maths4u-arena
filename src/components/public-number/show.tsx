@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type {Deck} from "@/lib/public-lesson";
 import {factorLabs,isFactorModel} from "@/lib/public-factor-tools";
+import {isPrimeModel,primeLabs} from "@/lib/public-prime-tools";
 import {DeckContext} from "./deck-context";
 import { Book, palettes, Theme, type Visit } from "./book";
 import { Board, type Pad } from "./board";
@@ -86,7 +87,8 @@ export default function NumberShow({deck}:{deck:Deck}){
   const attempt=attempts[n]??{},pad=pads[n]??{};
   const q=fullLesson[n-1];
   const current=q??deck.intro;
-  const guidance=isFactorModel(current.model)?factorLabs[current.model].guide:experiments[current.model];
+  const guidance=isPrimeModel(current.model)?primeLabs[current.model].guide:
+    isFactorModel(current.model)?factorLabs[current.model].guide:experiments[current.model];
   const shown=attempt.shown??0;
   const timer=useTimer();
   const score=(numbers:number[])=>numbers.reduce((sum,i)=>sum+Number(attempts[i]?.result?.correct===true),0);

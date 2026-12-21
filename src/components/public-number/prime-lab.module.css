@@ -1,0 +1,40 @@
+.tool{display:grid;justify-items:center;gap:12px;margin:18px 0;text-align:center;line-height:1.45;font-variant-numeric:tabular-nums}
+.tool>span{font-size:16px;color:var(--muted)}
+.diagram{width:100%;display:block}
+.buttons,.pairs>div,.columns>div>div,.digits{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px}
+.tool button{min-width:42px;font-size:16px;padding:7px 10px;touch-action:manipulation}
+.buttons button b{border-left:1px solid var(--edge);padding-left:7px}
+.buttons b[data-exact=true]{color:var(--copper)}
+.tool .grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));width:min(100%,410px);gap:2px}
+.tool .grid button{min-width:0;min-height:0;aspect-ratio:1;font-size:clamp(12px,1.1vw,16px);padding:0;border-radius:4px}
+.grid [data-state=excluded],.grid [data-state=out]{background:var(--soft);color:var(--muted);text-decoration:line-through}
+.grid [data-state=new]{color:var(--copper);text-decoration:line-through 2px}
+.grid [data-state=prime]{color:var(--deep);font-weight:750;background:var(--tint)}
+.tool .grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--jade)}
+.ladder{display:grid;font:650 20px/1.5 var(--serif);min-width:150px}
+.ladder div{display:grid;grid-template-columns:1fr 1fr;text-align:right}
+.ladder b{color:var(--jade);padding-right:12px;border-right:2px solid var(--muted)}
+.ladder div:not(:last-child) span{border-bottom:1px solid var(--muted)}
+.pairs{display:grid;align-items:center;width:100%;grid-template-columns:44px 1fr 44px;gap:6px}
+.pairs b,.columns b,.digits b{padding:6px 9px;background:var(--tint);color:var(--deep);border-radius:6px}
+.pairs [data-single=true],.digits [data-alt=true]{color:var(--copper);background:var(--soft);outline:1px solid var(--copper)}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:4px}
+.columns>div{padding:12px 2px;border:1px solid var(--edge);border-radius:8px}
+.columns>div:nth-child(2){background:var(--tint)}
+.columns>div:nth-child(2) b{color:var(--on);background:var(--jade)}
+.columns>div>div{margin-top:10px}
+.digits b{font-size:clamp(17px,1.9vw,28px)}
+.digits b[data-active=false]{background:var(--soft);color:var(--muted)}
+.sieve{margin:8px 0;gap:8px}
+@media(min-width:1000px){
+  .sieve{grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .sieve .buttons{flex-direction:column;align-items:stretch}
+  .sieve strong{grid-column:1/-1}
+  .tool .grid button{aspect-ratio:auto;height:clamp(26px,calc((100dvh - 456px)/10),40px)}
+}
+@media(max-width:460px){
+  .tool .grid{gap:1px}
+  .tool .grid button{font-size:12px}
+  .digits{gap:3px}
+  .digits b{padding:5px}
+}
