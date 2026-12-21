@@ -7,6 +7,9 @@ export type Investigation = {
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-ordering-signed-values":{chapter:"0580-number-ordering",version:"1.1.0"},
+  "igcse-0580-ordering-same-form":{chapter:"0580-number-ordering",version:"1.1.0"},
+  "igcse-0580-ordering-mixed-forms":{chapter:"0580-number-ordering",version:"1.1.0"},
   "igcse-0580-fdp-fraction-forms":{chapter:"0580-number-equivalent-forms",version:"1.1.0"},
   "igcse-0580-fdp-terminating-decimals":{chapter:"0580-number-equivalent-forms",version:"1.1.0"},
   "igcse-0580-fdp-percentages":{chapter:"0580-number-equivalent-forms",version:"1.1.0"},

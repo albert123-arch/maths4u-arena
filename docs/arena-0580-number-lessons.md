@@ -53,3 +53,11 @@ Syllabus C1.4 and E1.4, pages 13 and 33. SoW table.row 3.2. Compare equivalent f
 4 public routes, 44 worked examples, 9 published experiments and 24 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 205 tasks (36 choice, 64 short, 105 written).
 
 Local checks passed with 8 native tests and 5 browser scenarios. Last checked item repeat · ig0580-new-fdp-v1-100. Next is Ordering · 1.1.0 · signed-values. Check the next syllabus and SoW rows before release.
+
+## 5 · Ordering · 0580-number-ordering 1.1.0
+
+Syllabus C1.5 and E1.5, pages 13 and 33. SoW table.row 4.2. Compare signed numbers with strict and inclusive bounds. Convert lengths to one unit and rank three equivalent forms without premature rounding. The development server restarted under memory pressure. A cold API compilation also outlasted a browser check. The verified run warmed the routes first and retained the original interaction timeout.
+
+3 public routes, 31 worked examples, 6 published experiments and 21 existing ungraded prompts in the lesson sequence. Added 3 independent applications with progressive hints and separate analogies. Practice retained 162 tasks (41 choice, 40 short, 81 written).
+
+Local checks passed with 9 native tests and 4 browser scenarios. Last checked item mixed-forms · ig0580-new-order-v1-085. Next is The four operations · 1.1.0 · signed. Check the next syllabus and SoW rows before release.

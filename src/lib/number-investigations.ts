@@ -2,6 +2,24 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-ordering-signed-values":{
+    objective:"Decide which endpoints count",tier:"Core & Extended",
+    prediction:"On a number line, how does changing a strict inequality to one that includes equality affect the allowed integers?",
+    prompt:"A cold store logs whole temperatures greater than −7 and at most −2 degrees Celsius. How many different readings meet the rule?",
+    hints:["Which end of the interval is included?","Start at the first integer to the right of −7. Count through the last permitted value.","Above −4 and at most 0 allows −3, −2, −1 and 0. Both the direction and the endpoint matter."],
+  },
+  "igcse-0580-ordering-same-form":{
+    objective:"Order measurements on one scale",tier:"Core & Extended",
+    prediction:"Does adding a zero to the right of a decimal always change its position? Compare equal lengths in two units.",
+    prompt:"Three cords measure 0.805 m, 81 cm and four fifths of a metre. Write the middle length in millimetres.",
+    hints:["What do you gain by using just one unit?","Convert each length into millimetres before sorting.","For 0.61 m, 59 cm and half a metre the lengths are 610, 590 and 500 mm. The middle is 590 mm."],
+  },
+  "igcse-0580-ordering-mixed-forms":{
+    objective:"Rank shares without rounding early",tier:"Core & Extended",
+    prediction:"Could a decimal and a percentage occupy exactly the same place in a list? Build an example and test it.",
+    prompt:"Three success rates are 0.624, five eighths and 62.45%. Give the middle rate as a percentage, entering only the number before the percent sign.",
+    hints:["Put the three results on the same scale.","Compare the hundredths of a percentage point. Keep all digits until you have chosen.","0.375, 37.4% and two fifths become 37.5%, 37.4% and 40%. The middle is 37.5%."],
+  },
   "igcse-0580-fdp-fraction-forms":{
     objective:"Regroup parts into whole units",tier:"Core & Extended",
     prediction:"A fraction is larger than one. Does changing it to a mixed number change the shaded length? Test by joining strips.",

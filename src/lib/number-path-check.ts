@@ -2,6 +2,9 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-ordering-signed-values":["5","The permitted values are −6, −5, −4, −3 and −2."],
+  "igcse-0580-ordering-same-form":["805","The three lengths in ascending order are 800, 805 and 810 mm."],
+  "igcse-0580-ordering-mixed-forms":["62.45","In ascending order the percentages are 62.4, 62.45 and 62.5."],
   "igcse-0580-fdp-fraction-forms":["29","Three trays contain 24 eighths. The extra five give 29 eighths."],
   "igcse-0580-fdp-terminating-decimals":["0.6875","Multiply both parts by 625 to obtain 6875 ten-thousandths, or 0.6875."],
   "igcse-0580-fdp-percentages":["37.5","The share is three eighths. Three eighths of 100 is 37.5."],
