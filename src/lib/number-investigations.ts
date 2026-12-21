@@ -2,6 +2,30 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-money-totals-and-change":{
+    objective:"Check a bill and the change",tier:"Core & Extended",
+    prediction:"Does splitting one item into two equal charges ever affect the total after rounding? Start with whole cents.",
+    prompt:"An order has three rolls at 1.85 dollars each and two cartons at 2.40 dollars each. A voucher removes 1.25 dollars from the bill. Find the change from 15 dollars.",
+    hints:["What is the total before the voucher?","Subtract the voucher from the bill, then subtract the reduced bill from the payment.","A bill of 6.40 dollars less a 90-cent voucher costs 5.50 dollars. Paying 10 dollars gives 4.50 in change."],
+  },
+  "igcse-0580-money-exchange-rates":{
+    objective:"Convert currencies in both directions",tier:"Core & Extended",
+    prediction:"When does conversion require division by the stated rate? Check the reverse journey using the same rate and no fee.",
+    prompt:"At a fictional exchange desk, one crown buys 1.6 stars. A traveller changes 152 stars into crowns and pays a fee of 3 crowns from the proceeds. How many crowns remain?",
+    hints:["Which currency does the traveller have at the start?","Find the number of groups of 1.6 stars before deducting the fee in crowns.","At two tokens per coin, 30 tokens purchase 15 coins. A one-coin fee leaves 14 coins."],
+  },
+  "igcse-0580-money-simple-interest":{
+    objective:"Track the fixed yearly addition",tier:"Core & Extended",
+    prediction:"Compare the balances in the first two years. Does simple interest add the same cash amount each year?",
+    prompt:"A classroom savings model starts at 850 dollars and adds simple interest at 4% per year for three years. How much interest is earned in dollars?",
+    hints:["Do you need the gain alone or the final balance?","Apply the rate to the original amount for every year.","With 500 dollars at 2% simple interest, the yearly addition is 10 dollars. Four years give 40 dollars in interest."],
+  },
+  "igcse-0580-money-compound-interest":{
+    objective:"Trace a changing interest base",tier:"Core & Extended",
+    prediction:"For the same positive rate, when do simple and compound balances first become different? Compare two years with three.",
+    prompt:"A model account begins with 1200 dollars and earns 5% compound interest each year. Find the balance in dollars after two complete years.",
+    hints:["Which balance earns the second year of interest?","Use the increased balance at the beginning of year two.","With 100 dollars at 10% compound interest, the balance goes to 110 dollars and then 121 dollars."],
+  },
   "igcse-0580-time-units":{
     objective:"Carry seconds into minutes",tier:"Core & Extended",
     prediction:"When seconds add to more than 60, what happens to the minute count? Check the total in seconds.",

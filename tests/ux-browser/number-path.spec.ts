@@ -67,7 +67,14 @@ for(const [id,{chapter}] of Object.entries(numberEditions)) {
       await expect(read.locator(".katex-error")).toHaveCount(0);
       expect(await read.locator(":scope > section").evaluateAll(els=>els.filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.id))).toEqual([]);
       await read.getByRole("link",{name:/Go to practice/}).click();
-      await expect(page.locator("#practice [data-question-id]").first()).toBeVisible();
+      if (id==="igcse-0580-money-simple-interest" || id==="igcse-0580-money-compound-interest") {
+        const practice=page.locator("#practice");
+        await expect(practice.getByText("Question 1 of 5",{exact:true})).toBeVisible();
+        await expect(practice.getByRole("heading",{name:id.endsWith("-simple-interest")
+          ? "Calculate simple interest earned" : "Find a balance with annual compounding"})).toBeVisible();
+      } else {
+        await expect(page.locator("#practice [data-question-id]").first()).toBeVisible();
+      }
     }
     expect(errors).toEqual([]);
     expect(requests).toHaveLength(4);
@@ -110,6 +117,18 @@ for(const chapter of new Set(Object.values(numberEditions).map(e=>e.chapter))) {
     const before=await task.getAttribute("data-question-id");
     await page.getByRole("button",{name:"Next question"}).click();
     await expect(task).not.toHaveAttribute("data-question-id",before!);
+    if(chapter==="0580-number-money") {
+      const topic=page.getByRole("combobox",{name:"Topic",exact:true});
+      const paper=page.getByRole("combobox",{name:"Paper",exact:true});
+      await topic.selectOption("simple-interest");
+      await expect(paper).toHaveCount(0);
+      await expect(task).toHaveCount(1);
+      await topic.selectOption("compound-interest");
+      await expect(page).toHaveURL(/topic=compound-interest/);
+      await expect(task).toHaveCount(1);
+      await topic.selectOption("exchange-rates");
+      await expect(paper).toHaveValue("1");
+    }
     await expect(page).toHaveURL(new RegExp("/practice\\?chapter="+slug));
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(376);
   });

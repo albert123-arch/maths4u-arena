@@ -15,10 +15,12 @@ export function practiceSelection(query: Query) {
   const entry=practiceChapter(query.chapter ?? "mensuration");
   if (!entry) return null;
   const topic = query.topic ?? entry.topic;
-  const paper = igcsePaperNumbers.find(n => String(n) === (query.paper ?? String(entry.paper)));
+  const sharedInterest = entry.slug==="number-money" && (topic==="simple-interest" || topic==="compound-interest");
+  const defaultPaper = sharedInterest ? 0 : entry.paper;
+  const paper = igcsePaperNumbers.find(n => String(n) === (query.paper ?? String(defaultPaper)));
   const mode = query.mode ?? "short";
   if ((query.course !== undefined && query.course !== "0580") ||
-      (entry.paper ? !paper : query.paper !== undefined) ||
+      (defaultPaper ? !paper : query.paper !== undefined) ||
       typeof topic !== "string" || !/^[a-z-]{1,40}$/.test(topic) ||
       (mode !== "short" && mode !== "written") ||
       (query.item !== undefined && (typeof query.item !== "string" || !query.item || query.item.length > 80)) ||

@@ -2,6 +2,10 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-money-totals-and-change":["5.9","The two lines cost 5.55 and 4.80 dollars. After the voucher the bill is 9.10 dollars, leaving 5.90 dollars."],
+  "igcse-0580-money-exchange-rates":["92","The conversion gives 95 crowns. Deducting 3 crowns leaves 92."],
+  "igcse-0580-money-simple-interest":["102","The annual addition is 34 dollars. Three additions give 102 dollars in interest."],
+  "igcse-0580-money-compound-interest":["1323","After one year the balance is 1260 dollars. The next gain is 63 dollars, giving 1323 dollars."],
   "igcse-0580-time-units":["385","Five minutes give 300 seconds. The remaining 48 and 37 seconds add 85 more."],
   "igcse-0580-time-clocks":["160","The hands show 2.40 p.m., or 14 40. This is 2 hours 40 minutes after noon."],
   "igcse-0580-time-elapsed":["153","There are 74 minutes before midnight and 79 after it. Their sum is 153 minutes."],

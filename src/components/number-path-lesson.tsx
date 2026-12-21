@@ -34,6 +34,17 @@ function region() {
   return {host,attach:(el:HTMLDivElement|null)=>{if(el) el.appendChild(host);}};
 }
 
+function InterestComparison() {
+  return <div data-investigation="0">
+    <StudyExplorer block={{kind:"percentagesLab",id:"interest-comparison",lab:"interest",title:"Compare yearly balances",
+      controls:[
+        {key:"p",label:"Principal ($)",min:500,max:3000,step:100,value:1000},
+        {key:"r",label:"Annual rate (%)",min:1,max:12,step:1,value:6},
+        {key:"n",label:"Complete years",min:1,max:8,step:1,value:4},
+      ]}}/>
+  </div>;
+}
+
 function Notebook() {
   const [note,write]=useState("");
   const [trials,save]=useState<string[]>([]);
@@ -101,6 +112,7 @@ export default function NumberPathLesson({id,path,study,examples,session}:{
         <StudyExplorer block={block as ExplorerBlock}/>
       </div>)}
       {id==="igcse-0580-operations-decimal-add-subtract" && <DecimalColumns/>}
+      {(id==="igcse-0580-money-simple-interest" || id==="igcse-0580-money-compound-interest") && <InterestComparison/>}
       <Notebook/>
     </div>,
     <div key="method" className={styles.stack}>

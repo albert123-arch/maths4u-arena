@@ -141,3 +141,11 @@ Syllabus C1.15 and E1.15, pages 16 and 36. SoW table.row 2.6. Connect seconds th
 4 public routes, 40 worked examples, 6 published experiments and 29 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 210 tasks (26 choice, 80 short, 104 written).
 
 Local checks passed with 19 native tests and 5 browser scenarios. Last checked item timetables · ig0580-new-ch15-v1-099. Next is Money · 1.1.0 · totals-and-change. Check the next syllabus and SoW rows before release.
+
+## 16 · Money · 0580-number-money 1.1.0
+
+Syllabus C1.16 and E1.16, pages 16 and 36. SoW table.row 2.11. C1.16 and E1.16 cover payments and conversion. The two additional interest lessons revisit C1.13 and E1.13 (SoW 3.3). They share the public simple and compound interest comparison. Paper selection applies to the first two routes only.
+
+4 public routes, 40 worked examples, 6 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 209 tasks (24 choice, 81 short, 104 written).
+
+Local checks passed with 20 native tests and 5 browser scenarios. Last checked item compound-interest · M4U-0580-MNY-compound-interest-W5-3. Next is Exponential growth and decay (Extended) · 1.1.0 · growth. Check the next syllabus and SoW rows before release.

@@ -7,6 +7,10 @@ export type Investigation = {
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-money-totals-and-change":{chapter:"0580-number-money",version:"1.1.0"},
+  "igcse-0580-money-exchange-rates":{chapter:"0580-number-money",version:"1.1.0"},
+  "igcse-0580-money-simple-interest":{chapter:"0580-number-money",version:"1.1.0"},
+  "igcse-0580-money-compound-interest":{chapter:"0580-number-money",version:"1.1.0"},
   "igcse-0580-time-units":{chapter:"0580-number-time",version:"1.1.0"},
   "igcse-0580-time-clocks":{chapter:"0580-number-time",version:"1.1.0"},
   "igcse-0580-time-elapsed":{chapter:"0580-number-time",version:"1.1.0"},

@@ -40,6 +40,11 @@ export function StandalonePractice({ data, shared, sessionReady, sessionError }:
     if (!selection) return;
     const query = filters(selection);
     query.set(field, value);
+    if (field==="topic") {
+      const papers=data?.topics.find(t=>t.key===value)?.papers;
+      if (!papers?.length) query.delete("paper");
+      else if (!selection.paper) query.set("paper",String(papers[0]));
+    }
     start(() => router.push("/practice?" + query, { scroll: false }));
   }
 
@@ -58,7 +63,7 @@ export function StandalonePractice({ data, shared, sessionReady, sessionError }:
     {data && selection && <fieldset className={styles.filters} data-shared={!selection.paper} disabled={pending} aria-label="Choose practice questions">
       <label><span>Topic</span>
         <Select value={selection.topic} onChange={e => change("topic", e.target.value)}>
-          {data.topics.map(t => <option key={t.key} value={t.key} disabled={!!selection.paper && !t.papers.includes(selection.paper)}>{t.title}</option>)}
+          {data.topics.map(t => <option key={t.key} value={t.key} disabled={!!selection.paper && t.papers.length>0 && !t.papers.includes(selection.paper)}>{t.title}</option>)}
         </Select>
       </label>
       {selection.paper && <label><span>Paper</span>

@@ -12,6 +12,7 @@ import { practiceSet } from "../src/lib/mensuration-practice";
 import { practiceChapters } from "../src/lib/practice-chapters";
 
 const solutions:Record<string,number[]>={
+  "number-money":[(1500-3*185-2*240+125)/100,152/1.6-3,850*4*3/100,1200*105**2/10000],
   "number-time":[3*60+48+2*60+37,2*60+8*5,(24*60-22*60-46)+60+19,12*60+18-(9*60+25+110+45)],
   "number-calculator":[(93-9)/(2+5),608/1000,56*3,120+45*60/100],
   "number-percentages":[240+240*15/100,36*1175/1000,8/32*100,6885/85,400*115*85/10000],
