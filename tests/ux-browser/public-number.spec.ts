@@ -18,6 +18,7 @@ import {geometryReviewDeck} from "../../src/lib/public-geometry-review-deck";
 import {collectingDeck} from "../../src/lib/public-collecting-deck";
 import {organisingDeck} from "../../src/lib/public-organising-deck";
 import {chartsDeck} from "../../src/lib/public-charts-deck";
+import {statisticsReviewDeck} from "../../src/lib/public-statistics-review-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -34,7 +35,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -250,6 +251,33 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(statisticsReviewDeck,[
+  ["statistics-data-and-tables",collectingDeck],["statistics-frequency-tables",collectingDeck],
+  ["statistics-stem-and-leaf",organisingDeck],["statistics-averages-and-range",organisingDeck],
+  ["statistics-grouped-data",organisingDeck],["statistics-bar-charts-and-pictograms",chartsDeck],
+  ["statistics-pie-charts",chartsDeck]
+],[
+  [4,[13,8,9,2],/21 replies out of 30.*13 to 22/],[7,[2,5,6,8],/Morning 7.*afternoon 14.*total 21/],
+  [13,[16,1],/2, 3, 6, 3, 2.*32/],[19,[5,0],/15.3125/],[24,[2],/22.5.*23/],
+  [26,[12,6,11,5],/18, 33, 15/],[31,[48,56,40],/height 2×/],[37,[4,6,1],/net change 6/],
+  [41,[5,2],/Score 2 · frequency 30 · total players 80/],[45,[36,24,30],/144, 96, 120/],
+  [49,[11,72,55,30],/55°.*exact/]
+]);
+test("4.R restore a missing frequency scale without changing bar heights",async({page})=>{
+  await page.goto(statisticsReviewDeck.path+"#show/full/41");
+  const lab=page.locator("[data-lab]");
+  const bars=lab.locator("svg rect");
+  await expect(bars).toHaveCount(5);
+  const heights=()=>bars.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("height")));
+  const before=await heights();
+  const slide=lab.getByRole("slider",{name:"Players per step"});
+  for(let i=0;i<4;i++)await slide.press("ArrowRight");
+  await button(lab,"Score 0").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText(/Score 0 · frequency 5 · total players 80/);
+  expect(await heights()).toEqual(before);
 });
 
 checkPublicRoute(chartsDeck,["statistics-bar-charts-and-pictograms","statistics-pie-charts"],[

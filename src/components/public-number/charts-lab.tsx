@@ -1,5 +1,5 @@
 import type {ActivityProps} from "@/lib/public-activities";
-import {displays,modes,piePoint,pollNames,readings,scaleBars,sectors,series,sumCounts,visits,weekDays,wedge,type ChartsModel} from "@/lib/public-charts-tools";
+import {displays,modes,piePoint,pollNames,readings,scoreCounts,scoreHeights,scaleBars,sectors,series,sumCounts,visits,weekDays,wedge,type ChartsModel} from "@/lib/public-charts-tools";
 import s from "./charts-lab.module.css";
 
 const jade="var(--jade)",copper="var(--copper)",ink="currentColor",colours=[jade,copper,ink],letters=["A","B","C"];
@@ -111,6 +111,12 @@ export default function ChartsLab({model,values,change}:ActivityProps<ChartsMode
   </div>;
   function display(){
     switch(model){
+      case "chartScores":return <>
+        <Bars names={scoreHeights.map((_,i)=>String(i))} data={scoreCounts(a).map(n=>[n])} focus={b+1} step={a} max={6*a} unit="Number of players"/>
+        <p>Score</p>
+        {choices(scoreHeights.map((_,i)=>"Score "+i),1,0)}
+        <p>The bar for score {b} is {scoreHeights[b]} grid {b===0?"step":"steps"} high.</p>
+      </>;
       case "chartIcons":return <>
         <Symbols qs={values.slice(1)} names={letters} k={a}/>
         <div className={s.controls}>{[-1,1].map(i=><button key={i} type="button" disabled={i<0?b===0:b===24} onClick={()=>change(1,b+i)}>{i<0?"Remove ¼ from A":"Add ¼ to A"}</button>)}</div>

@@ -1,13 +1,15 @@
 import type {Activity} from "./public-activities";
 import type {Limit} from "./public-number-tools";
 
-export type ChartsModel="chartIcons"|"chartPoll"|"chartBars"|"chartAxis"|"chartPie"|"chartTurn"|"chartShares"|"chartTime";
+export type ChartsModel="chartIcons"|"chartPoll"|"chartBars"|"chartAxis"|"chartPie"|"chartTurn"|"chartShares"|"chartTime"|"chartScores";
 export const showNumber=(x:number)=>Number(x.toFixed(2));
 export const sumCounts=(ns:number[])=>ns.reduce((s,n)=>s+n,0);
 export const sectors=(ns:number[])=>ns.map(n=>360*n/sumCounts(ns));
 export const pollNames=["Bus","Walk","Cycle"];
 export const modes=["Upright","Horizontal","Paired","Stacked"];
 export const displays=["Symbols","Bars","Sectors"];
+export const scoreHeights=[1,3,6,4,2];
+export const scoreCounts=(step:number)=>scoreHeights.map(h=>h*step);
 export const readings=[12,18,15,15,24,21];
 export const weekDays=["Mon","Tue","Wed","Thu","Fri","Sat"];
 export const visits=[[12,8],[8,16],[20,12]];
@@ -35,6 +37,10 @@ const quarters=(name:string):Limit=>[name+" quarters",0,24,1];
 function result(model:ChartsModel,v:number[]){
   const [a,b,c,d]=v;
   switch(model){
+    case "chartScores":{
+      const counts=scoreCounts(a);
+      return "Score "+b+" · frequency "+counts[b]+" · total players "+sumCounts(counts);
+    }
     case "chartIcons":{
       const ns=iconCounts(v);
       return "Counts "+ns.join(", ")+" · total "+sumCounts(ns);
@@ -67,6 +73,8 @@ function lab(model:ChartsModel,title:string,fields:Limit[],guide:Activity["guide
   return {title,fields,guide,result:v=>result(model,v)};
 }
 export const chartsLabs:Record<ChartsModel,Activity>={
+  chartScores:lab("chartScores","Rebuild the frequency scale",[["Players per step",1,8,1],["Score",0,4,1]],
+    ["What does the height count?","All five bars have fixed heights in grid steps. Adjust the number of players per step to fit the given total. Select a score and check its frequency.","How can the most frequent score be different from the highest score?"]),
   chartIcons:lab("chartIcons","Build a pictogram",[["Key",4,40,4],quarters("A"),quarters("B"),quarters("C")],
     ["How much is one strip worth?","Build rows using quarters of a square. Change the key and keep the shapes fixed. Read each row again.","Why does halving both dimensions of a square give a quarter of a symbol?"]),
   chartPoll:lab("chartPoll","One travel survey, three displays",[["Bus",1,24,1],["Walk",1,24,1],["Cycle",1,24,1],["Display",1,3,1]],

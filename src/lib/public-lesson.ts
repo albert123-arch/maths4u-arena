@@ -25,7 +25,8 @@ export const course=[
   {name:"Chapter review",section:"3.R",path:lessonPath+"/geometry-review",anchor:"show",id:"geometryReview",topic:"geometry-angle-facts"},
   {name:"Collecting and classifying data",section:"4.1",path:lessonPath+"/collecting-and-classifying-data",anchor:"show",id:"collecting",topic:"statistics-data-and-tables"},
   {name:"Organising data",section:"4.2",path:lessonPath+"/organising-data",anchor:"show",id:"organising",topic:"statistics-frequency-tables"},
-  {name:"Using charts to display data",section:"4.3",path:lessonPath+"/using-charts-to-display-data",anchor:"show",id:"charts",topic:"statistics-bar-charts-and-pictograms"}
+  {name:"Using charts to display data",section:"4.3",path:lessonPath+"/using-charts-to-display-data",anchor:"show",id:"charts",topic:"statistics-bar-charts-and-pictograms"},
+  {name:"Chapter review",section:"4.R",path:lessonPath+"/statistics-review",anchor:"show",id:"statisticsReview",topic:"statistics-data-and-tables"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data"};
