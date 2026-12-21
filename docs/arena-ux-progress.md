@@ -1546,3 +1546,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/combining-independent-and-mutually-exclusive-events` for C8.3/E8.3. The 60-minute route uses 21 of 38 original checks. Six examples and four interactive models cover overlapping regions, independent branches, two-way tables and longer trials. Three exit checks separate the rules for adding and multiplying probabilities.
 - Recomputed 31 numerical keys, checked all 96 choice combinations and 90 diagram states. Webpack, TypeScript, lint, 160 native and six Edge tests passed. Checked all 2,963 prompts for duplicates, both reader launches, A4, no-JS, touch and keyboard at 375/1280. Four Practice snapshots, 465 mappings and 22 local checksums matched. Local only.
+
+### 2026-12-22 · Public lesson 8.R · 0580 Introduction to probability review
+
+- Added `/lessons/0580/probability-review` for C8.1–8.3/E8.1–8.3. Seven worked examples and all 18 models support 31 mixed questions, 14 original exam-style problems and three exits. The 60-minute route selects 24. Chapter 8 now contains 184 checks across six lessons, including 119 timed choices.
+- Recalculated 40 numerical answers and checked 112 choice combinations and 84 SVG states. Across Chapter 8, 188 altered inputs failed as expected and 123 equivalent fractions passed. Webpack, TypeScript, lint, 161 native and five Edge tests passed. Verified 3,011 unique prompts, keyboard and touch controls, 375/1280, no-JS, A4 and all ten Practice snapshots. All 465 mappings and 22 local checksums matched. Local only.

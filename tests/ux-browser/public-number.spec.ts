@@ -40,6 +40,7 @@ import {theoryDeck} from "../../src/lib/public-theory-deck";
 import {complementDeck} from "../../src/lib/public-complement-deck";
 import {spacesDeck} from "../../src/lib/public-spaces-deck";
 import {eventsDeck} from "../../src/lib/public-events-deck";
+import {probabilityReviewDeck} from "../../src/lib/public-probability-review-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -56,7 +57,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -273,6 +274,15 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(probabilityReviewDeck,[
+  ["prob-single-events",chanceDeck],["prob-relative-frequency",chanceDeck],["prob-sample-spaces",spacesDeck],
+  ["prob-two-set-venn",eventsDeck],["prob-trees-with-replacement",eventsDeck]
+],[
+  [3,[14,2,2,0],/Selected 6 out of 14/],[8,[1,2,4,5],/pooled 5 out of 12/],
+  [16,[72,250,1],/Expected not A = 70/],[19,[4,4,1,5],/4 of 16 ordered pairs/],
+  [26,[3,4,5,8,3],/Exactly one · probability 2\/5/],[42,[1,3,3,3],/probability 37\/64/]
+]);
 
 checkPublicRoute(eventsDeck,["prob-two-set-venn","prob-trees-with-replacement"],[
   [1,[5,2,4,1,3],/Exactly one · probability 3\/4/],

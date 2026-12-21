@@ -47,7 +47,8 @@ export const course=[
   {name:"Theoretical probability",section:"8.2",path:lessonPath+"/theoretical-probability",anchor:"show",id:"theory",topic:"prob-single-events"},
   {name:"The probability that an event does not happen",section:"8.3",path:lessonPath+"/the-probability-that-an-event-does-not-happen",anchor:"show",id:"complement",topic:"prob-single-events"},
   {name:"Possibility diagrams",section:"8.4",path:lessonPath+"/possibility-diagrams",anchor:"show",id:"spaces",topic:"prob-sample-spaces"},
-  {name:"Combining independent and mutually exclusive events",section:"8.5",path:lessonPath+"/combining-independent-and-mutually-exclusive-events",anchor:"show",id:"events",topic:"prob-two-set-venn"}
+  {name:"Combining independent and mutually exclusive events",section:"8.5",path:lessonPath+"/combining-independent-and-mutually-exclusive-events",anchor:"show",id:"events",topic:"prob-two-set-venn"},
+  {name:"Chapter review",section:"8.R",path:lessonPath+"/probability-review",anchor:"show",id:"probabilityReview",topic:"prob-single-events"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability"};
