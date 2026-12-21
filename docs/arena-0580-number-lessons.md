@@ -109,3 +109,11 @@ Syllabus C1.11 and E1.11, pages 15 and 34. SoW table.row 6.7. Use common units, 
 4 public routes, 40 worked examples, 10 published experiments and 29 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 204 tasks (30 choice, 55 short, 119 written).
 
 Local checks passed with 15 native tests and 5 browser scenarios. Last checked item best-value · ig0580-new-ch11-v1-100. Next is Rates · 1.1.0 · pay-exchange. Check the next syllabus and SoW rows before release.
+
+## 12 · Rates · 0580-number-rates 1.1.0
+
+Syllabus C1.12 and E1.12, pages 15 and 35. SoW table.row 6.8. Include pay, exchange, fuel, flow, population density, density and pressure. Supply the pressure formula and retain speed, distance and time as recall. Include stationary time in a whole-journey average.
+
+5 public routes, 50 worked examples, 11 published experiments and 35 existing ungraded prompts in the lesson sequence. Added 5 independent applications with progressive hints and separate analogies. Practice retained 236 tasks (24 choice, 81 short, 131 written).
+
+Local checks passed with 16 native tests and 6 browser scenarios. Last checked item average-journeys · ig0580-new-ch12-v1-092. Next is Percentages · 1.1.0 · amounts. Check the next syllabus and SoW rows before release.

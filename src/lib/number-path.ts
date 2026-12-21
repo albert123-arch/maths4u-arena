@@ -7,6 +7,11 @@ export type Investigation = {
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-rates-pay-exchange":{chapter:"0580-number-rates",version:"1.1.0"},
+  "igcse-0580-rates-flow-fuel":{chapter:"0580-number-rates",version:"1.1.0"},
+  "igcse-0580-rates-compound-measures":{chapter:"0580-number-rates",version:"1.1.0"},
+  "igcse-0580-rates-speed-units":{chapter:"0580-number-rates",version:"1.1.0"},
+  "igcse-0580-rates-average-journeys":{chapter:"0580-number-rates",version:"1.1.0"},
   "igcse-0580-ratio-simplifying":{chapter:"0580-number-ratio-proportion",version:"1.1.0"},
   "igcse-0580-ratio-sharing":{chapter:"0580-number-ratio-proportion",version:"1.1.0"},
   "igcse-0580-ratio-scale":{chapter:"0580-number-ratio-proportion",version:"1.1.0"},

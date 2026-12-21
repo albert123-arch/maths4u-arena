@@ -2,6 +2,36 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-rates-pay-exchange":{
+    objective:"Turn a time interval into a payment",tier:"Core & Extended",
+    prediction:"Does doubling the number of minutes always double the payment? Investigate a fixed hourly rate without a starting fee.",
+    prompt:"A technician earns 18.40 dollars per hour. A repair takes 2 hours 15 minutes. What is the payment in dollars at that rate?",
+    hints:["What fraction of an hour is 15 minutes?","Write the total duration in hours before applying the hourly rate.","At 12 dollars per hour, 1 hour 30 minutes earns 12 times 1.5, or 18 dollars."],
+  },
+  "igcse-0580-rates-flow-fuel":{
+    objective:"Compare two rates with different units",tier:"Core & Extended",
+    prediction:"Does a higher number of litres per 100 kilometres mean a vehicle goes further on the same tank? Use the same distance to compare.",
+    prompt:"A pump delivers 2.4 litres per minute. A vehicle needs 6 litres per 100 km. How many minutes of pumping supply enough fuel for 360 km?",
+    hints:["Find the fuel required for the whole journey first.","Multiply the number of 100 km sections by the fuel used per section. Then divide by the flow rate.","A journey needing 15 litres takes 5 minutes to supply at 3 litres per minute."],
+  },
+  "igcse-0580-rates-compound-measures":{
+    objective:"Identify the quantity in the denominator",tier:"Core & Extended",
+    prediction:"What happens to pressure if contact area doubles at a fixed force? Compare with doubling force instead.",
+    prompt:"A box pushes down with a force of 540 N over an area of 0.12 square metres. Find the pressure in pascals using the formula below.", tex:"P=\\frac{F}{A}",
+    hints:["Is the force spread over more or less than a square metre?","Divide the force in newtons by the area in square metres.","A force of 90 N spread over 0.3 square metres produces 300 pascals."],
+  },
+  "igcse-0580-rates-speed-units":{
+    objective:"Keep the speed and time units consistent",tier:"Core & Extended",
+    prediction:"Does a change from metres per second to kilometres per hour increase the displayed number? Explain the scale factor.",
+    prompt:"A shuttle moves 660 m in 48 seconds at a constant speed. Find the speed in kilometres per hour.",
+    hints:["Which distance and time units give a speed in metres per second?","Convert the distance per second to a distance per hour and then convert metres to kilometres.","At 5 metres per second the distance in one hour is 18 000 m, or 18 km."],
+  },
+  "igcse-0580-rates-average-journeys":{
+    objective:"Find a journey average that includes stops",tier:"Core & Extended",
+    prediction:"If a vehicle stops on the way, how will the average speed change? Compare two identical moving stages with different waiting times.",
+    prompt:"A rider covers 16 km in 40 minutes, rests for 15 minutes, then covers 9 km in 20 minutes. Find the average speed for the entire trip in kilometres per hour.",
+    hints:["Which parts of the trip use time without adding distance?","Add all elapsed minutes and convert to hours. Divide the total distance by this time.","A 12 km ride with 50 minutes of movement and 10 minutes of rest averages 12 km per hour."],
+  },
   "igcse-0580-ratio-simplifying":{
     objective:"Compare amounts in the same unit",tier:"Core & Extended",
     prediction:"What changes in a strip model when all three parts are doubled? Does the simplest ratio change?",

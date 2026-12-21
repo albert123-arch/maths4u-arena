@@ -2,6 +2,11 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-rates-pay-exchange":["41.4","Two hours earn 36.80 dollars and a quarter of an hour adds 4.60 dollars. The total is 41.40 dollars."],
+  "igcse-0580-rates-flow-fuel":["9","The trip needs 21.6 litres. At 2.4 litres per minute it takes 9 minutes to supply that volume."],
+  "igcse-0580-rates-compound-measures":["4500","Dividing 540 by 0.12 gives 4500 newtons per square metre, or 4500 pascals."],
+  "igcse-0580-rates-speed-units":["49.5","The speed is 13.75 metres per second. Multiplying by 3.6 gives 49.5 kilometres per hour."],
+  "igcse-0580-rates-average-journeys":["20","The total distance is 25 km. The full 75 minutes is 1.25 hours, giving 20 kilometres per hour."],
   "igcse-0580-ratio-simplifying":["8","Dividing 450, 1200 and 150 by 150 gives 3 to 8 to 1."],
   "igcse-0580-ratio-sharing":["98","The difference of four parts is 28. Fourteen parts at 7 tickets each give 98 tickets."],
   "igcse-0580-ratio-scale":["1.9","The trail is 190 000 cm long. Dividing by 100 000 gives 1.9 km."],
