@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import katex from "katex";
 import {readingLinks,sectionIndex,type Deck} from "../src/lib/public-lesson";
+import {primeList} from "../src/lib/public-prime-tools";
 import {assess,limits} from "../src/lib/public-number-tools";
 import {activities,isActivity} from "../src/lib/public-activities";
 
@@ -24,9 +25,9 @@ export function checkLesson(deck:Deck,expected:(string|number|number[])[],starts
     assert.equal(q.title.startsWith("Exit"),q.n>=starts.at(-1)!,label);
     const {reader,revision}=readingLinks(deck,group);
     assert.equal(reader,"/courses/maths4u-0580/topics/igcse-0580-"+group.reading,label);
-    assert.equal(revision,reader+"?view=revision");
+    assert.equal(revision,reader+(group.reading?.startsWith("number-")?"?view=number-summary":"?view=revision"));
     assert.equal(q.answer,String(expected[i]),label);
-    const values=q.answer.split(q.choices?"|":",");
+    const values=q.format==="product"?[primeList(Number(q.answer)).join("*")]:q.answer.split(q.choices?"|":",");
     if(q.choices)assert.ok(values.every(v=>q.choices!.includes(v)),label);
     assert.ok(assess(q,values).correct,label);
     assert.ok(!assess(q,[]).correct,label);

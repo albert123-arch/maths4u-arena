@@ -8,7 +8,8 @@ export const course=[
   {name:"Powers and roots",section:"1.4",path:lessonPath+"/powers-and-roots",anchor:"show",id:"roots",topic:"powers-squares"},
   {name:"Working with directed numbers",section:"1.5",path:lessonPath+"/working-with-directed-numbers",anchor:"show",id:"directed",topic:"operations-signed"},
   {name:"Order of operations",section:"1.6",path:lessonPath+"/order-of-operations",anchor:"show",id:"order",topic:"operations-operation-order"},
-  {name:"Rounding numbers",section:"1.7",path:lessonPath+"/rounding-numbers",anchor:"show",id:"rounding",topic:"estimation-rounding-places"}
+  {name:"Rounding numbers",section:"1.7",path:lessonPath+"/rounding-numbers",anchor:"show",id:"rounding",topic:"estimation-rounding-places"},
+  {name:"Chapter review",section:"1.R",path:lessonPath+"/number-review",anchor:"show",id:"review",topic:"classify"}
 ] as const;
 
 export type NumberModel="tally"|"labels"|"pairs"|"fraction"|"root"|"line"|"digits";
@@ -27,7 +28,8 @@ export const pathLessons={
   "operations-operation-order":"order",
   "estimation-rounding-places":"rounding","estimation-significant-figures":"rounding","estimation-estimate-calculations":"rounding","estimation-appropriate-accuracy":"rounding"
 } as const satisfies Record<string,typeof course[number]["id"]>;
-export type Section={reading?:typeof powerReaders[number]|keyof typeof pathLessons;title:string;min:number;start:number;picks:number[];aim:string};
+type NumberReviewReader="number-classify"|"number-factors"|"number-prime-products"|"powers-mixed";
+export type Section={reading?:typeof powerReaders[number]|keyof typeof pathLessons|NumberReviewReader;title:string;min:number;start:number;picks:number[];aim:string};
 export type Deck=typeof course[number] & {
   reader:string; groups:Section[]; fullLesson:readonly Card[]; hour:number[]; allNumbers:number[];
   intro:Card; hook:string; objective:string; success:string; codes:string; homework:string;
@@ -36,8 +38,9 @@ export type Deck=typeof course[number] & {
 const topicBase="/courses/maths4u-0580/topics/igcse-0580-";
 export function readingLinks(deck:Deck,group:Section){
   const topic=group.reading;
-  const reader=topic?topicBase+(Object.hasOwn(pathLessons,topic)?topic:"powers-"+topic):deck.reader;
-  return {reader,revision:reader+(group.reading?"?view=revision":"?view=number-summary")};
+  const reader=topic?topicBase+(powerReaders.some(key=>key===topic)?"powers-"+topic:topic):deck.reader;
+  const summary=reader.startsWith(topicBase+"number-");
+  return {reader,revision:reader+(summary?"?view=number-summary":"?view=revision")};
 }
 export function assemble(lesson:typeof course[number],groups:Section[],cards:readonly Card[],
   intro:Pick<Card,"model"|"seed">,words:Pick<Deck,"hook"|"objective"|"success"|"codes"|"homework"|"examples"|"notes">):Deck{

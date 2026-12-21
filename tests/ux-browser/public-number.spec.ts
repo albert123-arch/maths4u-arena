@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import {orderDeck} from "../../src/lib/public-order-deck";
 import {roundingDeck} from "../../src/lib/public-rounding-deck";
+import {reviewDeck} from "../../src/lib/public-review-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {powerReaders} from "../../src/lib/public-lesson";
@@ -17,7 +18,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -235,6 +236,33 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   await ctx.close();
 });
 
+checkPublicRoute(reviewDeck,[
+  ["number-classify",typesDeck],["number-factors",factorsDeck],["number-prime-products",primesDeck],
+  ["powers-mixed",rootsDeck],["operations-signed",directedDeck],["operations-operation-order",orderDeck],
+  ["estimation-appropriate-accuracy",roundingDeck]
+],[
+  [28,[-2,13,-10],/\+1.*\+3.*23/],[35,[17,13,9,3],/A 5/],[43,[4995,6,3],/0.00500/]
+]);
+
+test("1.R rotate a cube and revisit prime products without exposing a private route",async({page})=>{
+  await page.goto(reviewDeck.path+"#show/60/21");
+  const lab=page.locator("[data-lab]");
+  const rotation=lab.getByRole("slider",{name:"Rotate"});
+  await rotation.press("ArrowRight");
+  await expect(rotation).toHaveValue("31");
+  await lab.getByRole("slider",{name:"Layers"}).press("ArrowLeft");
+  await expect(lab.getByRole("slider",{name:"Layers"})).toHaveValue("5");
+  await page.goto(reviewDeck.path+"#show/60/14");
+  const left=page.locator("article");
+  await left.getByRole("textbox").fill("18*14");
+  await button(left,"Check").click();
+  await expect(left).toContainText("composite");
+  await left.getByRole("textbox").fill("2^2*3^2*7");
+  await button(left,"Check").click();
+  await expect(left.locator("[data-correct=true]")).toHaveCount(1);
+  await expect(page.locator('a[href*="presentations"]')).toHaveCount(0);
+});
+
 checkPublicRoute(roundingDeck,["estimation-rounding-places","estimation-significant-figures","estimation-estimate-calculations","estimation-appropriate-accuracy"],[
   [1,[8750,2],/8800.*halfway/],[9,[1005,3,2],/1.005.*1.01/],[19,[4050,5],/First digit 4.*0.01/],
   [27,[9996,3,3],/9.996.*10.0/],[42,[349,3,1],/Direct 0.3.*0.35.*0.4/],
@@ -288,15 +316,16 @@ test("1.6 select a branch, step through a reduction and change the four-fours si
   await expect(lab).toContainText("Value 1");
 });
 
-function checkPublicRoute(deck:typeof directedDeck,links:string[],cases:[number,number[],RegExp][]){
+function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof deck])[],cases:[number,number[],RegExp][]){
   const {path,groups,section,hour,fullLesson}=deck;
   test(section+" reader links, unchanged practice identities and A4",async({page})=>{
-    for(const key of links){
+    for(const link of links){
+      const [key,source]=typeof link==="string"?[link,deck] as const:link;
       const id="igcse-0580-"+key,reader="/courses/maths4u-0580/topics/"+id;
       await page.goto(reader+"#notes");
-      await expect(page.getByRole("link",{name:deck.name+" · Start 60 min lesson →"})).toHaveAttribute("href",path+"#show/60");
+      await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
       await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",id+"-P1-0");
-      await page.goto(reader+"?view=revision");
+      await page.goto(reader+(key.startsWith("number-")?"?view=number-summary":"?view=revision"));
       await expect(page.locator("article").first()).toBeVisible();
       const pdf=(await page.pdf({format:"A4",preferCSSPageSize:true})).toString("latin1");
       expect([...pdf.matchAll(/\/Type\s*\/Page\b/g)]).toHaveLength(1);
@@ -306,6 +335,8 @@ function checkPublicRoute(deck:typeof directedDeck,links:string[],cases:[number,
     await page.goto(lessonPath);
     await page.getByLabel("Colour theme").selectOption("Linen");
     await page.getByRole("link",{name:section+" "+deck.name}).click();
+    await expect(page).toHaveURL(new RegExp(path+"$"));
+    await expect(page.getByRole("link",{name:section+" "+deck.name})).toHaveAttribute("aria-current","page");
     await expect(page.getByLabel("Colour theme")).toHaveValue("Linen");
     for(const [i,g] of groups.entries()){
       await page.getByRole("combobox",{name:"Section",exact:true}).selectOption(String(i));
