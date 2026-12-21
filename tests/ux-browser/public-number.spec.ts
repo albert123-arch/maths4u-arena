@@ -12,6 +12,7 @@ import {anglesDeck} from "../../src/lib/public-angles-deck";
 import {trianglesDeck} from "../../src/lib/public-triangles-deck";
 import {quadsDeck} from "../../src/lib/public-quads-deck";
 import {polygonsDeck} from "../../src/lib/public-polygons-deck";
+import {circlesDeck} from "../../src/lib/public-circles-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -28,7 +29,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -244,6 +245,43 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(circlesDeck,["geometry-solids-circle-terms","geometry-circle-core-theorems"],[
+  [1,[3,123],/Diameter · also a chord/],[5,[4,108],/Minor sector AOB/],
+  [9,[237,4],/Major segment · turn 237°/],[13,[10,35],/Tangent · 1 point of contact/],
+  [17,[47,1],/OTP 90° · TOP 47° · OPT 43°/],[21,[73,1],/ACB 90° · CAB 36.5° · ABC 53.5°/],
+  [26,[21,1],/OTP 90° · OPT 21° · TOP 69°/]
+]);
+
+test("3.5 draw a segment, drag B to the major arc and mark the contact angle",async({page})=>{
+  const path=circlesDeck.path+"#show/full/",lab=page.locator("[data-lab]");
+  await page.goto(path+5);
+  await button(lab,"Trace arc AB").press("Enter");
+  await button(lab,"Close via AB").press("Space");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Minor segment bounded by AB");
+  await button(lab,"Clear drawing").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/Only the marked points/);
+  await page.goto(path+12);
+  await button(lab,"Half-turn").click();
+  await expect(lab.getByRole("slider",{name:"Anticlockwise turn"})).toHaveValue("180");
+  const svg=lab.getByRole("img");
+  await svg.scrollIntoViewIfNeeded();
+  const [x,y]=await svg.evaluate((el:SVGSVGElement)=>{
+    const p=new DOMPoint(260,272).matrixTransform(el.getScreenCTM()!);
+    return [p.x,p.y];
+  });
+  await page.mouse.move(x-50,y-20);await page.mouse.down();await page.mouse.move(x,y,{steps:4});await page.mouse.up();
+  const value=Number(await lab.getByRole("slider",{name:"Anticlockwise turn"}).inputValue());
+  expect(Math.abs(value-270)).toBeLessThanOrEqual(1);
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Major sector");
+  await page.goto(path+26);
+  await button(lab,"Mark fixed angle").click();
+  await expect(lab).toContainText("Angle OPT = 41°");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("TOP 49°");
 });
 
 checkPublicRoute(polygonsDeck,["geometry-plane-figures","geometry-polygon-angles","geometry-angle-facts"],[
