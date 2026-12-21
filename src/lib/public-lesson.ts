@@ -40,7 +40,8 @@ export const course=[
   {name:"Rearrangement of a formula",section:"6.4",path:lessonPath+"/rearrangement-of-a-formula",anchor:"show",id:"rearrangement",topic:"equations-formulae"},
   {name:"Chapter review",section:"6.R",path:lessonPath+"/equations-review",anchor:"show",id:"equationsReview",topic:"equations-linear"},
   {name:"Perimeter and area in two dimensions",section:"7.1",path:lessonPath+"/perimeter-and-area-in-two-dimensions",anchor:"show",id:"perimeter",topic:"mensuration-metric"},
-  {name:"Three-dimensional objects",section:"7.2",path:lessonPath+"/three-dimensional-objects",anchor:"show",id:"nets",topic:"geometry-solids-circle-terms"}
+  {name:"Three-dimensional objects",section:"7.2",path:lessonPath+"/three-dimensional-objects",anchor:"show",id:"nets",topic:"geometry-solids-circle-terms"},
+  {name:"Surface areas and volumes of solids",section:"7.3",path:lessonPath+"/surface-areas-and-volumes-of-solids",anchor:"show",id:"solids",topic:"mensuration-prisms"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume"};
@@ -83,7 +84,8 @@ export const pathLessons={
   "equations-model":"equations","equations-linear":"equations","equations-fractional":"equations",
   "manipulation-common-factors":"factorising","manipulation-grouping-identities":"factorising","manipulation-quadratic-cubic-factors":"factorising",
   "equations-formulae":"rearrangement","equations-advanced-formulae":"rearrangement",
-  "mensuration-metric":"perimeter","mensuration-units":"perimeter","mensuration-flat":"perimeter","mensuration-edges":"perimeter","mensuration-notch":"perimeter","mensuration-circles":"perimeter","mensuration-sectors":"perimeter"
+  "mensuration-metric":"perimeter","mensuration-units":"perimeter","mensuration-flat":"perimeter","mensuration-edges":"perimeter","mensuration-notch":"perimeter","mensuration-circles":"perimeter","mensuration-sectors":"perimeter",
+  "mensuration-prisms":"solids","mensuration-prism-surface":"solids","mensuration-cones":"solids","mensuration-spheres":"solids","mensuration-solids":"solids","mensuration-frustum":"solids"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");

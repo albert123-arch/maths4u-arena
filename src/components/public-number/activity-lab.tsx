@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isSolidsModel} from "@/lib/public-solids-tools";
 import {isNetsModel} from "@/lib/public-nets-tools";
 import {isPerimeterModel} from "@/lib/public-perimeter-tools";
 import {isRearrangementModel} from "@/lib/public-rearrangement-tools";
@@ -56,6 +57,7 @@ const FactorisingLab=dynamic(()=>import("./factorising-lab"));
 const RearrangementLab=dynamic(()=>import("./rearrangement-lab"));
 const PerimeterLab=dynamic(()=>import("./perimeter-lab"));
 const NetsLab=dynamic(()=>import("./nets-lab"));
+const SolidsLab=dynamic(()=>import("./solids-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -86,6 +88,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isRearrangementModel(model))return <RearrangementLab model={model} values={values} change={change}/>;
   if(isPerimeterModel(model))return <PerimeterLab model={model} values={values} change={change}/>;
   if(isNetsModel(model))return <NetsLab model={model} values={values} change={change}/>;
+  if(isSolidsModel(model))return <SolidsLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }

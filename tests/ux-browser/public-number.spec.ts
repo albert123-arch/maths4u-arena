@@ -33,6 +33,7 @@ import {rearrangementDeck} from "../../src/lib/public-rearrangement-deck";
 import {equationsReviewDeck} from "../../src/lib/public-equations-review-deck";
 import {perimeterDeck} from "../../src/lib/public-perimeter-deck";
 import {netsDeck} from "../../src/lib/public-nets-deck";
+import {solidsDeck} from "../../src/lib/public-solids-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -49,7 +50,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -265,6 +266,29 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(solidsDeck,["mensuration-prisms","mensuration-prism-surface","mensuration-cones","mensuration-spheres","mensuration-solids","mensuration-frustum"],[
+  [1,[18,10,5,1,160],/900 cubic units.*460 square units.*Five faces/],
+  [9,[3,4,12,21],/72 cubic units.*156 square units/],[14,[2.5,4.5,1.2,10,20],/4.2 square units.*42 cubic units/],
+  [17,[4,11,1,23],/176π cubic units.*104π square units/],[26,[10,12,41],/400 cubic units.*360 square units.*13/],
+  [28,[6,8,35],/Slant ≈ 10.*96π/],[32,[3,1,88],/18π cubic units.*27π square units/],
+  [37,[3,14,2,11],/162π cubic units.*120π square units/],[43,[3,3,4,30],/263.894 cubic units.*282.743 square units.*height ≈ 4/]
+]);
+test("7.3 unwrap a cylinder and retain the earlier cones lesson",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(solidsDeck.path+"#show/full/17");
+  await lab.getByText("Explore the net").click();
+  const net=lab.locator("details svg");
+  await expect(net.locator("rect")).toHaveCount(1);
+  await expect(net.locator("circle")).toHaveCount(0);
+  await button(lab,"Open tin").click();
+  await expect(net.locator("circle")).toHaveCount(1);
+  await button(lab,"Closed tin").press("Enter");
+  await expect(net.locator("circle")).toHaveCount(2);
+  await page.goto("/courses/maths4u-0580/topics/igcse-0580-mensuration-cones#cone-lesson");
+  await expect(page.locator("#cone-lesson")).toBeVisible();
+  await expect(page.getByRole("link",{name:solidsDeck.name+" · Start 60 min lesson →"})).toBeAttached();
 });
 
 checkPublicRoute(netsDeck,["geometry-solids-circle-terms","geometry-geometrical-constructions","geometry-nets-of-solids"],[

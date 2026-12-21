@@ -25,6 +25,7 @@ import {factorisingLabs} from "./public-factorising-tools";
 import {rearrangementLabs} from "./public-rearrangement-tools";
 import {perimeterLabs} from "./public-perimeter-tools";
 import {netsLabs} from "./public-nets-tools";
+import {solidsLabs} from "./public-solids-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -38,6 +39,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...solidsLabs,
   ...netsLabs,
   ...perimeterLabs,
   ...rearrangementLabs,
