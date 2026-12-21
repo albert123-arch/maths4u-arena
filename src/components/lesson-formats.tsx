@@ -53,12 +53,13 @@ type FormatProps = {
   title: string;
   outcome: string;
   reference: string;
+  summaryHref?: string;
   steps: readonly Step[];
   renderStep: (index: number) => ReactNode;
   video?: { step: number; label: string; start: () => void };
 };
 
-export function LessonFormats({ path, prefix, subject, title, outcome, reference, steps, renderStep, video }: FormatProps) {
+export function LessonFormats({ path, prefix, subject, title, outcome, reference, steps, renderStep, video, summaryHref }: FormatProps) {
   const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const [show, present] = useState(false);
   const [step, setStep] = useState(0);
@@ -193,7 +194,7 @@ export function LessonFormats({ path, prefix, subject, title, outcome, reference
       <h2>{title}</h2>
       <p>{outcome}</p>
       {video && <Button variant="text" onClick={()=>{video.start(); go(video.step,false);}}>{video.label}</Button>}
-      <div className={styles.row}>{contents}<a href={path+"?view="+prefix+"-summary"} target="_blank" rel="noreferrer">A4 summary ↗</a></div>
+      <div className={styles.row}>{contents}<a href={summaryHref ?? path+"?view="+prefix+"-summary"} target="_blank" rel="noreferrer">A4 summary ↗</a></div>
       <small>Work stays on this page as you switch formats. These checks do not count towards a grade.</small>
     </header>
     {!show && steps.map((_,i)=>card(i))}

@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { contentPackage,packageTopic } from "../src/lib/content-package-content";
+import { studyLayout,studyRevision } from "../src/lib/authored-study";
+import { lessonMaterials,numberEditions,numberEdition } from "../src/lib/number-path";
+import { investigations } from "../src/lib/number-investigations";
+import { checkInvestigation,cases } from "../src/lib/number-path-check";
+import { igcsePaperFilter,igcsePaperNumbers,restrictedPaperPractice } from "../src/lib/square-model";
+import { squarePublicLesson } from "../src/lib/square-content";
+import { practiceSet } from "../src/lib/mensuration-practice";
+import { practiceChapters } from "../src/lib/practice-chapters";
+
+const solutions:Record<string,number[]>={
+  "number-sets":[[9,12,15,18].length,[1,5,7].length,23+22-(43-6),13+11+9-3*4],
+};
+
+for(const entry of practiceChapters.filter(c=>Object.hasOwn(solutions,c.slug))) {
+  test(entry.slug+" · published materials, independent calculations and question partition",()=>{
+    const chapter="0580-"+entry.slug;
+    const pack=contentPackage(chapter,"1.1.0");
+    const known=new Map(pack.questions.map(q=>[q.id,q.id]));
+    assert.equal(pack.lessons.length,solutions[entry.slug].length);
+    const seen=new Set<string>();
+    for (const [i,lesson] of pack.lessons.entries()) {
+      const {id}=lesson, topic=packageTopic(id,pack.version)!;
+      assert.equal(numberEdition(id,topic.version)?.chapter,chapter);
+      const investigation=investigations[id];
+      assert.equal(new Set(investigation.hints).size,3);
+      assert.doesNotMatch(JSON.stringify(investigation),/textbook|^teacher|paperTest|assignment|[а-я]/i);
+      const answer=solutions[entry.slug][i];
+      const check=(value:string)=>checkInvestigation(id,chapter,topic.version,value);
+      assert.equal(check(String(answer))?.correct,true,id);
+      assert.equal(check(String(answer+1))?.correct,false);
+      assert.equal(checkInvestigation(id,chapter,"0.0.1","1"),undefined);
+      assert.equal(checkInvestigation(id,"0580-mensuration",topic.version,"1"),undefined);
+      assert.ok(studyRevision(id,pack.version));
+      const layout=studyLayout(id,pack.version)!;
+      const material=lessonMaterials(layout.study);
+      assert.ok(material.keys.length && material.examples.length && material.checks.length>=3,id);
+      for(const {block} of material.examples) assert.ok(layout.examples[block.index].steps?.length);
+      for(const {block} of material.checks) assert.doesNotMatch(JSON.stringify(block),/"expected":/);
+      const papers=igcsePaperFilter(topic)?restrictedPaperPractice(topic)?.papers ?? igcsePaperNumbers:[undefined];
+      for(const paper of papers) {
+        const before=squarePublicLesson(topic,known,{paper});
+        const subset=lessonMaterials(before.study!);
+        assert.ok(subset.keys.length && subset.examples.length && subset.checks.length>=3,id+" paper "+paper);
+        for(const written of [false,true]) {
+          const set=practiceSet(topic,known,paper as typeof igcsePaperNumbers[number]|undefined,written);
+          const listed=before.questions.filter(q=>q.manual===written).map(q=>q.uid);
+          assert.deepEqual(set?.questions.map(q=>q.uid)??[],listed,id+" · "+paper);
+          for(const uid of listed) seen.add(uid);
+          if(set) assert.equal(practiceSet(topic,new Map(),paper as typeof igcsePaperNumbers[number]|undefined,written,set.initial.uid),null);
+        }
+      }
+    }
+    assert.equal(seen.size,known.size);
+  });
+}
+
+test("only registered public lessons have transfer checks",()=>{
+  for(const index of [cases,investigations]) assert.deepEqual(Object.keys(index).sort(),Object.keys(numberEditions).sort());
+  for(const id of ["__proto__","constructor","private"]) assert.equal(numberEdition(id,"1.1.0"),undefined);
+});

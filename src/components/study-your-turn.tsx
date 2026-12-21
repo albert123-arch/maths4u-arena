@@ -21,7 +21,7 @@ const CupExplorer = dynamic(() => import("./stage-seven-fractions").then(module 
 const PuzzleWorkspace = dynamic(() => import("./stage-seven-puzzle").then(module => module.PuzzleWorkspace));
 const ApplicationFigure = dynamic(() => import("./stage-seven-application"));
 
-export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = false }: { check: StudyCheck; lessonId: string; onCheckpoint?: RecordCheckpoint; session: StudySessionState; supplementary?: boolean }) {
+export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary = false, teachingCopy=false }: { teachingCopy?:boolean; check: StudyCheck; lessonId: string; onCheckpoint?: RecordCheckpoint; session: StudySessionState; supplementary?: boolean }) {
   const id = useId(), lens = useView();
   const account = useContext(ActorContext);
   const [solution, setSolution] = useState<string | null>(null);
@@ -140,7 +140,7 @@ export function YourTurn({ check, lessonId, onCheckpoint, session, supplementary
     {next && <p><a href={next.href}>{next.title} →</a></p>}
     {failed && <p className={styles.checkResult} data-status="retry">The answer could not be checked. Try again.</p>}
   </div>;
-  return <form id={checkpointAnchor(check.id)} className={styles.yourTurn} aria-label={(check.title ?? fields[0].label) + " quick check"} data-study-check={check.id}
+  return <form id={teachingCopy?undefined:checkpointAnchor(check.id)} className={styles.yourTurn} aria-label={(check.title ?? fields[0].label) + " quick check"} data-study-check={teachingCopy?undefined:check.id}
     onSubmit={async event => {
       event.preventDefault();
       if (busy || preview || session === "loading" || !complete) return;

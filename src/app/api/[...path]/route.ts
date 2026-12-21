@@ -47,6 +47,7 @@ import { readStudyCheckpoints, recordStudyCheckpoint, studyCheckpointLesson, stu
 import { coneLessonId } from "@/lib/cone-lesson";
 import { checkConeStep } from "@/lib/cone-lesson-check";
 import { publicPilot } from "@/lib/lesson-pilots";
+import { checkInvestigation } from "@/lib/number-path-check";
 import { checkPilotStep } from "@/lib/lesson-pilot-check";
 import { checkMeasurement } from "@/lib/measurement-check";
 import { inRequestView, requestView, rolePreview } from "@/lib/request-view";
@@ -233,6 +234,12 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       const lesson = await publicLearningTopic(lessonId);
       ensure(lesson?.packageKey || hasOriginalRevisionStudy(lessonId), 404, "NOT_FOUND");
       await assertLessonVisible(null, lessonId);
+      if (id==="path-pilot-apply") {
+        ensure(lesson?.packageKey && answer && !event, 400, "INVALID_INPUT");
+        const result=checkInvestigation(lessonId,lesson.packageKey,lesson.version,answer);
+        ensure(result,404,"NOT_FOUND");
+        return json(result);
+      }
       if (id.startsWith("measure-pilot-")) {
         ensure(lesson?.packageKey === "0580-mensuration" && answer && !event, 400, "INVALID_INPUT");
         const result = checkMeasurement(lessonId,id.slice("measure-pilot-".length),answer);

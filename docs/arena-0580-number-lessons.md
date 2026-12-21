@@ -23,3 +23,17 @@ The sample uses the prefix `ig0580-new-types-v1-`. [Existing edition](arena-stag
 Before and after, the ten practice entries, 248 task and version mappings, question summaries, 15 worked solutions for guest, synthetic student and simulated View as student, and 22 local table checksums matched. The local database was read-only. No signed-in live users, physical classroom panel or pupil trials. No publication or changes to the private library.
 
 **Handoff.** Last verified item in this chapter is powers-and-reciprocals, 096 in the practice sample and the zero-reciprocal exit. Next is Sets and Venn diagrams, 0580-number-sets 1.1.0, notation. Check C1.2/E1.2 and the distinction between shared and Extended notation before adding that chapter.
+
+## Method for chapters 2–18
+
+Reuse the current published study blocks, examples, interactive tools and illustrated revision sheet on each approved route. Only the public edition can supply the new sequence. The 60 minutes include recall, prediction, investigation with two observations, a worked method, guided practice, an independent application and a final check. Choose examples and questions to fit the hour. The full bank remains available. An application has its own original prompt, two hints and a different worked analogy. The existing vocabulary, prediction, observation, worked example and common mistake belong to the current lesson and step. No tutor calls or checkpoint events. The model and unfinished work stay mounted when the format changes.
+
+[Native checks](../tests/number-path.test.ts) cover edition, fresh calculations and visible task partitions. [Browser tests](../tests/ux-browser/number-path.spec.ts) cover every route at 375 and 1280 pixels, retained state, wrong and right answers, print and the standalone selector. The reference sets remain unchanged. The local role check compares guest, synthetic learner and simulated student preview for sampled solutions. It compares file IDs after removing per-request support query strings. The baseline for in-lesson practice was captured before enabling chapters 2–18. Comparisons ignore the generated React ID prefix in input names. Tests use a local server and a read-only database.
+
+## 2 · Sets and Venn diagrams · 0580-number-sets 1.1.0
+
+Syllabus C1.2 and E1.2, pages 13 and 32. SoW table.row 11.2 and 11.3. Compare inclusive and exclusive bounds, complements, unions and overlaps. Use two sets for Core. Keep membership and subset symbols and the three-set intersection exercise in Extended.
+
+4 public routes, 42 worked examples, 8 published experiments and 26 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 209 tasks (28 choice, 71 short, 110 written).
+
+Local checks passed with 6 native tests and 5 browser scenarios. Last checked item three-regions · ig0580-new-sets-v1-100. Next is Powers and roots · 1.1.0 · squares. Check the next syllabus and SoW rows before release.

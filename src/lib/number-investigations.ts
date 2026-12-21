@@ -1,0 +1,29 @@
+import type { Investigation } from "./number-path";
+
+// English teaching prompts for the public editions only. Answers stay on the server.
+export const investigations:Record<string,Investigation>={
+  "igcse-0580-sets-notation":{
+    objective:"Read a set rule and count distinct elements",tier:"Core & Extended",
+    prediction:"If you include one more endpoint, will the count always increase? Test a value inside and outside the rule.",
+    prompt:"Count the multiples of 3 greater than 6 and at most 18.",
+    hints:["Which endpoint is included?","Test 6 and 18 against both the rule and the inequalities.","The even numbers above 2 and up to 8 are 4, 6 and 8. Only the upper endpoint counts."],
+  },
+  "igcse-0580-sets-two-regions":{
+    objective:"Describe two-set regions and complements",tier:"Core & Extended",
+    prediction:"Is the complement of a union the union of the complements? Test a point belonging to just one set.",
+    prompt:"Cards are numbered 1 to 10. Set A contains the even numbers and B the multiples of 3. How many cards are outside both circles?",
+    hints:["What does it mean to be outside both circles?","List the numbers outside A, then remove those inside B.","For 1 to 6 with sets of even numbers and multiples of 5, only 1 and 3 lie outside both."],
+  },
+  "igcse-0580-sets-two-counts":{
+    objective:"Recover a missing intersection from totals",tier:"Core & Extended",
+    prediction:"Keep both set totals fixed. If the overlap increases by one, what happens to the number outside both sets?",
+    prompt:"At a workshop 43 visitors can try weaving or printing. Six try neither, 23 try weaving and 22 try printing. How many try both?",
+    hints:["How many visitors tried at least one craft?","The sum of the two set totals counts the overlap twice.","For a union of 30 with totals 19 and 16, the overlap is 35 minus 30, or 5."],
+  },
+  "igcse-0580-sets-three-regions":{
+    objective:"Separate exactly two sets from all three",tier:"Extended",
+    prediction:"When one person belongs to all three sets, how many pair totals include that person? Test a central entry.",
+    prompt:"At a festival the three pairwise overlaps are 13, 11 and 9. Each includes the 4 people at all three events. How many attend exactly two?",
+    hints:["Which part of a pair overlap must be excluded?","Remove the central count from each pair before adding the disjoint regions.","If the pair totals are 6, 7 and 8 with 2 in all three, exactly two gives 4 plus 5 plus 6, or 15."],
+  },
+};

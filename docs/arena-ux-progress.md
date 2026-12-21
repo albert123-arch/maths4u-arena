@@ -1202,3 +1202,7 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added five public English Read and Presentation lessons, five interactive experiments, 30 ungraded checks and five illustrated A4 summaries. Added the chapter to standalone Practice. The default and all 248 in-lesson tasks are unchanged.
 - [C1.1 and E1.1, edition, verification and continuation](arena-0580-number-lessons.md). Local Webpack, lint, 47 native tests and 31 browser scenarios passed. No push, deployment or private presentation changes.
+
+### 2026-12-21 · Stage 6 · 0580 Number · 2 · Sets and Venn diagrams
+
+- 4 public 60-minute lessons and standalone Practice. 209 in-lesson tasks retained. 6 native tests and 5 browser scenarios passed. [Scope and verification](arena-0580-number-lessons.md). Local only.
