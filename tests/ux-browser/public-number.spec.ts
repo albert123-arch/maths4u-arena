@@ -3,6 +3,7 @@ import {orderDeck} from "../../src/lib/public-order-deck";
 import {roundingDeck} from "../../src/lib/public-rounding-deck";
 import {reviewDeck} from "../../src/lib/public-review-deck";
 import {lettersDeck} from "../../src/lib/public-letters-deck";
+import {substitutionDeck} from "../../src/lib/public-substitution-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -19,7 +20,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -235,6 +236,30 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(substitutionDeck,["intro-algebra-substitution","intro-algebra-formulae"],[
+  [1,[-0.75,8,-7],/Product -6.*Output -13/],[11,[-4,2,3,-4],/Square 16.*Output 16/],
+  [23,[-3,2,4,6],/First term -12.*12.*Total 0/],[33,[5,3,1,4],/Length 16.*Width 9.*Perimeter 50/],
+  [40,[5,6,11],/No triangle/],[47,[6.5,10,3],/8.25.*24.75/],
+  [57,[0,1,0,4],/8, 5, 4, 5, 8/],[69,[3,3,6],/Division by zero/],
+  [78,[5,5,3],/Both parts are zero/],[79,[35,0.18,1.5],/6.30.*7.80/]
+]);
+
+test("2.2 trace a row, change a variable and check a signed substitution",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(substitutionDeck.path+"#show/full/59");
+  const table=lab.getByRole("table");
+  await expect(table.getByRole("row")).toHaveCount(6);
+  await button(table,"-2").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/x -2 and y 8/);
+  await lab.getByRole("slider",{name:"Constant"}).press("ArrowLeft");
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/x -2 and y 7/);
+  await page.goto(substitutionDeck.path+"#show/full/11");
+  await button(lab,"Reveal values").click();
+  await expect(lab.locator("svg").first()).toContainText("-4");
+  await button(lab,"Cover values").click();
+  await expect(lab.locator("svg").first()).toContainText("First term");
 });
 
 checkPublicRoute(lettersDeck,["intro-algebra-letters"],[

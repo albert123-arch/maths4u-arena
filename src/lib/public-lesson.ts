@@ -10,7 +10,8 @@ export const course=[
   {name:"Order of operations",section:"1.6",path:lessonPath+"/order-of-operations",anchor:"show",id:"order",topic:"operations-operation-order"},
   {name:"Rounding numbers",section:"1.7",path:lessonPath+"/rounding-numbers",anchor:"show",id:"rounding",topic:"estimation-rounding-places"},
   {name:"Chapter review",section:"1.R",path:lessonPath+"/number-review",anchor:"show",id:"review",topic:"classify"},
-  {name:"Using letters to represent unknown values",section:"2.1",path:lessonPath+"/using-letters",anchor:"show",id:"letters",topic:"intro-algebra-letters"}
+  {name:"Using letters to represent unknown values",section:"2.1",path:lessonPath+"/using-letters",anchor:"show",id:"letters",topic:"intro-algebra-letters"},
+  {name:"Substitution",section:"2.2",path:lessonPath+"/substitution",anchor:"show",id:"substitution",topic:"intro-algebra-substitution"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra"};
@@ -32,7 +33,8 @@ export const pathLessons={
   "operations-signed":"directed","ordering-signed-values":"directed","time-clocks":"directed",
   "operations-operation-order":"order",
   "estimation-rounding-places":"rounding","estimation-significant-figures":"rounding","estimation-estimate-calculations":"rounding","estimation-appropriate-accuracy":"rounding",
-  "intro-algebra-letters":"letters"
+  "intro-algebra-letters":"letters",
+  "intro-algebra-substitution":"substitution","intro-algebra-formulae":"substitution"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
