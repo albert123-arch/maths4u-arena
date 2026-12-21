@@ -1,4 +1,5 @@
 import { type Card, type Model } from "./public-lesson";
+import {isPowerModel,powerFields} from "./public-power-tools";
 import {assessProduct,isPrimeModel,primeLabs} from "./public-prime-tools";
 import {factorLabs,isFactorModel,firstMeeting} from "./public-factor-tools";
 
@@ -91,6 +92,7 @@ export function decimal(n:number,d:number) {
 }
 export type Limit=[label:string,min:number,max:number,step:number];
 export function limits(model:Model,seed:number[]):Limit[] {
+  if(isPowerModel(model))return powerFields(model,seed);
   if(isPrimeModel(model))return primeLabs[model].fields;
   if(model==="cycles"){
     const [a,b,t]=seed;

@@ -3,6 +3,8 @@ import { LessonFormula as MathText } from "../lesson-formula";
 import type {Card,NumberModel as Model} from "@/lib/public-lesson";
 import {factorLabs,isFactorModel,factorResult} from "@/lib/public-factor-tools";
 import {isPrimeModel,primeLabs,primeResult} from "@/lib/public-prime-tools";
+import {isPowerModel,powerLabs,powerResult} from "@/lib/public-power-tools";
+import {PowerLab} from "./power-lab";
 import {PrimeLab} from "./prime-lab";
 import {FactorLab} from "./factor-lab";
 import { decimal, groupsOf, labels, limits, places, spoken } from "@/lib/public-number-tools";
@@ -44,16 +46,19 @@ function position(e:PointerEvent<SVGSVGElement>){
 type LabProps={card:Card;values:number[];update:(values:number[])=>void;guide:()=>void};
 export function Lab({card,values,update,guide}:LabProps){
   const {model,seed}=card;
-  const factorMode=isFactorModel(model),primeMode=isPrimeModel(model);
+  const factorMode=isFactorModel(model),primeMode=isPrimeModel(model),powerMode=isPowerModel(model);
+  const info=powerMode?powerLabs[model]:primeMode?primeLabs[model]:factorMode?factorLabs[model]:
+    {title:labNames[model],guide:experiments[model]};
   const [show,setShow]=useState(false),[editing,edit]=useState(false),[unit,select]=useState(0);
   const [draft,write]=useState<string[]>([]),[joined,join]=useState(false);
   const drag=useRef<number|null>(null);
-  const fields=limits(model,model==="cycles"?(editing?draft.map(Number):values):seed);
+  const fields=limits(model,model==="cycles"||powerMode?(editing?draft.map(Number):values):seed);
   const [a,b]=values;
   function change(i:number,n:number){
     const copy=values.slice();
     const [,low,high,step]=fields[i];
     copy[i]=Number(Math.max(low,Math.min(high,Math.round(n/step)*step)).toFixed(2));
+    if(i===0&&(model==="stack"||model==="odds"))copy[1]=Math.min(copy[1],limits(model,copy)[1][2]);
     update(copy); setShow(false);
   }
   const [,low,high]=fields[0];
@@ -85,6 +90,7 @@ export function Lab({card,values,update,guide}:LabProps){
     }
   };
   const answer=()=>{
+    if(powerMode)return powerResult(model,values);
     if(primeMode)return primeResult(model,values);
     if(factorMode)return factorResult(model,values,seed);
     if(factor)return <>{factor.names.join(" · ")}<br/>{a>0?"Positive factors of "+a+" · "+factor.factors.join(", "):a===0?"Every positive integer divides zero.":"Parity also applies to negative integers."}</>;
@@ -101,9 +107,9 @@ export function Lab({card,values,update,guide}:LabProps){
     return !!draft[i]?.trim()&&v>=min&&v<=max&&Math.abs(v/step-Math.round(v/step))<1e-7;
   });
   return <div className={s.lab} data-lab={model}>
-    <div className={s.row}><h3>{primeMode?primeLabs[model].title:factorMode?factorLabs[model].title:labNames[model]}</h3><button onClick={guide}>Lab guide</button></div>
-    <p>{model==="digits"&&seed[0]===0?"Use Edit to build the reading. Which group stays empty?":primeMode?primeLabs[model].guide[0]:factorMode?factorLabs[model].guide[0]:experiments[model][0]}</p>
-    {primeMode?<PrimeLab model={model} values={values} change={change}/>:factorMode?<FactorLab model={model} values={values} seed={seed} change={change}/>:model==="digits"?<div className={s.columns}>
+    <div className={s.row}><h3>{info.title}</h3><button onClick={guide}>Lab guide</button></div>
+    <p>{model==="digits"&&seed[0]===0?"Use Edit to build the reading. Which group stays empty?":info.guide[0]}</p>
+    {powerMode?<PowerLab model={model} values={values} change={change}/>:primeMode?<PrimeLab model={model} values={values} change={change}/>:factorMode?<FactorLab model={model} values={values} seed={seed} change={change}/>:model==="digits"?<div className={s.columns}>
       <div>{groupsOf(a).map((group,i)=><div key={i}><small>{places[i]}</small><div>{group.split("").map((digit,j)=>{
         const power=11-3*i-j;
         return <button key={j} disabled={power>9} aria-pressed={unit===power} aria-label={digit+" in place 10 to the power "+power} onClick={()=>select(power)}>{power>9?"":digit}</button>;

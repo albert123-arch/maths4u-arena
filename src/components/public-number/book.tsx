@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useState } from "react";
-import {course} from "@/lib/public-lesson";
+import {course,readingLinks} from "@/lib/public-lesson";
 import {useDeck} from "./deck-context";
 import s from "./show.module.css";
 
@@ -24,10 +24,12 @@ export function Bookmark({on,toggle,label}:{on:boolean;toggle:()=>void;label:str
 export type Visit={n:number;full:boolean};
 type Props={go:(n:number,full:boolean)=>void;last:Visit|null;marks:number[];toggle:(n:number)=>void;theme:React.ReactNode};
 export function Book({go,last,marks,toggle,theme}:Props){
-  const {fullLesson,hour,groups,reader,name:lessonName,section}=useDeck();
+  const deck=useDeck();
+  const {fullLesson,hour,groups,name:lessonName,section}=deck;
   const [search,find]=useState(""),[saved,filter]=useState(false),[index,choose]=useState(0);
   const term=search.trim().toLowerCase();
   const group=groups[index];
+  const {reader,revision}=readingLinks(deck,group);
   const items=fullLesson.filter(q=> (!saved||marks.includes(q.n))&&
     (term?(q.title+" "+q.prompt).toLowerCase().includes(term)||q.n===Number(term):saved||q.n>=group.start&&q.n<(groups[index+1]?.start??Infinity)));
   function select(i:number){choose(i);find("");filter(false);}
@@ -76,7 +78,7 @@ export function Book({go,last,marks,toggle,theme}:Props){
         </div>)}
         {!items.length&&!showMain&&<p>{saved?"Bookmark a question to find it here.":"Try another topic or question number."}</p>}
       </div>
-      <div className={s.links}><Link href={reader+"#notes"}>Read</Link><Link href={reader+"#practice"}>Practice</Link><Link href={reader+"?view=number-summary"}>Revision sheet ↗</Link></div>
+      <div className={s.links}><Link href={reader+"#notes"}>Read</Link><Link href={reader+"#practice"}>Practice</Link><Link href={revision}>Revision sheet ↗</Link></div>
     </section>
   </section></main>;
 }

@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import type {Deck} from "@/lib/public-lesson";
+import {readingLinks,sectionIndex,type Deck} from "@/lib/public-lesson";
 import {factorLabs,isFactorModel} from "@/lib/public-factor-tools";
 import {isPrimeModel,primeLabs} from "@/lib/public-prime-tools";
+import {isPowerModel,powerLabs} from "@/lib/public-power-tools";
 import {DeckContext} from "./deck-context";
 import { Book, palettes, Theme, type Visit } from "./book";
 import { Board, type Pad } from "./board";
@@ -35,7 +36,7 @@ const watch=(fn:()=>void)=>{
   return ()=>window.removeEventListener("hashchange",fn);
 };
 function readVisit(hash:string,{anchor,allNumbers,hour}:Deck):Visit|null {
-  const [,name,mode,part]=hash.match(/^#([\w-]+)(?:\/(full|60)(?:\/(\d{1,2}))?)?$/)??[];
+  const [,name,mode,part]=hash.match(/^#([\w-]+)(?:\/(full|60)(?:\/(\d{1,3}))?)?$/)??[];
   if(name!==anchor)return null;
   const n=Number(part)||0;
   return {n:allNumbers.includes(n)?n:0,full:mode==="full"||Boolean(n&&!hour.includes(n))};
@@ -70,7 +71,7 @@ function useTimer(){
 }
 
 export default function NumberShow({deck}:{deck:Deck}){
-  const {id,anchor,name:lessonName,fullLesson,allNumbers,hour,reader,section}=deck;
+  const {id,anchor,name:lessonName,fullLesson,allNumbers,hour,section}=deck;
   const key="arena.public.0580."+id+".v1";
   const exit=deck.groups.at(-1)!.picks;
   const visit=readVisit(useSyncExternalStore(watch,()=>location.hash,()=>""),deck);
@@ -87,7 +88,9 @@ export default function NumberShow({deck}:{deck:Deck}){
   const attempt=attempts[n]??{},pad=pads[n]??{};
   const q=fullLesson[n-1];
   const current=q??deck.intro;
-  const guidance=isPrimeModel(current.model)?primeLabs[current.model].guide:
+  const {reader,revision}=readingLinks(deck,deck.groups[sectionIndex(deck.groups,n)]);
+  const guidance=isPowerModel(current.model)?powerLabs[current.model].guide:
+    isPrimeModel(current.model)?primeLabs[current.model].guide:
     isFactorModel(current.model)?factorLabs[current.model].guide:experiments[current.model];
   const shown=attempt.shown??0;
   const timer=useTimer();
@@ -196,7 +199,7 @@ export default function NumberShow({deck}:{deck:Deck}){
         <div className={s.actions}><button onClick={()=>go(-1)}>Lessons</button><button onClick={()=>go(0)}>Objectives</button>
           <button onClick={()=>open("plan")}>60 min plan</button><button onClick={()=>open("list")}>Questions</button>
           <button onClick={()=>open("help")}>Help</button></div>
-        <div className={s.links}><Link href={reader+"#notes"}>Read</Link><Link href={reader+"#practice"}>Practice</Link><Link href={reader+"?view=number-summary"}>Revision sheet</Link></div>
+        <div className={s.links}><Link href={reader+"#notes"}>Read</Link><Link href={reader+"#practice"}>Practice</Link><Link href={revision}>Revision sheet</Link></div>
       </div>;
       case "help":return <div className={s.info}>
         <p>Use the left and right arrows to move. Home opens the objectives. Press Space to reveal a step and H to hide the working.</p>

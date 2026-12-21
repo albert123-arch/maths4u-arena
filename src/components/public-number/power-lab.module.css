@@ -1,0 +1,20 @@
+.visual{display:grid;justify-items:center;align-items:center;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0 18px;text-align:center;font-size:clamp(17px,1.55vw,23px);font-variant-numeric:tabular-nums}
+.visual svg{width:100%;display:block;max-height:260px}
+.visual strong{color:var(--deep);font-size:.9em}
+.visual .drag{cursor:grab;touch-action:none;user-select:none}
+.drag:active{cursor:grabbing}
+.buttons,.digits,.packs,.packs>div,.chain{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;align-items:center}
+.visual .buttons button{min-width:42px;touch-action:manipulation}
+.packs>div{border:1px solid var(--edge);border-radius:9px;padding:6px;gap:4px}
+.digits span{width:6.2em;text-align:left;font-size:.9em;color:var(--muted)}
+.chain b,.digits b,.packs b{display:inline-block;min-width:1.9em;border-radius:5px;padding:5px 7px;background:var(--tint);color:var(--deep)}
+.digits b{font:700 1.3em var(--serif)}
+.digits [data-match=false],.packs [data-missing=true]{outline:1px dashed var(--copper);background:var(--soft);color:var(--copper)}
+@media(max-width:480px){
+  .visual{font-size:16px}
+  .visual .buttons button{padding:6px 9px}
+  .digits b{min-width:1.6em}
+  .chain{gap:3px}
+  .chain b{min-width:0}
+  .packs b{min-width:1.5em}
+}

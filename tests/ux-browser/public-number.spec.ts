@@ -1,4 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import {rootsDeck} from "../../src/lib/public-power-deck";
+import {powerReaders} from "../../src/lib/public-lesson";
 import {primesDeck} from "../../src/lib/public-prime-deck";
 import {powerText,primeList} from "../../src/lib/public-prime-tools";
 import {factorsDeck} from "../../src/lib/public-factor-deck";
@@ -12,7 +14,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -225,6 +227,104 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
       await svg.tap({position:{x:size!.width*0.38,y:size!.height*0.25}});
       await expect(sliders.last()).not.toHaveValue(String(q.seed[inputs.length-1]));
     }
+  }
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+test("1.4 reader links preserve all four practice routes and A4 sheets",async({page})=>{
+  for(const key of powerReaders){
+    const path="/courses/maths4u-0580/topics/igcse-0580-powers-"+key;
+    await page.goto(path+"#notes");
+    await expect(page.getByRole("link",{name:"Powers and roots · Start 60 min lesson →"})).toHaveAttribute("href",rootsDeck.path+"#show/60");
+    await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id","igcse-0580-powers-"+key+"-P1-0");
+    await page.goto(path+"?view=revision");
+    await expect(page.locator("article").first()).toBeVisible();
+    const pdf=(await page.pdf({format:"A4",preferCSSPageSize:true})).toString("latin1");
+    expect([...pdf.matchAll(/\/Type\s*\/Page\b/g)]).toHaveLength(1);
+  }
+});
+
+test("1.4 book, 60 minutes, section-specific links, resume and bookmarks above 99",async({page})=>{
+  const {path,groups,hour,fullLesson}=rootsDeck;
+  await page.goto(primesDeck.path);
+  await page.getByLabel("Colour theme").selectOption("Linen");
+  await page.getByRole("link",{name:"1.4 Powers and roots"}).click();
+  await expect(page).toHaveURL(new RegExp(path+"$"));
+  await expect(page.getByLabel("Colour theme")).toHaveValue("Linen");
+  for(const [i,g] of groups.entries()){
+    await page.getByRole("combobox",{name:"Section",exact:true}).selectOption(String(i));
+    await expect(page.getByRole("link",{name:"Practice",exact:true})).toHaveAttribute("href",new RegExp("powers-"+g.reading+"#practice$"));
+  }
+  await button(page,"Start lesson →").click();
+  await expect(page.locator("article")).toContainText("22 selected · 124 total");
+  await button(page,"60 min plan").click();
+  await expect(page.getByRole("dialog")).toContainText("54–60 min");
+  await button(page,"Close").click();
+  await button(page,"Start lesson →").click();
+  for(const n of hour){
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fullLesson[n-1].title);
+    if(n===103)await button(page,"Bookmark question").click();
+    if(n<124)await button(page,"Next →").click();
+  }
+  await button(page,"Finish →").click();
+  await button(page.getByRole("dialog"),"Retry exit").click();
+  await expect(page).toHaveURL(/show\/60\/122$/);
+  await page.goto(path+"#contents");
+  await page.reload();
+  await expect(page.getByText(/Resume 60 min · Question 122/)).toBeVisible();
+  await button(page,"Saved (1)").click();
+  await expect(button(page,"Bookmark question 103")).toHaveAttribute("aria-pressed","true");
+  await page.getByText(fullLesson[102].title,{exact:false}).first().click();
+  await expect(page).toHaveURL(/show\/60\/103$/);
+});
+
+test("1.4 touch edits, rotation, layers, odd borders, mirrors and exact fields",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:1366,height:768}});
+  const p=await ctx.newPage(),errors:string[]=[];
+  p.on("pageerror",e=>errors.push(e.message));
+  const lab=p.locator("[data-lab]");
+  const cases:[number,number[],RegExp][]=[
+    [1,[9],/81 tiles/],[35,[64,7],/Next subtract 15/],[41,[22],/484.*palindrome/],
+    [45,[5,3,45],/75 unit cubes/],[61,[5,2],/25.*-25/],[81,[9,100,2],/81\/10000/],
+    [87,[3,4],/81/],[103,[72,2],/smallest multiplier is 2/],
+    [110,[137,2,11],/Correct interval/],[118,[4,3,2],/22.*98/]
+  ];
+  for(const [n,values,expected] of cases){
+    const q=rootsDeck.fullLesson[n-1];
+    await p.goto(rootsDeck.path+"#show/60/"+n);
+    await expect(lab).toHaveAttribute("data-lab",q.model);
+    await button(lab,"Lab guide").tap();
+    await expect(p.getByRole("dialog")).toContainText("Explain");
+    await button(p,"Close").tap();
+    await button(lab,"Edit").tap();
+    const fields=lab.getByRole("spinbutton");
+    for(const [i,v] of values.entries())await fields.nth(i).fill(String(v));
+    await button(lab,"Apply").tap();
+    await button(lab,"Check model").tap();
+    await expect(lab.getByRole("status").last()).toHaveText(expected);
+    if(n===35){
+      await button(lab,"Subtract 15").tap();
+      await expect(lab).toContainText("Reached zero");
+    }
+    if(n===45){
+      const box=(await lab.locator("svg").first().boundingBox())!;
+      const x=box.x+box.width/4,y=box.y+box.height/2;
+      await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+90,y,{steps:8});await p.mouse.up();
+      await expect(lab.getByRole("slider",{name:"Rotate"})).not.toHaveValue("45");
+      await button(lab,"Fill cube").tap();
+      await expect(lab).toContainText("125 unit cubes");
+      await button(lab,"− Layer").tap();
+      await expect(lab).toContainText("100 unit cubes");
+    }
+    if(n===81){
+      await p.locator("article input").fill("9/100");
+      await button(p.locator("article"),"Check").tap();
+      await expect(p.locator("[data-correct=true]")).toHaveCount(1);
+    }
+    await button(lab,"Reset").tap();
+    for(const [i,v] of q.seed.entries())await expect(lab.getByRole("slider").nth(i)).toHaveValue(String(v));
+    await expectWidth(p);
   }
   expect(errors).toEqual([]);
   await ctx.close();
