@@ -38,10 +38,11 @@ export const course=[
   {name:"Solving linear equations",section:"6.2",path:lessonPath+"/solving-linear-equations",anchor:"show",id:"equations",topic:"equations-linear"},
   {name:"Factorising algebraic expressions",section:"6.3",path:lessonPath+"/factorising-algebraic-expressions",anchor:"show",id:"factorising",topic:"manipulation-common-factors"},
   {name:"Rearrangement of a formula",section:"6.4",path:lessonPath+"/rearrangement-of-a-formula",anchor:"show",id:"rearrangement",topic:"equations-formulae"},
-  {name:"Chapter review",section:"6.R",path:lessonPath+"/equations-review",anchor:"show",id:"equationsReview",topic:"equations-linear"}
+  {name:"Chapter review",section:"6.R",path:lessonPath+"/equations-review",anchor:"show",id:"equationsReview",topic:"equations-linear"},
+  {name:"Perimeter and area in two dimensions",section:"7.1",path:lessonPath+"/perimeter-and-area-in-two-dimensions",anchor:"show",id:"perimeter",topic:"mensuration-metric"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -80,7 +81,8 @@ export const pathLessons={
   "calc-enter-expressions":"calculator","calc-read-display":"calculator","calc-precision-and-checking":"calculator",
   "equations-model":"equations","equations-linear":"equations","equations-fractional":"equations",
   "manipulation-common-factors":"factorising","manipulation-grouping-identities":"factorising","manipulation-quadratic-cubic-factors":"factorising",
-  "equations-formulae":"rearrangement","equations-advanced-formulae":"rearrangement"
+  "equations-formulae":"rearrangement","equations-advanced-formulae":"rearrangement",
+  "mensuration-metric":"perimeter","mensuration-units":"perimeter","mensuration-flat":"perimeter","mensuration-edges":"perimeter","mensuration-notch":"perimeter","mensuration-circles":"perimeter","mensuration-sectors":"perimeter"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");

@@ -31,6 +31,7 @@ import {equationsDeck} from "../../src/lib/public-equations-deck";
 import {factorisingDeck} from "../../src/lib/public-factorising-deck";
 import {rearrangementDeck} from "../../src/lib/public-rearrangement-deck";
 import {equationsReviewDeck} from "../../src/lib/public-equations-review-deck";
+import {perimeterDeck} from "../../src/lib/public-perimeter-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -47,7 +48,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -263,6 +264,33 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(perimeterDeck,["mensuration-metric","mensuration-units","mensuration-flat","mensuration-edges","mensuration-notch","mensuration-circles","mensuration-sectors"],[
+  [1,[8,220],/80 mm.*6400 mm².*512000 mm³.*512 mL/],[30,[20,12,6,0],/Area = 96.*48 units/],
+  [43,[10,4,4,5,1],/Area = 106.*56 units/],[71,[11,23],/perimeter 46.*area 132/],
+  [79,[4,2.5],/105π\/4.*21π units/],[118,[12,285],/19π.*24 \+ 19π.*114π/],
+  [133,[5,8,1],/36 \+ 5π.*130 − 25π\/2/]
+]);
+test("7.1 turn the solid and distinguish a seam from an exposed cut",async({page})=>{
+  const show=perimeterDeck.path+"#show/full/";
+  await page.goto(show+1);
+  const lab=page.locator("[data-lab]");
+  const solid=lab.getByRole("img");
+  await expect(solid).toHaveAccessibleName(/gridded lid.*36°/);
+  const faces=await solid.locator("polygon").allTextContents();
+  expect(faces).toHaveLength(3);
+  await button(lab,"Turn left").press("Enter");
+  await expect(solid).toHaveAccessibleName(/at 6°/);
+  await page.goto(show+43);
+  await button(lab,"Middle cut").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("perimeter = 56 units");
+  await page.goto(show+133);
+  await button(lab,"Cut hollow").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/removed/);
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("34 + 4π units · area = 104 − 8π");
 });
 
 checkPublicRoute(equationsReviewDeck,[

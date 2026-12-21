@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isPerimeterModel} from "@/lib/public-perimeter-tools";
 import {isRearrangementModel} from "@/lib/public-rearrangement-tools";
 import {isFactorisingModel} from "@/lib/public-factorising-tools";
 import {isEquationsModel} from "@/lib/public-equations-tools";
@@ -52,6 +53,7 @@ const ExpansionsLab=dynamic(()=>import("./expansions-lab"));
 const EquationsLab=dynamic(()=>import("./equations-lab"));
 const FactorisingLab=dynamic(()=>import("./factorising-lab"));
 const RearrangementLab=dynamic(()=>import("./rearrangement-lab"));
+const PerimeterLab=dynamic(()=>import("./perimeter-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -80,6 +82,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isEquationsModel(model))return <EquationsLab model={model} values={values} change={change}/>;
   if(isFactorisingModel(model))return <FactorisingLab model={model} values={values} change={change}/>;
   if(isRearrangementModel(model))return <RearrangementLab model={model} values={values} change={change}/>;
+  if(isPerimeterModel(model))return <PerimeterLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }
