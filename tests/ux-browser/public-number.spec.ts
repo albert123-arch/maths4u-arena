@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import {orderDeck} from "../../src/lib/public-order-deck";
+import {roundingDeck} from "../../src/lib/public-rounding-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {powerReaders} from "../../src/lib/public-lesson";
@@ -16,7 +17,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -232,6 +233,32 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(roundingDeck,["estimation-rounding-places","estimation-significant-figures","estimation-estimate-calculations","estimation-appropriate-accuracy"],[
+  [1,[8750,2],/8800.*halfway/],[9,[1005,3,2],/1.005.*1.01/],[19,[4050,5],/First digit 4.*0.01/],
+  [27,[9996,3,3],/9.996.*10.0/],[42,[349,3,1],/Direct 0.3.*0.35.*0.4/],
+  [49,[38.8,2.1,7.9],/40 × 2 ÷ 8 ≈ 10/],[59,[43,6,2],/groups 7.*needed 8.*7.17/]
+]);
+
+test("1.7 halfway controls, written accuracy and double rounding",async({page})=>{
+  const lab=page.locator("[data-lab]"),left=page.locator("article");
+  await page.goto(roundingDeck.path+"#show/full/1");
+  await button(lab,"Halfway").click();
+  await expect(lab.getByRole("slider").first()).toHaveValue("6850");
+  await button(lab,"Just below").click();
+  await expect(lab.getByRole("slider").first()).toHaveValue("6849");
+  await page.goto(roundingDeck.path+"#show/full/14");
+  await left.getByRole("textbox").fill("28");
+  await button(left,"Check").click();
+  await expect(left).toContainText("written accuracy");
+  await left.getByRole("textbox").fill("28.0");
+  await button(left,"Check").click();
+  await expect(left.locator("[data-correct=true]")).toHaveCount(1);
+  await page.goto(roundingDeck.path+"#show/full/42");
+  await button(lab,"Compare paths").click();
+  await expect(lab.locator("svg[role=img]")).toContainText("8.4");
+  await expect(lab.locator("svg[role=img]")).toContainText("8.5");
 });
 
 checkPublicRoute(orderDeck,["operations-operation-order"],[

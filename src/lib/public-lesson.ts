@@ -7,7 +7,8 @@ export const course=[
   {name:"Prime numbers",section:"1.3",path:lessonPath+"/prime-numbers",anchor:"show",id:"primes",topic:"prime-products"},
   {name:"Powers and roots",section:"1.4",path:lessonPath+"/powers-and-roots",anchor:"show",id:"roots",topic:"powers-squares"},
   {name:"Working with directed numbers",section:"1.5",path:lessonPath+"/working-with-directed-numbers",anchor:"show",id:"directed",topic:"operations-signed"},
-  {name:"Order of operations",section:"1.6",path:lessonPath+"/order-of-operations",anchor:"show",id:"order",topic:"operations-operation-order"}
+  {name:"Order of operations",section:"1.6",path:lessonPath+"/order-of-operations",anchor:"show",id:"order",topic:"operations-operation-order"},
+  {name:"Rounding numbers",section:"1.7",path:lessonPath+"/rounding-numbers",anchor:"show",id:"rounding",topic:"estimation-rounding-places"}
 ] as const;
 
 export type NumberModel="tally"|"labels"|"pairs"|"fraction"|"root"|"line"|"digits";
@@ -18,12 +19,13 @@ export type Model=NumberModel|FactorModel|PrimeModel|PowerModel|ActivityModel;
 export type Card={
   n:number; title:string; prompt:string; model:Model; seed:number[];
   choices?:string[]; answer:string; hint:string; steps:string[];
-  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product";
+  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product"|"precision";
 };
 export const powerReaders=["squares","cubes","higher","mixed"] as const;
 export const pathLessons={
   "operations-signed":"directed","ordering-signed-values":"directed","time-clocks":"directed",
-  "operations-operation-order":"order"
+  "operations-operation-order":"order",
+  "estimation-rounding-places":"rounding","estimation-significant-figures":"rounding","estimation-estimate-calculations":"rounding","estimation-appropriate-accuracy":"rounding"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export type Section={reading?:typeof powerReaders[number]|keyof typeof pathLessons;title:string;min:number;start:number;picks:number[];aim:string};
 export type Deck=typeof course[number] & {

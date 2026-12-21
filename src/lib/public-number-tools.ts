@@ -5,6 +5,7 @@ import {assessProduct,isPrimeModel,primeLabs} from "./public-prime-tools";
 import {factorLabs,isFactorModel,firstMeeting} from "./public-factor-tools";
 
 export const inputGuide = {
+  precision:"Write the decimal as requested, including any required final zeros. Use a decimal point and no units.",
   product:"Write the prime product in any order. Use ×, x or * and ^ for powers, for example 2^3 × 5.",
   pick:"Choose every correct card. Tap again to remove a choice.",
   ordered:"Enter one value per box, in the order requested.",
@@ -35,6 +36,18 @@ export function assess(c:Card,values:string[]):Result {
     const target=c.answer.split("|");
     if(new Set(values).size!==values.length||values.some(s=>!target.includes(s)))return retry;
     return values.length===target.length?yes:no("Every choice so far fits. Look for another.");
+  }
+  if(c.format==="precision"){
+    const expected=c.answer.split(",");
+    if(values.length!==expected.length)return no("Use one box for each answer.");
+    for(const [i,raw] of values.entries()){
+      const s=clean(raw);
+      if(!/^[+-]?(?:\d+|\d*\.\d+)$/.test(s))return no(inputGuide.precision);
+      if(Number(s)!==Number(expected[i]))return retry;
+      if((s.split(".")[1]?.length??0)!==(expected[i].split(".")[1]?.length??0))
+        return no("The value in box "+(i+1)+" is right. Check the written accuracy, including any final zeros.");
+    }
+    return yes;
   }
   if(c.format==="words") {
     const words=(s:string)=>s.toLowerCase().replace(/[,\s-]+/g," ").trim().replace(/hundred and /g,"hundred ");
