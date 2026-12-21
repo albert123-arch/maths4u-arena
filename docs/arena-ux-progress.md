@@ -1148,3 +1148,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Limited student access to the owner's two approved 2026–27 Further Maths classes. Active members can read the four 9231 courses. The server checks membership for the page, catalogue, heartbeat and lesson requests. Leaving a class or archiving it removes that class's access.
 - Preserved full access for the owner and Room 301. Students see 639 ordinary lessons and up to 53 more with a separate active 9231 Exam Archive grant. No archive grants changed.
 - Passed 25 presentation tests, TypeScript and ESLint. Locally checked both class IDs, an unrelated class with the same title, revocation, cross-course requests and read-only controls. Opened lessons in all four courses at 375 and 1280 px with a temporary student account.
+
+### 2026-12-21 · IGCSE Mathematics 0580 classroom presentations
+
+- Registered all 24 Core and Extended chapters in book order. The owner and Room 301 can open 345 classroom lessons. The other 27 lessons also require an active 0580 Exam Archive grant and use its dedicated route. Losing that grant closes the viewer. Further Maths student access is unchanged.
+- Preserved all 2,204 previous entries. Matched all 668 Lower Secondary lessons against the originals and the catalogue in `origin/main` at `c0d8b8a8`. The 16 Stage 7 chapters include the original 13 Shapes and symmetry lessons. Stages 8 and 9 have 16 and 30 chapters respectively. Verified the saved release archive for the other 655 lessons.
+- Matched 744 local player runs to the originals across 7,907 full and 4,038 short question positions. Checked 1,338 directory links and answer entry in all 24 chapters. Local browser tests at 375 and 1280 px used simulated roles and the Arena renderer for 260 lesson openings across 0580 and 0862. All 26 presentation tests, scoped TypeScript and ESLint passed.
+- Only metadata and hashes are in Git. Stage the 372 private HTML files in Arena storage before promoting this catalogue to main.

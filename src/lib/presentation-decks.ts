@@ -25,6 +25,7 @@ export const courses: [string, [string, string, string]][] = [
   ["9231 FP2", ["Further Pure Mathematics 2", "Paper 2", "calculus"]],
   ["9231 FM", ["Further Mechanics", "Paper 3", "mechanics"]],
   ["9231 FS", ["Further Statistics", "Paper 4", "probability"]],
+  ["0580", ["IGCSE Mathematics · Core and Extended", "Core and Extended", "shapes"]],
   ["0606", ["Additional Mathematics", "Year 11", "log"]],
   ["0862", ["Stage 7", "Lower Secondary", "shapes"]],
   ["0862 S8", ["Stage 8", "Lower Secondary", "shapes"]],
@@ -65,6 +66,32 @@ const chapters: Record<string, Record<number, string>> = {
     1: "Representation of data", 2: "Measures of central tendency", 3: "Measures of variation",
     4: "Probability", 5: "Permutations and combinations", 6: "Probability distributions",
     7: "The binomial and geometric distributions", 8: "The normal distribution",
+  },
+  "0580": {
+    1: "Reviewing number concepts",
+    2: "Making sense of algebra",
+    3: "Lines, angles and shapes",
+    4: "Collecting, organising and displaying data",
+    5: "Fractions and standard form",
+    6: "Equations and rearranging formulae",
+    7: "Perimeter, area and volume",
+    8: "Introduction to probability",
+    9: "Sequences and sets",
+    10: "Straight lines and quadratic equations",
+    11: "Pythagoras’ theorem and similar shapes",
+    12: "Averages and measures of spread",
+    13: "Understanding measurement",
+    14: "Further solving of equations and inequalities",
+    15: "Scale drawings, bearings and trigonometry",
+    16: "Scatter diagrams and correlation",
+    17: "Managing money",
+    18: "Curved graphs",
+    19: "Symmetry",
+    20: "Histograms and frequency distribution diagrams",
+    21: "Ratio, rate and proportion",
+    22: "More equations, formulae and functions",
+    23: "Vectors and transformations",
+    24: "Probability using tree diagrams and Venn diagrams",
   },
   "0606": {
     1: "Functions", 2: "Simultaneous equations and quadratics", 3: "Factors and polynomials",
@@ -200,9 +227,10 @@ export async function readPinned(root: string, source: Source) {
 
 // Keep the source directory for cross-chapter links, without dates, planner or
 // references to an archive-only deck for a viewer with no matching grant.
-type Scope = { preview?: boolean; archive0606?: boolean; archive9231?: boolean; archive9709?: boolean };
+type Scope = { preview?: boolean; archive0580?: boolean; archive0606?: boolean; archive9231?: boolean; archive9709?: boolean };
 export function canReadArchive(programme: string, scope: Scope) {
-  return !scope.preview && ((programme === "0606" && scope.archive0606 === true) ||
+  return !scope.preview && ((programme === "0580" && scope.archive0580 === true) ||
+    (programme === "0606" && scope.archive0606 === true) ||
     (programme === "9231" && scope.archive9231 === true) ||
     (programme === "9709" && scope.archive9709 === true));
 }
@@ -211,7 +239,7 @@ export function canReadArchive(programme: string, scope: Scope) {
 // The original P1 chapters 5 and 9 and Additional Mathematics 5 have older players.
 export function usesChapterPlayer(source: Source) {
   return source.course.startsWith("9231 ") || source.id.startsWith("m9709-") ||
-    source.id.startsWith("am0606-") || source.id.startsWith("ls0862-");
+    source.id.startsWith("ig0580-") || source.id.startsWith("am0606-") || source.id.startsWith("ls0862-");
 }
 
 function directoryConfig(json: string, source: Source, scope: Scope) {

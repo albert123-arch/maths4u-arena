@@ -28,6 +28,7 @@ export type Show = { item: PresentationItem; mode: PresentationMode; slide: numb
 
 export type PresentationLibrary = {
   items: PresentationItem[];
+  archive0580: boolean;
   archive0606: boolean;
   archive9231: boolean;
   archive9709: boolean;

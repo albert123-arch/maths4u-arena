@@ -8,9 +8,10 @@ import { lessonLabel, modeLabel, type PresentationLibrary, type PresentationChan
 import styles from "./presentation-screen.module.css";
 
 const lastKey = (session: string) => "arena.show.last." + session;
-type ArchiveFlags = Pick<PresentationLibrary, "archive0606" | "archive9231" | "archive9709">;
+type ArchiveFlags = Pick<PresentationLibrary, "archive0580" | "archive0606" | "archive9231" | "archive9709">;
 const sameArchive = (a: ArchiveFlags, b: ArchiveFlags | null) =>
-  a.archive0606 === b?.archive0606 && a.archive9231 === b?.archive9231 && a.archive9709 === b?.archive9709;
+  a.archive0580 === b?.archive0580 && a.archive0606 === b?.archive0606 &&
+  a.archive9231 === b?.archive9231 && a.archive9709 === b?.archive9709;
 
 function readLast(library: PresentationLibrary) {
   try {
@@ -179,7 +180,8 @@ export function PresentationScreen({ session }: { session: string }) {
           setChapter(initial.chapterNumber);
         }
         if (current.current && !sameArchive(data, archive.current)) return denied();
-        archive.current = { archive0606: data.archive0606, archive9231: data.archive9231, archive9709: data.archive9709 };
+        archive.current = { archive0580: data.archive0580, archive0606: data.archive0606,
+          archive9231: data.archive9231, archive9709: data.archive9709 };
         current.current = data.revision;
         setLibrary(data);
         setIssue("");

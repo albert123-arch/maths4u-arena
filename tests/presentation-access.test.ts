@@ -32,13 +32,13 @@ test("expiration is exclusive, revocation and unlinking do not affect the owner"
 
 const access = {
   library: { ...library, roomExpiresAt: null, pinnedId: null, revision: 1 },
-  role: "owner", actor: owner, session: "current-tab", archive0606: true, archive9231: true, archive9709: true,
+  role: "owner", actor: owner, session: "current-tab", archive0580: true, archive0606: true, archive9231: true, archive9709: true,
 } as PresentationAccess;
 
 test("the private catalogue excludes paths, account identifiers, timetable and room settings", () => {
   const catalogue = libraryData({ ...access, role: "room" });
-  assert.equal(catalogue.items.length, 2204);
-  assert.equal(catalogue.items.filter(item => item.modes.includes("short")).length, 2111);
+  assert.equal(catalogue.items.length, 2576);
+  assert.equal(catalogue.items.filter(item => item.modes.includes("short")).length, 2483);
   assert.doesNotMatch(JSON.stringify(catalogue), /\.html|\.pdf|\.pptx|ownerId|roomId|"room"|calendar|slots|schedule|planner/i);
   assert.equal(libraryData(access).room?.enabled, true);
   assert.match(privateHeaders["Cache-Control"], /private, no-store/);
@@ -47,7 +47,7 @@ test("the private catalogue excludes paths, account identifiers, timetable and r
 
 test("Further Maths students can only read the four 9231 courses, including via direct links", async () => {
   const student: PresentationAccess = {
-    ...access, role: "furtherStudent", archive0606: false, archive9709: false, archive9231: false,
+    ...access, role: "furtherStudent", archive0580: false, archive0606: false, archive9709: false, archive9231: false,
     library: { ...access.library, pinnedId: "symmetry" },
   };
   const view = libraryData(student);
@@ -60,12 +60,13 @@ test("Further Maths students can only read the four 9231 courses, including via 
   assert.equal(withArchive.items.length, 692);
   assert.equal(withArchive.items.filter(item => item.archive === "9231").length, 53);
   for (const mode of ["short", "full"]) {
-    for (const id of ["symmetry", "ls0862-s9-c30-l01", "am0606-c01-l01", "m9709-p1-c01-l01"]) {
+    for (const id of ["symmetry", "ls0862-s9-c30-l01", "ig0580-c01-l01", "am0606-c01-l01", "m9709-p1-c01-l01"]) {
       await assert.rejects(presentationDocument(student, id, mode), /NOT_FOUND/);
     }
     await assert.rejects(presentationDocument(student, "fm9231-fp1-c06-l21", mode, true), /NOT_FOUND/);
     await assert.rejects(presentationDocument({ ...student, archive9231: true }, "fm9231-fp1-c06-l21", mode), /NOT_FOUND/);
     await assert.rejects(presentationDocument({ ...student, archive0606: true }, "logarithms-12", mode, true), /NOT_FOUND/);
+    await assert.rejects(presentationDocument({ ...student, archive0580: true }, "ig0580-c24-l17", mode, true), /NOT_FOUND/);
   }
   await assert.rejects(updateLibrary(student, { type: "pin", id: "fm9231-fp1-c06-l01", revision: 1 }), /OWNER_ONLY/);
   await assert.rejects(updateLibrary(student, { type: "room", enabled: false, expires: null, revision: 1 }), /OWNER_ONLY/);
@@ -73,7 +74,8 @@ test("Further Maths students can only read the four 9231 courses, including via 
 
 test("the past-paper presentation requires both grants and its dedicated archive route", async () => {
   const restricted = libraryData(access).items.filter(item => item.archive);
-  assert.equal(restricted.length, 208);
+  assert.equal(restricted.length, 235);
+  assert.equal(restricted.filter(item => item.archive === "0580").length, 27);
   assert.equal(restricted.filter(item => item.archive === "9231").length, 53);
   assert.equal(restricted.filter(item => item.archive === "9709").length, 103);
   const key = "logarithms-12";
@@ -87,7 +89,7 @@ test("the past-paper presentation requires both grants and its dedicated archive
     practice.flatMap((numbers, index) => numbers.map(n => ["0606", index + 1, n])));
   const limited = { ...access, archive0606: false, library: { ...access.library, pinnedId: key } };
   const view = libraryData(limited);
-  assert.equal(view.items.length, 2152);
+  assert.equal(view.items.length, 2524);
   assert.equal(view.pinnedId, null);
   assert.doesNotMatch(JSON.stringify(view), /logarithms-12/);
   for (const mode of ["full", "short"]) {
@@ -100,12 +102,14 @@ test("the past-paper presentation requires both grants and its dedicated archive
 });
 
 test("each paper requires its own grant for catalogue, direct links, pins and both lesson modes", async () => {
-  for (let mask = 0; mask < 8; mask++) {
-    const archive0606 = !!(mask & 1), archive9231 = !!(mask & 2), archive9709 = !!(mask & 4);
-    const scope = { ...access, archive0606, archive9231, archive9709 };
+  for (let mask = 0; mask < 16; mask++) {
+    const archive0606 = !!(mask & 1), archive9231 = !!(mask & 2), archive9709 = !!(mask & 4), archive0580 = !!(mask & 8);
+    const scope = { ...access, archive0580, archive0606, archive9231, archive9709 };
     const items = libraryData(scope).items;
-    assert.equal(items.length, 1996 + 52 * Number(archive0606) + 53 * Number(archive9231) + 103 * Number(archive9709));
-    for (const [id, allowed] of [["logarithms-12", archive0606], ["fm9231-fp1-c06-l21", archive9231],
+    assert.equal(items.length, 2341 + 27 * Number(archive0580) + 52 * Number(archive0606) +
+      53 * Number(archive9231) + 103 * Number(archive9709));
+    for (const [id, allowed] of [["ig0580-c12-l13", archive0580], ["ig0580-c24-l17", archive0580],
+      ["logarithms-12", archive0606], ["fm9231-fp1-c06-l21", archive9231],
       ["fm9231-fm-c15-l26", archive9231], ["fm9231-fm-c15-l28", archive9709],
       ["fm9231-fp2-c24-l54", archive9231], ["m9709-p1-c04-l07", archive9709],
       ["m9709-p23-c02-l14", archive9709], ["m9709-p23-c03-l15", archive9709],

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { build } from "esbuild";
 import { chromium } from "playwright";
 
-test("a slow lesson can still open, and retry preserves the selected lesson and mode", async t => {
+test("slow loads preserve the selected mode and a revoked 0580 grant closes the archive viewer", async t => {
   // Run the real library and sandboxed player with no private files or accounts.
   const bundle = await build({
     stdin: {
@@ -20,10 +20,10 @@ test("a slow lesson can still open, and retry preserves the selected lesson and 
   const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
   page.setDefaultTimeout(5000);
   await page.clock.install();
-  const item = { id: "review", course: "0606", n: 1, chapterNumber: 4, chapter: "Graphs",
+  const item = { id: "review", course: "0580", n: 1, chapterNumber: 18, chapter: "Curved graphs",
     title: "Review", section: "Practice", modes: ["full", "short"], revision: "1" };
-  const library = { items: [item, { ...item, id: "exam", title: "Exam", n: 2, archive: "0606" }],
-    courses: [["0606", "Additional Mathematics"]], revision: 1, archive0606: true, session: "test" };
+  const library = { items: [item, { ...item, id: "exam", title: "Exam", n: 2, archive: "0580" }],
+    courses: [["0580", "IGCSE Mathematics"]], revision: 1, archive0580: true, session: "test" };
   const slide = { contentType: "text/html", body: '<h1>Ready</h1><script>parent.postMessage({type:"ready"},"*")</script>' };
   const requests: string[] = [];
   let release!: () => void;
@@ -73,4 +73,13 @@ test("a slow lesson can still open, and retry preserves the selected lesson and 
   assert.equal(await page.locator("iframe").getAttribute("sandbox"), "allow-scripts");
   assert.deepEqual(requests, ["/api/presentations/deck/review/short",
     "/exam-archive/presentations/exam/short", "/exam-archive/presentations/exam/short"]);
+  // Only the archive scope changes. The library revision and the user stay the same.
+  library.archive0580 = false;
+  library.items = [item];
+  const reloaded = page.waitForRequest("**/api/presentations/library");
+  await page.clock.fastForward(16000);
+  await reloaded;
+  await button("Review · 40 min").waitFor();
+  assert.equal(await page.locator("iframe").count(), 0);
+  assert.equal(await button("Exam · 40 min").count(), 0);
 });

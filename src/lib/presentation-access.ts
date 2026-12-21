@@ -70,6 +70,7 @@ export async function requirePresentationAccess(token: string | undefined, heade
   ensure(!expected || expected === session, 404, "NOT_FOUND");
   const active = await activeExamArchiveSyllabuses(view.actor);
   return { role, actor: view.actor, session, library,
+    archive0580: role !== "furtherStudent" && active.includes("0580"),
     archive0606: role !== "furtherStudent" && active.includes("0606"),
     archive9231: active.includes("9231"),
     archive9709: role !== "furtherStudent" && active.includes("9709") };

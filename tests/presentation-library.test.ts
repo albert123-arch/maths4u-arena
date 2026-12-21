@@ -46,7 +46,7 @@ test("every private manifest row conforms to the source contract", () => {
     id: text.max(48), course: text, chapterNumber: positive, n: positive,
     section: text, title: text, focus: text.optional(), part: positive.optional(),
     short: z.string().regex(/^(fast=[1-9]\d*|route=class)$/).optional(),
-    archive: z.enum(["0606", "9231", "9709"]).optional(),
+    archive: z.enum(["0580", "0606", "9231", "9709"]).optional(),
     path: text.endsWith(".html"), sha: z.string().regex(/^[a-f0-9]{64}$/),
     minutes: positive.optional(),
   }).strict();
@@ -70,13 +70,13 @@ test("Lower Secondary links keep the stage and chapter even when lesson numbers 
 });
 
 test("the catalogue keeps source numbers, chapter order and short routes distinct", () => {
-  assert.equal(new Set(sources.map(row => row.sha)).size, 2204);
-  assert.equal(new Set(catalogue.map(row => row.id)).size, 2204);
-  assert.equal(new Set(catalogue.map(row => row.course + "/" + row.chapterNumber)).size, 139);
-  assert.equal(catalogue.flatMap(row => row.modes).length, 4322);
+  assert.equal(new Set(sources.map(row => row.sha)).size, 2576);
+  assert.equal(new Set(catalogue.map(row => row.id)).size, 2576);
+  assert.equal(new Set(catalogue.map(row => row.course + "/" + row.chapterNumber)).size, 163);
+  assert.equal(catalogue.flatMap(row => row.modes).length, 5066);
   for (const [course, count] of [["9709 P1", 157], ["9709 P2 & P3", 227], ["9709 M", 98], ["9709 S1", 87],
     ["9231 FP1", 158], ["9231 FP2", 246], ["9231 FM", 180], ["9231 FS", 125],
-    ["0606", 258], ["0862", 216], ["0862 S8", 224], ["0862 S9", 228]] as const) {
+    ["0580", 372], ["0606", 258], ["0862", 216], ["0862 S8", 224], ["0862 S9", 228]] as const) {
     assert.equal(catalogue.filter(x => x.course === course).length, count);
   }
   for (const entry of catalogue) {
@@ -117,6 +117,29 @@ test("completed chapters follow book order, preserving the original P1 chapters 
   assert.equal(nextPresentation(catalogue, start)?.item.n, 14);
   assert.equal(nextPresentation(limited, start)?.item.n, 15);
   assert.equal(linkedPresentation(limited, start.item, "#lesson-14-short"), null);
+});
+
+test("IGCSE Core and Extended keeps all 24 chapters in book order and gates only the past papers", () => {
+  const lessons = catalogue.filter(row => row.course === "0580");
+  const lengths = [12, 12, 12, 12, 12, 8, 13, 8, 14, 16, 14, 17, 15, 22, 24, 5, 13, 25, 15, 15, 25, 21, 25, 17];
+  assert.deepEqual(lessons.map(row => [row.chapterNumber, row.n]), lengths.flatMap((size, i) =>
+    Array.from({ length: size }, (_, n) => [i + 1, n + 1])));
+  const limited = lessons.filter(row => !row.archive);
+  for (const row of lessons) {
+    const pastPaper = row.n === lengths[row.chapterNumber - 1] ||
+      (row.chapterNumber === 12 && row.n === 13) || (row.chapterNumber === 24 && [13, 16].includes(row.n));
+    assert.equal(row.archive, pastPaper ? "0580" : undefined, row.id);
+    assert.deepEqual(row.modes, ["full", "short"]);
+  }
+  for (const mode of ["full", "short"] as const) {
+    for (const chapter of [12, 24]) {
+      const start = { item: item(`ig0580-c${chapter}-l12`), mode, slide: 0 };
+      assert.equal(nextPresentation(lessons, start)?.item.n, 13);
+      assert.equal(nextPresentation(limited, start)?.item.n, 14);
+      assert.equal(linkedPresentation(limited, start.item, "#lesson-13-short"), null);
+    }
+    assert.equal(nextPresentation(limited, { item: item("ig0580-c24-l15"), mode, slide: 0 }), null);
+  }
 });
 
 test("Additional Mathematics keeps short reviews and non-exam practice accessible across archive gaps", () => {
@@ -162,7 +185,8 @@ test("each registered chapter is pinned once, with English controls and no calen
   assert.deepEqual(paths.sort(), sources.map(row => row.path).sort());
   for (const source of sources) {
     const original = await readPinned(root, source);
-    const doc = renderDeck(original, source, "full", "test", "http://localhost", { archive0606: true, archive9231: true, archive9709: true });
+    const doc = renderDeck(original, source, "full", "test", "http://localhost",
+      { archive0580: true, archive0606: true, archive9231: true, archive9709: true });
     assert.ok(!/Year plan|scheduleQuery|daytag|classSlots|"slots":|"late":|202[67]-\d\d-\d\d|[\u0400-\u04ff]{2}|<script src=/i.test(doc), source.id);
     // S1 uses slot for its calendar. In mechanics lab.slot selects a part of a composite solid.
     if (source.course === "9709 S1") assert.doesNotMatch(doc, /"slot":/, source.id);
@@ -171,7 +195,7 @@ test("each registered chapter is pinned once, with English controls and no calen
     if (source.archive) {
       assert.throws(() => renderDeck(original, source, "full", "test", "http://localhost"), /Unsupported deck/);
       assert.throws(() => renderDeck(original, source, "full", "test", "http://localhost",
-        { archive0606: source.archive !== "0606", archive9231: source.archive !== "9231",
+        { archive0580: source.archive !== "0580", archive0606: source.archive !== "0606", archive9231: source.archive !== "9231",
           archive9709: source.archive !== "9709" }), /Unsupported deck/);
     } else if (usesChapterPlayer(source)) {
       assert.equal(source.short, source.course === "0606" ? "route=class" : "fast=1");

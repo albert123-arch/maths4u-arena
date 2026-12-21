@@ -66,7 +66,7 @@ async function verify() {
         try {
           path.search = query;
           const doc = renderDeck(html, source, mode as PresentationMode, "test", origin, {
-            archive0606: true, archive9231: true, archive9709: true,
+            archive0580: true, archive0606: true, archive9231: true, archive9709: true,
           });
           await Promise.all([
             original.goto(path.href),
