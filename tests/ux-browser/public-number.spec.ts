@@ -34,6 +34,7 @@ import {equationsReviewDeck} from "../../src/lib/public-equations-review-deck";
 import {perimeterDeck} from "../../src/lib/public-perimeter-deck";
 import {netsDeck} from "../../src/lib/public-nets-deck";
 import {solidsDeck} from "../../src/lib/public-solids-deck";
+import {mensurationReviewDeck} from "../../src/lib/public-mensuration-review-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -50,7 +51,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -267,6 +268,15 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(mensurationReviewDeck,[
+  ["mensuration-flat",perimeterDeck],["mensuration-circles",perimeterDeck],["geometry-nets-of-solids",netsDeck],
+  ["mensuration-prisms",solidsDeck],["mensuration-solids",solidsDeck],["mensuration-sectors",perimeterDeck],["mensuration-notch",perimeterDeck]
+],[
+  [3,[27,15,16,0],/336 square units.*78 units/],[6,[3,4],/40π.*20π/],
+  [13,[1,90,190,3],/C is opposite A/],[17,[0.6,1.4,0.8,6,12],/0.8 square units.*4.8 cubic units/],
+  [25,[5,13,0],/46 \+ 5π.*180 \+ 25π\/2/],[33,[4,7,2,65],/592π\/3.*120π/]
+]);
 
 checkPublicRoute(solidsDeck,["mensuration-prisms","mensuration-prism-surface","mensuration-cones","mensuration-spheres","mensuration-solids","mensuration-frustum"],[
   [1,[18,10,5,1,160],/900 cubic units.*460 square units.*Five faces/],

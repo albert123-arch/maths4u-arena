@@ -41,7 +41,8 @@ export const course=[
   {name:"Chapter review",section:"6.R",path:lessonPath+"/equations-review",anchor:"show",id:"equationsReview",topic:"equations-linear"},
   {name:"Perimeter and area in two dimensions",section:"7.1",path:lessonPath+"/perimeter-and-area-in-two-dimensions",anchor:"show",id:"perimeter",topic:"mensuration-metric"},
   {name:"Three-dimensional objects",section:"7.2",path:lessonPath+"/three-dimensional-objects",anchor:"show",id:"nets",topic:"geometry-solids-circle-terms"},
-  {name:"Surface areas and volumes of solids",section:"7.3",path:lessonPath+"/surface-areas-and-volumes-of-solids",anchor:"show",id:"solids",topic:"mensuration-prisms"}
+  {name:"Surface areas and volumes of solids",section:"7.3",path:lessonPath+"/surface-areas-and-volumes-of-solids",anchor:"show",id:"solids",topic:"mensuration-prisms"},
+  {name:"Chapter review",section:"7.R",path:lessonPath+"/mensuration-review",anchor:"show",id:"mensurationReview",topic:"mensuration-flat"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume"};
