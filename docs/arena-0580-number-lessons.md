@@ -37,3 +37,11 @@ Syllabus C1.2 and E1.2, pages 13 and 32. SoW table.row 11.2 and 11.3. Compare in
 4 public routes, 42 worked examples, 8 published experiments and 26 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 209 tasks (28 choice, 71 short, 110 written).
 
 Local checks passed with 6 native tests and 5 browser scenarios. Last checked item three-regions · ig0580-new-sets-v1-100. Next is Powers and roots · 1.1.0 · squares. Check the next syllabus and SoW rows before release.
+
+## 3 · Powers and roots · 0580-number-powers 1.1.0
+
+Syllabus C1.3 and E1.3, pages 13 and 32. SoW table.row 2.5. Recall squares through 15 and cubes for 1–5 and 10 in both directions. Compare changes in layers, undo a fourth power and keep negative bases in brackets.
+
+4 public routes, 40 worked examples, 10 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 204 tasks (23 choice, 76 short, 105 written).
+
+Local checks passed with 7 native tests and 5 browser scenarios. Last checked item mixed · ig0580-new-powers-v1-100. Next is Fractions, decimals and percentages · 1.1.0 · fractions. Check the next syllabus and SoW rows before release.

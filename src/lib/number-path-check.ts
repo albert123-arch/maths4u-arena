@@ -2,6 +2,10 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-powers-squares":["29","The side grows from 14 to 15. The difference between 225 and 196 is 29."],
+  "igcse-0580-powers-cubes":["100","A layer holds 25 blocks. Four layers remain, giving 100 blocks."],
+  "igcse-0580-powers-higher":["5","The square root of 625 is 25 and the square root of 25 is 5."],
+  "igcse-0580-powers-mixed":["-11","The cube is −27 and the square is 16. Their sum is −11."],
   "igcse-0580-sets-notation":["4","The eligible numbers are 9, 12, 15 and 18. The lower endpoint is excluded."],
   "igcse-0580-sets-two-regions":["3","The odd numbers are 1, 3, 5, 7 and 9. Removing multiples of three leaves 1, 5 and 7."],
   "igcse-0580-sets-two-counts":["8","There are 37 visitors in at least one activity. Adding 23 and 22 counts eight visitors twice."],

@@ -2,6 +2,30 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-powers-squares":{
+    objective:"Find the jump between square numbers",tier:"Core & Extended",
+    prediction:"If you add a border to two adjacent sides of a square, does the area always grow by an even number? Build consecutive squares.",
+    prompt:"A square display holds 196 tiles. Extend it by one row and one column to make the next larger square. How many extra tiles are needed?",
+    hints:["What is the side length now?","Count two new strips and the shared corner exactly once.","Going from side 5 to side 6 adds 5 plus 5 plus 1 tiles."],
+  },
+  "igcse-0580-powers-cubes":{
+    objective:"Rebuild a cube from its volume",tier:"Core & Extended",
+    prediction:"If a cube has twice the edge length, how many copies of the smaller cube will fit? Compare layers.",
+    prompt:"A solid cube consists of 125 unit cubes. Take off one complete top layer. How many unit cubes remain?",
+    hints:["Which number cubed is 125?","A layer contains the square of the edge length.","A cube of edge 3 has 27 blocks. Removing a layer of 9 leaves 18."],
+  },
+  "igcse-0580-powers-higher":{
+    objective:"Choose the correct root",tier:"Core & Extended",
+    prediction:"Does a fourth root reverse squaring once or twice? Try a positive perfect fourth power.",
+    prompt:"A sensor takes a positive whole number to its fourth power and displays 625. What was the starting number?",
+    hints:["Which power needs undoing?","Taking the square root twice undoes the fourth power of a positive number.","Starting at 81, the first square root is 9 and the second is 3."],
+  },
+  "igcse-0580-powers-mixed":{
+    objective:"Trace a negative sign through a calculation",tier:"Core & Extended",
+    prediction:"Compare a negative sign inside and outside a power. Does an odd exponent behave like an even one?",
+    prompt:"A machine cubes negative three, then adds the square of negative four. Find the output.",
+    hints:["Write the negative bases in brackets.","Work out the two powers separately before adding.","Cubing negative two gives −8. Squaring negative three gives 9. Together they give 1."],
+  },
   "igcse-0580-sets-notation":{
     objective:"Read a set rule and count distinct elements",tier:"Core & Extended",
     prediction:"If you include one more endpoint, will the count always increase? Test a value inside and outside the rule.",

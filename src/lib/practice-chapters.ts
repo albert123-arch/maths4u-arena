@@ -1,8 +1,9 @@
 // Only reviewed chapters can be selected. A URL never supplies a package or lesson ID.
 export const practiceChapters = [
   {slug:"mensuration", title:"Mensuration", anchor:"igcse-0580-mensuration-cones", topic:"cones", paper:1},
-  {slug:"number-sets", title:"Sets and Venn diagrams", anchor:"igcse-0580-sets-notation", topic:"notation", paper:0},
   {slug:"number-types", title:"Types of number", anchor:"igcse-0580-number-classify", topic:"classify", paper:0},
+  {slug:"number-sets", title:"Sets and Venn diagrams", anchor:"igcse-0580-sets-notation", topic:"notation", paper:0},
+  {slug:"number-powers", title:"Powers and roots", anchor:"igcse-0580-powers-squares", topic:"squares", paper:0},
 ];
 
 export const practiceChapter=(slug:unknown)=>practiceChapters.find(item=>item.slug===slug);

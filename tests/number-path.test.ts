@@ -11,6 +11,7 @@ import { practiceSet } from "../src/lib/mensuration-practice";
 import { practiceChapters } from "../src/lib/practice-chapters";
 
 const solutions:Record<string,number[]>={
+  "number-powers":[15**2-14**2,5**2*4,Math.sqrt(Math.sqrt(625)),(-3)**3+(-4)**2],
   "number-sets":[[9,12,15,18].length,[1,5,7].length,23+22-(43-6),13+11+9-3*4],
 };
 
