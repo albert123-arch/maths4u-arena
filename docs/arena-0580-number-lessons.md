@@ -1,0 +1,25 @@
+# Public lessons · IGCSE Mathematics 0580 · Number
+
+Stage 6 of the [public lesson plan](ARENA-PUBLIC-LESSONS-AND-PRACTICE-PLAN-RU.md). Verify each chapter before adding the next. The local sources are the 2025–27 syllabus v3 and the 0580/0980 Scheme of Work from 2025. [Source identities](arena-0580-mensuration-sow-audit.md). Count top-level Word tables and rows from one, including the header. The sessions are suggested individual study times. They do not set a school timetable.
+
+## 1 · Types of number · 0580-number-types 1.2.0
+
+Syllabus pp. 12 and 32, C1.1 and E1.1. SoW table 2 row 2. The two tiers share the objectives. Each of five existing routes now has a 60-minute English sequence with recall, prediction, comparison, a worked example, guided work, application and an exit question. The five sessions use 300 minutes. The independent challenges can replace part of guided work.
+
+The new teaching questions and graphics are original Maths4U work. A pupil can reveal a question, a relationship and an analogy in stages. Support is limited to the corresponding public lesson ID, edition and step. Each lab compares two trials. Switching formats retains work until reload. Teaching checks are ungraded. No AI, private files or assignments are involved.
+
+| Lesson key | Required action and evidence | Practice tasks | Checked MC / short / written suffixes |
+|---|---|---:|---|
+| classify | Place signed integers including zero, distinguish natural, rational and irrational numbers. Convert words and digits in both directions through billions. Classify exact roots and a recurring decimal. | 54 | 011 / 037 / 036 |
+| factors | Fit complete rows, justify primality by testing smaller divisors, enumerate factors and restricted multiples. Explain the case of 1. | 49 | 016 / 045 / 049 |
+| prime-products | Compare two trees, regroup the prime leaves, restore an exponent and make a square. Reject composite bases even when the product is correct. | 48 | 021 / 052 / 086 |
+| hcf-lcm | Use both common factors and common multiples of two numbers. Distinguish equal cuts, shared repeats and a delayed start. | 47 | 026 / 060 / 091 |
+| powers-and-reciprocals | Construct square and cube numbers with a rotatable stack. Reverse a power and a multiplication. Explain the exception at zero. | 50 | 031 / 068 / 096 |
+
+The sample uses the prefix `ig0580-new-types-v1-`. [Existing edition](arena-stage12g-types-of-number.md). All 31 choice, 77 short and 140 written items remain available, including the original 154. The standalone selector at `/practice?chapter=number-types` follows the published set without imposing a paper filter. The default remains Mensuration. Selection checks the public edition, visibility and question mapping. No practice component inside the lesson changed.
+
+**Local verification, 21 December 2026.** From about 14:51 to 15:22 Tashkent. About 5 minutes for baseline and source checks, 9 for content and models, 9 for build and lesson review, 8 for independent selection, retesting and recording. Some work overlapped. Webpack, ESLint, 47 native tests and 31 browser scenarios passed across the lesson and standalone batches. See [native checks](../tests/number-lessons.test.ts), [browser checks](../tests/ux-browser/number-lessons.spec.ts) and [selection checks](../tests/mensuration-practice.test.ts). Covered 30 new fields, 375 and 1280 px, touch, keyboard, retry, fullscreen fallback, actual A4 page counts, the original chapter assessments and the eight reference models. A separate Chrome check covered 1366 × 768, fullscreen and narrow widths. The network retry uses an intentional failure.
+
+Before and after, the ten practice entries, 248 task and version mappings, question summaries, 15 worked solutions for guest, synthetic student and simulated View as student, and 22 local table checksums matched. The local database was read-only. No signed-in live users, physical classroom panel or pupil trials. No publication or changes to the private library.
+
+**Handoff.** Last verified item in this chapter is powers-and-reciprocals, 096 in the practice sample and the zero-reciprocal exit. Next is Sets and Venn diagrams, 0580-number-sets 1.1.0, notation. Check C1.2/E1.2 and the distinction between shared and Extended notation before adding that chapter.

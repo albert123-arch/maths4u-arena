@@ -1,0 +1,7 @@
+// Only reviewed chapters can be selected. A URL never supplies a package or lesson ID.
+export const practiceChapters = [
+  {slug:"mensuration", title:"Mensuration", anchor:"igcse-0580-mensuration-cones", topic:"cones", paper:1},
+  {slug:"number-types", title:"Types of number", anchor:"igcse-0580-number-classify", topic:"classify", paper:0},
+];
+
+export const practiceChapter=(slug:unknown)=>practiceChapters.find(item=>item.slug===slug);

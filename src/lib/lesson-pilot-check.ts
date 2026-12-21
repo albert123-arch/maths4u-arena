@@ -1,4 +1,6 @@
 import { checkExact, type ExactField } from "./exact-answer";
+import { numberPilots } from "./number-lesson-index";
+import { checkNumberStep } from "./number-lesson-check";
 import { normalId, rootsId, symmetryPilot, prismPilot } from "./lesson-pilots";
 
 type Entry = [type: "set" | "number", value: string, hint: string, explanation: string];
@@ -37,6 +39,8 @@ const questions: Record<string, Record<string, Entry>> = {
 
 export type PilotResponse = { correct: boolean; feedback: string };
 export function checkPilotStep(lessonId: string, key: string, value: string): PilotResponse | undefined {
+  const number = numberPilots.find(pilot => pilot.id === lessonId);
+  if (number) return checkNumberStep(number.topic,key,value);
   const entries = questions[lessonId];
   if (!Object.hasOwn(questions,lessonId) || !Object.hasOwn(entries,key)) return;
   const [type,expected,hint,explanation] = entries[key];

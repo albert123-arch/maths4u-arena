@@ -2,7 +2,8 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useContext, useEffect, useRef, useState, useTransition } from "react";
-import type { MensurationPractice } from "@/lib/mensuration-practice";
+import { practiceChapters } from "@/lib/practice-chapters";
+import type { PracticeData } from "@/lib/mensuration-practice";
 import type { SquareQuestion } from "@/lib/square-model";
 import { Button, ButtonLink, Select } from "./controls";
 import { loadSquareQuestions, SelectedQuestion } from "./square-question";
@@ -11,13 +12,18 @@ import { ActorContext, ErrorNotice } from "./ui";
 import { useView } from "./view-state";
 import styles from "./standalone-practice.module.css";
 
-export type PracticeProps = { data: MensurationPractice; shared: boolean };
-type Practice = NonNullable<MensurationPractice>;
+export type PracticeProps = { data: PracticeData; shared: boolean };
+type Practice = NonNullable<PracticeData>;
 type Session = { sessionReady: boolean; sessionError: unknown };
 
 function filters(selection: Practice["selection"]) {
   const { topic, paper, mode } = selection;
-  return new URLSearchParams({ topic, paper: String(paper), mode });
+  const params = new URLSearchParams();
+  if (selection.chapter!=="mensuration") params.set("chapter",selection.chapter);
+  params.set("topic",topic);
+  if (paper) params.set("paper",String(paper));
+  params.set("mode",mode);
+  return params;
 }
 
 function href(selection: Practice["selection"], item?: string) {
@@ -40,22 +46,29 @@ export function StandalonePractice({ data, shared, sessionReady, sessionError }:
   return <div className={styles.practice}>
     <header className={styles.heading}>
       <h1>Practice</h1>
-      <span><span className={styles.course}>IGCSE Mathematics </span>0580 · Mensuration</span>
+      <span><span className={styles.course}>IGCSE Mathematics </span>0580</span>
+      <Select aria-label="Chapter" value={selection?.chapter ?? ""} disabled={pending} onChange={e=>{
+        const slug=e.target.value;
+        start(()=>router.push(slug==="mensuration"?"/practice":"/practice?chapter="+slug,{scroll:false}));
+      }}>
+        {!selection && <option value="" disabled>Choose a chapter</option>}
+        {practiceChapters.map(c=><option key={c.slug} value={c.slug}>{c.title}</option>)}
+      </Select>
     </header>
-    {data && selection && <fieldset className={styles.filters} disabled={pending} aria-label="Choose practice questions">
+    {data && selection && <fieldset className={styles.filters} data-shared={!selection.paper} disabled={pending} aria-label="Choose practice questions">
       <label><span>Topic</span>
         <Select value={selection.topic} onChange={e => change("topic", e.target.value)}>
-          {data.topics.map(t => <option key={t.key} value={t.key} disabled={!t.papers.includes(selection.paper)}>{t.title}</option>)}
+          {data.topics.map(t => <option key={t.key} value={t.key} disabled={!!selection.paper && !t.papers.includes(selection.paper)}>{t.title}</option>)}
         </Select>
       </label>
-      <label><span>Paper</span>
+      {selection.paper && <label><span>Paper</span>
         <Select value={selection.paper} onChange={e => change("paper", e.target.value)}>
           <option value="1">P1 · Core</option>
           <option value="2">P2 · Extended</option>
           <option value="3">P3 · Core</option>
           <option value="4">P4 · Extended</option>
         </Select>
-      </label>
+      </label>}
       <label><span>Answer type</span>
         <Select value={selection.mode} onChange={e => change("mode", e.target.value)}>
           <option value="short">Short answer</option>
@@ -71,7 +84,7 @@ export function StandalonePractice({ data, shared, sessionReady, sessionError }:
           shared={shared} sessionReady={sessionReady} pending={pending} />
       : <section className="card">
         <h2>No questions available for this selection</h2>
-        <p>{data ? "Choose another topic, paper or answer type." : "Practice currently covers IGCSE Mathematics 0580 Mensuration."}</p>
+        <p>{data ? "Choose another topic, paper or answer type." : "Choose an available IGCSE Mathematics 0580 chapter."}</p>
         {selection?.item && <ButtonLink href={href(selection)}>Open this set</ButtonLink>}
         {!selection && <ButtonLink href="/practice">Open default practice</ButtonLink>}
         <ButtonLink variant="text" href="/library">Question bank</ButtonLink>
@@ -116,7 +129,7 @@ function PracticeSet({ set, selection, shared, sessionReady, pending }: {
     <section className={styles.card} aria-labelledby="practice-position" aria-busy={pending}>
       <div className={styles.position}>
         <h2 id="practice-position" ref={heading} tabIndex={-1} aria-live="polite">Question {index + 1} of {questions.length}</h2>
-        <span>{selection.paper <= 2 ? "Non-calculator" : "Calculator allowed"}</span>
+        <span>{!selection.paper ? "Core & Extended" : selection.paper <= 2 ? "Non-calculator" : "Calculator allowed"}</span>
       </div>
       <div data-question-id={current.uid} data-mode={selection.mode} className={styles.content}>
         <SelectedQuestion key={current.uid + ":" + (actor?.id ?? "guest")} q={current.uid === initial.uid ? initial : current}

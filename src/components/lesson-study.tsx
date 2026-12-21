@@ -39,6 +39,7 @@ const ConeLesson = dynamic(() => import("./cone-lesson"));
 const NormalAreaLesson = dynamic(() => import("./normal-area-lesson"));
 const QuadraticRootsLesson = dynamic(() => import("./quadratic-roots-lesson"));
 const SymmetryLesson = dynamic(() => import("./symmetry-lesson"));
+const NumberLesson = dynamic(() => import("./number-lesson"));
 const PrismLesson = dynamic(() => import("./prism-lesson"));
 const exampleAnchor = (index: number) => "worked-example-" + (index + 1);
 const subscribeToHydration = () => () => {};
@@ -122,6 +123,7 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
     {pilot === normalPilot && <NormalAreaLesson path={lesson.topic.path}/>}
     {pilot === rootsPilot && <QuadraticRootsLesson path={lesson.topic.path}/>}
     {pilot === symmetryPilot && <SymmetryLesson path={lesson.topic.path}/>}
+    {pilot && "topic" in pilot && <NumberLesson key={pilot.id} pilot={pilot} path={lesson.topic.path}/>}
     {pilot === prismPilot && <PrismLesson path={lesson.topic.path}/>}
     {menu && menuRef && <LessonMenu menu={menuRef} title={menu.title} links={menu.links} display={menu.display} revision={revision}>
         {contents(true)}

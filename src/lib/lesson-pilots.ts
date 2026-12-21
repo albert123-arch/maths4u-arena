@@ -1,3 +1,5 @@
+import { numberPilots } from "./number-lesson-index";
+
 export const normalId = "orig_9709_s1_norm_normal_areas";
 export const rootsId = "orig_quadratics_factorisation";
 
@@ -71,7 +73,7 @@ export const prismPilot = {
   ],
 } as const;
 
-const pilots = [normalPilot, rootsPilot, symmetryPilot, prismPilot];
+const pilots = [normalPilot, rootsPilot, symmetryPilot, prismPilot, ...numberPilots];
 
 export function isPilotSummary(view?: string | string[]) {
   return pilots.some(pilot => view === pilot.prefix + "-summary");

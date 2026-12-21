@@ -66,3 +66,30 @@ test("links preserve the selected question and cannot substitute an unavailable 
   assert.equal(practiceSet(topic("prisms"), visible, 2, true, capacity), null);
   assert.equal(practiceSet(topic("prisms"), visible, 4, true, capacity)?.initial.uid, capacity);
 });
+
+test("the five Types of number sets retain all public tasks, without invented paper labels",()=>{
+  const types=contentPackage("0580-number-types","1.2.0");
+  const allowed=new Map(types.questions.map(q=>[q.id,q.id]));
+  assert.deepEqual(practiceSelection({chapter:"number-types"}),{topic:"classify",mode:"short",paper:undefined,item:undefined});
+  assert.equal(practiceSelection({chapter:"number-types",paper:"2"}),null);
+  assert.equal(practiceSelection({chapter:["number-types"]}),null);
+  const seen=new Set<string>();
+  for(const lesson of types.lessons) {
+    const t=packageTopic(lesson.id,types.version)!;
+    const before=squarePublicLesson(t,allowed,{});
+    assert.equal(practiceSet(t,allowed,1,false),null);
+    for(const written of [true,false]) {
+      const set=practiceSet(t,allowed,undefined,written)!;
+      const expected=before.questions.filter(q=>q.manual===written);
+      assert.deepEqual(set.questions.map(q=>q.uid),expected.map(q=>q.uid));
+      assert.equal(set.initial.uid,expected[0].uid);
+      assert.equal(practiceSet(t,new Map(),undefined,written),null);
+      assert.equal(practiceSet(t,allowed,undefined,written,first),null);
+      for(const q of set.questions) {
+        assert.ok(!seen.has(q.uid));
+        seen.add(q.uid);
+      }
+    }
+  }
+  assert.equal(seen.size,248);
+});

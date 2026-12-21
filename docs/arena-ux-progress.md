@@ -1197,3 +1197,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Completed Read and Presentation on all 13 existing routes. Added 12 English sequences, a pyramid comparison, 71 ungraded fields, interactive SVG and 3D experiments and A4 handouts. Preserved the original lesson practice and standalone Practice.
 - [C/E5.1–5.5, task evidence, timings and scope](arena-0580-mensuration-lessons.md) cover 42 native tests, 62 browser scenarios, 678 unchanged task mappings and 22 matching table checksums. One slow desktop load was not reproduced in ten follow-up visits. No production writes, push or deployment.
+
+### 2026-12-21 · Stage 6 · 0580 Number · 1 · Types of number
+
+- Added five public English Read and Presentation lessons, five interactive experiments, 30 ungraded checks and five illustrated A4 summaries. Added the chapter to standalone Practice. The default and all 248 in-lesson tasks are unchanged.
+- [C1.1 and E1.1, edition, verification and continuation](arena-0580-number-lessons.md). Local Webpack, lint, 47 native tests and 31 browser scenarios passed. No push, deployment or private presentation changes.

@@ -89,15 +89,15 @@
 .coordinates input { width: 100%; }
 .coordinates .finding { margin: 0; }
 @media (min-width: 990px) and (max-height: 860px) {
-  [data-lesson-format="measure"] .slide, [data-lesson-format="fold"] .slide, [data-lesson-format="layers"] .slide {
+  [data-lesson-format="number"] .slide, [data-lesson-format="measure"] .slide, [data-lesson-format="fold"] .slide, [data-lesson-format="layers"] .slide {
     font-size: clamp(1.05rem, 2.6vh, 1.3rem);
     line-height: 1.4;
   }
-  [data-lesson-format="measure"] .slide .card, [data-lesson-format="fold"] .slide .card, [data-lesson-format="layers"] .slide .card { padding-block: var(--sp-3); }
+  [data-lesson-format="number"] .slide .card, [data-lesson-format="measure"] .slide .card, [data-lesson-format="fold"] .slide .card, [data-lesson-format="layers"] .slide .card { padding-block: var(--sp-3); }
   .slide .coordinates, .slide .measurements { gap: var(--sp-2); }
   .slide .measurements .table { margin-top: 0; }
   .slide .measurements th, .slide .measurements td { padding-block: var(--sp-1); }
-  [data-lesson-format="measure"] .slide .figure svg { max-height: 36vh; }
+  [data-lesson-format="number"] .slide .figure svg, [data-lesson-format="measure"] .slide .figure svg { max-height: 36vh; }
   [data-lesson-format="measure"] .slide .figure .actions label { display: flex; gap: var(--sp-2); align-items: center; }
   [data-lesson-format="measure"] .slide .figure .actions { padding-block: 0; }
 }
