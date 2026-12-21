@@ -15,6 +15,7 @@ export const practiceChapters = [
   {slug:"number-rates", title:"Rates", anchor:"igcse-0580-rates-pay-exchange", topic:"pay-exchange", paper:1},
   {slug:"number-percentages", title:"Percentages", anchor:"igcse-0580-percentages-amounts", topic:"amounts", paper:1},
   {slug:"number-calculator", title:"Using a calculator", anchor:"igcse-0580-calc-enter-expressions", topic:"enter-expressions", paper:3},
+  {slug:"number-time", title:"Time", anchor:"igcse-0580-time-units", topic:"units", paper:1},
 ];
 
 export const practiceChapter=(slug:unknown)=>practiceChapters.find(item=>item.slug===slug);

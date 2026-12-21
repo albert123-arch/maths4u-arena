@@ -133,3 +133,11 @@ Syllabus C1.14 and E1.14, pages 16 and 35. SoW table.row 7.12. Use the published
 4 public routes, 40 worked examples, 6 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 208 tasks (36 choice, 69 short, 103 written).
 
 Local checks passed with 18 native tests and 5 browser scenarios. Last checked item money-and-time-display · ig0580-new-ch14-v1-100. Next is Time · 1.1.0 · units. Check the next syllabus and SoW rows before release.
+
+## 15 · Time · 0580-number-time 1.1.0
+
+Syllabus C1.15 and E1.15, pages 16 and 36. SoW table.row 2.6. Connect seconds through years, the 365-day convention, clock notation, crossing midnight and a timetable connection after converting both readings to one local time.
+
+4 public routes, 40 worked examples, 6 published experiments and 29 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 210 tasks (26 choice, 80 short, 104 written).
+
+Local checks passed with 19 native tests and 5 browser scenarios. Last checked item timetables · ig0580-new-ch15-v1-099. Next is Money · 1.1.0 · totals-and-change. Check the next syllabus and SoW rows before release.

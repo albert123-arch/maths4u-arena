@@ -7,6 +7,10 @@ export type Investigation = {
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-time-units":{chapter:"0580-number-time",version:"1.1.0"},
+  "igcse-0580-time-clocks":{chapter:"0580-number-time",version:"1.1.0"},
+  "igcse-0580-time-elapsed":{chapter:"0580-number-time",version:"1.1.0"},
+  "igcse-0580-time-timetables":{chapter:"0580-number-time",version:"1.1.0"},
   "igcse-0580-calc-enter-expressions":{chapter:"0580-number-calculator",version:"1.1.0"},
   "igcse-0580-calc-read-display":{chapter:"0580-number-calculator",version:"1.1.0"},
   "igcse-0580-calc-precision-and-checking":{chapter:"0580-number-calculator",version:"1.1.0"},

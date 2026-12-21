@@ -2,6 +2,30 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-time-units":{
+    objective:"Carry seconds into minutes",tier:"Core & Extended",
+    prediction:"When seconds add to more than 60, what happens to the minute count? Check the total in seconds.",
+    prompt:"A timer records 3 minutes 48 seconds, then 2 minutes 37 seconds. Find the combined time in seconds.",
+    hints:["How many seconds are in the five complete minutes?","Convert the two durations to seconds separately before adding.","For 1 minute 50 seconds plus 20 seconds, the total is 110 plus 20 seconds, or 130 seconds."],
+  },
+  "igcse-0580-time-clocks":{
+    objective:"Place noon and midnight on a clock",tier:"Core & Extended",
+    prediction:"What happens to the 24-hour reading as the hour hand crosses noon? Compare with crossing midnight.",
+    prompt:"An analogue clock shows the minute hand on 8 and the hour hand between 2 and 3 in the afternoon. How many minutes have passed since noon?",
+    hints:["Each numbered interval on the dial represents how many minutes?","Read the time as a 24-hour time, then measure from noon.","At 1.25 p.m. the 24-hour reading is 13 25. It is 85 minutes past noon."],
+  },
+  "igcse-0580-time-elapsed":{
+    objective:"Split a duration at midnight",tier:"Core & Extended",
+    prediction:"Does a smaller arrival clock reading mean a negative duration? Move the arrival into the next day.",
+    prompt:"A telescope starts recording at 22 46 and stops at 01 19 the next morning. Find the recording time in minutes.",
+    hints:["How long is the first part up to midnight?","Add the minutes before midnight to those after midnight.","From 23 40 to 00 15 the two parts are 20 minutes and 15 minutes, making 35 minutes."],
+  },
+  "igcse-0580-time-timetables":{
+    objective:"Read a connection in local time",tier:"Core & Extended",
+    prediction:"When the destination is ahead, which clock should you use to compare arrival with a local departure?",
+    prompt:"A ferry leaves at 09 25 and travels for 1 hour 50 minutes. The destination is 45 minutes ahead. A bus leaves there at 12 18 local time. How many minutes are available for the connection?",
+    hints:["Which reading is in the departure time zone?","Add the journey duration, then adjust the arrival to the destination clock before comparing.","A flight reaching a destination at 14 10 on the original clock arrives at 15 10 locally if the destination is one hour ahead."],
+  },
   "igcse-0580-calc-enter-expressions":{
     objective:"Enter the entire denominator",tier:"Core & Extended",
     prediction:"Compare dividing by a sum with dividing by the first number and then adding the second. Which entry matches the fraction bar?",

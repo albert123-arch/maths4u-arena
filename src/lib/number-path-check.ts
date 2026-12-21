@@ -2,6 +2,10 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-time-units":["385","Five minutes give 300 seconds. The remaining 48 and 37 seconds add 85 more."],
+  "igcse-0580-time-clocks":["160","The hands show 2.40 p.m., or 14 40. This is 2 hours 40 minutes after noon."],
+  "igcse-0580-time-elapsed":["153","There are 74 minutes before midnight and 79 after it. Their sum is 153 minutes."],
+  "igcse-0580-time-timetables":["18","Arrival is 11 15 on the original clock and 12 00 locally. The bus leaves 18 minutes later."],
   "igcse-0580-calc-enter-expressions":["12","The numerator is 84 and the denominator is 7. The quotient is 12."],
   "igcse-0580-calc-read-display":["0.608","The display represents 0.000608 m. This is 0.608 mm."],
   "igcse-0580-calc-precision-and-checking":["168","The multiplier 39 cancels the divisor 13 and leaves a factor of 3. Three times 56 is 168."],
