@@ -31,7 +31,8 @@ export const course=[
   {name:"Operations on fractions",section:"5.2",path:lessonPath+"/operations-on-fractions",anchor:"show",id:"fractions",topic:"operations-fraction-multiply-divide"},
   {name:"Percentages",section:"5.3",path:lessonPath+"/percentages",anchor:"show",id:"percentages",topic:"percentages-amounts"},
   {name:"Standard form",section:"5.4",path:lessonPath+"/standard-form",anchor:"show",id:"standard",topic:"standard-form-large-numbers"},
-  {name:"Your calculator and standard form",section:"5.5",path:lessonPath+"/your-calculator-and-standard-form",anchor:"show",id:"calculator",topic:"calc-read-display"}
+  {name:"Your calculator and standard form",section:"5.5",path:lessonPath+"/your-calculator-and-standard-form",anchor:"show",id:"calculator",topic:"calc-read-display"},
+  {name:"Estimation",section:"5.6",path:lessonPath+"/estimation",anchor:"show",id:"estimation",topic:"estimation-estimate-calculations"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form"};
@@ -80,6 +81,8 @@ export function publicLessonFor(topicId:string){
 // Some readers support several sections of the public book.
 // The original link remains first and the learner can also enter a more specific lesson.
 const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof course[number]["id"][]>>={
+  "estimation-rounding-places":["estimation"],"estimation-significant-figures":["estimation"],
+  "estimation-estimate-calculations":["estimation"],"estimation-appropriate-accuracy":["estimation"],
   "statistics-data-and-tables":["organising"],"statistics-frequency-tables":["organising"],
   "geometry-plane-figures":["triangles","quads","polygons"],
   "geometry-geometrical-constructions":["triangles","construction"],

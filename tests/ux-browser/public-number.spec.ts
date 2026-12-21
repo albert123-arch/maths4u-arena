@@ -24,6 +24,7 @@ import {fractionsDeck} from "../../src/lib/public-fractions-deck";
 import {percentagesDeck} from "../../src/lib/public-percentages-deck";
 import {standardDeck} from "../../src/lib/public-standard-deck";
 import {calculatorDeck} from "../../src/lib/public-calculator-deck";
+import {estimationDeck} from "../../src/lib/public-estimation-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -40,7 +41,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -256,6 +257,32 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(estimationDeck,["estimation-rounding-places","estimation-significant-figures","estimation-estimate-calculations","estimation-appropriate-accuracy"],[
+  [1,[54.4,51.3,1,1],/Estimate = 0 · original = 3.1 · Underestimate/],
+  [6,[197,5.2,200,5,3],/Estimate = 40 .* Overestimate/],
+  [11,[61.3,7.84,0.42],/60 × 8 ÷ 0.4 ≈ 1200/],
+  [16,[55,7],/7² = 49 · too small · 7 < √55 < 8/],
+  [20,[80,76],/Absolute error = 4 · percentage error = 5%/],
+  [24,[15,5.74,88],/Estimate \$90.00 · cost \$86.10 · \$1.90 left/],
+  [27,[365,28,2],/groups 13.*needed 14.*13.04/]
+]);
+test("5.6 switch calculation, test neighbouring squares, and recognise a decision reversal",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(estimationDeck.path+"#show/full/8");
+  await button(lab,"Add").press("Enter");
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/Estimate = 105 · original = 105.7/);
+  await button(lab,"Subtract").press("Space");
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/Estimate = 3 · original = 3.1/);
+  await page.goto(estimationDeck.path+"#show/full/16");
+  await button(lab,"One more").press("Enter");
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/12² = 144 · too small/);
+  await button(lab,"One more").click();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/13² = 169 · too large/);
+  await page.goto(estimationDeck.path+"#show/full/24");
+  await expect(lab).toContainText("looks affordable");
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/1.44 short/);
 });
 
 checkPublicRoute(calculatorDeck,["calc-enter-expressions","calc-read-display","calc-precision-and-checking"],[
