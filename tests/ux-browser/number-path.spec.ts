@@ -87,6 +87,26 @@ for(const chapter of new Set(Object.values(numberEditions).map(e=>e.chapter))) {
     await expect(page.getByRole("combobox",{name:"Chapter",exact:true})).toHaveValue(slug);
     const task=page.locator("[data-question-id]");
     await expect(task).toHaveCount(1);
+    const papers=page.getByRole("combobox",{name:"Paper",exact:true});
+    const topics=page.getByRole("combobox",{name:"Topic",exact:true});
+    if(chapter==="0580-number-sets" || chapter==="0580-number-equivalent-forms" || chapter==="0580-number-indices") {
+      await topics.selectOption({index:3});
+      await expect(page.locator("#practice-position + span")).toHaveText("Extended");
+      await topics.selectOption({index:0});
+      await expect(page.locator("#practice-position + span")).toHaveText("Core & Extended");
+    }
+    if(["0580-number-limits-of-accuracy","0580-number-standard-form","0580-number-percentages"].includes(chapter)) {
+      const advanced=topics.locator("option").last();
+      await expect(advanced).toHaveJSProperty("disabled",true);
+      await papers.selectOption("2");
+      await expect(advanced).toHaveJSProperty("disabled",false);
+      await papers.selectOption("1");
+      await expect(advanced).toHaveJSProperty("disabled",true);
+    }
+    if(["0580-number-surds","0580-number-exponential-growth-decay","0580-number-calculator"].includes(chapter)) {
+      await expect(papers.locator('option[value="1"]')).toHaveJSProperty("disabled",true);
+      await expect(papers.locator('option[value="4"]')).toHaveJSProperty("disabled",false);
+    }
     const before=await task.getAttribute("data-question-id");
     await page.getByRole("button",{name:"Next question"}).click();
     await expect(task).not.toHaveAttribute("data-question-id",before!);

@@ -4,6 +4,7 @@ import { db } from "./prisma";
 import { publicLearningTopic } from "./public-learning-topic";
 import { questionSummary, questionsForTopic, squarePublicQuestion, usesWrittenPractice } from "./square-content";
 import { visibleSquareMappings } from "./square-learning";
+import { investigations } from "./number-investigations";
 import { practiceChapter } from "./practice-chapters";
 import { igcsePaperFilter, igcsePaperNumbers, restrictedPaperPractice, type QuadraticTopic } from "./square-model";
 
@@ -72,7 +73,7 @@ export async function standalonePractice(query: Query) {
   const set = (selection.paper ? selected.papers.includes(selection.paper) : !selected.papers.length)
     ? practiceSet(topic, await visibleSquareMappings(null, topic), selection.paper, selection.mode === "written", selection.item)
     : null;
-  return { topics, selection:{...selection, chapter:entry.slug}, set };
+  return { topics, selection:{...selection, chapter:entry.slug, tier:investigations[lesson.id]?.tier ?? "Core & Extended"}, set };
 }
 
 export type PracticeData = Awaited<ReturnType<typeof standalonePractice>>;

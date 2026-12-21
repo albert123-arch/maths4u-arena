@@ -12,6 +12,7 @@ import { practiceSet } from "../src/lib/mensuration-practice";
 import { practiceChapters } from "../src/lib/practice-chapters";
 
 const solutions:Record<string,number[]>={
+  "number-limits-of-accuracy":[1835/100,650+10/2-1,42.5*27.5,84.5/6.5],
   "number-estimation":[Math.round(12.946*10)/10,796/100000,50*80/20,Math.ceil(16.2/4)],
   "number-standard-form":[String(308000000).length-1,Math.floor(Math.log10(0.0000806)),Math.floor(Math.log10(4e6*7e-3)),(103000-96000)/1000],
   "number-indices":[2*3+4,6**0/(6**(-2)),8**4/4**5,1/Math.cbrt(125)**2],

@@ -7,6 +7,10 @@ export type Investigation = {
 export type CheckKey = [value:string,explanation:string];
 
 export const numberEditions:Record<string,{chapter:string;version:string}> = {
+  "igcse-0580-bounds-single-measurements":{chapter:"0580-number-limits-of-accuracy",version:"1.1.0"},
+  "igcse-0580-bounds-error-intervals":{chapter:"0580-number-limits-of-accuracy",version:"1.1.0"},
+  "igcse-0580-bounds-sums-products":{chapter:"0580-number-limits-of-accuracy",version:"1.1.0"},
+  "igcse-0580-bounds-quotients-decisions":{chapter:"0580-number-limits-of-accuracy",version:"1.1.0"},
   "igcse-0580-estimation-rounding-places":{chapter:"0580-number-estimation",version:"1.1.0"},
   "igcse-0580-estimation-significant-figures":{chapter:"0580-number-estimation",version:"1.1.0"},
   "igcse-0580-estimation-estimate-calculations":{chapter:"0580-number-estimation",version:"1.1.0"},

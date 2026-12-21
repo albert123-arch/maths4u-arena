@@ -2,6 +2,10 @@ import {checkExact} from "./exact-answer";
 import {numberEdition,type CheckKey} from "./number-path";
 
 export const cases:Record<string,CheckKey>={
+  "igcse-0580-bounds-single-measurements":["18.35","Half of 0.1 is 0.05. Subtracting it from 18.4 gives 18.35 metres."],
+  "igcse-0580-bounds-error-intervals":["654","The possible values start at 645 g and stay below 655 g. The greatest whole value is 654 g."],
+  "igcse-0580-bounds-sums-products":["1168.75","The upper endpoints are 42.5 and 27.5. Their product is 1168.75. The true area is strictly below that value."],
+  "igcse-0580-bounds-quotients-decisions":["13","Use 84.5 metres and 6.5 seconds. Their quotient is 13 metres per second, an upper boundary."],
   "igcse-0580-estimation-rounding-places":["12.9","The midpoint between 12.9 and 13.0 is 12.95. The measured value lies just below it."],
   "igcse-0580-estimation-significant-figures":["0.00796","Keep 7, 9 and 6. The following digit is 4, so the rounded value is 0.00796."],
   "igcse-0580-estimation-estimate-calculations":["200","The estimate is 50 times 80 divided by 20, giving 200."],

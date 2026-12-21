@@ -93,3 +93,11 @@ Syllabus C1.9 and E1.9, pages 14 and 34. SoW table.row 4.3. Check midpoints, lea
 4 public routes, 40 worked examples, 9 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 210 tasks (40 choice, 66 short, 104 written).
 
 Local checks passed with 13 native tests and 5 browser scenarios. Last checked item appropriate-accuracy · ig0580-new-est-v1-099. Next is Limits of accuracy · 1.1.0 · single-measurements. Check the next syllabus and SoW rows before release.
+
+## 10 · Limits of accuracy · 0580-number-limits-of-accuracy 1.1.0
+
+Syllabus C1.10 and E1.10, pages 14 and 34. SoW table.row 10.5. Distinguish a half-open measurement interval from a largest whole reading. Bounds on areas and rates are Extended only. Distance and time stay positive. The standalone selector labels unfiltered Extended lessons and disables papers unavailable for a chapter. After replacing an unreliable option matcher with the actual disabled property, all nine independent route checks passed alongside the four lesson scenarios.
+
+4 public routes, 40 worked examples, 8 published experiments and 28 existing ungraded prompts in the lesson sequence. Added 4 independent applications with progressive hints and separate analogies. Practice retained 209 tasks (28 choice, 70 short, 111 written).
+
+Local checks passed with 14 native tests and 5 browser scenarios. Last checked item quotients-decisions · ig0580-new-ch10-v1-099. Next is Ratio and proportion · 1.1.0 · simplifying. Check the next syllabus and SoW rows before release.

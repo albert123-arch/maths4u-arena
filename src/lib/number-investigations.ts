@@ -2,6 +2,30 @@ import type { Investigation } from "./number-path";
 
 // English teaching prompts for the public editions only. Answers stay on the server.
 export const investigations:Record<string,Investigation>={
+  "igcse-0580-bounds-single-measurements":{
+    objective:"Build the interval around a measurement",tier:"Core & Extended",
+    prediction:"When the rounding unit becomes ten times smaller, what happens to the width of the interval?",
+    prompt:"A platform is recorded as 18.4 m to the nearest tenth of a metre. Find its lower bound in metres.",
+    hints:["What is the spacing between neighbouring readings?","Move half a rounding unit down from the given measurement.","For 6.2 m to the nearest 0.1 m the lower boundary lies 0.05 m below 6.2 m."],
+  },
+  "igcse-0580-bounds-error-intervals":{
+    objective:"Check which endpoint belongs",tier:"Core & Extended",
+    prediction:"Two recorded masses are one rounding unit apart. Can they both include the point where their intervals meet?",
+    prompt:"A container is labelled 650 g to the nearest 10 g. A scale displays whole grams. What is the greatest possible reading in whole grams?",
+    hints:["Which reading rounds up to 660 g?","The upper boundary is excluded. Look one whole gram below it.","For 90 g to the nearest 10 g the interval ends just before 95 g. The last whole reading is 94 g."],
+  },
+  "igcse-0580-bounds-sums-products":{
+    objective:"Choose endpoints for a product",tier:"Extended",
+    prediction:"For a rectangle with positive side lengths, which pair of endpoints gives the largest possible product? Is the boundary attained?",
+    prompt:"A rectangular poster measures 42 cm by 27 cm, each to the nearest centimetre. Find the upper bound for its area in square centimetres.",
+    hints:["Both lengths are positive. What makes their product larger?","Find the upper endpoint of each length separately. Multiply those endpoints.","For sides recorded as 6 cm and 3 cm to the nearest centimetre, the upper product uses 6.5 and 3.5."],
+  },
+  "igcse-0580-bounds-quotients-decisions":{
+    objective:"Bound a rate without rounding early",tier:"Extended",
+    prediction:"To maximise a positive speed, should both measurements increase? Try varying time while keeping distance fixed.",
+    prompt:"A robot travels 84 m in 7 s. Each reading is rounded to the nearest whole unit. Find the upper bound for speed in metres per second.",
+    hints:["Which change to the time makes the quotient larger?","Use the upper distance boundary and the lower time boundary.","With upper distance 30.5 and lower time 2.5 the upper rate is 30.5 divided by 2.5."],
+  },
   "igcse-0580-estimation-rounding-places":{
     objective:"Read the midpoint before rounding",tier:"Core & Extended",
     prediction:"Move just below and then just above a midpoint on a number line. Which neighbouring value is nearer each time?",

@@ -63,10 +63,10 @@ export function StandalonePractice({ data, shared, sessionReady, sessionError }:
       </label>
       {selection.paper && <label><span>Paper</span>
         <Select value={selection.paper} onChange={e => change("paper", e.target.value)}>
-          <option value="1">P1 · Core</option>
-          <option value="2">P2 · Extended</option>
-          <option value="3">P3 · Core</option>
-          <option value="4">P4 · Extended</option>
+          <option value="1" disabled={!data.topics.some(t=>t.papers.includes(1))}>P1 · Core</option>
+          <option value="2" disabled={!data.topics.some(t=>t.papers.includes(2))}>P2 · Extended</option>
+          <option value="3" disabled={!data.topics.some(t=>t.papers.includes(3))}>P3 · Core</option>
+          <option value="4" disabled={!data.topics.some(t=>t.papers.includes(4))}>P4 · Extended</option>
         </Select>
       </label>}
       <label><span>Answer type</span>
@@ -129,7 +129,7 @@ function PracticeSet({ set, selection, shared, sessionReady, pending }: {
     <section className={styles.card} aria-labelledby="practice-position" aria-busy={pending}>
       <div className={styles.position}>
         <h2 id="practice-position" ref={heading} tabIndex={-1} aria-live="polite">Question {index + 1} of {questions.length}</h2>
-        <span>{!selection.paper ? "Core & Extended" : selection.paper <= 2 ? "Non-calculator" : "Calculator allowed"}</span>
+        <span>{!selection.paper ? selection.tier : selection.paper <= 2 ? "Non-calculator" : "Calculator allowed"}</span>
       </div>
       <div data-question-id={current.uid} data-mode={selection.mode} className={styles.content}>
         <SelectedQuestion key={current.uid + ":" + (actor?.id ?? "guest")} q={current.uid === initial.uid ? initial : current}
