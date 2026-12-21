@@ -11,7 +11,8 @@ export const course=[
   {name:"Rounding numbers",section:"1.7",path:lessonPath+"/rounding-numbers",anchor:"show",id:"rounding",topic:"estimation-rounding-places"},
   {name:"Chapter review",section:"1.R",path:lessonPath+"/number-review",anchor:"show",id:"review",topic:"classify"},
   {name:"Using letters to represent unknown values",section:"2.1",path:lessonPath+"/using-letters",anchor:"show",id:"letters",topic:"intro-algebra-letters"},
-  {name:"Substitution",section:"2.2",path:lessonPath+"/substitution",anchor:"show",id:"substitution",topic:"intro-algebra-substitution"}
+  {name:"Substitution",section:"2.2",path:lessonPath+"/substitution",anchor:"show",id:"substitution",topic:"intro-algebra-substitution"},
+  {name:"Simplifying expressions",section:"2.3",path:lessonPath+"/simplifying-expressions",anchor:"show",id:"simplifying",topic:"manipulation-collect-like-terms"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra"};
@@ -26,7 +27,7 @@ export type Model=NumberModel|FactorModel|PrimeModel|PowerModel|ActivityModel;
 export type Card={
   n:number; title:string; prompt:string; model:Model; seed:number[];
   choices?:string[]; answer:string; hint:string; steps:string[];
-  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product"|"precision"|"expression";
+  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product"|"precision"|"expression"|"collected";
 };
 export const powerReaders=["squares","cubes","higher","mixed"] as const;
 export const pathLessons={
@@ -34,7 +35,8 @@ export const pathLessons={
   "operations-operation-order":"order",
   "estimation-rounding-places":"rounding","estimation-significant-figures":"rounding","estimation-estimate-calculations":"rounding","estimation-appropriate-accuracy":"rounding",
   "intro-algebra-letters":"letters",
-  "intro-algebra-substitution":"substitution","intro-algebra-formulae":"substitution"
+  "intro-algebra-substitution":"substitution","intro-algebra-formulae":"substitution",
+  "manipulation-collect-like-terms":"simplifying","af-factorise-and-restrict":"simplifying"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");

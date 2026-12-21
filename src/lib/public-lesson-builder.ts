@@ -8,7 +8,7 @@ export function lessonCards<T extends Model>(){
     if(example)examples.push(example);
   }
   function ask(title:string,prompt:string,model:T,seed:number[],answer:number|string|number[],
-    hint:string,first:string,last:string,options?:string[]|"ordered"|"precision"|"product"|"expression"){
+    hint:string,first:string,last:string,options?:string[]|"ordered"|"precision"|"product"|"expression"|"collected"|"simplest"){
     const choices=Array.isArray(options)?options:undefined;
     cards.push({n:cards.length+1,title,prompt,model,seed,answer:String(answer),hint,steps:[first,last],choices,
       format:choices?"pick":typeof options==="string"?options:Array.isArray(answer)?"set":"value"});

@@ -1,6 +1,7 @@
 import {roundingLabs} from "./public-rounding-tools";
 import {lettersLabs} from "./public-letters-tools";
 import {substitutionLabs} from "./public-substitution-tools";
+import {simplifyingLabs} from "./public-simplifying-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -14,6 +15,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...simplifyingLabs,
   ...substitutionLabs,
   ...lettersLabs,
   ...roundingLabs,

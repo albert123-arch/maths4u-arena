@@ -8,9 +8,22 @@ export function assessExpression(q:Card,values:string[]):Result{
   if(values.length!==1||!raw)return {correct:false,message:"Complete each answer box."};
   const variables=[...new Set(q.answer.match(/[a-z]/g))];
   const syntax={correct:false,message:"Use "+variables.join(", ")+" with numbers, brackets and operations. Enter only the expression, without an equals sign."};
-  if(q.format!=="expression"||raw.length>140||!/^[a-z0-9\s.+*/×÷·^²³⁴⁵⁶()−-]+$/i.test(raw))return syntax;
+  const collected=q.format==="collected";
+  if((q.format!=="expression"&&!collected)||raw.length>140||!/^[a-z0-9\s.+*/×÷·^²³⁴⁵⁶()−-]+$/i.test(raw))return syntax;
   try{
-    const ok=checkExact({type:"polynomial",key:"rule",label:"Expression",variables,expected:q.answer},raw);
+    const field={type:"polynomial",key:"rule",label:"Expression",variables,expected:q.answer} as const;
+    const input=raw.replace(/[²³⁴⁵⁶]/g,v=>"^"+("²³⁴⁵⁶".indexOf(v)+2));
+    const ok=checkExact(field,input);
+    if(ok&&collected){
+      // These public self-checks ask for integer coefficients with repeated letters combined.
+      const terms=input.replace(/\s/g,"").split(/[+−-]/).filter(Boolean);
+      const compact=terms.every(term=>{
+        const letters=term.match(/[a-z]/g)??[];
+        return new Set(letters).size===letters.length&&/^(?:\d+)?(?:[*×·]?[a-z](?:\^[2-6])?)*$/.test(term);
+      });
+      if(!compact||!checkExact({...field,form:"collected"},input))
+        return {correct:false,message:"The value agrees. Collect like terms, multiply the numbers and write repeated letters as powers."};
+    }
     return ok?{correct:true,message:"Correct. Explain why your expression works for any allowed input."}:{correct:false,message:q.hint};
   }catch{return syntax;}
 }

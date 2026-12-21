@@ -4,6 +4,7 @@ import {roundingDeck} from "../../src/lib/public-rounding-deck";
 import {reviewDeck} from "../../src/lib/public-review-deck";
 import {lettersDeck} from "../../src/lib/public-letters-deck";
 import {substitutionDeck} from "../../src/lib/public-substitution-deck";
+import {simplifyingDeck} from "../../src/lib/public-simplifying-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -20,7 +21,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -238,6 +239,32 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   await ctx.close();
 });
 
+checkPublicRoute(simplifyingDeck,["manipulation-collect-like-terms","af-factorise-and-restrict"],[
+  [1,[8,10],/^.*Like terms/],[11,[-6,7,-3],/Pairs 7.*net −2x/],[35,[4,-7,-4,3],/Collected · −4y/],
+  [47,[-3,2,4,3],/at x = 3 gives -17/],[57,[2,5,3,2],/14x\+6.*34/],
+  [67,[-6,3],/−18xy.*18 cells/],[81,[3,1,2,2],/x⁵y³.*x copies 5.*y copies 3/],
+  [95,[4,3,2,5],/12xy.*120 square units/],[106,[10,5,1,3],/2 \/ \(x²\).*x ≠ 0/],
+  [120,[8,-4,-4],/No value.*zero/],[132,[6,-3,2],/6x−3.*x ≠ 0/]
+]);
+
+test("2.3 collect before checking and explore an excluded input",async({page})=>{
+  const lab=page.locator("[data-lab]"),left=page.locator("article").first();
+  await page.goto(simplifyingDeck.path+"#show/full/35");
+  await left.getByRole("textbox").fill("3x+4y+5x-y");
+  await button(left,"Check").click();
+  await expect(left.getByRole("status")).toContainText("The value agrees");
+  await left.getByRole("textbox").fill("3y+8x");
+  await button(left,"Check").click();
+  await expect(left.locator("[data-correct=true]")).toHaveCount(1);
+  await page.goto(simplifyingDeck.path+"#show/full/120");
+  await button(lab,"Try the missing input").click();
+  await button(lab,"Check model").click();
+  await expect(lab.locator('[role="status"]')).toContainText("No value");
+  await lab.getByRole("slider",{name:"Test x"}).press("ArrowRight");
+  await button(lab,"Check model").click();
+  await expect(lab.locator('[role="status"]')).toContainText("Value 3");
+});
+
 checkPublicRoute(substitutionDeck,["intro-algebra-substitution","intro-algebra-formulae"],[
   [1,[-0.75,8,-7],/Product -6.*Output -13/],[11,[-4,2,3,-4],/Square 16.*Output 16/],
   [23,[-3,2,4,6],/First term -12.*12.*Total 0/],[33,[5,3,1,4],/Length 16.*Width 9.*Perimeter 50/],
@@ -384,7 +411,8 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
       const id="igcse-0580-"+key,reader="/courses/maths4u-0580/topics/"+id;
       await page.goto(reader+"#notes");
       await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
-      await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",id+"-P1-0");
+      const practiceKey=key==="af-factorise-and-restrict"?"M4U-0580-AF-factorise-and-restrict":id;
+      await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",practiceKey+"-P1-0");
       await page.goto(reader+(key.startsWith("number-")?"?view=number-summary":"?view=revision"));
       await expect(page.locator("article").first()).toBeVisible();
       const pdf=(await page.pdf({format:"A4",preferCSSPageSize:true})).toString("latin1");

@@ -30,7 +30,7 @@ export function checkLesson(deck:Deck,expected:(string|number|number[])[],starts
     assert.equal(q.answer,String(expected[i]),label);
     const values=q.format==="product"?[primeList(Number(q.answer)).join("*")]:q.answer.split(q.choices?"|":",");
     if(q.choices)assert.ok(values.every(v=>q.choices!.includes(v)),label);
-    const check=q.format==="expression"?assessExpression:assess;
+    const check=q.format==="expression"||q.format==="collected"?assessExpression:assess;
     assert.ok(check(q,values).correct,label);
     assert.ok(!check(q,[]).correct,label);
     assert.ok(!check(q,["?"]).correct,label);
