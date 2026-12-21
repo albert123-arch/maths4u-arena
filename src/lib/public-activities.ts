@@ -15,6 +15,7 @@ import {organisingLabs} from "./public-organising-tools";
 import {chartsLabs} from "./public-charts-tools";
 import {equivalentLabs} from "./public-equivalent-tools";
 import {fractionsLabs} from "./public-fractions-tools";
+import {percentagesLabs} from "./public-percentages-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -28,6 +29,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...percentagesLabs,
   ...fractionsLabs,
   ...equivalentLabs,
   ...chartsLabs,

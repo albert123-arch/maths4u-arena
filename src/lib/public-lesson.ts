@@ -28,7 +28,8 @@ export const course=[
   {name:"Using charts to display data",section:"4.3",path:lessonPath+"/using-charts-to-display-data",anchor:"show",id:"charts",topic:"statistics-bar-charts-and-pictograms"},
   {name:"Chapter review",section:"4.R",path:lessonPath+"/statistics-review",anchor:"show",id:"statisticsReview",topic:"statistics-data-and-tables"},
   {name:"Equivalent fractions",section:"5.1",path:lessonPath+"/equivalent-fractions",anchor:"show",id:"equivalent",topic:"fdp-fraction-forms"},
-  {name:"Operations on fractions",section:"5.2",path:lessonPath+"/operations-on-fractions",anchor:"show",id:"fractions",topic:"operations-fraction-multiply-divide"}
+  {name:"Operations on fractions",section:"5.2",path:lessonPath+"/operations-on-fractions",anchor:"show",id:"fractions",topic:"operations-fraction-multiply-divide"},
+  {name:"Percentages",section:"5.3",path:lessonPath+"/percentages",anchor:"show",id:"percentages",topic:"percentages-amounts"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form"};
@@ -64,7 +65,8 @@ export const pathLessons={
   "statistics-stem-and-leaf":"organising","statistics-averages-and-range":"organising","statistics-grouped-data":"organising",
   "statistics-bar-charts-and-pictograms":"charts","statistics-pie-charts":"charts",
   "fdp-fraction-forms":"equivalent","fdp-terminating-decimals":"equivalent",
-  "operations-fraction-add-subtract":"fractions","operations-fraction-multiply-divide":"fractions"
+  "operations-fraction-add-subtract":"fractions","operations-fraction-multiply-divide":"fractions",
+  "fdp-percentages":"percentages","fdp-recurring":"percentages","percentages-amounts":"percentages","percentages-increase-decrease":"percentages","percentages-change-and-points":"percentages","percentages-reverse":"percentages","percentages-successive":"percentages","money-simple-interest":"percentages","money-compound-interest":"percentages"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");

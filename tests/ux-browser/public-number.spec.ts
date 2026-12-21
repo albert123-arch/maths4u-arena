@@ -21,6 +21,7 @@ import {chartsDeck} from "../../src/lib/public-charts-deck";
 import {statisticsReviewDeck} from "../../src/lib/public-statistics-review-deck";
 import {equivalentDeck} from "../../src/lib/public-equivalent-deck";
 import {fractionsDeck} from "../../src/lib/public-fractions-deck";
+import {percentagesDeck} from "../../src/lib/public-percentages-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -37,7 +38,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -253,6 +254,30 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(percentagesDeck,["fdp-percentages","fdp-recurring","percentages-amounts","percentages-increase-decrease","percentages-change-and-points","percentages-reverse","percentages-successive","money-simple-interest","money-compound-interest"],[
+  [1,[45,4],/45% = 0.45 = 9\/20/],[3,[92,160],/23\/40 · percentage 57.5%/],
+  [12,[0,6,-1],/99x = 6 · x = 2\/33/],[28,[640,12.5],/Multiplier 0.125 · amount 80/],
+  [43,[125,105],/Signed change -20 · -16%/],[53,[320,-12.5],/Multiplier 0.875.*final 280/],
+  [63,[60,75],/15 percentage points · relative change 25%/],[71,[150,20,-20],/final 144.*-4%/],
+  [81,[162,12.5],/Divide by 1.125 · original 144/],[91,[1600,2.5,3],/Simple interest 120.00 · compound interest 123.03/]
+]);
+test("5.3 compare the new base and annual balances without intermediate rounding",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(percentagesDeck.path+"#show/full/76");
+  await button(lab,"25%").press("Enter");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("final 100 · overall change 0%");
+  await page.goto(percentagesDeck.path+"#show/full/107");
+  const table=lab.getByRole("table");
+  await expect(table.getByRole("row")).toHaveCount(3);
+  await button(lab,"Next year").click();
+  await expect(table.getByRole("row").last()).toContainText("484.00");
+  await button(lab,"Previous year").click();
+  await expect(table.getByRole("row")).toHaveCount(3);
+  await page.goto(percentagesDeck.path+"#show/full/105");
+  await expect(table.getByRole("row").last()).toContainText("1723.03");
 });
 
 checkPublicRoute(fractionsDeck,["operations-fraction-add-subtract","operations-fraction-multiply-divide"],[
@@ -865,11 +890,17 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
     for(const link of links){
       const [key,source]=typeof link==="string"?[link,deck] as const:link;
       const id="igcse-0580-"+key,reader="/courses/maths4u-0580/topics/"+id;
+      if(key.startsWith("money-"))await page.addInitScript(()=>{
+        Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async(text:string)=>{document.documentElement.dataset.testLink=text;}}});
+      });
       await page.goto(reader+"#notes");
       await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
       const practiceKey=key==="af-factorise-and-restrict"?"M4U-0580-AF-factorise-and-restrict":
         key.startsWith("indices-")&&!key.startsWith("indices-ii-")?"M4U-0580-I1-"+key.slice(8):id;
-      await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",practiceKey+(key.startsWith("statistics-")?"-Q1":"-P1-0"));
+      if(key.startsWith("money-")){
+        await button(page.locator("#practice"),"Copy link").first().click();
+        await expect(page.locator("html")).toHaveAttribute("data-test-link",new RegExp("item=M4U-0580-MNY-"+key.slice(6)+"-P1-0#practice$"));
+      }else await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",practiceKey+(key.startsWith("statistics-")?"-Q1":"-P1-0"));
       await page.goto(reader+(key.startsWith("number-")?"?view=number-summary":"?view=revision"));
       await expect(page.locator("article").first()).toBeVisible();
       const pdf=(await page.pdf({format:"A4",preferCSSPageSize:true})).toString("latin1");
