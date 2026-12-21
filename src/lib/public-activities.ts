@@ -4,6 +4,7 @@ import {substitutionLabs} from "./public-substitution-tools";
 import {simplifyingLabs} from "./public-simplifying-tools";
 import {bracketsLabs} from "./public-brackets-tools";
 import {indicesLabs} from "./public-indices-tools";
+import {anglesLabs} from "./public-angles-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -17,6 +18,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...anglesLabs,
   ...indicesLabs,
   ...bracketsLabs,
   ...simplifyingLabs,

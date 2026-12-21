@@ -8,6 +8,7 @@ import {simplifyingDeck} from "../../src/lib/public-simplifying-deck";
 import {bracketsDeck} from "../../src/lib/public-brackets-deck";
 import {indicesDeck} from "../../src/lib/public-indices-deck";
 import {algebraReviewDeck} from "../../src/lib/public-algebra-review-deck";
+import {anglesDeck} from "../../src/lib/public-angles-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -24,7 +25,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -240,6 +241,39 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(anglesDeck,["geometry-plane-figures","geometry-geometrical-constructions","geometry-angle-facts","geometry-parallel-line-angles"],[
+  [1,[45,270,1],/270°.*reflex.*90°/],[5,[3,20],/Perpendicular bisector/],
+  [21,[7,25,1,1],/25°.*exact match.*155°/],[55,[225,200,15],/Increase by 25°.*135°/],
+  [69,[136,25],/BOC 44°.*180°/],[75,[145,110,109],/Overlap 4°/],
+  [79,[72,-15],/A and C 72°.*108°/],[81,[4,11],/51° and 51°.*condition met/],
+  [93,[64,5,3,2],/C 64°.*F 121°.*co-interior.*not parallel/]
+]);
+
+test("3.1 drag to the left-hand reading, change it with a key and tilt the transversal",async({page})=>{
+  const path=anglesDeck.path+"#show/full/",lab=page.locator("[data-lab]");
+  await page.goto(path+22);
+  const svg=lab.getByRole("img");
+  await svg.scrollIntoViewIfNeeded();
+  const xy=await svg.evaluate((e:SVGSVGElement)=>{
+    const angle=112*Math.PI/180;
+    const point=new DOMPoint(260+170*Math.cos(angle),252-170*Math.sin(angle)).matrixTransform(e.getScreenCTM()!);
+    return [point.x,point.y];
+  });
+  await page.mouse.move(xy[0]-12,xy[1]);
+  await page.mouse.down();
+  await page.mouse.move(xy[0],xy[1],{steps:6});
+  await page.mouse.up();
+  const slider=lab.getByRole("slider",{name:"Reading from the baseline"});
+  await expect(slider).toHaveValue("68");
+  await slider.press("ArrowRight");
+  await button(lab,"Check model").click();
+  await expect(lab.locator('[role="status"]')).toContainText("adjust by 1°");
+  await page.goto(path+104);
+  await button(lab,"Make parallel").click();
+  await button(lab,"Check model").click();
+  await expect(lab.locator('[role="status"]')).toContainText("A 79° · E 79°");
 });
 
 checkPublicRoute(algebraReviewDeck,[

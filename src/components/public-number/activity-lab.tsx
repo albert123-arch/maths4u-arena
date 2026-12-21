@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isAnglesModel} from "@/lib/public-angles-tools";
 import {isIndicesModel} from "@/lib/public-indices-tools";
 import {isBracketsModel} from "@/lib/public-brackets-tools";
 import {isSimplifyingModel} from "@/lib/public-simplifying-tools";
@@ -14,6 +15,7 @@ const SubstitutionLab=dynamic(()=>import("./substitution-lab"));
 const SimplifyingLab=dynamic(()=>import("./simplifying-lab"));
 const BracketsLab=dynamic(()=>import("./brackets-lab"));
 const IndicesLab=dynamic(()=>import("./indices-lab"));
+const AnglesLab=dynamic(()=>import("./angles-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -23,6 +25,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isSimplifyingModel(model))return <SimplifyingLab model={model} values={values} change={change}/>;
   if(isBracketsModel(model))return <BracketsLab model={model} values={values} change={change}/>;
   if(isIndicesModel(model))return <IndicesLab model={model} values={values} change={change}/>;
+  if(isAnglesModel(model))return <AnglesLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }
