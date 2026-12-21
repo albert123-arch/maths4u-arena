@@ -1192,3 +1192,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added two 60-minute English sequences with Read, Presentation and A4 summaries. Pupils can test a fold, place reflected points by touch or keyboard, rotate and join prisms, and compare measurements. Added an in-window fallback for browsers without native modal support.
 - [Curriculum decisions, verification and timings](arena-0862-public-pilots.md) cover 27 native tests, 32 browser scenarios and comparison with the previous build. All 92 task mappings and 22 local table checksums matched. Classroom hardware and pupil trials remain unverified. Local only.
+
+### 2026-12-21 · Stage 5 · 0580 Mensuration
+
+- Completed Read and Presentation on all 13 existing routes. Added 12 English sequences, a pyramid comparison, 71 ungraded fields, interactive SVG and 3D experiments and A4 handouts. Preserved the original lesson practice and standalone Practice.
+- [C/E5.1–5.5, task evidence, timings and scope](arena-0580-mensuration-lessons.md) cover 42 native tests, 62 browser scenarios, 678 unchanged task mappings and 22 matching table checksums. One slow desktop load was not reproduced in ten follow-up visits. No production writes, push or deployment.

@@ -17,6 +17,8 @@ import { Platform } from "@/components/platform";
 import { StudyRevision } from "@/components/study-revision";
 import { ConeSummary } from "@/components/cone-summary";
 import { PilotSummary } from "@/components/lesson-pilot-summary";
+import { measurementTopic } from "./measurement-index";
+import { MeasurementSummary } from "@/components/measurement-summary";
 import { isPilotSummary, publicPilot } from "./lesson-pilots";
 import { coneLessonId } from "./cone-lesson";
 import { StudyPaperPrint } from "@/components/study-paper-print";
@@ -105,7 +107,7 @@ export async function pageMetadata({ params,searchParams }: PageProps, locale: L
     : path === '/' ? 'Study Cambridge Maths from Stage 7 to A Level: 0862, 0580, 0606, 9709 and 9231. Choose a course for notes, worked examples and practice with feedback.' : description);
   return {
     title: finalTitle, description: finalDescription, alternates,
-    ...(path === "/search" || query.view === "revision" || query.view === "cone-summary" || isPilotSummary(query.view) || query.view === "construction" || query.view === "paper" || process.env.MATHS4U_ENV !== "production" ? { robots: { index: false, follow: true } } : {}),
+    ...(path === "/search" || query.view === "revision" || query.view === "cone-summary" || query.view === "measure-summary" || isPilotSummary(query.view) || query.view === "construction" || query.view === "paper" || process.env.MATHS4U_ENV !== "production" ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title: finalTitle, description: finalDescription, url: canonical, siteName: "Maths4U", type: "website", images: [shareImage] },
     twitter: { card: "summary_large_image", title: finalTitle, description: finalDescription, images: [shareImage] },
   };
@@ -191,6 +193,13 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
     const paper = studyPaperForPrint(packaged.lessonId, packaged.version);
     if (!paper) notFound();
     return <StudyPaperPrint paper={paper} path={path} title={checkpointPracticeTitle} />;
+  }
+  if (search.view === "measure-summary" && locale === "en" && packaged?.path === path && packaged.packageKey === "0580-mensuration") {
+    const key = measurementTopic(packaged.lessonId);
+    if (key) {
+      await assertLessonVisible(null,packaged.lessonId);
+      return <MeasurementSummary path={path} topic={key}/>;
+    }
   }
   if (search.view === "cone-summary" && locale === "en" && packaged?.path === path && packaged.lessonId === coneLessonId) {
     await assertLessonVisible(null, packaged.lessonId);

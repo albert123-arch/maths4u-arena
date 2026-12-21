@@ -1,0 +1,14 @@
+.results { table-layout: fixed; overflow-wrap: anywhere; }
+.results [aria-current="true"] { color: var(--c-primary); font-weight: 650; }
+.results td { overflow-x: auto; }
+.hint { margin-block: var(--sp-3); }
+.hint summary { color: var(--c-primary); cursor: pointer; font-weight: 650; }
+.steps li { margin-block: .5em; }
+.math { max-width: 100%; overflow-x: auto; }
+@media (min-width: 990px) and (max-height: 860px) {
+  .results { font-size: 1rem; }
+}
+@media (max-width: 500px) {
+  .results td, .results th { font-size: .8rem; padding-inline: 2px; }
+  .results td :global(.katex) { font-size: .96em; }
+}

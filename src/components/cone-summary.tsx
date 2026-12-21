@@ -51,6 +51,7 @@ export function ConeSummary({ path }: { path: string }) {
             <p>Include the base only when it is covered.</p>
           </div>
         </div>
+        <p><strong>Right square pyramid</strong> · For base side <M tex="a"/>, vertical height <M tex="h"/> and triangular face height <M tex="s"/>, use <M tex="V=a^2h/3"/> and <M tex="S=a^2+2as"/>.</p>
         <aside>
           <strong>Check with a 3–4–5 triangle</strong>
           <p>For radius 3 cm and height 4 cm the slant height is 5 cm. The volume is <M tex={"12\\pi"}/> cm³, the curved area is <M tex={"15\\pi"}/> cm² and the closed surface area is <M tex={"24\\pi"}/> cm².</p>

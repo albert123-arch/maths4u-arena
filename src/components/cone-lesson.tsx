@@ -5,6 +5,8 @@ import { coneLessonId, coneRules, coneSteps, type ConeField } from "@/lib/cone-l
 import { Button } from "./controls";
 import { LessonFormats, useLessonCheck } from "./lesson-formats";
 import { NetLab, useConeLab, VolumeLab } from "./cone-labs";
+import { useTransfer } from "./measurement-transfer";
+import { useMeasurementLab } from "./measurement-lab";
 import { ConeSection } from "./cone-figures";
 import { LessonFormula as M } from "./lesson-formula";
 import styles from "./lesson-formats.module.css";
@@ -24,6 +26,10 @@ export default function ConeLesson({ path }: { path: string }) {
   const [reason, explain] = useState("");
   const check = useLessonCheck<ConeField>(coneLessonId,"cone");
   const lab = useConeLab();
+  const pyramid = useMeasurementLab("pyramid");
+  const transfer = useTransfer("cones");
+  const pyramidCheck = useLessonCheck<"height"|"skin">(coneLessonId,"measure");
+  const [compare,showPyramid] = useState(false);
 
   function content(i: number) {
     switch (coneSteps[i][0]) {
@@ -58,7 +64,16 @@ export default function ConeLesson({ path }: { path: string }) {
         <div className={styles.actions}>
           <Button disabled={worked===example.length} onClick={()=>reveal(n=>n+1)}>Next calculation</Button>
           <Button variant="text" onClick={()=>reveal(1)}>Replay example</Button>
+          <Button aria-expanded={compare} onClick={()=>showPyramid(!compare)}>Compare a pyramid</Button>
         </div>
+        {compare&&<>
+          <p>For a right square pyramid, use a third of the matching cuboid volume. A face height runs down to the midpoint of a base edge. Predict what doubles when all lengths double.</p>
+          {pyramid}
+          <p>With a 6 cm square base, the vertical height is 4 cm and each triangular face has height 5 cm. The two calculations use different heights.</p>
+          <p><M tex="V=6^2(4)/3=48"/> cm³</p>
+          <p><M tex="S=6^2+4(6)(5)/2=96"/> cm²</p>
+          <p>Doubling every length multiplies area by four and volume by eight.</p>
+        </>}
       </>;
       case "cover": return <>
         <p>A right circular cone has radius 5 cm and perpendicular height 12 cm. Make a paper cover for it, ignoring overlaps. Find the area of paper when the circular end is open. How much paper would a closed cover need in total?</p>
@@ -69,11 +84,15 @@ export default function ConeLesson({ path }: { path: string }) {
         {check("closed","Closed cover (cm²)","Exact area in terms of π")}
       </>;
       case "independent": return <>
-        <p>Choose the measurement yourself. Give each answer in terms of π or to the nearest whole unit.</p>
+        <p>Choose the measurement yourself. For the two cones, give answers in terms of π or to the nearest whole unit.</p>
         <p><strong>1.</strong> A conical mould has an internal radius of 6 cm and a perpendicular depth of 8 cm. How much liquid fills it to the rim?</p>
         {check("capacity","Capacity (cm³)","Exact or nearest cm³")}
         <p><strong>2.</strong> A separate cone has radius 9 cm and slant height 15 cm. Find the area of its curved surface to be coated. Leave the base bare.</p>
         {check("coating","Area to coat (cm²)","Exact or nearest cm²")}
+        <p><strong>3.</strong> A right square pyramid has base side 10 cm and volume 400 cm³. The height of each triangular face is 13 cm. Find the perpendicular height and the complete surface area.</p>
+        {pyramidCheck("height","Pyramid height in cm","Value without units")}
+        {pyramidCheck("skin","Pyramid surface area in cm²","Value without units")}
+        {transfer}
       </>;
       case "exit": return <>
         <p>A cone has volume <M tex={"75\\pi\\,\\text{cm}^3"}/> and radius 5 cm. Find its perpendicular height.</p>
