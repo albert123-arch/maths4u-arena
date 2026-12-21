@@ -22,6 +22,7 @@ import {statisticsReviewDeck} from "../../src/lib/public-statistics-review-deck"
 import {equivalentDeck} from "../../src/lib/public-equivalent-deck";
 import {fractionsDeck} from "../../src/lib/public-fractions-deck";
 import {percentagesDeck} from "../../src/lib/public-percentages-deck";
+import {standardDeck} from "../../src/lib/public-standard-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -38,7 +39,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -254,6 +255,35 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(standardDeck,["standard-form-large-numbers","standard-form-small-numbers","standard-form-multiply-divide","standard-form-add-subtract"],[
+  [1,[7.04,-4],/7.04 × 10⁻⁴ = 0.000704/],[4,[3.6,6,-2],/0.036 × 10⁸ = 3.6 × 10⁶/],
+  [12,[9.9,-6,1.1,-5],/10⁻⁶ < 1.1 × 10⁻⁵/],[15,[8.4,-3,2.1,-8,1],/Exact · 4 × 10⁵/],
+  [29,[2.03,-3,1.98,-3,1],/Exact · 5 × 10⁻⁵/],[59,[8.2,2,6,4],/8.2 × 10⁻⁴ mm/],
+  [65,[9.95,5,2],/1.0 × 10⁶/]
+]);
+test("5.4 cross power zero, compensate for a shift and keep significant zeros",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(standardDeck.path+"#show/full/1");
+  await button(lab,"÷ 10").press("Enter");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("6.3 × 10⁻¹ = 0.63");
+  await page.goto(standardDeck.path+"#show/full/8");
+  await button(lab,"Restore standard form").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("coefficient in range");
+  await page.goto(standardDeck.path+"#show/full/48");
+  await expect(lab.getByRole("img")).toHaveAccessibleName("(8.4 × 10⁻³) ÷ (2.1 × 10⁻⁸)");
+  await page.goto(standardDeck.path+"#show/full/59");
+  await lab.getByRole("combobox",{name:"To",exact:true}).selectOption("6");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("2.4 × 10⁵ nm");
+  await page.goto(standardDeck.path+"#show/full/66");
+  await button(lab,"3 s.f.").click();
+  await button(lab,"2 s.f.").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("1.0 × 10⁶");
 });
 
 checkPublicRoute(percentagesDeck,["fdp-percentages","fdp-recurring","percentages-amounts","percentages-increase-decrease","percentages-change-and-points","percentages-reverse","percentages-successive","money-simple-interest","money-compound-interest"],[
