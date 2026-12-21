@@ -1270,3 +1270,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 ### 2026-12-21 · Stage 6 · 0580 Number · 18 · Surds
 
 - 5 public 60-minute lessons and standalone Practice. 238 in-lesson tasks retained. 23 native tests and 6 browser scenarios passed. [Scope and verification](arena-0580-number-lessons.md). Local only.
+
+### 2026-12-21 · Public lesson pilot · 0580 Different types of numbers
+
+- Local English book and presentation at `/lessons/0580` with 60 original, ungraded teaching questions. The 60-minute selection covers 19 questions, including three exit checks. The original reading, practice and A4 links remain available. No private library dependencies, account writes or imports.
+- Scheme of Work 2025–27, table 2 row 2 (C1.1 and E1.1) and table 4 row 2 (C1.5 and E1.5). The lesson uses classification cards, exact values, factor pairs, comparison signs, a number line and large numbers. See [the source map](arena-0580-number-lessons.md). Definitions, prompts, worked steps and seven SVG or code models were authored for public study. No textbook or assessment statements are included.
+- The library remembers theme, last question, bookmarks and the self-check setting in this browser. Answers, working, lab changes and notes are in memory only. The 60-minute plan is a suggested pacing guide.
+- Webpack, TypeScript, ESLint and 18 native tests passed. Five Playwright scenarios passed across the initial run and targeted reruns after scoping network checks to Arena and Reset to the timer. Both routes, all 60 questions at 375 and 1280 px, touch controls in a simulated 1366 × 768 classroom browser, seven model edits at 390 px and the one-page A4 sheet were checked. Unchanged practice snapshots at both widths, 248 existing mappings, 15 sample solutions under guest, synthetic learner and simulated student view, and 22 local table checksums. No physical classroom panel or live accounts tested.
