@@ -14,7 +14,8 @@ export const course=[
   {name:"Substitution",section:"2.2",path:lessonPath+"/substitution",anchor:"show",id:"substitution",topic:"intro-algebra-substitution"},
   {name:"Simplifying expressions",section:"2.3",path:lessonPath+"/simplifying-expressions",anchor:"show",id:"simplifying",topic:"manipulation-collect-like-terms"},
   {name:"Working with brackets",section:"2.4",path:lessonPath+"/working-with-brackets",anchor:"show",id:"brackets",topic:"manipulation-single-brackets"},
-  {name:"Indices",section:"2.5",path:lessonPath+"/indices",anchor:"show",id:"indices",topic:"indices-integer-laws"}
+  {name:"Indices",section:"2.5",path:lessonPath+"/indices",anchor:"show",id:"indices",topic:"indices-integer-laws"},
+  {name:"Chapter review",section:"2.R",path:lessonPath+"/algebra-review",anchor:"show",id:"algebraReview",topic:"intro-algebra-letters"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra"};

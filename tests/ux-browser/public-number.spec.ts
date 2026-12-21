@@ -7,6 +7,7 @@ import {substitutionDeck} from "../../src/lib/public-substitution-deck";
 import {simplifyingDeck} from "../../src/lib/public-simplifying-deck";
 import {bracketsDeck} from "../../src/lib/public-brackets-deck";
 import {indicesDeck} from "../../src/lib/public-indices-deck";
+import {algebraReviewDeck} from "../../src/lib/public-algebra-review-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -23,7 +24,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -240,6 +241,18 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(algebraReviewDeck,[
+  ["intro-algebra-letters",lettersDeck],["intro-algebra-substitution",substitutionDeck],
+  ["manipulation-collect-like-terms",simplifyingDeck],["manipulation-single-brackets",bracketsDeck],
+  ["manipulation-double-brackets",bracketsDeck],["indices-ii-products-quotients",indicesDeck],
+  ["indices-ii-algebraic-fractional",indicesDeck],["indices-ii-common-base-equations",indicesDeck]
+],[
+  [1,[7,2,9],/At zero units 9.*23.*2/],[10,[1,1,-2,-3],/0, -3, -4, -3, 0/],
+  [18,[9,-5,-5],/No value/],[22,[3,2,5,1,2],/6x²\+15xy/],
+  [25,[1,9,1,-2,4],/x²\+7x−18/],[34,[-1,-4,1],/Index 3.*x³/],
+  [37,[5,4,3],/Base 625.*root 5.*value 125/],[45,[3,3,-3,2,2,5],/x = 5/]
+]);
 
 checkPublicRoute(indicesDeck,["indices-integer-laws","indices-zero-negative","indices-mixed-integer","indices-fractional-extended","indices-ii-products-quotients","indices-ii-zero-negative-powers","indices-ii-direct-index-equations","indices-ii-algebraic-fractional","indices-ii-common-base-equations"],[
   [1,[3,4],/Power 81.*multiple 12/],[14,[0,0,1],/Undefined/],
