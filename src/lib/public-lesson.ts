@@ -6,7 +6,8 @@ export const course=[
   {name:"Multiples and factors",section:"1.2",path:lessonPath+"/multiples-and-factors",anchor:"show",id:"factors",topic:"factors"},
   {name:"Prime numbers",section:"1.3",path:lessonPath+"/prime-numbers",anchor:"show",id:"primes",topic:"prime-products"},
   {name:"Powers and roots",section:"1.4",path:lessonPath+"/powers-and-roots",anchor:"show",id:"roots",topic:"powers-squares"},
-  {name:"Working with directed numbers",section:"1.5",path:lessonPath+"/working-with-directed-numbers",anchor:"show",id:"directed",topic:"operations-signed"}
+  {name:"Working with directed numbers",section:"1.5",path:lessonPath+"/working-with-directed-numbers",anchor:"show",id:"directed",topic:"operations-signed"},
+  {name:"Order of operations",section:"1.6",path:lessonPath+"/order-of-operations",anchor:"show",id:"order",topic:"operations-operation-order"}
 ] as const;
 
 export type NumberModel="tally"|"labels"|"pairs"|"fraction"|"root"|"line"|"digits";
@@ -21,7 +22,8 @@ export type Card={
 };
 export const powerReaders=["squares","cubes","higher","mixed"] as const;
 export const pathLessons={
-  "operations-signed":"directed","ordering-signed-values":"directed","time-clocks":"directed"
+  "operations-signed":"directed","ordering-signed-values":"directed","time-clocks":"directed",
+  "operations-operation-order":"order"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export type Section={reading?:typeof powerReaders[number]|keyof typeof pathLessons;title:string;min:number;start:number;picks:number[];aim:string};
 export type Deck=typeof course[number] & {

@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import {orderDeck} from "../../src/lib/public-order-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {powerReaders} from "../../src/lib/public-lesson";
@@ -15,7 +16,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -231,6 +232,33 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(orderDeck,["operations-operation-order"],[
+  [1,[15,4,3,1],/A 3.*B 33/],[13,[24,3,2,0],/A 16.*B 4/],[29,[12,4,8,8],/A cannot divide by zero/],
+  [37,[5,2],/root 7.*border 29/],[61,[2,0,3,2],/Value 17/],[71,[3,4,2],/A -79.*B 83/],
+  [87,[3,2,5,10],/A 34.*B 7/],[103,[2.4,1.6,0.8],/A 5.*B 22\/5/],
+  [117,[21,4.95,5],/Estimate 20.*2079\/100/]
+]);
+
+test("1.6 select a branch, step through a reduction and change the four-fours signs",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(orderDeck.path+"#show/full/6");
+  await lab.getByRole("button",{name:/^Route B/}).click();
+  await button(lab,"Next operation").click();
+  await expect(lab).toContainText("15 − 4 = 11");
+  await button(lab,"Next operation").click();
+  await expect(lab).toContainText("(15 − 4) × 3 = 33");
+  await expect(button(lab,"Next operation")).toBeDisabled();
+  await button(lab,"Hide steps").click();
+  await expect(lab).not.toContainText("= 33");
+  await page.goto(orderDeck.path+"#show/full/61");
+  await lab.getByRole("button",{name:/Sign 1 ·/}).click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Value 0");
+  await button(lab,"Reset").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Value 1");
 });
 
 function checkPublicRoute(deck:typeof directedDeck,links:string[],cases:[number,number[],RegExp][]){
