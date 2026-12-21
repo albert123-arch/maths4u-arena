@@ -7,6 +7,7 @@ import {indicesLabs} from "./public-indices-tools";
 import {anglesLabs} from "./public-angles-tools";
 import {trianglesLabs} from "./public-triangles-tools";
 import {quadsLabs} from "./public-quads-tools";
+import {polygonsLabs} from "./public-polygons-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -20,6 +21,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...polygonsLabs,
   ...quadsLabs,
   ...trianglesLabs,
   ...anglesLabs,

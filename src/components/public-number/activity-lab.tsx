@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isPolygonsModel} from "@/lib/public-polygons-tools";
 import {isQuadsModel} from "@/lib/public-quads-tools";
 import {isTrianglesModel} from "@/lib/public-triangles-tools";
 import {isAnglesModel} from "@/lib/public-angles-tools";
@@ -20,6 +21,7 @@ const IndicesLab=dynamic(()=>import("./indices-lab"));
 const AnglesLab=dynamic(()=>import("./angles-lab"));
 const TrianglesLab=dynamic(()=>import("./triangles-lab"));
 const QuadsLab=dynamic(()=>import("./quads-lab"));
+const PolygonsLab=dynamic(()=>import("./polygons-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -32,6 +34,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAnglesModel(model))return <AnglesLab model={model} values={values} change={change}/>;
   if(isTrianglesModel(model))return <TrianglesLab model={model} values={values} change={change}/>;
   if(isQuadsModel(model))return <QuadsLab model={model} values={values} change={change}/>;
+  if(isPolygonsModel(model))return <PolygonsLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }

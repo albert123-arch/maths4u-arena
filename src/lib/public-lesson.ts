@@ -18,7 +18,8 @@ export const course=[
   {name:"Chapter review",section:"2.R",path:lessonPath+"/algebra-review",anchor:"show",id:"algebraReview",topic:"intro-algebra-letters"},
   {name:"Lines and angles",section:"3.1",path:lessonPath+"/lines-and-angles",anchor:"show",id:"angles",topic:"geometry-plane-figures"},
   {name:"Triangles",section:"3.2",path:lessonPath+"/triangles",anchor:"show",id:"triangles",topic:"geometry-plane-figures"},
-  {name:"Quadrilaterals",section:"3.3",path:lessonPath+"/quadrilaterals",anchor:"show",id:"quads",topic:"geometry-plane-figures"}
+  {name:"Quadrilaterals",section:"3.3",path:lessonPath+"/quadrilaterals",anchor:"show",id:"quads",topic:"geometry-plane-figures"},
+  {name:"Polygons",section:"3.4",path:lessonPath+"/polygons",anchor:"show",id:"polygons",topic:"geometry-polygon-angles"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes"};
@@ -46,7 +47,8 @@ export const pathLessons={
   "manipulation-single-brackets":"brackets","manipulation-double-brackets":"brackets","manipulation-extended-products":"brackets",
   "indices-integer-laws":"indices","indices-zero-negative":"indices","indices-mixed-integer":"indices","indices-fractional-extended":"indices","indices-ii-products-quotients":"indices","indices-ii-zero-negative-powers":"indices","indices-ii-direct-index-equations":"indices","indices-ii-algebraic-fractional":"indices","indices-ii-common-base-equations":"indices",
   "geometry-plane-figures":"angles","geometry-geometrical-constructions":"angles","geometry-angle-facts":"angles","geometry-parallel-line-angles":"angles",
-  "geometry-plane-symmetry":"quads"
+  "geometry-plane-symmetry":"quads",
+  "geometry-polygon-angles":"polygons"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
@@ -56,9 +58,9 @@ export function publicLessonFor(topicId:string){
 // Some geometry readers support several sections of the public book.
 // The original link remains first and the learner can also enter a more specific lesson.
 const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof course[number]["id"][]>>={
-  "geometry-plane-figures":["triangles","quads"],
+  "geometry-plane-figures":["triangles","quads","polygons"],
   "geometry-geometrical-constructions":["triangles"],
-  "geometry-angle-facts":["triangles","quads"],
+  "geometry-angle-facts":["triangles","quads","polygons"],
   "geometry-parallel-line-angles":["triangles","quads"]
 };
 export function publicLessonsFor(topicId:string){

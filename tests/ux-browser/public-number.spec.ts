@@ -11,6 +11,7 @@ import {algebraReviewDeck} from "../../src/lib/public-algebra-review-deck";
 import {anglesDeck} from "../../src/lib/public-angles-deck";
 import {trianglesDeck} from "../../src/lib/public-triangles-deck";
 import {quadsDeck} from "../../src/lib/public-quads-deck";
+import {polygonsDeck} from "../../src/lib/public-polygons-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -27,7 +28,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -243,6 +244,36 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(polygonsDeck,["geometry-plane-figures","geometry-polygon-angles","geometry-angle-facts"],[
+  [1,[9,3],/Concave · nonagon · 9 sides/],[5,[11,2,1],/9 triangles · total 1620°/],
+  [15,[7,7],/Turn 360\/7° · 7 turns total 360° · one full lap/],
+  [20,[16],/16 sides · each exterior 22.5° · each interior 157.5°/],
+  [28,[5,4],/432° · Overlap 72°/],[31,[4,6,12],/360° · Exact fit at this point/]
+]);
+test("3.4 investigate a dent, projected triangles, exterior turns and an exact mixed fit",async({page})=>{
+  const path=polygonsDeck.path+"#show/full/",lab=page.locator("[data-lab]");
+  await page.goto(path+1);
+  await button(lab,"Pull in").press("Enter");
+  await expect(lab).toContainText("above the dashed chord");
+  await button(lab,"Make a dent").click();
+  await expect(lab).toContainText("reflex");
+  await page.goto(path+5);
+  await button(lab,"Show fan").press("Space");
+  await expect(lab.locator("svg polygon")).toHaveCount(7);
+  await page.goto(path+15);
+  await button(lab,"Walk one side").click();
+  await button(lab,"One lap").click();
+  await expect(lab).toContainText("Back at the first vertex");
+  await page.goto(path+36);
+  await expect(lab).toContainText("The dashed tile");
+  await expect(lab).not.toContainText("Overlap 45°");
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Overlap 45°");
+  await page.goto(path+32);
+  for(let n=0;n<3;n++)await button(lab,"Change tile 3").click();
+  await expect(lab).toContainText("90° + 120° + 150° · Exact fit at this point");
 });
 
 checkPublicRoute(quadsDeck,["geometry-plane-figures","geometry-plane-symmetry","geometry-angle-facts","geometry-parallel-line-angles"],[
