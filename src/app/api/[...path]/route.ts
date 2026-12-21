@@ -44,6 +44,8 @@ import { activeBankTopic, publicLearningTopic } from "@/lib/public-learning-topi
 import { assertLessonVisible } from "@/lib/content-access";
 import { gradeStudyCheck, hasOriginalRevisionStudy, studyCheckSolution, studyPaperSolutions } from "@/lib/authored-study";
 import { readStudyCheckpoints, recordStudyCheckpoint, studyCheckpointLesson, studyCheckpointRequest } from "@/lib/study-checkpoints";
+import { coneLessonId } from "@/lib/cone-lesson";
+import { checkConeStep } from "@/lib/cone-lesson-check";
 import { inRequestView, requestView, rolePreview } from "@/lib/request-view";
 import { resolveRequestView, guardViewRequest, enterView, exitView, touchView } from "@/lib/view-lens";
 import { previewMaterial, checkPreview } from "@/lib/view-preview";
@@ -228,6 +230,12 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       const lesson = await publicLearningTopic(lessonId);
       ensure(lesson?.packageKey || hasOriginalRevisionStudy(lessonId), 404, "NOT_FOUND");
       await assertLessonVisible(null, lessonId);
+      if (lessonId === coneLessonId && id.startsWith("cone-pilot-")) {
+        ensure(lesson?.packageKey === "0580-mensuration" && answer && !event, 400, "INVALID_INPUT");
+        const check = checkConeStep(id, answer);
+        ensure(check, 404, "NOT_FOUND");
+        return json(check);
+      }
       const result = gradeStudyCheck(lessonId, id, answer ?? answers!, lesson?.version);
       ensure(result, 404, "NOT_FOUND");
       if (event && result.status !== "format" && !requestView()?.lens) {

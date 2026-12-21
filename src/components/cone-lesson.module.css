@@ -1,0 +1,89 @@
+.lesson {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.lesson, .card { scroll-margin-top: calc(var(--lesson-header-height, 80px) + var(--lesson-nav-height, 64px) + var(--sp-4)); }
+.top, .card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  padding: clamp(14px, 2.3vw, 28px);
+  border-radius: var(--radius-card);
+  min-width: 0;
+}
+.top { border-top: 4px solid var(--c-prog-igcse); }
+.row, .actions, .bar, .contents { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); }
+.row, .bar { justify-content: space-between; }
+.tag { color: var(--c-prog-igcse); font-weight: 700; font-size: var(--fs-small); }
+.lesson h2, .lesson h3 { margin: var(--sp-2) 0 var(--sp-3); line-height: 1.25; letter-spacing: -.02em; }
+.lesson h2 { font-size: var(--fs-h2); }
+.lesson h3 { font-size: clamp(1.25rem, 2.1vw, 1.6rem); }
+.lesson p { margin: var(--sp-2) 0 var(--sp-3); max-width: 74ch; }
+.lesson a { font-weight: 650; color: var(--c-primary); }
+.lesson small { display: block; color: var(--c-text-muted); margin-top: var(--sp-3); font-size: var(--fs-meta); }
+.lesson button[aria-pressed="true"] { color: var(--c-on-primary); background: var(--c-primary); border-color: var(--c-primary); }
+.lesson label { font-size: var(--fs-small); font-weight: 650; min-width: 0; }
+.lesson .contents { flex: 1; flex-wrap: nowrap; min-width: min(100%, 265px); }
+.lesson select { margin: 0; font-size: 1rem; max-width: 100%; min-width: 0; }
+.contents select { flex: 1; max-width: 430px; }
+.columns { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: var(--sp-5); align-items: center; }
+.stack { display: grid; gap: var(--sp-3); min-width: 0; grid-template-columns: minmax(0,1fr); }
+.stack label select { display: block; margin-top: var(--sp-1); width: 100%; }
+.figure { min-width: 0; margin: 0; border: 1px solid var(--c-border); border-radius: var(--radius-card); overflow: hidden; background: white; }
+.figure svg { display: block; width: 100%; max-height: 330px; }
+.figure figcaption, .figure label { display: block; padding: var(--sp-2) var(--sp-3); font-size: var(--fs-small); background: var(--c-surface-muted); }
+.figure figcaption { text-align: center; }
+.figure .actions { justify-content: center; padding: var(--sp-1); background: var(--c-surface-muted); }
+.lesson input[type="range"] { display: block; width: 100%; height: 36px; cursor: pointer; padding: 0; margin: 0; accent-color: var(--c-primary); }
+.toggle { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--h-control); }
+.finding { background: var(--c-surface-muted); padding: var(--sp-3) var(--sp-4); border-inline-start: 4px solid var(--c-prog-igcse); margin-top: var(--sp-3); }
+.table { width: 100%; margin-top: var(--sp-4); text-align: center; border-collapse: collapse; }
+.table caption { text-align: left; font-weight: 650; margin-bottom: var(--sp-2); }
+.table th, .table td { padding: var(--sp-2); text-align: center; border: 1px solid var(--c-border); }
+.table th { background: var(--c-surface-muted); }
+.working { padding-inline-start: var(--sp-5); }
+.working li { padding: var(--sp-1) 0 var(--sp-3); }
+.working li::marker { color: var(--c-primary); font-weight: 700; }
+.working p { margin-bottom: var(--sp-1); }
+.lesson :global(.katex) { font-size: 1.08em; }
+.check { display: grid; grid-template-columns: minmax(0, 1fr) auto; max-width: 550px; align-items: end; gap: var(--sp-2); margin: var(--sp-4) 0; }
+.check label input { width: 100%; margin: var(--sp-1) 0 0; }
+.check p { grid-column: 1 / -1; margin: 0; padding: var(--sp-2) var(--sp-3); background: var(--c-warning-bg); color: var(--c-warning-text); border-radius: var(--radius-control); }
+.check [data-correct="true"] { color: var(--c-success-text); background: var(--c-success-bg); }
+.dialog {
+  inset: 0; margin: 0; padding: 0; border: 0;
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none;
+  background: var(--c-page); color: var(--c-text); overflow: hidden;
+  font: inherit; font-size: clamp(1.06rem, 1.6vw, 1.45rem);
+}
+.dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; grid-template-columns: minmax(0,1fr); }
+:global(body):has(.dialog[open]) { overflow: hidden; }
+.bar { background: var(--c-surface); padding: var(--sp-2) clamp(10px, 3vw, 46px); border-block: 1px solid var(--c-border); font-size: var(--fs-small); }
+.bar .contents { justify-content: center; }
+.slide { min-height: 0; overflow: auto; overscroll-behavior: contain; outline: none; }
+.slide .card { width: min(100%, 1180px); margin: 0 auto; border: 0; border-radius: 0; background: transparent; }
+.slide h3 { font-size: clamp(1.45rem, 2.6vw, 2.4rem); }
+.slide .figure svg { max-height: 42vh; }
+.slide .stack label, .slide .check label { font-size: 1rem; }
+@media (max-width: 760px) {
+  .columns { grid-template-columns: minmax(0,1fr); gap: var(--sp-3); }
+  .lesson .contents { flex-basis: 100%; }
+  .bar .contents { order: 3; }
+  .row, .actions, .bar { gap: var(--sp-1) var(--sp-2); }
+  .figure svg { max-height: 255px; }
+  .table { font-size: var(--fs-meta); }
+  .table th, .table td { padding: var(--sp-1); }
+  .lesson button { padding-inline: var(--sp-2); }
+  .lesson .working :global(.katex) { font-size: 1em; }
+}
+@media (max-width: 390px) {
+  .working { padding-inline-start: var(--sp-4); }
+  .working li, .finding { overflow-x: auto; }
+  .check { grid-template-columns: minmax(0, 1fr); }
+}
