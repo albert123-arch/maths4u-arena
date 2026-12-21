@@ -25,6 +25,7 @@ import {percentagesDeck} from "../../src/lib/public-percentages-deck";
 import {standardDeck} from "../../src/lib/public-standard-deck";
 import {calculatorDeck} from "../../src/lib/public-calculator-deck";
 import {estimationDeck} from "../../src/lib/public-estimation-deck";
+import {fractionsReviewDeck} from "../../src/lib/public-fractions-review-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -41,7 +42,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -258,6 +259,20 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(fractionsReviewDeck,[
+  ["fdp-fraction-forms",equivalentDeck],["operations-fraction-add-subtract",fractionsDeck],
+  ["percentages-change-and-points",percentagesDeck],["standard-form-small-numbers",standardDeck],
+  ["estimation-estimate-calculations",estimationDeck],["operations-fraction-multiply-divide",fractionsDeck],
+  ["percentages-reverse",percentagesDeck],["money-compound-interest",percentagesDeck],
+  ["calc-precision-and-checking",calculatorDeck]
+],[
+  [1,[28,48,4],/7\/12 in lowest terms/],[6,[5,6,3,14,1],/13\/21/],
+  [12,[20,26],/6 percentage points · relative change 30%/],[16,[6.4,-3,8.5,-4,0],/Exact · 7.25 × 10⁻³/],
+  [19,[29.6,4.83,0.62],/0.6 ≈ 250/],[23,[3,5,2,3],/left 3\/8/],
+  [27,[459,-15],/original 540/],[32,[1600,5,3],/balance gap 12.20/],
+  [36,[7.8,-5,2.9,3,1],/2.69 × 10⁻⁸/]
+]);
 
 checkPublicRoute(estimationDeck,["estimation-rounding-places","estimation-significant-figures","estimation-estimate-calculations","estimation-appropriate-accuracy"],[
   [1,[54.4,51.3,1,1],/Estimate = 0 · original = 3.1 · Underestimate/],

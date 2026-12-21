@@ -32,7 +32,8 @@ export const course=[
   {name:"Percentages",section:"5.3",path:lessonPath+"/percentages",anchor:"show",id:"percentages",topic:"percentages-amounts"},
   {name:"Standard form",section:"5.4",path:lessonPath+"/standard-form",anchor:"show",id:"standard",topic:"standard-form-large-numbers"},
   {name:"Your calculator and standard form",section:"5.5",path:lessonPath+"/your-calculator-and-standard-form",anchor:"show",id:"calculator",topic:"calc-read-display"},
-  {name:"Estimation",section:"5.6",path:lessonPath+"/estimation",anchor:"show",id:"estimation",topic:"estimation-estimate-calculations"}
+  {name:"Estimation",section:"5.6",path:lessonPath+"/estimation",anchor:"show",id:"estimation",topic:"estimation-estimate-calculations"},
+  {name:"Chapter review",section:"5.R",path:lessonPath+"/fractions-review",anchor:"show",id:"fractionsReview",topic:"fdp-fraction-forms"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form"};
