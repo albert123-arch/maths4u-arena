@@ -1776,3 +1776,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/scale-drawings-bearings-and-trigonometry-review`. C/E4.3, C/E6.1–2 and E6.4–6.6. 25 summary checks, 23 applications, ten timed challenges and three exit questions. 27 selected for 60 minutes, 12 examples, 20 existing models and a Core route in notes.
 - Verified 58 quantitative keys, 32 choice subsets, 288 native tests and ESLint. Split a long Q48 expression after a mobile finding. Rebuilt locally with Webpack and passed all five Edge checks, including 375/1280, A4, touch and themes. Checked keyboard and fallback. 16 Practice snapshots, 448 mappings and 22 read-only checksums matched.
+
+### 2026-12-22 · Public lesson 16.1 · 0580 Introduction to bivariate data
+
+- Opened Chapter 16 with `/lessons/0580/introduction-to-bivariate-data` for C9.5 / E9.5, SoW 11.4. 61 original checks, 27 timed, nine examples. Six illustrative data sets support cross plotting, sample size, manually positioned fit lines and estimates in both directions.
+- Checked 35 quantitative keys, 216 answer subsets, 817 renders, 292 native tests, ESLint, isolated Webpack and five Edge tests. Verified 375/1280, drag and keyboard, paired data tables, no JS, themes, A4, horizontal and extrapolated readings. Two Practice snapshots, 50 mappings and 22 read-only checksums matched.
