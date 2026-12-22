@@ -1816,3 +1816,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/drawing-reciprocal-graphs` for C/E2.9–10 and E2.11. 31 original questions, 24 selected in 60 minutes, six worked examples and four SVG models. Branches stay separate through sign changes and the zero input is excluded.
 - Verified all 25 numerical answers, 96 choice subsets, 110 renders, 314 native tests, ESLint, isolated Webpack and five Edge tests. Additional checks covered the shifted asymptote, keyboard, 375/1280, touch, no JS and A4. Matched six Practice views, 144 mappings and 22 read-only checksums.
+
+### 2026-12-22 · Public lesson 18.3 · 0580 Using graphs to solve quadratic equations
+
+- Added `/lessons/0580/using-graphs-to-solve-quadratic-equations` for C/E2.10. 23 questions in a full 60-minute workshop, seven worked examples and four models including a sliding level and a check of the two half-step limits.
+- Verified all 21 numeric keys, 32 choice subsets, 68 renders, 317 native tests, ESLint and isolated Webpack. Five Edge tests plus keyboard and no-JS checks passed. Matched six Practice views at 375/1280, 150 mappings and 22 read-only checksums.
