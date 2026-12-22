@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isRationalityModel} from "@/lib/public-rationality-tools";
 import {isSequencesModel} from "@/lib/public-sequences-tools";
 import {isEventsModel} from "@/lib/public-events-tools";
 import {isSpacesModel} from "@/lib/public-spaces-tools";
@@ -70,6 +71,7 @@ const ComplementLab=dynamic(()=>import("./complement-lab"));
 const SpacesLab=dynamic(()=>import("./spaces-lab"));
 const EventsLab=dynamic(()=>import("./events-lab"));
 const SequencesLab=dynamic(()=>import("./sequences-lab"));
+const RationalityLab=dynamic(()=>import("./rationality-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -107,6 +109,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isSpacesModel(model))return <SpacesLab model={model} values={values} change={change}/>;
   if(isEventsModel(model))return <EventsLab model={model} values={values} change={change}/>;
   if(isSequencesModel(model))return <SequencesLab model={model} values={values} change={change}/>;
+  if(isRationalityModel(model))return <RationalityLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }

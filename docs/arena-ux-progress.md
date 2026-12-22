@@ -1556,3 +1556,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Opened Chapter 9 at `/lessons/0580/sequences`. Five strands cover C2.7/E2.7 from the 2025–27 SoW (table 9, row 8) and syllabus pp. 18 and 39. The 60-minute route selects 23 of 112 original checks, with 13 examples and nine models. Explore six growing designs, differences, fractional terms, combined rules and subscripts. Model rules can be revealed after trying a pattern. Sequence expression help uses n.
 - Recalculated 72 numerical keys, 25 symbolic expressions and 15 selections. Checked 224 choice combinations, 127 SVG states and 192 independently counted diagrams. Webpack, TypeScript, ESLint, 162 native and seven Edge tests passed. Checked 3,123 unique prompts, six A4 readers, no-JS, keyboard, touch, 375/1280 and the earlier algebra input. Twelve Practice snapshots, 300 mappings and 22 local checksums matched. Local only.
+
+### 2026-12-22 · Public lesson 9.2 · 0580 Rational and irrational numbers
+
+- Added `/lessons/0580/rational-and-irrational-numbers` for C1.1/E1.1, C1.4/E1.4 and C1.5/E1.5. The recurring notation and conversion sections are marked Extended in line with syllabus pp. 13 and 33. Six labs, nine worked examples and 75 original checks include a 24-question timed route. Pupils can align recurring blocks, step through remainders, reduce denominators, vary gaps and test exact bounds.
+- Independently checked 53 numerical keys, 312 choice subsets, 45,000 conversions and 133 SVG states. Webpack, TypeScript, lint, 170 native and eight Edge tests passed. Checked 3,198 unique prompts, touch, keyboard, 375/1280, A4, no-JS and existing 5.1/5.3 links. All six Practice snapshots, 443 mappings and 22 local checksums matched. Local only.

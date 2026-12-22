@@ -49,7 +49,8 @@ export const course=[
   {name:"Possibility diagrams",section:"8.4",path:lessonPath+"/possibility-diagrams",anchor:"show",id:"spaces",topic:"prob-sample-spaces"},
   {name:"Combining independent and mutually exclusive events",section:"8.5",path:lessonPath+"/combining-independent-and-mutually-exclusive-events",anchor:"show",id:"events",topic:"prob-two-set-venn"},
   {name:"Chapter review",section:"8.R",path:lessonPath+"/probability-review",anchor:"show",id:"probabilityReview",topic:"prob-single-events"},
-  {name:"Sequences",section:"9.1",path:lessonPath+"/sequences",anchor:"show",id:"sequences",topic:"sequences-patterns"}
+  {name:"Sequences",section:"9.1",path:lessonPath+"/sequences",anchor:"show",id:"sequences",topic:"sequences-patterns"},
+  {name:"Rational and irrational numbers",section:"9.2",path:lessonPath+"/rational-and-irrational-numbers",anchor:"show",id:"rationality",topic:"fdp-recurring"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets"};
@@ -97,7 +98,8 @@ export const pathLessons={
   "prob-single-events":"chance","prob-relative-frequency":"chance",
   "prob-sample-spaces":"spaces",
   "prob-two-set-venn":"events","prob-trees-with-replacement":"events",
-  "sequences-patterns":"sequences","sequences-linear-nth":"sequences","sequences-simple-powers":"sequences","sequences-higher-differences":"sequences","sequences-exponential":"sequences","sequences-combined-sequences":"sequences"
+  "sequences-patterns":"sequences","sequences-linear-nth":"sequences","sequences-simple-powers":"sequences","sequences-higher-differences":"sequences","sequences-exponential":"sequences","sequences-combined-sequences":"sequences",
+  "surds-exact-roots":"rationality"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
@@ -118,6 +120,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "geometry-solids-circle-terms":["nets"],
   "geometry-angle-facts":["triangles","quads","polygons"],
   "geometry-parallel-line-angles":["triangles","quads"],
+  "fdp-recurring":["rationality"],"fdp-terminating-decimals":["rationality"],
   "prob-single-events":["theory","complement"],"prob-relative-frequency":["theory","complement","spaces"]
 };
 export function publicLessonsFor(topicId:string){

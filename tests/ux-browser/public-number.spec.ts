@@ -42,6 +42,7 @@ import {spacesDeck} from "../../src/lib/public-spaces-deck";
 import {eventsDeck} from "../../src/lib/public-events-deck";
 import {probabilityReviewDeck} from "../../src/lib/public-probability-review-deck";
 import {sequencesDeck} from "../../src/lib/public-sequences-deck";
+import {rationalityDeck} from "../../src/lib/public-rationality-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -58,7 +59,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -274,6 +275,27 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(rationalityDeck,["fdp-recurring","fdp-terminating-decimals","surds-exact-roots"],[
+  [1,[2,3,8,2],/990x = 2285 · x = 457\/198/],[8,[3,7,6],/digit 1 · period 6/],
+  [31,[21,56],/3\/8 · terminating · 3 decimal places/],[40,[3,1,1,5],/Irrational · unbounded/],
+  [49,[50,18,2],/Rational · 5\/3 · between 1.66 and 1.67/],[65,[36,50,60],/On an endpoint/]
+]);
+test("9.2 recurring tails, repeated remainders and increasing gaps",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(rationalityDeck.path+"#show/full/12");
+  await button(lab,"Cycle block width").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("4/999");
+  await page.goto(rationalityDeck.path+"#show/full/25");
+  await button(lab,"Next digit").click();
+  await expect(button(lab,"Next digit")).toBeDisabled();
+  await expect(lab.getByRole("table").locator("tbody tr")).toHaveCount(2);
+  await page.goto(rationalityDeck.path+"#show/full/43");
+  await button(lab,"Fixed gaps").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Rational · a fixed block");
 });
 
 test("9.1 let pupils try the pattern first and offer input help in n",async({page})=>{
