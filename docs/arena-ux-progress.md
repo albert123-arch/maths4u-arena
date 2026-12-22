@@ -1671,3 +1671,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/upper-and-lower-bounds` for C1.10/E1.10 (SoW table 10 row 5). Six models and 13 examples cover half-open intervals, counts, independent limits, tolerances and reliable digits. The 60-minute route selects 25 of 78 original checks. Applications include gradients, angles, Pythagoras, means and expected frequencies.
 - Verified 58 numerical keys, 20 selections, 256 subsets, 89 SVG layouts and the plotted endpoints, integer counts, operation arrows and panel scales. Webpack, TypeScript, ESLint, 216 native and five Edge tests passed. Checked 4,592 distinct prompts, touch, keyboard, 375/1280, A4 and no-JS. Eight local Practice snapshots, 209 mappings and 22 checksums matched.
+
+### 2026-12-22 · Public lesson 13.4 · 0580 Conversion graphs
+
+- Added `/lessons/0580/conversion-graphs` for C2.9/E2.9 and C1.16/E1.16 (SoW table 7 row 7 and table 2 row 11). Five models and six worked examples cover tracing in both directions, exchange comparisons, shifted scales, drawing a graph and physical limits. The hourly plan selects 24 of 34 original checks. Time remains the first link for the shared reader.
+- Verified 24 numerical keys, ten selections, 128 subsets, 42 SVG layouts and 585 plotted configurations. Webpack, TypeScript, ESLint, 223 native and five Edge tests passed. Checked 4,626 distinct prompts, touch, keyboard, 375/1280, A4 and no-JS. Six local Practice snapshots, 157 mappings and 22 checksums matched.

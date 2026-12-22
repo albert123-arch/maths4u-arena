@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isConversionsModel} from "@/lib/public-conversions-tools";
 import {isBoundsModel} from "@/lib/public-bounds-tools";
 import {isTimeModel} from "@/lib/public-time-tools";
 import {isUnitsModel} from "@/lib/public-units-tools";
@@ -112,6 +113,7 @@ const ConditionalLab=dynamic(()=>import("./conditional-lab"));
 const UnitsLab=dynamic(()=>import("./units-lab"));
 const TimeLab=dynamic(()=>import("./time-lab"));
 const BoundsLab=dynamic(()=>import("./bounds-lab"));
+const ConversionsLab=dynamic(()=>import("./conversions-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -170,6 +172,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isUnitsModel(model))return <UnitsLab model={model} values={values} change={change}/>;
   if(isTimeModel(model))return <TimeLab model={model} values={values} change={change}/>;
   if(isBoundsModel(model))return <BoundsLab model={model} values={values} change={change}/>;
+  if(isConversionsModel(model))return <ConversionsLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }
