@@ -1666,3 +1666,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/time` for C1.15/E1.15, C1.16/E1.16 and C1.12/E1.12 (SoW table 2 rows 6 and 11, table 6 row 8). Eight examples and six interactive models cover moving hands, dates, travel, wages, timetable choices and time zones. The 60-minute route selects 26 of 40 original checks.
 - Verified 27 numerical keys, 13 selections, 208 choice subsets, 50 SVG layouts and 4,872 rendered states. Native coverage includes 14,400 dated intervals and 6,240 transfer scenarios. Webpack, TypeScript, ESLint, 221 native and five Edge tests passed. Checked 4,514 distinct prompts, touch, keyboard, 375/1280, A4 and no-JS. Fourteen Practice snapshots, 348 mappings and 22 local checksums matched.
+
+### 2026-12-22 · Public lesson 13.3 · 0580 Upper and lower bounds
+
+- Added `/lessons/0580/upper-and-lower-bounds` for C1.10/E1.10 (SoW table 10 row 5). Six models and 13 examples cover half-open intervals, counts, independent limits, tolerances and reliable digits. The 60-minute route selects 25 of 78 original checks. Applications include gradients, angles, Pythagoras, means and expected frequencies.
+- Verified 58 numerical keys, 20 selections, 256 subsets, 89 SVG layouts and the plotted endpoints, integer counts, operation arrows and panel scales. Webpack, TypeScript, ESLint, 216 native and five Edge tests passed. Checked 4,592 distinct prompts, touch, keyboard, 375/1280, A4 and no-JS. Eight local Practice snapshots, 209 mappings and 22 checksums matched.

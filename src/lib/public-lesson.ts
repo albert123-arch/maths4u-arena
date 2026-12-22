@@ -71,7 +71,8 @@ export const course=[
   {name:"Structured questions for Units 1–3",section:"12.S",path:lessonPath+"/units-1-3-structured-questions",anchor:"show",id:"structuredReview",topic:"equations-quadratic"},
   {name:"Exam-style questions for Units 1–3",section:"12.E",path:lessonPath+"/units-1-3-exam-style-questions",anchor:"show",id:"unitsExam",topic:"sets-two-counts"},
   {name:"Understanding units",section:"13.1",path:lessonPath+"/understanding-units",anchor:"show",id:"units",topic:"mensuration-metric"},
-  {name:"Time",section:"13.2",path:lessonPath+"/time",anchor:"show",id:"time",topic:"time-clocks"}
+  {name:"Time",section:"13.2",path:lessonPath+"/time",anchor:"show",id:"time",topic:"time-clocks"},
+  {name:"Upper and lower bounds",section:"13.3",path:lessonPath+"/upper-and-lower-bounds",anchor:"show",id:"bounds",topic:"bounds-single-measurements"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement"};
@@ -128,7 +129,8 @@ export const pathLessons={
   "geometry-similar-lengths":"similar",
   "geometry-similar-areas-volumes":"similarity",
   "statistics-quartiles-and-spread":"quartiles","statistics-histograms":"averagesReview",
-  "time-units":"time","time-elapsed":"time","time-timetables":"time","rates-speed-units":"time","rates-average-journeys":"time","rates-pay-exchange":"time"
+  "time-units":"time","time-elapsed":"time","time-timetables":"time","rates-speed-units":"time","rates-average-journeys":"time","rates-pay-exchange":"time",
+  "bounds-single-measurements":"bounds","bounds-error-intervals":"bounds","bounds-sums-products":"bounds","bounds-quotients-decisions":"bounds"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");

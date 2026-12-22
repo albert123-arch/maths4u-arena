@@ -52,6 +52,7 @@ import {structuredLabs} from "./public-structured-tools";
 import {conditionalLabs} from "./public-conditional-tools";
 import {unitsLabs} from "./public-units-tools";
 import {timeLabs} from "./public-time-tools";
+import {boundsLabs} from "./public-bounds-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -65,6 +66,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...boundsLabs,
   ...timeLabs,
   ...unitsLabs,
   ...conditionalLabs,
