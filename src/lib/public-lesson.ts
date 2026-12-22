@@ -53,7 +53,8 @@ export const course=[
   {name:"Rational and irrational numbers",section:"9.2",path:lessonPath+"/rational-and-irrational-numbers",anchor:"show",id:"rationality",topic:"fdp-recurring"},
   {name:"Sets",section:"9.3",path:lessonPath+"/sets",anchor:"show",id:"sets",topic:"sets-notation"},
   {name:"Chapter review",section:"9.R",path:lessonPath+"/sequences-and-sets-review",anchor:"show",id:"patternsReview",topic:"sequences-patterns"},
-  {name:"Straight lines",section:"10.1",path:lessonPath+"/straight-lines",anchor:"show",id:"lines",topic:"coordinate-coordinates"}
+  {name:"Straight lines",section:"10.1",path:lessonPath+"/straight-lines",anchor:"show",id:"lines",topic:"coordinate-coordinates"},
+  {name:"Quadratic (and other) expressions",section:"10.2",path:lessonPath+"/quadratic-and-other-expressions",anchor:"show",id:"quadratics",topic:"manipulation-double-brackets"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations"};
@@ -104,7 +105,8 @@ export const pathLessons={
   "sequences-patterns":"sequences","sequences-linear-nth":"sequences","sequences-simple-powers":"sequences","sequences-higher-differences":"sequences","sequences-exponential":"sequences","sequences-combined-sequences":"sequences",
   "surds-exact-roots":"rationality",
   "sets-notation":"sets","sets-two-regions":"sets","sets-two-counts":"sets","sets-three-regions":"sets",
-  "coordinate-coordinates":"lines","coordinate-drawing-lines":"lines","coordinate-grid-gradients":"lines","coordinate-coordinate-gradients":"lines","coordinate-midpoint-length":"lines","coordinate-equations":"lines","coordinate-parallel":"lines","coordinate-perpendicular":"lines","coordinate-general-form-lines":"lines","coordinate-perpendicular-bisectors":"lines"
+  "coordinate-coordinates":"lines","coordinate-drawing-lines":"lines","coordinate-grid-gradients":"lines","coordinate-coordinate-gradients":"lines","coordinate-midpoint-length":"lines","coordinate-equations":"lines","coordinate-parallel":"lines","coordinate-perpendicular":"lines","coordinate-general-form-lines":"lines","coordinate-perpendicular-bisectors":"lines",
+  "equations-quadratic":"quadratics"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
@@ -116,8 +118,10 @@ export function publicLessonFor(topicId:string){
 const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof course[number]["id"][]>>={
   "estimation-rounding-places":["estimation"],"estimation-significant-figures":["estimation"],
   "estimation-estimate-calculations":["estimation"],"estimation-appropriate-accuracy":["estimation"],
-  "manipulation-single-brackets":["expansions"],"manipulation-double-brackets":["expansions"],
-  "manipulation-extended-products":["expansions"],
+  "manipulation-single-brackets":["expansions"],"manipulation-double-brackets":["expansions","quadratics"],
+  "manipulation-extended-products":["expansions","quadratics"],
+  "manipulation-common-factors":["quadratics"],"manipulation-grouping-identities":["quadratics"],
+  "manipulation-quadratic-cubic-factors":["quadratics"],
   "indices-ii-direct-index-equations":["equations"],"indices-ii-common-base-equations":["equations"],
   "statistics-data-and-tables":["organising"],"statistics-frequency-tables":["organising"],
   "geometry-plane-figures":["triangles","quads","polygons"],

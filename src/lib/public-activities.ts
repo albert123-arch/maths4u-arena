@@ -35,6 +35,7 @@ import {sequencesLabs} from "./public-sequences-tools";
 import {rationalityLabs} from "./public-rationality-tools";
 import {setsLabs} from "./public-sets-tools";
 import {linesLabs} from "./public-lines-tools";
+import {quadraticsLabs} from "./public-quadratics-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -48,6 +49,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...quadraticsLabs,
   ...linesLabs,
   ...setsLabs,
   ...rationalityLabs,

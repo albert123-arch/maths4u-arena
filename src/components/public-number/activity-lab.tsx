@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isQuadraticsModel} from "@/lib/public-quadratics-tools";
 import {isLinesModel} from "@/lib/public-lines-tools";
 import {isSetsModel} from "@/lib/public-sets-tools";
 import {isRationalityModel} from "@/lib/public-rationality-tools";
@@ -76,6 +77,7 @@ const SequencesLab=dynamic(()=>import("./sequences-lab"));
 const RationalityLab=dynamic(()=>import("./rationality-lab"));
 const SetsLab=dynamic(()=>import("./sets-lab"));
 const LinesLab=dynamic(()=>import("./lines-lab"));
+const QuadraticsLab=dynamic(()=>import("./quadratics-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -116,6 +118,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isRationalityModel(model))return <RationalityLab model={model} values={values} change={change}/>;
   if(isSetsModel(model))return <SetsLab model={model} values={values} change={change}/>;
   if(isLinesModel(model))return <LinesLab model={model} values={values} change={change}/>;
+  if(isQuadraticsModel(model))return <QuadraticsLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }

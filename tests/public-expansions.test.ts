@@ -7,7 +7,7 @@ import {activities,isActivity} from "../src/lib/public-activities";
 import {assessExpression} from "../src/lib/public-expression-check";
 import {expand,expansionsLabs,isExpansionsModel} from "../src/lib/public-expansions-tools";
 
-test("6.1 signed products, all answers and both launches",()=>{
+test("6.1 signed products, all answers and shared reader launches",()=>{
   checkLesson(deck,[
     35,"2x+31","13x+2","-10x+11","Replace −20 by +20",-22,"6x-15",6,
     "18x-36","2x+6",-48,"25x-60","~-3[-2x-4]~|~6x+12~","-5x+30",-4,
@@ -18,7 +18,10 @@ test("6.1 signed products, all answers and both launches",()=>{
     "12x^2+7xy-10y^2","25x^2-40xy+16y^2","x^3+3x^2-7x-6","2x^3-5x^2-2x+15","x^3-64",-8,6,
     "7x+8","8x^2+2x-21",9
   ],[1,9,16,22,29,36,42,49],[1,3,5,8,9,11,13,16,18,20,22,25,27,29,31,33,34,36,38,40,42,44,46,48,49,50,51],8);
-  for(const g of deck.groups)assert.deepEqual(publicLessonsFor(g.reading!).map(d=>d.section),["2.4","6.1"]);
+  for(const g of deck.groups){
+    const sections=g.reading==="manipulation-single-brackets"?["2.4","6.1"]:["2.4","6.1","10.2"];
+    assert.deepEqual(publicLessonsFor(g.reading!).map(d=>d.section),sections);
+  }
   for(const q of deck.fullLesson.filter(q=>q.format==="collected")){
     assert.ok(isActivity(q.model));
     const answer=activities[q.model].result(q.seed).split(" · ")[1].replaceAll("−","-").replaceAll("²","^2").replaceAll("³","^3");
