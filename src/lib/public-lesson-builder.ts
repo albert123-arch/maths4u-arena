@@ -7,7 +7,7 @@ export function lessonCards<T extends Model>(){
     groups.push({title,reading,min,picks,aim,start:cards.length+1});
     if(example)examples.push(example);
   }
-  function ask(title:string,prompt:string,model:T,seed:number[],answer:number|string|number[],
+  function ask(title:string,prompt:string,model:T,seed:number[],answer:number|string|(number|string)[],
     hint:string,first:string,last:string,options?:string[]|"ordered"|"precision"|"product"|"expression"|"factorised"|"collected"|"simplest"){
     const choices=Array.isArray(options)?options:undefined;
     cards.push({n:cards.length+1,title,prompt,model,seed,answer:String(answer),hint,steps:[first,last],choices,

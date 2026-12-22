@@ -1711,3 +1711,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/completing-the-square` for E2.2.5 and E2.5.6 with E1.18 surds (SoW table 2 row 8, table 5 rows 2 and 4, syllabus pp. 37–38). The 60-minute route selects 25 of 37 original checks with eight worked examples. Four interactive SVG models connect corner corrections to identities, turning points and roots. The original quadratic reader link stays first.
 - Verified 32 typed answers, 80 subsets across five selections, 170 substitution checks, 5,973 square levels and 35,178 horizontal cuts. Webpack, TypeScript, ESLint, 241 native tests and five Edge tests passed. Checked 4,936 distinct prompts, 375/1280, touch, keyboard, A4 and no-JS. Four Practice snapshots, 91 mappings and 22 read-only checksums matched.
+
+### 2026-12-22 · Public lesson 14.6 · 0580 Quadratic formula
+
+- Added `/lessons/0580/quadratic-formula` for E2.5.6 and E1.18 (SoW table 5 rows 2 and 4, syllabus p. 38). Eleven worked examples and four experiments lead from signed coefficients to exact and rounded roots and real restrictions. The 60-minute plan selects 28 of 52 original checks. The builder now accepts fraction strings within unordered pairs. The assessment code and previous links are unchanged.
+- Checked 48 typed answers, 64 selection subsets, 53,235 coefficient triples and 1,104 SVG component states. Improved the graph scale after mobile review and retested no crossing, tangency and two intersections. Webpack, TypeScript, ESLint, 240 native and five Edge scenarios passed, including 375/1280, touch and A4. Verified keyboard, no-JS, 4,988 unique prompts, two Practice snapshots, 50 mappings and 22 read-only checksums.

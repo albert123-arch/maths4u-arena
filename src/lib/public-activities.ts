@@ -59,6 +59,7 @@ import {simultaneousLabs} from "./public-simultaneous-tools";
 import {inequalitiesLabs} from "./public-inequalities-tools";
 import {regionsLabs} from "./public-regions-tools";
 import {completingLabs} from "./public-completing-tools";
+import {formulaLabs} from "./public-formula-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -74,6 +75,7 @@ export const activities={
   ...directedLabs,
   ...orderLabs,
   ...completingLabs,
+  ...formulaLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

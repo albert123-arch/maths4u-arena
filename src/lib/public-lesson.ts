@@ -80,7 +80,8 @@ export const course=[
   {name:"Linear inequalities",section:"14.2",path:lessonPath+"/linear-inequalities",anchor:"show",id:"inequalities",topic:"inequalities-one-sided-number-line"},
   {name:"Regions in a plane",section:"14.3",path:lessonPath+"/regions-in-a-plane",anchor:"show",id:"regions",topic:"inequalities-graph-one-boundary"},
   {name:"Linear programming · Optional enrichment",section:"14.4",path:lessonPath+"/linear-programming",anchor:"show",id:"programming",topic:"inequalities-graph-regions"},
-  {name:"Completing the square",section:"14.5",path:lessonPath+"/completing-the-square",anchor:"show",id:"completing",topic:"manipulation-complete-square"}
+  {name:"Completing the square",section:"14.5",path:lessonPath+"/completing-the-square",anchor:"show",id:"completing",topic:"manipulation-complete-square"},
+  {name:"Quadratic formula",section:"14.6",path:lessonPath+"/quadratic-formula",anchor:"show",id:"formula",topic:"equations-quadratic"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities"};
@@ -160,7 +161,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "manipulation-common-factors":["quadratics"],"manipulation-grouping-identities":["quadratics"],
   "manipulation-quadratic-cubic-factors":["quadratics"],
   "indices-ii-direct-index-equations":["equations"],"indices-ii-common-base-equations":["equations"],
-  "inequalities-graph-regions":["programming"],"equations-quadratic":["completing"],
+  "inequalities-graph-regions":["programming"],"equations-quadratic":["completing","formula"],
   "equations-model":["simultaneous"],"equations-fractional":["simultaneous"],"coordinate-drawing-lines":["simultaneous"],
   "time-clocks":["time"],"rates-pay-exchange":["conversions"],
   "mensuration-metric":["units"],"mensuration-units":["units"],"mensuration-prisms":["units"],
