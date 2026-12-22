@@ -74,6 +74,7 @@ import {regionsDeck} from "../../src/lib/public-regions-deck";
 import {completingDeck} from "../../src/lib/public-completing-deck";
 import {formulaDeck} from "../../src/lib/public-formula-deck";
 import {leadingDeck} from "../../src/lib/public-leading-deck";
+import {rationalExpressionsDeck} from "../../src/lib/public-rational-expressions-deck";
 import {programmingDeck} from "../../src/lib/public-programming-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
@@ -91,7 +92,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -331,6 +332,18 @@ checkPublicRoute(leadingDeck,["manipulation-quadratic-cubic-factors","manipulati
   [27,[2,-3,3,2,2],/\(2x−3\)\(3x\+2\) = 6x²−5x−6/],
   [44,[2,2,1,1,5,1],/Restored · 2x\(2x\+1\)\(x\+5\)/],
   [50,[2,1,1,3,1],/2x⁴\+7x²\+3 = \(2x²\+1\)\(x²\+3\)/]
+]);
+
+checkPublicRoute(rationalExpressionsDeck,["af-factorise-and-restrict","af-multiply-and-divide","af-numerical-denominators","af-algebraic-denominators","equations-fractional"],[
+  [1,[15,20,10,2],/Common number 5 · value at 2 is 5\/2/],
+  [4,[12,18,3,1,1,2],/Divide by 6xy · result 2x² \/ \(3y\)/],
+  [26,[8,12,3,2,1],/Result 2\(x\+3\) \/ \(3\) · Exclude -3/],
+  [37,[0,4,7,0],/original at 0 is not defined · after cancellation 4\/7/],
+  [56,[-3,4,5,9],/original at 5 is 9 · after cancellation 9/],
+  [83,[-1,4,-1,6,1,1],/original at 1 is not defined · after cancellation 7\/5/],
+  [85,[1,3,4,2,-1,6,0],/Combined numerator · −x\+11 · denominator 12/],
+  [99,[3,7,1,5,0,0],/Combined numerator · 2x\+2 · denominator x/],
+  [115,[1,1,2,1,2,1,1],/Combined numerator · 2x²\+6x\+5/]
 ]);
 
 checkPublicRoute(programmingDeck,["inequalities-graph-regions"],[
@@ -1658,7 +1671,7 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
       });
       await page.goto(reader+"#notes");
       await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
-      const practiceKey=key==="af-factorise-and-restrict"?"M4U-0580-AF-factorise-and-restrict":
+      const practiceKey=key.startsWith("af-")?"M4U-0580-AF-"+key.slice(3):
         key.startsWith("money-")?"M4U-0580-MNY-"+key.slice(6):
         key.startsWith("sets-")?"M4U-0580-SETS-"+key.slice(5):
         key.startsWith("sequences-")?"M4U-0580-SEQ-"+key.slice(10):

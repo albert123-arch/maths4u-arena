@@ -5,6 +5,7 @@ import {assessProduct,isPrimeModel,primeLabs} from "./public-prime-tools";
 import {factorLabs,isFactorModel,firstMeeting} from "./public-factor-tools";
 
 export const inputGuide = {
+  reduced:"Give a single reduced fraction or expression. Put sums and product denominators in brackets, for example (x+3)/(2x) or 5/((x-2)(x+1)). Use ^ for powers. Keep excluded values in your working.",
   factorised:"Write a product of factors. Take out every common integer and letter, for example 3x(2x - 5). Use brackets and ^ for powers.",
   collected:"Collect like terms and multiply the numbers. Write each letter once per term, using powers where needed. For example, type 6x^2y - 5 or -5 + 6yx^2.",
   expression:"Use the letters in the question. Type 3x or 3*x, (x+1)/2 for a fraction and x^2 for a square. Equivalent expressions are accepted.",
@@ -29,7 +30,7 @@ function ratio(value:string) {
   return [BigInt(v.replace(".","")),BigInt("1"+"0".repeat(v.split(".")[1]?.length??0))];
 }
 export type Result={correct:boolean;message:string};
-export const usesExpressionCheck=(c:Card)=>c.format==="expression"||c.format==="collected"||c.format==="factorised";
+export const usesExpressionCheck=(c:Card)=>c.format==="expression"||c.format==="collected"||c.format==="factorised"||c.format==="reduced";
 export function assess(c:Card,values:string[]):Result {
   const no=(message:string)=>({correct:false,message});
   const yes={correct:true,message:"Correct. Can you justify your answer?"};

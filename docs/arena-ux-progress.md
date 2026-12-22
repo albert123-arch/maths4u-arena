@@ -1721,3 +1721,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/factorising-non-monic-quadratics` for E2.2.4 (SoW table 2 row 8, syllabus p. 37). The two parts cover cross-products, the ac method, common factors and substitution. Five interactive SVG models and ten worked examples support 53 original checks, 26 in the 60-minute plan. All three original reader links stay first.
 - Verified 49 exact products against the prompts, 172 grid comparisons, 56,448 signed cross-product cases and 854 rendered states. Adjusted the diagram connectors and checked them again on mobile. Webpack, TypeScript, ESLint, 243 native and five Edge tests passed. Checked 5,041 unique prompts, 375/1280, touch, keyboard, A4, no-JS and equivalent factors. Six Practice snapshots, 123 mappings and 22 checksums matched.
+
+### 2026-12-22 · Public lesson 14.8 · 0580 Algebraic fractions
+
+- Added `/lessons/0580/algebraic-fractions` for E2.3 and E2.5.3 (SoW table 5 rows 1–2, syllabus pp. 37–38). Four parts with 125 original checks, 22 in the hour, 15 worked examples and nine SVG experiments cover cancellation, restrictions and all four operations. The new public answer option uses the existing exact reduced-fraction checker. The 6.2 and 14.1 links retain their order.
+- Verified 119 reduced expressions independently with SymPy, 357 alternative inputs, 32 option subsets and 241 rendered states. Webpack, TypeScript, ESLint, 251 native and eight Edge scenarios passed. Checked all 5,166 prompts for duplicates, keyboard, touch, 375/1280, A4 and no-JS. Ten Practice snapshots, 250 mappings and 22 local checksums matched.

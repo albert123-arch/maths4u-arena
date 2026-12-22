@@ -82,7 +82,8 @@ export const course=[
   {name:"Linear programming · Optional enrichment",section:"14.4",path:lessonPath+"/linear-programming",anchor:"show",id:"programming",topic:"inequalities-graph-regions"},
   {name:"Completing the square",section:"14.5",path:lessonPath+"/completing-the-square",anchor:"show",id:"completing",topic:"manipulation-complete-square"},
   {name:"Quadratic formula",section:"14.6",path:lessonPath+"/quadratic-formula",anchor:"show",id:"formula",topic:"equations-quadratic"},
-  {name:"Factorising quadratics with a leading coefficient other than 1",section:"14.7",path:lessonPath+"/factorising-non-monic-quadratics",anchor:"show",id:"leading",topic:"manipulation-quadratic-cubic-factors"}
+  {name:"Factorising quadratics with a leading coefficient other than 1",section:"14.7",path:lessonPath+"/factorising-non-monic-quadratics",anchor:"show",id:"leading",topic:"manipulation-quadratic-cubic-factors"},
+  {name:"Algebraic fractions",section:"14.8",path:lessonPath+"/algebraic-fractions",anchor:"show",id:"rationalExpressions",topic:"af-factorise-and-restrict"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities"};
@@ -97,7 +98,7 @@ export type Model=NumberModel|FactorModel|PrimeModel|PowerModel|ActivityModel;
 export type Card={
   n:number; title:string; prompt:string; model:Model; seed:number[];
   choices?:string[]; answer:string; hint:string; steps:string[];
-  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product"|"precision"|"expression"|"factorised"|"collected";
+  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product"|"precision"|"expression"|"factorised"|"collected"|"reduced";
 };
 export const powerReaders=["squares","cubes","higher","mixed"] as const;
 export const pathLessons={
@@ -107,6 +108,7 @@ export const pathLessons={
   "intro-algebra-letters":"letters",
   "intro-algebra-substitution":"substitution","intro-algebra-formulae":"substitution",
   "manipulation-collect-like-terms":"simplifying","af-factorise-and-restrict":"simplifying",
+  "af-multiply-and-divide":"rationalExpressions","af-numerical-denominators":"rationalExpressions","af-algebraic-denominators":"rationalExpressions",
   "manipulation-single-brackets":"brackets","manipulation-double-brackets":"brackets","manipulation-extended-products":"brackets",
   "indices-integer-laws":"indices","indices-zero-negative":"indices","indices-mixed-integer":"indices","indices-fractional-extended":"indices","indices-ii-products-quotients":"indices","indices-ii-zero-negative-powers":"indices","indices-ii-direct-index-equations":"indices","indices-ii-algebraic-fractional":"indices","indices-ii-common-base-equations":"indices",
   "geometry-plane-figures":"angles","geometry-geometrical-constructions":"angles","geometry-angle-facts":"angles","geometry-parallel-line-angles":"angles",
@@ -160,10 +162,10 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "manipulation-single-brackets":["expansions"],"manipulation-double-brackets":["expansions","quadratics"],
   "manipulation-extended-products":["expansions","quadratics"],
   "manipulation-common-factors":["quadratics","leading"],"manipulation-grouping-identities":["quadratics","leading"],
-  "manipulation-quadratic-cubic-factors":["quadratics","leading"],
+  "manipulation-quadratic-cubic-factors":["quadratics","leading"],"af-factorise-and-restrict":["rationalExpressions"],
   "indices-ii-direct-index-equations":["equations"],"indices-ii-common-base-equations":["equations"],
   "inequalities-graph-regions":["programming"],"equations-quadratic":["completing","formula"],
-  "equations-model":["simultaneous"],"equations-fractional":["simultaneous"],"coordinate-drawing-lines":["simultaneous"],
+  "equations-model":["simultaneous"],"equations-fractional":["simultaneous","rationalExpressions"],"coordinate-drawing-lines":["simultaneous"],
   "time-clocks":["time"],"rates-pay-exchange":["conversions"],
   "mensuration-metric":["units"],"mensuration-units":["units"],"mensuration-prisms":["units"],
   "standard-form-small-numbers":["units"],"standard-form-large-numbers":["units"],
