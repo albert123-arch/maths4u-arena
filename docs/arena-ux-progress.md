@@ -1591,3 +1591,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/pythagoras-theorem` for C6.1/E6.1 and C4.1/E4.1 with E3.4 coordinate applications (SoW table 5 row 5, table 3 row 9, table 6 row 5). The 60-minute plan includes 26 of 54 original checks. Eight worked examples and eight models explore rotated triangles, the four-piece area proof, missing legs, the converse and exact squared heights.
 - Verified 34 numerical keys, 20 selections, 192 choice subsets, 70 SVG states and 1,345 rendered dissections and triangles. Webpack, TypeScript, ESLint, 186 native and five Edge scenarios passed after correcting an out-of-range coordinate in the touch test. Checked 3,922 unique prompts, A4, 375/1280, keyboard, touch and no-JS. Four Practice snapshots, 1,017 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 11.2 · 0580 Understanding similar triangles
+
+- Added `/lessons/0580/understanding-similar-triangles` for C4.4/E4.4 and C4.1/E4.1 (SoW table 9 row 3 and table 3 row 9). Seven worked examples and six interactive models connect angle matching, parallel lines and crossings to shadow and mirror measurements. The 60-minute plan selects 23 of 35 original checks.
+- Independently checked 23 numerical answers, 12 selections, 136 choice subsets, 47 SVG states and 963 diagram cases. Webpack, TypeScript, ESLint, 183 native and five Edge scenarios passed. Verified 3,957 distinct prompts, 375/1280, A4, no-JS, touch and keyboard controls. Four Practice snapshots, 648 mappings and 22 checksums matched locally.
