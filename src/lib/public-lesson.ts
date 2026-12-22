@@ -85,7 +85,8 @@ export const course=[
   {name:"Factorising quadratics with a leading coefficient other than 1",section:"14.7",path:lessonPath+"/factorising-non-monic-quadratics",anchor:"show",id:"leading",topic:"manipulation-quadratic-cubic-factors"},
   {name:"Algebraic fractions",section:"14.8",path:lessonPath+"/algebraic-fractions",anchor:"show",id:"rationalExpressions",topic:"af-factorise-and-restrict"},
   {name:"Chapter review",section:"14.R",path:lessonPath+"/further-equations-and-inequalities-review",anchor:"show",id:"furtherEquationsReview",topic:"equations-linear-simultaneous"},
-  {name:"Scale drawings",section:"15.1",path:lessonPath+"/scale-drawings",anchor:"show",id:"scaleDrawings",topic:"geometry-scale-and-bearings"}
+  {name:"Scale drawings",section:"15.1",path:lessonPath+"/scale-drawings",anchor:"show",id:"scaleDrawings",topic:"geometry-scale-and-bearings"},
+  {name:"Bearings",section:"15.2",path:lessonPath+"/bearings",anchor:"show",id:"bearings",topic:"geometry-scale-and-bearings"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry"};
@@ -100,7 +101,7 @@ export type Model=NumberModel|FactorModel|PrimeModel|PowerModel|ActivityModel;
 export type Card={
   n:number; title:string; prompt:string; model:Model; seed:number[];
   choices?:string[]; answer:string; hint:string; steps:string[];
-  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product"|"precision"|"expression"|"factorised"|"collected"|"reduced";
+  format:"pick"|"value"|"digits"|"words"|"simplest"|"ordered"|"set"|"product"|"bearing"|"precision"|"expression"|"factorised"|"collected"|"reduced";
 };
 export const powerReaders=["squares","cubes","higher","mixed"] as const;
 export const pathLessons={
@@ -181,6 +182,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "geometry-solids-circle-terms":["nets"],
   "coordinate-midpoint-length":["pythagoras"],
   "geometry-similar-lengths":["similarity"],
+  "geometry-scale-and-bearings":["bearings"],
   "geometry-angle-facts":["triangles","quads","polygons"],
   "geometry-parallel-line-angles":["triangles","quads","similar"],
   "fdp-recurring":["rationality"],"fdp-terminating-decimals":["rationality"],

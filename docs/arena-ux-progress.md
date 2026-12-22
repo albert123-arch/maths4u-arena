@@ -1736,3 +1736,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Opened chapter 15 with `/lessons/0580/scale-drawings` for C4.3/E4.3 (SoW table 6 row 9) with C4.2/E4.2, C1.11/E1.11, C6.1/E6.1 and an E6.2 angle check (table 9 row 4). Two readers link to 24 original questions, 20 in the hour, eight examples and five SVG labs. Construct an orchard with two arcs, reflect it, compare sight lines and check a resized plan.
 - Independent checks covered 13,547 triangle configurations, 360 reciprocal directions, all 16 option subsets, scales, areas and 726 rendered states. Webpack, TypeScript, lint, 259 native tests and five Edge scenarios passed. Reviewed 375/1280, themes, touch, keyboard, no-JS, A4 and all five lab switches with fresh page state per viewport. All 5,229 prompts are distinct. Four Practice snapshots, 118 mappings and 22 checksums matched.
+
+### 2026-12-22 · Public lesson 15.2 · 0580 Bearings
+
+- Added `/lessons/0580/bearings` for C4.3/E4.3 (SoW table 6 row 9) with C4.2/E4.2 and C6.1/E6.1. The existing geometry reader keeps Scale drawings first. Four SVG labs explore turns, reciprocal directions, a scaled station map and independent journeys. There are 23 original checks, 21 in the hour and seven worked examples.
+- The new public bearing input checks leading zeros, order and optional degree signs. Replaced a sample matching Q1 with a neutral placeholder and added a regression. Validated every integer bearing, 25,920 route configurations, 843 SVG states and 5,252 distinct prompts. Webpack, TypeScript, ESLint, 263 native tests, six Edge scenarios and a 15.1 reader regression passed. Verified touch, keyboard, 375/1280, no-JS and A4. Two Practice snapshots, 45 mappings and 22 checksums matched.

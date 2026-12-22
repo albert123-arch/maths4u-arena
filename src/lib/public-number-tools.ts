@@ -5,6 +5,7 @@ import {assessProduct,isPrimeModel,primeLabs} from "./public-prime-tools";
 import {factorLabs,isFactorModel,firstMeeting} from "./public-factor-tools";
 
 export const inputGuide = {
+  bearing:"Write a three-figure bearing from 000 to 359, for example 016 or 245°. The degree sign is optional.",
   reduced:"Give a single reduced fraction or expression. Put sums and product denominators in brackets, for example (x+3)/(2x) or 5/((x-2)(x+1)). Use ^ for powers. Keep excluded values in your working.",
   factorised:"Write a product of factors. Take out every common integer and letter, for example 3x(2x - 5). Use brackets and ^ for powers.",
   collected:"Collect like terms and multiply the numbers. Write each letter once per term, using powers where needed. For example, type 6x^2y - 5 or -5 + 6yx^2.",
@@ -42,6 +43,16 @@ export function assess(c:Card,values:string[]):Result {
     const target=c.answer.split("|");
     if(new Set(values).size!==values.length||values.some(s=>!target.includes(s)))return retry;
     return values.length===target.length?yes:no("Every choice so far fits. Look for another.");
+  }
+  if(c.format==="bearing"){
+    const expected=c.answer.split(",");
+    if(values.length!==expected.length)return no("Use one box for each bearing.");
+    for(const [i,raw] of values.entries()){
+      const digits=raw.trim().replace(/\s*°$/,"");
+      if(!/^\d{3}$/.test(digits)||Number(digits)>=360)return no(inputGuide.bearing);
+      if(digits!==expected[i])return retry;
+    }
+    return yes;
   }
   if(c.format==="precision"){
     const expected=c.answer.split(",");

@@ -77,6 +77,7 @@ import {leadingDeck} from "../../src/lib/public-leading-deck";
 import {rationalExpressionsDeck} from "../../src/lib/public-rational-expressions-deck";
 import {furtherEquationsReviewDeck} from "../../src/lib/public-further-equations-review-deck";
 import {scaleDrawingsDeck} from "../../src/lib/public-scale-drawings-deck";
+import {bearingsDeck} from "../../src/lib/public-bearings-deck";
 import {programmingDeck} from "../../src/lib/public-programming-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
@@ -94,7 +95,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck,scaleDrawingsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck,scaleDrawingsDeck,bearingsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -364,6 +365,28 @@ checkPublicRoute(scaleDrawingsDeck,["geometry-scale-and-bearings","ratio-scale"]
   [6,[75,55,80,1],/6 m × 4.4 m · 26.4 m²/],[11,[60,45,200,1],/9 m · sight line ≈ 15 m · angle ≈ 36.87°/],
   [13,[80,50,50,500,3,1],/30 mm · real height ≈ 15 m · area ≈ 300 m²/],
   [15,[80,50,30,500,3,0],/No triangle/]
+]);
+
+test("15.2 leading zeros, optional degree sign and feedback",async({page})=>{
+  await page.goto(bearingsDeck.path+"#show/full/1");
+  const article=page.locator("article");
+  const box=article.getByRole("textbox",{name:"Three-figure bearing"});
+  await expect(box).toHaveAttribute("inputmode","numeric");
+  await expect(box).toHaveAttribute("placeholder","Three digits");
+  for(const input of ["7","360°"]){
+    await box.fill(input);
+    await button(article,"Check").click();
+    await expect(article.locator("[data-correct=false]")).toContainText("three-figure bearing");
+  }
+  await box.fill("007°");
+  await button(article,"Check").click();
+  await expect(article.locator("[data-correct=true]")).toHaveCount(1);
+});
+
+checkPublicRoute(bearingsDeck,["geometry-scale-and-bearings"],[
+  [1,[0,7,1,1],/Bearing 007° · return 187°/],[8,[264,1,1],/B → A · 084°/],
+  [10,[3,1,1,1],/C → A · 243° · 4.472 km/],[12,[3,3,1,1],/Same station · 0 km · no bearing/],
+  [15,[30,6,110,6,1],/Angle at O 80° · A → B 160°/],[19,[90,4,0,3,1],/A → B 307° · 5 km/]
 ]);
 
 checkPublicRoute(programmingDeck,["inequalities-graph-regions"],[
