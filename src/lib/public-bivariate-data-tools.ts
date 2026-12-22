@@ -13,7 +13,11 @@ export const samples=[
   sample("Badge game","Badge number","Points scored",[5,12,15,9,14,6,8,11]),
   sample("Courier runs","Parcels","Minutes",[5,8,9,10,11,12,4,17]),
   sample("Test carts","Load (kg)","Distance (m)",[14,15,14,11,12,9,8,9]),
-  sample("Young plants","Age (weeks)","Leaves",[4,6,7,9,10,12,13,14],[1,2,3,4,4,6,7,8])
+  sample("Young plants","Age (weeks)","Leaves",[4,6,7,9,10,12,13,14],[1,2,3,4,4,6,7,8]),
+  sample("Model boats","Sail area (cm²)","Distance (cm)",[4,7,7,10,10,13,5,14]),
+  sample("Ice blocks","Minutes","Mass left (g)",[17,15,15,11,9,10,6,6]),
+  sample("Maze trials","Attempt","Time (s)",[16,14,15,11,10,10,8,6]),
+  sample("Paper spinners","Blade length (cm)","Flight time (s)",[3,6,5,7,10,11,14,13],[1,2,2,4,5,6,8,8])
 ];
 const round=(n:number)=>Number(n.toFixed(4));
 export function data(id:number){return samples[id-1];}

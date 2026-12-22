@@ -1781,3 +1781,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Opened Chapter 16 with `/lessons/0580/introduction-to-bivariate-data` for C9.5 / E9.5, SoW 11.4. 61 original checks, 27 timed, nine examples. Six illustrative data sets support cross plotting, sample size, manually positioned fit lines and estimates in both directions.
 - Checked 35 quantitative keys, 216 answer subsets, 817 renders, 292 native tests, ESLint, isolated Webpack and five Edge tests. Verified 375/1280, drag and keyboard, paired data tables, no JS, themes, A4, horizontal and extrapolated readings. Two Practice snapshots, 50 mappings and 22 read-only checksums matched.
+
+### 2026-12-22 · Public lesson 16.R · 0580 Chapter review
+
+- Added `/lessons/0580/scatter-diagrams-and-correlation-review` for C9.5 / E9.5. Four new sample investigations, 21 original checks and four worked examples. The 60-minute route covers 20 checks. Comparing two lines is optional in the full route.
+- Verified predictions, gaps and repeats, 80 choice subsets, 525 renders, 295 native tests and ESLint. Isolated Webpack and ten Edge tests passed for both Chapter 16 routes at 375/1280. Confirmed paired tables, keyboard, no JS, A4 and off-grid warnings. Two Practice snapshots, 50 mappings and 22 read-only checksums matched.

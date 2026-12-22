@@ -94,7 +94,8 @@ export const course=[
   {name:"Area of a triangle",section:"15.7",path:lessonPath+"/area-of-a-triangle",anchor:"show",id:"triangleArea",topic:"trigonometry-cosine-rule-and-area"},
   {name:"Trigonometry in three dimensions",section:"15.8",path:lessonPath+"/trigonometry-in-three-dimensions",anchor:"show",id:"spatialTrig",topic:"trigonometry-three-dimensional-trigonometry"},
   {name:"Chapter review",section:"15.R",path:lessonPath+"/scale-drawings-bearings-and-trigonometry-review",anchor:"show",id:"trigReview",topic:"geometry-scale-and-bearings"},
-  {name:"Introduction to bivariate data",section:"16.1",path:lessonPath+"/introduction-to-bivariate-data",anchor:"show",id:"bivariate",topic:"statistics-scatter-diagrams"}
+  {name:"Introduction to bivariate data",section:"16.1",path:lessonPath+"/introduction-to-bivariate-data",anchor:"show",id:"bivariate",topic:"statistics-scatter-diagrams"},
+  {name:"Chapter review",section:"16.R",path:lessonPath+"/scatter-diagrams-and-correlation-review",anchor:"show",id:"scatterReview",topic:"statistics-scatter-diagrams"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation"};

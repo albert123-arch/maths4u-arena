@@ -19,14 +19,14 @@ test("16.1 preserves all paired observations, fitted lines and prediction positi
 });
 import {byEye,data,readOff,samples,trace} from "../src/lib/public-bivariate-data-tools";
 
-test("six independent samples preserve paired rows and the signs of association",()=>{
+test("ten independent samples preserve paired rows and the signs of association",()=>{
   for(const [i,s] of samples.entries()){
     assert.equal(s.points.length,8);
     const total=s.points.reduce((n,[,y])=>n+y,0);
     const cross=s.points.reduce((a,[x,y])=>a+x*(8*y-total),0);
-    assert.equal(total,[70,88,80,76,92,75][i]);
+    assert.equal(total,[70,88,80,76,92,75,70,89,90,69][i]);
     assert.equal(trace([i+1,8]).mean,total/8);
-    assert.equal(Math.sign(cross),[1,-1,0,1,-1,1][i]);
+    assert.equal(Math.sign(cross),[1,-1,0,1,-1,1,1,-1,-1,1][i]);
   }
   assert.deepEqual(data(6).points.filter(([x])=>x===4),[[4,9],[4,10]]);
   assert.deepEqual(data(4).points[6],[7,4]);

@@ -1,6 +1,6 @@
 import {useRef,type PointerEvent} from "react";
 import type {ActivityProps} from "@/lib/public-activities";
-import {byEye,data,readOff,trace,type BivariateModel} from "@/lib/public-bivariate-data-tools";
+import {byEye,data,readOff,samples,trace,type BivariateModel} from "@/lib/public-bivariate-data-tools";
 import s from "./bivariate-data-lab.module.css";
 
 const X=(x:number)=>52+x*34,Y=(y:number)=>310-14*y;
@@ -26,7 +26,7 @@ export default function BivariateLab({model,values:v,change}:Props){
   const flag=v.length-1,label=plot?"Other points":fit?"Compare sides":read?"Show guides":"Mark first and last";
   const description=visible.map(p=>"("+p.join(", ")+")").join(", ");
   return <div className={s.lab}>
-    <p><b>{set.name}</b> · {id}/6<br/>x · {set.x} &nbsp; y · {set.y}</p>
+    <p><b>{set.name}</b> · {id}/{samples.length}<br/>x · {set.x} &nbsp; y · {set.y}</p>
     {plot&&<p>Row {b} · ({set.points[b-1].join(", ")})<br/>Your cross · ({c}, {d})</p>}
     <svg viewBox="0 0 434 356" role="img" aria-label={set.name+". Horizontal axis "+set.x+", vertical axis "+set.y+". "+
       (plot?"Your point ("+c+", "+d+"). ":"")+(fit||read?"Line from (0, "+b+") to (10, "+c+"). ":"")+"Data: "+(description||"hidden")}
