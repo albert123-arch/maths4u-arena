@@ -1811,3 +1811,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/drawing-quadratic-graphs` aligned with C/E2.9–11, C/E3.3 and E2.13. 73 original questions, 24 timed, 13 examples and ten models include six new SVG activities for plots, reflection, intercepts and clearance.
 - Recalculated 65 numerical keys, tested 200 choice subsets and 212 layouts. All 311 native tests, ESLint, isolated Webpack and five Edge tests passed. Reviewed the arch and mirror at 1280/375, keyboard, A4 and no JS. Verified ten Practice views, 246 mappings and 22 read-only checksums.
+
+### 2026-12-22 · Public lesson 18.2 · 0580 Drawing reciprocal graphs (the hyperbola)
+
+- Added `/lessons/0580/drawing-reciprocal-graphs` for C/E2.9–10 and E2.11. 31 original questions, 24 selected in 60 minutes, six worked examples and four SVG models. Branches stay separate through sign changes and the zero input is excluded.
+- Verified all 25 numerical answers, 96 choice subsets, 110 renders, 314 native tests, ESLint, isolated Webpack and five Edge tests. Additional checks covered the shifted asymptote, keyboard, 375/1280, touch, no JS and A4. Matched six Practice views, 144 mappings and 22 read-only checksums.

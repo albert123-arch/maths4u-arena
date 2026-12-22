@@ -75,6 +75,7 @@ import {earningLabs} from "./public-earning-money-tools";
 import {borrowingLabs} from "./public-borrowing-investing-tools";
 import {buyingLabs} from "./public-buying-selling-tools";
 import {parabolaLabs} from "./public-parabola-tools";
+import {reciprocalLabs} from "./public-reciprocal-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -106,6 +107,7 @@ export const activities={
   ...borrowingLabs,
   ...buyingLabs,
   ...parabolaLabs,
+  ...reciprocalLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
