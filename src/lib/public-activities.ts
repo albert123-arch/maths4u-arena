@@ -58,6 +58,7 @@ import {moneyLabs} from "./public-money-tools";
 import {simultaneousLabs} from "./public-simultaneous-tools";
 import {inequalitiesLabs} from "./public-inequalities-tools";
 import {regionsLabs} from "./public-regions-tools";
+import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -71,6 +72,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
   ...simultaneousLabs,

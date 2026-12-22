@@ -1701,3 +1701,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/regions-in-a-plane` for E2.6 objectives 3–4 (SoW table 8 row 8, syllabus p. 39). Five models shade unwanted sides and distinguish dashed from solid edges. The 60-minute route selects 23 of 37 original checks with six worked examples.
 - Verified 15 numerical keys, 22 selections, 360 subsets, 45 layouts and 11,408 shading checks against rendered polygons, plus all boundary styles and lattice positions. Webpack, TypeScript, ESLint, 232 native and five Edge tests passed. Checked 4,884 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Four local Practice snapshots, 88 mappings and 22 checksums matched.
+
+### 2026-12-22 · Public lesson 14.4 · 0580 Linear programming · Optional enrichment
+
+- Added `/lessons/0580/linear-programming` as optional enrichment. SoW table 8 row 8 and syllabus p. 39 explicitly exclude linear programming from 2025–2027 assessment. The lesson uses E2.6 as a prerequisite. Four worked examples and three interactive experiments compare continuous plans with integer choices. The 60-minute plan selects 14 of 15 original checks. The existing 14.3 link stays first.
+- Verified 12 numerical keys, three selections, 48 subsets, 21 layouts and 1,550 rendered objective lines, vertex diagrams and lattice tables. Webpack, TypeScript, ESLint, 234 native and seven Edge tests passed including 14.3 and 11.1 regressions. Checked 4,899 distinct prompts, keyboard, touch, 375/1280, A4 and no-JS. Two Practice snapshots, 44 mappings and 22 local checksums matched.
