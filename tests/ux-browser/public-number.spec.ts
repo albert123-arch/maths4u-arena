@@ -75,6 +75,7 @@ import {completingDeck} from "../../src/lib/public-completing-deck";
 import {formulaDeck} from "../../src/lib/public-formula-deck";
 import {leadingDeck} from "../../src/lib/public-leading-deck";
 import {rationalExpressionsDeck} from "../../src/lib/public-rational-expressions-deck";
+import {furtherEquationsReviewDeck} from "../../src/lib/public-further-equations-review-deck";
 import {programmingDeck} from "../../src/lib/public-programming-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
@@ -92,7 +93,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -344,6 +345,17 @@ checkPublicRoute(rationalExpressionsDeck,["af-factorise-and-restrict","af-multip
   [85,[1,3,4,2,-1,6,0],/Combined numerator · −x\+11 · denominator 12/],
   [99,[3,7,1,5,0,0],/Combined numerator · 2x\+2 · denominator x/],
   [115,[1,1,2,1,2,1,1],/Combined numerator · 2x²\+6x\+5/]
+]);
+
+checkPublicRoute(furtherEquationsReviewDeck,[
+  ["equations-linear-simultaneous",simultaneousDeck],["inequalities-solving-linear",inequalitiesDeck],
+  ["manipulation-complete-square",completingDeck],["equations-quadratic",formulaDeck],
+  ["af-factorise-and-restrict",rationalExpressionsDeck],["inequalities-graph-regions",regionsDeck],
+  ["manipulation-quadratic-cubic-factors",leadingDeck],["af-algebraic-denominators",rationalExpressionsDeck]
+],[
+  [1,[17,8,1],/8 twos · 9 fives · 61 points/],[3,[35,2,1,1,1],/-9y=-18 · x eliminated/],
+  [13,[3,2,2,1,1],/9 lattice points · 3 at x = 2/],[18,[72,1,3],/between 8.485 and 8.486/],
+  [21,[9,3,4,2,1],/Integer maximum 18 at \(2, 3\)/],[35,[4,-5,1,-3,2],/4x²−17x\+15/]
 ]);
 
 checkPublicRoute(programmingDeck,["inequalities-graph-regions"],[

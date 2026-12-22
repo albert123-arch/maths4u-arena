@@ -1726,3 +1726,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/algebraic-fractions` for E2.3 and E2.5.3 (SoW table 5 rows 1–2, syllabus pp. 37–38). Four parts with 125 original checks, 22 in the hour, 15 worked examples and nine SVG experiments cover cancellation, restrictions and all four operations. The new public answer option uses the existing exact reduced-fraction checker. The 6.2 and 14.1 links retain their order.
 - Verified 119 reduced expressions independently with SymPy, 357 alternative inputs, 32 option subsets and 241 rendered states. Webpack, TypeScript, ESLint, 251 native and eight Edge scenarios passed. Checked all 5,166 prompts for duplicates, keyboard, touch, 375/1280, A4 and no-JS. Ten Practice snapshots, 250 mappings and 22 local checksums matched.
+
+### 2026-12-22 · Public lesson 14.R · 0580 Chapter review
+
+- Added `/lessons/0580/further-equations-and-inequalities-review` covering C2.5/E2.5, C2.6/E2.6, E2.2, E2.3 and E1.18 (SoW tables 2 row 8, 5 rows 1, 2 and 4, 8 row 8). The 39 original checks include 24 in the hour, with 12 worked examples and 26 interactive models. Four optional optimisation questions appear only in the full route.
+- Verified balances, endpoints, roots, factorisations and resource limits independently. All 80 choice subsets and eight equivalent algebra pairs passed. Webpack, TypeScript, scoped lint, 255 native tests and five Edge scenarios passed, plus keyboard, no-JS, equivalent inputs, 375/1280, A4 and touch checks. All 5,205 prompts are distinct. All 16 Practice snapshots, 377 mappings and 22 checksums matched.
