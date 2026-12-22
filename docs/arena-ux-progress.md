@@ -1686,3 +1686,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/understanding-measurement-review` with 26 original checks, 21 on the hourly route, seven examples and 11 interactive models including a rotatable block. The review brings together all five lessons and distinguishes Extended endpoint arguments. It follows the Chapter 13 references above.
 - Verified 21 numerical keys, five selections, 64 subsets and 48 model layouts. Webpack, TypeScript, ESLint, 243 native and five Edge tests passed. Checked 4,676 distinct prompts, 375/1280, keyboard, touch rotation, A4 and no-JS. Fourteen Practice snapshots, 374 mappings and 22 checksums matched locally. Across all six Chapter 13 routes, the checks rejected 270 incorrect inputs and accepted 177 equivalent fractions.
+
+### 2026-12-22 · Public lesson 14.1 · 0580 Simultaneous linear equations
+
+- Opened Chapter 14 at `/lessons/0580/simultaneous-linear-equations` with 108 original tasks, 20 selected for an hour, 14 worked examples and six models. C2.5/E2.5 follows SoW table 5 row 2, supported by C3.2/E3.2, C2.10/E2.10 and C2.6/E2.6 (tables 6, 7 and 8). Token swaps lead to a shared grid, substitution, scaling and practical modelling. The original 6.2 and 10.1 reader links remain primary.
+- Verified 81 numerical keys independently, 27 selections, 344 subsets, 108 layouts and 618 rendered states. Webpack, TypeScript, ESLint, 231 native and seven Edge tests passed including shared-reader regressions. Checked 4,784 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Eight Practice snapshots, 170 mappings and 22 checksums matched locally.

@@ -20,7 +20,8 @@ test("6.2 both parts, exact answer keys and previous index launches",()=>{
   ],[1,8,15,22,28,35,41,45,49],[1,3,6,8,10,12,14,15,17,19,20,22,24,27,28,30,32,34,35,37,40,41,43,45,47,48,49,50,51],6);
   for(const g of deck.groups){
     const sections=publicLessonsFor(g.reading!).map(d=>d.section);
-    assert.deepEqual(sections,g.reading!.startsWith("indices-")?["2.5","6.2"]:["6.2"]);
+    const shared=g.reading==="equations-model"||g.reading==="equations-fractional";
+    assert.deepEqual(sections,g.reading!.startsWith("indices-")?["2.5","6.2"]:shared?["6.2","14.1"]:["6.2"]);
   }
   for(const q of deck.fullLesson.filter(q=>q.format==="value"&&![12,36].includes(q.n))){
     const out=isEquationsModel(q.model)?equationsLabs[q.model].result(q.seed):exponentAnswer(q.seed);
