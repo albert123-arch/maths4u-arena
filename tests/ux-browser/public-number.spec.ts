@@ -43,6 +43,7 @@ import {eventsDeck} from "../../src/lib/public-events-deck";
 import {probabilityReviewDeck} from "../../src/lib/public-probability-review-deck";
 import {sequencesDeck} from "../../src/lib/public-sequences-deck";
 import {rationalityDeck} from "../../src/lib/public-rationality-deck";
+import {setsDeck} from "../../src/lib/public-sets-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -59,7 +60,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -275,6 +276,28 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   }
   expect(errors).toEqual([]);
   await ctx.close();
+});
+
+checkPublicRoute(setsDeck,["sets-notation","sets-two-regions","sets-two-counts","sets-three-regions"],[
+  [1,[21,14,2],/A ∩ B = \{3\}/],[4,[-4,2,0,1],/integers = 6/],
+  [9,[32,2,18],/Selected 6 of 32/],[17,[18,4,5],/counterexample 2/],
+  [41,[5,1],/Correct.*Outside both/],[48,[7,136],/Correct.*Both A and B/],
+  [49,[30,21,17,8],/Possible.*outside 0/],[54,[80,34,29,24,12,10,9,4],/Possible.*outside 20/],
+  [126,[-2,4,-3,10],/belongs.*required y = 10/]
+]);
+test("9.3 two and three circles accept only the complete region set",async({page})=>{
+  const lab=page.locator("[data-lab]");
+  await page.goto(setsDeck.path+"#show/full/41");
+  for(const label of ["A only","Both","B only"])await button(lab,label).click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Correct.");
+  await page.goto(setsDeck.path+"#show/full/106");
+  await button(lab,"A and B only").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Recheck the region labelled All three");
+  await button(lab,"All three").click();
+  await button(lab,"Check model").click();
+  await expect(lab).toContainText("Correct.");
 });
 
 checkPublicRoute(rationalityDeck,["fdp-recurring","fdp-terminating-decimals","surds-exact-roots"],[
@@ -1350,6 +1373,7 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
       await page.goto(reader+"#notes");
       await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
       const practiceKey=key==="af-factorise-and-restrict"?"M4U-0580-AF-factorise-and-restrict":
+        key.startsWith("sets-")?"M4U-0580-SETS-"+key.slice(5):
         key.startsWith("sequences-")?"M4U-0580-SEQ-"+key.slice(10):
         key.startsWith("prob-")?"M4U-0580-PR-"+key.slice(5):
         key.startsWith("calc-")?"M4U-0580-CALC-"+key.slice(5):
