@@ -1801,3 +1801,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/buying-and-selling` for C/E1.13, C/E1.14 and C/E1.16. The 49 original questions include 27 in 60 minutes. Eight worked examples and six models include new comparisons of reference prices, three trades and successive discounts.
 - Recalculated all 46 numerical keys and checked 40 choice subsets, 108 renders, 306 native tests, ESLint and isolated Webpack. Five Edge tests passed plus keyboard and no-JS checks. Compared ten Practice views at 375 and 1280, 276 mappings and 22 read-only checksums.
+
+### 2026-12-22 · Public lesson 17.R · 0580 Chapter review
+
+- Added `/lessons/0580/managing-money-review` covering C/E1.12–14, C/E1.16 and E1.17. 37 original questions, 27 timed in 60 minutes, eight worked examples and 13 models for earnings, financing and trade.
+- Recalculated all 36 quantitative answers and corrected a parcel invoice before commit. Checked all 16 choice subsets, 308 native tests, isolated Webpack, five Edge tests plus keyboard and no JS. Removing an unused constant left the exported deck identical and ESLint clean. Matched 14 Practice views, 322 mappings and 22 read-only checksums.
