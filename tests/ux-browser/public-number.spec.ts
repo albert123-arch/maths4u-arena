@@ -84,6 +84,7 @@ import {trigGraphsDeck} from "../../src/lib/public-trig-graphs-deck";
 import {triangleRulesDeck} from "../../src/lib/public-triangle-rules-deck";
 import {triangleAreaDeck} from "../../src/lib/public-triangle-area-deck";
 import {spatialTrigDeck} from "../../src/lib/public-spatial-trigonometry-deck";
+import {trigReviewDeck} from "../../src/lib/public-trigonometry-review-deck";
 import {programmingDeck} from "../../src/lib/public-programming-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
@@ -101,7 +102,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck,scaleDrawingsDeck,bearingsDeck,rightTriangleRatiosDeck,trigProblemsDeck,trigGraphsDeck,triangleRulesDeck,triangleAreaDeck,spatialTrigDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck,scaleDrawingsDeck,bearingsDeck,rightTriangleRatiosDeck,trigProblemsDeck,trigGraphsDeck,triangleRulesDeck,triangleAreaDeck,spatialTrigDeck,trigReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -461,6 +462,19 @@ checkPublicRoute(spatialTrigDeck,["trigonometry-three-dimensional-trigonometry",
   [8,[12,16,15,2,47,0],/Depth × height wall · projection 21.93171 · perpendicular 12 · diagonal 25 · angle 28.6854°/],
   [11,[12,9,20,55,1],/Ground · projection 15 · perpendicular 20 · wire 25 · angle 53.1301°/],
   [16,[12,8,1,30,1],/Run 8.48528 · slope length 11.6619 · angle 43.31386°/]
+]);
+
+checkPublicRoute(trigReviewDeck,[
+  ["geometry-scale-and-bearings",scaleDrawingsDeck],["trigonometry-right-triangle-ratios",rightTriangleRatiosDeck],
+  ["trigonometry-elevation-and-distance",trigProblemsDeck],["trigonometry-trig-graphs",trigGraphsDeck],
+  ["trigonometry-sine-rule",triangleRulesDeck],["trigonometry-cosine-rule-and-area",triangleAreaDeck],
+  ["trigonometry-three-dimensional-trigonometry",spatialTrigDeck],["trigonometry-bearings-and-two-dimensions",triangleRulesDeck]
+],[
+  [1,[5,70,3000,1],/75 − 5 = 70 mm · 210 m/],[2,[40,60,300,1],/Rise 18 m · sight line ≈ 21.633 m · angle ≈ 56.31°/],
+  [11,[38,70,14,1],/C = 72° · b ≈ 21.36839 · c ≈ 21.62681/],[17,[12,5,1,1],/Opposite AB · adjacent BC · AC ≈ 13/],
+  [33,[35,52,18,1],/base 39.76981/],[37,[18,12,115,1],/area ≈ 97.88124/],[38,[12,16,9,0,100,1],/angle 24.22775°/],
+  [45,[330,8,50,6,1],/Angle at O 80° · A → B 110° · 9.129 km/],[51,[30,8,12,1],/2 triangles · B ≈ 48.59038° or 131.40962°/],
+  [54,[12,8,1,30,1],/slope length 11.6619/],[55,[1,3,1,1],/A → C · 063° · 4.472 km/]
 ]);
 
 checkPublicRoute(programmingDeck,["inequalities-graph-regions"],[
