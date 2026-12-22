@@ -64,6 +64,7 @@ import {leadingLabs} from "./public-leading-tools";
 import {rationalExpressionsLabs} from "./public-rational-expressions-tools";
 import {scaleDrawingsLabs} from "./public-scale-drawings-tools";
 import {bearingsLabs} from "./public-bearings-tools";
+import {rightTriangleRatiosLabs} from "./public-right-triangle-ratios-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -84,6 +85,7 @@ export const activities={
   ...rationalExpressionsLabs,
   ...scaleDrawingsLabs,
   ...bearingsLabs,
+  ...rightTriangleRatiosLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
