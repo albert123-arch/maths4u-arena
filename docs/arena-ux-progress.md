@@ -1796,3 +1796,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/borrowing-and-investing-money` for C/E1.13–14, C/E1.16 and E1.17. 93 original questions, 26 selected for 60 minutes, 12 examples, seven models including four new visual investigations.
 - Verified 91 quantitative keys, 16 choice subsets, exact cents, 249 renders, 303 native tests and ESLint. Isolated Webpack and five Edge tests passed, including 375/1280, touch, A4, keyboard and no JS. Confirmed 14 Practice views, 344 mappings and 22 read-only checksums.
+
+### 2026-12-22 · Public lesson 17.3 · 0580 Buying and selling
+
+- Added `/lessons/0580/buying-and-selling` for C/E1.13, C/E1.14 and C/E1.16. The 49 original questions include 27 in 60 minutes. Eight worked examples and six models include new comparisons of reference prices, three trades and successive discounts.
+- Recalculated all 46 numerical keys and checked 40 choice subsets, 108 renders, 306 native tests, ESLint and isolated Webpack. Five Edge tests passed plus keyboard and no-JS checks. Compared ten Practice views at 375 and 1280, 276 mappings and 22 read-only checksums.

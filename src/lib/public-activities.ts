@@ -73,6 +73,7 @@ import {spatialTrigLabs} from "./public-spatial-trigonometry-tools";
 import {bivariateLabs} from "./public-bivariate-data-tools";
 import {earningLabs} from "./public-earning-money-tools";
 import {borrowingLabs} from "./public-borrowing-investing-tools";
+import {buyingLabs} from "./public-buying-selling-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -102,6 +103,7 @@ export const activities={
   ...bivariateLabs,
   ...earningLabs,
   ...borrowingLabs,
+  ...buyingLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
