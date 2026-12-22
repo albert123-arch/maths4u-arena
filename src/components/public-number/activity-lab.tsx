@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isStructuredModel} from "@/lib/public-structured-tools";
 import {isDensityModel} from "@/lib/public-density-tools";
 import {isBoxplotsModel} from "@/lib/public-boxplots-tools";
 import {isQuartilesModel} from "@/lib/public-quartiles-tools";
@@ -102,6 +103,7 @@ const GroupedLab=dynamic(()=>import("./grouped-lab"));
 const QuartilesLab=dynamic(()=>import("./quartiles-lab"));
 const BoxplotsLab=dynamic(()=>import("./boxplots-lab"));
 const DensityLab=dynamic(()=>import("./density-lab"));
+const StructuredLab=dynamic(()=>import("./structured-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -155,6 +157,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isQuartilesModel(model))return <QuartilesLab model={model} values={values} change={change}/>;
   if(isBoxplotsModel(model))return <BoxplotsLab model={model} values={values} change={change}/>;
   if(isDensityModel(model))return <DensityLab model={model} values={values} change={change}/>;
+  if(isStructuredModel(model))return <StructuredLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }

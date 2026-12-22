@@ -67,7 +67,8 @@ export const course=[
   {name:"Calculating averages and ranges for grouped continuous data",section:"12.4",path:lessonPath+"/calculating-averages-and-ranges-for-grouped-continuous-data",anchor:"show",id:"grouped",topic:"statistics-grouped-data"},
   {name:"Percentiles and quartiles",section:"12.5",path:lessonPath+"/percentiles-and-quartiles",anchor:"show",id:"quartiles",topic:"statistics-quartiles-and-spread"},
   {name:"Box-and-whisker plots",section:"12.6",path:lessonPath+"/box-and-whisker-plots",anchor:"show",id:"boxplots",topic:"statistics-quartiles-and-spread"},
-  {name:"Chapter review",section:"12.R",path:lessonPath+"/averages-and-spread-review",anchor:"show",id:"averagesReview",topic:"statistics-averages-and-range"}
+  {name:"Chapter review",section:"12.R",path:lessonPath+"/averages-and-spread-review",anchor:"show",id:"averagesReview",topic:"statistics-averages-and-range"},
+  {name:"Structured questions for Units 1–3",section:"12.S",path:lessonPath+"/units-1-3-structured-questions",anchor:"show",id:"structuredReview",topic:"equations-quadratic"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread"};
