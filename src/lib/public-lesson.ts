@@ -91,7 +91,8 @@ export const course=[
   {name:"Solving problems using trigonometry",section:"15.4",path:lessonPath+"/solving-problems-using-trigonometry",anchor:"show",id:"trigProblems",topic:"trigonometry-elevation-and-distance"},
   {name:"Sines, cosines and tangents of angles more than 90°",section:"15.5",path:lessonPath+"/trigonometric-functions-beyond-90",anchor:"show",id:"trigGraphs",topic:"trigonometry-trig-graphs"},
   {name:"The sine and cosine rules",section:"15.6",path:lessonPath+"/sine-and-cosine-rules",anchor:"show",id:"triangleRules",topic:"trigonometry-sine-rule"},
-  {name:"Area of a triangle",section:"15.7",path:lessonPath+"/area-of-a-triangle",anchor:"show",id:"triangleArea",topic:"trigonometry-cosine-rule-and-area"}
+  {name:"Area of a triangle",section:"15.7",path:lessonPath+"/area-of-a-triangle",anchor:"show",id:"triangleArea",topic:"trigonometry-cosine-rule-and-area"},
+  {name:"Trigonometry in three dimensions",section:"15.8",path:lessonPath+"/trigonometry-in-three-dimensions",anchor:"show",id:"spatialTrig",topic:"trigonometry-three-dimensional-trigonometry"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry"};
@@ -192,6 +193,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "coordinate-midpoint-length":["pythagoras"],
   "geometry-similar-lengths":["similarity"],
   "geometry-scale-and-bearings":["bearings"],
+  "trigonometry-pythagoras":["spatialTrig"],"trigonometry-three-dimensional-trigonometry":["spatialTrig"],"trigonometry-elevation-and-distance":["spatialTrig"],
   "trigonometry-right-triangle-ratios":["trigProblems"],"geometry-polygon-angles":["trigProblems","triangleArea"],
   "trigonometry-cosine-rule-and-area":["triangleArea"],"trigonometry-trig-graphs":["triangleArea"],
   "geometry-angle-facts":["triangles","quads","polygons"],
