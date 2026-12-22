@@ -54,7 +54,8 @@ export const course=[
   {name:"Sets",section:"9.3",path:lessonPath+"/sets",anchor:"show",id:"sets",topic:"sets-notation"},
   {name:"Chapter review",section:"9.R",path:lessonPath+"/sequences-and-sets-review",anchor:"show",id:"patternsReview",topic:"sequences-patterns"},
   {name:"Straight lines",section:"10.1",path:lessonPath+"/straight-lines",anchor:"show",id:"lines",topic:"coordinate-coordinates"},
-  {name:"Quadratic (and other) expressions",section:"10.2",path:lessonPath+"/quadratic-and-other-expressions",anchor:"show",id:"quadratics",topic:"manipulation-double-brackets"}
+  {name:"Quadratic (and other) expressions",section:"10.2",path:lessonPath+"/quadratic-and-other-expressions",anchor:"show",id:"quadratics",topic:"manipulation-double-brackets"},
+  {name:"Chapter review",section:"10.R",path:lessonPath+"/lines-and-quadratics-review",anchor:"show",id:"graphsReview",topic:"coordinate-drawing-lines"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations"};

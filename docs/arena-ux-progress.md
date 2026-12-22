@@ -1581,3 +1581,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/quadratic-and-other-expressions` for C2.2/E2.2 and E2.5 (SoW table 2 row 8 and table 5 row 2, syllabus pp. 17, 37–38). Six strands lead from two-bracket products to solving by factorisation. The 60-minute selection includes 29 of 186 original checks, with 15 examples and 12 models. New models include a rotatable cuboid, two area rearrangements, signed factor pairs and a graph with a movable probe.
 - Verified 72 numerical, 99 algebraic and 15 selection answers independently, 240 subsets, 94 SVG states, 109,744 cuboids and 7,581 graph configurations. Webpack, TypeScript, ESLint, 181 native and five Edge tests passed. Checked 3,825 unique prompts, no-JS, keyboard, touch, A4 and 375/1280 px. Verified all 13 reader launches, 12 unchanged Practice snapshots, 658 mappings and 22 checksums locally.
+
+### 2026-12-22 · Public lesson 10.R · 0580 Straight lines and quadratic equations review
+
+- Added `/lessons/0580/lines-and-quadratics-review`. The full route has 33 mixed checks, seven original exam-style questions and three exit checks. The 60-minute plan selects 23 questions. Nine examples and 23 models connect the chapter’s C3/E3 objectives to C2.2/E2.2 and E2.5. The chapter now has 464 checks.
+- Independently checked 27 numeric, 11 symbolic and five selection answers, 72 choice subsets and 89 SVG states. Webpack, TypeScript, ESLint, 186 native and five Edge tests passed. Verified 3,868 distinct prompts, no-JS, 375/1280, touch rotation, keyboard extremes and A4. The local checks matched 32 Practice snapshots, 1,126 mappings and 22 checksums.

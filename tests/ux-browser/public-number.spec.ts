@@ -47,6 +47,7 @@ import {setsDeck} from "../../src/lib/public-sets-deck";
 import {patternsReviewDeck} from "../../src/lib/public-sequences-and-sets-review-deck";
 import {linesDeck} from "../../src/lib/public-lines-deck";
 import {quadraticsDeck} from "../../src/lib/public-quadratics-deck";
+import {graphsReviewDeck} from "../../src/lib/public-lines-and-quadratics-review-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -63,7 +64,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -280,6 +281,29 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(graphsReviewDeck,[
+  ["coordinate-coordinates",linesDeck],
+  ["coordinate-drawing-lines",linesDeck],
+  ["coordinate-grid-gradients",linesDeck],
+  ["coordinate-coordinate-gradients",linesDeck],
+  ["coordinate-midpoint-length",linesDeck],
+  ["coordinate-equations",linesDeck],
+  ["coordinate-parallel",linesDeck],
+  ["coordinate-perpendicular",linesDeck],
+  ["coordinate-general-form-lines",linesDeck],
+  ["coordinate-perpendicular-bisectors",linesDeck],
+  ["manipulation-double-brackets",quadraticsDeck],
+  ["manipulation-extended-products",quadraticsDeck],
+  ["manipulation-common-factors",quadraticsDeck],
+  ["manipulation-grouping-identities",quadraticsDeck],
+  ["manipulation-quadratic-cubic-factors",quadraticsDeck],
+  ["equations-quadratic",quadraticsDeck]
+],[
+  [4,[1,4,-2,1],/Meet at \(-1, 3\)/],[11,[1,3,4,6],/y = x\+2/],[14,[-3,3,1,3],/x = -1/],
+  [20,[1,2,1,-2,3],/x²−4y²/],[24,[-3,2,3,10,10],/product 1092 · polynomial 1092/],
+  [25,[8,12,1,2],/Fully factorised/],[30,[2,-2,2],/x = -2 or 2/]
+]);
 
 checkPublicRoute(quadraticsDeck,["manipulation-double-brackets","manipulation-extended-products","manipulation-common-factors","manipulation-grouping-identities","manipulation-quadratic-cubic-factors","equations-quadratic"],[
   [1,[2,-3,1,4,2],/2x²\+5x−12/],[11,[4,2,8,3],/counterexample/],[32,[2,2,1,1,1,2],/2x\+3/],
