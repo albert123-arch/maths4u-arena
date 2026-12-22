@@ -1761,3 +1761,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/sine-and-cosine-rules` for E6.5.1. Four ordered sections and exit cover opposite pairs, the ambiguous case, hinged and three-sided triangles, and bearings. 60 original checks, 26 timed in 60 minutes, four examples and five interactive models.
 - Verified 57 numerical keys, 40 choice subsets, 7,160 circle intersections and 732 renders. 279 native tests, ESLint, isolated Webpack and five Edge checks passed, including 375/1280, touch, readers and A4. Checked keyboard, no JS and both themes. Six Practice snapshots, 180 mappings and 22 read-only checksums matched.
+
+### 2026-12-22 · Public lesson 15.7 · 0580 Area of a triangle
+
+- Added `/lessons/0580/area-of-a-triangle` for E6.5.2. 26 original questions, 21 in the 60-minute route, four examples and five models. The three new diagrams track an external altitude, two areas sharing a base and the four parts of crossing diagonals.
+- Recomputed 24 numerical keys independently, tested 16 choice subsets, 945 diagram renders, 282 native tests, ESLint and the isolated Webpack build. Five Edge tests passed including 375/1280, touch, themes, A4 and reader links. Confirmed no-JS, keyboard, six Practice snapshots, 157 mappings and 22 read-only checksums.

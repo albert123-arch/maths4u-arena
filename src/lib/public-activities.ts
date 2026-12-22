@@ -68,6 +68,7 @@ import {rightTriangleRatiosLabs} from "./public-right-triangle-ratios-tools";
 import {trigProblemsLabs} from "./public-trig-problems-tools";
 import {trigGraphsLabs} from "./public-trig-graphs-tools";
 import {triangleRulesLabs} from "./public-triangle-rules-tools";
+import {triangleAreaLabs} from "./public-triangle-area-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -92,6 +93,7 @@ export const activities={
   ...trigProblemsLabs,
   ...trigGraphsLabs,
   ...triangleRulesLabs,
+  ...triangleAreaLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

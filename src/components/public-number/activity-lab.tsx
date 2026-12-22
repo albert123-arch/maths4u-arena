@@ -9,6 +9,7 @@ import {isRightTriangleRatiosModel} from "@/lib/public-right-triangle-ratios-too
 import {isTrigProblemsModel} from "@/lib/public-trig-problems-tools";
 import {isTrigGraphsModel} from "@/lib/public-trig-graphs-tools";
 import {isTriangleRulesModel} from "@/lib/public-triangle-rules-tools";
+import {isTriangleAreaModel} from "@/lib/public-triangle-area-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -143,6 +144,7 @@ const RightTriangleRatiosLab=dynamic(()=>import("./right-triangle-ratios-lab"));
 const TrigProblemsLab=dynamic(()=>import("./trig-problems-lab"));
 const TrigGraphsLab=dynamic(()=>import("./trig-graphs-lab"));
 const TriangleRulesLab=dynamic(()=>import("./triangle-rules-lab"));
+const TriangleAreaLab=dynamic(()=>import("./triangle-area-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -217,6 +219,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isTrigProblemsModel(model))return <TrigProblemsLab model={model} values={values} change={change}/>;
   if(isTrigGraphsModel(model))return <TrigGraphsLab model={model} values={values} change={change}/>;
   if(isTriangleRulesModel(model))return <TriangleRulesLab model={model} values={values} change={change}/>;
+  if(isTriangleAreaModel(model))return <TriangleAreaLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
