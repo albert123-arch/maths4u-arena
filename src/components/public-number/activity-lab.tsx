@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isSimilarityModel} from "@/lib/public-similarity-tools";
 import {isSimilarModel} from "@/lib/public-similar-tools";
 import {isPythagorasModel} from "@/lib/public-pythagoras-tools";
 import {isQuadraticsModel} from "@/lib/public-quadratics-tools";
@@ -82,6 +83,7 @@ const LinesLab=dynamic(()=>import("./lines-lab"));
 const QuadraticsLab=dynamic(()=>import("./quadratics-lab"));
 const PythagorasLab=dynamic(()=>import("./pythagoras-lab"));
 const SimilarLab=dynamic(()=>import("./similar-lab"));
+const SimilarityLab=dynamic(()=>import("./similarity-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -125,6 +127,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isQuadraticsModel(model))return <QuadraticsLab model={model} values={values} change={change}/>;
   if(isPythagorasModel(model))return <PythagorasLab model={model} values={values} change={change}/>;
   if(isSimilarModel(model))return <SimilarLab model={model} values={values} change={change}/>;
+  if(isSimilarityModel(model))return <SimilarityLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }

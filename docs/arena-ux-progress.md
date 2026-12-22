@@ -1596,3 +1596,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/understanding-similar-triangles` for C4.4/E4.4 and C4.1/E4.1 (SoW table 9 row 3 and table 3 row 9). Seven worked examples and six interactive models connect angle matching, parallel lines and crossings to shadow and mirror measurements. The 60-minute plan selects 23 of 35 original checks.
 - Independently checked 23 numerical answers, 12 selections, 136 choice subsets, 47 SVG states and 963 diagram cases. Webpack, TypeScript, ESLint, 183 native and five Edge scenarios passed. Verified 3,957 distinct prompts, 375/1280, A4, no-JS, touch and keyboard controls. Four Practice snapshots, 648 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 11.3 · 0580 Understanding similar shapes
+
+- Added `/lessons/0580/understanding-similar-shapes` for C4.4/E4.4 (SoW table 9 row 3). Eight examples and eight models connect hinged frames, grid areas and borders to similar solids. Learners can rotate two parcels, stretch just one dimension, remove layers and separate a cone from a frustum. The 60-minute plan selects 29 of 72 original checks.
+- Verified 59 numerical answers, 13 selections, 144 choice subsets, 86 SVG states and 1,080 rendered geometry cases. Webpack, TypeScript, ESLint, 185 native and five Edge tests passed. Checked 4,029 unique prompts, A4, no-JS, 375/1280, keyboard and touch rotation on all four solid models. Four Practice snapshots, 648 mappings and 22 checksums matched locally.
