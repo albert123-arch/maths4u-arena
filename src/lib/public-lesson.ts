@@ -51,7 +51,8 @@ export const course=[
   {name:"Chapter review",section:"8.R",path:lessonPath+"/probability-review",anchor:"show",id:"probabilityReview",topic:"prob-single-events"},
   {name:"Sequences",section:"9.1",path:lessonPath+"/sequences",anchor:"show",id:"sequences",topic:"sequences-patterns"},
   {name:"Rational and irrational numbers",section:"9.2",path:lessonPath+"/rational-and-irrational-numbers",anchor:"show",id:"rationality",topic:"fdp-recurring"},
-  {name:"Sets",section:"9.3",path:lessonPath+"/sets",anchor:"show",id:"sets",topic:"sets-notation"}
+  {name:"Sets",section:"9.3",path:lessonPath+"/sets",anchor:"show",id:"sets",topic:"sets-notation"},
+  {name:"Chapter review",section:"9.R",path:lessonPath+"/sequences-and-sets-review",anchor:"show",id:"patternsReview",topic:"sequences-patterns"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets"};

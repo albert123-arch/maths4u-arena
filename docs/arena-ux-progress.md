@@ -1566,3 +1566,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/sets` across five strands mapped to C1.2/E1.2 (SoW table 11, rows 2–3) and C1.1/E1.1. The 60-minute plan selects 24 of 147 checks. Fifteen examples and nine models cover lists, endpoints, inclusion, ordered pairs and Venn regions. Extended sections distinguish three-set diagrams, membership and subset notation. Survey models retain impossible counts for discussion.
 - Recalculated 109 numerical answers. Checked 640 choice subsets, 227 SVG states, all region selections for 16 expressions and the rendered shading at 96 points. Webpack, TypeScript, ESLint, 170 native and six Edge tests passed. Verified 3,345 unique prompts, no-JS, touch, keyboard, 375/1280, A4, all eight Practice snapshots, 209 mappings and 22 checksums locally.
+
+### 2026-12-22 · Public lesson 9.R · 0580 Sequences and sets review
+
+- Added `/lessons/0580/sequences-and-sets-review` with 38 mixed tasks, 18 original exam-style problems, three exit checks, 24 interactive models and nine examples. The 60-minute selection covers 27 questions from C2.7/E2.7 and C1.1, C1.2, C1.4 with their Extended objectives. The chapter now has 393 checks.
+- Matched 39 numerical and ten symbolic keys, all 144 subsets of ten choice questions and 107 SVG states. Webpack, TypeScript, lint, 183 native and five Edge tests passed. Verified 3,404 unique prompts, keyboard, touch, A4, no-JS, 375/1280, 26 Practice snapshots, 952 mappings and 22 checksums locally.
