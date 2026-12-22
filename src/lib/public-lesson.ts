@@ -70,7 +70,8 @@ export const course=[
   {name:"Chapter review",section:"12.R",path:lessonPath+"/averages-and-spread-review",anchor:"show",id:"averagesReview",topic:"statistics-averages-and-range"},
   {name:"Structured questions for Units 1–3",section:"12.S",path:lessonPath+"/units-1-3-structured-questions",anchor:"show",id:"structuredReview",topic:"equations-quadratic"},
   {name:"Exam-style questions for Units 1–3",section:"12.E",path:lessonPath+"/units-1-3-exam-style-questions",anchor:"show",id:"unitsExam",topic:"sets-two-counts"},
-  {name:"Understanding units",section:"13.1",path:lessonPath+"/understanding-units",anchor:"show",id:"units",topic:"mensuration-metric"}
+  {name:"Understanding units",section:"13.1",path:lessonPath+"/understanding-units",anchor:"show",id:"units",topic:"mensuration-metric"},
+  {name:"Time",section:"13.2",path:lessonPath+"/time",anchor:"show",id:"time",topic:"time-clocks"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement"};
@@ -126,7 +127,8 @@ export const pathLessons={
   "trigonometry-pythagoras":"pythagoras",
   "geometry-similar-lengths":"similar",
   "geometry-similar-areas-volumes":"similarity",
-  "statistics-quartiles-and-spread":"quartiles","statistics-histograms":"averagesReview"
+  "statistics-quartiles-and-spread":"quartiles","statistics-histograms":"averagesReview",
+  "time-units":"time","time-elapsed":"time","time-timetables":"time","rates-speed-units":"time","rates-average-journeys":"time","rates-pay-exchange":"time"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
@@ -143,6 +145,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "manipulation-common-factors":["quadratics"],"manipulation-grouping-identities":["quadratics"],
   "manipulation-quadratic-cubic-factors":["quadratics"],
   "indices-ii-direct-index-equations":["equations"],"indices-ii-common-base-equations":["equations"],
+  "time-clocks":["time"],
   "mensuration-metric":["units"],"mensuration-units":["units"],"mensuration-prisms":["units"],
   "standard-form-small-numbers":["units"],"standard-form-large-numbers":["units"],
   "statistics-quartiles-and-spread":["boxplots"],
