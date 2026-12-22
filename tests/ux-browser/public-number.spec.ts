@@ -48,6 +48,7 @@ import {patternsReviewDeck} from "../../src/lib/public-sequences-and-sets-review
 import {linesDeck} from "../../src/lib/public-lines-deck";
 import {quadraticsDeck} from "../../src/lib/public-quadratics-deck";
 import {graphsReviewDeck} from "../../src/lib/public-lines-and-quadratics-review-deck";
+import {pythagorasDeck} from "../../src/lib/public-pythagoras-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -64,7 +65,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -281,6 +282,12 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(pythagorasDeck,["trigonometry-pythagoras",["coordinate-midpoint-length",linesDeck]],[
+  [1,[6,8,154],/BC = 10/],[6,[7,9,1],/49 \+ 81 = 130/],[11,[12,16,1],/direct 20/],
+  [19,[6,8],/Impossible/],[27,[13,5,12],/Right-angled · 169 = 169/],[34,[9,12,16],/right slope 20/],
+  [36,[5,96,7],/right length √145/],[45,[-3,-4,3,4],/length 10/]
+]);
 
 checkPublicRoute(graphsReviewDeck,[
   ["coordinate-coordinates",linesDeck],
@@ -1443,7 +1450,7 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
       if(key.startsWith("money-")){
         await button(page.locator("#practice"),"Copy link").first().click();
         await expect(page.locator("html")).toHaveAttribute("data-test-link",new RegExp("item=M4U-0580-MNY-"+key.slice(6)+"-P1-0#practice$"));
-      }else await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",practiceKey+(key.startsWith("statistics-")?"-Q1":"-P1-0"));
+      }else await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",practiceKey+(key.startsWith("statistics-")||key==="trigonometry-pythagoras"?"-Q1":"-P1-0"));
       await page.goto(reader+(key.startsWith("number-")?"?view=number-summary":"?view=revision"));
       await expect(page.locator("article").first()).toBeVisible();
       const pdf=(await page.pdf({format:"A4",preferCSSPageSize:true})).toString("latin1");

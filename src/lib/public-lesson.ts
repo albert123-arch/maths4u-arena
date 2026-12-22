@@ -55,10 +55,11 @@ export const course=[
   {name:"Chapter review",section:"9.R",path:lessonPath+"/sequences-and-sets-review",anchor:"show",id:"patternsReview",topic:"sequences-patterns"},
   {name:"Straight lines",section:"10.1",path:lessonPath+"/straight-lines",anchor:"show",id:"lines",topic:"coordinate-coordinates"},
   {name:"Quadratic (and other) expressions",section:"10.2",path:lessonPath+"/quadratic-and-other-expressions",anchor:"show",id:"quadratics",topic:"manipulation-double-brackets"},
-  {name:"Chapter review",section:"10.R",path:lessonPath+"/lines-and-quadratics-review",anchor:"show",id:"graphsReview",topic:"coordinate-drawing-lines"}
+  {name:"Chapter review",section:"10.R",path:lessonPath+"/lines-and-quadratics-review",anchor:"show",id:"graphsReview",topic:"coordinate-drawing-lines"},
+  {name:"Pythagoras’ theorem",section:"11.1",path:lessonPath+"/pythagoras-theorem",anchor:"show",id:"pythagoras",topic:"trigonometry-pythagoras"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -107,7 +108,8 @@ export const pathLessons={
   "surds-exact-roots":"rationality",
   "sets-notation":"sets","sets-two-regions":"sets","sets-two-counts":"sets","sets-three-regions":"sets",
   "coordinate-coordinates":"lines","coordinate-drawing-lines":"lines","coordinate-grid-gradients":"lines","coordinate-coordinate-gradients":"lines","coordinate-midpoint-length":"lines","coordinate-equations":"lines","coordinate-parallel":"lines","coordinate-perpendicular":"lines","coordinate-general-form-lines":"lines","coordinate-perpendicular-bisectors":"lines",
-  "equations-quadratic":"quadratics"
+  "equations-quadratic":"quadratics",
+  "trigonometry-pythagoras":"pythagoras"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
@@ -128,6 +130,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "geometry-plane-figures":["triangles","quads","polygons"],
   "geometry-geometrical-constructions":["triangles","construction","nets"],
   "geometry-solids-circle-terms":["nets"],
+  "coordinate-midpoint-length":["pythagoras"],
   "geometry-angle-facts":["triangles","quads","polygons"],
   "geometry-parallel-line-angles":["triangles","quads"],
   "fdp-recurring":["rationality"],"fdp-terminating-decimals":["rationality"],

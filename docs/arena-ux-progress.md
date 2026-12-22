@@ -1586,3 +1586,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/lines-and-quadratics-review`. The full route has 33 mixed checks, seven original exam-style questions and three exit checks. The 60-minute plan selects 23 questions. Nine examples and 23 models connect the chapter’s C3/E3 objectives to C2.2/E2.2 and E2.5. The chapter now has 464 checks.
 - Independently checked 27 numeric, 11 symbolic and five selection answers, 72 choice subsets and 89 SVG states. Webpack, TypeScript, ESLint, 186 native and five Edge tests passed. Verified 3,868 distinct prompts, no-JS, 375/1280, touch rotation, keyboard extremes and A4. The local checks matched 32 Practice snapshots, 1,126 mappings and 22 checksums.
+
+### 2026-12-22 · Public lesson 11.1 · 0580 Pythagoras’ theorem
+
+- Added `/lessons/0580/pythagoras-theorem` for C6.1/E6.1 and C4.1/E4.1 with E3.4 coordinate applications (SoW table 5 row 5, table 3 row 9, table 6 row 5). The 60-minute plan includes 26 of 54 original checks. Eight worked examples and eight models explore rotated triangles, the four-piece area proof, missing legs, the converse and exact squared heights.
+- Verified 34 numerical keys, 20 selections, 192 choice subsets, 70 SVG states and 1,345 rendered dissections and triangles. Webpack, TypeScript, ESLint, 186 native and five Edge scenarios passed after correcting an out-of-range coordinate in the touch test. Checked 3,922 unique prompts, A4, 375/1280, keyboard, touch and no-JS. Four Practice snapshots, 1,017 mappings and 22 checksums matched locally.
