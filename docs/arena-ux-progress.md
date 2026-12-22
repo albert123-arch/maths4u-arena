@@ -1791,3 +1791,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/earning-money` in Chapter 17. C/E1.16, 1.12–14 and 9.3. 104 original questions, 28 selected for 60 minutes, 14 examples and 12 models including seven new payroll activities. Ten contracts recur across three comparisons. Five optional investigations are full-route only.
 - Checked all 97 numerical keys, 56 choice subsets, 54,015 minute splits, 100,000 band increments, 314 renders and 299 native tests. ESLint, isolated Webpack and five Edge tests passed, including 375/1280, A4, touch and reader links. Checked keyboard, no JS and all pay controls. 12 Practice views, 317 mappings and 22 read-only checksums matched.
+
+### 2026-12-22 · Public lesson 17.2 · 0580 Borrowing and investing money
+
+- Added `/lessons/0580/borrowing-and-investing-money` for C/E1.13–14, C/E1.16 and E1.17. 93 original questions, 26 selected for 60 minutes, 12 examples, seven models including four new visual investigations.
+- Verified 91 quantitative keys, 16 choice subsets, exact cents, 249 renders, 303 native tests and ESLint. Isolated Webpack and five Edge tests passed, including 375/1280, touch, A4, keyboard and no JS. Confirmed 14 Practice views, 344 mappings and 22 read-only checksums.

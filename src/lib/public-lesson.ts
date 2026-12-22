@@ -96,7 +96,8 @@ export const course=[
   {name:"Chapter review",section:"15.R",path:lessonPath+"/scale-drawings-bearings-and-trigonometry-review",anchor:"show",id:"trigReview",topic:"geometry-scale-and-bearings"},
   {name:"Introduction to bivariate data",section:"16.1",path:lessonPath+"/introduction-to-bivariate-data",anchor:"show",id:"bivariate",topic:"statistics-scatter-diagrams"},
   {name:"Chapter review",section:"16.R",path:lessonPath+"/scatter-diagrams-and-correlation-review",anchor:"show",id:"scatterReview",topic:"statistics-scatter-diagrams"},
-  {name:"Earning money",section:"17.1",path:lessonPath+"/earning-money",anchor:"show",id:"earning",topic:"rates-pay-exchange"}
+  {name:"Earning money",section:"17.1",path:lessonPath+"/earning-money",anchor:"show",id:"earning",topic:"rates-pay-exchange"},
+  {name:"Borrowing and investing money",section:"17.2",path:lessonPath+"/borrowing-and-investing-money",anchor:"show",id:"borrowing",topic:"money-simple-interest"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money"};
@@ -130,6 +131,8 @@ export const pathLessons={
   "geometry-solids-circle-terms":"circles","geometry-circle-core-theorems":"circles",
   "geometry-circle-chords-tangents":"construction",
   "statistics-scatter-diagrams":"bivariate",
+  "exponential-growth-decay-growth":"borrowing","exponential-growth-decay-decay":"borrowing",
+  "exponential-growth-decay-recover-model":"borrowing","exponential-growth-decay-thresholds":"borrowing",
   "statistics-data-and-tables":"collecting","statistics-frequency-tables":"collecting",
   "statistics-stem-and-leaf":"organising","statistics-averages-and-range":"organising","statistics-grouped-data":"organising",
   "statistics-bar-charts-and-pictograms":"charts","statistics-pie-charts":"charts",
@@ -186,7 +189,8 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "inequalities-graph-regions":["programming"],"equations-quadratic":["completing","formula"],
   "equations-model":["simultaneous"],"equations-fractional":["simultaneous","rationalExpressions"],"coordinate-drawing-lines":["simultaneous"],
   "time-clocks":["time"],"rates-pay-exchange":["conversions","earning"],
-  "percentages-amounts":["earning"],"money-totals-and-change":["earning"],"money-exchange-rates":["earning"],"money-simple-interest":["earning"],
+  "percentages-amounts":["earning"],"money-totals-and-change":["earning","borrowing"],"money-exchange-rates":["earning"],"money-simple-interest":["earning","borrowing"],
+  "money-compound-interest":["borrowing"],
   "mensuration-metric":["units"],"mensuration-units":["units"],"mensuration-prisms":["units"],
   "standard-form-small-numbers":["units"],"standard-form-large-numbers":["units"],
   "statistics-quartiles-and-spread":["boxplots"],
