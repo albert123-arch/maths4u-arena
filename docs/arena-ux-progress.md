@@ -1806,3 +1806,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/managing-money-review` covering C/E1.12–14, C/E1.16 and E1.17. 37 original questions, 27 timed in 60 minutes, eight worked examples and 13 models for earnings, financing and trade.
 - Recalculated all 36 quantitative answers and corrected a parcel invoice before commit. Checked all 16 choice subsets, 308 native tests, isolated Webpack, five Edge tests plus keyboard and no JS. Removing an unused constant left the exported deck identical and ESLint clean. Matched 14 Practice views, 322 mappings and 22 read-only checksums.
+
+### 2026-12-22 · Public lesson 18.1 · 0580 Drawing quadratic graphs (the parabola)
+
+- Added `/lessons/0580/drawing-quadratic-graphs` aligned with C/E2.9–11, C/E3.3 and E2.13. 73 original questions, 24 timed, 13 examples and ten models include six new SVG activities for plots, reflection, intercepts and clearance.
+- Recalculated 65 numerical keys, tested 200 choice subsets and 212 layouts. All 311 native tests, ESLint, isolated Webpack and five Edge tests passed. Reviewed the arch and mirror at 1280/375, keyboard, A4 and no JS. Verified ten Practice views, 246 mappings and 22 read-only checksums.
