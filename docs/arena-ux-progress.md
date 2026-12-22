@@ -1601,3 +1601,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/understanding-similar-shapes` for C4.4/E4.4 (SoW table 9 row 3). Eight examples and eight models connect hinged frames, grid areas and borders to similar solids. Learners can rotate two parcels, stretch just one dimension, remove layers and separate a cone from a frustum. The 60-minute plan selects 29 of 72 original checks.
 - Verified 59 numerical answers, 13 selections, 144 choice subsets, 86 SVG states and 1,080 rendered geometry cases. Webpack, TypeScript, ESLint, 185 native and five Edge tests passed. Checked 4,029 unique prompts, A4, no-JS, 375/1280, keyboard and touch rotation on all four solid models. Four Practice snapshots, 648 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 11.4 · 0580 Understanding congruence
+
+- Added `/lessons/0580/understanding-congruence` for C4.1/E4.1. SoW table 3 row 9 and syllabus pages 21 and 45 identify triangle tests and proofs as enrichment. The lesson distinguishes these from the required vocabulary. Seven examples, six models and 49 original checks include tracing, cutting, folding and compass experiments. The timed route selects 27 checks for 60 minutes.
+- Verified 22 numerical answers, 27 selections, 324 choice subsets, 51 SVG states and 1,264 geometry cases. Corrected the independent checker’s expected choice position at Q5. Webpack, TypeScript, ESLint, 187 native and five Edge tests passed. Checked 4,078 unique prompts, A4, no-JS, 375/1280, keyboard and touch. Four Practice snapshots, 648 mappings and 22 checksums matched locally.
