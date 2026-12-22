@@ -1696,3 +1696,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/linear-inequalities` for C2.6/E2.6 (SoW table 8 row 8, syllabus pp. 18 and 39). Core and Extended learners interpret number lines. Extended work includes transformations, chains and practical decisions. Five models, ten examples and 63 original checks support a 23-question hourly route.
 - Verified 21 numerical keys, 42 selections, 632 subsets, 73 layouts, 2,532 rendered number lines and 26,058 comparisons of proposed solutions. Webpack, TypeScript, ESLint, 230 native and five Edge tests passed. Checked 4,847 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Eight Practice snapshots, 181 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 14.3 · 0580 Regions in a plane
+
+- Added `/lessons/0580/regions-in-a-plane` for E2.6 objectives 3–4 (SoW table 8 row 8, syllabus p. 39). Five models shade unwanted sides and distinguish dashed from solid edges. The 60-minute route selects 23 of 37 original checks with six worked examples.
+- Verified 15 numerical keys, 22 selections, 360 subsets, 45 layouts and 11,408 shading checks against rendered polygons, plus all boundary styles and lattice positions. Webpack, TypeScript, ESLint, 232 native and five Edge tests passed. Checked 4,884 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Four local Practice snapshots, 88 mappings and 22 checksums matched.
