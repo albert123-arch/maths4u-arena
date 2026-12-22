@@ -1821,3 +1821,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/using-graphs-to-solve-quadratic-equations` for C/E2.10. 23 questions in a full 60-minute workshop, seven worked examples and four models including a sliding level and a check of the two half-step limits.
 - Verified all 21 numeric keys, 32 choice subsets, 68 renders, 317 native tests, ESLint and isolated Webpack. Five Edge tests plus keyboard and no-JS checks passed. Matched six Practice views at 375/1280, 150 mappings and 22 read-only checksums.
+
+### 2026-12-22 · Public lesson 18.4 · 0580 Using graphs to solve simultaneous linear and non-linear equations
+
+- Added `/lessons/0580/using-graphs-to-solve-simultaneous-equations` for E2.10 and E2.5. 19 original questions in 60 minutes, five worked examples and two interactive SVG models with a shared coordinate probe.
+- Verified 16 numerical keys, 48 choice subsets, 2052 line/curve configurations and 66 renders. Passed 319 native tests, ESLint, isolated Webpack and five Edge tests, plus keyboard and no JS. Checked four-field answers at 375/1280 and matched six Practice views, 150 mappings and 22 read-only checksums.
