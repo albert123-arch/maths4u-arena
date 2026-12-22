@@ -1676,3 +1676,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/conversion-graphs` for C2.9/E2.9 and C1.16/E1.16 (SoW table 7 row 7 and table 2 row 11). Five models and six worked examples cover tracing in both directions, exchange comparisons, shifted scales, drawing a graph and physical limits. The hourly plan selects 24 of 34 original checks. Time remains the first link for the shared reader.
 - Verified 24 numerical keys, ten selections, 128 subsets, 42 SVG layouts and 585 plotted configurations. Webpack, TypeScript, ESLint, 223 native and five Edge tests passed. Checked 4,626 distinct prompts, touch, keyboard, 375/1280, A4 and no-JS. Six local Practice snapshots, 157 mappings and 22 checksums matched.
+
+### 2026-12-22 · Public lesson 13.5 · 0580 More money
+
+- Added `/lessons/0580/more-money` for C1.16/E1.16 (SoW table 2 row 11), applying ratios and rounding. Five models and five examples cover bills, pack sizes, exchange direction, fees and intermediate cash payments. The 60-minute plan selects 20 of 24 original checks.
+- Verified 19 numerical answers, five selections, 80 subsets, 34 layouts, 450 rendered comparisons, 104,580 transfers and 27,761 fee scenarios. Webpack, TypeScript, ESLint, 222 native and seven Edge tests passed including the two shared interest-reader regressions. Checked 4,650 distinct prompts, touch, keyboard, 375/1280, A4 and no-JS. Four Practice snapshots, 149 mappings and 22 local checksums matched.

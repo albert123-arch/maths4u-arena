@@ -66,6 +66,7 @@ import {unitsDeck} from "../../src/lib/public-units-deck";
 import {timeDeck} from "../../src/lib/public-time-deck";
 import {boundsDeck} from "../../src/lib/public-bounds-deck";
 import {conversionsDeck} from "../../src/lib/public-conversions-deck";
+import {moneyDeck} from "../../src/lib/public-money-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -82,7 +83,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -299,6 +300,14 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(moneyDeck,["money-totals-and-change","money-exchange-rates"],[
+  [1,[9,147,250,20],/Bill \$15.73 · change \$4.27/],
+  [5,[26,12,480,1],/3 packs · 10 spare/],
+  [9,[15840,1280,1],/158.40 B → 123.75 A/],
+  [14,[80,122,127,400],/97.60 B · Equal/],
+  [19,[1275,1235,1460,1],/Final only 22.99 C · two payments 23.00 C/]
+]);
 
 checkPublicRoute(conversionsDeck,["practical-graphs-conversion","practical-graphs-straight-rates","rates-pay-exchange"],[
   [1,[1,7,1,1],/17.5 miles ↔ 28 km/],
@@ -1575,18 +1584,19 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
     for(const link of links){
       const [key,source]=typeof link==="string"?[link,deck] as const:link;
       const id="igcse-0580-"+key,reader="/courses/maths4u-0580/topics/"+id;
-      if(key.startsWith("money-"))await page.addInitScript(()=>{
+      if(key.startsWith("money-")&&key.endsWith("-interest"))await page.addInitScript(()=>{
         Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async(text:string)=>{document.documentElement.dataset.testLink=text;}}});
       });
       await page.goto(reader+"#notes");
       await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
       const practiceKey=key==="af-factorise-and-restrict"?"M4U-0580-AF-factorise-and-restrict":
+        key.startsWith("money-")?"M4U-0580-MNY-"+key.slice(6):
         key.startsWith("sets-")?"M4U-0580-SETS-"+key.slice(5):
         key.startsWith("sequences-")?"M4U-0580-SEQ-"+key.slice(10):
         key.startsWith("prob-")?"M4U-0580-PR-"+key.slice(5):
         key.startsWith("calc-")?"M4U-0580-CALC-"+key.slice(5):
         key.startsWith("indices-")&&!key.startsWith("indices-ii-")?"M4U-0580-I1-"+key.slice(8):id;
-      if(key.startsWith("money-")){
+      if(key.startsWith("money-")&&key.endsWith("-interest")){
         await button(page.locator("#practice"),"Copy link").first().click();
         await expect(page.locator("html")).toHaveAttribute("data-test-link",new RegExp("item=M4U-0580-MNY-"+key.slice(6)+"-P1-0#practice$"));
       }else await expect(page.locator("#practice [data-question-id]").first()).toHaveAttribute("data-question-id",practiceKey+(key.startsWith("statistics-")||key==="trigonometry-pythagoras"?"-Q1":"-P1-0"));
