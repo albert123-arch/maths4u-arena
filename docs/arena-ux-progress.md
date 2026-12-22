@@ -1651,3 +1651,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/units-1-3-structured-questions` with 40 original linked questions, three exits, 22 timed selections, nine examples and 11 models. New experiments compare ordered draws and delayed pulses. Three rotating models connect areas, prisms and algebra. SoW tables 2, 3, 5, 8, 9 and 11 cover C1.1–1.2/E1.1–1.2, C2.2/E2.2, E2.4, C2.5/E2.5, C5.2/E5.2, C5.4/E5.4, C6.1/E6.1, E8.3 and C9.4/E9.4.
 - Verified 38 numerical responses, five selections, 56 choice subsets, 59 SVG layouts and 1,920 sampling and pulse states. Webpack, TypeScript, ESLint, 247 native and five Edge tests passed. Checked 4,390 distinct prompts, three 3D touch rotations, keyboard, 375/1280, A4 and no-JS. Fourteen Practice snapshots, 342 mappings and 22 local checksums matched.
+
+### 2026-12-22 · Public lesson 12.E · 0580 Exam-style questions for Units 1–3
+
+- Added `/lessons/0580/units-1-3-exam-style-questions` with 18 original mixed problems and three exits, 18 timed, five examples and ten models. A new two-way table lets learners change the eligible group and event separately. C1.1/E1.1, E1.2, C2.4/E2.4, C2.7/E2.7 and C4.1/E4.1 follow SoW tables 2, 3, 8, 9 and 11. Conditional probability appears in SoW table 9 row 7 and separately as E8.4 on syllabus page 54.
+- Verified 17 numerical keys, four selections, 56 choice subsets, 41 SVG layouts and 2,025 group and event variations. Webpack, TypeScript, ESLint, 237 native and five Edge tests passed. Checked 4,411 distinct prompts, touch, keyboard, 375/1280, A4 and no-JS. Ten Practice snapshots, 248 mappings and 22 checksums matched after using complete diagram inputs for the local probability check.
