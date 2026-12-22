@@ -87,6 +87,7 @@ import {spatialTrigDeck} from "../../src/lib/public-spatial-trigonometry-deck";
 import {trigReviewDeck} from "../../src/lib/public-trigonometry-review-deck";
 import {bivariateDeck} from "../../src/lib/public-bivariate-data-deck";
 import {scatterReviewDeck} from "../../src/lib/public-scatter-review-deck";
+import {earningDeck} from "../../src/lib/public-earning-money-deck";
 import {programmingDeck} from "../../src/lib/public-programming-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
@@ -104,7 +105,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck,scaleDrawingsDeck,bearingsDeck,rightTriangleRatiosDeck,trigProblemsDeck,trigGraphsDeck,triangleRulesDeck,triangleAreaDeck,spatialTrigDeck,trigReviewDeck,bivariateDeck,scatterReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck,scaleDrawingsDeck,bearingsDeck,rightTriangleRatiosDeck,trigProblemsDeck,trigGraphsDeck,triangleRulesDeck,triangleAreaDeck,spatialTrigDeck,trigReviewDeck,bivariateDeck,scatterReviewDeck,earningDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -490,6 +491,15 @@ checkPublicRoute(scatterReviewDeck,[["statistics-scatter-diagrams",bivariateDeck
   [1,[7,7,7,5,1],/Correct point · \(7, 5\)/],[3,[7,3,18,1],/Above 3 · below 5 · on 0/],
   [11,[8,18,3,1,0,1],/x ≈ 12 · y ≈ 0 · outside the observed x range/],
   [14,[9,17,4,1],/Above 4 · below 4 · on 0/],[18,[10,8,1],/8 pairs · y from 3 to 14 · total 69 · mean ≈ 8.625/]
+]);
+
+checkPublicRoute(earningDeck,["rates-pay-exchange","percentages-amounts","money-totals-and-change","money-simple-interest","money-exchange-rates","statistics-averages-and-range"],[
+  [1,[640,12.5],/amount 80/],[8,[32,85,5,1],/Units \$27.20 · total \$32.20/],
+  [14,[2355,35,1440,50,1],/Regular \$504.00 · extra \$91.80 · gross \$595.80/],
+  [24,[1350,650,4,6,80],/Commission \$93.00 · total \$173.00/],[25,[15840,1280,1],/158.40 B → 123.75 A/],
+  [31,[1500,32,48,24000,1],/Weekly \$480.00 · annual \$23040.00 · salary ahead by \$960.00/],
+  [63,[1600,8,3200,1],/Deductions \$160.00 · net \$1440.00/],[74,[360,420,390,570,1],/Mean \$435.00 · median \$405.00 · range \$210.00/],
+  [82,[42000,12000,18000,15,30,1],/Middle \$2700.00 · top \$3600.00 · net \$35700.00/]
 ]);
 
 checkPublicRoute(programmingDeck,["inequalities-graph-regions"],[

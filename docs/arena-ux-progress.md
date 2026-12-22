@@ -1786,3 +1786,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/scatter-diagrams-and-correlation-review` for C9.5 / E9.5. Four new sample investigations, 21 original checks and four worked examples. The 60-minute route covers 20 checks. Comparing two lines is optional in the full route.
 - Verified predictions, gaps and repeats, 80 choice subsets, 525 renders, 295 native tests and ESLint. Isolated Webpack and ten Edge tests passed for both Chapter 16 routes at 375/1280. Confirmed paired tables, keyboard, no JS, A4 and off-grid warnings. Two Practice snapshots, 50 mappings and 22 read-only checksums matched.
+
+### 2026-12-22 · Public lesson 17.1 · 0580 Earning money
+
+- Added `/lessons/0580/earning-money` in Chapter 17. C/E1.16, 1.12–14 and 9.3. 104 original questions, 28 selected for 60 minutes, 14 examples and 12 models including seven new payroll activities. Ten contracts recur across three comparisons. Five optional investigations are full-route only.
+- Checked all 97 numerical keys, 56 choice subsets, 54,015 minute splits, 100,000 band increments, 314 renders and 299 native tests. ESLint, isolated Webpack and five Edge tests passed, including 375/1280, A4, touch and reader links. Checked keyboard, no JS and all pay controls. 12 Practice views, 317 mappings and 22 read-only checksums matched.

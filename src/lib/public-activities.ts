@@ -71,6 +71,7 @@ import {triangleRulesLabs} from "./public-triangle-rules-tools";
 import {triangleAreaLabs} from "./public-triangle-area-tools";
 import {spatialTrigLabs} from "./public-spatial-trigonometry-tools";
 import {bivariateLabs} from "./public-bivariate-data-tools";
+import {earningLabs} from "./public-earning-money-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -98,6 +99,7 @@ export const activities={
   ...triangleAreaLabs,
   ...spatialTrigLabs,
   ...bivariateLabs,
+  ...earningLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
