@@ -1691,3 +1691,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Opened Chapter 14 at `/lessons/0580/simultaneous-linear-equations` with 108 original tasks, 20 selected for an hour, 14 worked examples and six models. C2.5/E2.5 follows SoW table 5 row 2, supported by C3.2/E3.2, C2.10/E2.10 and C2.6/E2.6 (tables 6, 7 and 8). Token swaps lead to a shared grid, substitution, scaling and practical modelling. The original 6.2 and 10.1 reader links remain primary.
 - Verified 81 numerical keys independently, 27 selections, 344 subsets, 108 layouts and 618 rendered states. Webpack, TypeScript, ESLint, 231 native and seven Edge tests passed including shared-reader regressions. Checked 4,784 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Eight Practice snapshots, 170 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 14.2 · 0580 Linear inequalities
+
+- Added `/lessons/0580/linear-inequalities` for C2.6/E2.6 (SoW table 8 row 8, syllabus pp. 18 and 39). Core and Extended learners interpret number lines. Extended work includes transformations, chains and practical decisions. Five models, ten examples and 63 original checks support a 23-question hourly route.
+- Verified 21 numerical keys, 42 selections, 632 subsets, 73 layouts, 2,532 rendered number lines and 26,058 comparisons of proposed solutions. Webpack, TypeScript, ESLint, 230 native and five Edge tests passed. Checked 4,847 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Eight Practice snapshots, 181 mappings and 22 checksums matched locally.

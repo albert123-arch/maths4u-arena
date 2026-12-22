@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
 import {isSimultaneousModel} from "@/lib/public-simultaneous-tools";
 import {isMoneyModel} from "@/lib/public-money-tools";
 import {isConversionsModel} from "@/lib/public-conversions-tools";
@@ -118,6 +119,7 @@ const BoundsLab=dynamic(()=>import("./bounds-lab"));
 const ConversionsLab=dynamic(()=>import("./conversions-lab"));
 const MoneyLab=dynamic(()=>import("./money-lab"));
 const SimultaneousLab=dynamic(()=>import("./simultaneous-lab"));
+const InequalitiesLab=dynamic(()=>import("./inequalities-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -179,6 +181,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isConversionsModel(model))return <ConversionsLab model={model} values={values} change={change}/>;
   if(isMoneyModel(model))return <MoneyLab model={model} values={values} change={change}/>;
   if(isSimultaneousModel(model))return <SimultaneousLab model={model} values={values} change={change}/>;
+  if(isInequalitiesModel(model))return <InequalitiesLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }

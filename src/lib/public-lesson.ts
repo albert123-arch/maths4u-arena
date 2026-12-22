@@ -76,7 +76,8 @@ export const course=[
   {name:"Conversion graphs",section:"13.4",path:lessonPath+"/conversion-graphs",anchor:"show",id:"conversions",topic:"practical-graphs-conversion"},
   {name:"More money",section:"13.5",path:lessonPath+"/more-money",anchor:"show",id:"money",topic:"money-totals-and-change"},
   {name:"Chapter review",section:"13.R",path:lessonPath+"/understanding-measurement-review",anchor:"show",id:"measurementReview",topic:"mensuration-metric"},
-  {name:"Simultaneous linear equations",section:"14.1",path:lessonPath+"/simultaneous-linear-equations",anchor:"show",id:"simultaneous",topic:"equations-linear-simultaneous"}
+  {name:"Simultaneous linear equations",section:"14.1",path:lessonPath+"/simultaneous-linear-equations",anchor:"show",id:"simultaneous",topic:"equations-linear-simultaneous"},
+  {name:"Linear inequalities",section:"14.2",path:lessonPath+"/linear-inequalities",anchor:"show",id:"inequalities",topic:"inequalities-one-sided-number-line"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities"};
@@ -137,7 +138,8 @@ export const pathLessons={
   "bounds-single-measurements":"bounds","bounds-error-intervals":"bounds","bounds-sums-products":"bounds","bounds-quotients-decisions":"bounds",
   "practical-graphs-conversion":"conversions","practical-graphs-straight-rates":"conversions",
   "money-totals-and-change":"money","money-exchange-rates":"money",
-  "equations-linear-simultaneous":"simultaneous"
+  "equations-linear-simultaneous":"simultaneous",
+  "inequalities-one-sided-number-line":"inequalities","inequalities-bounded-number-line":"inequalities","inequalities-solving-linear":"inequalities","inequalities-chained-inequalities":"inequalities"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
