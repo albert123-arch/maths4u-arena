@@ -52,10 +52,11 @@ export const course=[
   {name:"Sequences",section:"9.1",path:lessonPath+"/sequences",anchor:"show",id:"sequences",topic:"sequences-patterns"},
   {name:"Rational and irrational numbers",section:"9.2",path:lessonPath+"/rational-and-irrational-numbers",anchor:"show",id:"rationality",topic:"fdp-recurring"},
   {name:"Sets",section:"9.3",path:lessonPath+"/sets",anchor:"show",id:"sets",topic:"sets-notation"},
-  {name:"Chapter review",section:"9.R",path:lessonPath+"/sequences-and-sets-review",anchor:"show",id:"patternsReview",topic:"sequences-patterns"}
+  {name:"Chapter review",section:"9.R",path:lessonPath+"/sequences-and-sets-review",anchor:"show",id:"patternsReview",topic:"sequences-patterns"},
+  {name:"Straight lines",section:"10.1",path:lessonPath+"/straight-lines",anchor:"show",id:"lines",topic:"coordinate-coordinates"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -102,7 +103,8 @@ export const pathLessons={
   "prob-two-set-venn":"events","prob-trees-with-replacement":"events",
   "sequences-patterns":"sequences","sequences-linear-nth":"sequences","sequences-simple-powers":"sequences","sequences-higher-differences":"sequences","sequences-exponential":"sequences","sequences-combined-sequences":"sequences",
   "surds-exact-roots":"rationality",
-  "sets-notation":"sets","sets-two-regions":"sets","sets-two-counts":"sets","sets-three-regions":"sets"
+  "sets-notation":"sets","sets-two-regions":"sets","sets-two-counts":"sets","sets-three-regions":"sets",
+  "coordinate-coordinates":"lines","coordinate-drawing-lines":"lines","coordinate-grid-gradients":"lines","coordinate-coordinate-gradients":"lines","coordinate-midpoint-length":"lines","coordinate-equations":"lines","coordinate-parallel":"lines","coordinate-perpendicular":"lines","coordinate-general-form-lines":"lines","coordinate-perpendicular-bisectors":"lines"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");

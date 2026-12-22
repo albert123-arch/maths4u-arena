@@ -45,6 +45,7 @@ import {sequencesDeck} from "../../src/lib/public-sequences-deck";
 import {rationalityDeck} from "../../src/lib/public-rationality-deck";
 import {setsDeck} from "../../src/lib/public-sets-deck";
 import {patternsReviewDeck} from "../../src/lib/public-sequences-and-sets-review-deck";
+import {linesDeck} from "../../src/lib/public-lines-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -61,7 +62,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -278,6 +279,13 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(linesDeck,["coordinate-coordinates","coordinate-drawing-lines","coordinate-grid-gradients","coordinate-coordinate-gradients","coordinate-midpoint-length","coordinate-equations","coordinate-parallel","coordinate-perpendicular","coordinate-general-form-lines","coordinate-perpendicular-bisectors"],[
+  [1,[-3,5],/quadrant II/],[6,[2,1,-2],/probe \(-2, -3\)/],[15,[1,3,-1,-2],/Meet at \(-5\/2, 1\/2\)/],
+  [45,[1,5,2],/x = 5/],[61,[6,-4,3],/Gradient -2\/3/],[82,[3,2,3,5],/x = 3/],
+  [105,[2,3,12],/x-intercept 6/],[148,[2,1,2,5],/y = \(1\/2\)x\+4/],
+  [163,[1,0,3,2],/x = 3/],[205,[1,2,4,6],/length 5/],[227,[-3,-1,2,4],/y = -x\+1/]
+]);
 
 checkPublicRoute(patternsReviewDeck,[
   ["sequences-patterns",sequencesDeck],

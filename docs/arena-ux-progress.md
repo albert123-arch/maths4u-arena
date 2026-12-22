@@ -1571,3 +1571,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/sequences-and-sets-review` with 38 mixed tasks, 18 original exam-style problems, three exit checks, 24 interactive models and nine examples. The 60-minute selection covers 27 questions from C2.7/E2.7 and C1.1, C1.2, C1.4 with their Extended objectives. The chapter now has 393 checks.
 - Matched 39 numerical and ten symbolic keys, all 144 subsets of ten choice questions and 107 SVG states. Webpack, TypeScript, lint, 183 native and five Edge tests passed. Verified 3,404 unique prompts, keyboard, touch, A4, no-JS, 375/1280, 26 Practice snapshots, 952 mappings and 22 checksums locally.
+
+### 2026-12-22 · Public lesson 10.1 · 0580 Straight lines
+
+- Added `/lessons/0580/straight-lines` across eight strands. The 60-minute plan selects 24 of 235 original checks with 17 worked examples. Eleven interactive grids link a table to its graph, compare slopes, isolate intercepts, build parallels and perpendiculars and measure segments. Mapped C3.1–3.3, C3.5–3.6 and E3.1–3.7 to SoW table 6 rows 2–6 and table 10 rows 3–4. Extended material includes two-point gradients, implicit equations, distance, midpoint and perpendicular bisectors.
+- Independently verified 156 numeric, 48 algebraic and 31 selection answers, 424 choice subsets, 255 SVG states, 83,232 segments and 39,304 direction cases. Webpack, TypeScript, lint, 174 native and five Edge tests passed. Checked 3,639 unique prompts, keyboard, touch, 375/1280, A4, no-JS and all ten readers. All 20 Practice snapshots, 468 mappings and 22 local checksums matched. No publishing.
