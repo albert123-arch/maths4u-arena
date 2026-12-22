@@ -1611,3 +1611,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/pythagoras-and-similarity-review`. The 60-minute route selects 20 of 24 checks. Six examples and 17 models cover C4.1/E4.1, C4.4/E4.4, C6.1/E6.1 and linear equations in C2.5/E2.5. A rotatable cuboid shows both right triangles in true shape for E6.6 distances (SoW table 11 row 5). Chapter 11 now has 234 checks including three new exam-style review problems.
 - Verified 20 numerical answers, four selections, 40 choice subsets, 58 SVG states and 832 3D projections. Webpack, TypeScript, ESLint, 193 native and five Edge tests passed. After an initial mobile timeout, the touch sequence passed with controls centred and four further direct taps passed after fresh loads. Checked 4,102 unique prompts, 375/1280, keyboard, no-JS and A4. Eight Practice snapshots, 1,197 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 12.1 · 0580 Different types of average
+
+- Opened chapter 12 at `/lessons/0580/different-types-of-average` for C9.2/E9.2, C9.3/E9.3 and C9.4/E9.4 (SoW table 3 rows 5–7). Eight examples and eight models explore fair sharing, middle positions, categories, stem keys, extremes, transformations and missing or pooled observations. The 60-minute route selects 28 of 53 checks.
+- Verified 42 numerical keys, 11 selections, 136 choice subsets, 65 SVG states and 1,951 plotted cases. Webpack, TypeScript, ESLint, 191 native and five Edge tests passed. Checked 4,155 unique prompts, no-JS, A4, touch, keyboard and 375/1280. Four Practice snapshots matched. The statistics adapter supplied the required chart draft for the read-only access checks, confirming 572 mappings and 22 local checksums.

@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isAveragesModel} from "@/lib/public-averages-tools";
 import {isSpaceModel} from "@/lib/public-space-tools";
 import {isCongruenceModel} from "@/lib/public-congruence-tools";
 import {isSimilarityModel} from "@/lib/public-similarity-tools";
@@ -88,6 +89,7 @@ const SimilarLab=dynamic(()=>import("./similar-lab"));
 const SimilarityLab=dynamic(()=>import("./similarity-lab"));
 const CongruenceLab=dynamic(()=>import("./congruence-lab"));
 const SpaceLab=dynamic(()=>import("./space-lab"));
+const AveragesLab=dynamic(()=>import("./averages-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -134,6 +136,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isSimilarityModel(model))return <SimilarityLab model={model} values={values} change={change}/>;
   if(isCongruenceModel(model))return <CongruenceLab model={model} values={values} change={change}/>;
   if(isSpaceModel(model))return <SpaceLab model={model} values={values} change={change}/>;
+  if(isAveragesModel(model))return <AveragesLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }
