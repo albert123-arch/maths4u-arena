@@ -43,6 +43,7 @@ import {congruenceLabs} from "./public-congruence-tools";
 import {spaceLabs} from "./public-space-tools";
 import {averagesLabs} from "./public-averages-tools";
 import {rangesLabs} from "./public-ranges-tools";
+import {frequencyLabs} from "./public-frequency-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -56,6 +57,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...frequencyLabs,
   ...rangesLabs,
   ...averagesLabs,
   ...spaceLabs,

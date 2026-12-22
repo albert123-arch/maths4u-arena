@@ -1621,3 +1621,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/making-comparisons-using-averages-and-ranges` for C9.2/E9.2 and C9.3/E9.3 (SoW table 3 rows 5–6). Five examples and four interactive plots compare centres, spreads, the effect of one delayed observation and success rates with unequal sample sizes. The 60-minute plan selects 18 of 20 original checks.
 - Verified 11 numerical answers, nine selections, 120 choice subsets, 24 SVG states and 960 rendered plot cases. Webpack, TypeScript, ESLint, 193 native and five Edge tests passed. Checked 4,175 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Four Practice snapshots, 572 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 12.3 · 0580 Calculating averages and ranges for frequency data
+
+- Added `/lessons/0580/calculating-averages-and-ranges-for-frequency-data` for C9.1/E9.1, C9.3/E9.3 and C9.4/E9.4 (SoW table 2 row 9 and table 3 rows 6–7). Seven examples and seven models show products, running ranks, a trial frequency, incoming records, two clubs and whole or split stems. The 60-minute plan selects 26 of 50 checks.
+- Verified 43 numerical answers, seven selections, 88 choice subsets, 42 SVG states and 796 diagram cases after correcting Q33’s expected option position in the independent checker. Webpack, TypeScript, ESLint, 195 native and five Edge tests passed. Checked 4,225 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Six Practice snapshots, 572 mappings and 22 checksums matched locally.

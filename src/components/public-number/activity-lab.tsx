@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isFrequencyModel} from "@/lib/public-frequency-tools";
 import {isRangesModel} from "@/lib/public-ranges-tools";
 import {isAveragesModel} from "@/lib/public-averages-tools";
 import {isSpaceModel} from "@/lib/public-space-tools";
@@ -92,6 +93,7 @@ const CongruenceLab=dynamic(()=>import("./congruence-lab"));
 const SpaceLab=dynamic(()=>import("./space-lab"));
 const AveragesLab=dynamic(()=>import("./averages-lab"));
 const RangesLab=dynamic(()=>import("./ranges-lab"));
+const FrequencyLab=dynamic(()=>import("./frequency-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -140,6 +142,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isSpaceModel(model))return <SpaceLab model={model} values={values} change={change}/>;
   if(isAveragesModel(model))return <AveragesLab model={model} values={values} change={change}/>;
   if(isRangesModel(model))return <RangesLab model={model} values={values} change={change}/>;
+  if(isFrequencyModel(model))return <FrequencyLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }
