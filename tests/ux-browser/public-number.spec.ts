@@ -59,6 +59,7 @@ import {frequencyDeck} from "../../src/lib/public-frequency-deck";
 import {groupedDeck} from "../../src/lib/public-grouped-deck";
 import {quartilesDeck} from "../../src/lib/public-quartiles-deck";
 import {boxplotsDeck} from "../../src/lib/public-boxplots-deck";
+import {averagesReviewDeck} from "../../src/lib/public-averages-and-spread-review-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -75,7 +76,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -292,6 +293,16 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(averagesReviewDeck,[
+  ["statistics-averages-and-range",averagesDeck],["statistics-frequency-tables",frequencyDeck],
+  ["statistics-grouped-data",groupedDeck],["statistics-quartiles-and-spread",quartilesDeck],
+  ["statistics-stem-and-leaf",frequencyDeck],"statistics-histograms"
+],[
+  [1,[40,1],/Mean 12 · median 5/],[5,[2,4,7,5,2,1],/total 41/],[10,[0,1,1],/median 4.35/],
+  [13,[3,9,6,2,1],/estimated mean 37\/2/],[16,[1,1,1],/IQR 6 · range 24/],
+  [18,[1,4,3,1,1],/3 of 3 correct · total area 65/],[24,[3,3.5,1.5,2,1],/3 of 3 correct · total area 63/]
+]);
 
 checkPublicRoute(boxplotsDeck,["statistics-quartiles-and-spread","statistics-averages-and-range"],[
   [1,[2,15,1],/Ruler 57.5 .*IQR 6 · range 13/],[6,[3,3,1],/IQR 7 · range 7/],

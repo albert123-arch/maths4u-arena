@@ -1641,3 +1641,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/box-and-whisker-plots` for C9.2/E9.2 and E9.3 (SoW table 3 rows 5–6). Box plots are a visual aid for centre, spread and limitations. Seven examples and five models cover reading a ruler, constructing a plot, hidden observations, paired plots and target counts. The 60-minute route selects 22 of 34 original checks.
 - Recalculated 22 numeric answers and checked 12 selections, 176 choice subsets, 35 SVG layouts and all 310 model states. Webpack, TypeScript, ESLint, 201 native and five Edge tests passed. Checked 4,317 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Four Practice snapshots, 572 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 12.R · 0580 Averages and measures of spread review
+
+- Added `/lessons/0580/averages-and-spread-review` with 20 review checks, seven original exam-style questions and three exits. The 60-minute route selects 23. Eight examples and 17 models include a new histogram builder for C9.1–C9.4/E9.1–E9.4 and E9.7 (SoW table 2 row 9, table 3 rows 5–7 and table 12 row 3). The seven lessons from 12.1 to 12.R contain 245 checks, 160 timed and 36 distinct models.
+- Verified 24 numerical keys, six selections, 88 subsets, 61 SVG layouts and 3,993 histogram inputs. Across these seven lessons the checker rejected 253 altered entries and accepted 206 equivalent fractions. Webpack, TypeScript, ESLint, 203 native and five Edge tests passed. Checked 4,347 distinct prompts, touch, keyboard, 375/1280, A4 and no-JS. Twelve Practice snapshots, 572 mappings and 22 checksums matched locally.
