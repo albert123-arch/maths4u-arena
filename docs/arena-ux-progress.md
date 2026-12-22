@@ -1681,3 +1681,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/more-money` for C1.16/E1.16 (SoW table 2 row 11), applying ratios and rounding. Five models and five examples cover bills, pack sizes, exchange direction, fees and intermediate cash payments. The 60-minute plan selects 20 of 24 original checks.
 - Verified 19 numerical answers, five selections, 80 subsets, 34 layouts, 450 rendered comparisons, 104,580 transfers and 27,761 fee scenarios. Webpack, TypeScript, ESLint, 222 native and seven Edge tests passed including the two shared interest-reader regressions. Checked 4,650 distinct prompts, touch, keyboard, 375/1280, A4 and no-JS. Four Practice snapshots, 149 mappings and 22 local checksums matched.
+
+### 2026-12-22 · Public lesson 13.R · 0580 Understanding measurement review
+
+- Added `/lessons/0580/understanding-measurement-review` with 26 original checks, 21 on the hourly route, seven examples and 11 interactive models including a rotatable block. The review brings together all five lessons and distinguishes Extended endpoint arguments. It follows the Chapter 13 references above.
+- Verified 21 numerical keys, five selections, 64 subsets and 48 model layouts. Webpack, TypeScript, ESLint, 243 native and five Edge tests passed. Checked 4,676 distinct prompts, 375/1280, keyboard, touch rotation, A4 and no-JS. Fourteen Practice snapshots, 374 mappings and 22 checksums matched locally. Across all six Chapter 13 routes, the checks rejected 270 incorrect inputs and accepted 177 equivalent fractions.

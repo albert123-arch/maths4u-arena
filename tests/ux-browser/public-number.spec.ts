@@ -67,6 +67,7 @@ import {timeDeck} from "../../src/lib/public-time-deck";
 import {boundsDeck} from "../../src/lib/public-bounds-deck";
 import {conversionsDeck} from "../../src/lib/public-conversions-deck";
 import {moneyDeck} from "../../src/lib/public-money-deck";
+import {measurementReviewDeck} from "../../src/lib/public-understanding-measurement-review-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -83,7 +84,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -300,6 +301,19 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(measurementReviewDeck,[
+  ["mensuration-metric",unitsDeck],["mensuration-prisms",unitsDeck],["time-elapsed",timeDeck],
+  ["bounds-error-intervals",boundsDeck],["bounds-quotients-decisions",boundsDeck],
+  ["practical-graphs-conversion",conversionsDeck],["money-exchange-rates",moneyDeck]
+],[
+  [1,[4,204,-2,0],/2040 mm/],[4,[4350,275,1],/15 full · 225 ml left/],
+  [5,[6,4,6,5,50],/144 cubes · 18000 mm³ = 18 cm³/],[8,[23,19,108,0],/01:07/],
+  [11,[164,5,5,1],/16.45 outside/],[12,[29,5,1],/last 1474/],
+  [15,[1,13,1,1],/32.5 miles ↔ 52 km/],[18,[6,0],/6 cm ↔ 12 L/],
+  [19,[12675,1300,1],/97.50 A/],[20,[120,143,145,350],/gap 1.10 B/],
+  [22,[38,7,4,1],/5 < A ÷ B < 77\/13/]
+]);
 
 checkPublicRoute(moneyDeck,["money-totals-and-change","money-exchange-rates"],[
   [1,[9,147,250,20],/Bill \$15.73 · change \$4.27/],
