@@ -1751,3 +1751,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/solving-problems-using-trigonometry` for C6.2/E6.2, C6.1/E6.1 and E6.6 (SoW table 9 row 4, table 5 row 5 and table 11 row 5). Two parts include 31 original checks, 23 timed, eight examples and nine labs. Learners can rotate a square pyramid, switch the section from midpoint to corner, unfold the right triangle, lift a bridge and split regular polygons.
 - Verified distances, angles, areas by coordinates, 6,480 3D camera positions, 546 rendered states and all 16 choice combinations. Webpack, TypeScript, 272 native tests, six Edge scenarios and three reader regressions passed. Removed an unused calculation and confirmed identical markup for 200 eye heights and views. Scoped lint is clean. Checked 375/1280, drag, keyboard, touch, A4, no-JS, 5,482 distinct prompts, eight unchanged Practice snapshots, 217 mappings and 22 checksums.
+
+### 2026-12-22 · Public lesson 15.5 · 0580 Sines, cosines and tangents of angles more than 90°
+
+- Added `/lessons/0580/trigonometric-functions-beyond-90` for E6.4 and E6.3 (SoW table 9 rows 5–6). Three parts bring 60 original prompts, 27 in the hour, ten examples and four interactive SVG labs. Learners can project an angle, count crossings, follow periods and compare two levels. Questions 52–57 are optional and full-route only.
+- Verified 5,409 graph configurations by root count and substitution, branch breaks, closed endpoints, rounded pairs in either order, 96 option subsets and 288 rendered states. Webpack, TypeScript, lint, 276 native tests and five Edge scenarios passed. Checked 375/1280, keyboard, touch, no-JS, A4 and 5,542 distinct prompts. All six Practice snapshots, 182 mappings and 22 checksums matched.
