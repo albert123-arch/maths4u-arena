@@ -1616,3 +1616,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Opened chapter 12 at `/lessons/0580/different-types-of-average` for C9.2/E9.2, C9.3/E9.3 and C9.4/E9.4 (SoW table 3 rows 5–7). Eight examples and eight models explore fair sharing, middle positions, categories, stem keys, extremes, transformations and missing or pooled observations. The 60-minute route selects 28 of 53 checks.
 - Verified 42 numerical keys, 11 selections, 136 choice subsets, 65 SVG states and 1,951 plotted cases. Webpack, TypeScript, ESLint, 191 native and five Edge tests passed. Checked 4,155 unique prompts, no-JS, A4, touch, keyboard and 375/1280. Four Practice snapshots matched. The statistics adapter supplied the required chart draft for the read-only access checks, confirming 572 mappings and 22 local checksums.
+
+### 2026-12-22 · Public lesson 12.2 · 0580 Making comparisons using averages and ranges
+
+- Added `/lessons/0580/making-comparisons-using-averages-and-ranges` for C9.2/E9.2 and C9.3/E9.3 (SoW table 3 rows 5–6). Five examples and four interactive plots compare centres, spreads, the effect of one delayed observation and success rates with unequal sample sizes. The 60-minute plan selects 18 of 20 original checks.
+- Verified 11 numerical answers, nine selections, 120 choice subsets, 24 SVG states and 960 rendered plot cases. Webpack, TypeScript, ESLint, 193 native and five Edge tests passed. Checked 4,175 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Four Practice snapshots, 572 mappings and 22 checksums matched locally.
