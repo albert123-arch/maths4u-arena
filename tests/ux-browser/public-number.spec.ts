@@ -52,6 +52,7 @@ import {pythagorasDeck} from "../../src/lib/public-pythagoras-deck";
 import {similarDeck} from "../../src/lib/public-similar-deck";
 import {similarityDeck} from "../../src/lib/public-similarity-deck";
 import {congruenceDeck} from "../../src/lib/public-congruence-deck";
+import {shapesReviewDeck} from "../../src/lib/public-pythagoras-and-similarity-review-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
 import {chapterOf,chapters,powerReaders} from "../../src/lib/public-lesson";
@@ -68,7 +69,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -285,6 +286,19 @@ test("1.2 touch experiments, exact edits, resets and reversals",async({browser,b
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+checkPublicRoute(shapesReviewDeck,[
+  ["trigonometry-pythagoras",pythagorasDeck],["geometry-similar-lengths",similarDeck],
+  ["geometry-similar-areas-volumes",similarityDeck],["geometry-plane-figures",anglesDeck]
+],[
+  [1,[20,21,0],/direct 29/],[2,[16,30,34],/Right-angled/],[3,[37,12],/Missing leg · 35/],
+  [4,[7,24,7],/right slope 25/],[5,[0,0,100,1],/on the screen/],[6,[6,9,9,6],/· congruent/],
+  [7,[4,6,1],/Areas 30 and 30/],[8,[6,3,30],/2\/3 = 20/],[9,[6,4,30],/CD = 20/],
+  [10,[4,5,25],/tree height 20/],[11,[4,9,12],/in B = 27/],[12,[4,9,1],/area × 81\/16/],
+  [13,[1,2,122,1],/volume × 16/],[14,[2,3,3,115],/surface area × 9\/4/],
+  [15,[1,3,130,0],/frustum fraction 63\/64/],[16,[6,8,24,305,2],/space diagonal 26/],
+  [19,[5,144,9],/right length 15/]
+]);
 
 checkPublicRoute(congruenceDeck,["geometry-plane-figures","geometry-geometrical-constructions"],[
   [1,[180,0,100,1],/Congruent/],[9,[3,9,9,3],/perimeters 24 and 24 · congruent/],

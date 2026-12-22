@@ -59,7 +59,8 @@ export const course=[
   {name:"Pythagoras’ theorem",section:"11.1",path:lessonPath+"/pythagoras-theorem",anchor:"show",id:"pythagoras",topic:"trigonometry-pythagoras"},
   {name:"Understanding similar triangles",section:"11.2",path:lessonPath+"/understanding-similar-triangles",anchor:"show",id:"similar",topic:"geometry-similar-lengths"},
   {name:"Understanding similar shapes",section:"11.3",path:lessonPath+"/understanding-similar-shapes",anchor:"show",id:"similarity",topic:"geometry-similar-lengths"},
-  {name:"Understanding congruence",section:"11.4",path:lessonPath+"/understanding-congruence",anchor:"show",id:"congruence",topic:"geometry-plane-figures"}
+  {name:"Understanding congruence",section:"11.4",path:lessonPath+"/understanding-congruence",anchor:"show",id:"congruence",topic:"geometry-plane-figures"},
+  {name:"Chapter review",section:"11.R",path:lessonPath+"/pythagoras-and-similarity-review",anchor:"show",id:"shapesReview",topic:"trigonometry-pythagoras"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes"};

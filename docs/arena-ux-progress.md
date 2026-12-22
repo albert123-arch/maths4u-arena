@@ -1606,3 +1606,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/understanding-congruence` for C4.1/E4.1. SoW table 3 row 9 and syllabus pages 21 and 45 identify triangle tests and proofs as enrichment. The lesson distinguishes these from the required vocabulary. Seven examples, six models and 49 original checks include tracing, cutting, folding and compass experiments. The timed route selects 27 checks for 60 minutes.
 - Verified 22 numerical answers, 27 selections, 324 choice subsets, 51 SVG states and 1,264 geometry cases. Corrected the independent checker’s expected choice position at Q5. Webpack, TypeScript, ESLint, 187 native and five Edge tests passed. Checked 4,078 unique prompts, A4, no-JS, 375/1280, keyboard and touch. Four Practice snapshots, 648 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 11.R · 0580 Pythagoras and similarity review
+
+- Added `/lessons/0580/pythagoras-and-similarity-review`. The 60-minute route selects 20 of 24 checks. Six examples and 17 models cover C4.1/E4.1, C4.4/E4.4, C6.1/E6.1 and linear equations in C2.5/E2.5. A rotatable cuboid shows both right triangles in true shape for E6.6 distances (SoW table 11 row 5). Chapter 11 now has 234 checks including three new exam-style review problems.
+- Verified 20 numerical answers, four selections, 40 choice subsets, 58 SVG states and 832 3D projections. Webpack, TypeScript, ESLint, 193 native and five Edge tests passed. After an initial mobile timeout, the touch sequence passed with controls centred and four further direct taps passed after fresh loads. Checked 4,102 unique prompts, 375/1280, keyboard, no-JS and A4. Eight Practice snapshots, 1,197 mappings and 22 checksums matched locally.
