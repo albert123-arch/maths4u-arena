@@ -65,7 +65,8 @@ export const course=[
   {name:"Making comparisons using averages and ranges",section:"12.2",path:lessonPath+"/making-comparisons-using-averages-and-ranges",anchor:"show",id:"ranges",topic:"statistics-averages-and-range"},
   {name:"Calculating averages and ranges for frequency data",section:"12.3",path:lessonPath+"/calculating-averages-and-ranges-for-frequency-data",anchor:"show",id:"frequency",topic:"statistics-frequency-tables"},
   {name:"Calculating averages and ranges for grouped continuous data",section:"12.4",path:lessonPath+"/calculating-averages-and-ranges-for-grouped-continuous-data",anchor:"show",id:"grouped",topic:"statistics-grouped-data"},
-  {name:"Percentiles and quartiles",section:"12.5",path:lessonPath+"/percentiles-and-quartiles",anchor:"show",id:"quartiles",topic:"statistics-quartiles-and-spread"}
+  {name:"Percentiles and quartiles",section:"12.5",path:lessonPath+"/percentiles-and-quartiles",anchor:"show",id:"quartiles",topic:"statistics-quartiles-and-spread"},
+  {name:"Box-and-whisker plots",section:"12.6",path:lessonPath+"/box-and-whisker-plots",anchor:"show",id:"boxplots",topic:"statistics-quartiles-and-spread"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread"};
@@ -138,8 +139,9 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "manipulation-common-factors":["quadratics"],"manipulation-grouping-identities":["quadratics"],
   "manipulation-quadratic-cubic-factors":["quadratics"],
   "indices-ii-direct-index-equations":["equations"],"indices-ii-common-base-equations":["equations"],
+  "statistics-quartiles-and-spread":["boxplots"],
   "statistics-grouped-data":["grouped"],
-  "statistics-averages-and-range":["averages","ranges","frequency","grouped","quartiles"],"statistics-stem-and-leaf":["averages","frequency"],
+  "statistics-averages-and-range":["averages","ranges","frequency","grouped","quartiles","boxplots"],"statistics-stem-and-leaf":["averages","frequency"],
   "statistics-data-and-tables":["organising","ranges"],"statistics-frequency-tables":["organising","frequency"],
   "geometry-plane-figures":["triangles","quads","polygons","congruence"],
   "geometry-geometrical-constructions":["triangles","construction","nets","congruence"],

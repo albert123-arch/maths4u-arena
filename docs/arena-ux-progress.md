@@ -1636,3 +1636,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/percentiles-and-quartiles` for C9.2/E9.2 and E9.3 (SoW table 3 rows 5–6). Seven worked examples and six models explore ranks, stated conventions for odd samples, moving extremes, ties and comparisons. Nearest-rank percentiles are an investigation. Cumulative frequency curves follow in chapter 20. The 60-minute route selects 25 of 38 original questions.
 - Verified 28 numerical answers, ten selections, 144 choice subsets, 41 SVG states and 1,009 rendered diagrams. Webpack, TypeScript, ESLint, 199 native and five Edge tests passed. Checked 4,283 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Four Practice snapshots, 572 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 12.6 · 0580 Box-and-whisker plots
+
+- Added `/lessons/0580/box-and-whisker-plots` for C9.2/E9.2 and E9.3 (SoW table 3 rows 5–6). Box plots are a visual aid for centre, spread and limitations. Seven examples and five models cover reading a ruler, constructing a plot, hidden observations, paired plots and target counts. The 60-minute route selects 22 of 34 original checks.
+- Recalculated 22 numeric answers and checked 12 selections, 176 choice subsets, 35 SVG layouts and all 310 model states. Webpack, TypeScript, ESLint, 201 native and five Edge tests passed. Checked 4,317 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Four Practice snapshots, 572 mappings and 22 checksums matched locally.

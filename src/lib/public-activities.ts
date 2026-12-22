@@ -46,6 +46,7 @@ import {rangesLabs} from "./public-ranges-tools";
 import {frequencyLabs} from "./public-frequency-tools";
 import {groupedLabs} from "./public-grouped-tools";
 import {quartilesLabs} from "./public-quartiles-tools";
+import {boxplotsLabs} from "./public-boxplots-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
 import type {Limit} from "./public-number-tools";
@@ -59,6 +60,7 @@ export type Activity={
 export const activities={
   ...directedLabs,
   ...orderLabs,
+  ...boxplotsLabs,
   ...quartilesLabs,
   ...groupedLabs,
   ...frequencyLabs,
