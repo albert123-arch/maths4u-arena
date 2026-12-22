@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isCompletingModel} from "@/lib/public-completing-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -123,6 +124,7 @@ const MoneyLab=dynamic(()=>import("./money-lab"));
 const SimultaneousLab=dynamic(()=>import("./simultaneous-lab"));
 const InequalitiesLab=dynamic(()=>import("./inequalities-lab"));
 const RegionsLab=dynamic(()=>import("./regions-lab"));
+const CompletingLab=dynamic(()=>import("./completing-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -187,6 +189,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isSimultaneousModel(model))return <SimultaneousLab model={model} values={values} change={change}/>;
   if(isInequalitiesModel(model))return <InequalitiesLab model={model} values={values} change={change}/>;
   if(isRegionsModel(model))return <RegionsLab model={model} values={values} change={change}/>;
+  if(isCompletingModel(model))return <CompletingLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
