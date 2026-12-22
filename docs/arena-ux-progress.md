@@ -1756,3 +1756,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/trigonometric-functions-beyond-90` for E6.4 and E6.3 (SoW table 9 rows 5–6). Three parts bring 60 original prompts, 27 in the hour, ten examples and four interactive SVG labs. Learners can project an angle, count crossings, follow periods and compare two levels. Questions 52–57 are optional and full-route only.
 - Verified 5,409 graph configurations by root count and substitution, branch breaks, closed endpoints, rounded pairs in either order, 96 option subsets and 288 rendered states. Webpack, TypeScript, lint, 276 native tests and five Edge scenarios passed. Checked 375/1280, keyboard, touch, no-JS, A4 and 5,542 distinct prompts. All six Practice snapshots, 182 mappings and 22 checksums matched.
+
+### 2026-12-22 · Public lesson 15.6 · 0580 The sine and cosine rules
+
+- Added `/lessons/0580/sine-and-cosine-rules` for E6.5.1. Four ordered sections and exit cover opposite pairs, the ambiguous case, hinged and three-sided triangles, and bearings. 60 original checks, 26 timed in 60 minutes, four examples and five interactive models.
+- Verified 57 numerical keys, 40 choice subsets, 7,160 circle intersections and 732 renders. 279 native tests, ESLint, isolated Webpack and five Edge checks passed, including 375/1280, touch, readers and A4. Checked keyboard, no JS and both themes. Six Practice snapshots, 180 mappings and 22 read-only checksums matched.
