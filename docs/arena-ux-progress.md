@@ -1826,3 +1826,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/using-graphs-to-solve-simultaneous-equations` for E2.10 and E2.5. 19 original questions in 60 minutes, five worked examples and two interactive SVG models with a shared coordinate probe.
 - Verified 16 numerical keys, 48 choice subsets, 2052 line/curve configurations and 66 renders. Passed 319 native tests, ESLint, isolated Webpack and five Edge tests, plus keyboard and no JS. Checked four-field answers at 375/1280 and matched six Practice views, 150 mappings and 22 read-only checksums.
+
+### 2026-12-22 · Public lesson 18.5 · 0580 Other non-linear graphs
+
+- Added `/lessons/0580/other-non-linear-graphs` for E2.10, E2.11, E1.17 and Core recognition of lines and quadratics. The full lesson has 61 original questions, with 25 in 60 minutes, nine worked examples and eight models. Six new SVG investigations include a zoomed cubic, two reflections and temperature above ambient.
+- Verified 56 quantitative keys, 128 choice subsets, 17,629 cubic configurations and 182 renders. Passed 323 native tests, ESLint, isolated Webpack and five Edge tests. Also checked visual scales, keyboard, no JS and A4. Matched 14 Practice views at 375/1280, 363 mappings and 22 read-only checksums.

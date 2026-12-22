@@ -78,6 +78,7 @@ import {parabolaLabs} from "./public-parabola-tools";
 import {reciprocalLabs} from "./public-reciprocal-tools";
 import {levelsLabs} from "./public-horizontal-levels-tools";
 import {intersectionsLabs} from "./public-curve-intersections-tools";
+import {nonlinearLabs} from "./public-nonlinear-graphs-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -112,6 +113,7 @@ export const activities={
   ...reciprocalLabs,
   ...levelsLabs,
   ...intersectionsLabs,
+  ...nonlinearLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
