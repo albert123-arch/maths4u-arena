@@ -1631,3 +1631,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/calculating-averages-and-ranges-for-grouped-continuous-data` for class membership (C9.1/E9.1) and grouped estimates and modal classes (E9.3, SoW table 2 row 9 and table 3 row 6). Five worked examples and five models test endpoints, midpoint estimates, hidden measurements, ranges and integer bands. The timed route selects 18 of 20 original questions.
 - Verified 13 numeric answers, seven selections, 120 choice subsets, 24 SVG states and 1,420 diagram cases. Improved the readability of boundary labels and separated adjacent dots, then repeated Webpack, TypeScript and five Edge tests. ESLint and 197 native tests passed. Checked 4,245 unique prompts, 375/1280, touch, keyboard, A4 and no-JS. Four Practice snapshots, 572 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 12.5 · 0580 Percentiles and quartiles
+
+- Added `/lessons/0580/percentiles-and-quartiles` for C9.2/E9.2 and E9.3 (SoW table 3 rows 5–6). Seven worked examples and six models explore ranks, stated conventions for odd samples, moving extremes, ties and comparisons. Nearest-rank percentiles are an investigation. Cumulative frequency curves follow in chapter 20. The 60-minute route selects 25 of 38 original questions.
+- Verified 28 numerical answers, ten selections, 144 choice subsets, 41 SVG states and 1,009 rendered diagrams. Webpack, TypeScript, ESLint, 199 native and five Edge tests passed. Checked 4,283 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Four Practice snapshots, 572 mappings and 22 checksums matched locally.

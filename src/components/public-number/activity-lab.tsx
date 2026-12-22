@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import {isQuartilesModel} from "@/lib/public-quartiles-tools";
 import {isGroupedModel} from "@/lib/public-grouped-tools";
 import {isFrequencyModel} from "@/lib/public-frequency-tools";
 import {isRangesModel} from "@/lib/public-ranges-tools";
@@ -96,6 +97,7 @@ const AveragesLab=dynamic(()=>import("./averages-lab"));
 const RangesLab=dynamic(()=>import("./ranges-lab"));
 const FrequencyLab=dynamic(()=>import("./frequency-lab"));
 const GroupedLab=dynamic(()=>import("./grouped-lab"));
+const QuartilesLab=dynamic(()=>import("./quartiles-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
 export function ActivityLab({model,values,change}:ActivityProps){
@@ -146,6 +148,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isRangesModel(model))return <RangesLab model={model} values={values} change={change}/>;
   if(isFrequencyModel(model))return <FrequencyLab model={model} values={values} change={change}/>;
   if(isGroupedModel(model))return <GroupedLab model={model} values={values} change={change}/>;
+  if(isQuartilesModel(model))return <QuartilesLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
 }
