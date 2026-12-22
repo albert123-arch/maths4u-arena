@@ -84,10 +84,11 @@ export const course=[
   {name:"Quadratic formula",section:"14.6",path:lessonPath+"/quadratic-formula",anchor:"show",id:"formula",topic:"equations-quadratic"},
   {name:"Factorising quadratics with a leading coefficient other than 1",section:"14.7",path:lessonPath+"/factorising-non-monic-quadratics",anchor:"show",id:"leading",topic:"manipulation-quadratic-cubic-factors"},
   {name:"Algebraic fractions",section:"14.8",path:lessonPath+"/algebraic-fractions",anchor:"show",id:"rationalExpressions",topic:"af-factorise-and-restrict"},
-  {name:"Chapter review",section:"14.R",path:lessonPath+"/further-equations-and-inequalities-review",anchor:"show",id:"furtherEquationsReview",topic:"equations-linear-simultaneous"}
+  {name:"Chapter review",section:"14.R",path:lessonPath+"/further-equations-and-inequalities-review",anchor:"show",id:"furtherEquationsReview",topic:"equations-linear-simultaneous"},
+  {name:"Scale drawings",section:"15.1",path:lessonPath+"/scale-drawings",anchor:"show",id:"scaleDrawings",topic:"geometry-scale-and-bearings"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -138,6 +139,7 @@ export const pathLessons={
   "sets-notation":"sets","sets-two-regions":"sets","sets-two-counts":"sets","sets-three-regions":"sets",
   "coordinate-coordinates":"lines","coordinate-drawing-lines":"lines","coordinate-grid-gradients":"lines","coordinate-coordinate-gradients":"lines","coordinate-midpoint-length":"lines","coordinate-equations":"lines","coordinate-parallel":"lines","coordinate-perpendicular":"lines","coordinate-general-form-lines":"lines","coordinate-perpendicular-bisectors":"lines",
   "equations-quadratic":"quadratics","manipulation-complete-square":"completing",
+  "geometry-scale-and-bearings":"scaleDrawings","ratio-scale":"scaleDrawings",
   "trigonometry-pythagoras":"pythagoras",
   "geometry-similar-lengths":"similar",
   "geometry-similar-areas-volumes":"similarity",

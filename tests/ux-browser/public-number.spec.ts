@@ -76,6 +76,7 @@ import {formulaDeck} from "../../src/lib/public-formula-deck";
 import {leadingDeck} from "../../src/lib/public-leading-deck";
 import {rationalExpressionsDeck} from "../../src/lib/public-rational-expressions-deck";
 import {furtherEquationsReviewDeck} from "../../src/lib/public-further-equations-review-deck";
+import {scaleDrawingsDeck} from "../../src/lib/public-scale-drawings-deck";
 import {programmingDeck} from "../../src/lib/public-programming-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
@@ -93,7 +94,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck,scaleDrawingsDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -356,6 +357,13 @@ checkPublicRoute(furtherEquationsReviewDeck,[
   [1,[17,8,1],/8 twos · 9 fives · 61 points/],[3,[35,2,1,1,1],/-9y=-18 · x eliminated/],
   [13,[3,2,2,1,1],/9 lattice points · 3 at x = 2/],[18,[72,1,3],/between 8.485 and 8.486/],
   [21,[9,3,4,2,1],/Integer maximum 18 at \(2, 3\)/],[35,[4,-5,1,-3,2],/4x²−17x\+15/]
+]);
+
+checkPublicRoute(scaleDrawingsDeck,["geometry-scale-and-bearings","ratio-scale"],[
+  [1,[225,45,2000,1],/225° · 90 m · return 045°/],[3,[13,68,250,1],/81 − 13 = 68 mm · 17 m/],
+  [6,[75,55,80,1],/6 m × 4.4 m · 26.4 m²/],[11,[60,45,200,1],/9 m · sight line ≈ 15 m · angle ≈ 36.87°/],
+  [13,[80,50,50,500,3,1],/30 mm · real height ≈ 15 m · area ≈ 300 m²/],
+  [15,[80,50,30,500,3,0],/No triangle/]
 ]);
 
 checkPublicRoute(programmingDeck,["inequalities-graph-regions"],[

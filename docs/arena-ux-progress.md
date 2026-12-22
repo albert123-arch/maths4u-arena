@@ -1731,3 +1731,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/further-equations-and-inequalities-review` covering C2.5/E2.5, C2.6/E2.6, E2.2, E2.3 and E1.18 (SoW tables 2 row 8, 5 rows 1, 2 and 4, 8 row 8). The 39 original checks include 24 in the hour, with 12 worked examples and 26 interactive models. Four optional optimisation questions appear only in the full route.
 - Verified balances, endpoints, roots, factorisations and resource limits independently. All 80 choice subsets and eight equivalent algebra pairs passed. Webpack, TypeScript, scoped lint, 255 native tests and five Edge scenarios passed, plus keyboard, no-JS, equivalent inputs, 375/1280, A4 and touch checks. All 5,205 prompts are distinct. All 16 Practice snapshots, 377 mappings and 22 checksums matched.
+
+### 2026-12-22 · Public lesson 15.1 · 0580 Scale drawings
+
+- Opened chapter 15 with `/lessons/0580/scale-drawings` for C4.3/E4.3 (SoW table 6 row 9) with C4.2/E4.2, C1.11/E1.11, C6.1/E6.1 and an E6.2 angle check (table 9 row 4). Two readers link to 24 original questions, 20 in the hour, eight examples and five SVG labs. Construct an orchard with two arcs, reflect it, compare sight lines and check a resized plan.
+- Independent checks covered 13,547 triangle configurations, 360 reciprocal directions, all 16 option subsets, scales, areas and 726 rendered states. Webpack, TypeScript, lint, 259 native tests and five Edge scenarios passed. Reviewed 375/1280, themes, touch, keyboard, no-JS, A4 and all five lab switches with fresh page state per viewport. All 5,229 prompts are distinct. Four Practice snapshots, 118 mappings and 22 checksums matched.
