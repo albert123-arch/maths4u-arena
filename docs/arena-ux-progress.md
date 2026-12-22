@@ -1626,3 +1626,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/calculating-averages-and-ranges-for-frequency-data` for C9.1/E9.1, C9.3/E9.3 and C9.4/E9.4 (SoW table 2 row 9 and table 3 rows 6–7). Seven examples and seven models show products, running ranks, a trial frequency, incoming records, two clubs and whole or split stems. The 60-minute plan selects 26 of 50 checks.
 - Verified 43 numerical answers, seven selections, 88 choice subsets, 42 SVG states and 796 diagram cases after correcting Q33’s expected option position in the independent checker. Webpack, TypeScript, ESLint, 195 native and five Edge tests passed. Checked 4,225 distinct prompts, 375/1280, keyboard, touch, A4 and no-JS. Six Practice snapshots, 572 mappings and 22 checksums matched locally.
+
+### 2026-12-22 · Public lesson 12.4 · 0580 Calculating averages and ranges for grouped continuous data
+
+- Added `/lessons/0580/calculating-averages-and-ranges-for-grouped-continuous-data` for class membership (C9.1/E9.1) and grouped estimates and modal classes (E9.3, SoW table 2 row 9 and table 3 row 6). Five worked examples and five models test endpoints, midpoint estimates, hidden measurements, ranges and integer bands. The timed route selects 18 of 20 original questions.
+- Verified 13 numeric answers, seven selections, 120 choice subsets, 24 SVG states and 1,420 diagram cases. Improved the readability of boundary labels and separated adjacent dots, then repeated Webpack, TypeScript and five Edge tests. ESLint and 197 native tests passed. Checked 4,245 unique prompts, 375/1280, touch, keyboard, A4 and no-JS. Four Practice snapshots, 572 mappings and 22 checksums matched locally.
