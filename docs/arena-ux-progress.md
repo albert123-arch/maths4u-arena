@@ -1656,3 +1656,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/units-1-3-exam-style-questions` with 18 original mixed problems and three exits, 18 timed, five examples and ten models. A new two-way table lets learners change the eligible group and event separately. C1.1/E1.1, E1.2, C2.4/E2.4, C2.7/E2.7 and C4.1/E4.1 follow SoW tables 2, 3, 8, 9 and 11. Conditional probability appears in SoW table 9 row 7 and separately as E8.4 on syllabus page 54.
 - Verified 17 numerical keys, four selections, 56 choice subsets, 41 SVG layouts and 2,025 group and event variations. Webpack, TypeScript, ESLint, 237 native and five Edge tests passed. Checked 4,411 distinct prompts, touch, keyboard, 375/1280, A4 and no-JS. Ten Practice snapshots, 248 mappings and 22 checksums matched after using complete diagram inputs for the local probability check.
+
+### 2026-12-22 · Public lesson 13.1 · 0580 Understanding units
+
+- Opened Chapter 13 at `/lessons/0580/understanding-units` with 63 original checks, 25 selected for an hour, 11 worked examples and six models. A rotating grid distinguishes layers from individual cube sizes. Compare close readings, inspect powers of ten and use remainders. C5.1/E5.1, C5.4/E5.4 and C1.8/E1.8 follow SoW table 2 row 12, table 8 row 4 and table 9 row 2. Applications preview C1.10/E1.10, C1.15–1.16/E1.15–1.16 and C2.9/E2.9.
+- Verified 54 numeric keys, nine selections, 152 subsets, 74 SVG layouts and 3,516 rendered cases including 1,000 stacks. Webpack, TypeScript, ESLint, 217 native and five Edge tests passed. Checked 4,474 distinct prompts, touch rotation, keyboard, 375/1280, A4 and no-JS. Ten Practice snapshots, 265 mappings and 22 checksums matched locally.
