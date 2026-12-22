@@ -87,7 +87,8 @@ export const course=[
   {name:"Chapter review",section:"14.R",path:lessonPath+"/further-equations-and-inequalities-review",anchor:"show",id:"furtherEquationsReview",topic:"equations-linear-simultaneous"},
   {name:"Scale drawings",section:"15.1",path:lessonPath+"/scale-drawings",anchor:"show",id:"scaleDrawings",topic:"geometry-scale-and-bearings"},
   {name:"Bearings",section:"15.2",path:lessonPath+"/bearings",anchor:"show",id:"bearings",topic:"geometry-scale-and-bearings"},
-  {name:"Understanding the tangent, cosine and sine ratios",section:"15.3",path:lessonPath+"/right-triangle-ratios",anchor:"show",id:"rightTriangleRatios",topic:"trigonometry-right-triangle-ratios"}
+  {name:"Understanding the tangent, cosine and sine ratios",section:"15.3",path:lessonPath+"/right-triangle-ratios",anchor:"show",id:"rightTriangleRatios",topic:"trigonometry-right-triangle-ratios"},
+  {name:"Solving problems using trigonometry",section:"15.4",path:lessonPath+"/solving-problems-using-trigonometry",anchor:"show",id:"trigProblems",topic:"trigonometry-elevation-and-distance"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry"};
@@ -143,6 +144,7 @@ export const pathLessons={
   "equations-quadratic":"quadratics","manipulation-complete-square":"completing",
   "geometry-scale-and-bearings":"scaleDrawings","ratio-scale":"scaleDrawings",
   "trigonometry-pythagoras":"pythagoras",
+  "trigonometry-elevation-and-distance":"trigProblems","trigonometry-three-dimensional-trigonometry":"trigProblems",
   "trigonometry-right-triangle-ratios":"rightTriangleRatios","trigonometry-exact-values":"rightTriangleRatios",
   "geometry-similar-lengths":"similar",
   "geometry-similar-areas-volumes":"similarity",
@@ -185,6 +187,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "coordinate-midpoint-length":["pythagoras"],
   "geometry-similar-lengths":["similarity"],
   "geometry-scale-and-bearings":["bearings"],
+  "trigonometry-right-triangle-ratios":["trigProblems"],"geometry-polygon-angles":["trigProblems"],
   "geometry-angle-facts":["triangles","quads","polygons"],
   "geometry-parallel-line-angles":["triangles","quads","similar"],
   "fdp-recurring":["rationality"],"fdp-terminating-decimals":["rationality"],

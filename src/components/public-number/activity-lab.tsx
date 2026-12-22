@@ -6,6 +6,7 @@ import {isRationalExpressionsModel} from "@/lib/public-rational-expressions-tool
 import {isScaleDrawingsModel} from "@/lib/public-scale-drawings-tools";
 import {isBearingsModel} from "@/lib/public-bearings-tools";
 import {isRightTriangleRatiosModel} from "@/lib/public-right-triangle-ratios-tools";
+import {isTrigProblemsModel} from "@/lib/public-trig-problems-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -137,6 +138,7 @@ const RationalExpressionsLab=dynamic(()=>import("./rational-expressions-lab"));
 const ScaleDrawingsLab=dynamic(()=>import("./scale-drawings-lab"));
 const BearingsLab=dynamic(()=>import("./bearings-lab"));
 const RightTriangleRatiosLab=dynamic(()=>import("./right-triangle-ratios-lab"));
+const TrigProblemsLab=dynamic(()=>import("./trig-problems-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -208,6 +210,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isScaleDrawingsModel(model))return <ScaleDrawingsLab model={model} values={values} change={change}/>;
   if(isBearingsModel(model))return <BearingsLab model={model} values={values} change={change}/>;
   if(isRightTriangleRatiosModel(model))return <RightTriangleRatiosLab model={model} values={values} change={change}/>;
+  if(isTrigProblemsModel(model))return <TrigProblemsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
