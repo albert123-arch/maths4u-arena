@@ -4,6 +4,7 @@ import {integerSumsDeck} from "../../src/lib/public-s7-integer-sums-deck";
 import {integerProductsDeck} from "../../src/lib/public-s7-integer-products-deck";
 import {firstMultiplesDeck} from "../../src/lib/public-s7-first-multiples-deck";
 import {sharedFactorsDeck} from "../../src/lib/public-s7-shared-factors-deck";
+import {digitRulesDeck} from "../../src/lib/public-s7-digit-rules-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -171,4 +172,10 @@ checkLower(sharedFactorsDeck,[
   [3,[42,70,9],/All common factors · 1, 2, 7, 14 · HCF 14/],
   [20,[36,45,9],/Longest exact cut length 9 · 9 pieces in total/],
   [21,[20,32,4],/Per group · 5 of A and 8 of B/]
+]);
+
+checkLower(digitRulesDeck,[
+  [1,[316,4,9,1],/Digit sum 10 · remainders 0 and 1/],
+  [31,[4,6,8,1,12],/Remainder 0 · possible digits 0, 6/],
+  [57,[5,1,6,1,9],/Remainder 3 · possible digits 7/]
 ]);

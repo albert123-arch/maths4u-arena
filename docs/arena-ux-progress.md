@@ -2016,3 +2016,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/highest-common-factors` with 48 original questions, worked explanations and a 60-minute route. Stage 7 SoW table 9 row 3 (7Ni.04) and a fraction application of 7Nf.04 (table 31 row 2). Nine examples and eight models connect complete factor pairs with cutting, equal groups, fraction reduction and exhaustive searches. Checked all pairs of positive inputs below 100.
 - Checked independent answers and self-checks, 416 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 142 task-version mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 1.5 · 0862 Stage 7 Tests for divisibility
+
+- Added `/lessons/0862/stage-7/tests-for-divisibility` with 58 original questions, worked explanations and a 60-minute route. Stage 7 SoW table 9 row 2 (7Ni.05, TWM.07 and TWM.08). Pupils compare quick tests with division, change one digit, find counterexamples and repair rules. Exhaustively tested every three-digit slot and the quick tests for 101–9999.
+- Checked independent answers and self-checks, 418 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 44 task-version mappings and 22 read-only checksums.
