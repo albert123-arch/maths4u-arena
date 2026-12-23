@@ -138,6 +138,7 @@ import {takingSamplesLabs} from "./public-s7-taking-samples-tools";
 import {orderingFractionsLabs} from "./public-s7-ordering-fractions-tools";
 import {mixedSumsLabs} from "./public-s7-mixed-sums-tools";
 import {fractionProductsLabs} from "./public-s7-fraction-products-tools";
+import {fractionDivisionLabs} from "./public-s7-fraction-division-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -232,6 +233,7 @@ export const activities={
   ...orderingFractionsLabs,
   ...mixedSumsLabs,
   ...fractionProductsLabs,
+  ...fractionDivisionLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
