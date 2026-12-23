@@ -41,6 +41,7 @@ export const lowerLessons=[
   lower(7,"5.2","Intersecting lines","crossingLines","intersecting-lines","angle-reasoning","shapes-lines"),
   lower(7,"5.3","Drawing lines and quadrilaterals","drawingQuadrilaterals","drawing-lines-and-quadrilaterals","shapes-lines","angle-reasoning"),
   lower(7,"5.R","Angles and constructions · Check your progress","anglesReview","angles-and-constructions-review","angle-reasoning","shapes-lines"),
+  lower(7,"5.P","Project 2 · Clock rectangles","clockRectangles","clock-rectangles","shapes-lines","angle-reasoning"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions"},

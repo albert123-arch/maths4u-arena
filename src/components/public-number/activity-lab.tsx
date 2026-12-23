@@ -73,6 +73,7 @@ import {isDecimalStrategiesModel} from "@/lib/public-s7-decimal-strategies-tools
 import {isOneFullTurnModel} from "@/lib/public-s7-one-full-turn-tools";
 import {isCrossingLinesModel} from "@/lib/public-s7-crossing-lines-tools";
 import {isDrawingQuadrilateralsModel} from "@/lib/public-s7-drawing-quadrilaterals-tools";
+import {isClockRectanglesModel} from "@/lib/public-s7-clock-rectangles-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -271,6 +272,7 @@ const DecimalStrategiesLab=dynamic(()=>import("./s7-decimal-strategies-lab"));
 const OneFullTurnLab=dynamic(()=>import("./s7-one-full-turn-lab"));
 const CrossingLinesLab=dynamic(()=>import("./s7-crossing-lines-lab"));
 const DrawingQuadrilateralsLab=dynamic(()=>import("./s7-drawing-quadrilaterals-lab"));
+const ClockRectanglesLab=dynamic(()=>import("./s7-clock-rectangles-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -409,6 +411,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isOneFullTurnModel(model))return <OneFullTurnLab model={model} values={values} change={change}/>;
   if(isCrossingLinesModel(model))return <CrossingLinesLab model={model} values={values} change={change}/>;
   if(isDrawingQuadrilateralsModel(model))return <DrawingQuadrilateralsLab model={model} values={values} change={change}/>;
+  if(isClockRectanglesModel(model))return <ClockRectanglesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

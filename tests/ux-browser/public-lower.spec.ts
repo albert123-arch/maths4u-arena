@@ -28,6 +28,7 @@ import {oneFullTurnDeck} from "../../src/lib/public-s7-one-full-turn-deck";
 import {crossingLinesDeck} from "../../src/lib/public-s7-crossing-lines-deck";
 import {drawingQuadrilateralsDeck} from "../../src/lib/public-s7-drawing-quadrilaterals-deck";
 import {anglesReviewDeck} from "../../src/lib/public-s7-angles-review-deck";
+import {clockRectanglesDeck} from "../../src/lib/public-s7-clock-rectangles-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -363,4 +364,11 @@ checkLower(anglesReviewDeck,[
   [3,[64,48,27,4,1],/AC 69 · BD 80/],
   [7,[59,68,1,1],/top 53°/],
   [10,[42,36,42,-8,0],/36 mm · perpendicular/]
+]);
+
+checkLower(clockRectanglesDeck,[
+  [1,[12,2,5,1],/2, 5, 8, 11 · square/],
+  [4,[16,8,1],/8 diameters · 28 rectangles · 4 squares/],
+  [8,[0,2,6,9,1],/105°, 90°, 75°, 90° · not a rectangle/],
+  [10,[0,0,1,2,1],/Choose four different marks/]
 ]);

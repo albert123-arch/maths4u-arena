@@ -2136,3 +2136,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/angles-and-constructions-review` with 10 original questions, worked explanations and a 60-minute route. Reviewed 7Gg.11–14 and TWM.03–04 (SoW 26/2–4) through a missing pair of angle marks, a measured sign and a network with a moving transversal. Verified that the set square aligns with the edited position of P across the two routes.
 - Checked independent answers and self-checks, 479 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 192 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 5.P · 0862 Stage 7 Project 2 · Clock rectangles
+
+- Added `/lessons/0862/stage-7/clock-rectangles` with 16 original questions, worked explanations and a 60-minute route. Investigated 7Gg.11, .13–14 and supporting .03 with TWM.03–05 (SoW 26/2–4 and 20/2). Learners test marks on a dial and count unordered diameter pairs. Compared against 53,130 coordinate constructions on dials of 4–24 marks, checked 46 SVG renders and followed all five chapter links at both widths.
+- Checked independent answers and self-checks, 481 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 192 task-version mappings and 22 read-only checksums.
