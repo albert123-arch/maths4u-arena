@@ -1991,3 +1991,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/probability-trees-venn-review` with 41 original questions, worked solutions and a 60-minute route. C/E8.1–3, E8.4 and C/E1.2 connect frequency estimates, independent trials, sampling without replacement, reverse conditions and set inclusion. Added a three-draw tree and a nested survey. Checked the eight paths by enumerating ordered triples.
 - Verified mathematical keys, self-checks, 404 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 14 Practice views, 361 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 24.S · 0580 Structured questions for Units 4–6
+
+- Added `/lessons/0580/units-4-6-structured-questions` with 61 original questions, worked solutions and a 60-minute route. The 26-question hour and full sequence use 30 models across numerical bounds, spring laws, angles, inequalities, probability, ratios, rates, transformations, journeys and algebra. Checked the SoW objectives in tables 2, 3 and 5–10. Verified the four new interactive diagrams at both viewport widths, including extreme inputs.
+- Verified mathematical keys, self-checks, 407 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 30 Practice views, 776 mappings and 22 read-only checksums.

@@ -108,6 +108,7 @@ import {treeProbabilityLabs} from "./public-calculating-probability-from-tree-di
 import {vennProbabilityLabs} from "./public-calculating-probability-from-venn-diagrams-tools";
 import {conditionalProbabilityLabs} from "./public-conditional-probability-tools";
 import {treesReviewLabs} from "./public-probability-trees-venn-review-tools";
+import {finalStructuredLabs} from "./public-units-4-6-structured-questions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -172,6 +173,7 @@ export const activities={
   ...vennProbabilityLabs,
   ...conditionalProbabilityLabs,
   ...treesReviewLabs,
+  ...finalStructuredLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

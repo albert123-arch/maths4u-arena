@@ -49,6 +49,7 @@ import {isTreeProbabilityModel} from "@/lib/public-calculating-probability-from-
 import {isVennProbabilityModel} from "@/lib/public-calculating-probability-from-venn-diagrams-tools";
 import {isConditionalProbabilityModel} from "@/lib/public-conditional-probability-tools";
 import {isTreesReviewModel} from "@/lib/public-probability-trees-venn-review-tools";
+import {isFinalStructuredModel} from "@/lib/public-units-4-6-structured-questions-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -223,6 +224,7 @@ const TreeProbabilityLab=dynamic(()=>import("./calculating-probability-from-tree
 const VennProbabilityLab=dynamic(()=>import("./calculating-probability-from-venn-diagrams-lab"));
 const ConditionalProbabilityLab=dynamic(()=>import("./conditional-probability-lab"));
 const TreesReviewLab=dynamic(()=>import("./probability-trees-venn-review-lab"));
+const FinalStructuredLab=dynamic(()=>import("./units-4-6-structured-questions-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -337,6 +339,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isVennProbabilityModel(model))return <VennProbabilityLab model={model} values={values} change={change}/>;
   if(isConditionalProbabilityModel(model))return <ConditionalProbabilityLab model={model} values={values} change={change}/>;
   if(isTreesReviewModel(model))return <TreesReviewLab model={model} values={values} change={change}/>;
+  if(isFinalStructuredModel(model))return <FinalStructuredLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
