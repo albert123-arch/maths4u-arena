@@ -13,6 +13,7 @@ import {formulaValuesDeck} from "../../src/lib/public-s7-formula-values-deck";
 import {likeTermsDeck} from "../../src/lib/public-s7-like-terms-deck";
 import {expandingBracketsDeck} from "../../src/lib/public-s7-expanding-brackets-deck";
 import {equationStoriesDeck} from "../../src/lib/public-s7-equation-stories-deck";
+import {openIntervalsDeck} from "../../src/lib/public-s7-open-intervals-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -237,4 +238,10 @@ checkLower(equationStoriesDeck,[
   [43,[3,7,34,9],/34 cm · exact fit/],
   [47,[12,6,24],/Cannot form a triangle/],
   [59,[19,3,1],/Pair 3 gives x = 6 · 6 whole-number solutions/]
+]);
+
+checkLower(openIntervalsDeck,[
+  [1,[-3,1,-2.5,2],/x > -3 · -2.5 is inside/],
+  [4,[2,1,2],/At 2 · equation only/],
+  [26,[-3.5,0,1],/From the open end · -4, -5, -6/]
 ]);

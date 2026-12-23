@@ -2061,3 +2061,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/constructing-and-solving-equations` with 63 original questions, worked explanations and a 60-minute route. SoW 16/2 covers 7Ae.06 with 7Ae.01–02 and TWM.02 in the fixed-perimeter investigation (12/2). Pupils use balances, a measured row, adjustable equal sides and nine card pairs. A regression check protects the separate factor-pair model in 1.4.
 - Checked independent answers and self-checks, 441 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 169 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 2.6 · 0862 Stage 7 Inequalities
+
+- Added `/lessons/0862/stage-7/inequalities` with 54 original questions, worked explanations and a 60-minute route. SoW table 16 rows 3–4 cover 7Ae.07 and its comparison with 7Ae.06. A movable trial point, two scales, a walk to the first three integers and a point-versus-ray comparison distinguish excluded values from the arrow direction.
+- Checked independent answers and self-checks, 443 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 81 task-version mappings and 22 read-only checksums.
