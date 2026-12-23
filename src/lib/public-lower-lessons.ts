@@ -14,6 +14,7 @@ function lower(stage:LowerStage,section:string,name:string,id:string,slug:string
 // Navigation metadata only. Each lesson route supplies its own questions.
 export const lowerLessons=[
   lower(7,"1.1","Adding and subtracting integers","addIntegers","","signed-integers"),
+  lower(7,"1.2","Multiplying and dividing integers","integerProducts","multiplying-and-dividing-integers","signed-integers","powers-order"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers"},

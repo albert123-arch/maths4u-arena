@@ -1,6 +1,7 @@
 import {expect,test,type BrowserContext,type Locator,type Page} from "@playwright/test";
 import {chapterOf,lessonBook,readingLinks,type Deck} from "../../src/lib/public-lesson";
 import {integerSumsDeck} from "../../src/lib/public-s7-integer-sums-deck";
+import {integerProductsDeck} from "../../src/lib/public-s7-integer-products-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -150,4 +151,11 @@ checkLower(integerSumsDeck,[
   [1,[-6,-9,1,1],/Start -6 · move \+9 · finish 3/],
   [5,[-4,7,1],/Change −11 °C · gap 11 °C/],
   [41,[-4,-2,-2,5],/Right sum = -4 · Middle row -6 and -4 · top -10/]
+]);
+
+checkLower(integerProductsDeck,[
+  [1,[-8,6,1],/Displacement -48 · distance 48/],
+  [3,[-12,9,0],/Total -108 · -108 ÷ 9 = -12/],
+  [40,[7,1],/Centre 7 · clockwise totals 14, 21, 28, 42/],
+  [44,[-4,3,2,7,1],/Top, right, bottom, left · -12, 6, 14, -28/]
 ]);

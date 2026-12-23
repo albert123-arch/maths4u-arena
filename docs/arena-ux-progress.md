@@ -2001,3 +2001,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7` with 67 original questions, worked explanations and a 60-minute route. Opened the Stage 7 book using the shared player with separate contents, theme and saved positions. SoW table 7 row 2 covers 7Ni.01, TWM.01 and TWM.02. Revisits 7Ni.04 and 7Ni.06 at the start. Learners reverse signed moves, compare thermometer readings and rebuild addition pyramids. Three 0580 player regression tests passed.
 - Checked independent answers and self-checks, 410 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 88 task-version mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 1.2 · 0862 Stage 7 Multiplying and dividing integers
+
+- Added `/lessons/0862/stage-7/multiplying-and-dividing-integers` with 51 original questions, worked explanations and a 60-minute route. Stage 7 SoW table 7 rows 3–4 (7Ni.02 and 7Ni.03). The 28-question timed route links signed steps, inverse operations, estimates and brackets. A full 48-position sequence plus three exit checks uses seven models including new jump, inverse, division wheel and product square labs.
+- Checked independent answers and self-checks, 412 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 132 task-version mappings and 22 read-only checksums.
