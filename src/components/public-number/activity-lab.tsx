@@ -53,6 +53,7 @@ import {isFinalStructuredModel} from "@/lib/public-units-4-6-structured-question
 import {isIntegerSumsModel} from "@/lib/public-s7-integer-sums-tools";
 import {isIntegerProductsModel} from "@/lib/public-s7-integer-products-tools";
 import {isFirstMultiplesModel} from "@/lib/public-s7-first-multiples-tools";
+import {isSharedFactorsModel} from "@/lib/public-s7-shared-factors-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -231,6 +232,7 @@ const FinalStructuredLab=dynamic(()=>import("./units-4-6-structured-questions-la
 const IntegerSumsLab=dynamic(()=>import("./s7-integer-sums-lab"));
 const IntegerProductsLab=dynamic(()=>import("./s7-integer-products-lab"));
 const FirstMultiplesLab=dynamic(()=>import("./s7-first-multiples-lab"));
+const SharedFactorsLab=dynamic(()=>import("./s7-shared-factors-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -349,6 +351,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isIntegerSumsModel(model))return <IntegerSumsLab model={model} values={values} change={change}/>;
   if(isIntegerProductsModel(model))return <IntegerProductsLab model={model} values={values} change={change}/>;
   if(isFirstMultiplesModel(model))return <FirstMultiplesLab model={model} values={values} change={change}/>;
+  if(isSharedFactorsModel(model))return <SharedFactorsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

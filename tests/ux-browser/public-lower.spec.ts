@@ -3,6 +3,7 @@ import {chapterOf,lessonBook,readingLinks,type Deck} from "../../src/lib/public-
 import {integerSumsDeck} from "../../src/lib/public-s7-integer-sums-deck";
 import {integerProductsDeck} from "../../src/lib/public-s7-integer-products-deck";
 import {firstMultiplesDeck} from "../../src/lib/public-s7-first-multiples-deck";
+import {sharedFactorsDeck} from "../../src/lib/public-s7-shared-factors-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -164,4 +165,10 @@ checkLower(integerProductsDeck,[
 checkLower(firstMultiplesDeck,[
   [4,[8,10,80],/Test 80 · both lists · LCM 40/],
   [21,[3,5,8,60],/First shared positive time 120 · not all three/]
+]);
+
+checkLower(sharedFactorsDeck,[
+  [3,[42,70,9],/All common factors · 1, 2, 7, 14 · HCF 14/],
+  [20,[36,45,9],/Longest exact cut length 9 · 9 pieces in total/],
+  [21,[20,32,4],/Per group · 5 of A and 8 of B/]
 ]);

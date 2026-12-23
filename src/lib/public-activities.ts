@@ -112,6 +112,7 @@ import {finalStructuredLabs} from "./public-units-4-6-structured-questions-tools
 import {integerSumsLabs} from "./public-s7-integer-sums-tools";
 import {integerProductsLabs} from "./public-s7-integer-products-tools";
 import {firstMultiplesLabs} from "./public-s7-first-multiples-tools";
+import {sharedFactorsLabs} from "./public-s7-shared-factors-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -180,6 +181,7 @@ export const activities={
   ...integerSumsLabs,
   ...integerProductsLabs,
   ...firstMultiplesLabs,
+  ...sharedFactorsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
