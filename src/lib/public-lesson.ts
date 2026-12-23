@@ -1,3 +1,4 @@
+import {lowerBook,lowerReaderPath,type LowerLesson,type LowerReader} from "./public-lower-lessons";
 import type {ActivityModel} from "./public-activities";
 
 export const lessonPath="/lessons/0580";
@@ -299,23 +300,33 @@ export function publicLessonsFor(topicId:string){
   return related?[first,...course.filter(item=>related.includes(item.id))]:[first];
 }
 type NumberReviewReader="number-classify"|"number-factors"|"number-prime-products"|"powers-mixed";
-export type Section={reading?:typeof powerReaders[number]|keyof typeof pathLessons|NumberReviewReader;title:string;min:number;start:number;picks:number[];aim:string};
-export type Deck=typeof course[number] & {
+export type Section={reading?:typeof powerReaders[number]|keyof typeof pathLessons|NumberReviewReader|LowerReader;title:string;min:number;start:number;picks:number[];aim:string};
+type LessonEntry=typeof course[number]|LowerLesson;
+export type Deck=LessonEntry & {
   reader:string; groups:Section[]; fullLesson:readonly Card[]; hour:number[]; allNumbers:number[];
   intro:Card; hook:string; objective:string; success:string; codes:string; homework:string;
   examples:string[][]; notes?:[string,string][];
 };
+export function lessonBook(deck:Deck){
+  return "stage" in deck?lowerBook(deck.stage):{
+    course,chapters,chapterStarts,code:"0580",title:"IGCSE Mathematics",level:"Core & Extended",store:"0580"
+  };
+}
 const topicBase="/courses/maths4u-0580/topics/igcse-0580-";
 export function readingLinks(deck:Deck,group:Section){
   const topic=group.reading;
+  if("stage" in deck){
+    const reader=topic&&topic.startsWith("lower-0862-")?lowerReaderPath(topic as LowerReader):deck.reader;
+    return {reader,revision:reader+"?view=revision"};
+  }
   const reader=topic?topicBase+(powerReaders.some(key=>key===topic)?"powers-"+topic:topic):deck.reader;
   const summary=reader.startsWith(topicBase+"number-");
   return {reader,revision:reader+(summary?"?view=number-summary":"?view=revision")};
 }
-export function assemble(lesson:typeof course[number],groups:Section[],cards:readonly Card[],
+export function assemble(lesson:LessonEntry,groups:Section[],cards:readonly Card[],
   intro:Pick<Card,"model"|"seed">,words:Pick<Deck,"hook"|"objective"|"success"|"codes"|"homework"|"examples"|"notes">):Deck{
   return {...lesson, ...words, groups, fullLesson:cards, allNumbers:cards.map(q=>q.n),
     hour:groups.flatMap(g=>g.picks),intro:{...cards[0],n:0,...intro},
-    reader:topicBase+(lesson.id==="roots"||Object.hasOwn(pathLessons,lesson.topic)?"":"number-")+lesson.topic};
+    reader:"stage" in lesson?lowerReaderPath(lesson.topic):topicBase+(lesson.id==="roots"||Object.hasOwn(pathLessons,lesson.topic)?"":"number-")+lesson.topic};
 }
 export const sectionIndex=(groups:Section[],n:number)=>Math.max(0,groups.filter(g=>g.start<=n).length-1);

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useState } from "react";
-import {chapterOf,chapters,chapterStarts,course,readingLinks} from "@/lib/public-lesson";
+import {chapterOf,lessonBook,readingLinks} from "@/lib/public-lesson";
 import {useDeck} from "./deck-context";
 import s from "./show.module.css";
 
@@ -25,6 +25,7 @@ export type Visit={n:number;full:boolean};
 type Props={go:(n:number,full:boolean)=>void;last:Visit|null;marks:number[];toggle:(n:number)=>void;theme:React.ReactNode};
 export function Book({go,last,marks,toggle,theme}:Props){
   const deck=useDeck();
+  const {chapters,chapterStarts,course,code,title,level}=lessonBook(deck);
   const {fullLesson,hour,groups,name:lessonName,section}=deck;
   const [search,find]=useState(""),[saved,filter]=useState(false),[index,choose]=useState(0);
   const chapter=chapterOf(section);
@@ -37,7 +38,7 @@ export function Book({go,last,marks,toggle,theme}:Props){
   const showMain=(!saved||marks.includes(0))&&(!term||(section+" "+lessonName).toLowerCase().includes(term));
   return <main className={s.library}><section className={s.spread}>
     <aside className={s.left}>
-      <div className={s.kicker}>Public library · 0580</div>
+      <div className={s.kicker}>Public library · {code}</div>
       <h1>Lessons</h1>
       <input type="search" placeholder="Find a number or topic" aria-label="Search lessons and questions" value={search} onChange={e=>find(e.target.value)}/>
       <div className={s.tabs}><button aria-pressed={!saved} onClick={()=>filter(false)}>Contents</button><button aria-pressed={saved} onClick={()=>filter(true)}>Saved ({marks.length})</button></div>
@@ -47,7 +48,7 @@ export function Book({go,last,marks,toggle,theme}:Props){
     </aside>
     <section className={s.right}>
       <div className={s.row}>
-        <div><div className={s.kicker}>IGCSE Mathematics · Core &amp; Extended</div><h2>{chapters[chapter]}</h2></div>
+        <div><div className={s.kicker}>{title} · {level}</div><h2>{chapters[chapter]}</h2></div>
         <div className={s.actions}><Spiral/>{theme}</div>
       </div>
       <nav className={s.chapterPicker} aria-label="Chapters">{chapterStarts.map(item=>{

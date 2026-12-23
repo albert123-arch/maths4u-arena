@@ -1,0 +1,29 @@
+export type LowerStage=7|8|9;
+export type LowerReader=`lower-0862-s${LowerStage}-${string}`;
+export type LowerLesson={
+  stage:LowerStage;section:string;name:string;path:string;id:string;anchor:"show";
+  topic:LowerReader;related:LowerReader[];
+};
+
+function lower(stage:LowerStage,section:string,name:string,id:string,slug:string,topic:string,...extra:string[]):LowerLesson{
+  const reader=(key:string):LowerReader=>`lower-0862-s${stage}-${key}`;
+  return {stage,section,name,id,path:"/lessons/0862/stage-"+stage+(slug?"/"+slug:""),anchor:"show",
+    topic:reader(topic),related:extra.map(reader)};
+}
+
+// Navigation metadata only. Each lesson route supplies its own questions.
+export const lowerLessons=[
+  lower(7,"1.1","Adding and subtracting integers","addIntegers","","signed-integers"),
+];
+const titles:Record<LowerStage,Record<string,string>>={
+  7:{"1":"Integers"},
+  8:{},
+  9:{}
+};
+export const lowerReaderPath=(topic:LowerReader)=>"/courses/maths4u-0862-stage-"+topic.split("-")[2].slice(1)+"/topics/"+topic;
+export const lowerLessonsFor=(topic:string)=>lowerLessons.filter(item=>item.topic===topic||item.related.some(id=>id===topic));
+export function lowerBook(stage:LowerStage){
+  const course=lowerLessons.filter(item=>item.stage===stage);
+  return {course,chapters:titles[stage],chapterStarts:course.filter(item=>item.section.endsWith(".1")),
+    code:"0862",level:"Stage "+stage,title:"Lower Secondary Mathematics",store:"0862.s"+stage};
+}

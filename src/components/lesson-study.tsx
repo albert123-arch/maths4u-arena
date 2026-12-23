@@ -1,6 +1,7 @@
 "use client";
 
 import {assessmentChapters} from "@/lib/night-assessment-index";
+import { lowerLessonsFor } from "@/lib/public-lower-lessons";
 import { publicLessonsFor } from "@/lib/public-lesson";
 import { numberEdition } from "@/lib/number-path";
 import { measurementTopic, measurementTitles } from "@/lib/measurement-index";
@@ -73,7 +74,8 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   const igcse0580 = lesson.topic.path.startsWith("/courses/maths4u-0580/");
   const conePilot = igcse0580 && lesson.topic.lessonId === "igcse-0580-mensuration-cones";
   const pathLesson=igcse0580 && numberEdition(lesson.topic.lessonId,lesson.topic.version);
-  const publicLessons=igcse0580&&!pathLesson?publicLessonsFor(lesson.topic.lessonId):[];
+  const publicLessons=igcse0580&&!pathLesson?publicLessonsFor(lesson.topic.lessonId)
+    :lesson.topic.lessonId.startsWith("lower-0862-")?lowerLessonsFor(lesson.topic.lessonId):[];
   const pilot = publicPilot(lesson.topic.lessonId);
   const measure = igcse0580 ? measurementTopic(lesson.topic.lessonId) : undefined;
   const extensionName = additionalMaths ? "Further practice" : igcse0580 ? "Extra practice" : levelNames.extension;

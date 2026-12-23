@@ -1996,3 +1996,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/units-4-6-structured-questions` with 61 original questions, worked solutions and a 60-minute route. The 26-question hour and full sequence use 30 models across numerical bounds, spring laws, angles, inequalities, probability, ratios, rates, transformations, journeys and algebra. Checked the SoW objectives in tables 2, 3 and 5–10. Verified the four new interactive diagrams at both viewport widths, including extreme inputs.
 - Verified mathematical keys, self-checks, 407 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 30 Practice views, 776 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 1.1 · 0862 Stage 7 Adding and subtracting integers
+
+- Added `/lessons/0862/stage-7` with 67 original questions, worked explanations and a 60-minute route. Opened the Stage 7 book using the shared player with separate contents, theme and saved positions. SoW table 7 row 2 covers 7Ni.01, TWM.01 and TWM.02. Revisits 7Ni.04 and 7Ni.06 at the start. Learners reverse signed moves, compare thermometer readings and rebuild addition pyramids. Three 0580 player regression tests passed.
+- Checked independent answers and self-checks, 410 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 88 task-version mappings and 22 read-only checksums.

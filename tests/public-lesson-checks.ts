@@ -25,7 +25,11 @@ export function checkLesson(deck:Deck,expected:(string|number|number[])[],starts
     assert.equal(group.picks.includes(q.n),deck.hour.includes(q.n),label);
     assert.equal(q.title.startsWith("Exit"),q.n>=starts.at(-1)!,label);
     const {reader,revision}=readingLinks(deck,group);
-    assert.equal(reader,"/courses/maths4u-0580/topics/igcse-0580-"+group.reading,label);
+    if("stage" in deck){
+      assert.ok(group.reading?.startsWith("lower-0862-s"+deck.stage+"-"),label);
+      assert.equal(reader,"/courses/maths4u-0862-stage-"+deck.stage+"/topics/"+group.reading,label);
+      assert.ok([deck.topic,...deck.related].some(k=>k===group.reading),label);
+    }else assert.equal(reader,"/courses/maths4u-0580/topics/igcse-0580-"+group.reading,label);
     assert.equal(revision,reader+(group.reading?.startsWith("number-")?"?view=number-summary":"?view=revision"));
     assert.equal(q.answer,String(expected[i]),label);
     const values=q.format==="product"?[primeList(Number(q.answer)).join("*")]:q.answer.split(q.choices?"|":",");

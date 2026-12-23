@@ -109,6 +109,7 @@ import {vennProbabilityLabs} from "./public-calculating-probability-from-venn-di
 import {conditionalProbabilityLabs} from "./public-conditional-probability-tools";
 import {treesReviewLabs} from "./public-probability-trees-venn-review-tools";
 import {finalStructuredLabs} from "./public-units-4-6-structured-questions-tools";
+import {integerSumsLabs} from "./public-s7-integer-sums-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -174,6 +175,7 @@ export const activities={
   ...conditionalProbabilityLabs,
   ...treesReviewLabs,
   ...finalStructuredLabs,
+  ...integerSumsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

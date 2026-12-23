@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import {chapterOf,chapters,readingLinks,sectionIndex,type Deck} from "@/lib/public-lesson";
+import {chapterOf,lessonBook,readingLinks,sectionIndex,type Deck} from "@/lib/public-lesson";
 import {factorLabs,isFactorModel} from "@/lib/public-factor-tools";
 import {isPrimeModel,primeLabs} from "@/lib/public-prime-tools";
 import {isPowerModel,powerLabs} from "@/lib/public-power-tools";
@@ -14,13 +14,13 @@ import { experiments } from "./lab";
 import { List, Notes, Plan, Question, type Attempt } from "./questions";
 import s from "./show.module.css";
 
-const themeKey="arena.public.0580.theme";
+
 const panels={plan:"60 minute plan",notes:"Method notes",list:"Questions",timer:"Lesson timer",guide:"Lab guide",
   route:"Choose a route",help:"Controls",reset:"Reset self-checks?",finish:"Lesson complete",contents:"Chapter"};
 type Panel=keyof typeof panels;
 type Settings={palette:string;marks:number[];last:Visit|null;checks:boolean};
 const defaults:Settings={palette:"Jade",marks:[],last:null,checks:true};
-function readSettings(key:string,allNumbers:number[]):Settings {
+function readSettings(key:string,themeKey:string,allNumbers:number[]):Settings {
   try{
     const obj=JSON.parse(localStorage.getItem(key)??"null")??{};
     const theme=localStorage.getItem(themeKey)??obj.palette;
@@ -74,7 +74,8 @@ function useTimer(){
 export default function NumberShow({deck}:{deck:Deck}){
   const {id,anchor,name:lessonName,fullLesson,allNumbers,hour,section}=deck;
   const chapter=chapterOf(section);
-  const key="arena.public.0580."+id+".v1";
+  const {chapters,code,level,store}=lessonBook(deck);
+  const key="arena.public."+store+"."+id+".v1",themeKey="arena.public."+store+".theme";
   const exit=deck.groups.at(-1)!.picks;
   const visit=readVisit(useSyncExternalStore(watch,()=>location.hash,()=>""),deck);
   const n=visit?.n??0,full=visit?.full??false;
@@ -130,7 +131,7 @@ export default function NumberShow({deck}:{deck:Deck}){
   }
   useEffect(()=>{
     function sync(){
-      const stored=readSettings(key,allNumbers),route=readVisit(location.hash,deck);
+      const stored=readSettings(key,themeKey,allNumbers),route=readVisit(location.hash,deck);
       if(route?.n){
         stored.last=route;
         try{localStorage.setItem(key,JSON.stringify(stored));}catch{/* Use memory only. */}
@@ -142,7 +143,7 @@ export default function NumberShow({deck}:{deck:Deck}){
     sync();document.addEventListener("fullscreenchange",size);
     window.addEventListener("hashchange",sync);
     return ()=>{document.removeEventListener("fullscreenchange",size);window.removeEventListener("hashchange",sync);};
-  },[allNumbers,deck,key]);
+  },[allNumbers,deck,key,themeKey]);
   useEffect(()=>{
     const d=modal.current;
     if(!d)return;
@@ -215,7 +216,7 @@ export default function NumberShow({deck}:{deck:Deck}){
   return <DeckContext.Provider value={deck}><div ref={shell} data-palette={palette} className={s.shell}>
     {!visit?<Book go={go} theme={theme} last={settings.last} marks={marks} toggle={toggle}/>:<main className={s.stage} data-focus={fallback}>
       <header className={s.head}>
-        <button aria-label="Chapter and lesson menu" onClick={()=>open("contents")}>☰ <span>0580</span></button>
+        <button aria-label="Chapter and lesson menu" onClick={()=>open("contents")}>☰ <span>{code}</span></button>
         <div className={s.identity}><small>Public lesson · {section}</small><b>{lessonName}</b></div>
         <div className={s.topTools}>
           <button onClick={()=>open("route")}>{full?"Full lesson":"60 min"} ▾</button>
@@ -227,7 +228,7 @@ export default function NumberShow({deck}:{deck:Deck}){
       <div className={s.work} key={n}>
         <article className={s.question}>
           {!q?<div className={s.cover}>
-            <div className={s.kicker}>0580 · {chapters[chapter]} · Core &amp; Extended</div>
+            <div className={s.kicker}>{code} · {chapters[chapter]} · {level}</div>
             <h1>{lessonName}</h1>
             <p className={s.subtitle}>{deck.hook}</p>
             <h3>Lesson objective</h3>
