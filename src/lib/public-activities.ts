@@ -99,6 +99,7 @@ import {variationLabs} from "./public-direct-and-inverse-proportion-tools";
 import {ratioChangeLabs} from "./public-changing-amounts-by-ratio-tools";
 import {settingUpLabs} from "./public-setting-up-equations-tools";
 import {usingFormulaeLabs} from "./public-using-and-rearranging-formulae-tools";
+import {functionNotationLabs} from "./public-functions-and-function-notation-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -154,6 +155,7 @@ export const activities={
   ...ratioChangeLabs,
   ...settingUpLabs,
   ...usingFormulaeLabs,
+  ...functionNotationLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

@@ -125,7 +125,8 @@ export const course=[
   {name:"Increasing and decreasing amounts by a given ratio",section:"21.7",path:lessonPath+"/changing-amounts-by-ratio",anchor:"show",id:"ratioChange",topic:"ratio-simplifying"},
   {name:"Chapter review",section:"21.R",path:lessonPath+"/ratio-rate-and-proportion-review",anchor:"show",id:"ratioReview",topic:"ratio-simplifying"},
   {name:"Setting up equations to solve problems",section:"22.1",path:lessonPath+"/setting-up-equations",anchor:"show",id:"settingUp",topic:"equations-model"},
-  {name:"Using and rearranging formulae",section:"22.2",path:lessonPath+"/using-and-rearranging-formulae",anchor:"show",id:"usingFormulae",topic:"equations-formulae"}
+  {name:"Using and rearranging formulae",section:"22.2",path:lessonPath+"/using-and-rearranging-formulae",anchor:"show",id:"usingFormulae",topic:"equations-formulae"},
+  {name:"Functions and function notation",section:"22.3",path:lessonPath+"/functions-and-function-notation",anchor:"show",id:"functionNotation",topic:"functions-notation"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams","21":"Ratio, rate and proportion","22":"More equations, formulae and functions"};
@@ -212,7 +213,9 @@ export const pathLessons={
   "graphs-functions-exponential-plots":"nonlinear","sketch-exponentials":"nonlinear",
   "graphs-functions-graphical-equations":"levels",
   "graphs-functions-reciprocal-plots":"reciprocal","sketch-reciprocals":"reciprocal",
-  "graphs-functions-quadratic-plots":"parabola","sketch-parabolas":"parabola","sketch-turning-points":"parabola","functions-domain-range":"parabola"
+  "graphs-functions-quadratic-plots":"parabola","sketch-parabolas":"parabola","sketch-turning-points":"parabola","functions-domain-range":"parabola",
+  "functions-notation":"functionNotation","functions-combining-functions":"functionNotation","functions-composition":"functionNotation",
+  "functions-inverse-linear":"functionNotation","functions-inverse-restrictions":"functionNotation"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
@@ -235,7 +238,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "coordinate-equations":["derived"],"coordinate-perpendicular":["derived"],
   "practical-graphs-straight-rates":["kinematic","proportion"],"coordinate-grid-gradients":["gradient","kinematic"],
   "exponential-growth-decay-growth":["nonlinear"],"graphs-functions-graphical-equations":["intersections","nonlinear"],"graphs-functions-reciprocal-plots":["intersections"],
-  "graphs-functions-quadratic-plots":["levels","intersections","settingUp"],"sketch-parabolas":["levels"],
+  "graphs-functions-quadratic-plots":["levels","intersections","settingUp"],"sketch-parabolas":["levels"],"functions-domain-range":["functionNotation"],
   "rates-average-journeys":["rates","kinematic"],"rates-flow-fuel":["rates"],"time-elapsed":["rates"],
   "rates-speed-units":["reciprocal","rates","kinematic"],"time-clocks":["time"],"rates-pay-exchange":["conversions","earning","rates"],
   "percentages-amounts":["earning"],"money-totals-and-change":["earning","borrowing","buying"],"money-exchange-rates":["earning"],"money-simple-interest":["earning","borrowing"],

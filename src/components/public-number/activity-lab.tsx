@@ -40,6 +40,7 @@ import {isVariationModel} from "@/lib/public-direct-and-inverse-proportion-tools
 import {isRatioChangeModel} from "@/lib/public-changing-amounts-by-ratio-tools";
 import {isSettingUpModel} from "@/lib/public-setting-up-equations-tools";
 import {isUsingFormulaeModel} from "@/lib/public-using-and-rearranging-formulae-tools";
+import {isFunctionNotationModel} from "@/lib/public-functions-and-function-notation-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -205,6 +206,7 @@ const VariationLab=dynamic(()=>import("./direct-and-inverse-proportion-lab"));
 const RatioChangeLab=dynamic(()=>import("./changing-amounts-by-ratio-lab"));
 const SettingUpLab=dynamic(()=>import("./setting-up-equations-lab"));
 const UsingFormulaeLab=dynamic(()=>import("./using-and-rearranging-formulae-lab"));
+const FunctionNotationLab=dynamic(()=>import("./functions-and-function-notation-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -310,6 +312,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isRatioChangeModel(model))return <RatioChangeLab model={model} values={values} change={change}/>;
   if(isSettingUpModel(model))return <SettingUpLab model={model} values={values} change={change}/>;
   if(isUsingFormulaeModel(model))return <UsingFormulaeLab model={model} values={values} change={change}/>;
+  if(isFunctionNotationModel(model))return <FunctionNotationLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

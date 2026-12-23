@@ -1936,3 +1936,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/using-and-rearranging-formulae` with 85 original questions, worked solutions and a 60-minute route. C/E2.1 and C/E2.5 cover substitution and simple changes of subject. E2.5 distinguishes both signs from a principal root, factors out a repeated subject and checks denominators. The 20 models include a circle unit switch, equal coefficients and five rotating solids.
 - Verified mathematical keys, self-checks, 379 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 10 Practice views, 248 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 22.3 · 0580 Functions and function notation
+
+- Added `/lessons/0580/functions-and-function-notation` with 173 original questions, worked solutions and a 60-minute route. E2.13 covers mapping notation, domain, range, composition and inverses, supported by E2.5 input equations and E2.3 quotient restrictions. Four new SVG tools trace exact signed and fractional inputs, interval images, swapped order and reflected branches.
+- Verified mathematical keys, self-checks, 382 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 12 Practice views, 300 mappings and 22 read-only checksums.
