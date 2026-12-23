@@ -12,6 +12,7 @@ import {expressionWordsDeck} from "../../src/lib/public-s7-expression-words-deck
 import {formulaValuesDeck} from "../../src/lib/public-s7-formula-values-deck";
 import {likeTermsDeck} from "../../src/lib/public-s7-like-terms-deck";
 import {expandingBracketsDeck} from "../../src/lib/public-s7-expanding-brackets-deck";
+import {equationStoriesDeck} from "../../src/lib/public-s7-equation-stories-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -230,4 +231,10 @@ checkLower(expandingBracketsDeck,[
   [1,[4,3,-2,2],/Expanded · 12x−8/],
   [9,[3,2,5,6,9,0],/Different here · check both products/],
   [52,[45,7,1],/Base pair 104° · top 76°/]
+]);
+
+checkLower(equationStoriesDeck,[
+  [43,[3,7,34,9],/34 cm · exact fit/],
+  [47,[12,6,24],/Cannot form a triangle/],
+  [59,[19,3,1],/Pair 3 gives x = 6 · 6 whole-number solutions/]
 ]);

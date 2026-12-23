@@ -120,6 +120,7 @@ import {expressionWordsLabs} from "./public-s7-expression-words-tools";
 import {formulaValuesLabs} from "./public-s7-formula-values-tools";
 import {likeTermsLabs} from "./public-s7-like-terms-tools";
 import {expandingBracketsLabs} from "./public-s7-expanding-brackets-tools";
+import {equationStoriesLabs} from "./public-s7-equation-stories-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -196,6 +197,7 @@ export const activities={
   ...formulaValuesLabs,
   ...likeTermsLabs,
   ...expandingBracketsLabs,
+  ...equationStoriesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

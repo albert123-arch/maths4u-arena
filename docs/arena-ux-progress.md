@@ -2056,3 +2056,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/expanding-brackets` with 59 original questions, worked explanations and a 60-minute route. SoW table 12 row 3 covers 7Ae.02–03 and TWM.07. Pupils follow both products in a signed multiplication box, challenge a proposed expansion with trial inputs and explain the changing top angle of an isosceles triangle.
 - Checked independent answers and self-checks, 437 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 88 task-version mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 2.5 · 0862 Stage 7 Constructing and solving equations
+
+- Added `/lessons/0862/stage-7/constructing-and-solving-equations` with 63 original questions, worked explanations and a 60-minute route. SoW 16/2 covers 7Ae.06 with 7Ae.01–02 and TWM.02 in the fixed-perimeter investigation (12/2). Pupils use balances, a measured row, adjustable equal sides and nine card pairs. A regression check protects the separate factor-pair model in 1.4.
+- Checked independent answers and self-checks, 441 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 169 task-version mappings and 22 read-only checksums.
