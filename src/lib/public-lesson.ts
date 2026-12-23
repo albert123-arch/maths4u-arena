@@ -124,7 +124,8 @@ export const course=[
   {name:"Direct and inverse proportion in algebraic terms",section:"21.6",path:lessonPath+"/direct-and-inverse-proportion",anchor:"show",id:"variation",topic:"proportion-direct-linear"},
   {name:"Increasing and decreasing amounts by a given ratio",section:"21.7",path:lessonPath+"/changing-amounts-by-ratio",anchor:"show",id:"ratioChange",topic:"ratio-simplifying"},
   {name:"Chapter review",section:"21.R",path:lessonPath+"/ratio-rate-and-proportion-review",anchor:"show",id:"ratioReview",topic:"ratio-simplifying"},
-  {name:"Setting up equations to solve problems",section:"22.1",path:lessonPath+"/setting-up-equations",anchor:"show",id:"settingUp",topic:"equations-model"}
+  {name:"Setting up equations to solve problems",section:"22.1",path:lessonPath+"/setting-up-equations",anchor:"show",id:"settingUp",topic:"equations-model"},
+  {name:"Using and rearranging formulae",section:"22.2",path:lessonPath+"/using-and-rearranging-formulae",anchor:"show",id:"usingFormulae",topic:"equations-formulae"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams","21":"Ratio, rate and proportion","22":"More equations, formulae and functions"};
@@ -243,7 +244,9 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "proportion-direct-linear":["variation"],"proportion-inverse-linear":["variation"],
   "rates-compound-measures":["proportion"],"practical-graphs-conversion":["proportion"],
   "ratio-sharing":["ratioChange"],"ratio-simplifying":["ratioScale","proportion","ratioChange"],"ratio-scale":["workingRatio","ratioScale"],"mensuration-flat":["workingRatio","ratioScale"],"mensuration-spheres":["workingRatio"],
-  "mensuration-metric":["units","workingRatio","ratioScale"],"mensuration-units":["units"],"mensuration-prisms":["units"],
+  "mensuration-metric":["units","workingRatio","ratioScale"],"mensuration-units":["units"],"mensuration-prisms":["units","usingFormulae"],
+  "equations-formulae":["usingFormulae"],"equations-advanced-formulae":["usingFormulae"],
+  "intro-algebra-substitution":["usingFormulae"],"mensuration-circles":["usingFormulae"],
   "standard-form-small-numbers":["units"],"standard-form-large-numbers":["units"],
   "statistics-quartiles-and-spread":["boxplots","cumulative"],
   "statistics-histograms":["histograms"],

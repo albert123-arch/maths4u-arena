@@ -1931,3 +1931,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/setting-up-equations` with 67 original questions, worked solutions and a 60-minute route. C/E2.1 and C/E2.5 lead from the order of operations to comparisons. E2.5 and E2.10 extend to valid roots and restricted time windows. Explore rectangle boundaries, polygon diagonals, similar cuts, threshold graphs and a rotating open cylinder.
 - Verified mathematical keys, self-checks, 377 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 10 Practice views, 241 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 22.2 · 0580 Using and rearranging formulae
+
+- Added `/lessons/0580/using-and-rearranging-formulae` with 85 original questions, worked solutions and a 60-minute route. C/E2.1 and C/E2.5 cover substitution and simple changes of subject. E2.5 distinguishes both signs from a principal root, factors out a repeated subject and checks denominators. The 20 models include a circle unit switch, equal coefficients and five rotating solids.
+- Verified mathematical keys, self-checks, 379 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 10 Practice views, 248 mappings and 22 read-only checksums.
