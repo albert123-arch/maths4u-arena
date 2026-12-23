@@ -111,6 +111,7 @@ import {treesReviewLabs} from "./public-probability-trees-venn-review-tools";
 import {finalStructuredLabs} from "./public-units-4-6-structured-questions-tools";
 import {integerSumsLabs} from "./public-s7-integer-sums-tools";
 import {integerProductsLabs} from "./public-s7-integer-products-tools";
+import {firstMultiplesLabs} from "./public-s7-first-multiples-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -178,6 +179,7 @@ export const activities={
   ...finalStructuredLabs,
   ...integerSumsLabs,
   ...integerProductsLabs,
+  ...firstMultiplesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

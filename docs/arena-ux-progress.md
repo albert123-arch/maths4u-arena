@@ -2006,3 +2006,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/multiplying-and-dividing-integers` with 51 original questions, worked explanations and a 60-minute route. Stage 7 SoW table 7 rows 3–4 (7Ni.02 and 7Ni.03). The 28-question timed route links signed steps, inverse operations, estimates and brackets. A full 48-position sequence plus three exit checks uses seven models including new jump, inverse, division wheel and product square labs.
 - Checked independent answers and self-checks, 412 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 132 task-version mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 1.3 · 0862 Stage 7 Lowest common multiples
+
+- Added `/lessons/0862/stage-7/lowest-common-multiples` with 27 original questions, worked explanations and a 60-minute route. Stage 7 SoW table 9 row 3, LCM part of 7Ni.04. The 21-question timed route uses ordered lists, a shared hundred board and a three-signal trace to compare first and later matches. Verified all board markers and three-period combinations.
+- Checked independent answers and self-checks, 414 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 44 task-version mappings and 22 read-only checksums.

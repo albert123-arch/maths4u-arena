@@ -2,6 +2,7 @@ import {expect,test,type BrowserContext,type Locator,type Page} from "@playwrigh
 import {chapterOf,lessonBook,readingLinks,type Deck} from "../../src/lib/public-lesson";
 import {integerSumsDeck} from "../../src/lib/public-s7-integer-sums-deck";
 import {integerProductsDeck} from "../../src/lib/public-s7-integer-products-deck";
+import {firstMultiplesDeck} from "../../src/lib/public-s7-first-multiples-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -158,4 +159,9 @@ checkLower(integerProductsDeck,[
   [3,[-12,9,0],/Total -108 · -108 ÷ 9 = -12/],
   [40,[7,1],/Centre 7 · clockwise totals 14, 21, 28, 42/],
   [44,[-4,3,2,7,1],/Top, right, bottom, left · -12, 6, 14, -28/]
+]);
+
+checkLower(firstMultiplesDeck,[
+  [4,[8,10,80],/Test 80 · both lists · LCM 40/],
+  [21,[3,5,8,60],/First shared positive time 120 · not all three/]
 ]);
