@@ -1851,3 +1851,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Opened Chapter 19 at `/lessons/0580/symmetry-in-two-dimensions` for C/E4.5 and C/E4.1. The route has 84 original questions, 36 timed, ten examples and eight models. Test candidate mirrors, unfold a punch on an equal-scale grid, rotate marked and unmarked outlines, and inspect a horizontal plane in 3D.
 - Checked 21 outlines across 15,120 turns and reflections, 64 fold settings, all badge angles and 124 new renders. Passed 334 native tests, ESLint, isolated Webpack and five Edge tests with touch and A4. Verified keyboard and no JS. Matched six Practice views at 375/1280, 127 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 19.2 · 0580 Symmetry in three dimensions
+
+- Added `/lessons/0580/symmetry-in-three-dimensions` for E4.5. All 27 questions fit the 60-minute route with seven worked examples. Ten 3D solids have draggable views, actual plane sections, independent camera and rotation controls, and original outlines for comparison.
+- Checked 810 sections, 14,400 axis and angle settings and 51 renders. Corrected the order of the horizontal face-centre axis of the cube. Passed 337 native tests, ESLint, isolated Webpack and five Edge tests with A4 and touch, plus keyboard, drag and no JS. Matched six Practice views at 375/1280, 126 mappings and 22 read-only checksums.

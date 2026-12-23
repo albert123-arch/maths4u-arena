@@ -83,6 +83,7 @@ import {gradientLabs} from "./public-curve-gradient-tools";
 import {derivedLabs} from "./public-derived-functions-tools";
 import {curvedReviewLabs} from "./public-curved-graphs-review-tools";
 import {planeSymmetryLabs} from "./public-plane-symmetry-tools";
+import {solidSymmetryLabs} from "./public-solid-symmetry-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -122,6 +123,7 @@ export const activities={
   ...derivedLabs,
   ...curvedReviewLabs,
   ...planeSymmetryLabs,
+  ...solidSymmetryLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

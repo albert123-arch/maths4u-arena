@@ -108,7 +108,8 @@ export const course=[
   {name:"Finding the gradient of a curve",section:"18.6",path:lessonPath+"/finding-the-gradient-of-a-curve",anchor:"show",id:"gradient",topic:"diff-tangent-estimates"},
   {name:"Derived functions",section:"18.7",path:lessonPath+"/derived-functions",anchor:"show",id:"derived",topic:"diff-power-rule"},
   {name:"Chapter review",section:"18.R",path:lessonPath+"/curved-graphs-review",anchor:"show",id:"curvedReview",topic:"graphs-functions-quadratic-plots"},
-  {name:"Symmetry in two dimensions",section:"19.1",path:lessonPath+"/symmetry-in-two-dimensions",anchor:"show",id:"planeSymmetry",topic:"geometry-plane-symmetry"}
+  {name:"Symmetry in two dimensions",section:"19.1",path:lessonPath+"/symmetry-in-two-dimensions",anchor:"show",id:"planeSymmetry",topic:"geometry-plane-symmetry"},
+  {name:"Symmetry in three dimensions",section:"19.2",path:lessonPath+"/symmetry-in-three-dimensions",anchor:"show",id:"solidSymmetry",topic:"geometry-solid-symmetry"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry"};
@@ -137,6 +138,7 @@ export const pathLessons={
   "manipulation-single-brackets":"brackets","manipulation-double-brackets":"brackets","manipulation-extended-products":"brackets",
   "indices-integer-laws":"indices","indices-zero-negative":"indices","indices-mixed-integer":"indices","indices-fractional-extended":"indices","indices-ii-products-quotients":"indices","indices-ii-zero-negative-powers":"indices","indices-ii-direct-index-equations":"indices","indices-ii-algebraic-fractional":"indices","indices-ii-common-base-equations":"indices",
   "geometry-plane-figures":"angles","geometry-geometrical-constructions":"angles","geometry-angle-facts":"angles","geometry-parallel-line-angles":"angles",
+  "geometry-solid-symmetry":"solidSymmetry",
   "geometry-plane-symmetry":"quads","geometry-nets-of-solids":"nets",
   "geometry-polygon-angles":"polygons",
   "geometry-solids-circle-terms":"circles","geometry-circle-core-theorems":"circles",
@@ -222,8 +224,8 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "statistics-data-and-tables":["organising","ranges"],"statistics-frequency-tables":["organising","frequency"],
   "geometry-plane-figures":["triangles","quads","polygons","congruence"],
   "geometry-geometrical-constructions":["triangles","construction","nets","congruence"],
-  "geometry-plane-symmetry":["planeSymmetry"],
-  "geometry-solids-circle-terms":["nets","planeSymmetry"],
+  "geometry-plane-symmetry":["planeSymmetry","solidSymmetry"],
+  "geometry-solids-circle-terms":["nets","planeSymmetry","solidSymmetry"],
   "coordinate-midpoint-length":["pythagoras"],
   "geometry-similar-lengths":["similarity"],
   "geometry-scale-and-bearings":["bearings"],
