@@ -2141,3 +2141,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/clock-rectangles` with 16 original questions, worked explanations and a 60-minute route. Investigated 7Gg.11, .13–14 and supporting .03 with TWM.03–05 (SoW 26/2–4 and 20/2). Learners test marks on a dial and count unordered diameter pairs. Compared against 53,130 coordinate constructions on dials of 4–24 marks, checked 46 SVG renders and followed all five chapter links at both widths.
 - Checked independent answers and self-checks, 481 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 192 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 6.1 · 0862 Stage 7 Conducting an investigation
+
+- Added `/lessons/0862/stage-7/conducting-an-investigation` with 56 original questions, worked explanations and a 60-minute route. Mapped 7Ss.01, .03–05 and TWM.05–06 to SoW 55/2–6, 57/2–3,5 and 61/2. Learners sort recording cards, try survey boundaries, compare estimates and test predictions against a trial log. Checked 81 SVG renders, all pilot prefixes and threshold inclusions.
+- Checked independent answers and self-checks, 484 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 208 task-version mappings and 22 read-only checksums.

@@ -29,6 +29,7 @@ import {crossingLinesDeck} from "../../src/lib/public-s7-crossing-lines-deck";
 import {drawingQuadrilateralsDeck} from "../../src/lib/public-s7-drawing-quadrilaterals-deck";
 import {anglesReviewDeck} from "../../src/lib/public-s7-angles-review-deck";
 import {clockRectanglesDeck} from "../../src/lib/public-s7-clock-rectangles-deck";
+import {investigationDeck} from "../../src/lib/public-s7-investigation-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -371,4 +372,12 @@ checkLower(clockRectanglesDeck,[
   [4,[16,8,1],/8 diameters · 28 rectangles · 4 squares/],
   [8,[0,2,6,9,1],/105°, 90°, 75°, 90° · not a rectangle/],
   [10,[0,0,1,2,1],/Choose four different marks/]
+]);
+
+checkLower(investigationDeck,[
+  [3,[42,60,0,1],/Gap 1.8 m\/s · different moments/],
+  [14,[3,3],/Correct · Continuous/],
+  [33,[20,0,0,20],/No group · repair/],
+  [38,[20,20,18,17,21],/Total absolute error 6 · mean distance 1.5/],
+  [44,[20,7,1,1],/7 of 20 totals greater than 7/]
 ]);
