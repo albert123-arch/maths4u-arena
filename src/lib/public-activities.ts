@@ -85,6 +85,7 @@ import {curvedReviewLabs} from "./public-curved-graphs-review-tools";
 import {planeSymmetryLabs} from "./public-plane-symmetry-tools";
 import {solidSymmetryLabs} from "./public-solid-symmetry-tools";
 import {circleSymmetryLabs} from "./public-circle-symmetry-tools";
+import {circleAnglesLabs} from "./public-circle-angles-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -126,6 +127,7 @@ export const activities={
   ...planeSymmetryLabs,
   ...solidSymmetryLabs,
   ...circleSymmetryLabs,
+  ...circleAnglesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

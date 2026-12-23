@@ -1861,3 +1861,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/symmetry-properties-of-circles` for E4.8 with C/E4.1, C/E4.7 and C/E6.1. All 23 original questions, five worked examples and four SVG investigations fit the hour. Move parallel chords, recover a diameter from the rise and compare reflected tangent triangles.
 - Recalculated 21 numerical keys, checked all choice subsets, 1,633 geometric settings and 61 SVG renders. Passed 339 native tests, ESLint, isolated Webpack and five Edge tests with A4 and touch. Verified keyboard and no JS. Matched six Practice views at 375/1280, 134 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 19.4 · 0580 Angle relationships in circles
+
+- Added `/lessons/0580/angle-relationships-in-circles` for C/E4.7, C/E4.6, C/E4.1, E4.4 and E4.8. The lesson has 62 questions, 30 timed, eight worked examples and eight models. Four new investigations cover arcs, cyclic quadrilaterals, similar triangles and the alternate segment. Kept 11.2 and 11.3 first in the similarity reader and extended its regression check.
+- Checked 45 numerical keys, 272 choice combinations, 11,915 geometric configurations and 90 new SVG renders. All 342 native tests, ESLint, isolated Webpack and five Edge tests passed, including touch and A4. Verified keyboard and no JS. Matched eight Practice views at 375/1280, 173 mappings and 22 read-only checksums.

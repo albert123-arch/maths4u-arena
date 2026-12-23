@@ -17,7 +17,7 @@ test("Similar shapes, scaling in three dimensions and recovering ratios",()=>{
     "Tip cone and original cone",90,585,"98/125",10,[750,48],
     39,648,"26/27"
   ],[1,9,19,29,38,46,56,64,70],[1,3,6,9,12,15,18,19,21,25,29,33,36,38,41,45,46,48,52,55,56,59,62,64,66,69,70,71,72],8);
-  assert.deepEqual(publicLessonsFor("geometry-similar-lengths").map(d=>d.section),["11.2","11.3"]);
+  assert.deepEqual(publicLessonsFor("geometry-similar-lengths").map(d=>d.section),["11.2","11.3","19.4"]);
   assert.match(labs.shapeHinge.result([53,54,120,270]),/not similar/);
   assert.match(labs.shapeBoxes.result([4,4,212,1]),/Base area × 1 · height × 2 · volume × 2 · not similar/);
   assert.match(labs.shapeStack.result([3,7,50]),/0 cubes left/);
