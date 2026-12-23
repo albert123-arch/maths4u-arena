@@ -2161,3 +2161,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/ordering-fractions` with 58 original questions, worked explanations and a 60-minute route. Aligned 7Nf.01 and .06 with 29/3, and warm-up links to .02 and .04 with TWM.04 and .07 at 33/2–3. Added route markers, fraction sorting and long division with recurring digits as enrichment. Verified 61 SVG renders and independently compared exact rounding and truncation.
 - Checked independent answers and self-checks, 492 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 222 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 7.2 · 0862 Stage 7 Adding mixed numbers
+
+- Added `/lessons/0862/stage-7/adding-mixed-numbers` with 29 original questions, worked explanations and a 60-minute route. Covered 7Nf.02 and .04 with TWM.04 and .07 (SoW 33/2–3). Learners regroup strips, walk perimeters, check board lengths and defend an unattainable bound. Verified every pair of positive proper fractional parts with denominators to 12, plus 70 SVG renders.
+- Checked independent answers and self-checks, 494 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 98 task-version mappings and 22 read-only checksums.
