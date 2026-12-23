@@ -23,6 +23,7 @@ import {decimalSumsDeck} from "../../src/lib/public-s7-decimal-sums-deck";
 import {decimalProductsDeck} from "../../src/lib/public-s7-decimal-products-deck";
 import {decimalDivisionDeck} from "../../src/lib/public-s7-decimal-division-deck";
 import {decimalStrategiesDeck} from "../../src/lib/public-s7-decimal-strategies-deck";
+import {decimalsReviewDeck} from "../../src/lib/public-s7-decimals-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -319,4 +320,12 @@ checkLower(decimalStrategiesDeck,[
   [1,[125,8,2,0],/Both equal 20.00/],
   [3,[635,19,1],/Exact product 120.65/],
   [37,[2750,1425,850,6,2,4],/637.50 m needed · \$148 · 12.50 m spare/]
+]);
+
+checkLower(decimalsReviewDeck,[
+  [1,[605,3,6,1,1],/0.605 > 0.600/],
+  [2,[1236,499,0,1],/Correction −0.01 · result 17.35/],
+  [12,[615,2,24,4],/Sum of cells · 147.60/],
+  [14,[13,85,6],/Digit 6 · remainder 7/],
+  [19,[630,9,3,1],/Both equal 7\/10/]
 ]);

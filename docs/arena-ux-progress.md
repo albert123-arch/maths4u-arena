@@ -2111,3 +2111,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/making-decimal-calculations-easier` with 42 original questions, worked explanations and a 60-minute route. SoW 27/5 and 31/2–5 cover 7Nf.04, .07–08 and TWM.07. Pupils critique operations on factors and divisors, compare partial products and calculate a sports festival paint order. Tested all 336 orders in the lab for cost and coverage.
 - Checked independent answers and self-checks, 468 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 200 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 4.R · 0862 Stage 7 Decimals · Check your progress
+
+- Added `/lessons/0862/stage-7/decimals-review` with 22 original questions, worked explanations and a 60-minute route. Reviewed 7Nf.01, .04, .06–08 and TWM.07 (SoW 27/5, 29/3, 31/2–5). Learners use eleven models to justify decimal ordering, arithmetic and simplifications, including the distinction between product and division rules. Traversed all six chapter links at both widths.
+- Checked independent answers and self-checks, 470 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 324 task-version mappings and 22 read-only checksums.
