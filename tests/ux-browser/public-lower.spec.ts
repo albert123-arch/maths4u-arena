@@ -27,6 +27,7 @@ import {decimalsReviewDeck} from "../../src/lib/public-s7-decimals-review-deck";
 import {oneFullTurnDeck} from "../../src/lib/public-s7-one-full-turn-deck";
 import {crossingLinesDeck} from "../../src/lib/public-s7-crossing-lines-deck";
 import {drawingQuadrilateralsDeck} from "../../src/lib/public-s7-drawing-quadrilaterals-deck";
+import {anglesReviewDeck} from "../../src/lib/public-s7-angles-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -355,4 +356,11 @@ checkLower(drawingQuadrilateralsDeck,[
   [4,[48,36,20,4,1],/DC 51 · AC 52 · BD 60/],
   [18,[63,54,1,1],/top 63°/],
   [33,[3,1,0],/A 120° · B 80°/]
+]);
+
+checkLower(anglesReviewDeck,[
+  [1,[90,64,64,1],/y = 142°/],
+  [3,[64,48,27,4,1],/AC 69 · BD 80/],
+  [7,[59,68,1,1],/top 53°/],
+  [10,[42,36,42,-8,0],/36 mm · perpendicular/]
 ]);

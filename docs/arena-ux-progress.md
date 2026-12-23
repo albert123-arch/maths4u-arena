@@ -2131,3 +2131,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/drawing-lines-and-quadrilaterals` with 36 original questions, worked explanations and a 60-minute route. Covered 7Gg.14, .13 and .11 and TWM.03–04 (SoW 17/15, 26/2–4). Learners slide a set square, build a quadrilateral, compare rounded lengths and test whether measurements determine a unique shape. Checked 47 new SVG renders and all 39,015 frame measurements.
 - Checked independent answers and self-checks, 477 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 192 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 5.R · 0862 Stage 7 Angles and constructions · Check your progress
+
+- Added `/lessons/0862/stage-7/angles-and-constructions-review` with 10 original questions, worked explanations and a 60-minute route. Reviewed 7Gg.11–14 and TWM.03–04 (SoW 26/2–4) through a missing pair of angle marks, a measured sign and a network with a moving transversal. Verified that the set square aligns with the edited position of P across the two routes.
+- Checked independent answers and self-checks, 479 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 192 task-version mappings and 22 read-only checksums.
