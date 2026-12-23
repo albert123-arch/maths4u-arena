@@ -32,6 +32,7 @@ import {clockRectanglesDeck} from "../../src/lib/public-s7-clock-rectangles-deck
 import {investigationDeck} from "../../src/lib/public-s7-investigation-deck";
 import {takingSamplesDeck} from "../../src/lib/public-s7-taking-samples-deck";
 import {collectingReviewDeck} from "../../src/lib/public-s7-collecting-review-deck";
+import {orderingFractionsDeck} from "../../src/lib/public-s7-ordering-fractions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -397,4 +398,10 @@ checkLower(collectingReviewDeck,[
   [6,[48,1,7,1],/24 yes out of 48/],
   [7,[20,0,1,20],/Second group · valid split/],
   [12,[20,4,60],/16 complete replies/]
+]);
+
+checkLower(orderingFractionsDeck,[
+  [1,[8,2,6,5],/A 1\/4 · B 3\/4 · gap 20 km/],
+  [21,[5,12,21,50,2,1],/exact products 250 and 252/],
+  [22,[7,1,1],/Cards in order of value · 4, 3, 1, 2/]
 ]);

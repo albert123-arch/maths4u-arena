@@ -135,6 +135,7 @@ import {drawingQuadrilateralsLabs} from "./public-s7-drawing-quadrilaterals-tool
 import {clockRectanglesLabs} from "./public-s7-clock-rectangles-tools";
 import {investigationLabs} from "./public-s7-investigation-tools";
 import {takingSamplesLabs} from "./public-s7-taking-samples-tools";
+import {orderingFractionsLabs} from "./public-s7-ordering-fractions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -226,6 +227,7 @@ export const activities={
   ...clockRectanglesLabs,
   ...investigationLabs,
   ...takingSamplesLabs,
+  ...orderingFractionsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

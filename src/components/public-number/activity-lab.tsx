@@ -76,6 +76,7 @@ import {isDrawingQuadrilateralsModel} from "@/lib/public-s7-drawing-quadrilatera
 import {isClockRectanglesModel} from "@/lib/public-s7-clock-rectangles-tools";
 import {isInvestigationModel} from "@/lib/public-s7-investigation-tools";
 import {isTakingSamplesModel} from "@/lib/public-s7-taking-samples-tools";
+import {isOrderingFractionsModel} from "@/lib/public-s7-ordering-fractions-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -277,6 +278,7 @@ const DrawingQuadrilateralsLab=dynamic(()=>import("./s7-drawing-quadrilaterals-l
 const ClockRectanglesLab=dynamic(()=>import("./s7-clock-rectangles-lab"));
 const InvestigationLab=dynamic(()=>import("./s7-investigation-lab"));
 const TakingSamplesLab=dynamic(()=>import("./s7-taking-samples-lab"));
+const OrderingFractionsLab=dynamic(()=>import("./s7-ordering-fractions-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -418,6 +420,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isClockRectanglesModel(model))return <ClockRectanglesLab model={model} values={values} change={change}/>;
   if(isInvestigationModel(model))return <InvestigationLab model={model} values={values} change={change}/>;
   if(isTakingSamplesModel(model))return <TakingSamplesLab model={model} values={values} change={change}/>;
+  if(isOrderingFractionsModel(model))return <OrderingFractionsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

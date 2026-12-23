@@ -2156,3 +2156,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/collecting-data-review` with 17 original questions, worked explanations and a 60-minute route. Reviewed 7Ss.01–05 and TWM.05–08 (SoW 57/2–5, 59/2–4, 61/2) through a sports trial, a rating table and a gym survey. Verified all three chapter links at both widths.
 - Checked independent answers and self-checks, 489 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 208 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 7.1 · 0862 Stage 7 Ordering fractions
+
+- Added `/lessons/0862/stage-7/ordering-fractions` with 58 original questions, worked explanations and a 60-minute route. Aligned 7Nf.01 and .06 with 29/3, and warm-up links to .02 and .04 with TWM.04 and .07 at 33/2–3. Added route markers, fraction sorting and long division with recurring digits as enrichment. Verified 61 SVG renders and independently compared exact rounding and truncation.
+- Checked independent answers and self-checks, 492 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 222 task-version mappings and 22 read-only checksums.
