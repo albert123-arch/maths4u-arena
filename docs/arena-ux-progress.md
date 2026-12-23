@@ -1886,3 +1886,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/histograms-and-frequency-distribution-review` with 33 original checks, 26 on the 60-minute route, seven examples and five models. Linked graphs, time windows and trial sectors cover E9.7, E9.6 and E9.3 alongside Core and Extended C/E9.1 and C/E9.4. All review tasks use newly authored data.
 - Verified counts, areas, interpolated thresholds, percentages, angles and all option combinations. Passed 59 SVG states, 352 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, pointer, keyboard, touch, A4 and no JS. Ten Practice views, 238 mappings and 22 read-only checksums matched.
+
+### 2026-12-23 · Public lesson 21.1 · 0580 Working with ratio
+
+- Added `/lessons/0580/working-with-ratio` with 119 original questions, a 29-question hour, nineteen examples and seven models. SoW C/E1.11, C/E1.12, C/E4.3 and C/E5.1 support ratios in context, rates and unit conversions. Students can regroup strips, balance products, divide a total, test alloy purity and turn the dome and sphere for the C/E5.4 and E4.4 links.
+- Recalculated keys independently and verified order, conversion factors, share sums, all choice subsets and 172 SVG states. Passed 355 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, keyboard controls, 3D drag, touch, A4 and no JS. Unchanged Practice across 14 views, 369 mappings and 22 read-only checksums.

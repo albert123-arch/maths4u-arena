@@ -115,10 +115,11 @@ export const course=[
   {name:"Chapter review",section:"19.R",path:lessonPath+"/symmetry-review",anchor:"show",id:"symmetryReview",topic:"geometry-plane-symmetry"},
   {name:"Histograms",section:"20.1",path:lessonPath+"/histograms",anchor:"show",id:"histograms",topic:"statistics-histograms"},
   {name:"Cumulative frequency",section:"20.2",path:lessonPath+"/cumulative-frequency",anchor:"show",id:"cumulative",topic:"statistics-cumulative-frequency"},
-  {name:"Chapter review",section:"20.R",path:lessonPath+"/histograms-and-frequency-distribution-review",anchor:"show",id:"distributionsReview",topic:"statistics-histograms"}
+  {name:"Chapter review",section:"20.R",path:lessonPath+"/histograms-and-frequency-distribution-review",anchor:"show",id:"distributionsReview",topic:"statistics-histograms"},
+  {name:"Working with ratio",section:"21.1",path:lessonPath+"/working-with-ratio",anchor:"show",id:"workingRatio",topic:"ratio-simplifying"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams","21":"Ratio, rate and proportion"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -175,6 +176,7 @@ export const pathLessons={
   "coordinate-coordinates":"lines","coordinate-drawing-lines":"lines","coordinate-grid-gradients":"lines","coordinate-coordinate-gradients":"lines","coordinate-midpoint-length":"lines","coordinate-equations":"lines","coordinate-parallel":"lines","coordinate-perpendicular":"lines","coordinate-general-form-lines":"lines","coordinate-perpendicular-bisectors":"lines",
   "equations-quadratic":"quadratics","manipulation-complete-square":"completing",
   "geometry-scale-and-bearings":"scaleDrawings","ratio-scale":"scaleDrawings",
+  "ratio-simplifying":"workingRatio","ratio-sharing":"workingRatio","rates-flow-fuel":"workingRatio",
   "trigonometry-pythagoras":"pythagoras",
   "trigonometry-sine-rule":"triangleRules","trigonometry-cosine-rule-and-area":"triangleRules","trigonometry-bearings-and-two-dimensions":"triangleRules",
   "trigonometry-trig-graphs":"trigGraphs","trigonometry-trig-equations":"trigGraphs",
@@ -224,7 +226,8 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "percentages-amounts":["earning"],"money-totals-and-change":["earning","borrowing","buying"],"money-exchange-rates":["earning"],"money-simple-interest":["earning","borrowing"],
   "money-compound-interest":["borrowing"],
   "percentages-change-and-points":["buying"],"percentages-increase-decrease":["buying"],"percentages-reverse":["buying"],"percentages-successive":["buying"],
-  "mensuration-metric":["units"],"mensuration-units":["units"],"mensuration-prisms":["units"],
+  "ratio-scale":["workingRatio"],"mensuration-flat":["workingRatio"],"mensuration-spheres":["workingRatio"],
+  "mensuration-metric":["units","workingRatio"],"mensuration-units":["units"],"mensuration-prisms":["units"],
   "standard-form-small-numbers":["units"],"standard-form-large-numbers":["units"],
   "statistics-quartiles-and-spread":["boxplots","cumulative"],
   "statistics-histograms":["histograms"],
