@@ -145,6 +145,7 @@ import {shapeSymmetryLabs} from "./public-s7-shape-symmetry-tools";
 import {circlesPolygonsLabs} from "./public-s7-circles-polygons-tools";
 import {recognisingCongruentLabs} from "./public-s7-recognising-congruent-shapes-tools";
 import {threeDimensionalLabs} from "./public-s7-three-dimensional-shapes-tools";
+import {generatingSequencesOneLabs} from "./public-s7-generating-sequences-one-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -246,6 +247,7 @@ export const activities={
   ...circlesPolygonsLabs,
   ...recognisingCongruentLabs,
   ...threeDimensionalLabs,
+  ...generatingSequencesOneLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

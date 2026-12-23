@@ -44,6 +44,7 @@ import {circlesPolygonsDeck} from "../../src/lib/public-s7-circles-polygons-deck
 import {recognisingCongruentDeck} from "../../src/lib/public-s7-recognising-congruent-shapes-deck";
 import {threeDimensionalDeck} from "../../src/lib/public-s7-three-dimensional-shapes-deck";
 import {shapesSymmetryReviewDeck} from "../../src/lib/public-s7-shapes-symmetry-review-deck";
+import {generatingSequencesOneDeck} from "../../src/lib/public-s7-generating-sequences-one-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -483,4 +484,13 @@ checkLower(shapesSymmetryReviewDeck,[
   [3,[1,3,117,1,2,1],/Angle B matches M · side BC matches MP/],
   [5,[2,2,4,1,3,0,317,3],/12 cubes · front 2, 3, 4 · right 4, 3 · top squares 5/],
   [8,[2,5,9,4,65,2],/Right outline · rectangle · 9 by 4/]
+]);
+
+checkLower(generatingSequencesOneDeck,[
+  [1,[-17,6,4,1],/Position 4 · term 1 · step 6/],
+  [9,[-5,3,2,1,1],/Middle -3 · output -9/],
+  [30,[5,4,241,10],/Tenth term 241 · on target/],
+  [31,[3,1,1],/First 8 · second 13 · next count 21/],
+  [54,[8,6,4],/Kept 4 · last 26 · trial 32/],
+  [62,[2,3,5],/Third terms 10 and 18 · fifth terms 18 and 162/]
 ]);
