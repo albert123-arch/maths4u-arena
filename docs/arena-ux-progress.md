@@ -1856,3 +1856,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/symmetry-in-three-dimensions` for E4.5. All 27 questions fit the 60-minute route with seven worked examples. Ten 3D solids have draggable views, actual plane sections, independent camera and rotation controls, and original outlines for comparison.
 - Checked 810 sections, 14,400 axis and angle settings and 51 renders. Corrected the order of the horizontal face-centre axis of the cube. Passed 337 native tests, ESLint, isolated Webpack and five Edge tests with A4 and touch, plus keyboard, drag and no JS. Matched six Practice views at 375/1280, 126 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 19.3 · 0580 Symmetry properties of circles
+
+- Added `/lessons/0580/symmetry-properties-of-circles` for E4.8 with C/E4.1, C/E4.7 and C/E6.1. All 23 original questions, five worked examples and four SVG investigations fit the hour. Move parallel chords, recover a diameter from the rise and compare reflected tangent triangles.
+- Recalculated 21 numerical keys, checked all choice subsets, 1,633 geometric settings and 61 SVG renders. Passed 339 native tests, ESLint, isolated Webpack and five Edge tests with A4 and touch. Verified keyboard and no JS. Matched six Practice views at 375/1280, 134 mappings and 22 read-only checksums.
