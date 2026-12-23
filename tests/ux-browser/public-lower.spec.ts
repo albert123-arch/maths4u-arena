@@ -24,6 +24,7 @@ import {decimalProductsDeck} from "../../src/lib/public-s7-decimal-products-deck
 import {decimalDivisionDeck} from "../../src/lib/public-s7-decimal-division-deck";
 import {decimalStrategiesDeck} from "../../src/lib/public-s7-decimal-strategies-deck";
 import {decimalsReviewDeck} from "../../src/lib/public-s7-decimals-review-deck";
+import {oneFullTurnDeck} from "../../src/lib/public-s7-one-full-turn-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -328,4 +329,13 @@ checkLower(decimalsReviewDeck,[
   [12,[615,2,24,4],/Sum of cells · 147.60/],
   [14,[13,85,6],/Digit 6 · remainder 7/],
   [19,[630,9,3,1],/Both equal 7\/10/]
+]);
+
+checkLower(oneFullTurnDeck,[
+  [1,[225,1,0],/225° · reflex/],
+  [6,[1,25,68,0,3,1],/Remaining 87° · each gap 29°/],
+  [13,[80,78,70,1],/y = 132°/],
+  [14,[14,1,1],/A 220° · B 45°/],
+  [44,[1,2,4],/150° · all below/],
+  [48,[40,80,1,0],/A 120° · B 60°/]
 ]);

@@ -2116,3 +2116,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/decimals-review` with 22 original questions, worked explanations and a 60-minute route. Reviewed 7Nf.01, .04, .06–08 and TWM.07 (SoW 27/5, 29/3, 31/2–5). Learners use eleven models to justify decimal ordering, arithmetic and simplifications, including the distinction between product and division rules. Traversed all six chapter links at both widths.
 - Checked independent answers and self-checks, 470 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 324 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 5.1 · 0862 Stage 7 A sum of 360°
+
+- Added `/lessons/0862/stage-7/a-sum-of-360-degrees` with 56 original questions, worked explanations and a 60-minute route. Covered 7Gg.11–12 and drawing links to .14 with TWM.03–04 (SoW 26/3–4). Learners slide a ray, gather four corners, explain a diagonal proof including a dart, and compare all six joins of matching triangles. Checked 111 SVG renders including boundary settings.
+- Checked independent answers and self-checks, 473 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 192 task-version mappings and 22 read-only checksums.
