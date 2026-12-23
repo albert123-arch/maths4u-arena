@@ -2186,3 +2186,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/fractions-review` with 16 original questions, worked explanations and a 60-minute route. The review brings together 7Nf.06, 7Nf.02–04, TWM.04 and .07 (SoW 29/3, 31/2 and 33/2–3). Learners defend close comparisons, question an estimate and interpret a fractional scoop using 11 familiar activities.
 - Checked independent answers and self-checks, 502 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 222 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 7.P · 0862 Stage 7 Project 3 · Fraction averages
+
+- Added `/lessons/0862/stage-7/fraction-averages` with 9 original questions, worked explanations and a 60-minute route. Aligned to 7Nf.06, 7Nf.02, TWM.04 and linked 7Ss.04 (SoW 29/3, 33/2, 59/2). Explored fixed averages and varying range using fractional robot times. Checked 4,000 frequency distributions, 33 SVG renders and all seven Chapter 7 routes at both widths.
+- Checked independent answers and self-checks, 505 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 318 task-version mappings and 22 read-only checksums.

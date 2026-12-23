@@ -38,6 +38,7 @@ import {fractionProductsDeck} from "../../src/lib/public-s7-fraction-products-de
 import {fractionDivisionDeck} from "../../src/lib/public-s7-fraction-division-deck";
 import {fractionStrategiesDeck} from "../../src/lib/public-s7-fraction-strategies-deck";
 import {fractionsReviewDeck} from "../../src/lib/public-s7-fractions-review-deck";
+import {fractionAveragesDeck} from "../../src/lib/public-s7-fraction-averages-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -442,4 +443,9 @@ checkLower(fractionsReviewDeck,[
   [7,[1,5,6,2,1,2,1],/Carry 1 · simplified sum 4 1\/3/],
   [9,[3,2,4,1,2,1],/Start 50 · first 30 · next 24 · final share 12\/25/],
   [10,[88,32,1],/2 whole groups · 3\/4 of another · quotient 11\/4/]
+]);
+
+checkLower(fractionAveragesDeck,[
+  [1,[8,10,10,12,20,1],/Mean 1 · median 5\/6 · mode 5\/6 · range 1/],
+  [6,[18,6,34,1],/Mean and median 3\/2 · mode 1 and 2 · range 1/]
 ]);
