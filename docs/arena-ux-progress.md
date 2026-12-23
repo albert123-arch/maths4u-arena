@@ -2081,3 +2081,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/rounding` with 47 original questions, worked explanations and a 60-minute route. SoW table 5 row 3 covers 7Np.02. Pupils compare midpoint readings, test the two ends of a rounding range, round exact quotients and split a bill in cents. Checks cover carried nines, written zeros and the difference between equal rounded payments and an exact total.
 - Checked independent answers and self-checks, 451 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 88 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 3.R · 0862 Stage 7 Place value and rounding · Check your progress
+
+- Added `/lessons/0862/stage-7/place-value-review` with 20 original questions, worked explanations and a 60-minute route. Reviewed both 7Np objectives from SoW table 5 rows 2–3. Pupils combine exact scaling, conversion, precision and a time report using nine models. Checked all three Chapter 3 links at both widths.
+- Checked independent answers and self-checks, 453 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 88 task-version mappings and 22 read-only checksums.
