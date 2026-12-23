@@ -134,7 +134,8 @@ export const course=[
   {name:"Chapter review",section:"23.R",path:lessonPath+"/vectors-and-transformations-review",anchor:"show",id:"vectorsReview",topic:"tv-reflections"},
   {name:"Using tree diagrams to show outcomes",section:"24.1",path:lessonPath+"/using-tree-diagrams-to-show-outcomes",anchor:"show",id:"treeOutcomes",topic:"prob-trees-with-replacement"},
   {name:"Calculating probability from tree diagrams",section:"24.2",path:lessonPath+"/calculating-probability-from-tree-diagrams",anchor:"show",id:"treeProbability",topic:"prob-trees-with-replacement"},
-  {name:"Calculating probability from Venn diagrams",section:"24.3",path:lessonPath+"/calculating-probability-from-venn-diagrams",anchor:"show",id:"vennProbability",topic:"prob-two-set-venn"}
+  {name:"Calculating probability from Venn diagrams",section:"24.3",path:lessonPath+"/calculating-probability-from-venn-diagrams",anchor:"show",id:"vennProbability",topic:"prob-two-set-venn"},
+  {name:"Conditional probability",section:"24.4",path:lessonPath+"/conditional-probability",anchor:"show",id:"conditionalProbability",topic:"prob-conditional-groups"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams","21":"Ratio, rate and proportion","22":"More equations, formulae and functions","23":"Vectors and transformations","24":"Probability using tree diagrams and Venn diagrams"};
@@ -188,6 +189,7 @@ export const pathLessons={
   "prob-single-events":"chance","prob-relative-frequency":"chance",
   "prob-sample-spaces":"spaces",
   "prob-two-set-venn":"events","prob-trees-with-replacement":"events","prob-conditional-groups":"unitsExam","prob-extended-venn":"vennProbability",
+  "prob-trees-without-replacement":"conditionalProbability","prob-conditional-trees":"conditionalProbability",
   "sequences-patterns":"sequences","sequences-linear-nth":"sequences","sequences-simple-powers":"sequences","sequences-higher-differences":"sequences","sequences-exponential":"sequences","sequences-combined-sequences":"sequences",
   "surds-exact-roots":"rationality",
   "sets-notation":"sets","sets-two-regions":"sets","sets-two-counts":"sets","sets-three-regions":"sets",
@@ -284,7 +286,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "fdp-recurring":["rationality"],"fdp-terminating-decimals":["rationality"],
   "prob-single-events":["theory","complement","treeOutcomes","treeProbability"],"prob-relative-frequency":["theory","complement","spaces","treeOutcomes"],
   "prob-sample-spaces":["treeOutcomes"],"prob-trees-with-replacement":["treeOutcomes","treeProbability"],"prob-two-set-venn":["treeOutcomes","vennProbability"],
-  "sets-two-counts":["vennProbability"],"prob-conditional-groups":["vennProbability"],
+  "sets-two-counts":["vennProbability"],"prob-conditional-groups":["vennProbability","conditionalProbability"],
   "sets-three-regions":["treeOutcomes"]
 };
 export function publicLessonsFor(topicId:string){

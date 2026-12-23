@@ -106,6 +106,7 @@ import {furtherMovesLabs} from "./public-further-transformations-tools";
 import {treeOutcomesLabs} from "./public-using-tree-diagrams-to-show-outcomes-tools";
 import {treeProbabilityLabs} from "./public-calculating-probability-from-tree-diagrams-tools";
 import {vennProbabilityLabs} from "./public-calculating-probability-from-venn-diagrams-tools";
+import {conditionalProbabilityLabs} from "./public-conditional-probability-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -168,6 +169,7 @@ export const activities={
   ...treeOutcomesLabs,
   ...treeProbabilityLabs,
   ...vennProbabilityLabs,
+  ...conditionalProbabilityLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

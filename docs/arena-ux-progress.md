@@ -1981,3 +1981,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/calculating-probability-from-venn-diagrams` with 37 original questions, worked solutions and a 60-minute route. C/E8.3, C/E8.1 and C/E1.2 cover survey reconstruction, missing counts, complements and formal events. Extended E8.4 draws on the conditional probability activity in SoW table 9 row 7. Tested each SVG region against points inside and outside both circles.
 - Verified mathematical keys, self-checks, 399 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 8 Practice views, 207 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 24.4 · 0580 Conditional probability
+
+- Added `/lessons/0580/conditional-probability` with 56 original questions, worked solutions and a 60-minute route. E8.4 and E8.3 follow the conditional probability work in the SoW combined events teaching pack. Learners compare the two directions of a condition, draw without replacement and trace unequal second forks. Independently enumerated ordered pairs and weighted paths.
+- Verified mathematical keys, self-checks, 402 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 6 Practice views, 154 mappings and 22 read-only checksums.
