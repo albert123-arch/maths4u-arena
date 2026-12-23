@@ -2071,3 +2071,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/expressions-review` with 29 original questions, worked explanations and a 60-minute route. Chapter 2 review covers 7Ae.01–07 with TWM.02 and TWM.07 (SoW 12/2–3, 14/2–3 and 16/2–4). Fourteen models support comparisons of operations, explanations of missing products and a fixed-perimeter generalisation. Traversed all seven Chapter 2 links at both widths.
 - Checked independent answers and self-checks, 445 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 169 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 3.1 · 0862 Stage 7 Multiplying and dividing by powers of 10
+
+- Added `/lessons/0862/stage-7/powers-of-ten` with 122 original questions, worked explanations and a 60-minute route. SoW table 5 rows 2–3 cover 7Np.01 and a 7Np.02 warm-up. A fixed decimal separator, three-level scaling wall, power builder, division sequence and four metric units let learners test place shifts and reverse them. Exact integer checks cover all metric routes.
+- Checked independent answers and self-checks, 448 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 88 task-version mappings and 22 read-only checksums.

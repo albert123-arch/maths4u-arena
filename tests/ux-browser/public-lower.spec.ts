@@ -15,6 +15,7 @@ import {expandingBracketsDeck} from "../../src/lib/public-s7-expanding-brackets-
 import {equationStoriesDeck} from "../../src/lib/public-s7-equation-stories-deck";
 import {openIntervalsDeck} from "../../src/lib/public-s7-open-intervals-deck";
 import {expressionsReviewDeck} from "../../src/lib/public-s7-expressions-review-deck";
+import {digitShiftsDeck} from "../../src/lib/public-s7-digit-shifts-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -254,4 +255,12 @@ checkLower(expressionsReviewDeck,[
   [16,[3,4,-7,12,-21,2],/Both products match/],
   [23,[5,7,52,9],/52 cm · exact fit/],
   [29,[3,0,1],/From the open end · 2, 1, 0/]
+]);
+
+checkLower(digitShiftsDeck,[
+  [1,[402,2,3,0],/4.02 × 1000 = 4020/],
+  [19,[37,2,1,2],/0.37 → 3.7 → 37/],
+  [30,[5,1],/5 factors · 100000/],
+  [86,[7,3,6],/Divide by 1000000 · 0.000000007/],
+  [101,[7,3,3,0],/0.007 km = 7000 mm/]
 ]);
