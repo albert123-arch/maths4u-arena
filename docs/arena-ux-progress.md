@@ -1841,3 +1841,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/derived-functions` for E2.12, E3.5 and E3.6 with a separate optional normal using E3.7. The 60-minute route selects 29 of 126 original questions, with 12 worked examples and seven models. Switch between function and derivative, compare tangents and explore an open 3D tray with its net.
 - Checked numerical keys and 26 symbolic derivatives at nine inputs, all choice subsets, 299 tray settings, centred differences and 196 renders. Passed 329 native tests, ESLint, isolated Webpack and five Edge tests, including touch and A4. Checked keyboard, 3D drag and no JS. Matched 12 Practice views at 375/1280, 312 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 18.R · 0580 Chapter review
+
+- Added `/lessons/0580/curved-graphs-review` for C/E2.9–2.11 and E2.12. The review has 73 original prompts, 33 selected for 60 minutes, 12 worked examples and 19 models. The new labs compare four sketches and let learners read a tangent on different scales. Core sections are identified explicitly.
+- Recalculated 64 quantitative answers, checked 144 choice combinations, 420 tangent configurations and 32 new lab renders. Passed 331 native tests, ESLint, isolated Webpack and five Edge tests with A4 and touch. Checked keyboard and no JS. Matched 18 Practice views at 375/1280, 462 mappings and 22 read-only checksums.

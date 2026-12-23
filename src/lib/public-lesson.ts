@@ -106,7 +106,8 @@ export const course=[
   {name:"Using graphs to solve simultaneous linear and non-linear equations",section:"18.4",path:lessonPath+"/using-graphs-to-solve-simultaneous-equations",anchor:"show",id:"intersections",topic:"graphs-functions-graphical-equations"},
   {name:"Other non-linear graphs",section:"18.5",path:lessonPath+"/other-non-linear-graphs",anchor:"show",id:"nonlinear",topic:"graphs-functions-cubic-plots"},
   {name:"Finding the gradient of a curve",section:"18.6",path:lessonPath+"/finding-the-gradient-of-a-curve",anchor:"show",id:"gradient",topic:"diff-tangent-estimates"},
-  {name:"Derived functions",section:"18.7",path:lessonPath+"/derived-functions",anchor:"show",id:"derived",topic:"diff-power-rule"}
+  {name:"Derived functions",section:"18.7",path:lessonPath+"/derived-functions",anchor:"show",id:"derived",topic:"diff-power-rule"},
+  {name:"Chapter review",section:"18.R",path:lessonPath+"/curved-graphs-review",anchor:"show",id:"curvedReview",topic:"graphs-functions-quadratic-plots"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs"};
