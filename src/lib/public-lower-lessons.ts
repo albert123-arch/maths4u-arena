@@ -27,6 +27,7 @@ export const lowerLessons=[
   lower(7,"2.4","Expanding brackets","expandingBrackets","expanding-brackets","algebra-basics","formulas"),
   lower(7,"2.5","Constructing and solving equations","equationStories","constructing-and-solving-equations","equations-inequalities","algebra-basics","formulas"),
   lower(7,"2.6","Inequalities","openIntervals","inequalities","equations-inequalities"),
+  lower(7,"2.R","Expressions, formulae and equations · Check your progress","expressionsReview","expressions-review","algebra-basics","formulas","equations-inequalities"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations"},

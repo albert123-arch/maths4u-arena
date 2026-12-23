@@ -14,6 +14,7 @@ import {likeTermsDeck} from "../../src/lib/public-s7-like-terms-deck";
 import {expandingBracketsDeck} from "../../src/lib/public-s7-expanding-brackets-deck";
 import {equationStoriesDeck} from "../../src/lib/public-s7-equation-stories-deck";
 import {openIntervalsDeck} from "../../src/lib/public-s7-open-intervals-deck";
+import {expressionsReviewDeck} from "../../src/lib/public-s7-expressions-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -244,4 +245,13 @@ checkLower(openIntervalsDeck,[
   [1,[-3,1,-2.5,2],/x > -3 · -2.5 is inside/],
   [4,[2,1,2],/At 2 · equation only/],
   [26,[-3.5,0,1],/From the open end · -4, -5, -6/]
+]);
+
+checkLower(expressionsReviewDeck,[
+  [1,[2,3,6,4,1],/After step 1 · 6 · output 0/],
+  [8,[17,4,1,0],/T = 17 − 4 = 13/],
+  [14,[2,3,2,1,0],/top 4x\+6y/],
+  [16,[3,4,-7,12,-21,2],/Both products match/],
+  [23,[5,7,52,9],/52 cm · exact fit/],
+  [29,[3,0,1],/From the open end · 2, 1, 0/]
 ]);
