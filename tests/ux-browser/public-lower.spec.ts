@@ -34,6 +34,7 @@ import {takingSamplesDeck} from "../../src/lib/public-s7-taking-samples-deck";
 import {collectingReviewDeck} from "../../src/lib/public-s7-collecting-review-deck";
 import {orderingFractionsDeck} from "../../src/lib/public-s7-ordering-fractions-deck";
 import {mixedSumsDeck} from "../../src/lib/public-s7-mixed-sums-deck";
+import {fractionProductsDeck} from "../../src/lib/public-s7-fraction-products-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -412,4 +413,10 @@ checkLower(mixedSumsDeck,[
   [6,[19,26,1,4],/Full perimeter 11 1\/4/],
   [10,[21,23,42,1],/1\/4 m too long/],
   [21,[8,1],/1 1\/8 \+ 1 1\/8 \+ 2 3\/4 = 5/]
+]);
+
+checkLower(fractionProductsDeck,[
+  [16,[3,1,2,1,6,1],/Start 72 · first 54 · next 36 · final share 1\/2/],
+  [28,[7,8,3,5,1],/21\/40 · above one half/],
+  [34,[1,1,6,2,5,1],/2 \+ 5 of 12 cells · 7\/12/]
 ]);
