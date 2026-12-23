@@ -1911,3 +1911,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/proportion` with 52 original checks, 30 timed questions, eleven examples and eight models. SoW C/E1.11, C/E1.12 and C/E2.9 link unit prices, fixed charges, conversion graphs, recipes and work shared by changing teams. Algebraic proportion is reserved for E2.8.
 - Recomputed all answers and checked pack counts, recipe limits, conversion direction and fixed work. Passed 88 SVG states, 368 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, keyboard, pointer, touch, A4 and no JS. Fourteen Practice views, 338 mappings and 22 read-only checksums matched.
+
+### 2026-12-23 · Public lesson 21.6 · 0580 Direct and inverse proportion in algebraic terms
+
+- Added `/lessons/0580/direct-and-inverse-proportion` with 42 original tasks, 33 timed checks, ten examples and seven models. SoW E2.8 uses only the Extended label, with a separate C/E1.11 fixed-work connection. Activities fit ten variation laws, reverse inputs and test candidate predictions, domain limits and two-input changes.
+- Recalculated constants and predictions independently. Verified zero exclusions, inverse operations and 92 SVG states. Passed 371 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, keyboard, touch, A4 and no JS. Matched twelve Practice views, 300 mappings and 22 read-only table checksums.
