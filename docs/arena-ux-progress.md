@@ -1946,3 +1946,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/more-equations-formulae-and-functions-review` with 53 original questions, worked solutions and a 60-minute route. C/E2.1, C/E2.5, E2.5, E2.13 and C/E2.6 link 20 summary checks, 17 exam-style prompts, 13 timed challenges and three exits. Fifteen interactive models support equations, signed roots, inverse branches and boundary tests.
 - Verified mathematical keys, self-checks, 383 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 20 Practice views, 461 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 23.1 · 0580 Simple plane transformations
+
+- Added `/lessons/0580/simple-plane-transformations` with 113 original questions, worked solutions and a 60-minute route. C/E7.1, E7.1, C/E4.4 and E4.4 cover mirror lines, rotations, translations, positive enlargement and similarity. Six interactive tools include signed grid coordinates, ordered vertex tables, a room clearance test and a proportional photo resizer.
+- Verified mathematical keys, self-checks, 385 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 12 Practice views, 313 mappings and 22 read-only checksums.
