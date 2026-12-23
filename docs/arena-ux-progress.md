@@ -1896,3 +1896,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/ratio-and-scale` with 49 original checks, a 32-question 60-minute route, ten examples and seven models. Matched SoW C/E4.3 scale drawings with C/E5.1, C/E1.11 and C/E5.2. Includes a turning dome, reversible scale comparison, direct versus tracked routes and adjustable wall thickness.
 - Checked each key independently, both unit forms, map geometry and wall deductions. Passed 61 SVG states, 358 native tests, ESLint, isolated Webpack and five Edge tests at 375/1280 including A4 and touch, with separate keyboard and no-JS checks. Ten Practice views, 264 mappings and 22 read-only checksums matched.
+
+### 2026-12-23 · Public lesson 21.3 · 0580 Rates
+
+- Added `/lessons/0580/rates` with 33 original tasks, 30 on the 60-minute route, nine examples and six models for C/E1.12 and C/E1.15. Includes a distance triangle, flow balance, speed units and comparisons of moving versus elapsed averages.
+- Recomputed every key and checked 60 SVG states. Resolved a model identifier collision with 15.3 before commit. All 362 native tests, ESLint, isolated Webpack and five Edge tests at 375/1280 passed, including touch, A4, keyboard and no-JS checks. Twelve Practice views, 283 mappings and 22 read-only checksums matched.
