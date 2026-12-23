@@ -18,6 +18,7 @@ import {expressionsReviewDeck} from "../../src/lib/public-s7-expressions-review-
 import {digitShiftsDeck} from "../../src/lib/public-s7-digit-shifts-deck";
 import {roundingReadingsDeck} from "../../src/lib/public-s7-rounding-readings-deck";
 import {placeRoundingReviewDeck} from "../../src/lib/public-s7-place-rounding-review-deck";
+import {decimalOrderDeck} from "../../src/lib/public-s7-decimal-order-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -281,4 +282,12 @@ checkLower(placeRoundingReviewDeck,[
   [11,[615,3,3,2],/0.615 km = 615 m/],
   [14,[899,2,50],/8.9950 rounds to 9.00/],
   [15,[47,1,5],/4.75 becomes 4.8 · outside/]
+]);
+
+checkLower(decimalOrderDeck,[
+  [1,[72,2,702,3,1],/0.720 > 0.702/],
+  [14,[12,1,345,2,1,1],/Result · -2.25/],
+  [18,[35,2,8,1],/0.35 × 8 = 2.80/],
+  [49,[30,37,2,0,7],/0.37 = 0.37/],
+  [69,[436,438,437],/Inside · 1 thousandth mark/]
 ]);

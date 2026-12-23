@@ -31,9 +31,10 @@ export const lowerLessons=[
   lower(7,"3.1","Multiplying and dividing by powers of 10","digitShifts","powers-of-ten","place-value"),
   lower(7,"3.2","Rounding","roundingReadings","rounding","place-value"),
   lower(7,"3.R","Place value and rounding · Check your progress","placeRoundingReview","place-value-review","place-value"),
+  lower(7,"4.1","Ordering decimals","decimalOrder","ordering-decimals","fraction-links","calculating-decimals"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
-  7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding"},
+  7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals"},
   8:{},
   9:{}
 };
