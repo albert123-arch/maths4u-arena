@@ -116,7 +116,8 @@ export const course=[
   {name:"Histograms",section:"20.1",path:lessonPath+"/histograms",anchor:"show",id:"histograms",topic:"statistics-histograms"},
   {name:"Cumulative frequency",section:"20.2",path:lessonPath+"/cumulative-frequency",anchor:"show",id:"cumulative",topic:"statistics-cumulative-frequency"},
   {name:"Chapter review",section:"20.R",path:lessonPath+"/histograms-and-frequency-distribution-review",anchor:"show",id:"distributionsReview",topic:"statistics-histograms"},
-  {name:"Working with ratio",section:"21.1",path:lessonPath+"/working-with-ratio",anchor:"show",id:"workingRatio",topic:"ratio-simplifying"}
+  {name:"Working with ratio",section:"21.1",path:lessonPath+"/working-with-ratio",anchor:"show",id:"workingRatio",topic:"ratio-simplifying"},
+  {name:"Ratio and scale",section:"21.2",path:lessonPath+"/ratio-and-scale",anchor:"show",id:"ratioScale",topic:"ratio-scale"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams","21":"Ratio, rate and proportion"};
@@ -226,8 +227,8 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "percentages-amounts":["earning"],"money-totals-and-change":["earning","borrowing","buying"],"money-exchange-rates":["earning"],"money-simple-interest":["earning","borrowing"],
   "money-compound-interest":["borrowing"],
   "percentages-change-and-points":["buying"],"percentages-increase-decrease":["buying"],"percentages-reverse":["buying"],"percentages-successive":["buying"],
-  "ratio-scale":["workingRatio"],"mensuration-flat":["workingRatio"],"mensuration-spheres":["workingRatio"],
-  "mensuration-metric":["units","workingRatio"],"mensuration-units":["units"],"mensuration-prisms":["units"],
+  "ratio-simplifying":["ratioScale"],"ratio-scale":["workingRatio","ratioScale"],"mensuration-flat":["workingRatio","ratioScale"],"mensuration-spheres":["workingRatio"],
+  "mensuration-metric":["units","workingRatio","ratioScale"],"mensuration-units":["units"],"mensuration-prisms":["units"],
   "standard-form-small-numbers":["units"],"standard-form-large-numbers":["units"],
   "statistics-quartiles-and-spread":["boxplots","cumulative"],
   "statistics-histograms":["histograms"],
@@ -241,7 +242,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "geometry-solids-circle-terms":["nets","planeSymmetry","solidSymmetry"],
   "coordinate-midpoint-length":["pythagoras"],
   "geometry-similar-lengths":["similarity","circleAngles"],
-  "geometry-scale-and-bearings":["bearings"],
+  "geometry-scale-and-bearings":["bearings","ratioScale"],
   "trigonometry-pythagoras":["spatialTrig","circleSymmetry"],"trigonometry-three-dimensional-trigonometry":["spatialTrig"],"trigonometry-elevation-and-distance":["spatialTrig"],
   "trigonometry-right-triangle-ratios":["trigProblems"],"geometry-polygon-angles":["trigProblems","triangleArea","planeSymmetry"],
   "trigonometry-cosine-rule-and-area":["triangleArea"],"trigonometry-trig-graphs":["triangleArea"],

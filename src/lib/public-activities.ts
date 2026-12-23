@@ -91,6 +91,7 @@ import {histogramsLabs} from "./public-histograms-tools";
 import {cumulativeLabs} from "./public-cumulative-frequency-tools";
 import {distributionsReviewLabs} from "./public-frequency-distribution-review-tools";
 import {workingRatioLabs} from "./public-working-with-ratio-tools";
+import {ratioScaleLabs} from "./public-ratio-and-scale-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -138,6 +139,7 @@ export const activities={
   ...cumulativeLabs,
   ...distributionsReviewLabs,
   ...workingRatioLabs,
+  ...ratioScaleLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
