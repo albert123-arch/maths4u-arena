@@ -2201,3 +2201,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/circles-and-polygons` with 22 original questions, worked explanations and a 60-minute route. SoW 20/2 covers 7Gg.03, 7Gg.01 and TWM.05. Learners label all six circle parts and sketch three regular polygons. Checked 30 SVG renders, closed chord routes and all parallel side counts from 3 to 12 sides.
 - Checked independent answers and self-checks, 510 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 200 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 8.3 · 0862 Stage 7 Recognising congruent shapes
+
+- Added `/lessons/0862/stage-7/recognising-congruent-shapes` with 19 original questions, worked explanations and a 60-minute route. SoW 19/2–3 (7Gg.02, TWM.05) uses tracing, three comparisons with a square and matching vertices under reflections. Checked turns, flips, angle and length invariants, plus 37 SVG renders.
+- Checked independent answers and self-checks, 512 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 100 task-version mappings and 22 read-only checksums.

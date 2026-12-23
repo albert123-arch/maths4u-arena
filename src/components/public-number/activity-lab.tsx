@@ -84,6 +84,7 @@ import {isFractionStrategiesModel} from "@/lib/public-s7-fraction-strategies-too
 import {isFractionAveragesModel} from "@/lib/public-s7-fraction-averages-tools";
 import {isShapeSymmetryModel} from "@/lib/public-s7-shape-symmetry-tools";
 import {isCirclesPolygonsModel} from "@/lib/public-s7-circles-polygons-tools";
+import {isRecognisingCongruentModel} from "@/lib/public-s7-recognising-congruent-shapes-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -293,6 +294,7 @@ const FractionStrategiesLab=dynamic(()=>import("./s7-fraction-strategies-lab"));
 const FractionAveragesLab=dynamic(()=>import("./s7-fraction-averages-lab"));
 const ShapeSymmetryLab=dynamic(()=>import("./s7-shape-symmetry-lab"));
 const CirclesPolygonsLab=dynamic(()=>import("./s7-circles-polygons-lab"));
+const RecognisingCongruentLab=dynamic(()=>import("./s7-recognising-congruent-shapes-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -442,6 +444,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFractionAveragesModel(model))return <FractionAveragesLab model={model} values={values} change={change}/>;
   if(isShapeSymmetryModel(model))return <ShapeSymmetryLab model={model} values={values} change={change}/>;
   if(isCirclesPolygonsModel(model))return <CirclesPolygonsLab model={model} values={values} change={change}/>;
+  if(isRecognisingCongruentModel(model))return <RecognisingCongruentLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

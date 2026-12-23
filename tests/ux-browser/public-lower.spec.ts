@@ -41,6 +41,7 @@ import {fractionsReviewDeck} from "../../src/lib/public-s7-fractions-review-deck
 import {fractionAveragesDeck} from "../../src/lib/public-s7-fraction-averages-deck";
 import {shapeSymmetryDeck} from "../../src/lib/public-s7-shape-symmetry-deck";
 import {circlesPolygonsDeck} from "../../src/lib/public-s7-circles-polygons-deck";
+import {recognisingCongruentDeck} from "../../src/lib/public-s7-recognising-congruent-shapes-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -461,4 +462,9 @@ checkLower(shapeSymmetryDeck,[
 checkLower(circlesPolygonsDeck,[
   [8,[10,2,4,1],/At mark 8 · first return after 5 steps · 72° per step/],
   [14,[8,1,1],/8 mirrors · order 8 · parallel pairs 4 · each inside angle 135°/]
+]);
+
+checkLower(recognisingCongruentDeck,[
+  [4,[6,6,90,90,1],/Congruent · coincide now/],
+  [7,[3,6,175,1,3,1],/Angle C matches M · side CA matches MP/]
 ]);

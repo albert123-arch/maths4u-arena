@@ -143,6 +143,7 @@ import {fractionStrategiesLabs} from "./public-s7-fraction-strategies-tools";
 import {fractionAveragesLabs} from "./public-s7-fraction-averages-tools";
 import {shapeSymmetryLabs} from "./public-s7-shape-symmetry-tools";
 import {circlesPolygonsLabs} from "./public-s7-circles-polygons-tools";
+import {recognisingCongruentLabs} from "./public-s7-recognising-congruent-shapes-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -242,6 +243,7 @@ export const activities={
   ...fractionAveragesLabs,
   ...shapeSymmetryLabs,
   ...circlesPolygonsLabs,
+  ...recognisingCongruentLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
