@@ -1966,3 +1966,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/vectors-and-transformations-review` with 59 original questions, worked solutions and a 60-minute route. C/E7.1, E7.1–4 and E4.4 link 19 summary checks, 29 exam-style problems, eight timed prompts and three exit questions. Fourteen interactive models support construction, displacement, area, magnitude and a shared-start proof.
 - Verified mathematical keys, self-checks, 393 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 18 Practice views, 481 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 24.1 · 0580 Using tree diagrams to show outcomes
+
+- Added `/lessons/0580/using-tree-diagrams-to-show-outcomes` with 28 original questions, worked solutions and a 60-minute route. C/E8.3, C/E8.1, C/E8.2, C1.2 and E1.2 connect nine interactive models. New selectable tree paths and a matching ordered grid show why colour paths can have unequal probabilities. Forecasts and two- and three-set counts are checked separately.
+- Verified mathematical keys, self-checks, 395 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 12 Practice views, 312 mappings and 22 read-only checksums.
