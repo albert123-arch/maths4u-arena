@@ -8,6 +8,7 @@ import {digitRulesDeck} from "../../src/lib/public-s7-digit-rules-deck";
 import {buildingRootsDeck} from "../../src/lib/public-s7-building-roots-deck";
 import {integersReviewDeck} from "../../src/lib/public-s7-integers-review-deck";
 import {numberPropertiesDeck} from "../../src/lib/public-s7-number-properties-deck";
+import {expressionWordsDeck} from "../../src/lib/public-s7-expression-words-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -201,4 +202,11 @@ checkLower(numberPropertiesDeck,[
   [1,[5,6,1],/Cell 5 · F fits · 9 is square, 25 is square/],
   [3,[9,7,1],/Cell 9 · G fits · Sum 126 · digit sum 9/],
   [4,[4,4,0],/Cell 4 · D fits · Difference 8/]
+]);
+
+checkLower(expressionWordsDeck,[
+  [10,[7,3,5,1,1],/After step 1 · 12 · output 36/],
+  [42,[9,8,1],/Base 7 cm · Scalene/],
+  [50,[8,6,3,2,1],/After step 1 · 11 · output 11\/6/],
+  [68,[7,3,2,1,5],/A 23 · B 12 · A minus B 11/]
 ]);

@@ -21,9 +21,10 @@ export const lowerLessons=[
   lower(7,"1.6","Square roots and cube roots","buildingRoots","square-roots-and-cube-roots","powers-order","factors-multiples"),
   lower(7,"1.R","Integers · Check your progress","integersReview","integers-review","signed-integers","powers-order","factors-multiples"),
   lower(7,"1.P","Project 1 · Mixed-up properties","numberProperties","mixed-up-properties","factors-multiples","powers-order"),
+  lower(7,"2.1","Constructing expressions","expressionWords","constructing-expressions","algebra-basics","formulas","equations-inequalities"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
-  7:{"1":"Integers"},
+  7:{"1":"Integers","2":"Expressions, formulae and equations"},
   8:{},
   9:{}
 };

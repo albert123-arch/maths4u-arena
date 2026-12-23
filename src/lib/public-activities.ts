@@ -116,6 +116,7 @@ import {sharedFactorsLabs} from "./public-s7-shared-factors-tools";
 import {digitRulesLabs} from "./public-s7-digit-rules-tools";
 import {buildingRootsLabs} from "./public-s7-building-roots-tools";
 import {numberPropertiesLabs} from "./public-s7-number-properties-tools";
+import {expressionWordsLabs} from "./public-s7-expression-words-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -188,6 +189,7 @@ export const activities={
   ...digitRulesLabs,
   ...buildingRootsLabs,
   ...numberPropertiesLabs,
+  ...expressionWordsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
