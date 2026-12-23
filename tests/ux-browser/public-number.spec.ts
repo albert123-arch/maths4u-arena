@@ -103,6 +103,7 @@ import {planeSymmetryDeck} from "../../src/lib/public-plane-symmetry-deck";
 import {solidSymmetryDeck} from "../../src/lib/public-solid-symmetry-deck";
 import {circleSymmetryDeck} from "../../src/lib/public-circle-symmetry-deck";
 import {circleAnglesDeck} from "../../src/lib/public-circle-angles-deck";
+import {symmetryReviewDeck} from "../../src/lib/public-symmetry-review-deck";
 import {programmingDeck} from "../../src/lib/public-programming-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
@@ -120,7 +121,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck,scaleDrawingsDeck,bearingsDeck,rightTriangleRatiosDeck,trigProblemsDeck,trigGraphsDeck,triangleRulesDeck,triangleAreaDeck,spatialTrigDeck,trigReviewDeck,bivariateDeck,scatterReviewDeck,earningDeck,borrowingDeck,buyingDeck,managingReviewDeck,parabolaDeck,reciprocalDeck,levelsDeck,intersectionsDeck,nonlinearDeck,gradientDeck,derivedDeck,curvedReviewDeck,planeSymmetryDeck,solidSymmetryDeck,circleSymmetryDeck,circleAnglesDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck,scaleDrawingsDeck,bearingsDeck,rightTriangleRatiosDeck,trigProblemsDeck,trigGraphsDeck,triangleRulesDeck,triangleAreaDeck,spatialTrigDeck,trigReviewDeck,bivariateDeck,scatterReviewDeck,earningDeck,borrowingDeck,buyingDeck,managingReviewDeck,parabolaDeck,reciprocalDeck,levelsDeck,intersectionsDeck,nonlinearDeck,gradientDeck,derivedDeck,curvedReviewDeck,planeSymmetryDeck,solidSymmetryDeck,circleSymmetryDeck,circleAnglesDeck,symmetryReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -620,6 +621,13 @@ checkPublicRoute(circleAnglesDeck,["geometry-circle-angle-theorems","geometry-ci
   [1,[68,1],/ACB 90° · CAB 34°/],[5,[36,1],/OTP 90° · TOP 36°/],
   [16,[42,180,1,1,1],/ACB 42° · ADB 138°/],[30,[68,105,1,1],/C 112° · D 75°/],
   [36,[8,12,1,1],/CX \/ BX ≈ 1.5/],[58,[59,0,1,1],/ACB 59° · OAB 31° · smaller AOB 118°/]
+]);
+
+checkPublicRoute(symmetryReviewDeck,[["geometry-plane-symmetry",planeSymmetryDeck],["geometry-solid-symmetry",solidSymmetryDeck],["geometry-circle-angle-theorems",circleAnglesDeck],["geometry-circle-core-theorems",circlesDeck],["geometry-circle-chords-tangents",circleSymmetryDeck],["trigonometry-pythagoras",pythagorasDeck]],[
+  [3,[11,216,1],/Match · 5 mirror lines · order 5/],[5,[3,4,180,25,1],/Match · order 2/],
+  [8,[15,9,9,1,1],/AB length 24 · CD length 24/],[20,[1,4,1],/Match · mirrors 4 · order 4/],
+  [36,[6,1,1],/No match · mirrors 0 · order 4/],[41,[8,4,1],/Match · mirrors 1 · order 1/],
+  [46,[62,8,1,1],/ACB 62° · OAB 28°/],[48,[10,14,1,1],/PB 14/]
 ]);
 
 checkPublicRoute(programmingDeck,["inequalities-graph-regions"],[
@@ -1946,7 +1954,7 @@ function checkPublicRoute(deck:typeof directedDeck,links:(string|[string,typeof 
         Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async(text:string)=>{document.documentElement.dataset.testLink=text;}}});
       });
       await page.goto(reader+"#notes");
-      await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →"})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
+      await expect(page.getByRole("link",{name:source.name+" · Start 60 min lesson →",exact:true})).toHaveAttribute("href",source.path+"#"+source.anchor+"/60");
       const practiceKey=key.startsWith("af-")?"M4U-0580-AF-"+key.slice(3):
         key.startsWith("money-")?"M4U-0580-MNY-"+key.slice(6):
         key.startsWith("sets-")?"M4U-0580-SETS-"+key.slice(5):

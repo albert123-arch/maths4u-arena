@@ -1866,3 +1866,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/angle-relationships-in-circles` for C/E4.7, C/E4.6, C/E4.1, E4.4 and E4.8. The lesson has 62 questions, 30 timed, eight worked examples and eight models. Four new investigations cover arcs, cyclic quadrilaterals, similar triangles and the alternate segment. Kept 11.2 and 11.3 first in the similarity reader and extended its regression check.
 - Checked 45 numerical keys, 272 choice combinations, 11,915 geometric configurations and 90 new SVG renders. All 342 native tests, ESLint, isolated Webpack and five Edge tests passed, including touch and A4. Verified keyboard and no JS. Matched eight Practice views at 375/1280, 173 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 19.R · 0580 Chapter review
+
+- Added `/lessons/0580/symmetry-review` for C/E4.5, C/E4.7 and E4.8 with C/E4.1, C/E4.6 and C/E6.1. The 60-minute route selects 35 of 52 questions. Twelve examples and 14 models include eight new square stamps, cell-by-cell reflections and turns, 3D axes and circle arguments.
+- Checked 48 quantitative keys, 64 choice combinations, 64 stamp transformations and 17 renders. Passed 344 native tests, ESLint, isolated Webpack, five Edge tests, keyboard, no JS, A4 and touch. Rechecked the exact reader name for Circles after adding Angle relationships in circles. Matched 12 Practice views at 375/1280, 272 mappings and 22 read-only checksums.

@@ -111,7 +111,8 @@ export const course=[
   {name:"Symmetry in two dimensions",section:"19.1",path:lessonPath+"/symmetry-in-two-dimensions",anchor:"show",id:"planeSymmetry",topic:"geometry-plane-symmetry"},
   {name:"Symmetry in three dimensions",section:"19.2",path:lessonPath+"/symmetry-in-three-dimensions",anchor:"show",id:"solidSymmetry",topic:"geometry-solid-symmetry"},
   {name:"Symmetry properties of circles",section:"19.3",path:lessonPath+"/symmetry-properties-of-circles",anchor:"show",id:"circleSymmetry",topic:"geometry-circle-chords-tangents"},
-  {name:"Angle relationships in circles",section:"19.4",path:lessonPath+"/angle-relationships-in-circles",anchor:"show",id:"circleAngles",topic:"geometry-circle-angle-theorems"}
+  {name:"Angle relationships in circles",section:"19.4",path:lessonPath+"/angle-relationships-in-circles",anchor:"show",id:"circleAngles",topic:"geometry-circle-angle-theorems"},
+  {name:"Chapter review",section:"19.R",path:lessonPath+"/symmetry-review",anchor:"show",id:"symmetryReview",topic:"geometry-plane-symmetry"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry"};
