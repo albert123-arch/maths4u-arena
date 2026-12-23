@@ -131,6 +131,7 @@ import {decimalDivisionLabs} from "./public-s7-decimal-division-tools";
 import {decimalStrategiesLabs} from "./public-s7-decimal-strategies-tools";
 import {oneFullTurnLabs} from "./public-s7-one-full-turn-tools";
 import {crossingLinesLabs} from "./public-s7-crossing-lines-tools";
+import {drawingQuadrilateralsLabs} from "./public-s7-drawing-quadrilaterals-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -218,6 +219,7 @@ export const activities={
   ...decimalStrategiesLabs,
   ...oneFullTurnLabs,
   ...crossingLinesLabs,
+  ...drawingQuadrilateralsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

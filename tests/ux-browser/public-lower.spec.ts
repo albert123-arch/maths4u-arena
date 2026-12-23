@@ -26,6 +26,7 @@ import {decimalStrategiesDeck} from "../../src/lib/public-s7-decimal-strategies-
 import {decimalsReviewDeck} from "../../src/lib/public-s7-decimals-review-deck";
 import {oneFullTurnDeck} from "../../src/lib/public-s7-one-full-turn-deck";
 import {crossingLinesDeck} from "../../src/lib/public-s7-crossing-lines-deck";
+import {drawingQuadrilateralsDeck} from "../../src/lib/public-s7-drawing-quadrilaterals-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -347,4 +348,11 @@ checkLower(crossingLinesDeck,[
   [11,[70,51,1],/C and F 59°/],
   [20,[61,70,1,1],/top 49°/],
   [29,[75,2,2],/360° · exact fit/]
+]);
+
+checkLower(drawingQuadrilateralsDeck,[
+  [1,[55,40,25,10,1],/PF about 50 mm · move F 30 mm towards B/],
+  [4,[48,36,20,4,1],/DC 51 · AC 52 · BD 60/],
+  [18,[63,54,1,1],/top 63°/],
+  [33,[3,1,0],/A 120° · B 80°/]
 ]);

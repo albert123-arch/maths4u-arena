@@ -2126,3 +2126,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/intersecting-lines` with 33 original questions, worked explanations and a 60-minute route. Used SoW 26/2–4 for 7Gg.13–14 with .11–12, TWM.03–04. Learners predict and justify 24 angles at six crossings, change a transversal, test limiting positions and fit rhombi at a point. Checked 38 new SVG renders.
 - Checked independent answers and self-checks, 475 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 192 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 5.3 · 0862 Stage 7 Drawing lines and quadrilaterals
+
+- Added `/lessons/0862/stage-7/drawing-lines-and-quadrilaterals` with 36 original questions, worked explanations and a 60-minute route. Covered 7Gg.14, .13 and .11 and TWM.03–04 (SoW 17/15, 26/2–4). Learners slide a set square, build a quadrilateral, compare rounded lengths and test whether measurements determine a unique shape. Checked 47 new SVG renders and all 39,015 frame measurements.
+- Checked independent answers and self-checks, 477 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 192 task-version mappings and 22 read-only checksums.

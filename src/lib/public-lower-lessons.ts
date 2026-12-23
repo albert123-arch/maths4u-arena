@@ -39,6 +39,7 @@ export const lowerLessons=[
   lower(7,"4.R","Decimals · Check your progress","decimalsReview","decimals-review","fraction-links","calculating-decimals","calculating-fractions"),
   lower(7,"5.1","A sum of 360°","oneFullTurn","a-sum-of-360-degrees","angle-reasoning","shapes-lines"),
   lower(7,"5.2","Intersecting lines","crossingLines","intersecting-lines","angle-reasoning","shapes-lines"),
+  lower(7,"5.3","Drawing lines and quadrilaterals","drawingQuadrilaterals","drawing-lines-and-quadrilaterals","shapes-lines","angle-reasoning"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions"},
