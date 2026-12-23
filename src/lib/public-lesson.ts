@@ -113,7 +113,8 @@ export const course=[
   {name:"Symmetry properties of circles",section:"19.3",path:lessonPath+"/symmetry-properties-of-circles",anchor:"show",id:"circleSymmetry",topic:"geometry-circle-chords-tangents"},
   {name:"Angle relationships in circles",section:"19.4",path:lessonPath+"/angle-relationships-in-circles",anchor:"show",id:"circleAngles",topic:"geometry-circle-angle-theorems"},
   {name:"Chapter review",section:"19.R",path:lessonPath+"/symmetry-review",anchor:"show",id:"symmetryReview",topic:"geometry-plane-symmetry"},
-  {name:"Histograms",section:"20.1",path:lessonPath+"/histograms",anchor:"show",id:"histograms",topic:"statistics-histograms"}
+  {name:"Histograms",section:"20.1",path:lessonPath+"/histograms",anchor:"show",id:"histograms",topic:"statistics-histograms"},
+  {name:"Cumulative frequency",section:"20.2",path:lessonPath+"/cumulative-frequency",anchor:"show",id:"cumulative",topic:"statistics-cumulative-frequency"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams"};
@@ -180,6 +181,7 @@ export const pathLessons={
   "trigonometry-right-triangle-ratios":"rightTriangleRatios","trigonometry-exact-values":"rightTriangleRatios",
   "geometry-similar-lengths":"similar",
   "geometry-similar-areas-volumes":"similarity",
+  "statistics-cumulative-frequency":"cumulative","statistics-percentiles-from-graphs":"cumulative",
   "statistics-quartiles-and-spread":"quartiles","statistics-histograms":"averagesReview",
   "time-units":"time","time-elapsed":"time","time-timetables":"time","rates-speed-units":"time","rates-average-journeys":"time","rates-pay-exchange":"time",
   "bounds-single-measurements":"bounds","bounds-error-intervals":"bounds","bounds-sums-products":"bounds","bounds-quotients-decisions":"bounds",
@@ -223,11 +225,11 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "percentages-change-and-points":["buying"],"percentages-increase-decrease":["buying"],"percentages-reverse":["buying"],"percentages-successive":["buying"],
   "mensuration-metric":["units"],"mensuration-units":["units"],"mensuration-prisms":["units"],
   "standard-form-small-numbers":["units"],"standard-form-large-numbers":["units"],
-  "statistics-quartiles-and-spread":["boxplots"],
+  "statistics-quartiles-and-spread":["boxplots","cumulative"],
   "statistics-histograms":["histograms"],
-  "statistics-grouped-data":["grouped","histograms"],
+  "statistics-grouped-data":["grouped","histograms","cumulative"],
   "statistics-averages-and-range":["averages","ranges","frequency","grouped","quartiles","boxplots","earning","histograms"],"statistics-stem-and-leaf":["averages","frequency"],
-  "statistics-data-and-tables":["organising","ranges","histograms"],"statistics-frequency-tables":["organising","frequency","histograms"],
+  "statistics-data-and-tables":["organising","ranges","histograms","cumulative"],"statistics-frequency-tables":["organising","frequency","histograms","cumulative"],
   "geometry-plane-figures":["triangles","quads","polygons","congruence"],
   "geometry-geometrical-constructions":["triangles","construction","nets","congruence"],
   "geometry-circle-chords-tangents":["circleSymmetry","circleAngles"],"geometry-circle-core-theorems":["circleSymmetry","circleAngles"],

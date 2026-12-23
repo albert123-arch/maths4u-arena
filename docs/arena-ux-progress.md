@@ -1876,3 +1876,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/histograms` with 62 original checks, 36 on the 60-minute route and ten examples. Core foundations C/E9.1–3 lead to E9.3 midpoint estimates and E9.7 density, equal and unequal bars and median estimates. Six models include touch drawing, boundary steps and adjustable area windows.
 - Recomputed totals, estimates, extreme counts and all answer selections. Checked 105 SVG states, 347 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, pointer and keyboard edits, touch, A4 and no JS. Matched ten Practice views, 242 mappings and 22 read-only table checksums.
+
+### 2026-12-23 · Public lesson 20.2 · 0580 Cumulative frequency
+
+- Added `/lessons/0580/cumulative-frequency` with 62 original checks, 29 timed prompts in 60 minutes, eleven examples and seven models. Matched SoW E9.6 upper limits, cumulative totals, class recovery, medians, percentiles and IQR with E9.3 estimates and C/E9.2 interpretation. Students can plot a missing total, trace readings and switch unequal samples between counts and percentages.
+- Independently checked interpolations, keys, all answer selections, flat intervals, inverse readings and percentage scaling. Passed 105 SVG states, 350 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, keyboard, pointer, touch, A4 and no JS. All twelve Practice views, 288 mappings and 22 read-only checksums matched.
