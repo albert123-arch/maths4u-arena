@@ -30,6 +30,7 @@ import {drawingQuadrilateralsDeck} from "../../src/lib/public-s7-drawing-quadril
 import {anglesReviewDeck} from "../../src/lib/public-s7-angles-review-deck";
 import {clockRectanglesDeck} from "../../src/lib/public-s7-clock-rectangles-deck";
 import {investigationDeck} from "../../src/lib/public-s7-investigation-deck";
+import {takingSamplesDeck} from "../../src/lib/public-s7-taking-samples-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -380,4 +381,12 @@ checkLower(investigationDeck,[
   [33,[20,0,0,20],/No group · repair/],
   [38,[20,20,18,17,21],/Total absolute error 6 · mean distance 1.5/],
   [44,[20,7,1,1],/7 of 20 totals greater than 7/]
+]);
+
+checkLower(takingSamplesDeck,[
+  [1,[48,1,5,1],/24 yes out of 48 · classes reached 4/],
+  [15,[24,1],/Highest frequency 5 · Sep/],
+  [22,[3,2,1],/80 words · mean 8 · median 8.5/],
+  [29,[4,1],/600 throws · equal share 100 · range of counts 9/],
+  [35,[20,3,55],/18 complete replies · 30 s spare/]
 ]);
