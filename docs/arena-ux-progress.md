@@ -2181,3 +2181,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/making-fraction-calculations-easier` with 49 original questions, worked explanations and a 60-minute route. Mapped 7Nf.04 and TWM.07 to SoW 31/2 and 33/3. Learners compare factor paths, count omitted parts, regroup copies and diagnose bracket errors. Verified both orders of the divisions and 76 SVG renders.
 - Checked independent answers and self-checks, 500 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 98 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 7.R · 0862 Stage 7 Fractions · Check your progress
+
+- Added `/lessons/0862/stage-7/fractions-review` with 16 original questions, worked explanations and a 60-minute route. The review brings together 7Nf.06, 7Nf.02–04, TWM.04 and .07 (SoW 29/3, 31/2 and 33/2–3). Learners defend close comparisons, question an estimate and interpret a fractional scoop using 11 familiar activities.
+- Checked independent answers and self-checks, 502 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 222 task-version mappings and 22 read-only checksums.

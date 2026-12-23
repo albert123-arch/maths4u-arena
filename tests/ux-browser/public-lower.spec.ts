@@ -37,6 +37,7 @@ import {mixedSumsDeck} from "../../src/lib/public-s7-mixed-sums-deck";
 import {fractionProductsDeck} from "../../src/lib/public-s7-fraction-products-deck";
 import {fractionDivisionDeck} from "../../src/lib/public-s7-fraction-division-deck";
 import {fractionStrategiesDeck} from "../../src/lib/public-s7-fraction-strategies-deck";
+import {fractionsReviewDeck} from "../../src/lib/public-s7-fractions-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -434,4 +435,11 @@ checkLower(fractionStrategiesDeck,[
   [19,[5,6,120,6,1],/100 − 5 = 95/],
   [31,[3,8,7,9,0],/16 copies · value 6/],
   [32,[16,21,2,1],/336 − 32 = 304/]
+]);
+
+checkLower(fractionsReviewDeck,[
+  [4,[47,12,98,25,4,0],/exact products 1175 and 1176/],
+  [7,[1,5,6,2,1,2,1],/Carry 1 · simplified sum 4 1\/3/],
+  [9,[3,2,4,1,2,1],/Start 50 · first 30 · next 24 · final share 12\/25/],
+  [10,[88,32,1],/2 whole groups · 3\/4 of another · quotient 11\/4/]
 ]);
