@@ -18,6 +18,7 @@ export const lowerLessons=[
   lower(7,"1.3","Lowest common multiples","firstMultiples","lowest-common-multiples","factors-multiples"),
   lower(7,"1.4","Highest common factors","sharedFactors","highest-common-factors","factors-multiples","calculating-fractions"),
   lower(7,"1.5","Tests for divisibility","digitRules","tests-for-divisibility","factors-multiples"),
+  lower(7,"1.6","Square roots and cube roots","buildingRoots","square-roots-and-cube-roots","powers-order","factors-multiples"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers"},

@@ -2021,3 +2021,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/tests-for-divisibility` with 58 original questions, worked explanations and a 60-minute route. Stage 7 SoW table 9 row 2 (7Ni.05, TWM.07 and TWM.08). Pupils compare quick tests with division, change one digit, find counterexamples and repair rules. Exhaustively tested every three-digit slot and the quick tests for 101–9999.
 - Checked independent answers and self-checks, 418 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 44 task-version mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 1.6 · 0862 Stage 7 Square roots and cube roots
+
+- Added `/lessons/0862/stage-7/square-roots-and-cube-roots` with 72 original questions, worked explanations and a 60-minute route. Stage 7 SoW table 9 row 4 (7Ni.06, TWM.04), with 7Ni.02 and 7Ni.04 revisited. The full sequence includes 69 positions and three exit tasks, a rotatable block and folding net, root bounds, power gaps and cube-sum borders. Verified actual touch drags on both solids at both widths.
+- Checked independent answers and self-checks, 421 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 88 task-version mappings and 22 read-only checksums.

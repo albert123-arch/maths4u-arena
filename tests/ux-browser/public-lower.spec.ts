@@ -5,6 +5,7 @@ import {integerProductsDeck} from "../../src/lib/public-s7-integer-products-deck
 import {firstMultiplesDeck} from "../../src/lib/public-s7-first-multiples-deck";
 import {sharedFactorsDeck} from "../../src/lib/public-s7-shared-factors-deck";
 import {digitRulesDeck} from "../../src/lib/public-s7-digit-rules-deck";
+import {buildingRootsDeck} from "../../src/lib/public-s7-building-roots-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -178,4 +179,11 @@ checkLower(digitRulesDeck,[
   [1,[316,4,9,1],/Digit sum 10 · remainders 0 and 1/],
   [31,[4,6,8,1,12],/Remainder 0 · possible digits 0, 6/],
   [57,[5,1,6,1,9],/Remainder 3 · possible digits 7/]
+]);
+
+checkLower(buildingRootsDeck,[
+  [20,[4,3,120],/48 unit cubes[.] 16 more fill/],
+  [31,[1,90,50,2],/B is opposite D/],
+  [57,[6,3],/343 − 216 = 127/],
+  [63,[7,1],/New band 343 · side 28 · total 784/]
 ]);
