@@ -121,7 +121,8 @@ export const course=[
   {name:"Rates",section:"21.3",path:lessonPath+"/rates",anchor:"show",id:"rates",topic:"rates-speed-units"},
   {name:"Kinematic graphs",section:"21.4",path:lessonPath+"/kinematic-graphs",anchor:"show",id:"kinematic",topic:"practical-graphs-distance"},
   {name:"Proportion",section:"21.5",path:lessonPath+"/proportion",anchor:"show",id:"proportion",topic:"ratio-best-value"},
-  {name:"Direct and inverse proportion in algebraic terms",section:"21.6",path:lessonPath+"/direct-and-inverse-proportion",anchor:"show",id:"variation",topic:"proportion-direct-linear"}
+  {name:"Direct and inverse proportion in algebraic terms",section:"21.6",path:lessonPath+"/direct-and-inverse-proportion",anchor:"show",id:"variation",topic:"proportion-direct-linear"},
+  {name:"Increasing and decreasing amounts by a given ratio",section:"21.7",path:lessonPath+"/changing-amounts-by-ratio",anchor:"show",id:"ratioChange",topic:"ratio-simplifying"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams","21":"Ratio, rate and proportion"};
@@ -235,10 +236,10 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "rates-speed-units":["reciprocal","rates","kinematic"],"time-clocks":["time"],"rates-pay-exchange":["conversions","earning","rates"],
   "percentages-amounts":["earning"],"money-totals-and-change":["earning","borrowing","buying"],"money-exchange-rates":["earning"],"money-simple-interest":["earning","borrowing"],
   "money-compound-interest":["borrowing"],
-  "percentages-change-and-points":["buying"],"percentages-increase-decrease":["buying"],"percentages-reverse":["buying"],"percentages-successive":["buying"],
+  "percentages-change-and-points":["buying"],"percentages-increase-decrease":["buying","ratioChange"],"percentages-reverse":["buying"],"percentages-successive":["buying"],
   "proportion-direct-linear":["variation"],"proportion-inverse-linear":["variation"],
   "rates-compound-measures":["proportion"],"practical-graphs-conversion":["proportion"],
-  "ratio-simplifying":["ratioScale","proportion"],"ratio-scale":["workingRatio","ratioScale"],"mensuration-flat":["workingRatio","ratioScale"],"mensuration-spheres":["workingRatio"],
+  "ratio-sharing":["ratioChange"],"ratio-simplifying":["ratioScale","proportion","ratioChange"],"ratio-scale":["workingRatio","ratioScale"],"mensuration-flat":["workingRatio","ratioScale"],"mensuration-spheres":["workingRatio"],
   "mensuration-metric":["units","workingRatio","ratioScale"],"mensuration-units":["units"],"mensuration-prisms":["units"],
   "standard-form-small-numbers":["units"],"standard-form-large-numbers":["units"],
   "statistics-quartiles-and-spread":["boxplots","cumulative"],
@@ -252,7 +253,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "geometry-plane-symmetry":["planeSymmetry","solidSymmetry"],
   "geometry-solids-circle-terms":["nets","planeSymmetry","solidSymmetry"],
   "coordinate-midpoint-length":["pythagoras"],
-  "geometry-similar-lengths":["similarity","circleAngles"],
+  "geometry-similar-lengths":["similarity","circleAngles","ratioChange"],
   "geometry-scale-and-bearings":["bearings","ratioScale"],
   "trigonometry-pythagoras":["spatialTrig","circleSymmetry"],"trigonometry-three-dimensional-trigonometry":["spatialTrig"],"trigonometry-elevation-and-distance":["spatialTrig"],
   "trigonometry-right-triangle-ratios":["trigProblems"],"geometry-polygon-angles":["trigProblems","triangleArea","planeSymmetry"],

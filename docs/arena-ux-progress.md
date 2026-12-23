@@ -1916,3 +1916,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/direct-and-inverse-proportion` with 42 original tasks, 33 timed checks, ten examples and seven models. SoW E2.8 uses only the Extended label, with a separate C/E1.11 fixed-work connection. Activities fit ten variation laws, reverse inputs and test candidate predictions, domain limits and two-input changes.
 - Recalculated constants and predictions independently. Verified zero exclusions, inverse operations and 92 SVG states. Passed 371 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, keyboard, touch, A4 and no JS. Matched twelve Practice views, 300 mappings and 22 read-only table checksums.
+
+### 2026-12-23 · Public lesson 21.7 · 0580 Increasing and decreasing amounts by a given ratio
+
+- Added `/lessons/0580/changing-amounts-by-ratio`. Both routes use all twelve original investigations with explicit discussion and experiment time, five examples and three models. C/E1.11 comparisons and changes use links to C/E1.13 percentages and C/E4.4 corresponding lengths.
+- Checked all ratios, inverse operations, equal-term exceptions, diagonal alignment and 48 SVG states. Updated the similarity reader expectation to retain previous links and add 21.7. Passed 373 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, keyboard, touch, A4 and no JS. Eight Practice views, 206 mappings and 22 read-only checksums matched.
