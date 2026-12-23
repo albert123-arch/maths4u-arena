@@ -6,6 +6,7 @@ import {firstMultiplesDeck} from "../../src/lib/public-s7-first-multiples-deck";
 import {sharedFactorsDeck} from "../../src/lib/public-s7-shared-factors-deck";
 import {digitRulesDeck} from "../../src/lib/public-s7-digit-rules-deck";
 import {buildingRootsDeck} from "../../src/lib/public-s7-building-roots-deck";
+import {integersReviewDeck} from "../../src/lib/public-s7-integers-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -186,4 +187,11 @@ checkLower(buildingRootsDeck,[
   [31,[1,90,50,2],/B is opposite D/],
   [57,[6,3],/343 − 216 = 127/],
   [63,[7,1],/New band 343 · side 28 · total 784/]
+]);
+
+checkLower(integersReviewDeck,[
+  [1,[-47,25,0,1],/Start -47 · move \+25 · finish -22/],
+  [11,[4,6,8,24],/First shared positive time 24 · all three flash/],
+  [14,[5,4,63],/100 unit cubes[.] 25 more fill/],
+  [18,[3,3,6,1,12],/possible digits 3, 9/]
 ]);
