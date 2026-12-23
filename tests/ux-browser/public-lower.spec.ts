@@ -7,6 +7,7 @@ import {sharedFactorsDeck} from "../../src/lib/public-s7-shared-factors-deck";
 import {digitRulesDeck} from "../../src/lib/public-s7-digit-rules-deck";
 import {buildingRootsDeck} from "../../src/lib/public-s7-building-roots-deck";
 import {integersReviewDeck} from "../../src/lib/public-s7-integers-review-deck";
+import {numberPropertiesDeck} from "../../src/lib/public-s7-number-properties-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -194,4 +195,10 @@ checkLower(integersReviewDeck,[
   [11,[4,6,8,24],/First shared positive time 24 · all three flash/],
   [14,[5,4,63],/100 unit cubes[.] 25 more fill/],
   [18,[3,3,6,1,12],/possible digits 3, 9/]
+]);
+
+checkLower(numberPropertiesDeck,[
+  [1,[5,6,1],/Cell 5 · F fits · 9 is square, 25 is square/],
+  [3,[9,7,1],/Cell 9 · G fits · Sum 126 · digit sum 9/],
+  [4,[4,4,0],/Cell 4 · D fits · Difference 8/]
 ]);

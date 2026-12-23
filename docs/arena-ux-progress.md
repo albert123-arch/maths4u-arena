@@ -2031,3 +2031,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/integers-review` with 22 original questions, worked explanations and a 60-minute route. The 19-position review and three exit tasks cover 7Ni.01–06 and TWM.01, .02, .04, .07 and .08 (SoW tables 7 and 9). The route uses 16 chapter models. Verified mixed navigation, all three related readers and touch rotation of both cube tasks.
 - Checked independent answers and self-checks, 423 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 176 task-version mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 1.P · 0862 Stage 7 Project 1 · Mixed-up properties
+
+- Added `/lessons/0862/stage-7/mixed-up-properties` with 8 original questions, worked explanations and a 60-minute route. Five project tasks and three exit checks revisit 7Ni.04–06 and TWM.04, .07 and .08 (SoW table 9). The 3 × 3 matching board has one solution. Replacing a pair as in the exit task gives exactly two. Independently enumerated both and traversed all eight Chapter 1 routes at both widths.
+- Checked independent answers and self-checks, 425 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 88 task-version mappings and 22 read-only checksums.

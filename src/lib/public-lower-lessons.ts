@@ -20,6 +20,7 @@ export const lowerLessons=[
   lower(7,"1.5","Tests for divisibility","digitRules","tests-for-divisibility","factors-multiples"),
   lower(7,"1.6","Square roots and cube roots","buildingRoots","square-roots-and-cube-roots","powers-order","factors-multiples"),
   lower(7,"1.R","Integers · Check your progress","integersReview","integers-review","signed-integers","powers-order","factors-multiples"),
+  lower(7,"1.P","Project 1 · Mixed-up properties","numberProperties","mixed-up-properties","factors-multiples","powers-order"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers"},
