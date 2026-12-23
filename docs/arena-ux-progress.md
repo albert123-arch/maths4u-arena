@@ -1986,3 +1986,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/conditional-probability` with 56 original questions, worked solutions and a 60-minute route. E8.4 and E8.3 follow the conditional probability work in the SoW combined events teaching pack. Learners compare the two directions of a condition, draw without replacement and trace unequal second forks. Independently enumerated ordered pairs and weighted paths.
 - Verified mathematical keys, self-checks, 402 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 6 Practice views, 154 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 24.R · 0580 Chapter review
+
+- Added `/lessons/0580/probability-trees-venn-review` with 41 original questions, worked solutions and a 60-minute route. C/E8.1–3, E8.4 and C/E1.2 connect frequency estimates, independent trials, sampling without replacement, reverse conditions and set inclusion. Added a three-draw tree and a nested survey. Checked the eight paths by enumerating ordered triples.
+- Verified mathematical keys, self-checks, 404 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 14 Practice views, 361 mappings and 22 read-only checksums.
