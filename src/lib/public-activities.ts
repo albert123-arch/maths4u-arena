@@ -87,6 +87,7 @@ import {solidSymmetryLabs} from "./public-solid-symmetry-tools";
 import {circleSymmetryLabs} from "./public-circle-symmetry-tools";
 import {circleAnglesLabs} from "./public-circle-angles-tools";
 import {symmetryReviewLabs} from "./public-symmetry-review-tools";
+import {histogramsLabs} from "./public-histograms-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -130,6 +131,7 @@ export const activities={
   ...circleSymmetryLabs,
   ...circleAnglesLabs,
   ...symmetryReviewLabs,
+  ...histogramsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

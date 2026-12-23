@@ -112,10 +112,11 @@ export const course=[
   {name:"Symmetry in three dimensions",section:"19.2",path:lessonPath+"/symmetry-in-three-dimensions",anchor:"show",id:"solidSymmetry",topic:"geometry-solid-symmetry"},
   {name:"Symmetry properties of circles",section:"19.3",path:lessonPath+"/symmetry-properties-of-circles",anchor:"show",id:"circleSymmetry",topic:"geometry-circle-chords-tangents"},
   {name:"Angle relationships in circles",section:"19.4",path:lessonPath+"/angle-relationships-in-circles",anchor:"show",id:"circleAngles",topic:"geometry-circle-angle-theorems"},
-  {name:"Chapter review",section:"19.R",path:lessonPath+"/symmetry-review",anchor:"show",id:"symmetryReview",topic:"geometry-plane-symmetry"}
+  {name:"Chapter review",section:"19.R",path:lessonPath+"/symmetry-review",anchor:"show",id:"symmetryReview",topic:"geometry-plane-symmetry"},
+  {name:"Histograms",section:"20.1",path:lessonPath+"/histograms",anchor:"show",id:"histograms",topic:"statistics-histograms"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -223,9 +224,10 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "mensuration-metric":["units"],"mensuration-units":["units"],"mensuration-prisms":["units"],
   "standard-form-small-numbers":["units"],"standard-form-large-numbers":["units"],
   "statistics-quartiles-and-spread":["boxplots"],
-  "statistics-grouped-data":["grouped"],
-  "statistics-averages-and-range":["averages","ranges","frequency","grouped","quartiles","boxplots","earning"],"statistics-stem-and-leaf":["averages","frequency"],
-  "statistics-data-and-tables":["organising","ranges"],"statistics-frequency-tables":["organising","frequency"],
+  "statistics-histograms":["histograms"],
+  "statistics-grouped-data":["grouped","histograms"],
+  "statistics-averages-and-range":["averages","ranges","frequency","grouped","quartiles","boxplots","earning","histograms"],"statistics-stem-and-leaf":["averages","frequency"],
+  "statistics-data-and-tables":["organising","ranges","histograms"],"statistics-frequency-tables":["organising","frequency","histograms"],
   "geometry-plane-figures":["triangles","quads","polygons","congruence"],
   "geometry-geometrical-constructions":["triangles","construction","nets","congruence"],
   "geometry-circle-chords-tangents":["circleSymmetry","circleAngles"],"geometry-circle-core-theorems":["circleSymmetry","circleAngles"],

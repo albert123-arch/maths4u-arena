@@ -1871,3 +1871,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/symmetry-review` for C/E4.5, C/E4.7 and E4.8 with C/E4.1, C/E4.6 and C/E6.1. The 60-minute route selects 35 of 52 questions. Twelve examples and 14 models include eight new square stamps, cell-by-cell reflections and turns, 3D axes and circle arguments.
 - Checked 48 quantitative keys, 64 choice combinations, 64 stamp transformations and 17 renders. Passed 344 native tests, ESLint, isolated Webpack, five Edge tests, keyboard, no JS, A4 and touch. Rechecked the exact reader name for Circles after adding Angle relationships in circles. Matched 12 Practice views at 375/1280, 272 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 20.1 · 0580 Histograms
+
+- Added `/lessons/0580/histograms` with 62 original checks, 36 on the 60-minute route and ten examples. Core foundations C/E9.1–3 lead to E9.3 midpoint estimates and E9.7 density, equal and unequal bars and median estimates. Six models include touch drawing, boundary steps and adjustable area windows.
+- Recomputed totals, estimates, extreme counts and all answer selections. Checked 105 SVG states, 347 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, pointer and keyboard edits, touch, A4 and no JS. Matched ten Practice views, 242 mappings and 22 read-only table checksums.
