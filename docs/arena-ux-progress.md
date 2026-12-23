@@ -2176,3 +2176,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/dividing-fractions` with 31 original questions, worked explanations and a 60-minute route. Compared common units, scaling and reciprocals for 7Nf.03–04 and TWM.07 (SoW 33/3). Learners use a hundred square to interpret a remainder and move across one on a quotient scale. Checked all 10,000 cell and group-size pairs, inverse multiplication and 55 SVG renders.
 - Checked independent answers and self-checks, 498 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 98 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 7.5 · 0862 Stage 7 Making fraction calculations easier
+
+- Added `/lessons/0862/stage-7/making-fraction-calculations-easier` with 49 original questions, worked explanations and a 60-minute route. Mapped 7Nf.04 and TWM.07 to SoW 31/2 and 33/3. Learners compare factor paths, count omitted parts, regroup copies and diagnose bracket errors. Verified both orders of the divisions and 76 SVG renders.
+- Checked independent answers and self-checks, 500 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 98 task-version mappings and 22 read-only checksums.

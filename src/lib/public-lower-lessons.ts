@@ -49,6 +49,7 @@ export const lowerLessons=[
   lower(7,"7.2","Adding mixed numbers","mixedSums","adding-mixed-numbers","calculating-fractions"),
   lower(7,"7.3","Multiplying fractions","fractionProducts","multiplying-fractions","calculating-fractions"),
   lower(7,"7.4","Dividing fractions","fractionDivision","dividing-fractions","calculating-fractions"),
+  lower(7,"7.5","Making fraction calculations easier","fractionStrategies","making-fraction-calculations-easier","calculating-fractions"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions"},

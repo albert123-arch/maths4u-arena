@@ -80,6 +80,7 @@ import {isOrderingFractionsModel} from "@/lib/public-s7-ordering-fractions-tools
 import {isMixedSumsModel} from "@/lib/public-s7-mixed-sums-tools";
 import {isFractionProductsModel} from "@/lib/public-s7-fraction-products-tools";
 import {isFractionDivisionModel} from "@/lib/public-s7-fraction-division-tools";
+import {isFractionStrategiesModel} from "@/lib/public-s7-fraction-strategies-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -285,6 +286,7 @@ const OrderingFractionsLab=dynamic(()=>import("./s7-ordering-fractions-lab"));
 const MixedSumsLab=dynamic(()=>import("./s7-mixed-sums-lab"));
 const FractionProductsLab=dynamic(()=>import("./s7-fraction-products-lab"));
 const FractionDivisionLab=dynamic(()=>import("./s7-fraction-division-lab"));
+const FractionStrategiesLab=dynamic(()=>import("./s7-fraction-strategies-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -430,6 +432,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isMixedSumsModel(model))return <MixedSumsLab model={model} values={values} change={change}/>;
   if(isFractionProductsModel(model))return <FractionProductsLab model={model} values={values} change={change}/>;
   if(isFractionDivisionModel(model))return <FractionDivisionLab model={model} values={values} change={change}/>;
+  if(isFractionStrategiesModel(model))return <FractionStrategiesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
