@@ -2211,3 +2211,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/three-dimensional-shapes` with 28 original questions, worked explanations and a 60-minute route. SoW 24/4 covers 7Gg.06 and .08 here. Fold a net, turn solids and draw front, right and top views. Checked all 15,625 block settings, 48 SVG renders, mobile projections and touch rotation of nine models at both widths.
 - Checked independent answers and self-checks, 515 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 202 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 8.R · 0862 Stage 7 Shapes and symmetry · Check your progress
+
+- Added `/lessons/0862/stage-7/shapes-and-symmetry-review` with 8 original questions, worked explanations and a 60-minute route. A museum design brief reviews 7Gg.10, .01, .02, .06, .08 and TWM.05 (SoW 19/2–4, 20/2 and 24/4). Verified all five Chapter 8 routes and touch rotation of the prism, block stacks and viewing model at both widths.
+- Checked independent answers and self-checks, 517 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 8 Practice views, 402 task-version mappings and 22 read-only checksums.

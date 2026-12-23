@@ -56,6 +56,7 @@ export const lowerLessons=[
   lower(7,"8.2","Circles and polygons","circlesPolygons","circles-and-polygons","shapes-lines","polygons-symmetry"),
   lower(7,"8.3","Recognising congruent shapes","recognisingCongruent","recognising-congruent-shapes","shapes-lines"),
   lower(7,"8.4","3D shapes","threeDimensional","three-dimensional-shapes","solids-volume","views-surface"),
+  lower(7,"8.R","Shapes and symmetry · Check your progress","shapesSymmetryReview","shapes-and-symmetry-review","polygons-symmetry","shapes-lines","solids-volume","views-surface"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry"},

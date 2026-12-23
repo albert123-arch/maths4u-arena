@@ -43,6 +43,7 @@ import {shapeSymmetryDeck} from "../../src/lib/public-s7-shape-symmetry-deck";
 import {circlesPolygonsDeck} from "../../src/lib/public-s7-circles-polygons-deck";
 import {recognisingCongruentDeck} from "../../src/lib/public-s7-recognising-congruent-shapes-deck";
 import {threeDimensionalDeck} from "../../src/lib/public-s7-three-dimensional-shapes-deck";
+import {shapesSymmetryReviewDeck} from "../../src/lib/public-s7-shapes-symmetry-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -475,4 +476,11 @@ checkLower(threeDimensionalDeck,[
   [16,[2,4,6,3,40,1],/Front outline · triangle · 4 by 3/],
   [18,[3,5,5,7,25,3],/Top outline · square · 5 by 5/],
   [24,[3,2,2,3,3,0,214,2],/13 cubes · front 3, 3, 2 · right 3, 3 · top squares 5/]
+]);
+
+checkLower(shapesSymmetryReviewDeck,[
+  [2,[6,1,2,0],/Match · mirror lines 0 · order 6/],
+  [3,[1,3,117,1,2,1],/Angle B matches M · side BC matches MP/],
+  [5,[2,2,4,1,3,0,317,3],/12 cubes · front 2, 3, 4 · right 4, 3 · top squares 5/],
+  [8,[2,5,9,4,65,2],/Right outline · rectangle · 9 by 4/]
 ]);
