@@ -102,6 +102,7 @@ import {usingFormulaeLabs} from "./public-using-and-rearranging-formulae-tools";
 import {functionNotationLabs} from "./public-functions-and-function-notation-tools";
 import {planeMovesLabs} from "./public-simple-plane-transformations-tools";
 import {vectorsLabs} from "./public-vectors-tools";
+import {furtherMovesLabs} from "./public-further-transformations-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -160,6 +161,7 @@ export const activities={
   ...functionNotationLabs,
   ...planeMovesLabs,
   ...vectorsLabs,
+  ...furtherMovesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

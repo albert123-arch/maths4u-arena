@@ -43,6 +43,7 @@ import {isUsingFormulaeModel} from "@/lib/public-using-and-rearranging-formulae-
 import {isFunctionNotationModel} from "@/lib/public-functions-and-function-notation-tools";
 import {isPlaneMovesModel} from "@/lib/public-simple-plane-transformations-tools";
 import {isVectorsModel} from "@/lib/public-vectors-tools";
+import {isFurtherMovesModel} from "@/lib/public-further-transformations-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -211,6 +212,7 @@ const UsingFormulaeLab=dynamic(()=>import("./using-and-rearranging-formulae-lab"
 const FunctionNotationLab=dynamic(()=>import("./functions-and-function-notation-lab"));
 const PlaneMovesLab=dynamic(()=>import("./simple-plane-transformations-lab"));
 const VectorsLab=dynamic(()=>import("./vectors-lab"));
+const FurtherMovesLab=dynamic(()=>import("./further-transformations-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -319,6 +321,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFunctionNotationModel(model))return <FunctionNotationLab model={model} values={values} change={change}/>;
   if(isPlaneMovesModel(model))return <PlaneMovesLab model={model} values={values} change={change}/>;
   if(isVectorsModel(model))return <VectorsLab model={model} values={values} change={change}/>;
+  if(isFurtherMovesModel(model))return <FurtherMovesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

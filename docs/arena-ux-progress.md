@@ -1956,3 +1956,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/vectors` with 148 original questions, worked solutions and a 60-minute route. C/E7.1 provides the translation link. E7.2, E7.3 and E7.4 develop vector arithmetic, magnitude, position, internal division, midpoint and median proofs. Seven new interactive diagrams use an equal-scale grid.
 - Verified mathematical keys, self-checks, 388 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 10 Practice views, 264 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 23.3 · 0580 Further transformations
+
+- Added `/lessons/0580/further-transformations` with 32 original questions, worked solutions and a 60-minute route. Extended E7.1 covers sloping reflections, general centres, signed enlargements and two-step moves. Three interactive figures show perpendicular construction, switching the factor sign and pausing or reversing a sequence.
+- Verified mathematical keys, self-checks, 391 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 8 Practice views, 224 mappings and 22 read-only checksums.
