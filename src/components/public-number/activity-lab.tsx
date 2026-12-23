@@ -64,6 +64,7 @@ import {isExpandingBracketsModel} from "@/lib/public-s7-expanding-brackets-tools
 import {isEquationStoriesModel} from "@/lib/public-s7-equation-stories-tools";
 import {isOpenIntervalsModel} from "@/lib/public-s7-open-intervals-tools";
 import {isDigitShiftsModel} from "@/lib/public-s7-digit-shifts-tools";
+import {isRoundingReadingsModel} from "@/lib/public-s7-rounding-readings-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -253,6 +254,7 @@ const ExpandingBracketsLab=dynamic(()=>import("./s7-expanding-brackets-lab"));
 const EquationStoriesLab=dynamic(()=>import("./s7-equation-stories-lab"));
 const OpenIntervalsLab=dynamic(()=>import("./s7-open-intervals-lab"));
 const DigitShiftsLab=dynamic(()=>import("./s7-digit-shifts-lab"));
+const RoundingReadingsLab=dynamic(()=>import("./s7-rounding-readings-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -382,6 +384,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isEquationStoriesModel(model))return <EquationStoriesLab model={model} values={values} change={change}/>;
   if(isOpenIntervalsModel(model))return <OpenIntervalsLab model={model} values={values} change={change}/>;
   if(isDigitShiftsModel(model))return <DigitShiftsLab model={model} values={values} change={change}/>;
+  if(isRoundingReadingsModel(model))return <RoundingReadingsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

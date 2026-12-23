@@ -29,6 +29,7 @@ export const lowerLessons=[
   lower(7,"2.6","Inequalities","openIntervals","inequalities","equations-inequalities"),
   lower(7,"2.R","Expressions, formulae and equations · Check your progress","expressionsReview","expressions-review","algebra-basics","formulas","equations-inequalities"),
   lower(7,"3.1","Multiplying and dividing by powers of 10","digitShifts","powers-of-ten","place-value"),
+  lower(7,"3.2","Rounding","roundingReadings","rounding","place-value"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding"},

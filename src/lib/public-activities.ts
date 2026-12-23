@@ -123,6 +123,7 @@ import {expandingBracketsLabs} from "./public-s7-expanding-brackets-tools";
 import {equationStoriesLabs} from "./public-s7-equation-stories-tools";
 import {openIntervalsLabs} from "./public-s7-open-intervals-tools";
 import {digitShiftsLabs} from "./public-s7-digit-shifts-tools";
+import {roundingReadingsLabs} from "./public-s7-rounding-readings-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -202,6 +203,7 @@ export const activities={
   ...equationStoriesLabs,
   ...openIntervalsLabs,
   ...digitShiftsLabs,
+  ...roundingReadingsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
