@@ -22,6 +22,7 @@ import {decimalOrderDeck} from "../../src/lib/public-s7-decimal-order-deck";
 import {decimalSumsDeck} from "../../src/lib/public-s7-decimal-sums-deck";
 import {decimalProductsDeck} from "../../src/lib/public-s7-decimal-products-deck";
 import {decimalDivisionDeck} from "../../src/lib/public-s7-decimal-division-deck";
+import {decimalStrategiesDeck} from "../../src/lib/public-s7-decimal-strategies-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -312,4 +313,10 @@ checkLower(decimalDivisionDeck,[
   [25,[168,2,7,24,2],/Product 1.68 · exact match/],
   [27,[13,97,7],/Digit 7 · remainder 6/],
   [46,[2,1,6,4,4],/21.64 ÷ 4 · 5.4 to 1 d.p./]
+]);
+
+checkLower(decimalStrategiesDeck,[
+  [1,[125,8,2,0],/Both equal 20.00/],
+  [3,[635,19,1],/Exact product 120.65/],
+  [37,[2750,1425,850,6,2,4],/637.50 m needed · \$148 · 12.50 m spare/]
 ]);

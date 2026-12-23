@@ -2106,3 +2106,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/dividing-decimals` with 49 original questions, worked explanations and a 60-minute route. Completed the division strand of 7Nf.08 (SoW 31/4). A stepped short division diagram, inverse check, multiple table and five-die activity cover remainders, internal zeros and rounding. Tested all 7776 ordered dice outcomes and every supported divisor.
 - Checked independent answers and self-checks, 465 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 102 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 4.5 · 0862 Stage 7 Making decimal calculations easier
+
+- Added `/lessons/0862/stage-7/making-decimal-calculations-easier` with 42 original questions, worked explanations and a 60-minute route. SoW 27/5 and 31/2–5 cover 7Nf.04, .07–08 and TWM.07. Pupils critique operations on factors and divisors, compare partial products and calculate a sports festival paint order. Tested all 336 orders in the lab for cost and coverage.
+- Checked independent answers and self-checks, 468 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 200 task-version mappings and 22 read-only checksums.

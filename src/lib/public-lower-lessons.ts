@@ -35,6 +35,7 @@ export const lowerLessons=[
   lower(7,"4.2","Adding and subtracting decimals","decimalSums","adding-and-subtracting-decimals","calculating-decimals"),
   lower(7,"4.3","Multiplying decimals","decimalProducts","multiplying-decimals","calculating-decimals"),
   lower(7,"4.4","Dividing decimals","decimalDivision","dividing-decimals","calculating-decimals"),
+  lower(7,"4.5","Making decimal calculations easier","decimalStrategies","making-decimal-calculations-easier","calculating-fractions","calculating-decimals"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals"},

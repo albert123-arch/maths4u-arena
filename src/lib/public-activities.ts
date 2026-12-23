@@ -128,6 +128,7 @@ import {decimalOrderLabs} from "./public-s7-decimal-order-tools";
 import {decimalSumsLabs} from "./public-s7-decimal-sums-tools";
 import {decimalProductsLabs} from "./public-s7-decimal-products-tools";
 import {decimalDivisionLabs} from "./public-s7-decimal-division-tools";
+import {decimalStrategiesLabs} from "./public-s7-decimal-strategies-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -212,6 +213,7 @@ export const activities={
   ...decimalSumsLabs,
   ...decimalProductsLabs,
   ...decimalDivisionLabs,
+  ...decimalStrategiesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
