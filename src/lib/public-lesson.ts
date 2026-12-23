@@ -118,7 +118,8 @@ export const course=[
   {name:"Chapter review",section:"20.R",path:lessonPath+"/histograms-and-frequency-distribution-review",anchor:"show",id:"distributionsReview",topic:"statistics-histograms"},
   {name:"Working with ratio",section:"21.1",path:lessonPath+"/working-with-ratio",anchor:"show",id:"workingRatio",topic:"ratio-simplifying"},
   {name:"Ratio and scale",section:"21.2",path:lessonPath+"/ratio-and-scale",anchor:"show",id:"ratioScale",topic:"ratio-scale"},
-  {name:"Rates",section:"21.3",path:lessonPath+"/rates",anchor:"show",id:"rates",topic:"rates-speed-units"}
+  {name:"Rates",section:"21.3",path:lessonPath+"/rates",anchor:"show",id:"rates",topic:"rates-speed-units"},
+  {name:"Kinematic graphs",section:"21.4",path:lessonPath+"/kinematic-graphs",anchor:"show",id:"kinematic",topic:"practical-graphs-distance"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams","21":"Ratio, rate and proportion"};
@@ -190,6 +191,7 @@ export const pathLessons={
   "statistics-quartiles-and-spread":"quartiles","statistics-histograms":"averagesReview",
   "time-units":"time","time-elapsed":"time","time-timetables":"time","rates-speed-units":"time","rates-average-journeys":"time","rates-pay-exchange":"time",
   "bounds-single-measurements":"bounds","bounds-error-intervals":"bounds","bounds-sums-products":"bounds","bounds-quotients-decisions":"bounds",
+  "practical-graphs-distance":"kinematic","practical-graphs-speed":"kinematic",
   "practical-graphs-conversion":"conversions","practical-graphs-straight-rates":"conversions",
   "money-totals-and-change":"money","money-exchange-rates":"money",
   "equations-linear-simultaneous":"simultaneous",
@@ -221,11 +223,11 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "inequalities-graph-regions":["programming"],"equations-quadratic":["completing","formula"],
   "equations-model":["simultaneous"],"equations-fractional":["simultaneous","rationalExpressions"],"coordinate-drawing-lines":["simultaneous","parabola"],
   "coordinate-equations":["derived"],"coordinate-perpendicular":["derived"],
-  "coordinate-grid-gradients":["gradient"],
+  "practical-graphs-straight-rates":["kinematic"],"coordinate-grid-gradients":["gradient","kinematic"],
   "exponential-growth-decay-growth":["nonlinear"],"graphs-functions-graphical-equations":["intersections","nonlinear"],"graphs-functions-reciprocal-plots":["intersections"],
   "graphs-functions-quadratic-plots":["levels","intersections"],"sketch-parabolas":["levels"],
-  "rates-average-journeys":["rates"],"rates-flow-fuel":["rates"],"time-elapsed":["rates"],
-  "rates-speed-units":["reciprocal","rates"],"time-clocks":["time"],"rates-pay-exchange":["conversions","earning","rates"],
+  "rates-average-journeys":["rates","kinematic"],"rates-flow-fuel":["rates"],"time-elapsed":["rates"],
+  "rates-speed-units":["reciprocal","rates","kinematic"],"time-clocks":["time"],"rates-pay-exchange":["conversions","earning","rates"],
   "percentages-amounts":["earning"],"money-totals-and-change":["earning","borrowing","buying"],"money-exchange-rates":["earning"],"money-simple-interest":["earning","borrowing"],
   "money-compound-interest":["borrowing"],
   "percentages-change-and-points":["buying"],"percentages-increase-decrease":["buying"],"percentages-reverse":["buying"],"percentages-successive":["buying"],

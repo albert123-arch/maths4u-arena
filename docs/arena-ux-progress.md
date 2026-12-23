@@ -1901,3 +1901,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/rates` with 33 original tasks, 30 on the 60-minute route, nine examples and six models for C/E1.12 and C/E1.15. Includes a distance triangle, flow balance, speed units and comparisons of moving versus elapsed averages.
 - Recomputed every key and checked 60 SVG states. Resolved a model identifier collision with 15.3 before commit. All 362 native tests, ESLint, isolated Webpack and five Edge tests at 375/1280 passed, including touch, A4, keyboard and no-JS checks. Twelve Practice views, 283 mappings and 22 read-only checksums matched.
+
+### 2026-12-23 · Public lesson 21.4 · 0580 Kinematic graphs
+
+- Added `/lessons/0580/kinematic-graphs` with 77 original checks, 31 timed questions, fifteen examples and seven interactive models. C/E2.9 travel tables and graph construction lead to E2.9 gradient and speed–time area with C/E1.12 whole-trip averages. Includes missing-point drawing, signed gradients, vertical flight and linked speed and distance traces.
+- Verified all trip vertices and distances, independent keys, selection combinations and 145 SVG states. Passed 365 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, keyboard and pointer plotting, touch, A4 and no JS. Matched twelve Practice views, 297 mappings and 22 read-only table checksums.

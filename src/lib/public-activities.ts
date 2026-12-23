@@ -93,6 +93,7 @@ import {distributionsReviewLabs} from "./public-frequency-distribution-review-to
 import {workingRatioLabs} from "./public-working-with-ratio-tools";
 import {ratioScaleLabs} from "./public-ratio-and-scale-tools";
 import {ratesLabs} from "./public-rates-tools";
+import {kinematicLabs} from "./public-kinematic-graphs-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -142,6 +143,7 @@ export const activities={
   ...workingRatioLabs,
   ...ratioScaleLabs,
   ...ratesLabs,
+  ...kinematicLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

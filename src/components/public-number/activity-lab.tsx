@@ -34,6 +34,7 @@ import {isDistributionsReviewModel} from "@/lib/public-frequency-distribution-re
 import {isWorkingRatioModel} from "@/lib/public-working-with-ratio-tools";
 import {isRatioScaleModel} from "@/lib/public-ratio-and-scale-tools";
 import {isRatesModel} from "@/lib/public-rates-tools";
+import {isKinematicModel} from "@/lib/public-kinematic-graphs-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -193,6 +194,7 @@ const DistributionsReviewLab=dynamic(()=>import("./frequency-distribution-review
 const WorkingRatioLab=dynamic(()=>import("./working-with-ratio-lab"));
 const RatioScaleLab=dynamic(()=>import("./ratio-and-scale-lab"));
 const RatesLab=dynamic(()=>import("./rates-lab"));
+const KinematicLab=dynamic(()=>import("./kinematic-graphs-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -292,6 +294,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isWorkingRatioModel(model))return <WorkingRatioLab model={model} values={values} change={change}/>;
   if(isRatioScaleModel(model))return <RatioScaleLab model={model} values={values} change={change}/>;
   if(isRatesModel(model))return <RatesLab model={model} values={values} change={change}/>;
+  if(isKinematicModel(model))return <KinematicLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
