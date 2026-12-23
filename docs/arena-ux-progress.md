@@ -1906,3 +1906,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/kinematic-graphs` with 77 original checks, 31 timed questions, fifteen examples and seven interactive models. C/E2.9 travel tables and graph construction lead to E2.9 gradient and speed–time area with C/E1.12 whole-trip averages. Includes missing-point drawing, signed gradients, vertical flight and linked speed and distance traces.
 - Verified all trip vertices and distances, independent keys, selection combinations and 145 SVG states. Passed 365 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, keyboard and pointer plotting, touch, A4 and no JS. Matched twelve Practice views, 297 mappings and 22 read-only table checksums.
+
+### 2026-12-23 · Public lesson 21.5 · 0580 Proportion
+
+- Added `/lessons/0580/proportion` with 52 original checks, 30 timed questions, eleven examples and eight models. SoW C/E1.11, C/E1.12 and C/E2.9 link unit prices, fixed charges, conversion graphs, recipes and work shared by changing teams. Algebraic proportion is reserved for E2.8.
+- Recomputed all answers and checked pack counts, recipe limits, conversion direction and fixed work. Passed 88 SVG states, 368 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, keyboard, pointer, touch, A4 and no JS. Fourteen Practice views, 338 mappings and 22 read-only checksums matched.

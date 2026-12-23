@@ -94,6 +94,7 @@ import {workingRatioLabs} from "./public-working-with-ratio-tools";
 import {ratioScaleLabs} from "./public-ratio-and-scale-tools";
 import {ratesLabs} from "./public-rates-tools";
 import {kinematicLabs} from "./public-kinematic-graphs-tools";
+import {proportionLabs} from "./public-proportion-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -144,6 +145,7 @@ export const activities={
   ...ratioScaleLabs,
   ...ratesLabs,
   ...kinematicLabs,
+  ...proportionLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
