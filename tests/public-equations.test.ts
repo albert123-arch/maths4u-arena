@@ -21,7 +21,7 @@ test("6.2 both parts, exact answer keys and previous index launches",()=>{
   for(const g of deck.groups){
     const sections=publicLessonsFor(g.reading!).map(d=>d.section);
     const expected=g.reading==="equations-fractional"?["6.2","14.1","14.8"]:
-      g.reading==="equations-model"?["6.2","14.1"]:g.reading!.startsWith("indices-")?["2.5","6.2"]:["6.2"];
+      g.reading==="equations-model"?["6.2","14.1","22.1"]:g.reading!.startsWith("indices-")?["2.5","6.2"]:["6.2","22.1"];
     assert.deepEqual(sections,expected);
   }
   for(const q of deck.fullLesson.filter(q=>q.format==="value"&&![12,36].includes(q.n))){

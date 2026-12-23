@@ -97,6 +97,7 @@ import {kinematicLabs} from "./public-kinematic-graphs-tools";
 import {proportionLabs} from "./public-proportion-tools";
 import {variationLabs} from "./public-direct-and-inverse-proportion-tools";
 import {ratioChangeLabs} from "./public-changing-amounts-by-ratio-tools";
+import {settingUpLabs} from "./public-setting-up-equations-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -150,6 +151,7 @@ export const activities={
   ...proportionLabs,
   ...variationLabs,
   ...ratioChangeLabs,
+  ...settingUpLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

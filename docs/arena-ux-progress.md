@@ -1926,3 +1926,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/ratio-rate-and-proportion-review` with 46 original checks, 36 selected for one hour and ten examples across seventeen models. C/E1.11, C/E1.12, C/E4.3 and C/E2.9 lead to E2.8 and E2.9. Connected tasks cover festival allocations, timing a train and comparing two vehicles.
 - Independently checked all keys and the maximum separation from successive areas. Passed 375 native tests, isolated Webpack, five Edge tests at 375/1280, keyboard, touch, A4 and no JS. Removed an unused constant and rechecked focused tests and ESLint. All sixteen Practice views, 419 mappings and 22 read-only checksums matched.
+
+### 2026-12-23 · Public lesson 22.1 · 0580 Setting up equations to solve problems
+
+- Added `/lessons/0580/setting-up-equations` with 67 original questions, worked solutions and a 60-minute route. C/E2.1 and C/E2.5 lead from the order of operations to comparisons. E2.5 and E2.10 extend to valid roots and restricted time windows. Explore rectangle boundaries, polygon diagonals, similar cuts, threshold graphs and a rotating open cylinder.
+- Verified mathematical keys, self-checks, 377 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 10 Practice views, 241 mappings and 22 read-only checksums.

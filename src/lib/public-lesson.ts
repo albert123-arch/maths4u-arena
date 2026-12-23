@@ -123,10 +123,11 @@ export const course=[
   {name:"Proportion",section:"21.5",path:lessonPath+"/proportion",anchor:"show",id:"proportion",topic:"ratio-best-value"},
   {name:"Direct and inverse proportion in algebraic terms",section:"21.6",path:lessonPath+"/direct-and-inverse-proportion",anchor:"show",id:"variation",topic:"proportion-direct-linear"},
   {name:"Increasing and decreasing amounts by a given ratio",section:"21.7",path:lessonPath+"/changing-amounts-by-ratio",anchor:"show",id:"ratioChange",topic:"ratio-simplifying"},
-  {name:"Chapter review",section:"21.R",path:lessonPath+"/ratio-rate-and-proportion-review",anchor:"show",id:"ratioReview",topic:"ratio-simplifying"}
+  {name:"Chapter review",section:"21.R",path:lessonPath+"/ratio-rate-and-proportion-review",anchor:"show",id:"ratioReview",topic:"ratio-simplifying"},
+  {name:"Setting up equations to solve problems",section:"22.1",path:lessonPath+"/setting-up-equations",anchor:"show",id:"settingUp",topic:"equations-model"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams","21":"Ratio, rate and proportion"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams","21":"Ratio, rate and proportion","22":"More equations, formulae and functions"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -227,12 +228,13 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "manipulation-common-factors":["quadratics","leading"],"manipulation-grouping-identities":["quadratics","leading"],
   "manipulation-quadratic-cubic-factors":["quadratics","leading"],"af-factorise-and-restrict":["rationalExpressions"],
   "indices-ii-direct-index-equations":["equations"],"indices-ii-common-base-equations":["equations"],
-  "inequalities-graph-regions":["programming"],"equations-quadratic":["completing","formula"],
-  "equations-model":["simultaneous"],"equations-fractional":["simultaneous","rationalExpressions"],"coordinate-drawing-lines":["simultaneous","parabola"],
+  "inequalities-graph-regions":["programming"],"equations-quadratic":["completing","formula","settingUp"],
+  "equations-linear":["settingUp"],"mensuration-prism-surface":["settingUp"],
+  "equations-model":["simultaneous","settingUp"],"equations-fractional":["simultaneous","rationalExpressions"],"coordinate-drawing-lines":["simultaneous","parabola"],
   "coordinate-equations":["derived"],"coordinate-perpendicular":["derived"],
   "practical-graphs-straight-rates":["kinematic","proportion"],"coordinate-grid-gradients":["gradient","kinematic"],
   "exponential-growth-decay-growth":["nonlinear"],"graphs-functions-graphical-equations":["intersections","nonlinear"],"graphs-functions-reciprocal-plots":["intersections"],
-  "graphs-functions-quadratic-plots":["levels","intersections"],"sketch-parabolas":["levels"],
+  "graphs-functions-quadratic-plots":["levels","intersections","settingUp"],"sketch-parabolas":["levels"],
   "rates-average-journeys":["rates","kinematic"],"rates-flow-fuel":["rates"],"time-elapsed":["rates"],
   "rates-speed-units":["reciprocal","rates","kinematic"],"time-clocks":["time"],"rates-pay-exchange":["conversions","earning","rates"],
   "percentages-amounts":["earning"],"money-totals-and-change":["earning","borrowing","buying"],"money-exchange-rates":["earning"],"money-simple-interest":["earning","borrowing"],
