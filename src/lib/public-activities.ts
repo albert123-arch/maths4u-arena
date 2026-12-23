@@ -80,6 +80,7 @@ import {levelsLabs} from "./public-horizontal-levels-tools";
 import {intersectionsLabs} from "./public-curve-intersections-tools";
 import {nonlinearLabs} from "./public-nonlinear-graphs-tools";
 import {gradientLabs} from "./public-curve-gradient-tools";
+import {derivedLabs} from "./public-derived-functions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -116,6 +117,7 @@ export const activities={
   ...intersectionsLabs,
   ...nonlinearLabs,
   ...gradientLabs,
+  ...derivedLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

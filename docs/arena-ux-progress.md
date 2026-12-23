@@ -1836,3 +1836,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/finding-the-gradient-of-a-curve` for E2.12 with C/E3.3 and C/E2.9. All 17 original questions fit the 60-minute route, with seven worked examples and four models. The three new SVG labs let learners pivot a line, shorten a chord and read rates in context.
 - Checked all numerical answers, 32 selection subsets, centred slopes, reading triangles and 50 renders. Corrected the trolley tangent readings before the final build. Passed 326 native tests, ESLint, isolated Webpack, five Edge tests including A4 and touch, keyboard and no JS. Matched six Practice views at 375/1280, 154 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 18.7 · 0580 Derived functions
+
+- Added `/lessons/0580/derived-functions` for E2.12, E3.5 and E3.6 with a separate optional normal using E3.7. The 60-minute route selects 29 of 126 original questions, with 12 worked examples and seven models. Switch between function and derivative, compare tangents and explore an open 3D tray with its net.
+- Checked numerical keys and 26 symbolic derivatives at nine inputs, all choice subsets, 299 tray settings, centred differences and 196 renders. Passed 329 native tests, ESLint, isolated Webpack and five Edge tests, including touch and A4. Checked keyboard, 3D drag and no JS. Matched 12 Practice views at 375/1280, 312 mappings and 22 read-only checksums.
