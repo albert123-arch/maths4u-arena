@@ -1941,3 +1941,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/functions-and-function-notation` with 173 original questions, worked solutions and a 60-minute route. E2.13 covers mapping notation, domain, range, composition and inverses, supported by E2.5 input equations and E2.3 quotient restrictions. Four new SVG tools trace exact signed and fractional inputs, interval images, swapped order and reflected branches.
 - Verified mathematical keys, self-checks, 382 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 12 Practice views, 300 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 22.R · 0580 Chapter review
+
+- Added `/lessons/0580/more-equations-formulae-and-functions-review` with 53 original questions, worked solutions and a 60-minute route. C/E2.1, C/E2.5, E2.5, E2.13 and C/E2.6 link 20 summary checks, 17 exam-style prompts, 13 timed challenges and three exits. Fifteen interactive models support equations, signed roots, inverse branches and boundary tests.
+- Verified mathematical keys, self-checks, 383 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 20 Practice views, 461 mappings and 22 read-only checksums.
