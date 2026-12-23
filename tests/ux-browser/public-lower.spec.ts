@@ -10,6 +10,7 @@ import {integersReviewDeck} from "../../src/lib/public-s7-integers-review-deck";
 import {numberPropertiesDeck} from "../../src/lib/public-s7-number-properties-deck";
 import {expressionWordsDeck} from "../../src/lib/public-s7-expression-words-deck";
 import {formulaValuesDeck} from "../../src/lib/public-s7-formula-values-deck";
+import {likeTermsDeck} from "../../src/lib/public-s7-like-terms-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -216,4 +217,10 @@ checkLower(formulaValuesDeck,[
   [1,[11,8,1],/Area 88 square units · perimeter 38 units/],
   [3,[72,8,3,1],/T = 72 ÷ 8 = 9/],
   [28,[175,65,2,3,1],/Total 545 cents · \$5[.]45/]
+]);
+
+checkLower(likeTermsDeck,[
+  [31,[3,-2,5,1,6],/Middle 3x−2y and 5x−2y · top 8x−4y/],
+  [38,[5,-3,4,0,1],/Collected · 2xy\+4x/],
+  [62,[3,4,1,2,1],/Combined term · x\/4/]
 ]);

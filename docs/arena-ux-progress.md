@@ -2046,3 +2046,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/using-expressions-and-formulae` with 54 original questions, worked explanations and a 60-minute route. Stage 7 SoW table 12 row 3 and table 14 row 3 (7Ae.02, 7Ae.05, TWM.07). A 34-question route includes consistent time and money units, a receipt in cents or dollars, an area grid, a missing-input model and checks on equivalent expressions.
 - Checked independent answers and self-checks, 431 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 44 task-version mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 2.3 · 0862 Stage 7 Collecting like terms
+
+- Added `/lessons/0862/stage-7/collecting-like-terms` with 71 original questions, worked explanations and a 60-minute route. 7Ae.02–03 and TWM.07, SoW table 12 row 3. Signed terms, reordered products, algebra walls and fraction strips follow the five-part sequence. Checked exact equivalence, rejection of unfinished integer sums, all signed strip combinations and reverse wall sums.
+- Checked independent answers and self-checks, 434 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 88 task-version mappings and 22 read-only checksums.
