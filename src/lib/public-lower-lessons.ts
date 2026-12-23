@@ -32,6 +32,7 @@ export const lowerLessons=[
   lower(7,"3.2","Rounding","roundingReadings","rounding","place-value"),
   lower(7,"3.R","Place value and rounding · Check your progress","placeRoundingReview","place-value-review","place-value"),
   lower(7,"4.1","Ordering decimals","decimalOrder","ordering-decimals","fraction-links","calculating-decimals"),
+  lower(7,"4.2","Adding and subtracting decimals","decimalSums","adding-and-subtracting-decimals","calculating-decimals"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals"},

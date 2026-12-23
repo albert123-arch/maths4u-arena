@@ -2091,3 +2091,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/ordering-decimals` with 75 original questions, worked explanations and a 60-minute route. Covered 7Nf.01 and .06 (SoW 29/3) with 7Nf.07–08 arithmetic warm-ups (31/3–5). Learners locate the first different column, replace a digit, compare common units and mark thousandths between endpoints. Included a hundred square, all four comparison signs and mixed representations.
 - Checked independent answers and self-checks, 456 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 226 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 4.2 · 0862 Stage 7 Adding and subtracting decimals
+
+- Added `/lessons/0862/stage-7/adding-and-subtracting-decimals` with 54 original questions, worked explanations and a 60-minute route. SoW 31/3 covers 7Nf.07. Pupils estimate first, adjust a near-integer jump, use aligned columns, compare the sum and gap of two bars and predict a signed journey through zero. Independent tests cover both operations with either sign.
+- Checked independent answers and self-checks, 459 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 102 task-version mappings and 22 read-only checksums.
