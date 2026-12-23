@@ -1881,3 +1881,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/cumulative-frequency` with 62 original checks, 29 timed prompts in 60 minutes, eleven examples and seven models. Matched SoW E9.6 upper limits, cumulative totals, class recovery, medians, percentiles and IQR with E9.3 estimates and C/E9.2 interpretation. Students can plot a missing total, trace readings and switch unequal samples between counts and percentages.
 - Independently checked interpolations, keys, all answer selections, flat intervals, inverse readings and percentage scaling. Passed 105 SVG states, 350 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, keyboard, pointer, touch, A4 and no JS. All twelve Practice views, 288 mappings and 22 read-only checksums matched.
+
+### 2026-12-23 · Public lesson 20.R · 0580 Chapter review
+
+- Added `/lessons/0580/histograms-and-frequency-distribution-review` with 33 original checks, 26 on the 60-minute route, seven examples and five models. Linked graphs, time windows and trial sectors cover E9.7, E9.6 and E9.3 alongside Core and Extended C/E9.1 and C/E9.4. All review tasks use newly authored data.
+- Verified counts, areas, interpolated thresholds, percentages, angles and all option combinations. Passed 59 SVG states, 352 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, pointer, keyboard, touch, A4 and no JS. Ten Practice views, 238 mappings and 22 read-only checksums matched.

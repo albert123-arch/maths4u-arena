@@ -89,6 +89,7 @@ import {circleAnglesLabs} from "./public-circle-angles-tools";
 import {symmetryReviewLabs} from "./public-symmetry-review-tools";
 import {histogramsLabs} from "./public-histograms-tools";
 import {cumulativeLabs} from "./public-cumulative-frequency-tools";
+import {distributionsReviewLabs} from "./public-frequency-distribution-review-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -134,6 +135,7 @@ export const activities={
   ...symmetryReviewLabs,
   ...histogramsLabs,
   ...cumulativeLabs,
+  ...distributionsReviewLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
