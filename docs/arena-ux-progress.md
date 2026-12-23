@@ -1971,3 +1971,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/using-tree-diagrams-to-show-outcomes` with 28 original questions, worked solutions and a 60-minute route. C/E8.3, C/E8.1, C/E8.2, C1.2 and E1.2 connect nine interactive models. New selectable tree paths and a matching ordered grid show why colour paths can have unequal probabilities. Forecasts and two- and three-set counts are checked separately.
 - Verified mathematical keys, self-checks, 395 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 12 Practice views, 312 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 24.2 · 0580 Calculating probability from tree diagrams
+
+- Added `/lessons/0580/calculating-probability-from-tree-diagrams` with 26 original questions, worked solutions and a 60-minute route. C/E8.3 and C/E8.1 connect the independent forks of a tree with a selectable area diagram, including substitution of unequal branch weights, disjoint paths, replacement and complements.
+- Verified mathematical keys, self-checks, 397 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 4 Practice views, 104 mappings and 22 read-only checksums.

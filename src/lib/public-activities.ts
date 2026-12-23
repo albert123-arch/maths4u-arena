@@ -104,6 +104,7 @@ import {planeMovesLabs} from "./public-simple-plane-transformations-tools";
 import {vectorsLabs} from "./public-vectors-tools";
 import {furtherMovesLabs} from "./public-further-transformations-tools";
 import {treeOutcomesLabs} from "./public-using-tree-diagrams-to-show-outcomes-tools";
+import {treeProbabilityLabs} from "./public-calculating-probability-from-tree-diagrams-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -164,6 +165,7 @@ export const activities={
   ...vectorsLabs,
   ...furtherMovesLabs,
   ...treeOutcomesLabs,
+  ...treeProbabilityLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
