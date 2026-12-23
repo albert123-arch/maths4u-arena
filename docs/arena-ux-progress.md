@@ -1831,3 +1831,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/other-non-linear-graphs` for E2.10, E2.11, E1.17 and Core recognition of lines and quadratics. The full lesson has 61 original questions, with 25 in 60 minutes, nine worked examples and eight models. Six new SVG investigations include a zoomed cubic, two reflections and temperature above ambient.
 - Verified 56 quantitative keys, 128 choice subsets, 17,629 cubic configurations and 182 renders. Passed 323 native tests, ESLint, isolated Webpack and five Edge tests. Also checked visual scales, keyboard, no JS and A4. Matched 14 Practice views at 375/1280, 363 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 18.6 · 0580 Finding the gradient of a curve
+
+- Added `/lessons/0580/finding-the-gradient-of-a-curve` for E2.12 with C/E3.3 and C/E2.9. All 17 original questions fit the 60-minute route, with seven worked examples and four models. The three new SVG labs let learners pivot a line, shorten a chord and read rates in context.
+- Checked all numerical answers, 32 selection subsets, centred slopes, reading triangles and 50 renders. Corrected the trolley tangent readings before the final build. Passed 326 native tests, ESLint, isolated Webpack, five Edge tests including A4 and touch, keyboard and no JS. Matched six Practice views at 375/1280, 154 mappings and 22 read-only checksums.

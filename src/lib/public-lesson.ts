@@ -104,7 +104,8 @@ export const course=[
   {name:"Drawing reciprocal graphs (the hyperbola)",section:"18.2",path:lessonPath+"/drawing-reciprocal-graphs",anchor:"show",id:"reciprocal",topic:"graphs-functions-reciprocal-plots"},
   {name:"Using graphs to solve quadratic equations",section:"18.3",path:lessonPath+"/using-graphs-to-solve-quadratic-equations",anchor:"show",id:"levels",topic:"graphs-functions-graphical-equations"},
   {name:"Using graphs to solve simultaneous linear and non-linear equations",section:"18.4",path:lessonPath+"/using-graphs-to-solve-simultaneous-equations",anchor:"show",id:"intersections",topic:"graphs-functions-graphical-equations"},
-  {name:"Other non-linear graphs",section:"18.5",path:lessonPath+"/other-non-linear-graphs",anchor:"show",id:"nonlinear",topic:"graphs-functions-cubic-plots"}
+  {name:"Other non-linear graphs",section:"18.5",path:lessonPath+"/other-non-linear-graphs",anchor:"show",id:"nonlinear",topic:"graphs-functions-cubic-plots"},
+  {name:"Finding the gradient of a curve",section:"18.6",path:lessonPath+"/finding-the-gradient-of-a-curve",anchor:"show",id:"gradient",topic:"diff-tangent-estimates"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs"};
@@ -177,6 +178,7 @@ export const pathLessons={
   "equations-linear-simultaneous":"simultaneous",
   "inequalities-one-sided-number-line":"inequalities","inequalities-bounded-number-line":"inequalities","inequalities-solving-linear":"inequalities","inequalities-chained-inequalities":"inequalities",
   "inequalities-graph-one-boundary":"regions","inequalities-graph-regions":"regions",
+  "diff-tangent-estimates":"gradient","practical-graphs-tangents":"gradient",
   "graphs-functions-cubic-plots":"nonlinear","sketch-cubics":"nonlinear","graphs-functions-fractional-power-plots":"nonlinear",
   "graphs-functions-exponential-plots":"nonlinear","sketch-exponentials":"nonlinear",
   "graphs-functions-graphical-equations":"levels",
@@ -200,6 +202,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "indices-ii-direct-index-equations":["equations"],"indices-ii-common-base-equations":["equations"],
   "inequalities-graph-regions":["programming"],"equations-quadratic":["completing","formula"],
   "equations-model":["simultaneous"],"equations-fractional":["simultaneous","rationalExpressions"],"coordinate-drawing-lines":["simultaneous","parabola"],
+  "coordinate-grid-gradients":["gradient"],
   "exponential-growth-decay-growth":["nonlinear"],"graphs-functions-graphical-equations":["intersections","nonlinear"],"graphs-functions-reciprocal-plots":["intersections"],
   "graphs-functions-quadratic-plots":["levels","intersections"],"sketch-parabolas":["levels"],
   "rates-speed-units":["reciprocal"],"time-clocks":["time"],"rates-pay-exchange":["conversions","earning"],
