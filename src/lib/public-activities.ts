@@ -141,6 +141,7 @@ import {fractionProductsLabs} from "./public-s7-fraction-products-tools";
 import {fractionDivisionLabs} from "./public-s7-fraction-division-tools";
 import {fractionStrategiesLabs} from "./public-s7-fraction-strategies-tools";
 import {fractionAveragesLabs} from "./public-s7-fraction-averages-tools";
+import {shapeSymmetryLabs} from "./public-s7-shape-symmetry-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -238,6 +239,7 @@ export const activities={
   ...fractionDivisionLabs,
   ...fractionStrategiesLabs,
   ...fractionAveragesLabs,
+  ...shapeSymmetryLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

@@ -39,6 +39,7 @@ import {fractionDivisionDeck} from "../../src/lib/public-s7-fraction-division-de
 import {fractionStrategiesDeck} from "../../src/lib/public-s7-fraction-strategies-deck";
 import {fractionsReviewDeck} from "../../src/lib/public-s7-fractions-review-deck";
 import {fractionAveragesDeck} from "../../src/lib/public-s7-fraction-averages-deck";
+import {shapeSymmetryDeck} from "../../src/lib/public-s7-shape-symmetry-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -448,4 +449,10 @@ checkLower(fractionsReviewDeck,[
 checkLower(fractionAveragesDeck,[
   [1,[8,10,10,12,20,1],/Mean 1 · median 5\/6 · mode 5\/6 · range 1/],
   [6,[18,6,34,1],/Mean and median 3\/2 · mode 1 and 2 · range 1/]
+]);
+
+checkLower(shapeSymmetryDeck,[
+  [10,[7,1,2,0],/Match · mirror lines 0 · order 7/],
+  [18,[387,6,1],/Match · mirror lines 0 · order 2/],
+  [26,[4,60,0,1],/No match · mirror lines 0 · order 3/]
 ]);

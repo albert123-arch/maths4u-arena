@@ -52,9 +52,10 @@ export const lowerLessons=[
   lower(7,"7.5","Making fraction calculations easier","fractionStrategies","making-fraction-calculations-easier","calculating-fractions"),
   lower(7,"7.R","Fractions · Check your progress","fractionsReview","fractions-review","calculating-fractions","fraction-links"),
   lower(7,"7.P","Project 3 · Fraction averages","fractionAverages","fraction-averages","fraction-links","calculating-fractions","averages-range"),
+  lower(7,"8.1","Identifying the symmetry of 2D shapes","shapeSymmetry","identifying-the-symmetry-of-2d-shapes","polygons-symmetry"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
-  7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions"},
+  7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry"},
   8:{},
   9:{}
 };

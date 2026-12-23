@@ -2191,3 +2191,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/fraction-averages` with 9 original questions, worked explanations and a 60-minute route. Aligned to 7Nf.06, 7Nf.02, TWM.04 and linked 7Ss.04 (SoW 29/3, 33/2, 59/2). Explored fixed averages and varying range using fractional robot times. Checked 4,000 frequency distributions, 33 SVG renders and all seven Chapter 7 routes at both widths.
 - Checked independent answers and self-checks, 505 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 318 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 8.1 · 0862 Stage 7 Identifying the symmetry of 2D shapes
+
+- Added `/lessons/0862/stage-7/identifying-the-symmetry-of-2d-shapes` with 33 original questions, worked explanations and a 60-minute route. SoW 19/4 (7Gg.10) covers the five-tip star, constructions with specified symmetry and why the minimum order is one. Validated all 512 mosaics against eight independent permutations, 21 outlines and 46 SVG renders.
+- Checked independent answers and self-checks, 508 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 100 task-version mappings and 22 read-only checksums.
