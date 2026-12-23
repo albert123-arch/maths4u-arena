@@ -114,6 +114,7 @@ import {kinematicDeck} from "../../src/lib/public-kinematic-graphs-deck";
 import {proportionDeck} from "../../src/lib/public-proportion-deck";
 import {variationDeck} from "../../src/lib/public-direct-and-inverse-proportion-deck";
 import {ratioChangeDeck} from "../../src/lib/public-changing-amounts-by-ratio-deck";
+import {ratioReviewDeck} from "../../src/lib/public-ratio-rate-and-proportion-review-deck";
 import {programmingDeck} from "../../src/lib/public-programming-deck";
 import {directedDeck} from "../../src/lib/public-directed-deck";
 import {rootsDeck} from "../../src/lib/public-power-deck";
@@ -131,7 +132,7 @@ const expectWidth=async (p:Page)=>{
   expect(errors).toEqual([]);
 };
 
-for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck,scaleDrawingsDeck,bearingsDeck,rightTriangleRatiosDeck,trigProblemsDeck,trigGraphsDeck,triangleRulesDeck,triangleAreaDeck,spatialTrigDeck,trigReviewDeck,bivariateDeck,scatterReviewDeck,earningDeck,borrowingDeck,buyingDeck,managingReviewDeck,parabolaDeck,reciprocalDeck,levelsDeck,intersectionsDeck,nonlinearDeck,gradientDeck,derivedDeck,curvedReviewDeck,planeSymmetryDeck,solidSymmetryDeck,circleSymmetryDeck,circleAnglesDeck,symmetryReviewDeck,histogramsDeck,cumulativeDeck,distributionsReviewDeck,workingRatioDeck,ratioScaleDeck,ratesDeck,kinematicDeck,proportionDeck,variationDeck,ratioChangeDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
+for(const deck of [typesDeck,factorsDeck,primesDeck,rootsDeck,directedDeck,orderDeck,roundingDeck,reviewDeck,lettersDeck,substitutionDeck,simplifyingDeck,bracketsDeck,indicesDeck,algebraReviewDeck,anglesDeck,trianglesDeck,quadsDeck,polygonsDeck,circlesDeck,constructionDeck,geometryReviewDeck,collectingDeck,organisingDeck,chartsDeck,statisticsReviewDeck,equivalentDeck,fractionsDeck,percentagesDeck,standardDeck,calculatorDeck,estimationDeck,fractionsReviewDeck,expansionsDeck,equationsDeck,factorisingDeck,rearrangementDeck,equationsReviewDeck,perimeterDeck,netsDeck,solidsDeck,mensurationReviewDeck,chanceDeck,theoryDeck,complementDeck,spacesDeck,eventsDeck,probabilityReviewDeck,sequencesDeck,rationalityDeck,setsDeck,patternsReviewDeck,linesDeck,quadraticsDeck,graphsReviewDeck,pythagorasDeck,similarDeck,similarityDeck,congruenceDeck,shapesReviewDeck,averagesDeck,rangesDeck,frequencyDeck,groupedDeck,quartilesDeck,boxplotsDeck,averagesReviewDeck,structuredReviewDeck,unitsExamDeck,unitsDeck,timeDeck,boundsDeck,conversionsDeck,moneyDeck,measurementReviewDeck,simultaneousDeck,inequalitiesDeck,regionsDeck,programmingDeck,completingDeck,formulaDeck,leadingDeck,rationalExpressionsDeck,furtherEquationsReviewDeck,scaleDrawingsDeck,bearingsDeck,rightTriangleRatiosDeck,trigProblemsDeck,trigGraphsDeck,triangleRulesDeck,triangleAreaDeck,spatialTrigDeck,trigReviewDeck,bivariateDeck,scatterReviewDeck,earningDeck,borrowingDeck,buyingDeck,managingReviewDeck,parabolaDeck,reciprocalDeck,levelsDeck,intersectionsDeck,nonlinearDeck,gradientDeck,derivedDeck,curvedReviewDeck,planeSymmetryDeck,solidSymmetryDeck,circleSymmetryDeck,circleAnglesDeck,symmetryReviewDeck,histogramsDeck,cumulativeDeck,distributionsReviewDeck,workingRatioDeck,ratioScaleDeck,ratesDeck,kinematicDeck,proportionDeck,variationDeck,ratioChangeDeck,ratioReviewDeck])for(const width of [375,1280])test("full public lesson "+deck.section+" · every question and model at "+width,async({page})=>{
   const {fullLesson}=deck;
   test.setTimeout(220000);
   const errors:string[]=[];
@@ -700,6 +701,13 @@ checkPublicRoute(ratioChangeDeck,["ratio-simplifying","ratio-sharing","percentag
   [2,[72,8,14,1,1],/Original 72 · new 126 · change 75%/],[6,[45,8,11,3,1],/Original 120 · new 165/],
   [7,[84,9,9,3,1],/Equal strips cannot have a positive difference/],[8,[18,12,3,2,1],/12 by 8 · same shape/],
   [9,[250,5,6,6,5],/After one 300 · final 250 · factor 1/]
+]);
+
+checkPublicRoute(ratioReviewDeck,[["ratio-simplifying",workingRatioDeck],["ratio-scale",ratioScaleDeck],["rates-average-journeys",ratesDeck],["practical-graphs-distance",kinematicDeck],["practical-graphs-speed",kinematicDeck],["proportion-direct-powers",variationDeck],["ratio-sharing",ratioChangeDeck],["proportion-inverse-powers",variationDeck]],[
+  [1,[165,99,1],/ratio 5 : 3/],[3,[5,40,17],/Top 85 · bottom 680/],[8,[1,43,1],/from base 7 km · travelled 13 km/],
+  [13,[420,7,6,1,1],/Original 420 · new 360/],[27,[65,95,400,1],/26 m × 38 m/],
+  [36,[24,30,75,20,1],/2400 m · 125 s · average 19.2 m\/s/],[40,[7,3,32,8,1],/k = 288 · y = 4.5/],
+  [42,[6,24,12,0,50],/6 s · 15 m\/s · 63 m/]
 ]);
 
 checkPublicRoute(programmingDeck,["inequalities-graph-regions"],[

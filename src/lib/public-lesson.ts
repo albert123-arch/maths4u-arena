@@ -122,7 +122,8 @@ export const course=[
   {name:"Kinematic graphs",section:"21.4",path:lessonPath+"/kinematic-graphs",anchor:"show",id:"kinematic",topic:"practical-graphs-distance"},
   {name:"Proportion",section:"21.5",path:lessonPath+"/proportion",anchor:"show",id:"proportion",topic:"ratio-best-value"},
   {name:"Direct and inverse proportion in algebraic terms",section:"21.6",path:lessonPath+"/direct-and-inverse-proportion",anchor:"show",id:"variation",topic:"proportion-direct-linear"},
-  {name:"Increasing and decreasing amounts by a given ratio",section:"21.7",path:lessonPath+"/changing-amounts-by-ratio",anchor:"show",id:"ratioChange",topic:"ratio-simplifying"}
+  {name:"Increasing and decreasing amounts by a given ratio",section:"21.7",path:lessonPath+"/changing-amounts-by-ratio",anchor:"show",id:"ratioChange",topic:"ratio-simplifying"},
+  {name:"Chapter review",section:"21.R",path:lessonPath+"/ratio-rate-and-proportion-review",anchor:"show",id:"ratioReview",topic:"ratio-simplifying"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams","21":"Ratio, rate and proportion"};

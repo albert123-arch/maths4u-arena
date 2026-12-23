@@ -1921,3 +1921,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/changing-amounts-by-ratio`. Both routes use all twelve original investigations with explicit discussion and experiment time, five examples and three models. C/E1.11 comparisons and changes use links to C/E1.13 percentages and C/E4.4 corresponding lengths.
 - Checked all ratios, inverse operations, equal-term exceptions, diagonal alignment and 48 SVG states. Updated the similarity reader expectation to retain previous links and add 21.7. Passed 373 native tests, ESLint, isolated Webpack, five Edge tests at 375/1280, keyboard, touch, A4 and no JS. Eight Practice views, 206 mappings and 22 read-only checksums matched.
+
+### 2026-12-23 · Public lesson 21.R · 0580 Chapter review
+
+- Added `/lessons/0580/ratio-rate-and-proportion-review` with 46 original checks, 36 selected for one hour and ten examples across seventeen models. C/E1.11, C/E1.12, C/E4.3 and C/E2.9 lead to E2.8 and E2.9. Connected tasks cover festival allocations, timing a train and comparing two vehicles.
+- Independently checked all keys and the maximum separation from successive areas. Passed 375 native tests, isolated Webpack, five Edge tests at 375/1280, keyboard, touch, A4 and no JS. Removed an unused constant and rechecked focused tests and ESLint. All sixteen Practice views, 419 mappings and 22 read-only checksums matched.
