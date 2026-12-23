@@ -1846,3 +1846,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/curved-graphs-review` for C/E2.9–2.11 and E2.12. The review has 73 original prompts, 33 selected for 60 minutes, 12 worked examples and 19 models. The new labs compare four sketches and let learners read a tangent on different scales. Core sections are identified explicitly.
 - Recalculated 64 quantitative answers, checked 144 choice combinations, 420 tangent configurations and 32 new lab renders. Passed 331 native tests, ESLint, isolated Webpack and five Edge tests with A4 and touch. Checked keyboard and no JS. Matched 18 Practice views at 375/1280, 462 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 19.1 · 0580 Symmetry in two dimensions
+
+- Opened Chapter 19 at `/lessons/0580/symmetry-in-two-dimensions` for C/E4.5 and C/E4.1. The route has 84 original questions, 36 timed, ten examples and eight models. Test candidate mirrors, unfold a punch on an equal-scale grid, rotate marked and unmarked outlines, and inspect a horizontal plane in 3D.
+- Checked 21 outlines across 15,120 turns and reflections, 64 fold settings, all badge angles and 124 new renders. Passed 334 native tests, ESLint, isolated Webpack and five Edge tests with touch and A4. Verified keyboard and no JS. Matched six Practice views at 375/1280, 127 mappings and 22 read-only checksums.

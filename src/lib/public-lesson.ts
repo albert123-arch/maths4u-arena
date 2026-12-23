@@ -107,10 +107,11 @@ export const course=[
   {name:"Other non-linear graphs",section:"18.5",path:lessonPath+"/other-non-linear-graphs",anchor:"show",id:"nonlinear",topic:"graphs-functions-cubic-plots"},
   {name:"Finding the gradient of a curve",section:"18.6",path:lessonPath+"/finding-the-gradient-of-a-curve",anchor:"show",id:"gradient",topic:"diff-tangent-estimates"},
   {name:"Derived functions",section:"18.7",path:lessonPath+"/derived-functions",anchor:"show",id:"derived",topic:"diff-power-rule"},
-  {name:"Chapter review",section:"18.R",path:lessonPath+"/curved-graphs-review",anchor:"show",id:"curvedReview",topic:"graphs-functions-quadratic-plots"}
+  {name:"Chapter review",section:"18.R",path:lessonPath+"/curved-graphs-review",anchor:"show",id:"curvedReview",topic:"graphs-functions-quadratic-plots"},
+  {name:"Symmetry in two dimensions",section:"19.1",path:lessonPath+"/symmetry-in-two-dimensions",anchor:"show",id:"planeSymmetry",topic:"geometry-plane-symmetry"}
 ] as const;
 
-export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs"};
+export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry"};
 export const chapterOf=(section:string)=>section.split(".")[0];
 export const chapterStarts=course.filter(item=>item.section.endsWith(".1"));
 
@@ -221,12 +222,13 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "statistics-data-and-tables":["organising","ranges"],"statistics-frequency-tables":["organising","frequency"],
   "geometry-plane-figures":["triangles","quads","polygons","congruence"],
   "geometry-geometrical-constructions":["triangles","construction","nets","congruence"],
-  "geometry-solids-circle-terms":["nets"],
+  "geometry-plane-symmetry":["planeSymmetry"],
+  "geometry-solids-circle-terms":["nets","planeSymmetry"],
   "coordinate-midpoint-length":["pythagoras"],
   "geometry-similar-lengths":["similarity"],
   "geometry-scale-and-bearings":["bearings"],
   "trigonometry-pythagoras":["spatialTrig"],"trigonometry-three-dimensional-trigonometry":["spatialTrig"],"trigonometry-elevation-and-distance":["spatialTrig"],
-  "trigonometry-right-triangle-ratios":["trigProblems"],"geometry-polygon-angles":["trigProblems","triangleArea"],
+  "trigonometry-right-triangle-ratios":["trigProblems"],"geometry-polygon-angles":["trigProblems","triangleArea","planeSymmetry"],
   "trigonometry-cosine-rule-and-area":["triangleArea"],"trigonometry-trig-graphs":["triangleArea"],
   "geometry-angle-facts":["triangles","quads","polygons"],
   "geometry-parallel-line-angles":["triangles","quads","similar"],
