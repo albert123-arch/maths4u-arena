@@ -128,7 +128,8 @@ export const course=[
   {name:"Using and rearranging formulae",section:"22.2",path:lessonPath+"/using-and-rearranging-formulae",anchor:"show",id:"usingFormulae",topic:"equations-formulae"},
   {name:"Functions and function notation",section:"22.3",path:lessonPath+"/functions-and-function-notation",anchor:"show",id:"functionNotation",topic:"functions-notation"},
   {name:"Chapter review",section:"22.R",path:lessonPath+"/more-equations-formulae-and-functions-review",anchor:"show",id:"mappingReview",topic:"equations-model"},
-  {name:"Simple plane transformations",section:"23.1",path:lessonPath+"/simple-plane-transformations",anchor:"show",id:"planeMoves",topic:"tv-reflections"}
+  {name:"Simple plane transformations",section:"23.1",path:lessonPath+"/simple-plane-transformations",anchor:"show",id:"planeMoves",topic:"tv-reflections"},
+  {name:"Vectors",section:"23.2",path:lessonPath+"/vectors",anchor:"show",id:"vectors",topic:"tv-vector-arithmetic"}
 ] as const;
 
 export const chapters:Record<string,string>={"1":"Number","2":"Making sense of algebra","3":"Lines, angles and shapes","4":"Collecting, organising and displaying data","5":"Fractions and standard form","6":"Equations and rearranging formulae","7":"Perimeter, area and volume","8":"Introduction to probability","9":"Sequences and sets","10":"Straight lines and quadratic equations","11":"Pythagoras’ theorem and similar shapes","12":"Averages and measures of spread","13":"Understanding measurement","14":"Further solving of equations and inequalities","15":"Scale drawings, bearings and trigonometry","16":"Scatter diagrams and correlation","17":"Managing money","18":"Curved graphs","19":"Symmetry","20":"Histograms and frequency distribution diagrams","21":"Ratio, rate and proportion","22":"More equations, formulae and functions","23":"Vectors and transformations"};
@@ -218,7 +219,8 @@ export const pathLessons={
   "graphs-functions-quadratic-plots":"parabola","sketch-parabolas":"parabola","sketch-turning-points":"parabola","functions-domain-range":"parabola",
   "functions-notation":"functionNotation","functions-combining-functions":"functionNotation","functions-composition":"functionNotation",
   "functions-inverse-linear":"functionNotation","functions-inverse-restrictions":"functionNotation",
-  "tv-reflections":"planeMoves","tv-rotations":"planeMoves","tv-translations":"planeMoves","tv-positive-enlargements":"planeMoves"
+  "tv-reflections":"planeMoves","tv-rotations":"planeMoves","tv-translations":"planeMoves","tv-positive-enlargements":"planeMoves",
+  "tv-vector-arithmetic":"vectors","tv-vector-routes":"vectors","tv-vector-proofs":"vectors","tv-vector-magnitude":"vectors"
 } as const satisfies Record<string,typeof course[number]["id"]>;
 export function publicLessonFor(topicId:string){
   const key=topicId.replace(/^igcse-0580-/,"");
@@ -266,6 +268,7 @@ const relatedLessons:Partial<Record<keyof typeof pathLessons,readonly typeof cou
   "geometry-solids-circle-terms":["nets","planeSymmetry","solidSymmetry"],
   "coordinate-midpoint-length":["pythagoras"],
   "geometry-similar-lengths":["similarity","circleAngles","ratioChange","planeMoves"],"geometry-similar-areas-volumes":["planeMoves"],
+  "tv-translations":["vectors"],
   "geometry-scale-and-bearings":["bearings","ratioScale"],
   "trigonometry-pythagoras":["spatialTrig","circleSymmetry"],"trigonometry-three-dimensional-trigonometry":["spatialTrig"],"trigonometry-elevation-and-distance":["spatialTrig"],
   "trigonometry-right-triangle-ratios":["trigProblems"],"geometry-polygon-angles":["trigProblems","triangleArea","planeSymmetry"],

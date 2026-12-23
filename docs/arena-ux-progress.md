@@ -1951,3 +1951,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0580/simple-plane-transformations` with 113 original questions, worked solutions and a 60-minute route. C/E7.1, E7.1, C/E4.4 and E4.4 cover mirror lines, rotations, translations, positive enlargement and similarity. Six interactive tools include signed grid coordinates, ordered vertex tables, a room clearance test and a proportional photo resizer.
 - Verified mathematical keys, self-checks, 385 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 12 Practice views, 313 mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 23.2 · 0580 Vectors
+
+- Added `/lessons/0580/vectors` with 148 original questions, worked solutions and a 60-minute route. C/E7.1 provides the translation link. E7.2, E7.3 and E7.4 develop vector arithmetic, magnitude, position, internal division, midpoint and median proofs. Seven new interactive diagrams use an equal-scale grid.
+- Verified mathematical keys, self-checks, 388 native tests, ESLint, isolated Webpack and five Edge tests at 375 / 1280 px including touch, plus keyboard, A4 and no-JS access. Matched 10 Practice views, 264 mappings and 22 read-only checksums.
