@@ -2206,3 +2206,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/recognising-congruent-shapes` with 19 original questions, worked explanations and a 60-minute route. SoW 19/2–3 (7Gg.02, TWM.05) uses tracing, three comparisons with a square and matching vertices under reflections. Checked turns, flips, angle and length invariants, plus 37 SVG renders.
 - Checked independent answers and self-checks, 512 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 100 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 8.4 · 0862 Stage 7 3D shapes
+
+- Added `/lessons/0862/stage-7/three-dimensional-shapes` with 28 original questions, worked explanations and a 60-minute route. SoW 24/4 covers 7Gg.06 and .08 here. Fold a net, turn solids and draw front, right and top views. Checked all 15,625 block settings, 48 SVG renders, mobile projections and touch rotation of nine models at both widths.
+- Checked independent answers and self-checks, 515 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 202 task-version mappings and 22 read-only checksums.
