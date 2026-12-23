@@ -11,6 +11,7 @@ import {numberPropertiesDeck} from "../../src/lib/public-s7-number-properties-de
 import {expressionWordsDeck} from "../../src/lib/public-s7-expression-words-deck";
 import {formulaValuesDeck} from "../../src/lib/public-s7-formula-values-deck";
 import {likeTermsDeck} from "../../src/lib/public-s7-like-terms-deck";
+import {expandingBracketsDeck} from "../../src/lib/public-s7-expanding-brackets-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -223,4 +224,10 @@ checkLower(likeTermsDeck,[
   [31,[3,-2,5,1,6],/Middle 3x−2y and 5x−2y · top 8x−4y/],
   [38,[5,-3,4,0,1],/Collected · 2xy\+4x/],
   [62,[3,4,1,2,1],/Combined term · x\/4/]
+]);
+
+checkLower(expandingBracketsDeck,[
+  [1,[4,3,-2,2],/Expanded · 12x−8/],
+  [9,[3,2,5,6,9,0],/Different here · check both products/],
+  [52,[45,7,1],/Base pair 104° · top 76°/]
 ]);

@@ -2051,3 +2051,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/collecting-like-terms` with 71 original questions, worked explanations and a 60-minute route. 7Ae.02–03 and TWM.07, SoW table 12 row 3. Signed terms, reordered products, algebra walls and fraction strips follow the five-part sequence. Checked exact equivalence, rejection of unfinished integer sums, all signed strip combinations and reverse wall sums.
 - Checked independent answers and self-checks, 434 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 88 task-version mappings and 22 read-only checksums.
+
+### 2026-12-23 · Public lesson 2.4 · 0862 Stage 7 Expanding brackets
+
+- Added `/lessons/0862/stage-7/expanding-brackets` with 59 original questions, worked explanations and a 60-minute route. SoW table 12 row 3 covers 7Ae.02–03 and TWM.07. Pupils follow both products in a signed multiplication box, challenge a proposed expansion with trial inputs and explain the changing top angle of an isosceles triangle.
+- Checked independent answers and self-checks, 437 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 88 task-version mappings and 22 read-only checksums.
