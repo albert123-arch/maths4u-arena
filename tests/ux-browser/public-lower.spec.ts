@@ -20,6 +20,7 @@ import {roundingReadingsDeck} from "../../src/lib/public-s7-rounding-readings-de
 import {placeRoundingReviewDeck} from "../../src/lib/public-s7-place-rounding-review-deck";
 import {decimalOrderDeck} from "../../src/lib/public-s7-decimal-order-deck";
 import {decimalSumsDeck} from "../../src/lib/public-s7-decimal-sums-deck";
+import {decimalProductsDeck} from "../../src/lib/public-s7-decimal-products-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -297,4 +298,10 @@ checkLower(decimalSumsDeck,[
   [1,[1675,598,1,1],/Correction \+0.02 · result 10.77/],
   [38,[345,280,1],/Total 6.25 · gap 0.65/],
   [42,[-125,-350,1,1],/Move \+3.50 · finish 2.25/]
+]);
+
+checkLower(decimalProductsDeck,[
+  [1,[327,3,4,1],/1308 ÷ 1000 = 1.308/],
+  [26,[435,2,24,4],/Sum of cells · 104.40/],
+  [36,[5,3,280,2],/17 kits · \$47.60/]
 ]);

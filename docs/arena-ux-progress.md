@@ -2096,3 +2096,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/adding-and-subtracting-decimals` with 54 original questions, worked explanations and a 60-minute route. SoW 31/3 covers 7Nf.07. Pupils estimate first, adjust a near-integer jump, use aligned columns, compare the sum and gap of two bars and predict a signed journey through zero. Independent tests cover both operations with either sign.
 - Checked independent answers and self-checks, 459 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 102 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 4.3 · 0862 Stage 7 Multiplying decimals
+
+- Added `/lessons/0862/stage-7/multiplying-decimals` with 39 original questions, worked explanations and a 60-minute route. SoW 31/4, multiplication strand of 7Nf.08. Pairs link whole-number and decimal products, reveal a grid cell by cell and check a workshop order. Exact unit checks cover every supported multiplier and spare-kit count.
+- Checked independent answers and self-checks, 462 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 102 task-version mappings and 22 read-only checksums.
