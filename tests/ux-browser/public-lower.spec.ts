@@ -31,6 +31,7 @@ import {anglesReviewDeck} from "../../src/lib/public-s7-angles-review-deck";
 import {clockRectanglesDeck} from "../../src/lib/public-s7-clock-rectangles-deck";
 import {investigationDeck} from "../../src/lib/public-s7-investigation-deck";
 import {takingSamplesDeck} from "../../src/lib/public-s7-taking-samples-deck";
+import {collectingReviewDeck} from "../../src/lib/public-s7-collecting-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -389,4 +390,11 @@ checkLower(takingSamplesDeck,[
   [22,[3,2,1],/80 words · mean 8 · median 8.5/],
   [29,[4,1],/600 throws · equal share 100 · range of counts 9/],
   [35,[20,3,55],/18 complete replies · 30 s spare/]
+]);
+
+checkLower(collectingReviewDeck,[
+  [1,[11,2],/Correct · Discrete/],
+  [6,[48,1,7,1],/24 yes out of 48/],
+  [7,[20,0,1,20],/Second group · valid split/],
+  [12,[20,4,60],/16 complete replies/]
 ]);

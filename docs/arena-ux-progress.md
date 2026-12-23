@@ -2151,3 +2151,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/taking-a-sample` with 48 original questions, worked explanations and a 60-minute route. Aligned 7Ss.01–05 and TWM.05–08 to SoW 57/2–5, 59/2–4 and 61/2. Learners critique selection, compare repeated draws, sample pages and improve a timed survey. Checked all 30 shuffle sequences, four die trials and 68 SVG renders.
 - Checked independent answers and self-checks, 487 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 208 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 6.R · 0862 Stage 7 Collecting data · Check your progress
+
+- Added `/lessons/0862/stage-7/collecting-data-review` with 17 original questions, worked explanations and a 60-minute route. Reviewed 7Ss.01–05 and TWM.05–08 (SoW 57/2–5, 59/2–4, 61/2) through a sports trial, a rating table and a gym survey. Verified all three chapter links at both widths.
+- Checked independent answers and self-checks, 489 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 208 task-version mappings and 22 read-only checksums.
