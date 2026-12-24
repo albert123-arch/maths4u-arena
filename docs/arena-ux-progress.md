@@ -2516,3 +2516,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/place-value-and-rounding-review` with 26 original questions, worked explanations and a 60-minute route. SoW 5/2–5 and TWM.01–04. The fifteen review positions lead to a label design investigation, counterexamples and precision checks. All three chapter routes tested at both widths.
 - Checked independent answers and self-checks, 643 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 4.1 · 0862 Stage 8 Ordering decimals
+
+- Added `/lessons/0862/stage-8/ordering-decimals` with 82 original questions, worked explanations and a 60-minute route. SoW 24/4 and 9/5. A 15-item warm-up precedes the full comparison sequence. Four models compare signed cards and common units, rank times and track fifth terms. All six comparison symbols are tested.
+- Checked independent answers and self-checks, 645 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 226 task-version mappings and 22 read-only checksums.

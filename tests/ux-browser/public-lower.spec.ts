@@ -104,6 +104,7 @@ import {algebraChainsDeck} from "../../src/lib/public-s8-algebra-chains-deck";
 import {tenthsAndHundredthsDeck} from "../../src/lib/public-s8-multiplying-and-dividing-by-tenths-and-hundredths-deck";
 import {significantRoundingDeck} from "../../src/lib/public-s8-rounding-deck";
 import {scalesReviewDeck} from "../../src/lib/public-s8-place-value-and-rounding-review-deck";
+import {compareQuantitiesDeck} from "../../src/lib/public-s8-ordering-decimals-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -126,6 +127,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-decimals-percentages":"Find a decimal product",
   "lower-0862-s8-place-value-rounding":"Dividing by a small decimal",
   "lower-0862-s8-equations-intervals":"Two plans cost the same",
   "lower-0862-s8-factors-multiples":"Making identical activity packs",
@@ -911,4 +913,11 @@ checkLower(scalesReviewDeck,[
   [3,[207,0,1],/2.07 ÷ 0.1 = 20.7/],
   [10,[4085,3,2,1],/s.f. 4.1 · d.p. 4.09 · different values/],
   [19,[490,710,1,1],/Exact area 34.79 · estimate 35 · rounded once 30/]
+]);
+
+checkLower(compareQuantitiesDeck,[
+  [17,[103,2,103,0,2,1],/103 = 103 · gap 0/],
+  [28,[-3,8,-38,2,1],/-3\/8 > -0.38/],
+  [64,[3271,3217,3270,1],/Fastest lane\(s\) 2 · spread 0.54 s/],
+  [68,[45,8,60,3,5,1],/Term 5 · 0.77 > 0.72/]
 ]);
