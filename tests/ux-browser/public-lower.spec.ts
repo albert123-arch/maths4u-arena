@@ -62,6 +62,7 @@ import {fourStepsDeck} from "../../src/lib/public-s7-four-steps-deck";
 import {simplifyRatiosDeck} from "../../src/lib/public-s7-simplifying-ratios-deck";
 import {ratioSharesDeck} from "../../src/lib/public-s7-sharing-in-a-ratio-deck";
 import {unitRatesDeck} from "../../src/lib/public-s7-using-direct-proportion-deck";
+import {ratioReviewDeck} from "../../src/lib/public-s7-ratio-and-proportion-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -616,4 +617,12 @@ checkLower(ratioSharesDeck,[
 checkLower(unitRatesDeck,[
   [1,[7,35,10,1,1],/For one 5 · multiplier 10\/7 · target 50/],
   [4,[11,5,1,1],/Oil \(ml\) · one 5\/2 · for 11 servings 55\/2/]
+]);
+
+checkLower(ratioReviewDeck,[
+  [1,[20,30,5],/One pack 4:6 · simplest 2:3/],
+  [7,[3,7,4,6,3,1],/A × 1 · B × 1 · B has more/],
+  [9,[3,7,12,4,1],/One part 3 · A 9 · B 21 · total 30/],
+  [11,[8,12,47,1],/Smallest set 2:3 · A 18 · B 27 · left 2/],
+  [12,[5,120,7,1,1],/For one 24 · multiplier 7\/5 · target 168/]
 ]);

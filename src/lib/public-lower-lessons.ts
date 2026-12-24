@@ -75,6 +75,7 @@ export const lowerLessons=[
   lower(7,"12.1","Simplifying ratios","simplifyRatios","simplifying-ratios","ratio-proportion","scales-coordinates"),
   lower(7,"12.2","Sharing in a ratio","ratioShares","sharing-in-a-ratio","ratio-proportion"),
   lower(7,"12.3","Using direct proportion","unitRates","using-direct-proportion","ratio-proportion","scales-coordinates"),
+  lower(7,"12.R","Ratio and proportion · Check your progress","ratioReview","ratio-and-proportion-review","ratio-proportion"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion"},
