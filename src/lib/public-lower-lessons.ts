@@ -80,9 +80,10 @@ export const lowerLessons=[
   lower(7,"13.2","Mutually exclusive outcomes","exclusive","mutually-exclusive-outcomes","probability-language","probability-experiments"),
   lower(7,"13.3","Experimental probabilities","trialRecords","experimental-probabilities","probability-experiments"),
   lower(7,"13.R","Probability · Check your progress","probabilityReview","probability-review","probability-language","probability-experiments"),
+  lower(7,"14.1","Maps and plans","floorPlans","maps-and-plans","scales-coordinates","transformations","shapes-lines"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
-  7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability"},
+  7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation"},
   8:{},
   9:{}
 };

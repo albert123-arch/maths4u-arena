@@ -2331,3 +2331,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/probability-review` with 17 original questions, worked explanations and a 60-minute route. SoW 38/2–3 and 40/2–3, 7Sp.01–05 and TWM.02, .04, .07. Includes the 14 review positions and three exits. Independently reproduced 20, 100 and 500 spin counts. Checked all four chapter links and active states at both widths.
 - Checked independent answers and self-checks, 567 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 204 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 14.1 · 0862 Stage 7 Maps and plans
+
+- Added `/lessons/0862/stage-7/maps-and-plans` with 52 original questions, worked explanations and a 60-minute route. SoW 35/4, 50/2–6, 52/3 and 54/2–3, 7Gp.01, 7Gg.02, 7Gp.03–05 and TWM.04. Includes eight readiness positions, a route key and a rotatable furniture footprint. Adjusted only the browser assertion for the transformations reader to require its original first item `s7-rotation-quarter-turn`, confirmed by both pre-edit snapshots and the existing symmetry test.
+- Checked independent answers and self-checks, 569 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 298 task-version mappings and 22 read-only checksums.
