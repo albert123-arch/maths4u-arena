@@ -85,6 +85,7 @@ import {twoWayTablesDeck} from "../../src/lib/public-s7-two-way-tables-deck";
 import {pairedChartsDeck} from "../../src/lib/public-s7-dual-and-compound-bar-charts-deck";
 import {wafflePieDeck} from "../../src/lib/public-s7-pie-charts-and-waffle-diagrams-deck";
 import {postersDeck} from "../../src/lib/public-s7-infographics-deck";
+import {representDataDeck} from "../../src/lib/public-s7-representing-data-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -770,4 +771,9 @@ checkLower(wafflePieDeck,[
 checkLower(postersDeck,[
   [1,[2,1,1,1],/180, 150, 240 · per 1000 · highest Lake/],
   [23,[15,3,1],/Count factor 3 · area factor 9/]
+]);
+
+checkLower(representDataDeck,[
+  [2,[2,6,14,1,1],/Point \(6, 15\) · trial gap 1/],
+  [17,[1,18,1],/Frequencies 3, 5, 4, 4, 2 · total 18/]
 ]);

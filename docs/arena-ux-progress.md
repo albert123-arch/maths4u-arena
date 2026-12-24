@@ -2421,3 +2421,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/infographics` with 38 original questions, worked explanations and a 60-minute route. SoW 57/5 and 61/2, 7Ss.01–03 and .05. Rebuild a caption, check a key and compare rates with counts in four illustrative surveys. Tested the difference between scaling picture area and a single length.
 - Checked independent answers and self-checks, 605 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 16.5 · 0862 Stage 7 Representing data
+
+- Added `/lessons/0862/stage-7/representing-data` with 43 original questions, worked explanations and a 60-minute route. SoW 55/4, 55/6, 57/5 and 61/2, 7Ss.01–03, .05. Tested continuous interval endpoints, regrouping, paired coordinates, separate time and trend guides and unsupported predictions.
+- Checked independent answers and self-checks, 607 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 112 task-version mappings and 22 read-only checksums.

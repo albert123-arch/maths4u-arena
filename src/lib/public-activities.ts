@@ -179,6 +179,7 @@ import {twoWayTablesLabs} from "./public-s7-two-way-tables-tools";
 import {pairedChartsLabs} from "./public-s7-dual-and-compound-bar-charts-tools";
 import {wafflePieLabs} from "./public-s7-pie-charts-and-waffle-diagrams-tools";
 import {postersLabs} from "./public-s7-infographics-tools";
+import {representDataLabs} from "./public-s7-representing-data-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -314,6 +315,7 @@ export const activities={
   ...pairedChartsLabs,
   ...wafflePieLabs,
   ...postersLabs,
+  ...representDataLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
