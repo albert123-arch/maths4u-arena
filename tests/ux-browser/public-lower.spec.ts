@@ -129,6 +129,7 @@ import {unrollCircle8Deck} from "../../src/lib/public-s8-the-circumference-of-a-
 import {solidViews8Deck} from "../../src/lib/public-s8-3d-shapes-deck";
 import {shapeReview8Deck} from "../../src/lib/public-s8-shapes-and-symmetry-review-deck";
 import {tileProject8Deck} from "../../src/lib/public-s8-quadrilateral-tiling-deck";
+import {sequenceSteps8Deck} from "../../src/lib/public-s8-generating-sequences-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -151,6 +152,8 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-sequences":"Continue an increasing fractional sequence",
+  "lower-0862-s8-linear-functions":"Find the input of a function",
   "lower-0862-s8-polygons-circles":"Identify a quadrilateral",
   "lower-0862-s8-solids":"Count a prism’s faces, edges and vertices",
   "lower-0862-s8-fraction-calculations":"An exact fraction for a repeating decimal",
@@ -1102,4 +1105,10 @@ checkLower(tileProject8Deck,[
   [1,[5,1,3,0],/Kite · 18 tiles · A \+ B \+ C \+ D = 360°/],
   [2,[6,2,180,1],/Trapezium · CD · endpoints exchanged/],
   [14,[4,1,180,2],/Parallelogram · diagonal pivot · 180°/]
+]);
+
+checkLower(sequenceSteps8Deck,[
+  [1,[-4,3,5,7,1,0],/Step 3\/5 · 6 gaps · last term 14\/5/],
+  [6,[8,1,1],/Stage 8 · total 36 · next increase 9/],
+  [15,[10,1,2,3,4],/Term 4 = 13\/2/]
 ]);

@@ -2641,3 +2641,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/quadrilateral-tiling` with 24 original questions, worked explanations and a 60-minute route. SoW 17/2, 8Gg.01, TWM.05 and .06. Six project positions lead to a construction, counterexamples and a repeat argument. Tested 32 tile and starting-edge combinations for matched interior edges, four distinct corners and the correct repeat area. Verified all five chapter routes at both widths.
 - Checked independent answers and self-checks, 697 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 99 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 9.1 · 0862 Stage 8 Generating sequences
+
+- Added `/lessons/0862/stage-8/generating-sequences` with 73 original questions, worked explanations and a 60-minute route. SoW 44/2–4 and 46/2. The 16 readiness and 54 section positions lead to three exits. Explore pairs and triangular growth, reveal missing terms with fractions or decimals and feed results back through two operations. 8As.01 supported by .02 and .03 with TWM.02.
+- Checked independent answers and self-checks, 699 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 236 task-version mappings and 22 read-only checksums.

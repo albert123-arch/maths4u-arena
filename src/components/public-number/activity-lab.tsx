@@ -156,6 +156,7 @@ import {isPolygonFamilies8Model} from "@/lib/public-s8-quadrilaterals-and-polygo
 import {isUnrollCircle8Model} from "@/lib/public-s8-the-circumference-of-a-circle-tools";
 import {isSolidViews8Model} from "@/lib/public-s8-3d-shapes-tools";
 import {isTileProject8Model} from "@/lib/public-s8-quadrilateral-tiling-tools";
+import {isSequenceSteps8Model} from "@/lib/public-s8-generating-sequences-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -437,6 +438,7 @@ const PolygonFamilies8Lab=dynamic(()=>import("./s8-quadrilaterals-and-polygons-l
 const UnrollCircle8Lab=dynamic(()=>import("./s8-the-circumference-of-a-circle-lab"));
 const SolidViews8Lab=dynamic(()=>import("./s8-3d-shapes-lab"));
 const TileProject8Lab=dynamic(()=>import("./s8-quadrilateral-tiling-lab"));
+const SequenceSteps8Lab=dynamic(()=>import("./s8-generating-sequences-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -658,6 +660,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isUnrollCircle8Model(model))return <UnrollCircle8Lab model={model} values={values} change={change}/>;
   if(isSolidViews8Model(model))return <SolidViews8Lab model={model} values={values} change={change}/>;
   if(isTileProject8Model(model))return <TileProject8Lab model={model} values={values} change={change}/>;
+  if(isSequenceSteps8Model(model))return <SequenceSteps8Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
