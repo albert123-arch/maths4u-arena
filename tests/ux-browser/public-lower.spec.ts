@@ -86,6 +86,7 @@ import {pairedChartsDeck} from "../../src/lib/public-s7-dual-and-compound-bar-ch
 import {wafflePieDeck} from "../../src/lib/public-s7-pie-charts-and-waffle-diagrams-deck";
 import {postersDeck} from "../../src/lib/public-s7-infographics-deck";
 import {representDataDeck} from "../../src/lib/public-s7-representing-data-deck";
+import {usingStatisticsDeck} from "../../src/lib/public-s7-using-statistics-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -776,4 +777,9 @@ checkLower(postersDeck,[
 checkLower(representDataDeck,[
   [2,[2,6,14,1,1],/Point \(6, 15\) · trial gap 1/],
   [17,[1,18,1],/Frequencies 3, 5, 4, 4, 2 · total 18/]
+]);
+
+checkLower(usingStatisticsDeck,[
+  [1,[3,10,1,1],/Mean 10 · median 5 · range 27 · mode 4/],
+  [33,[20,7,1],/5 hits in 20 trials · 6 possible pairs of 36/]
 ]);

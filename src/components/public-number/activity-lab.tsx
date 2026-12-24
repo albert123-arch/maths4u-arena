@@ -121,6 +121,7 @@ import {isPairedChartsModel} from "@/lib/public-s7-dual-and-compound-bar-charts-
 import {isWafflePieModel} from "@/lib/public-s7-pie-charts-and-waffle-diagrams-tools";
 import {isPostersModel} from "@/lib/public-s7-infographics-tools";
 import {isRepresentDataModel} from "@/lib/public-s7-representing-data-tools";
+import {isUsingStatisticsModel} from "@/lib/public-s7-using-statistics-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -367,6 +368,7 @@ const PairedChartsLab=dynamic(()=>import("./s7-dual-and-compound-bar-charts-lab"
 const WafflePieLab=dynamic(()=>import("./s7-pie-charts-and-waffle-diagrams-lab"));
 const PostersLab=dynamic(()=>import("./s7-infographics-lab"));
 const RepresentDataLab=dynamic(()=>import("./s7-representing-data-lab"));
+const UsingStatisticsLab=dynamic(()=>import("./s7-using-statistics-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -553,6 +555,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isWafflePieModel(model))return <WafflePieLab model={model} values={values} change={change}/>;
   if(isPostersModel(model))return <PostersLab model={model} values={values} change={change}/>;
   if(isRepresentDataModel(model))return <RepresentDataLab model={model} values={values} change={change}/>;
+  if(isUsingStatisticsModel(model))return <UsingStatisticsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
