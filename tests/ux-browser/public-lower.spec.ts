@@ -99,6 +99,7 @@ import {expandTermsDeck} from "../../src/lib/public-s8-expanding-brackets-deck";
 import {commonTermsDeck} from "../../src/lib/public-s8-factorising-deck";
 import {formEquationsDeck} from "../../src/lib/public-s8-constructing-and-solving-equations-deck";
 import {inequalitySetsDeck} from "../../src/lib/public-s8-inequalities-deck";
+import {algebraCheckpointDeck} from "../../src/lib/public-s8-expressions-formulae-and-equations-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -875,4 +876,10 @@ checkLower(inequalitySetsDeck,[
   [1,[3,1,1,3],/x ≥ 3 · 3 belongs/],
   [2,[-4,3,1,0,3,1],/−?4 ≤ x < 3 · 3 is outside · 7 integers/],
   [46,[2,2,1,1,2,1],/2 ≤ x ≤ 2 · 2 belongs · 1 integer$/]
+]);
+
+checkLower(algebraCheckpointDeck,[
+  [1,[5,7,9,4,0,1],/35 → 44 → 11/],
+  [12,[16,3,4,5,1],/Height 17 · perimeter 66 · area 272/],
+  [22,[21,3,6,1,1],/Available 69° · proposed 69° · total 90°/]
 ]);

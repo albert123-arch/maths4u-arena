@@ -2491,3 +2491,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/inequalities` with 70 original questions, worked explanations and a 60-minute route. SoW 14/4 (8Ae.07). Probe a ray, toggle the ends of a segment and combine two conditions. Tasks cover integer counts, fractional ends, empty intervals and designing inequalities to meet a brief.
 - Checked independent answers and self-checks, 633 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 76 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 2.R · 0862 Stage 8 Expressions, formulae and equations · Check your progress
+
+- Added `/lessons/0862/stage-8/expressions-formulae-and-equations-review` with 26 original questions, worked explanations and a 60-minute route. The ten review positions cover the six sections in sequence. Further tasks link panel dimensions to formulae and intervals, test false claims and repair products (SoW 12/2–6, 14/2–4, TWM.07–08).
+- Checked independent answers and self-checks, 635 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 138 task-version mappings and 22 read-only checksums.
