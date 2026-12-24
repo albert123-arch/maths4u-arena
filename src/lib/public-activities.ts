@@ -218,6 +218,7 @@ import {tileProject8Labs} from "./public-s8-quadrilateral-tiling-tools";
 import {sequenceSteps8Labs} from "./public-s8-generating-sequences-tools";
 import {spatialRules8Labs} from "./public-s8-finding-rules-for-sequences-tools";
 import {nthRules8Labs} from "./public-s8-using-the-nth-term-tools";
+import {simpleFunctions8Labs} from "./public-s8-representing-simple-functions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -392,6 +393,7 @@ export const activities={
   ...sequenceSteps8Labs,
   ...spatialRules8Labs,
   ...nthRules8Labs,
+  ...simpleFunctions8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

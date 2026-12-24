@@ -2656,3 +2656,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/using-the-nth-term` with 68 original questions, worked explanations and a 60-minute route. SoW 44/4, 8As.02, TWM.02. Worked through the 65 positions on signed and fractional nth terms, candidate positions, shape counts and common values before three exits. Cross-checked shared-term rules for all 81 positive digit pairs and graded equivalent forms.
 - Checked independent answers and self-checks, 704 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 9.4 · 0862 Stage 8 Representing simple functions
+
+- Added `/lessons/0862/stage-8/representing-simple-functions` with 47 original questions, worked explanations and a 60-minute route. SoW 46/2 and 47/2, 8As.03 and .04, TWM.05. All 44 positions and exits. Check single outputs with arrows and tables, reverse fractional machines, and compare fee and rate models. Removed an unused local binding and repeated focused tests, answer checks and zero-warning lint.
+- Checked independent answers and self-checks, 707 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.

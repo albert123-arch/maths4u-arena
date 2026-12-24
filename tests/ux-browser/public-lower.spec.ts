@@ -132,6 +132,7 @@ import {tileProject8Deck} from "../../src/lib/public-s8-quadrilateral-tiling-dec
 import {sequenceSteps8Deck} from "../../src/lib/public-s8-generating-sequences-deck";
 import {spatialRules8Deck} from "../../src/lib/public-s8-finding-rules-for-sequences-deck";
 import {nthRules8Deck} from "../../src/lib/public-s8-using-the-nth-term-deck";
+import {simpleFunctions8Deck} from "../../src/lib/public-s8-representing-simple-functions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1126,4 +1127,10 @@ checkLower(nthRules8Deck,[
   [30,[3,1,3,4,1,1],/First column 4 and 7 · shared in view 7, 10, 13, 16/],
   [36,[4,-3,1,12,4,1],/Target 12 · trial 13 · n = 15\/4 · outside sequence/],
   [64,[4,7,3,1],/First 11 · gap 28 · shared term 3 = 67/]
+]);
+
+checkLower(simpleFunctions8Deck,[
+  [1,[3,4,-2,10,1,1],/Output 10 · middle 12 · input 16/],
+  [2,[3,2,1],/Input 3 has 2 outputs/],
+  [42,[7,8,4,44,20],/A 148 · B 124 · B costs less · gap 24/]
 ]);
