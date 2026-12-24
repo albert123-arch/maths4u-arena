@@ -98,6 +98,7 @@ import {applyFormulaeDeck} from "../../src/lib/public-s8-using-expressions-and-f
 import {expandTermsDeck} from "../../src/lib/public-s8-expanding-brackets-deck";
 import {commonTermsDeck} from "../../src/lib/public-s8-factorising-deck";
 import {formEquationsDeck} from "../../src/lib/public-s8-constructing-and-solving-equations-deck";
+import {inequalitySetsDeck} from "../../src/lib/public-s8-inequalities-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -868,4 +869,10 @@ checkLower(formEquationsDeck,[
   [7,[12,7,5,1],/Then 17 and 24 · total 41 · gap 7/],
   [17,[2,11,4,3,4,1],/Top 19 · bottom 19 · difference 0/],
   [33,[40,3,20,0,1],/Available 140° · proposed 140° · total 180°/]
+]);
+
+checkLower(inequalitySetsDeck,[
+  [1,[3,1,1,3],/x ≥ 3 · 3 belongs/],
+  [2,[-4,3,1,0,3,1],/−?4 ≤ x < 3 · 3 is outside · 7 integers/],
+  [46,[2,2,1,1,2,1],/2 ≤ x ≤ 2 · 2 belongs · 1 integer$/]
 ]);

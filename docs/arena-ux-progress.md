@@ -2486,3 +2486,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/constructing-and-solving-equations` with 52 original questions, worked explanations and a 60-minute route. SoW 12/2–3 and 14/2–3. Translate ages, compare matching sides, reconstruct angle totals and solve by expansion, division and clearing fractions. The three new models test fixed age differences, equal widths and adjacent angles.
 - Checked independent answers and self-checks, 631 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 138 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 2.6 · 0862 Stage 8 Inequalities
+
+- Added `/lessons/0862/stage-8/inequalities` with 70 original questions, worked explanations and a 60-minute route. SoW 14/4 (8Ae.07). Probe a ray, toggle the ends of a segment and combine two conditions. Tasks cover integer counts, fractional ends, empty intervals and designing inequalities to meet a brief.
+- Checked independent answers and self-checks, 633 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 76 task-version mappings and 22 read-only checksums.
