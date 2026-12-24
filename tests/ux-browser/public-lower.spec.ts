@@ -51,6 +51,7 @@ import {simpleFunctionsDeck} from "../../src/lib/public-s7-representing-simple-f
 import {sequencesFunctionsReviewDeck} from "../../src/lib/public-s7-sequences-functions-review-deck";
 import {moleGooseDeck} from "../../src/lib/public-s7-mole-and-goose-deck";
 import {fractionPercentsDeck} from "../../src/lib/public-s7-fractions-decimals-percentages-deck";
+import {extremePercentsDeck} from "../../src/lib/public-s7-percentages-large-and-small-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -537,4 +538,10 @@ checkLower(fractionPercentsDeck,[
   [15,[7,1],/3\/10 · 0.3 · 30%/],
   [34,[6,9,1],/Each 4% · 9\/25 · 0.36 · 36%/],
   [66,[5,240,1],/5\/8 · 0.625 · 62.5% · amount 150/]
+]);
+
+checkLower(extremePercentsDeck,[
+  [1,[3,400,1],/0.3% · 0.003 · 3\/1000 · amount 1.2/],
+  [4,[240,120,1],/2 whole \+ 40 cells · total 288 · change \+168/],
+  [36,[2,6666,1],/2\/3 > 66.66% · rounded 66.67%/]
 ]);

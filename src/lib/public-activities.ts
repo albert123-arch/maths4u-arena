@@ -151,6 +151,7 @@ import {usingNthTermLabs} from "./public-s7-using-the-nth-term-tools";
 import {simpleFunctionsLabs} from "./public-s7-representing-simple-functions-tools";
 import {moleGooseLabs} from "./public-s7-mole-and-goose-tools";
 import {fractionPercentsLabs} from "./public-s7-fractions-decimals-percentages-tools";
+import {extremePercentsLabs} from "./public-s7-percentages-large-and-small-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -258,6 +259,7 @@ export const activities={
   ...simpleFunctionsLabs,
   ...moleGooseLabs,
   ...fractionPercentsLabs,
+  ...extremePercentsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
