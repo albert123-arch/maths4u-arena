@@ -115,6 +115,7 @@ export const lowerLessons=[
   lower(8,"2.R","Expressions, formulae and equations · Check your progress","algebraCheckpoint","expressions-formulae-and-equations-review","expressions","equations-intervals"),
   lower(8,"2.P","Project 1 · Algebra chains","algebraChains","algebra-chains","expressions","equations-intervals"),
   lower(8,"3.1","Multiplying and dividing by 0.1 and 0.01","tenthsAndHundredths","multiplying-and-dividing-by-tenths-and-hundredths","place-value-rounding"),
+  lower(8,"3.2","Rounding","significantRounding","rounding","place-value-rounding"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

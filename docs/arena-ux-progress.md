@@ -2506,3 +2506,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/multiplying-and-dividing-by-tenths-and-hundredths` with 94 original questions, worked explanations and a 60-minute route. SoW 5/2–4. Use grouped hundredths, a fixed decimal marker and pairs of inverse operations to generalise (8Np.01, TWM.02). Double-check the scale after the significant-figure warm-up (8Np.02).
 - Checked independent answers and self-checks, 639 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 3.2 · 0862 Stage 8 Rounding
+
+- Added `/lessons/0862/stage-8/rounding` with 74 original questions, worked explanations and a 60-minute route. SoW 5/3–5. Compare cuts for decimal places and significant figures, rearrange a set of six cards and contrast a rounded area with an estimate. Includes TWM.03, TWM.01 and TWM.04, checked trailing zeros and midpoints.
+- Checked independent answers and self-checks, 641 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.

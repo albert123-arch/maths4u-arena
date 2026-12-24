@@ -133,6 +133,7 @@ import {isFormEquationsModel} from "@/lib/public-s8-constructing-and-solving-equ
 import {isInequalitySetsModel} from "@/lib/public-s8-inequalities-tools";
 import {isAlgebraChainsModel} from "@/lib/public-s8-algebra-chains-tools";
 import {isTenthsAndHundredthsModel} from "@/lib/public-s8-multiplying-and-dividing-by-tenths-and-hundredths-tools";
+import {isSignificantRoundingModel} from "@/lib/public-s8-rounding-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -391,6 +392,7 @@ const FormEquationsLab=dynamic(()=>import("./s8-constructing-and-solving-equatio
 const InequalitySetsLab=dynamic(()=>import("./s8-inequalities-lab"));
 const AlgebraChainsLab=dynamic(()=>import("./s8-algebra-chains-lab"));
 const TenthsAndHundredthsLab=dynamic(()=>import("./s8-multiplying-and-dividing-by-tenths-and-hundredths-lab"));
+const SignificantRoundingLab=dynamic(()=>import("./s8-rounding-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -589,6 +591,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isInequalitySetsModel(model))return <InequalitySetsLab model={model} values={values} change={change}/>;
   if(isAlgebraChainsModel(model))return <AlgebraChainsLab model={model} values={values} change={change}/>;
   if(isTenthsAndHundredthsModel(model))return <TenthsAndHundredthsLab model={model} values={values} change={change}/>;
+  if(isSignificantRoundingModel(model))return <SignificantRoundingLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

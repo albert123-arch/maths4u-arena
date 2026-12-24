@@ -192,6 +192,7 @@ import {formEquationsLabs} from "./public-s8-constructing-and-solving-equations-
 import {inequalitySetsLabs} from "./public-s8-inequalities-tools";
 import {algebraChainsLabs} from "./public-s8-algebra-chains-tools";
 import {tenthsAndHundredthsLabs} from "./public-s8-multiplying-and-dividing-by-tenths-and-hundredths-tools";
+import {significantRoundingLabs} from "./public-s8-rounding-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -340,6 +341,7 @@ export const activities={
   ...inequalitySetsLabs,
   ...algebraChainsLabs,
   ...tenthsAndHundredthsLabs,
+  ...significantRoundingLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

@@ -102,6 +102,7 @@ import {inequalitySetsDeck} from "../../src/lib/public-s8-inequalities-deck";
 import {algebraCheckpointDeck} from "../../src/lib/public-s8-expressions-formulae-and-equations-review-deck";
 import {algebraChainsDeck} from "../../src/lib/public-s8-algebra-chains-deck";
 import {tenthsAndHundredthsDeck} from "../../src/lib/public-s8-multiplying-and-dividing-by-tenths-and-hundredths-deck";
+import {significantRoundingDeck} from "../../src/lib/public-s8-rounding-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -897,4 +898,10 @@ checkLower(tenthsAndHundredthsDeck,[
   [1,[305,3,2,1],/0.305 × 0.01 = 0.00305/],
   [7,[235,0,1],/2.35 ÷ 0.1 = 23.5/],
   [33,[816,1,1,1,1],/81.6 → 8.16 → 0.816/]
+]);
+
+checkLower(significantRoundingDeck,[
+  [9,[617,4,2,1],/s.f. 0.062 · d.p. 0.06 · different values/],
+  [37,[1,1,2,0,1],/0.06954 to 2 s.f. gives 0.070/],
+  [48,[324,216,1,1],/Exact area 6.9984 · estimate 6 · rounded once 7/]
 ]);
