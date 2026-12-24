@@ -89,6 +89,7 @@ import {representDataDeck} from "../../src/lib/public-s7-representing-data-deck"
 import {usingStatisticsDeck} from "../../src/lib/public-s7-using-statistics-deck";
 import {resultsReviewDeck} from "../../src/lib/public-s7-interpreting-results-review-deck";
 import {stageEightFactorsDeck} from "../../src/lib/public-s8-factors-multiples-and-primes-deck";
+import {signedOperationsDeck} from "../../src/lib/public-s8-multiplying-and-dividing-integers-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -799,4 +800,11 @@ checkLower(stageEightFactorsDeck,[
   [1,[36,45,8],/All common factors · 1, 3, 9 · HCF 9/],
   [9,[-8,6,1],/Displacement -48 · distance 48/],
   [16,[5,3],/216 − 125 = 91/]
+]);
+
+checkLower(signedOperationsDeck,[
+  [3,[-3,-2,1],/Centre 6 · step across -3 · step down -2/],
+  [24,[-152,8,1,-160,8,1],/Estimate -20 · actual -19/],
+  [31,[-2,-3,4,1],/Middle row 6, -12 · top -72/],
+  [36,[12,-3,0],/Product -36 · divide by -3 → 12/]
 ]);
