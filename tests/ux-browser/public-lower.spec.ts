@@ -109,6 +109,7 @@ import {scaledProductsDeck} from "../../src/lib/public-s8-multiplying-decimals-d
 import {equivalentDivisionsDeck} from "../../src/lib/public-s8-dividing-by-decimals-deck";
 import {efficientDecimalsDeck} from "../../src/lib/public-s8-making-decimal-calculations-easier-deck";
 import {decimalCheckpointDeck} from "../../src/lib/public-s8-decimals-review-deck";
+import {diamondDecimalsDeck} from "../../src/lib/public-s8-diamond-decimals-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -947,4 +948,9 @@ checkLower(decimalCheckpointDeck,[
   [3,[752,3,749,1,2,1],/75.2 > 74.9 · gap 0.3/],
   [7,[43,28,4],/800 \+ 60 \+ 320 \+ 24 hundredths = 12.04/],
   [21,[1275,25,510,1],/Exact price · nearest cent 5.10/]
+]);
+
+checkLower(diamondDecimalsDeck,[
+  [1,[24,43,36,17,12,4],/Corners 1.2, 3.6, 5, 2.2 · returns to 1.2 · closes/],
+  [2,[12,36,50,22,1,1],/Edges 2.4, 4.3, 3.6, 1.7 · opposite sum 6 · centre 3/]
 ]);

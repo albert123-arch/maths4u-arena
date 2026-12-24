@@ -2541,3 +2541,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/decimals-review` with 27 original questions, worked explanations and a 60-minute route. The first twenty checks review signed comparisons, decimal multiplication, division and efficient arithmetic (SoW 24/4, 9/5–6 and 26/4). The investigation compares a one-off fee with per-metre costs.
 - Checked independent answers and self-checks, 653 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 226 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 4.P · 0862 Stage 8 Project 2 · Diamond decimals
+
+- Added `/lessons/0862/stage-8/diamond-decimals` with 23 original questions, worked explanations and a 60-minute route. SoW 9/6, 26/4. The six opening positions lead to a midpoint investigation, a return test for inconsistent clues and construction of several solutions. All six chapter routes passed at both widths.
+- Checked independent answers and self-checks, 655 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.
