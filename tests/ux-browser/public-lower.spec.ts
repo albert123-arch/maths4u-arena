@@ -75,6 +75,7 @@ import {turnShapesDeck} from "../../src/lib/public-s7-rotating-shapes-deck";
 import {scaleShapesDeck} from "../../src/lib/public-s7-enlarging-shapes-deck";
 import {positionReviewDeck} from "../../src/lib/public-s7-position-and-transformation-review-deck";
 import {areaUnitsDeck} from "../../src/lib/public-s7-converting-between-units-for-area-deck";
+import {hectaresDeck} from "../../src/lib/public-s7-using-hectares-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -707,4 +708,9 @@ checkLower(positionReviewDeck,[
 checkLower(areaUnitsDeck,[
   [16,[1,2],/100 × 100 = 10000 cm²/],
   [51,[8,6,2,3,50,1],/42 tiles · 105000 cm² · 10.5 m²/]
+]);
+
+checkLower(hectaresDeck,[
+  [2,[1,2,4,1],/240000 m² · 24 ha · 0.24 km²/],
+  [5,[300,80,5,1],/24000 m² · 2.4 ha · boundary 760 m/]
 ]);

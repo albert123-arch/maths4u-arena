@@ -2371,3 +2371,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/converting-between-units-for-area` with 56 original questions, worked explanations and a 60-minute route. SoW 22/2, 7Gg.04 with TWM.03 and .04. Includes 14 warm-up positions, a magnified grid for explaining both scale factors, and cut-out floors with two ways of counting tiles. Rechecked lint and 59 SVG states after removing two unused bindings.
 - Checked independent answers and self-checks, 584 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 15.2 · 0862 Stage 7 Using hectares
+
+- Added `/lessons/0862/stage-7/using-hectares` with 35 original questions, worked explanations and a 60-minute route. SoW 22/2, 7Gg.04 and TWM.03, .04. Compare a hectare with a square kilometre by keeping the same shading. Contrast fence length with area and test whole pens in a grid. The final Practice and data checks passed on rerun.
+- Checked independent answers and self-checks, 586 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.
