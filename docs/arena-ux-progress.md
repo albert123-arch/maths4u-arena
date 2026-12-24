@@ -2631,3 +2631,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/3d-shapes` with 47 original questions, worked explanations and a 60-minute route. SoW 21/2 and 21/5, 8Gg.05 and .07. The full route follows all 44 positions with three exits. Rotate a clipped cube, project a hall or triangular prism onto a scale grid, and vary hidden stacks without changing three outlines. Checked incidence counts, scale factors, projections and hidden-height limits.
 - Checked independent answers and self-checks, 693 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 8.R · 0862 Stage 8 Shapes and symmetry · Check your progress
+
+- Added `/lessons/0862/stage-8/shapes-and-symmetry-review` with 22 original questions, worked explanations and a 60-minute route. SoW 17/2–3, 19/2 and 21/2,5. Ten review positions in order plus hands-on checks of Euler’s formula, hidden stacks, and an arched sign design. TWM.02, .05 and .06 with counterexamples, generalisation and classification.
+- Checked independent answers and self-checks, 695 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 195 task-version mappings and 22 read-only checksums.

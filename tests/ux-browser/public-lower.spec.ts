@@ -127,6 +127,7 @@ import {fractionReview8Deck} from "../../src/lib/public-s8-fractions-review-deck
 import {polygonFamilies8Deck} from "../../src/lib/public-s8-quadrilaterals-and-polygons-deck";
 import {unrollCircle8Deck} from "../../src/lib/public-s8-the-circumference-of-a-circle-deck";
 import {solidViews8Deck} from "../../src/lib/public-s8-3d-shapes-deck";
+import {shapeReview8Deck} from "../../src/lib/public-s8-shapes-and-symmetry-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1088,4 +1089,10 @@ checkLower(solidViews8Deck,[
   [2,[12,322,26,1],/V 10 · F 7 · E 15 · V \+ F − E = 2/],
   [15,[12,20,5,3,2,45,2],/Right · rectangle · 10 by 4 cm · eaves visible/],
   [39,[4,40,2],/17 cubes · front 4, 4, 3 · right 4, 4 · plan 6 squares/]
+]);
+
+checkLower(shapeReview8Deck,[
+  [1,[12,2,1,1,1],/Line 15° from vertical · match · 12 mirrors · order 12/],
+  [9,[20,16,5,3,4,12,3],/Top · rectangle · 5 by 4 cm · ridge visible/],
+  [16,[72,45,3,3],/Perimeter 162 \+ 36π ≈ 275.097/]
 ]);
