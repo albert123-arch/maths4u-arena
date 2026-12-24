@@ -144,6 +144,7 @@ import {isTriangleTurnsModel} from "@/lib/public-s8-the-exterior-angle-of-a-tria
 import {isDraftTrianglesModel} from "@/lib/public-s8-constructions-tools";
 import {isAngleReview8Model} from "@/lib/public-s8-angles-and-constructions-review-tools";
 import {isPlanCollectionModel} from "@/lib/public-s8-data-collection-tools";
+import {isSampleChoicesModel} from "@/lib/public-s8-sampling-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -413,6 +414,7 @@ const TriangleTurnsLab=dynamic(()=>import("./s8-the-exterior-angle-of-a-triangle
 const DraftTrianglesLab=dynamic(()=>import("./s8-constructions-lab"));
 const AngleReview8Lab=dynamic(()=>import("./s8-angles-and-constructions-review-lab"));
 const PlanCollectionLab=dynamic(()=>import("./s8-data-collection-lab"));
+const SampleChoicesLab=dynamic(()=>import("./s8-sampling-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -622,6 +624,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isDraftTrianglesModel(model))return <DraftTrianglesLab model={model} values={values} change={change}/>;
   if(isAngleReview8Model(model))return <AngleReview8Lab model={model} values={values} change={change}/>;
   if(isPlanCollectionModel(model))return <PlanCollectionLab model={model} values={values} change={change}/>;
+  if(isSampleChoicesModel(model))return <SampleChoicesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

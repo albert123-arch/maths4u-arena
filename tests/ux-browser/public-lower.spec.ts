@@ -115,6 +115,7 @@ import {triangleTurnsDeck} from "../../src/lib/public-s8-the-exterior-angle-of-a
 import {draftTrianglesDeck} from "../../src/lib/public-s8-constructions-deck";
 import {angleReview8Deck} from "../../src/lib/public-s8-angles-and-constructions-review-deck";
 import {planCollectionDeck} from "../../src/lib/public-s8-data-collection-deck";
+import {sampleChoicesDeck} from "../../src/lib/public-s8-sampling-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -997,4 +998,10 @@ checkLower(planCollectionDeck,[
   [11,[90,150,30,50],/80 selected from 240 · equal sampling fractions/],
   [29,[60,5],/7 completed · 1 timed out/],
   [43,[1,2,3,12],/4 observed · 2 long sentences · 44 words/]
+]);
+
+checkLower(sampleChoicesDeck,[
+  [4,[2,3,1],/Tickets 3, 9, 15, 21, 27 · 2 yes/],
+  [11,[2,1,6],/25 of 50 · 50% · whole story 45 of 100/],
+  [26,[1,10,1],/Papers 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 · 10 bundle ends/]
 ]);

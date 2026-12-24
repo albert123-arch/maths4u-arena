@@ -2571,3 +2571,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/data-collection` with 51 original questions, worked explanations and a 60-minute route. Mapped to Stage 8 SoW 57/2 and 62/9, 8Ss.01 and .02 with TWM.04, .07 and .08. Eight starter positions, 40 collection questions and three exits. The models test variable type, wording and response coverage, sampling fractions, pilot times and systematic observations.
 - Checked independent answers and self-checks, 666 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 6.2 · 0862 Stage 8 Sampling
+
+- Added `/lessons/0862/stage-8/sampling` with 31 original questions, worked explanations and a 60-minute route. 8Ss.02 and .01, SoW 57/2, TWM.04, .07, .08. A museum queue, an original 100-word story and ten bundles of papers let learners test coverage and bias. Verified all systematic starts, sample uniqueness, the story counts and bounds from missing replies.
+- Checked independent answers and self-checks, 668 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.

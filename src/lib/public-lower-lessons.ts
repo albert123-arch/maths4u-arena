@@ -128,6 +128,7 @@ export const lowerLessons=[
   lower(8,"5.3","Constructions","draftTriangles","constructions","constructions-midpoints"),
   lower(8,"5.R","Angles and constructions · Check your progress","angleReview8","angles-and-constructions-review","angles-bearings","constructions-midpoints"),
   lower(8,"6.1","Data collection","planCollection","data-collection","sampling"),
+  lower(8,"6.2","Sampling","sampleChoices","sampling","sampling"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
