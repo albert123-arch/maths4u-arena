@@ -2261,3 +2261,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/percentages-review` with 20 original questions, worked explanations and a 60-minute route. SoW 29/2–3, 7Nf.01 and .05. Review of whole and partial cells, changing the denominator, double counting, fractional amounts and increases. All three chapter routes checked through the contents at both widths.
 - Checked independent answers and self-checks, 539 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 11.1 · 0862 Stage 7 Functions
+
+- Added `/lessons/0862/stage-7/functions` with 58 original questions, worked explanations and a 60-minute route. SoW 45/2–3, 7As.04 and TWM.02–03. Opens with 13 coordinate, table and variable prompts for 7As.05–07. Compares a fixed difference with a rate through signed inputs, geometry and unit costs.
+- Checked independent answers and self-checks, 541 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 248 task-version mappings and 22 read-only checksums.

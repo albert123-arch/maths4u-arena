@@ -93,6 +93,7 @@ import {isSimpleFunctionsModel} from "@/lib/public-s7-representing-simple-functi
 import {isMoleGooseModel} from "@/lib/public-s7-mole-and-goose-tools";
 import {isFractionPercentsModel} from "@/lib/public-s7-fractions-decimals-percentages-tools";
 import {isExtremePercentsModel} from "@/lib/public-s7-percentages-large-and-small-tools";
+import {isContextFunctionsModel} from "@/lib/public-s7-functions-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -311,6 +312,7 @@ const SimpleFunctionsLab=dynamic(()=>import("./s7-representing-simple-functions-
 const MoleGooseLab=dynamic(()=>import("./s7-mole-and-goose-lab"));
 const FractionPercentsLab=dynamic(()=>import("./s7-fractions-decimals-percentages-lab"));
 const ExtremePercentsLab=dynamic(()=>import("./s7-percentages-large-and-small-lab"));
+const ContextFunctionsLab=dynamic(()=>import("./s7-functions-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -469,6 +471,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isMoleGooseModel(model))return <MoleGooseLab model={model} values={values} change={change}/>;
   if(isFractionPercentsModel(model))return <FractionPercentsLab model={model} values={values} change={change}/>;
   if(isExtremePercentsModel(model))return <ExtremePercentsLab model={model} values={values} change={change}/>;
+  if(isContextFunctionsModel(model))return <ContextFunctionsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
