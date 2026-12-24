@@ -109,6 +109,7 @@ import {isPointDistancesModel} from "@/lib/public-s7-the-distance-between-two-po
 import {isSlideShapesModel} from "@/lib/public-s7-translating-2d-shapes-tools";
 import {isAxisMirrorModel} from "@/lib/public-s7-reflecting-shapes-tools";
 import {isTurnShapesModel} from "@/lib/public-s7-rotating-shapes-tools";
+import {isScaleShapesModel} from "@/lib/public-s7-enlarging-shapes-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -343,6 +344,7 @@ const PointDistancesLab=dynamic(()=>import("./s7-the-distance-between-two-points
 const SlideShapesLab=dynamic(()=>import("./s7-translating-2d-shapes-lab"));
 const AxisMirrorLab=dynamic(()=>import("./s7-reflecting-shapes-lab"));
 const TurnShapesLab=dynamic(()=>import("./s7-rotating-shapes-lab"));
+const ScaleShapesLab=dynamic(()=>import("./s7-enlarging-shapes-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -517,6 +519,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isSlideShapesModel(model))return <SlideShapesLab model={model} values={values} change={change}/>;
   if(isAxisMirrorModel(model))return <AxisMirrorLab model={model} values={values} change={change}/>;
   if(isTurnShapesModel(model))return <TurnShapesLab model={model} values={values} change={change}/>;
+  if(isScaleShapesModel(model))return <ScaleShapesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

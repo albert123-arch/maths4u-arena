@@ -168,6 +168,7 @@ import {pointDistancesLabs} from "./public-s7-the-distance-between-two-points-to
 import {slideShapesLabs} from "./public-s7-translating-2d-shapes-tools";
 import {axisMirrorLabs} from "./public-s7-reflecting-shapes-tools";
 import {turnShapesLabs} from "./public-s7-rotating-shapes-tools";
+import {scaleShapesLabs} from "./public-s7-enlarging-shapes-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -292,6 +293,7 @@ export const activities={
   ...slideShapesLabs,
   ...axisMirrorLabs,
   ...turnShapesLabs,
+  ...scaleShapesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

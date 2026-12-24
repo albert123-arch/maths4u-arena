@@ -72,6 +72,7 @@ import {pointDistancesDeck} from "../../src/lib/public-s7-the-distance-between-t
 import {slideShapesDeck} from "../../src/lib/public-s7-translating-2d-shapes-deck";
 import {axisMirrorDeck} from "../../src/lib/public-s7-reflecting-shapes-deck";
 import {turnShapesDeck} from "../../src/lib/public-s7-rotating-shapes-deck";
+import {scaleShapesDeck} from "../../src/lib/public-s7-enlarging-shapes-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -685,4 +686,9 @@ checkLower(axisMirrorDeck,[
 checkLower(turnShapesDeck,[
   [5,[1,1,1,1,0,1],/A \(-1, 1\) · B \(-1, 5\) · roof \(-5, 3\)/],
   [19,[6,4,2,1,1,1],/Shared 12 · covered 36 square units/]
+]);
+
+checkLower(scaleShapesDeck,[
+  [1,[5,3,2,2,1],/Height mismatch · perimeters 16 and 36/],
+  [5,[-2,4,1,2,3,1,1],/A′ \(-8, 8\) · factor 3/]
 ]);
