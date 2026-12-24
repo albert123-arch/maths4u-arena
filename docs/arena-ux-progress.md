@@ -2336,3 +2336,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/maps-and-plans` with 52 original questions, worked explanations and a 60-minute route. SoW 35/4, 50/2–6, 52/3 and 54/2–3, 7Gp.01, 7Gg.02, 7Gp.03–05 and TWM.04. Includes eight readiness positions, a route key and a rotatable furniture footprint. Adjusted only the browser assertion for the transformations reader to require its original first item `s7-rotation-quarter-turn`, confirmed by both pre-edit snapshots and the existing symmetry test.
 - Checked independent answers and self-checks, 569 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 298 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 14.2 · 0862 Stage 7 The distance between two points
+
+- Added `/lessons/0862/stage-7/the-distance-between-two-points` with 41 original questions, worked explanations and a 60-minute route. SoW 52/2–3, 7Gp.02, 7Gg.02 and TWM.04. Work without a grid before revealing a ruler. Reconstruct positions using six matching rectangles. Verified all half-unit endpoint pairs in both directions and all 144 tile sizes.
+- Checked independent answers and self-checks, 571 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 188 task-version mappings and 22 read-only checksums.

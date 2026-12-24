@@ -68,6 +68,7 @@ import {exclusiveDeck} from "../../src/lib/public-s7-mutually-exclusive-outcomes
 import {trialRecordsDeck} from "../../src/lib/public-s7-experimental-probabilities-deck";
 import {probabilityReviewDeck} from "../../src/lib/public-s7-probability-review-deck";
 import {floorPlansDeck} from "../../src/lib/public-s7-maps-and-plans-deck";
+import {pointDistancesDeck} from "../../src/lib/public-s7-the-distance-between-two-points-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -662,4 +663,9 @@ checkLower(probabilityReviewDeck,[
 checkLower(floorPlansDeck,[
   [2,[4.5,3,80,1],/Scale 1:8000 · 7.5 cm → 600 m = 0.6 km/],
   [20,[120,190,180,60,50,1],/Fits · width gap 60 cm · depth gap 10 cm/]
+]);
+
+checkLower(pointDistancesDeck,[
+  [1,[8,-3,1,1,1,1],/Change -11 · distance 11 · crosses zero/],
+  [37,[-6,-7,4,5,1],/P \(-2, -2\) · Q \(2, 3\) · tile area 20/]
 ]);
