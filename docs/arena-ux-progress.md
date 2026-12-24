@@ -2626,3 +2626,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/the-circumference-of-a-circle` with 43 original questions, worked explanations and a 60-minute route. SoW 19/2, 8Gg.02. The 40 positions and three exits include a string experiment, a wheel that rolls to scale, a table of approximation errors, a reversible radius diagram and five outside-edge walks. Checked rounding and unit changes.
 - Checked independent answers and self-checks, 689 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 99 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 8.3 · 0862 Stage 8 3D shapes
+
+- Added `/lessons/0862/stage-8/3d-shapes` with 47 original questions, worked explanations and a 60-minute route. SoW 21/2 and 21/5, 8Gg.05 and .07. The full route follows all 44 positions with three exits. Rotate a clipped cube, project a hall or triangular prism onto a scale grid, and vary hidden stacks without changing three outlines. Checked incidence counts, scale factors, projections and hidden-height limits.
+- Checked independent answers and self-checks, 693 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.
