@@ -117,6 +117,7 @@ import {angleReview8Deck} from "../../src/lib/public-s8-angles-and-constructions
 import {planCollectionDeck} from "../../src/lib/public-s8-data-collection-deck";
 import {sampleChoicesDeck} from "../../src/lib/public-s8-sampling-deck";
 import {sampleReviewDeck} from "../../src/lib/public-s8-collecting-data-review-deck";
+import {cycleDigitsDeck} from "../../src/lib/public-s8-fractions-and-recurring-decimals-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -139,6 +140,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-fraction-calculations":"An exact fraction for a repeating decimal",
   "lower-0862-s8-sampling":"Decide which type of data to collect",
   "lower-0862-s8-angles-bearings":"Follow a transversal across parallel lines",
   "lower-0862-s8-constructions-midpoints":"Find the midpoint of a segment",
@@ -1012,4 +1014,11 @@ checkLower(sampleReviewDeck,[
   [8,[6,2],/near ahead by 2/],
   [10,[2,8],/48% near · 62% far · far higher by 14/],
   [22,[6,6],/64% near · 54% far · near higher by 10/]
+]);
+
+checkLower(cycleDigitsDeck,[
+  [38,[1,7,6,0],/0.142857 approximate · fixed digits 0 · repeats 142857/],
+  [46,[7,7,3,3],/Correct · one dot at 3 · repeats 3/],
+  [51,[1,6,1,2],/Correct · dots at 1 and 2 · repeats 09/],
+  [62,[27,60,2,1],/0.45 exact · terminates after 2 places/]
 ]);
