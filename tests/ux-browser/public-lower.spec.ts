@@ -111,6 +111,7 @@ import {efficientDecimalsDeck} from "../../src/lib/public-s8-making-decimal-calc
 import {decimalCheckpointDeck} from "../../src/lib/public-s8-decimals-review-deck";
 import {diamondDecimalsDeck} from "../../src/lib/public-s8-diamond-decimals-deck";
 import {parallelAnglesDeck} from "../../src/lib/public-s8-parallel-lines-deck";
+import {triangleTurnsDeck} from "../../src/lib/public-s8-the-exterior-angle-of-a-triangle-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -963,4 +964,11 @@ checkLower(parallelAnglesDeck,[
   [23,[104,109,1,1],/Alternate interior · c = 104° · e = 109° · sum 213° · XY and LM not parallel/],
   [27,[63,62,2,2],/d = 117° · e = 62° · sum 179°/],
   [39,[108,73,3,3],/Vertically opposite · a = 108° · c = 108°/]
+]);
+
+checkLower(triangleTurnsDeck,[
+  [1,[51,80,1,1],/Interior C = 49° · exterior ACD = 131°/],
+  [14,[84,96,1,0],/No triangle/],
+  [23,[68,51,48,1],/68°, 51° · exterior turns 112°, 129°/],
+  [34,[-12,8,5,1],/46°, 32°, 36°, 36°, 30° · tip sum 180° · turned 720°/]
 ]);

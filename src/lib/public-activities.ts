@@ -199,6 +199,7 @@ import {equivalentDivisionsLabs} from "./public-s8-dividing-by-decimals-tools";
 import {efficientDecimalsLabs} from "./public-s8-making-decimal-calculations-easier-tools";
 import {diamondDecimalsLabs} from "./public-s8-diamond-decimals-tools";
 import {parallelAnglesLabs} from "./public-s8-parallel-lines-tools";
+import {triangleTurnsLabs} from "./public-s8-the-exterior-angle-of-a-triangle-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -354,6 +355,7 @@ export const activities={
   ...efficientDecimalsLabs,
   ...diamondDecimalsLabs,
   ...parallelAnglesLabs,
+  ...triangleTurnsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
