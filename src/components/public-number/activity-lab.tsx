@@ -161,6 +161,7 @@ import {isSpatialRules8Model} from "@/lib/public-s8-finding-rules-for-sequences-
 import {isNthRules8Model} from "@/lib/public-s8-using-the-nth-term-tools";
 import {isSimpleFunctions8Model} from "@/lib/public-s8-representing-simple-functions-tools";
 import {isPercentChanges8Model} from "@/lib/public-s8-percentage-increases-and-decreases-tools";
+import {isMultiplier8Model} from "@/lib/public-s8-using-a-multiplier-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -447,6 +448,7 @@ const SpatialRules8Lab=dynamic(()=>import("./s8-finding-rules-for-sequences-lab"
 const NthRules8Lab=dynamic(()=>import("./s8-using-the-nth-term-lab"));
 const SimpleFunctions8Lab=dynamic(()=>import("./s8-representing-simple-functions-lab"));
 const PercentChanges8Lab=dynamic(()=>import("./s8-percentage-increases-and-decreases-lab"));
+const Multiplier8Lab=dynamic(()=>import("./s8-using-a-multiplier-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -673,6 +675,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isNthRules8Model(model))return <NthRules8Lab model={model} values={values} change={change}/>;
   if(isSimpleFunctions8Model(model))return <SimpleFunctions8Lab model={model} values={values} change={change}/>;
   if(isPercentChanges8Model(model))return <PercentChanges8Lab model={model} values={values} change={change}/>;
+  if(isMultiplier8Model(model))return <Multiplier8Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
