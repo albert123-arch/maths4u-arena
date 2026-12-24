@@ -95,6 +95,7 @@ import {indexPatternsDeck} from "../../src/lib/public-s8-indices-deck";
 import {integerCheckpointDeck} from "../../src/lib/public-s8-integers-review-deck";
 import {buildExpressionsDeck} from "../../src/lib/public-s8-constructing-expressions-deck";
 import {applyFormulaeDeck} from "../../src/lib/public-s8-using-expressions-and-formulae-deck";
+import {expandTermsDeck} from "../../src/lib/public-s8-expanding-brackets-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -849,4 +850,9 @@ checkLower(applyFormulaeDeck,[
   [20,[-2,3,2,4,-1,1],/Terms 12, -8, -1 · total 3/],
   [49,[5,6,1],/66 in · 167.64 cm · estimate 165 cm/],
   [58,[6,8,10,120,0,1],/End area 24 · volume 240/]
+]);
+
+checkLower(expandTermsDeck,[
+  [5,[4,1,3,1,-2,2,0],/Expanded · 12x²−8x/],
+  [23,[-2,1,-3,2,7,2,1],/Expanded · 6x³−14x/]
 ]);

@@ -127,6 +127,7 @@ import {isRootsAndSetsModel} from "@/lib/public-s8-square-roots-and-cube-roots-t
 import {isIndexPatternsModel} from "@/lib/public-s8-indices-tools";
 import {isBuildExpressionsModel} from "@/lib/public-s8-constructing-expressions-tools";
 import {isApplyFormulaeModel} from "@/lib/public-s8-using-expressions-and-formulae-tools";
+import {isExpandTermsModel} from "@/lib/public-s8-expanding-brackets-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -379,6 +380,7 @@ const RootsAndSetsLab=dynamic(()=>import("./s8-square-roots-and-cube-roots-lab")
 const IndexPatternsLab=dynamic(()=>import("./s8-indices-lab"));
 const BuildExpressionsLab=dynamic(()=>import("./s8-constructing-expressions-lab"));
 const ApplyFormulaeLab=dynamic(()=>import("./s8-using-expressions-and-formulae-lab"));
+const ExpandTermsLab=dynamic(()=>import("./s8-expanding-brackets-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -571,6 +573,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isIndexPatternsModel(model))return <IndexPatternsLab model={model} values={values} change={change}/>;
   if(isBuildExpressionsModel(model))return <BuildExpressionsLab model={model} values={values} change={change}/>;
   if(isApplyFormulaeModel(model))return <ApplyFormulaeLab model={model} values={values} change={change}/>;
+  if(isExpandTermsModel(model))return <ExpandTermsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

@@ -108,6 +108,7 @@ export const lowerLessons=[
   lower(8,"1.R","Integers · Check your progress","integerCheckpoint","integers-review","factors-multiples","integer-calculations"),
   lower(8,"2.1","Constructing expressions","buildExpressions","constructing-expressions","expressions"),
   lower(8,"2.2","Using expressions and formulae","applyFormulae","using-expressions-and-formulae","equations-intervals","expressions"),
+  lower(8,"2.3","Expanding brackets","expandTerms","expanding-brackets","expressions"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
