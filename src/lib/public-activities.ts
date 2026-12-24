@@ -206,6 +206,7 @@ import {planCollectionLabs} from "./public-s8-data-collection-tools";
 import {sampleChoicesLabs} from "./public-s8-sampling-tools";
 import {sampleReviewLabs} from "./public-s8-collecting-data-review-tools";
 import {cycleDigitsLabs} from "./public-s8-fractions-and-recurring-decimals-tools";
+import {lineOrderingLabs} from "./public-s8-ordering-fractions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -368,6 +369,7 @@ export const activities={
   ...sampleChoicesLabs,
   ...sampleReviewLabs,
   ...cycleDigitsLabs,
+  ...lineOrderingLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

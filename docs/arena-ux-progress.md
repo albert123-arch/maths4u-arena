@@ -2586,3 +2586,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/fractions-and-recurring-decimals` with 72 original questions, worked explanations and a 60-minute route. SoW 24/3–4 and 26/2–4. Fourteen starter positions lead to 55 division, prediction and notation problems, followed by three exits. Learners place dots on the smallest recurring block and compare cut-off and rounded values. Verified all supported divisors against independent integer division for five representative numerators.
 - Checked independent answers and self-checks, 672 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 350 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 7.2 · 0862 Stage 8 Ordering fractions
+
+- Added `/lessons/0862/stage-8/ordering-fractions` with 57 original questions, worked explanations and a 60-minute route. SoW 24/4 (8Nf.06). Magnified signed fractions, three-card comparisons, strict grid interiors and success rates. Independently checked the signed endpoints, every card order and 3564 signed grid cases.
+- Checked independent answers and self-checks, 674 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.

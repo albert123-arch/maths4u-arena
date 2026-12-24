@@ -118,6 +118,7 @@ import {planCollectionDeck} from "../../src/lib/public-s8-data-collection-deck";
 import {sampleChoicesDeck} from "../../src/lib/public-s8-sampling-deck";
 import {sampleReviewDeck} from "../../src/lib/public-s8-collecting-data-review-deck";
 import {cycleDigitsDeck} from "../../src/lib/public-s8-fractions-and-recurring-decimals-deck";
+import {lineOrderingDeck} from "../../src/lib/public-s8-ordering-fractions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1021,4 +1022,11 @@ checkLower(cycleDigitsDeck,[
   [46,[7,7,3,3],/Correct · one dot at 3 · repeats 3/],
   [51,[1,6,1,2],/Correct · dots at 1 and 2 · repeats 09/],
   [62,[27,60,2,1],/0.45 exact · terminates after 2 places/]
+]);
+
+checkLower(lineOrderingDeck,[
+  [2,[-7,9,-39,50,1],/-7\/9 > -39\/50 · gap 1\/450/],
+  [32,[1,3,1,2,12],/1 inside · first 5\/12 · last 5\/12/],
+  [36,[7,3,1],/Card order 2, 1, 3/],
+  [51,[3,5,7,10,20],/first 13\/20/]
 ]);
