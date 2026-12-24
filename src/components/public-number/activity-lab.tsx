@@ -136,6 +136,7 @@ import {isTenthsAndHundredthsModel} from "@/lib/public-s8-multiplying-and-dividi
 import {isSignificantRoundingModel} from "@/lib/public-s8-rounding-tools";
 import {isCompareQuantitiesModel} from "@/lib/public-s8-ordering-decimals-tools";
 import {isScaledProductsModel} from "@/lib/public-s8-multiplying-decimals-tools";
+import {isEquivalentDivisionsModel} from "@/lib/public-s8-dividing-by-decimals-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -397,6 +398,7 @@ const TenthsAndHundredthsLab=dynamic(()=>import("./s8-multiplying-and-dividing-b
 const SignificantRoundingLab=dynamic(()=>import("./s8-rounding-lab"));
 const CompareQuantitiesLab=dynamic(()=>import("./s8-ordering-decimals-lab"));
 const ScaledProductsLab=dynamic(()=>import("./s8-multiplying-decimals-lab"));
+const EquivalentDivisionsLab=dynamic(()=>import("./s8-dividing-by-decimals-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -598,6 +600,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isSignificantRoundingModel(model))return <SignificantRoundingLab model={model} values={values} change={change}/>;
   if(isCompareQuantitiesModel(model))return <CompareQuantitiesLab model={model} values={values} change={change}/>;
   if(isScaledProductsModel(model))return <ScaledProductsLab model={model} values={values} change={change}/>;
+  if(isEquivalentDivisionsModel(model))return <EquivalentDivisionsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

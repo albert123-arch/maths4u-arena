@@ -106,6 +106,7 @@ import {significantRoundingDeck} from "../../src/lib/public-s8-rounding-deck";
 import {scalesReviewDeck} from "../../src/lib/public-s8-place-value-and-rounding-review-deck";
 import {compareQuantitiesDeck} from "../../src/lib/public-s8-ordering-decimals-deck";
 import {scaledProductsDeck} from "../../src/lib/public-s8-multiplying-decimals-deck";
+import {equivalentDivisionsDeck} from "../../src/lib/public-s8-dividing-by-decimals-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -927,4 +928,9 @@ checkLower(scaledProductsDeck,[
   [1,[-72,2,58,1,2],/Estimate -4.2 · exact -4.176/],
   [4,[37,24,4],/600 \+ 140 \+ 120 \+ 28 hundredths = 8.88/],
   [30,[6,8,1,3,1],/0.6 × 8 = 4.8/]
+]);
+
+checkLower(equivalentDivisionsDeck,[
+  [1,[324,2,8,0,2,2],/32.4 ÷ 8 = 81\/20 · 2 d.p. 4.05/],
+  [18,[950,25,380,1],/3.80 × 2.5 = 9.500 · Exact price · nearest cent 3.80/]
 ]);

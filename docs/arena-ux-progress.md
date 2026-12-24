@@ -2526,3 +2526,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/multiplying-decimals` with 69 original questions, worked explanations and a 60-minute route. SoW 9/5 (8Nf.07). Explore signed scale changes, factor pairs with a fixed product, area grids and a three-column table with estimates and exact results.
 - Checked independent answers and self-checks, 647 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 4.3 · 0862 Stage 8 Dividing by decimals
+
+- Added `/lessons/0862/stage-8/dividing-by-decimals` with 58 original questions, worked explanations and a 60-minute route. SoW 9/5. Scale both parts of a division, check signed quotients and test a price per metre. Includes short division, zero placeholders, exact fractions and single rounding.
+- Checked independent answers and self-checks, 649 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.

@@ -195,6 +195,7 @@ import {tenthsAndHundredthsLabs} from "./public-s8-multiplying-and-dividing-by-t
 import {significantRoundingLabs} from "./public-s8-rounding-tools";
 import {compareQuantitiesLabs} from "./public-s8-ordering-decimals-tools";
 import {scaledProductsLabs} from "./public-s8-multiplying-decimals-tools";
+import {equivalentDivisionsLabs} from "./public-s8-dividing-by-decimals-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -346,6 +347,7 @@ export const activities={
   ...significantRoundingLabs,
   ...compareQuantitiesLabs,
   ...scaledProductsLabs,
+  ...equivalentDivisionsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
