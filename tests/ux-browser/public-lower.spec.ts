@@ -56,6 +56,7 @@ import {percentagesReviewDeck} from "../../src/lib/public-s7-percentages-review-
 import {contextFunctionsDeck} from "../../src/lib/public-s7-functions-deck";
 import {functionGraphsDeck} from "../../src/lib/public-s7-graphs-of-functions-deck";
 import {axisParallelsDeck} from "../../src/lib/public-s7-lines-parallel-to-the-axes-deck";
+import {graphStoriesDeck} from "../../src/lib/public-s7-interpreting-graphs-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -574,4 +575,11 @@ checkLower(functionGraphsDeck,[
 checkLower(axisParallelsDeck,[
   [7,[0,1,2,1],/x = -2, x = 2 · y = -1, y = 3/],
   [18,[-2,3,-1,5,1],/Width 5 · height 6 · area 30/]
+]);
+
+checkLower(graphStoriesDeck,[
+  [1,[8,-2,3,1],/Reading 2 · change -6/],
+  [9,[5,2,6,1],/From 6 to 4 · change -2 in 4 steps/],
+  [49,[2,1,7,45],/Depth 4 cm · join 6 s · full 9 s/],
+  [52,[1,1,10,27],/spilled 16 cm³/]
 ]);
