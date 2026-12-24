@@ -2456,3 +2456,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/indices` with 80 original questions, worked explanations and a 60-minute route. Stage 8 SoW 7/2–3, with prime factors from 7/5. Learners test swapped powers, trace the step down to zero and compare joining, cancelling and repeating equal factors. Three new models. The third classroom part belongs to the chapter review.
 - Checked independent answers and self-checks, 619 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 206 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 1.R · 0862 Stage 8 Integers · Check your progress
+
+- Added `/lessons/0862/stage-8/integers-review` with 31 original questions, worked explanations and a 60-minute route. Stage 8 SoW 7/2–5 and 9/2–4. The chapter review combines prime products, grouping, signed operations, roots and indices. All five chapter routes and selected entries checked at both widths.
+- Checked independent answers and self-checks, 621 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 206 task-version mappings and 22 read-only checksums.

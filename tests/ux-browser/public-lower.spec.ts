@@ -92,6 +92,7 @@ import {stageEightFactorsDeck} from "../../src/lib/public-s8-factors-multiples-a
 import {signedOperationsDeck} from "../../src/lib/public-s8-multiplying-and-dividing-integers-deck";
 import {rootsAndSetsDeck} from "../../src/lib/public-s8-square-roots-and-cube-roots-deck";
 import {indexPatternsDeck} from "../../src/lib/public-s8-indices-deck";
+import {integerCheckpointDeck} from "../../src/lib/public-s8-integers-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -821,4 +822,10 @@ checkLower(indexPatternsDeck,[
   [1,[3,4,1],/3 to power 4 = 81/],
   [7,[3,4,3,1,1],/Index 1 · value 3/],
   [29,[3,4,1],/81 > 64/]
+]);
+
+checkLower(integerCheckpointDeck,[
+  [6,[-8,3,1],/Centre -24 · step across -8 · step down 3/],
+  [14,[3,-6,4,0],/Middle row -18, -24 · top 432/],
+  [23,[2,5,2,1,1],/Index 3 · value 8/]
 ]);
