@@ -2296,3 +2296,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/simplifying-ratios` with 66 original questions, worked explanations and a 60-minute route. SoW 35/2–4, 7Nf.10, 7Nf.09, 7Gp.01 and TWM.07. Includes the chapter warm-up. Test remainders when making equal packs, match ingredients or totals and calibrate a plan from a measured wall. Verified all pack counts up to 36 and minimal multipliers for three bases.
 - Checked independent answers and self-checks, 554 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 210 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 12.2 · 0862 Stage 7 Sharing in a ratio
+
+- Added `/lessons/0862/stage-7/sharing-in-a-ratio` with 35 original questions, worked explanations and a 60-minute route. SoW 35/3, 7Nf.11, 7Nf.10 and TWM.07. Move a bracket between the total, either share and the gap. Compare two offers and test when whole objects can be shared. Checked all 128,000 allocations in the model range, fractional shares and two algebraic generalisations.
+- Checked independent answers and self-checks, 556 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 122 task-version mappings and 22 read-only checksums.

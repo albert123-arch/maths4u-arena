@@ -60,6 +60,7 @@ import {graphStoriesDeck} from "../../src/lib/public-s7-interpreting-graphs-deck
 import {graphsReviewDeck} from "../../src/lib/public-s7-graphs-review-deck";
 import {fourStepsDeck} from "../../src/lib/public-s7-four-steps-deck";
 import {simplifyRatiosDeck} from "../../src/lib/public-s7-simplifying-ratios-deck";
+import {ratioSharesDeck} from "../../src/lib/public-s7-sharing-in-a-ratio-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -604,4 +605,9 @@ checkLower(simplifyRatiosDeck,[
   [1,[18,24,3],/One pack 6:8 · simplest 3:4/],
   [5,[2,3,3,5,1,1],/A × 3 · B × 2 · A has more/],
   [15,[8,12,10,1],/Plan to real 1:150 · second wall 15 m/]
+]);
+
+checkLower(ratioSharesDeck,[
+  [1,[6,8,35,1],/Smallest set 3:4 · A 15 · B 20 · left 0/],
+  [2,[5,3,18,4,1],/One part 9 · A 45 · B 27 · total 72/]
 ]);

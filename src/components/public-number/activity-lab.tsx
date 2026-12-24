@@ -99,6 +99,7 @@ import {isAxisParallelsModel} from "@/lib/public-s7-lines-parallel-to-the-axes-t
 import {isGraphStoriesModel} from "@/lib/public-s7-interpreting-graphs-tools";
 import {isFourStepsModel} from "@/lib/public-s7-four-steps-tools";
 import {isSimplifyRatiosModel} from "@/lib/public-s7-simplifying-ratios-tools";
+import {isRatioSharesModel} from "@/lib/public-s7-sharing-in-a-ratio-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -323,6 +324,7 @@ const AxisParallelsLab=dynamic(()=>import("./s7-lines-parallel-to-the-axes-lab")
 const GraphStoriesLab=dynamic(()=>import("./s7-interpreting-graphs-lab"));
 const FourStepsLab=dynamic(()=>import("./s7-four-steps-lab"));
 const SimplifyRatiosLab=dynamic(()=>import("./s7-simplifying-ratios-lab"));
+const RatioSharesLab=dynamic(()=>import("./s7-sharing-in-a-ratio-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -487,6 +489,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isGraphStoriesModel(model))return <GraphStoriesLab model={model} values={values} change={change}/>;
   if(isFourStepsModel(model))return <FourStepsLab model={model} values={values} change={change}/>;
   if(isSimplifyRatiosModel(model))return <SimplifyRatiosLab model={model} values={values} change={change}/>;
+  if(isRatioSharesModel(model))return <RatioSharesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
