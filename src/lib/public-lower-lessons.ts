@@ -61,6 +61,7 @@ export const lowerLessons=[
   lower(7,"9.2","Generating sequences (2)","generatingSequencesTwo","generating-sequences-two","sequences"),
   lower(7,"9.3","Using the nth term","usingNthTerm","using-the-nth-term","sequences"),
   lower(7,"9.4","Representing simple functions","simpleFunctions","representing-simple-functions","functions"),
+  lower(7,"9.R","Sequences and functions · Check your progress","sequencesFunctionsReview","sequences-and-functions-review","sequences","functions"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions"},

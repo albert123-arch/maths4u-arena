@@ -2236,3 +2236,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/representing-simple-functions` with 31 original questions, worked explanations and a 60-minute route. SoW 45/2–3 (7As.03, .04, TWM.02 and .03). Learners trace arrows, exchange three-step machines and compare donation rules. Verified inverse steps for 76,250 settings, 12,710 paired offers and 63 SVG renders.
 - Checked independent answers and self-checks, 529 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 88 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 9.R · 0862 Stage 7 Sequences and functions · Check your progress
+
+- Added `/lessons/0862/stage-7/sequences-and-functions-review` with 19 original questions, worked explanations and a 60-minute route. SoW 43/2–3 and 45/2–3 revisit 7As.01–04 and TWM.01–03. Eleven models connect numerical and spatial rules to positive positions, equivalent expressions and reversible machines.
+- Checked independent answers and self-checks, 531 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 200 task-version mappings and 22 read-only checksums.
