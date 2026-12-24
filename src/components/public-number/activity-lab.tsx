@@ -163,6 +163,7 @@ import {isSimpleFunctions8Model} from "@/lib/public-s8-representing-simple-funct
 import {isPercentChanges8Model} from "@/lib/public-s8-percentage-increases-and-decreases-tools";
 import {isMultiplier8Model} from "@/lib/public-s8-using-a-multiplier-tools";
 import {isContextFunctions8Model} from "@/lib/public-s8-functions-tools";
+import {isPlotting8Model} from "@/lib/public-s8-plotting-graphs-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -451,6 +452,7 @@ const SimpleFunctions8Lab=dynamic(()=>import("./s8-representing-simple-functions
 const PercentChanges8Lab=dynamic(()=>import("./s8-percentage-increases-and-decreases-lab"));
 const Multiplier8Lab=dynamic(()=>import("./s8-using-a-multiplier-lab"));
 const ContextFunctions8Lab=dynamic(()=>import("./s8-functions-lab"));
+const Plotting8Lab=dynamic(()=>import("./s8-plotting-graphs-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -679,6 +681,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isPercentChanges8Model(model))return <PercentChanges8Lab model={model} values={values} change={change}/>;
   if(isMultiplier8Model(model))return <Multiplier8Lab model={model} values={values} change={change}/>;
   if(isContextFunctions8Model(model))return <ContextFunctions8Lab model={model} values={values} change={change}/>;
+  if(isPlotting8Model(model))return <Plotting8Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

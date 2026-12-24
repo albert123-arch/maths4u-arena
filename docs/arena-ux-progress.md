@@ -2686,3 +2686,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/functions` with 66 original questions, worked explanations and a 60-minute route. SoW 46/2, 47/2 and 49/4–5. 8As.04 with 8As.05 and 8As.07, TWM.05. Seven readiness positions plus 56 in order, then three exits. Compare travel, prices and discrete production, test a draining model at its limit, trace a cut-out perimeter and vary lines through one point.
 - Checked independent answers and self-checks, 720 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 252 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 11.2 · 0862 Stage 8 Plotting graphs
+
+- Added `/lessons/0862/stage-8/plotting-graphs` with 71 original questions, worked explanations and a 60-minute route. SoW 49/2 and 49/4. 8As.05, 8As.04, TWM.05. 68 ordered positions and three exits. Build a table, plot points, adjust both scales, test pairs beyond the visible grid and use axis crossings in a story.
+- Checked independent answers and self-checks, 723 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.

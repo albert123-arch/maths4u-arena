@@ -138,6 +138,7 @@ import {percentChanges8Deck} from "../../src/lib/public-s8-percentage-increases-
 import {multiplier8Deck} from "../../src/lib/public-s8-using-a-multiplier-deck";
 import {percentReview8Deck} from "../../src/lib/public-s8-percentages-review-deck";
 import {contextFunctions8Deck} from "../../src/lib/public-s8-functions-deck";
+import {plotting8Deck} from "../../src/lib/public-s8-plotting-graphs-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1176,4 +1177,10 @@ checkLower(contextFunctions8Deck,[
   [48,[120,15,10,1],/water 0 L · formula -30 L/],
   [49,[4,5,2,0],/Width 13 · height 6 · perimeter 38/],
   [56,[2,4,-1,3],/Starting value 6 · output at 3 is 3/]
+]);
+
+checkLower(plotting8Deck,[
+  [1,[-2,1,2,1,1,2],/Point \(2, -3\) · 5 of 5 in view/],
+  [14,[3,2,1,10,4,1,2],/A 14 · B 14 · vertical gap 0/],
+  [26,[4,7,30,126,1,1],/Expected 127 · proposed minus expected -1 · candidate off grid/]
 ]);

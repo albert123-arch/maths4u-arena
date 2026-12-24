@@ -222,6 +222,7 @@ import {simpleFunctions8Labs} from "./public-s8-representing-simple-functions-to
 import {percentChanges8Labs} from "./public-s8-percentage-increases-and-decreases-tools";
 import {multiplier8Labs} from "./public-s8-using-a-multiplier-tools";
 import {contextFunctions8Labs} from "./public-s8-functions-tools";
+import {plotting8Labs} from "./public-s8-plotting-graphs-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -400,6 +401,7 @@ export const activities={
   ...percentChanges8Labs,
   ...multiplier8Labs,
   ...contextFunctions8Labs,
+  ...plotting8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
