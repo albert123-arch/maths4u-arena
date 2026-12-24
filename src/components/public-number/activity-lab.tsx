@@ -95,6 +95,7 @@ import {isFractionPercentsModel} from "@/lib/public-s7-fractions-decimals-percen
 import {isExtremePercentsModel} from "@/lib/public-s7-percentages-large-and-small-tools";
 import {isContextFunctionsModel} from "@/lib/public-s7-functions-tools";
 import {isFunctionGraphsModel} from "@/lib/public-s7-graphs-of-functions-tools";
+import {isAxisParallelsModel} from "@/lib/public-s7-lines-parallel-to-the-axes-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -315,6 +316,7 @@ const FractionPercentsLab=dynamic(()=>import("./s7-fractions-decimals-percentage
 const ExtremePercentsLab=dynamic(()=>import("./s7-percentages-large-and-small-lab"));
 const ContextFunctionsLab=dynamic(()=>import("./s7-functions-lab"));
 const FunctionGraphsLab=dynamic(()=>import("./s7-graphs-of-functions-lab"));
+const AxisParallelsLab=dynamic(()=>import("./s7-lines-parallel-to-the-axes-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -475,6 +477,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isExtremePercentsModel(model))return <ExtremePercentsLab model={model} values={values} change={change}/>;
   if(isContextFunctionsModel(model))return <ContextFunctionsLab model={model} values={values} change={change}/>;
   if(isFunctionGraphsModel(model))return <FunctionGraphsLab model={model} values={values} change={change}/>;
+  if(isAxisParallelsModel(model))return <AxisParallelsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
