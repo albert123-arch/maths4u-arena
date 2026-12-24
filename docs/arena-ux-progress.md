@@ -2666,3 +2666,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/sequences-and-functions-review` with 25 original questions, worked explanations and a 60-minute route. SoW 44/2–4, 46/2 and 47/2, TWM.02, .05. Review all 16 positions for 8As.01–04, then connect price sequences to budgets and recover inputs. Verified all five chapter links at 375 and 1280 px.
 - Checked independent answers and self-checks, 709 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 236 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 10.1 · 0862 Stage 8 Percentage increases and decreases
+
+- Added `/lessons/0862/stage-8/percentage-increases-and-decreases` with 74 original questions, worked explanations and a 60-minute route. SoW 28/2, 8Nf.05. Ten embedded readiness and 61 section positions, plus three exits. Compare reference amounts, magnify fractions of one per cent, trace successive changes, distinguish absolute and signed changes and account for fixed charges. Check zero bases and physical limits.
+- Checked independent answers and self-checks, 712 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.

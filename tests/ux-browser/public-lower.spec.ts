@@ -134,6 +134,7 @@ import {spatialRules8Deck} from "../../src/lib/public-s8-finding-rules-for-seque
 import {nthRules8Deck} from "../../src/lib/public-s8-using-the-nth-term-deck";
 import {simpleFunctions8Deck} from "../../src/lib/public-s8-representing-simple-functions-deck";
 import {sequenceReview8Deck} from "../../src/lib/public-s8-sequences-and-functions-review-deck";
+import {percentChanges8Deck} from "../../src/lib/public-s8-percentage-increases-and-decreases-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1140,4 +1141,12 @@ checkLower(sequenceReview8Deck,[
   [1,[3,-1,4,5,1,0],/Step -1\/4 · 4 gaps · last term -1\/4/],
   [13,[-2,1,3,7,1,1],/Output 7 · middle 4 · input -2/],
   [17,[6,10,3,34,9],/A 64 · B 61 · B costs less · gap 3/]
+]);
+
+checkLower(percentChanges8Deck,[
+  [1,[80,100,1],/Base 100 · absolute change 20 · signed change -20%/],
+  [6,[2400,75,1],/1% = 24 · 0.75% = 18/],
+  [15,[240,-125,1],/Absolute change 300 · final -60 · below zero/],
+  [50,[80,-15,6,-10,0],/A 74 · B 72 · difference 2/],
+  [60,[200,-20,15,1,1],/After one 230 · final 184 · overall -8%/]
 ]);

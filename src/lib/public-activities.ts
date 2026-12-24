@@ -219,6 +219,7 @@ import {sequenceSteps8Labs} from "./public-s8-generating-sequences-tools";
 import {spatialRules8Labs} from "./public-s8-finding-rules-for-sequences-tools";
 import {nthRules8Labs} from "./public-s8-using-the-nth-term-tools";
 import {simpleFunctions8Labs} from "./public-s8-representing-simple-functions-tools";
+import {percentChanges8Labs} from "./public-s8-percentage-increases-and-decreases-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -394,6 +395,7 @@ export const activities={
   ...spatialRules8Labs,
   ...nthRules8Labs,
   ...simpleFunctions8Labs,
+  ...percentChanges8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
