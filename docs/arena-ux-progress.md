@@ -2351,3 +2351,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/reflecting-shapes` with 34 original questions, worked explanations and a 60-minute route. SoW 54/2 and 50/2, 7Gp.04, 7Gg.02 and TWM.04. Compare both coordinate axes, follow corresponding corners and justify congruence. Verified fixed points, signed perpendicular distances and every pairwise distance in all 968 grid configurations.
 - Checked independent answers and self-checks, 575 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 210 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 14.5 · 0862 Stage 7 Rotating shapes
+
+- Added `/lessons/0862/stage-7/rotating-shapes` with 33 original questions, worked explanations and a 60-minute route. SoW 54/3, 7Gp.05 and 7Gg.02. Turn triangles and houses repeatedly about the origin, move a pivot and count shared unit squares. Verified the overlap with an independent cell-centre calculation in all 36,864 configurations and checked both turn directions.
+- Checked independent answers and self-checks, 578 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 210 task-version mappings and 22 read-only checksums.

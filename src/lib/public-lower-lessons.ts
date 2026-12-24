@@ -84,6 +84,7 @@ export const lowerLessons=[
   lower(7,"14.2","The distance between two points","pointDistances","the-distance-between-two-points","scales-coordinates","shapes-lines"),
   lower(7,"14.3","Translating 2D shapes","slideShapes","translating-2d-shapes","scales-coordinates","shapes-lines"),
   lower(7,"14.4","Reflecting shapes","axisMirror","reflecting-shapes","transformations","shapes-lines"),
+  lower(7,"14.5","Rotating shapes","turnShapes","rotating-shapes","transformations","shapes-lines"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation"},

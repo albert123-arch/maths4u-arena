@@ -167,6 +167,7 @@ import {floorPlansLabs} from "./public-s7-maps-and-plans-tools";
 import {pointDistancesLabs} from "./public-s7-the-distance-between-two-points-tools";
 import {slideShapesLabs} from "./public-s7-translating-2d-shapes-tools";
 import {axisMirrorLabs} from "./public-s7-reflecting-shapes-tools";
+import {turnShapesLabs} from "./public-s7-rotating-shapes-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -290,6 +291,7 @@ export const activities={
   ...pointDistancesLabs,
   ...slideShapesLabs,
   ...axisMirrorLabs,
+  ...turnShapesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
