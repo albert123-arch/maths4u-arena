@@ -137,6 +137,7 @@ import {sequenceReview8Deck} from "../../src/lib/public-s8-sequences-and-functio
 import {percentChanges8Deck} from "../../src/lib/public-s8-percentage-increases-and-decreases-deck";
 import {multiplier8Deck} from "../../src/lib/public-s8-using-a-multiplier-deck";
 import {percentReview8Deck} from "../../src/lib/public-s8-percentages-review-deck";
+import {contextFunctions8Deck} from "../../src/lib/public-s8-functions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -159,6 +160,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-straight-lines":"Calculate rise per step across",
   "lower-0862-s8-sequences":"Continue an increasing fractional sequence",
   "lower-0862-s8-linear-functions":"Find the input of a function",
   "lower-0862-s8-polygons-circles":"Identify a quadrilateral",
@@ -1165,4 +1167,13 @@ checkLower(percentReview8Deck,[
   [10,[1200,40,60,1],/480 to 720 L · 20 percentage points · change 50%/],
   [16,[120,-30,18,-15,0],/A 102 · B 102 · difference 0/],
   [21,[1200,25,-25,0,1],/final 1125 · overall -6\.25%/]
+]);
+
+checkLower(contextFunctions8Deck,[
+  [1,[7,12,5,1,1],/Fixed 12 · variable 35 · point \(5, 47\)/],
+  [6,[3,6,5,0,3],/A 15 km · B 15 km · separation 0 km/],
+  [15,[8,6,49],/finished 6 · next completion 50 min/],
+  [48,[120,15,10,1],/water 0 L · formula -30 L/],
+  [49,[4,5,2,0],/Width 13 · height 6 · perimeter 38/],
+  [56,[2,4,-1,3],/Starting value 6 · output at 3 is 3/]
 ]);
