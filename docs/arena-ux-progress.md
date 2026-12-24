@@ -2501,3 +2501,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/algebra-chains` with 23 original questions, worked explanations and a 60-minute route. Project 1 follows the algebra review and precedes 3.1. The six missing-card positions lead into investigations of equivalent rules, squares, cubes and ambiguous clues (SoW 12/2–4, 14/2–3). All eight chapter links passed at both widths. Webpack trace collection succeeded with a local 11264 MiB heap after an 8192 MiB limit.
 - Checked independent answers and self-checks, 637 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 138 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 3.1 · 0862 Stage 8 Multiplying and dividing by 0.1 and 0.01
+
+- Added `/lessons/0862/stage-8/multiplying-and-dividing-by-tenths-and-hundredths` with 94 original questions, worked explanations and a 60-minute route. SoW 5/2–4. Use grouped hundredths, a fixed decimal marker and pairs of inverse operations to generalise (8Np.01, TWM.02). Double-check the scale after the significant-figure warm-up (8Np.02).
+- Checked independent answers and self-checks, 639 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.

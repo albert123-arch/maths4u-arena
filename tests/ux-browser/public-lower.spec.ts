@@ -101,6 +101,7 @@ import {formEquationsDeck} from "../../src/lib/public-s8-constructing-and-solvin
 import {inequalitySetsDeck} from "../../src/lib/public-s8-inequalities-deck";
 import {algebraCheckpointDeck} from "../../src/lib/public-s8-expressions-formulae-and-equations-review-deck";
 import {algebraChainsDeck} from "../../src/lib/public-s8-algebra-chains-deck";
+import {tenthsAndHundredthsDeck} from "../../src/lib/public-s8-multiplying-and-dividing-by-tenths-and-hundredths-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -123,6 +124,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-place-value-rounding":"Dividing by a small decimal",
   "lower-0862-s8-equations-intervals":"Two plans cost the same",
   "lower-0862-s8-factors-multiples":"Making identical activity packs",
   "lower-0862-s8-integer-calculations":"Signed movements",
@@ -889,4 +891,10 @@ checkLower(algebraChainsDeck,[
   [1,[7,4,-9,3,0],/7 → 28 → 19 → 19\/3/],
   [7,[4,2,5,10,1],/First 18 · second 18 · difference 0/],
   [13,[-3,1,2,1],/Change first 4 · power first 10/]
+]);
+
+checkLower(tenthsAndHundredthsDeck,[
+  [1,[305,3,2,1],/0.305 × 0.01 = 0.00305/],
+  [7,[235,0,1],/2.35 ÷ 0.1 = 23.5/],
+  [33,[816,1,1,1,1],/81.6 → 8.16 → 0.816/]
 ]);
