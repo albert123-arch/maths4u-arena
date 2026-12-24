@@ -2481,3 +2481,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/factorising` with 56 original questions, worked explanations and a 60-minute route. SoW 12/3–4. Identify a shared factor across three terms, including squares and cubes, verify complete products, improve partial work and find missing dimensions. Checked non-zero and zero coefficients as well as equivalent and incomplete factorisations.
 - Checked independent answers and self-checks, 629 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 62 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 2.5 · 0862 Stage 8 Constructing and solving equations
+
+- Added `/lessons/0862/stage-8/constructing-and-solving-equations` with 52 original questions, worked explanations and a 60-minute route. SoW 12/2–3 and 14/2–3. Translate ages, compare matching sides, reconstruct angle totals and solve by expansion, division and clearing fractions. The three new models test fixed age differences, equal widths and adjacent angles.
+- Checked independent answers and self-checks, 631 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 138 task-version mappings and 22 read-only checksums.

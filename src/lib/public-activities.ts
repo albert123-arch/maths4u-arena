@@ -188,6 +188,7 @@ import {buildExpressionsLabs} from "./public-s8-constructing-expressions-tools";
 import {applyFormulaeLabs} from "./public-s8-using-expressions-and-formulae-tools";
 import {expandTermsLabs} from "./public-s8-expanding-brackets-tools";
 import {commonTermsLabs} from "./public-s8-factorising-tools";
+import {formEquationsLabs} from "./public-s8-constructing-and-solving-equations-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -332,6 +333,7 @@ export const activities={
   ...applyFormulaeLabs,
   ...expandTermsLabs,
   ...commonTermsLabs,
+  ...formEquationsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

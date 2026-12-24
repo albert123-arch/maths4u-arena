@@ -129,6 +129,7 @@ import {isBuildExpressionsModel} from "@/lib/public-s8-constructing-expressions-
 import {isApplyFormulaeModel} from "@/lib/public-s8-using-expressions-and-formulae-tools";
 import {isExpandTermsModel} from "@/lib/public-s8-expanding-brackets-tools";
 import {isCommonTermsModel} from "@/lib/public-s8-factorising-tools";
+import {isFormEquationsModel} from "@/lib/public-s8-constructing-and-solving-equations-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -383,6 +384,7 @@ const BuildExpressionsLab=dynamic(()=>import("./s8-constructing-expressions-lab"
 const ApplyFormulaeLab=dynamic(()=>import("./s8-using-expressions-and-formulae-lab"));
 const ExpandTermsLab=dynamic(()=>import("./s8-expanding-brackets-lab"));
 const CommonTermsLab=dynamic(()=>import("./s8-factorising-lab"));
+const FormEquationsLab=dynamic(()=>import("./s8-constructing-and-solving-equations-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -577,6 +579,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isApplyFormulaeModel(model))return <ApplyFormulaeLab model={model} values={values} change={change}/>;
   if(isExpandTermsModel(model))return <ExpandTermsLab model={model} values={values} change={change}/>;
   if(isCommonTermsModel(model))return <CommonTermsLab model={model} values={values} change={change}/>;
+  if(isFormEquationsModel(model))return <FormEquationsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

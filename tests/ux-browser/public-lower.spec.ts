@@ -97,6 +97,7 @@ import {buildExpressionsDeck} from "../../src/lib/public-s8-constructing-express
 import {applyFormulaeDeck} from "../../src/lib/public-s8-using-expressions-and-formulae-deck";
 import {expandTermsDeck} from "../../src/lib/public-s8-expanding-brackets-deck";
 import {commonTermsDeck} from "../../src/lib/public-s8-factorising-deck";
+import {formEquationsDeck} from "../../src/lib/public-s8-constructing-and-solving-equations-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -861,4 +862,10 @@ checkLower(expandTermsDeck,[
 checkLower(commonTermsDeck,[
   [38,[12,-8,20,1,4,1],/All divide · numerical HCF 4 · 4x\(3x²−2x\+5\)/],
   [51,[24,36,18,0,12,1],/Try again · numerical HCF 6/]
+]);
+
+checkLower(formEquationsDeck,[
+  [7,[12,7,5,1],/Then 17 and 24 · total 41 · gap 7/],
+  [17,[2,11,4,3,4,1],/Top 19 · bottom 19 · difference 0/],
+  [33,[40,3,20,0,1],/Available 140° · proposed 140° · total 180°/]
 ]);
