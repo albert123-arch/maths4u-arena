@@ -87,6 +87,7 @@ import {wafflePieDeck} from "../../src/lib/public-s7-pie-charts-and-waffle-diagr
 import {postersDeck} from "../../src/lib/public-s7-infographics-deck";
 import {representDataDeck} from "../../src/lib/public-s7-representing-data-deck";
 import {usingStatisticsDeck} from "../../src/lib/public-s7-using-statistics-deck";
+import {resultsReviewDeck} from "../../src/lib/public-s7-interpreting-results-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -782,4 +783,9 @@ checkLower(representDataDeck,[
 checkLower(usingStatisticsDeck,[
   [1,[3,10,1,1],/Mean 10 · median 5 · range 27 · mode 4/],
   [33,[20,7,1],/5 hits in 20 trials · 6 possible pairs of 36/]
+]);
+
+checkLower(resultsReviewDeck,[
+  [1,[9,5,6,10,4,1],/Red 14 · Blue 16 · total 30/],
+  [15,[5,0,2,0,1],/B · 80 and 120 · total 200/]
 ]);

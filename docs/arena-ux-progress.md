@@ -2431,3 +2431,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/using-statistics` with 48 original questions, worked explanations and a 60-minute route. SoW 59/3–4 and 61/2, 7Ss.01–05. Move a single value, follow tied modes and middle ranks, compare two sets of dice frequencies with the 36 ordered pairs, then check sports claims against comparable fixtures.
 - Checked independent answers and self-checks, 609 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 208 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 16.R · 0862 Stage 7 Interpreting results · Check your progress
+
+- Added `/lessons/0862/stage-7/interpreting-results-review` with 32 original questions, worked explanations and a 60-minute route. Stage 7 SoW 55/4–6, 57/5 and 59/3–4. Check missing cells in both directions, compare drink compositions, distinguish proportions from paired observations and interpret spread. All seven chapter links passed at both widths.
+- Checked independent answers and self-checks, 611 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 208 task-version mappings and 22 read-only checksums.
