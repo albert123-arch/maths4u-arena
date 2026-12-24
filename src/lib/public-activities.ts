@@ -176,6 +176,7 @@ import {volumeLayersLabs} from "./public-s7-calculating-the-volume-of-cubes-and-
 import {netFacesLabs} from "./public-s7-calculating-the-surface-area-of-cubes-and-cuboids-tools";
 import {removingCubesLabs} from "./public-s7-removing-cubes-tools";
 import {twoWayTablesLabs} from "./public-s7-two-way-tables-tools";
+import {pairedChartsLabs} from "./public-s7-dual-and-compound-bar-charts-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -308,6 +309,7 @@ export const activities={
   ...netFacesLabs,
   ...removingCubesLabs,
   ...twoWayTablesLabs,
+  ...pairedChartsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

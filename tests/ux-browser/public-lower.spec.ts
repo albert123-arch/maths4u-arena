@@ -82,6 +82,7 @@ import {netFacesDeck} from "../../src/lib/public-s7-calculating-the-surface-area
 import {measureReviewDeck} from "../../src/lib/public-s7-shapes-area-and-volume-review-deck";
 import {removingCubesDeck} from "../../src/lib/public-s7-removing-cubes-deck";
 import {twoWayTablesDeck} from "../../src/lib/public-s7-two-way-tables-deck";
+import {pairedChartsDeck} from "../../src/lib/public-s7-dual-and-compound-bar-charts-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -751,4 +752,10 @@ checkLower(removingCubesDeck,[
 checkLower(twoWayTablesDeck,[
   [1,[4,5,6,7,8,2,1],/Total 60 · mean 12 · median 12 · range 8/],
   [32,[9,5,6,10,4,1],/Red 14 · Blue 16 · total 30/]
+]);
+
+checkLower(pairedChartsDeck,[
+  [1,[1,1,2,4,1],/B · 6 and 18 · total 24/],
+  [11,[3,0,3,2,1],/C · 10 and 21 · difference 11/],
+  [27,[7,0,1,0,1],/A · 18 and 7 · total 25/]
 ]);
