@@ -54,6 +54,7 @@ import {fractionPercentsDeck} from "../../src/lib/public-s7-fractions-decimals-p
 import {extremePercentsDeck} from "../../src/lib/public-s7-percentages-large-and-small-deck";
 import {percentagesReviewDeck} from "../../src/lib/public-s7-percentages-review-deck";
 import {contextFunctionsDeck} from "../../src/lib/public-s7-functions-deck";
+import {functionGraphsDeck} from "../../src/lib/public-s7-graphs-of-functions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -560,4 +561,11 @@ checkLower(contextFunctionsDeck,[
   [4,[-4,5,1,1],/Output -20 · step 5/],
   [12,[4,3,1],/Input 3 · output 2/],
   [38,[4,3,2,1],/Length 12 · perimeter 32 · area 48/]
+]);
+
+checkLower(functionGraphsDeck,[
+  [1,[-3,1,2,2,1],/\(1, -3\) · \(2, -6\) · \(3, -9\)/],
+  [4,[2,0,-1,4,1],/Line y = 1 · 3 above/],
+  [5,[5,2.5,0],/Choose a whole number of items/],
+  [14,[3,3,5,3,1],/A 9 · B 8 · Meet at \(5\/2, 15\/2\)/]
 ]);

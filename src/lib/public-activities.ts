@@ -153,6 +153,7 @@ import {moleGooseLabs} from "./public-s7-mole-and-goose-tools";
 import {fractionPercentsLabs} from "./public-s7-fractions-decimals-percentages-tools";
 import {extremePercentsLabs} from "./public-s7-percentages-large-and-small-tools";
 import {contextFunctionsLabs} from "./public-s7-functions-tools";
+import {functionGraphsLabs} from "./public-s7-graphs-of-functions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -262,6 +263,7 @@ export const activities={
   ...fractionPercentsLabs,
   ...extremePercentsLabs,
   ...contextFunctionsLabs,
+  ...functionGraphsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

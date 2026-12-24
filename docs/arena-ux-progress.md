@@ -2266,3 +2266,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/functions` with 58 original questions, worked explanations and a 60-minute route. SoW 45/2–3, 7As.04 and TWM.02–03. Opens with 13 coordinate, table and variable prompts for 7As.05–07. Compares a fixed difference with a rate through signed inputs, geometry and unit costs.
 - Checked independent answers and self-checks, 541 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 248 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 11.2 · 0862 Stage 7 Graphs of functions
+
+- Added `/lessons/0862/stage-7/graphs-of-functions` with 55 original questions, worked explanations and a 60-minute route. SoW 47/3, 7As.04–05 and TWM.02–03. Plotted addition and multiplication tables, interpreted points and scales, distinguished continuous from whole inputs and tested 363 pairs of rules for exact intersections.
+- Checked independent answers and self-checks, 543 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 192 task-version mappings and 22 read-only checksums.
