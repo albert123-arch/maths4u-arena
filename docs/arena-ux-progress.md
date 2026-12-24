@@ -2221,3 +2221,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/generating-sequences-one` with 74 original questions, worked explanations and a 60-minute route. SoW 43/2 (7As.01, TWM.01 and .03). Includes the 32 opening positions, 39 main tasks and three exits. Tested 100 starting pairs, rule comparisons, stopping conditions and 117 SVG renders.
 - Checked independent answers and self-checks, 520 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 9.2 · 0862 Stage 7 Generating sequences (2)
+
+- Added `/lessons/0862/stage-7/generating-sequences-two` with 31 original questions, worked explanations and a 60-minute route. SoW 41/2 and 43/2 (7As.01, TWM.01 and .03) applied to growing spatial patterns. Verified 67 SVG renders, all frame dimensions and every supply of 4–61 sticks for whole diamonds.
+- Checked independent answers and self-checks, 523 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.

@@ -45,6 +45,7 @@ import {recognisingCongruentDeck} from "../../src/lib/public-s7-recognising-cong
 import {threeDimensionalDeck} from "../../src/lib/public-s7-three-dimensional-shapes-deck";
 import {shapesSymmetryReviewDeck} from "../../src/lib/public-s7-shapes-symmetry-review-deck";
 import {generatingSequencesOneDeck} from "../../src/lib/public-s7-generating-sequences-one-deck";
+import {generatingSequencesTwoDeck} from "../../src/lib/public-s7-generating-sequences-two-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -493,4 +494,11 @@ checkLower(generatingSequencesOneDeck,[
   [31,[3,1,1],/First 8 · second 13 · next count 21/],
   [54,[8,6,4],/Kept 4 · last 26 · trial 32/],
   [62,[2,3,5],/Third terms 10 and 18 · fifth terms 18 and 162/]
+]);
+
+checkLower(generatingSequencesTwoDeck,[
+  [1,[6,5,1,1],/Total 31 · next adds 5 · next total 36/],
+  [6,[7,4,3,1],/Middle 28 · total 34 · next adds 4/],
+  [8,[4,2,3,1],/Vertical 15 · horizontal 16 · total 31 · next adds 7/],
+  [20,[46,1],/Diamonds 15 · used 46 · left 0 · need 3 more/]
 ]);
