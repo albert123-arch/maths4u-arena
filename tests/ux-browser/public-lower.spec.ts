@@ -57,6 +57,7 @@ import {contextFunctionsDeck} from "../../src/lib/public-s7-functions-deck";
 import {functionGraphsDeck} from "../../src/lib/public-s7-graphs-of-functions-deck";
 import {axisParallelsDeck} from "../../src/lib/public-s7-lines-parallel-to-the-axes-deck";
 import {graphStoriesDeck} from "../../src/lib/public-s7-interpreting-graphs-deck";
+import {graphsReviewDeck} from "../../src/lib/public-s7-graphs-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -582,4 +583,11 @@ checkLower(graphStoriesDeck,[
   [9,[5,2,6,1],/From 6 to 4 · change -2 in 4 steps/],
   [49,[2,1,7,45],/Depth 4 cm · join 6 s · full 9 s/],
   [52,[1,1,10,27],/spilled 16 cm³/]
+]);
+
+checkLower(graphsReviewDeck,[
+  [1,[3,1,1,3,1],/\(0, 0\) · \(1, 3\) · \(2, 6\)/],
+  [4,[-1,2,1,1],/x = -2, x = 0 · y = 1, y = 3/],
+  [8,[3,3,4,2,1],/A 6 · B 6 · Meet at \(2, 6\)/],
+  [16,[1,2,5,60],/Depth 4 cm · join 3 s · full 9 s/]
 ]);

@@ -2281,3 +2281,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/interpreting-graphs` with 62 original questions, worked explanations and a 60-minute route. SoW 49/2, 7As.07, 7As.04 and TWM.05/.01. Interpret fixed and changing rates and test possible stories. Verified conservation of water for all tank settings, plus touch rotation of the 3D model at both widths.
 - Checked independent answers and self-checks, 548 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 144 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 11.R · 0862 Stage 7 Graphs · Check your progress
+
+- Added `/lessons/0862/stage-7/graphs-review` with 19 original questions, worked explanations and a 60-minute route. SoW 45/2–3, 47/2–3 and 49/2, 7As.04–07 and TWM.01–03/.05. Check ordered pairs, square positions, intersections and rates. Tested the 3D tank by touch at both widths.
+- Checked independent answers and self-checks, 550 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 248 task-version mappings and 22 read-only checksums.
