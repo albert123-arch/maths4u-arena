@@ -2436,3 +2436,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/interpreting-results-review` with 32 original questions, worked explanations and a 60-minute route. Stage 7 SoW 55/4–6, 57/5 and 59/3–4. Check missing cells in both directions, compare drink compositions, distinguish proportions from paired observations and interpret spread. All seven chapter links passed at both widths.
 - Checked independent answers and self-checks, 611 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 208 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 1.1 · 0862 Stage 8 Factors, multiples and primes
+
+- Added `/lessons/0862/stage-8` with 101 original questions, worked explanations and a 60-minute route. SoW Stage 8 3/12 and 7/5, 8Ni.03 with TWM.01 and TWM.04. Compare factor trees, keep repeated prime copies, choose HCF or LCM and justify why the HCF divides the LCM. Readiness revisits signs, powers and roots. Verified the product rule and divisibility on 6,400 positive pairs. Stage 8 reader checks identify the opening Practice question by its visible heading.
+- Checked independent answers and self-checks, 613 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 206 task-version mappings and 22 read-only checksums.

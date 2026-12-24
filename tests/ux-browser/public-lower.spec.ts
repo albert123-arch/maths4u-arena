@@ -88,6 +88,7 @@ import {postersDeck} from "../../src/lib/public-s7-infographics-deck";
 import {representDataDeck} from "../../src/lib/public-s7-representing-data-deck";
 import {usingStatisticsDeck} from "../../src/lib/public-s7-using-statistics-deck";
 import {resultsReviewDeck} from "../../src/lib/public-s7-interpreting-results-review-deck";
+import {stageEightFactorsDeck} from "../../src/lib/public-s8-factors-multiples-and-primes-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -164,7 +165,11 @@ function checkLower(deck:Deck,edits:[number,number[],RegExp][]){
       const topic=reader.split("/").at(-1);
       // This reader opens with its original interactive rotation question.
       const expected=topic==="lower-0862-s7-transformations"?"s7-rotation-quarter-turn":new RegExp("^"+topic+"-P");
-      await expect(first).toHaveAttribute("data-question-id",expected);
+      // The Stage 8 practice template identifies the opening task by its heading.
+      const firstTitle=topic==="lower-0862-s8-factors-multiples"?"Making identical activity packs":
+        topic==="lower-0862-s8-integer-calculations"?"Signed movements":undefined;
+      if(firstTitle)await expect(page.locator("#practice h3").first()).toHaveText(firstTitle);
+      else await expect(first).toHaveAttribute("data-question-id",expected);
       await page.goto(reader+"?view=revision");
       await expect(page.locator("article").first()).toBeVisible();
       const pdf=await page.pdf({format:"A4",preferCSSPageSize:true});
@@ -788,4 +793,10 @@ checkLower(usingStatisticsDeck,[
 checkLower(resultsReviewDeck,[
   [1,[9,5,6,10,4,1],/Red 14 · Blue 16 · total 30/],
   [15,[5,0,2,0,1],/B · 80 and 120 · total 200/]
+]);
+
+checkLower(stageEightFactorsDeck,[
+  [1,[36,45,8],/All common factors · 1, 3, 9 · HCF 9/],
+  [9,[-8,6,1],/Displacement -48 · distance 48/],
+  [16,[5,3],/216 − 125 = 91/]
 ]);
