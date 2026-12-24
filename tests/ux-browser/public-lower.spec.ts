@@ -76,6 +76,7 @@ import {scaleShapesDeck} from "../../src/lib/public-s7-enlarging-shapes-deck";
 import {positionReviewDeck} from "../../src/lib/public-s7-position-and-transformation-review-deck";
 import {areaUnitsDeck} from "../../src/lib/public-s7-converting-between-units-for-area-deck";
 import {hectaresDeck} from "../../src/lib/public-s7-using-hectares-deck";
+import {triangleMeasureDeck} from "../../src/lib/public-s7-the-area-of-a-triangle-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -713,4 +714,9 @@ checkLower(areaUnitsDeck,[
 checkLower(hectaresDeck,[
   [2,[1,2,4,1],/240000 m² · 24 ha · 0.24 km²/],
   [5,[300,80,5,1],/24000 m² · 2.4 ha · boundary 760 m/]
+]);
+
+checkLower(triangleMeasureDeck,[
+  [8,[10,6,-4,1],/Half of 10 × 6 = 30 square units/],
+  [22,[12,4,5,1,1],/Triangle 30 · shape 78 square units/]
 ]);

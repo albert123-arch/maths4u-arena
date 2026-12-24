@@ -171,6 +171,7 @@ import {turnShapesLabs} from "./public-s7-rotating-shapes-tools";
 import {scaleShapesLabs} from "./public-s7-enlarging-shapes-tools";
 import {areaUnitsLabs} from "./public-s7-converting-between-units-for-area-tools";
 import {hectaresLabs} from "./public-s7-using-hectares-tools";
+import {triangleMeasureLabs} from "./public-s7-the-area-of-a-triangle-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -298,6 +299,7 @@ export const activities={
   ...scaleShapesLabs,
   ...areaUnitsLabs,
   ...hectaresLabs,
+  ...triangleMeasureLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
