@@ -112,6 +112,7 @@ import {decimalCheckpointDeck} from "../../src/lib/public-s8-decimals-review-dec
 import {diamondDecimalsDeck} from "../../src/lib/public-s8-diamond-decimals-deck";
 import {parallelAnglesDeck} from "../../src/lib/public-s8-parallel-lines-deck";
 import {triangleTurnsDeck} from "../../src/lib/public-s8-the-exterior-angle-of-a-triangle-deck";
+import {draftTrianglesDeck} from "../../src/lib/public-s8-constructions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -971,4 +972,12 @@ checkLower(triangleTurnsDeck,[
   [14,[84,96,1,0],/No triangle/],
   [23,[68,51,48,1],/68°, 51° · exterior turns 112°, 129°/],
   [34,[-12,8,5,1],/46°, 32°, 36°, 36°, 30° · tip sum 180° · turned 720°/]
+]);
+
+checkLower(draftTrianglesDeck,[
+  [2,[60,60,60,4],/AC = 60 mm · BC = 60 mm/],
+  [5,[84,82,98,2],/No triangle/],
+  [8,[67,4],/XAP = PAY = 33.5°/],
+  [21,[60,100,4],/AC = 80 mm/],
+  [37,[6,3,0,1],/outside · distance to each vertex 7.5/]
 ]);
