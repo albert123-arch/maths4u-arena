@@ -81,6 +81,7 @@ import {volumeLayersDeck} from "../../src/lib/public-s7-calculating-the-volume-o
 import {netFacesDeck} from "../../src/lib/public-s7-calculating-the-surface-area-of-cubes-and-cuboids-deck";
 import {measureReviewDeck} from "../../src/lib/public-s7-shapes-area-and-volume-review-deck";
 import {removingCubesDeck} from "../../src/lib/public-s7-removing-cubes-deck";
+import {twoWayTablesDeck} from "../../src/lib/public-s7-two-way-tables-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -745,4 +746,9 @@ checkLower(measureReviewDeck,[
 checkLower(removingCubesDeck,[
   [1,[3,2,35,0,1],/Volume 26 cubic units · surface area 56 square units/],
   [5,[4,5,75,3,1],/Volume 60 cubic units · surface area 110 square units/]
+]);
+
+checkLower(twoWayTablesDeck,[
+  [1,[4,5,6,7,8,2,1],/Total 60 · mean 12 · median 12 · range 8/],
+  [32,[9,5,6,10,4,1],/Red 14 · Blue 16 · total 30/]
 ]);

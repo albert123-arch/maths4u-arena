@@ -94,9 +94,10 @@ export const lowerLessons=[
   lower(7,"15.5","Calculating the surface area of cubes and cuboids","netFaces","calculating-the-surface-area-of-cubes-and-cuboids","views-surface","solids-volume","area"),
   lower(7,"15.R","Shapes, area and volume · Check your progress","measureReview","shapes-area-and-volume-review","area","solids-volume","views-surface"),
   lower(7,"15.P","Project 6 · Removing cubes","removingCubes","removing-cubes","solids-volume","views-surface"),
+  lower(7,"16.1","Two-way tables","twoWayTables","two-way-tables","sorting-tables","collecting-data","averages-range"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
-  7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume"},
+  7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
   8:{},
   9:{}
 };

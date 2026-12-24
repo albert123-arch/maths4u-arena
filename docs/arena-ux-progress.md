@@ -2401,3 +2401,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/removing-cubes` with 9 original questions, worked explanations and a 60-minute route. SoW 24/2–4, 7Gg.06–09. Six project tasks and three exits. Tested every cut for edges 3 to 6, three orthographic views, touch rotation for three solids and all seven chapter links. Confirmed 24 and 15 occupied squares in the two tunnel views after changing the edge.
 - Checked independent answers and self-checks, 597 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 202 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 16.1 · 0862 Stage 7 Two-way tables
+
+- Added `/lessons/0862/stage-7/two-way-tables` with 58 original questions, worked explanations and a 60-minute route. SoW 55/4–6, 57/5, 59/3 and 61/2, 7Ss.03, .05 plus .04 and .01. 29 warm-up positions lead to 26 table questions and three exits. Tested hidden and transposed cells, including a zero, and distinguished team counts from shares.
+- Checked independent answers and self-checks, 599 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 208 task-version mappings and 22 read-only checksums.

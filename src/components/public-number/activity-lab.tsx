@@ -116,6 +116,7 @@ import {isTriangleMeasureModel} from "@/lib/public-s7-the-area-of-a-triangle-too
 import {isVolumeLayersModel} from "@/lib/public-s7-calculating-the-volume-of-cubes-and-cuboids-tools";
 import {isNetFacesModel} from "@/lib/public-s7-calculating-the-surface-area-of-cubes-and-cuboids-tools";
 import {isRemovingCubesModel} from "@/lib/public-s7-removing-cubes-tools";
+import {isTwoWayTablesModel} from "@/lib/public-s7-two-way-tables-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -357,6 +358,7 @@ const TriangleMeasureLab=dynamic(()=>import("./s7-the-area-of-a-triangle-lab"));
 const VolumeLayersLab=dynamic(()=>import("./s7-calculating-the-volume-of-cubes-and-cuboids-lab"));
 const NetFacesLab=dynamic(()=>import("./s7-calculating-the-surface-area-of-cubes-and-cuboids-lab"));
 const RemovingCubesLab=dynamic(()=>import("./s7-removing-cubes-lab"));
+const TwoWayTablesLab=dynamic(()=>import("./s7-two-way-tables-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -538,6 +540,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isVolumeLayersModel(model))return <VolumeLayersLab model={model} values={values} change={change}/>;
   if(isNetFacesModel(model))return <NetFacesLab model={model} values={values} change={change}/>;
   if(isRemovingCubesModel(model))return <RemovingCubesLab model={model} values={values} change={change}/>;
+  if(isTwoWayTablesModel(model))return <TwoWayTablesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

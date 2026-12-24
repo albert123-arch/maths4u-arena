@@ -175,6 +175,7 @@ import {triangleMeasureLabs} from "./public-s7-the-area-of-a-triangle-tools";
 import {volumeLayersLabs} from "./public-s7-calculating-the-volume-of-cubes-and-cuboids-tools";
 import {netFacesLabs} from "./public-s7-calculating-the-surface-area-of-cubes-and-cuboids-tools";
 import {removingCubesLabs} from "./public-s7-removing-cubes-tools";
+import {twoWayTablesLabs} from "./public-s7-two-way-tables-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -306,6 +307,7 @@ export const activities={
   ...volumeLayersLabs,
   ...netFacesLabs,
   ...removingCubesLabs,
+  ...twoWayTablesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
