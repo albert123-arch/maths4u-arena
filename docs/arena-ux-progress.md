@@ -2361,3 +2361,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/enlarging-shapes` with 37 original questions, worked explanations and a 60-minute route. SoW 54/4, 7Gp.06 and 7Gg.02. Follow matching rays from a fixed centre and repair a frame. Tested slope changes on each shape, factor one, and 16,200 perimeter and dimension comparisons.
 - Checked independent answers and self-checks, 580 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 210 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 14.R · 0862 Stage 7 Position and transformation · Check your progress
+
+- Added `/lessons/0862/stage-7/position-and-transformation-review` with 13 original questions, worked explanations and a 60-minute route. SoW 35/4, 52/2–4 and 54/2–4, 7Gp.01–06, 7Gg.02 and TWM.02, .04. All ten review positions and three exits use the timed route. Checked seven chapter links, the active item and viewport fit on desktop and mobile.
+- Checked independent answers and self-checks, 582 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 298 task-version mappings and 22 read-only checksums.

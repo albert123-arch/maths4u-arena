@@ -73,6 +73,7 @@ import {slideShapesDeck} from "../../src/lib/public-s7-translating-2d-shapes-dec
 import {axisMirrorDeck} from "../../src/lib/public-s7-reflecting-shapes-deck";
 import {turnShapesDeck} from "../../src/lib/public-s7-rotating-shapes-deck";
 import {scaleShapesDeck} from "../../src/lib/public-s7-enlarging-shapes-deck";
+import {positionReviewDeck} from "../../src/lib/public-s7-position-and-transformation-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -691,4 +692,13 @@ checkLower(turnShapesDeck,[
 checkLower(scaleShapesDeck,[
   [1,[5,3,2,2,1],/Height mismatch · perimeters 16 and 36/],
   [5,[-2,4,1,2,3,1,1],/A′ \(-8, 8\) · factor 3/]
+]);
+
+checkLower(positionReviewDeck,[
+  [2,[2.4,1.6,150,1],/Scale 1:15000 · 4 cm → 600 m = 0.6 km/],
+  [3,[7,-2,1,0,1,1],/Change -9 · distance 9 · crosses zero/],
+  [5,[1,1,-4,1,3,-4,3,1],/First A \(-3, 2\) · final A \(0, -2\)/],
+  [6,[2,3,1,1,3,1],/C′ \(-2, 5\) · gap to mirror 2/],
+  [9,[2,-3,1,2,1,1],/roof \(-4, -1\)/],
+  [10,[1,1,0,0,3,1,1],/A′ \(3, 3\) · factor 3/]
 ]);
