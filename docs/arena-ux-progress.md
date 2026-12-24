@@ -2316,3 +2316,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/the-probability-scale` with 42 original questions, worked explanations and a 60-minute route. SoW 38/3 and 40/2–3, 7Sp.01–03, 7Sp.05, TWM.04 and TWM.07. Includes ten warm-up positions, paired tests on a fair die, a scale with three linked markers, and ticket trades. Checked every die setting and all 441 bag compositions including the empty bag.
 - Checked independent answers and self-checks, 561 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 204 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 13.2 · 0862 Stage 7 Mutually exclusive outcomes
+
+- Added `/lessons/0862/stage-7/mutually-exclusive-outcomes` with 73 original questions, worked explanations and a 60-minute route. SoW 38/2 and 40/2, 7Sp.03, 7Sp.04 and TWM.02. Compare labels on a wheel or tickets, enumerate two-digit codes and replay higher or lower. Verified all 8820 group sizes, 50 code rules and every turn in 1300 practice packs.
+- Checked independent answers and self-checks, 563 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 204 task-version mappings and 22 read-only checksums.
