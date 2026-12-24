@@ -93,6 +93,7 @@ import {signedOperationsDeck} from "../../src/lib/public-s8-multiplying-and-divi
 import {rootsAndSetsDeck} from "../../src/lib/public-s8-square-roots-and-cube-roots-deck";
 import {indexPatternsDeck} from "../../src/lib/public-s8-indices-deck";
 import {integerCheckpointDeck} from "../../src/lib/public-s8-integers-review-deck";
+import {buildExpressionsDeck} from "../../src/lib/public-s8-constructing-expressions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -113,6 +114,12 @@ async function fits(page:Page){
   expect(wide).toEqual([]);
   await expect(page.locator(".katex-error")).toHaveCount(0);
 }
+
+const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-factors-multiples":"Making identical activity packs",
+  "lower-0862-s8-integer-calculations":"Signed movements",
+  "lower-0862-s8-expressions":"Collecting terms with matching powers",
+};
 
 function checkLower(deck:Deck,edits:[number,number[],RegExp][]){
   if(!("stage" in deck))throw new Error("Lower Secondary lesson expected");
@@ -170,8 +177,8 @@ function checkLower(deck:Deck,edits:[number,number[],RegExp][]){
       // This reader opens with its original interactive rotation question.
       const expected=topic==="lower-0862-s7-transformations"?"s7-rotation-quarter-turn":new RegExp("^"+topic+"-P");
       // The Stage 8 practice template identifies the opening task by its heading.
-      const firstTitle=topic==="lower-0862-s8-factors-multiples"?"Making identical activity packs":
-        topic==="lower-0862-s8-integer-calculations"?"Signed movements":undefined;
+      const firstTitle=topic?firstPracticeTitle[topic]:undefined;
+
       if(firstTitle)await expect(page.locator("#practice h3").first()).toHaveText(firstTitle);
       else await expect(first).toHaveAttribute("data-question-id",expected);
       await page.goto(reader+"?view=revision");
@@ -828,4 +835,10 @@ checkLower(integerCheckpointDeck,[
   [6,[-8,3,1],/Centre -24 · step across -8 · step down 3/],
   [14,[3,-6,4,0],/Middle row -18, -24 · top 432/],
   [23,[2,5,2,1,1],/Index 3 · value 8/]
+]);
+
+checkLower(buildExpressionsDeck,[
+  [1,[6,3,4,2,1,1],/Steps 10 → 30 → 15/],
+  [56,[8,3,4,2,1],/Height 8 · perimeter 32 · area 64/],
+  [61,[6,2,3,4,3,2],/Goods 26 · charge 9 · total 35/]
 ]);

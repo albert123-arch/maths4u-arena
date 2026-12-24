@@ -184,6 +184,7 @@ import {usingStatisticsLabs} from "./public-s7-using-statistics-tools";
 import {signedOperationsLabs} from "./public-s8-multiplying-and-dividing-integers-tools";
 import {rootsAndSetsLabs} from "./public-s8-square-roots-and-cube-roots-tools";
 import {indexPatternsLabs} from "./public-s8-indices-tools";
+import {buildExpressionsLabs} from "./public-s8-constructing-expressions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -324,6 +325,7 @@ export const activities={
   ...signedOperationsLabs,
   ...rootsAndSetsLabs,
   ...indexPatternsLabs,
+  ...buildExpressionsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
