@@ -136,6 +136,7 @@ import {simpleFunctions8Deck} from "../../src/lib/public-s8-representing-simple-
 import {sequenceReview8Deck} from "../../src/lib/public-s8-sequences-and-functions-review-deck";
 import {percentChanges8Deck} from "../../src/lib/public-s8-percentage-increases-and-decreases-deck";
 import {multiplier8Deck} from "../../src/lib/public-s8-using-a-multiplier-deck";
+import {percentReview8Deck} from "../../src/lib/public-s8-percentages-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1157,4 +1158,11 @@ checkLower(multiplier8Deck,[
   [39,[120,-15,130,-20,0],/A 102 · B 104 · gap 2 · choose A/],
   [45,[200,300,210,168,150,2],/Change -90 units · -30% · overall -25%/],
   [69,[800,25,40,1],/200 to 320 L · 15 percentage points · change 60%/]
+]);
+
+checkLower(percentReview8Deck,[
+  [3,[160,188,1],/Base 188 · absolute change 28/],
+  [10,[1200,40,60,1],/480 to 720 L · 20 percentage points · change 50%/],
+  [16,[120,-30,18,-15,0],/A 102 · B 102 · difference 0/],
+  [21,[1200,25,-25,0,1],/final 1125 · overall -6\.25%/]
 ]);

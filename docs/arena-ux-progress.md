@@ -2676,3 +2676,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/using-a-multiplier` with 78 original questions, worked explanations and a 60-minute route. SoW 28/2, 8Nf.05. All 75 pre-review positions and three exit questions. Experiment with three interpretations of a percentage, compare two offers, read consecutive intervals and distinguish percentage points from percentage changes on two tank gauges.
 - Checked independent answers and self-checks, 715 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 10.R · 0862 Stage 8 Percentages · Check your progress
+
+- Added `/lessons/0862/stage-8/percentages-review` with 25 original questions, worked explanations and a 60-minute route. SoW 28/2, 8Nf.05. Preserved the sequence of six embedded review positions separately. Repair percentage claims, negotiate a tie, test a price boundary and compare forecast errors. Checked all three chapter links at both widths.
+- Checked independent answers and self-checks, 717 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.
