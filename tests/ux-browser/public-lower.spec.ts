@@ -63,6 +63,7 @@ import {simplifyRatiosDeck} from "../../src/lib/public-s7-simplifying-ratios-dec
 import {ratioSharesDeck} from "../../src/lib/public-s7-sharing-in-a-ratio-deck";
 import {unitRatesDeck} from "../../src/lib/public-s7-using-direct-proportion-deck";
 import {ratioReviewDeck} from "../../src/lib/public-s7-ratio-and-proportion-review-deck";
+import {chanceMarksDeck} from "../../src/lib/public-s7-the-probability-scale-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -625,4 +626,10 @@ checkLower(ratioReviewDeck,[
   [9,[3,7,12,4,1],/One part 3 · A 9 · B 21 · total 30/],
   [11,[8,12,47,1],/Smallest set 2:3 · A 18 · B 27 · left 2/],
   [12,[5,120,7,1,1],/For one 24 · multiplier 7\/5 · target 168/]
+]);
+
+checkLower(chanceMarksDeck,[
+  [1,[1,1,1],/A 5\/6 · B 1\/2 · both 1\/3/],
+  [9,[80,20,80,10,1],/B < A = C · A likely · B unlikely · C likely/],
+  [15,[6,12,1],/Star 1\/3 · plain 2\/3/]
 ]);
