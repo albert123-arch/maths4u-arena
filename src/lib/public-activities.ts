@@ -157,6 +157,7 @@ import {functionGraphsLabs} from "./public-s7-graphs-of-functions-tools";
 import {axisParallelsLabs} from "./public-s7-lines-parallel-to-the-axes-tools";
 import {graphStoriesLabs} from "./public-s7-interpreting-graphs-tools";
 import {fourStepsLabs} from "./public-s7-four-steps-tools";
+import {simplifyRatiosLabs} from "./public-s7-simplifying-ratios-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -270,6 +271,7 @@ export const activities={
   ...axisParallelsLabs,
   ...graphStoriesLabs,
   ...fourStepsLabs,
+  ...simplifyRatiosLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
