@@ -2226,3 +2226,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/generating-sequences-two` with 31 original questions, worked explanations and a 60-minute route. SoW 41/2 and 43/2 (7As.01, TWM.01 and .03) applied to growing spatial patterns. Verified 67 SVG renders, all frame dimensions and every supply of 4–61 sticks for whole diamonds.
 - Checked independent answers and self-checks, 523 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 9.3 · 0862 Stage 7 Using the nth term
+
+- Added `/lessons/0862/stage-7/using-the-nth-term` with 41 original questions, worked explanations and a 60-minute route. SoW 43/3 (7As.02) covers multiples, shifted sequences, and why doubling the position differs from doubling a previous term. Checked equivalent algebraic inputs, all 14,043 rule and target combinations and 66 SVG renders.
+- Checked independent answers and self-checks, 526 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.

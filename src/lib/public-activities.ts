@@ -147,6 +147,7 @@ import {recognisingCongruentLabs} from "./public-s7-recognising-congruent-shapes
 import {threeDimensionalLabs} from "./public-s7-three-dimensional-shapes-tools";
 import {generatingSequencesOneLabs} from "./public-s7-generating-sequences-one-tools";
 import {generatingSequencesTwoLabs} from "./public-s7-generating-sequences-two-tools";
+import {usingNthTermLabs} from "./public-s7-using-the-nth-term-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -250,6 +251,7 @@ export const activities={
   ...threeDimensionalLabs,
   ...generatingSequencesOneLabs,
   ...generatingSequencesTwoLabs,
+  ...usingNthTermLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

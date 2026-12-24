@@ -46,6 +46,7 @@ import {threeDimensionalDeck} from "../../src/lib/public-s7-three-dimensional-sh
 import {shapesSymmetryReviewDeck} from "../../src/lib/public-s7-shapes-symmetry-review-deck";
 import {generatingSequencesOneDeck} from "../../src/lib/public-s7-generating-sequences-one-deck";
 import {generatingSequencesTwoDeck} from "../../src/lib/public-s7-generating-sequences-two-deck";
+import {usingNthTermDeck} from "../../src/lib/public-s7-using-the-nth-term-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -501,4 +502,10 @@ checkLower(generatingSequencesTwoDeck,[
   [6,[7,4,3,1],/Middle 28 · total 34 · next adds 4/],
   [8,[4,2,3,1],/Vertical 15 · horizontal 16 · total 31 · next adds 7/],
   [20,[46,1],/Diamonds 15 · used 46 · left 0 · need 3 more/]
+]);
+
+checkLower(usingNthTermDeck,[
+  [1,[3,11,6,1],/n − 11 · term 6 = -5/],
+  [5,[1,8,73,9],/No position/],
+  [15,[10,1],/Position rule 20 · previous-term rule 1024/]
 ]);
