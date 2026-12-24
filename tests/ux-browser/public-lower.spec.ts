@@ -79,6 +79,7 @@ import {hectaresDeck} from "../../src/lib/public-s7-using-hectares-deck";
 import {triangleMeasureDeck} from "../../src/lib/public-s7-the-area-of-a-triangle-deck";
 import {volumeLayersDeck} from "../../src/lib/public-s7-calculating-the-volume-of-cubes-and-cuboids-deck";
 import {netFacesDeck} from "../../src/lib/public-s7-calculating-the-surface-area-of-cubes-and-cuboids-deck";
+import {measureReviewDeck} from "../../src/lib/public-s7-shapes-area-and-volume-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -732,4 +733,10 @@ checkLower(volumeLayersDeck,[
 checkLower(netFacesDeck,[
   [1,[8,4,3,1,1,85],/Marked area 48 · total 104 square units/],
   [20,[4,3,2,2,12,1,60],/104 m² to cover · 9 whole tins/]
+]);
+
+checkLower(measureReviewDeck,[
+  [4,[1,3,2,1],/320000 m² · 32 ha · 0.32 km²/],
+  [12,[8,7,5,130,1],/56 per layer · 280 cubic units/],
+  [13,[12,5,4,0,1,85],/Marked area 60 · total 196 square units/]
 ]);
