@@ -169,6 +169,7 @@ import {slideShapesLabs} from "./public-s7-translating-2d-shapes-tools";
 import {axisMirrorLabs} from "./public-s7-reflecting-shapes-tools";
 import {turnShapesLabs} from "./public-s7-rotating-shapes-tools";
 import {scaleShapesLabs} from "./public-s7-enlarging-shapes-tools";
+import {areaUnitsLabs} from "./public-s7-converting-between-units-for-area-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -294,6 +295,7 @@ export const activities={
   ...axisMirrorLabs,
   ...turnShapesLabs,
   ...scaleShapesLabs,
+  ...areaUnitsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

@@ -2366,3 +2366,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/position-and-transformation-review` with 13 original questions, worked explanations and a 60-minute route. SoW 35/4, 52/2–4 and 54/2–4, 7Gp.01–06, 7Gg.02 and TWM.02, .04. All ten review positions and three exits use the timed route. Checked seven chapter links, the active item and viewport fit on desktop and mobile.
 - Checked independent answers and self-checks, 582 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 298 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 15.1 · 0862 Stage 7 Converting between units for area
+
+- Added `/lessons/0862/stage-7/converting-between-units-for-area` with 56 original questions, worked explanations and a 60-minute route. SoW 22/2, 7Gg.04 with TWM.03 and .04. Includes 14 warm-up positions, a magnified grid for explaining both scale factors, and cut-out floors with two ways of counting tiles. Rechecked lint and 59 SVG states after removing two unused bindings.
+- Checked independent answers and self-checks, 584 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.

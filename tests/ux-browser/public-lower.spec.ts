@@ -74,6 +74,7 @@ import {axisMirrorDeck} from "../../src/lib/public-s7-reflecting-shapes-deck";
 import {turnShapesDeck} from "../../src/lib/public-s7-rotating-shapes-deck";
 import {scaleShapesDeck} from "../../src/lib/public-s7-enlarging-shapes-deck";
 import {positionReviewDeck} from "../../src/lib/public-s7-position-and-transformation-review-deck";
+import {areaUnitsDeck} from "../../src/lib/public-s7-converting-between-units-for-area-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -701,4 +702,9 @@ checkLower(positionReviewDeck,[
   [6,[2,3,1,1,3,1],/C′ \(-2, 5\) · gap to mirror 2/],
   [9,[2,-3,1,2,1,1],/roof \(-4, -1\)/],
   [10,[1,1,0,0,3,1,1],/A′ \(3, 3\) · factor 3/]
+]);
+
+checkLower(areaUnitsDeck,[
+  [16,[1,2],/100 × 100 = 10000 cm²/],
+  [51,[8,6,2,3,50,1],/42 tiles · 105000 cm² · 10.5 m²/]
 ]);
