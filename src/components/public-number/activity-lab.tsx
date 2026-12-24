@@ -114,6 +114,7 @@ import {isAreaUnitsModel} from "@/lib/public-s7-converting-between-units-for-are
 import {isHectaresModel} from "@/lib/public-s7-using-hectares-tools";
 import {isTriangleMeasureModel} from "@/lib/public-s7-the-area-of-a-triangle-tools";
 import {isVolumeLayersModel} from "@/lib/public-s7-calculating-the-volume-of-cubes-and-cuboids-tools";
+import {isNetFacesModel} from "@/lib/public-s7-calculating-the-surface-area-of-cubes-and-cuboids-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -353,6 +354,7 @@ const AreaUnitsLab=dynamic(()=>import("./s7-converting-between-units-for-area-la
 const HectaresLab=dynamic(()=>import("./s7-using-hectares-lab"));
 const TriangleMeasureLab=dynamic(()=>import("./s7-the-area-of-a-triangle-lab"));
 const VolumeLayersLab=dynamic(()=>import("./s7-calculating-the-volume-of-cubes-and-cuboids-lab"));
+const NetFacesLab=dynamic(()=>import("./s7-calculating-the-surface-area-of-cubes-and-cuboids-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -532,6 +534,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isHectaresModel(model))return <HectaresLab model={model} values={values} change={change}/>;
   if(isTriangleMeasureModel(model))return <TriangleMeasureLab model={model} values={values} change={change}/>;
   if(isVolumeLayersModel(model))return <VolumeLayersLab model={model} values={values} change={change}/>;
+  if(isNetFacesModel(model))return <NetFacesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

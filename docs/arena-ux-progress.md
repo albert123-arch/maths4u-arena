@@ -2386,3 +2386,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/calculating-the-volume-of-cubes-and-cuboids` with 41 original questions, worked explanations and a 60-minute route. SoW 17/8, 24/2 and 24/4, 7Gg.07 with TWM.02. Checked touch rotation at both widths for unit layers, vertical and horizontal cuts and recasting. Reproduced the mobile Practice baseline before guest sign-in resolved and checked the signed-out state separately.
 - Checked independent answers and self-checks, 590 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 15.5 · 0862 Stage 7 Calculating the surface area of cubes and cuboids
+
+- Added `/lessons/0862/stage-7/calculating-the-surface-area-of-cubes-and-cuboids` with 31 original questions, worked explanations and a 60-minute route. SoW 24/3 and 24/4, 7Gg.09 with .06, .08, .04 and .07. Match opposite faces on the net and box, remove a lid and estimate paint. Checked equivalent expressions, bounds for whole tins and touch rotation of three models.
+- Checked independent answers and self-checks, 593 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 298 task-version mappings and 22 read-only checksums.

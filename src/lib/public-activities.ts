@@ -173,6 +173,7 @@ import {areaUnitsLabs} from "./public-s7-converting-between-units-for-area-tools
 import {hectaresLabs} from "./public-s7-using-hectares-tools";
 import {triangleMeasureLabs} from "./public-s7-the-area-of-a-triangle-tools";
 import {volumeLayersLabs} from "./public-s7-calculating-the-volume-of-cubes-and-cuboids-tools";
+import {netFacesLabs} from "./public-s7-calculating-the-surface-area-of-cubes-and-cuboids-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -302,6 +303,7 @@ export const activities={
   ...hectaresLabs,
   ...triangleMeasureLabs,
   ...volumeLayersLabs,
+  ...netFacesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
