@@ -201,6 +201,7 @@ import {diamondDecimalsLabs} from "./public-s8-diamond-decimals-tools";
 import {parallelAnglesLabs} from "./public-s8-parallel-lines-tools";
 import {triangleTurnsLabs} from "./public-s8-the-exterior-angle-of-a-triangle-tools";
 import {draftTrianglesLabs} from "./public-s8-constructions-tools";
+import {angleReview8Labs} from "./public-s8-angles-and-constructions-review-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -358,6 +359,7 @@ export const activities={
   ...parallelAnglesLabs,
   ...triangleTurnsLabs,
   ...draftTrianglesLabs,
+  ...angleReview8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

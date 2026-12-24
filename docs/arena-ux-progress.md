@@ -2561,3 +2561,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/constructions` with 45 original questions, worked explanations and a 60-minute route. SoW 40/2–3 (8Gg.12). Learners step through SSS, SAS, ASA and RHS constructions, compare compass openings, construct bisectors, choose and test a circle centre, and explain how scale is fixed. Verified both centre conditions at all 90 grid positions.
 - Checked independent answers and self-checks, 662 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 136 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 5.R · 0862 Stage 8 Angles and constructions · Check your progress
+
+- Added `/lessons/0862/stage-8/angles-and-constructions-review` with 24 original questions, worked explanations and a 60-minute route. Stage 8 SoW 38/2, 37/2 and 40/2–3. All 15 ordered review positions, six design and critique prompts and three exits. A sliding intersection supports independent transversal arguments. Confirmed navigation between all four Chapter 5 routes at both widths.
+- Checked independent answers and self-checks, 664 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 232 task-version mappings and 22 read-only checksums.
