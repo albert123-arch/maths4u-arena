@@ -2326,3 +2326,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/experimental-probabilities` with 44 original questions, worked explanations and a 60-minute route. SoW 40/3 and 38/2, 7Sp.05 and 7Sp.04. Simulate blind draws with replacement and follow one digit through a running estimate. Checked prefixes for all 400 bag and run combinations, reproduced the trial digits with integer arithmetic and independently verified 100 decimal places of pi.
 - Checked independent answers and self-checks, 565 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 13.R · 0862 Stage 7 Probability · Check your progress
+
+- Added `/lessons/0862/stage-7/probability-review` with 17 original questions, worked explanations and a 60-minute route. SoW 38/2–3 and 40/2–3, 7Sp.01–05 and TWM.02, .04, .07. Includes the 14 review positions and three exits. Independently reproduced 20, 100 and 500 spin counts. Checked all four chapter links and active states at both widths.
+- Checked independent answers and self-checks, 567 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 204 task-version mappings and 22 read-only checksums.
