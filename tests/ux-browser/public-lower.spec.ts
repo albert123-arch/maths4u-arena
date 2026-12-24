@@ -103,6 +103,7 @@ import {algebraCheckpointDeck} from "../../src/lib/public-s8-expressions-formula
 import {algebraChainsDeck} from "../../src/lib/public-s8-algebra-chains-deck";
 import {tenthsAndHundredthsDeck} from "../../src/lib/public-s8-multiplying-and-dividing-by-tenths-and-hundredths-deck";
 import {significantRoundingDeck} from "../../src/lib/public-s8-rounding-deck";
+import {scalesReviewDeck} from "../../src/lib/public-s8-place-value-and-rounding-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -904,4 +905,10 @@ checkLower(significantRoundingDeck,[
   [9,[617,4,2,1],/s.f. 0.062 · d.p. 0.06 · different values/],
   [37,[1,1,2,0,1],/0.06954 to 2 s.f. gives 0.070/],
   [48,[324,216,1,1],/Exact area 6.9984 · estimate 6 · rounded once 7/]
+]);
+
+checkLower(scalesReviewDeck,[
+  [3,[207,0,1],/2.07 ÷ 0.1 = 20.7/],
+  [10,[4085,3,2,1],/s.f. 4.1 · d.p. 4.09 · different values/],
+  [19,[490,710,1,1],/Exact area 34.79 · estimate 35 · rounded once 30/]
 ]);

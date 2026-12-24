@@ -2511,3 +2511,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/rounding` with 74 original questions, worked explanations and a 60-minute route. SoW 5/3–5. Compare cuts for decimal places and significant figures, rearrange a set of six cards and contrast a rounded area with an estimate. Includes TWM.03, TWM.01 and TWM.04, checked trailing zeros and midpoints.
 - Checked independent answers and self-checks, 641 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 3.R · 0862 Stage 8 Place value and rounding · Check your progress
+
+- Added `/lessons/0862/stage-8/place-value-and-rounding-review` with 26 original questions, worked explanations and a 60-minute route. SoW 5/2–5 and TWM.01–04. The fifteen review positions lead to a label design investigation, counterexamples and precision checks. All three chapter routes tested at both widths.
+- Checked independent answers and self-checks, 643 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
