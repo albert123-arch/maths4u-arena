@@ -2611,3 +2611,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/making-fraction-calculations-easier` with 68 original questions, worked explanations and a 60-minute route. SoW 26/4, 8Nf.04. Covered the 65 positions and three exits. Split a common factor, move brackets and follow a signed brick sequence. Compare the exact calculation with a rounded display.
 - Checked independent answers and self-checks, 682 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 238 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 7.R · 0862 Stage 8 Fractions · Check your progress
+
+- Added `/lessons/0862/stage-8/fractions-review` with 22 original questions, worked explanations and a 60-minute route. SoW 24/3–4 and 26/2–4. Revisit all 11 positions across 8Nf.01, .06, .02, .03 and .04, then challenge rounded comparisons and improve a cutting plan (TWM.08). Verified all seven chapter links at both widths.
+- Checked independent answers and self-checks, 684 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 350 task-version mappings and 22 read-only checksums.
