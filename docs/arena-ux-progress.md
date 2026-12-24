@@ -2416,3 +2416,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/pie-charts-and-waffle-diagrams` with 31 original questions, worked explanations and a 60-minute route. SoW 55/4, 55/6 and 57/5, 7Ss.03, .05. One set of responses drives the sector diagram, equal cells and angle table. Verified sector totals, empty groups and a full circle.
 - Checked independent answers and self-checks, 603 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 16.4 · 0862 Stage 7 Infographics
+
+- Added `/lessons/0862/stage-7/infographics` with 38 original questions, worked explanations and a 60-minute route. SoW 57/5 and 61/2, 7Ss.01–03 and .05. Rebuild a caption, check a key and compare rates with counts in four illustrative surveys. Tested the difference between scaling picture area and a single length.
+- Checked independent answers and self-checks, 605 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 112 task-version mappings and 22 read-only checksums.

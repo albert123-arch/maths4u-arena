@@ -178,6 +178,7 @@ import {removingCubesLabs} from "./public-s7-removing-cubes-tools";
 import {twoWayTablesLabs} from "./public-s7-two-way-tables-tools";
 import {pairedChartsLabs} from "./public-s7-dual-and-compound-bar-charts-tools";
 import {wafflePieLabs} from "./public-s7-pie-charts-and-waffle-diagrams-tools";
+import {postersLabs} from "./public-s7-infographics-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -312,6 +313,7 @@ export const activities={
   ...twoWayTablesLabs,
   ...pairedChartsLabs,
   ...wafflePieLabs,
+  ...postersLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
