@@ -2286,3 +2286,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/graphs-review` with 19 original questions, worked explanations and a 60-minute route. SoW 45/2–3, 47/2–3 and 49/2, 7As.04–07 and TWM.01–03/.05. Check ordered pairs, square positions, intersections and rates. Tested the 3D tank by touch at both widths.
 - Checked independent answers and self-checks, 550 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 248 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 11.P · 0862 Stage 7 Project 5 · Four steps
+
+- Added `/lessons/0862/stage-7/four-steps` with 10 original questions, worked explanations and a 60-minute route. SoW 47/2–3, 7As.05/.06 and TWM.02–03. Two grid experiments distinguish ordered moves from reachable endpoints. Enumerated every route up to five steps. Tested all six chapter links at both widths. Removing two unused bindings after the build left all 1,280 walk previews identical and ESLint clean.
+- Checked independent answers and self-checks, 552 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 104 task-version mappings and 22 read-only checksums.

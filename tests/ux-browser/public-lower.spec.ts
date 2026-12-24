@@ -58,6 +58,7 @@ import {functionGraphsDeck} from "../../src/lib/public-s7-graphs-of-functions-de
 import {axisParallelsDeck} from "../../src/lib/public-s7-lines-parallel-to-the-axes-deck";
 import {graphStoriesDeck} from "../../src/lib/public-s7-interpreting-graphs-deck";
 import {graphsReviewDeck} from "../../src/lib/public-s7-graphs-review-deck";
+import {fourStepsDeck} from "../../src/lib/public-s7-four-steps-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -590,4 +591,10 @@ checkLower(graphsReviewDeck,[
   [4,[-1,2,1,1],/x = -2, x = 0 · y = 1, y = 3/],
   [8,[3,3,4,2,1],/A 6 · B 6 · Meet at \(2, 6\)/],
   [16,[1,2,5,60],/Depth 4 cm · join 3 s · full 9 s/]
+]);
+
+checkLower(fourStepsDeck,[
+  [1,[4,3,2,3,4],/After 4 · \(-2, 0\)/],
+  [2,[4,2,2,1],/25 possible finishes · paths to target 6/],
+  [9,[5,0,0,1],/36 possible finishes · paths to target 0/]
 ]);
