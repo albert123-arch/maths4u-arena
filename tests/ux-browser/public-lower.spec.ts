@@ -83,6 +83,7 @@ import {measureReviewDeck} from "../../src/lib/public-s7-shapes-area-and-volume-
 import {removingCubesDeck} from "../../src/lib/public-s7-removing-cubes-deck";
 import {twoWayTablesDeck} from "../../src/lib/public-s7-two-way-tables-deck";
 import {pairedChartsDeck} from "../../src/lib/public-s7-dual-and-compound-bar-charts-deck";
+import {wafflePieDeck} from "../../src/lib/public-s7-pie-charts-and-waffle-diagrams-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -758,4 +759,9 @@ checkLower(pairedChartsDeck,[
   [1,[1,1,2,4,1],/B · 6 and 18 · total 24/],
   [11,[3,0,3,2,1],/C · 10 and 21 · difference 11/],
   [27,[7,0,1,0,1],/A · 18 and 7 · total 25/]
+]);
+
+checkLower(wafflePieDeck,[
+  [1,[20,15,5,1,1,1],/B · 15 of 40 · 37.5% · 135°/],
+  [21,[7,5,8,2,0,1],/C · 8 of 20 · 40% · 144°/]
 ]);

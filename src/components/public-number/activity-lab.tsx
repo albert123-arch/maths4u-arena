@@ -118,6 +118,7 @@ import {isNetFacesModel} from "@/lib/public-s7-calculating-the-surface-area-of-c
 import {isRemovingCubesModel} from "@/lib/public-s7-removing-cubes-tools";
 import {isTwoWayTablesModel} from "@/lib/public-s7-two-way-tables-tools";
 import {isPairedChartsModel} from "@/lib/public-s7-dual-and-compound-bar-charts-tools";
+import {isWafflePieModel} from "@/lib/public-s7-pie-charts-and-waffle-diagrams-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -361,6 +362,7 @@ const NetFacesLab=dynamic(()=>import("./s7-calculating-the-surface-area-of-cubes
 const RemovingCubesLab=dynamic(()=>import("./s7-removing-cubes-lab"));
 const TwoWayTablesLab=dynamic(()=>import("./s7-two-way-tables-lab"));
 const PairedChartsLab=dynamic(()=>import("./s7-dual-and-compound-bar-charts-lab"));
+const WafflePieLab=dynamic(()=>import("./s7-pie-charts-and-waffle-diagrams-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -544,6 +546,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isRemovingCubesModel(model))return <RemovingCubesLab model={model} values={values} change={change}/>;
   if(isTwoWayTablesModel(model))return <TwoWayTablesLab model={model} values={values} change={change}/>;
   if(isPairedChartsModel(model))return <PairedChartsLab model={model} values={values} change={change}/>;
+  if(isWafflePieModel(model))return <WafflePieLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
