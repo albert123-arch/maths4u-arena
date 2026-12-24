@@ -121,6 +121,7 @@ export const lowerLessons=[
   lower(8,"4.2","Multiplying decimals","scaledProducts","multiplying-decimals","decimals-percentages"),
   lower(8,"4.3","Dividing by decimals","equivalentDivisions","dividing-by-decimals","decimals-percentages"),
   lower(8,"4.4","Making decimal calculations easier","efficientDecimals","making-decimal-calculations-easier","decimals-percentages"),
+  lower(8,"4.R","Decimals · Check your progress","decimalCheckpoint","decimals-review","decimals-percentages","place-value-rounding"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
