@@ -138,6 +138,7 @@ export const lowerLessons=[
   lower(8,"7.6","Making fraction calculations easier","fractionStrategies8","making-fraction-calculations-easier","decimals-percentages","fraction-calculations"),
   lower(8,"7.R","Fractions · Check your progress","fractionReview8","fractions-review","fraction-calculations","place-value-rounding","decimals-percentages"),
   lower(8,"8.1","Quadrilaterals and polygons","polygonFamilies8","quadrilaterals-and-polygons","polygons-circles","solids"),
+  lower(8,"8.2","The circumference of a circle","unrollCircle8","the-circumference-of-a-circle","polygons-circles"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

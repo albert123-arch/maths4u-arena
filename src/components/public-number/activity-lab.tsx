@@ -153,6 +153,7 @@ import {isScaleMixedModel} from "@/lib/public-s8-multiplying-an-integer-by-a-mix
 import {isCountFractionGroupsModel} from "@/lib/public-s8-dividing-an-integer-by-a-fraction-tools";
 import {isFractionStrategies8Model} from "@/lib/public-s8-making-fraction-calculations-easier-tools";
 import {isPolygonFamilies8Model} from "@/lib/public-s8-quadrilaterals-and-polygons-tools";
+import {isUnrollCircle8Model} from "@/lib/public-s8-the-circumference-of-a-circle-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -431,6 +432,7 @@ const ScaleMixedLab=dynamic(()=>import("./s8-multiplying-an-integer-by-a-mixed-n
 const CountFractionGroupsLab=dynamic(()=>import("./s8-dividing-an-integer-by-a-fraction-lab"));
 const FractionStrategies8Lab=dynamic(()=>import("./s8-making-fraction-calculations-easier-lab"));
 const PolygonFamilies8Lab=dynamic(()=>import("./s8-quadrilaterals-and-polygons-lab"));
+const UnrollCircle8Lab=dynamic(()=>import("./s8-the-circumference-of-a-circle-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -649,6 +651,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isCountFractionGroupsModel(model))return <CountFractionGroupsLab model={model} values={values} change={change}/>;
   if(isFractionStrategies8Model(model))return <FractionStrategies8Lab model={model} values={values} change={change}/>;
   if(isPolygonFamilies8Model(model))return <PolygonFamilies8Lab model={model} values={values} change={change}/>;
+  if(isUnrollCircle8Model(model))return <UnrollCircle8Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

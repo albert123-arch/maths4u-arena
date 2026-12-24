@@ -2621,3 +2621,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/quadrilaterals-and-polygons` with 85 original questions, worked explanations and a 60-minute route. SoW 17/2–3 (TWM.05, .06 and .02), 19/2 and 21/2,5. All 27 readiness and 55 section positions plus three exits. New mirror and turn model, branching family tree and draggable 3D prisms and pyramids. Verified closed meshes with 3–12 base sides, rotation by drag and keyboard, scale views and necessary and sufficient clues.
 - Checked independent answers and self-checks, 687 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 195 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 8.2 · 0862 Stage 8 The circumference of a circle
+
+- Added `/lessons/0862/stage-8/the-circumference-of-a-circle` with 43 original questions, worked explanations and a 60-minute route. SoW 19/2, 8Gg.02. The 40 positions and three exits include a string experiment, a wheel that rolls to scale, a table of approximation errors, a reversible radius diagram and five outside-edge walks. Checked rounding and unit changes.
+- Checked independent answers and self-checks, 689 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 99 task-version mappings and 22 read-only checksums.

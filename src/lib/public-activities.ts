@@ -212,6 +212,7 @@ import {scaleMixedLabs} from "./public-s8-multiplying-an-integer-by-a-mixed-numb
 import {countFractionGroupsLabs} from "./public-s8-dividing-an-integer-by-a-fraction-tools";
 import {fractionStrategies8Labs} from "./public-s8-making-fraction-calculations-easier-tools";
 import {polygonFamilies8Labs} from "./public-s8-quadrilaterals-and-polygons-tools";
+import {unrollCircle8Labs} from "./public-s8-the-circumference-of-a-circle-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -380,6 +381,7 @@ export const activities={
   ...countFractionGroupsLabs,
   ...fractionStrategies8Labs,
   ...polygonFamilies8Labs,
+  ...unrollCircle8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

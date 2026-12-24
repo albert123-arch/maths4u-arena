@@ -125,6 +125,7 @@ import {countFractionGroupsDeck} from "../../src/lib/public-s8-dividing-an-integ
 import {fractionStrategies8Deck} from "../../src/lib/public-s8-making-fraction-calculations-easier-deck";
 import {fractionReview8Deck} from "../../src/lib/public-s8-fractions-review-deck";
 import {polygonFamilies8Deck} from "../../src/lib/public-s8-quadrilaterals-and-polygons-deck";
+import {unrollCircle8Deck} from "../../src/lib/public-s8-the-circumference-of-a-circle-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1073,4 +1074,11 @@ checkLower(polygonFamilies8Deck,[
   [1,[8,1,2,0,1],/Turn 45° · match · 8 mirrors · order 8 · first turn 45°/],
   [9,[7,1,90,30,1],/Pyramid · V 8 · F 8 · E 14 · V \+ F − E = 2/],
   [28,[3,3,1],/Quadrilateral · Parallelogram · Rhombus/]
+]);
+
+checkLower(unrollCircle8Deck,[
+  [2,[10,180,0],/Travel 15.708 · string 31.416 · string ÷ diameter 3.14159/],
+  [11,[28,3,2,1],/22\/7 · circumference 88.00 · error 0.03541/],
+  [22,[62.8,2,1],/Diameter 20 · radius 10/],
+  [31,[16,9,3,3],/Perimeter 34 \+ 8π ≈ 59.133/]
 ]);
