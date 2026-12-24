@@ -100,6 +100,7 @@ import {commonTermsDeck} from "../../src/lib/public-s8-factorising-deck";
 import {formEquationsDeck} from "../../src/lib/public-s8-constructing-and-solving-equations-deck";
 import {inequalitySetsDeck} from "../../src/lib/public-s8-inequalities-deck";
 import {algebraCheckpointDeck} from "../../src/lib/public-s8-expressions-formulae-and-equations-review-deck";
+import {algebraChainsDeck} from "../../src/lib/public-s8-algebra-chains-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -882,4 +883,10 @@ checkLower(algebraCheckpointDeck,[
   [1,[5,7,9,4,0,1],/35 → 44 → 11/],
   [12,[16,3,4,5,1],/Height 17 · perimeter 66 · area 272/],
   [22,[21,3,6,1,1],/Available 69° · proposed 69° · total 90°/]
+]);
+
+checkLower(algebraChainsDeck,[
+  [1,[7,4,-9,3,0],/7 → 28 → 19 → 19\/3/],
+  [7,[4,2,5,10,1],/First 18 · second 18 · difference 0/],
+  [13,[-3,1,2,1],/Change first 4 · power first 10/]
 ]);

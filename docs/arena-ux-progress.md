@@ -2496,3 +2496,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/expressions-formulae-and-equations-review` with 26 original questions, worked explanations and a 60-minute route. The ten review positions cover the six sections in sequence. Further tasks link panel dimensions to formulae and intervals, test false claims and repair products (SoW 12/2–6, 14/2–4, TWM.07–08).
 - Checked independent answers and self-checks, 635 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 138 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 2.P · 0862 Stage 8 Project 1 · Algebra chains
+
+- Added `/lessons/0862/stage-8/algebra-chains` with 23 original questions, worked explanations and a 60-minute route. Project 1 follows the algebra review and precedes 3.1. The six missing-card positions lead into investigations of equivalent rules, squares, cubes and ambiguous clues (SoW 12/2–4, 14/2–3). All eight chapter links passed at both widths. Webpack trace collection succeeded with a local 11264 MiB heap after an 8192 MiB limit.
+- Checked independent answers and self-checks, 637 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 138 task-version mappings and 22 read-only checksums.
