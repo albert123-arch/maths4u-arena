@@ -141,6 +141,7 @@ export const lowerLessons=[
   lower(8,"8.2","The circumference of a circle","unrollCircle8","the-circumference-of-a-circle","polygons-circles"),
   lower(8,"8.3","3D shapes","solidViews8","3d-shapes","solids"),
   lower(8,"8.R","Shapes and symmetry · Check your progress","shapeReview8","shapes-and-symmetry-review","polygons-circles","solids"),
+  lower(8,"8.P","Project 3 · Quadrilateral tiling","tileProject8","quadrilateral-tiling","polygons-circles"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

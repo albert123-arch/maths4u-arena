@@ -214,6 +214,7 @@ import {fractionStrategies8Labs} from "./public-s8-making-fraction-calculations-
 import {polygonFamilies8Labs} from "./public-s8-quadrilaterals-and-polygons-tools";
 import {unrollCircle8Labs} from "./public-s8-the-circumference-of-a-circle-tools";
 import {solidViews8Labs} from "./public-s8-3d-shapes-tools";
+import {tileProject8Labs} from "./public-s8-quadrilateral-tiling-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -384,6 +385,7 @@ export const activities={
   ...polygonFamilies8Labs,
   ...unrollCircle8Labs,
   ...solidViews8Labs,
+  ...tileProject8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

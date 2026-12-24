@@ -128,6 +128,7 @@ import {polygonFamilies8Deck} from "../../src/lib/public-s8-quadrilaterals-and-p
 import {unrollCircle8Deck} from "../../src/lib/public-s8-the-circumference-of-a-circle-deck";
 import {solidViews8Deck} from "../../src/lib/public-s8-3d-shapes-deck";
 import {shapeReview8Deck} from "../../src/lib/public-s8-shapes-and-symmetry-review-deck";
+import {tileProject8Deck} from "../../src/lib/public-s8-quadrilateral-tiling-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1095,4 +1096,10 @@ checkLower(shapeReview8Deck,[
   [1,[12,2,1,1,1],/Line 15° from vertical · match · 12 mirrors · order 12/],
   [9,[20,16,5,3,4,12,3],/Top · rectangle · 5 by 4 cm · ridge visible/],
   [16,[72,45,3,3],/Perimeter 162 \+ 36π ≈ 275.097/]
+]);
+
+checkLower(tileProject8Deck,[
+  [1,[5,1,3,0],/Kite · 18 tiles · A \+ B \+ C \+ D = 360°/],
+  [2,[6,2,180,1],/Trapezium · CD · endpoints exchanged/],
+  [14,[4,1,180,2],/Parallelogram · diagonal pivot · 180°/]
 ]);

@@ -2636,3 +2636,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/shapes-and-symmetry-review` with 22 original questions, worked explanations and a 60-minute route. SoW 17/2–3, 19/2 and 21/2,5. Ten review positions in order plus hands-on checks of Euler’s formula, hidden stacks, and an arched sign design. TWM.02, .05 and .06 with counterexamples, generalisation and classification.
 - Checked independent answers and self-checks, 695 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 195 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 8.P · 0862 Stage 8 Project 3 · Quadrilateral tiling
+
+- Added `/lessons/0862/stage-8/quadrilateral-tiling` with 24 original questions, worked explanations and a 60-minute route. SoW 17/2, 8Gg.01, TWM.05 and .06. Six project positions lead to a construction, counterexamples and a repeat argument. Tested 32 tile and starting-edge combinations for matched interior edges, four distinct corners and the correct repeat area. Verified all five chapter routes at both widths.
+- Checked independent answers and self-checks, 697 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 99 task-version mappings and 22 read-only checksums.
