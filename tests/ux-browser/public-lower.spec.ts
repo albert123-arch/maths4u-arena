@@ -90,6 +90,7 @@ import {usingStatisticsDeck} from "../../src/lib/public-s7-using-statistics-deck
 import {resultsReviewDeck} from "../../src/lib/public-s7-interpreting-results-review-deck";
 import {stageEightFactorsDeck} from "../../src/lib/public-s8-factors-multiples-and-primes-deck";
 import {signedOperationsDeck} from "../../src/lib/public-s8-multiplying-and-dividing-integers-deck";
+import {rootsAndSetsDeck} from "../../src/lib/public-s8-square-roots-and-cube-roots-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -807,4 +808,10 @@ checkLower(signedOperationsDeck,[
   [24,[-152,8,1,-160,8,1],/Estimate -20 · actual -19/],
   [31,[-2,-3,4,1],/Middle row 6, -12 · top -72/],
   [36,[12,-3,0],/Product -36 · divide by -3 → 12/]
+]);
+
+checkLower(rootsAndSetsDeck,[
+  [1,[-6,3,1],/Power -216 · root -6 · solutions -6/],
+  [37,[8,1,1],/Square 64 · rectangle 7 × 9 = 63/],
+  [53,[-14,7,1],/Integer and rational/]
 ]);

@@ -2446,3 +2446,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/multiplying-and-dividing-integers` with 76 original questions, worked explanations and a 60-minute route. Stage 8 SoW 9/2–4. Extend a table through zero, reverse product pyramids, compare signed estimates and use all possible pairs to defend extreme quotients. Four interactive models include explicit handling of a zero divisor.
 - Checked independent answers and self-checks, 615 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 106 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 1.3 · 0862 Stage 8 Square roots and cube roots
+
+- Added `/lessons/0862/stage-8/square-roots-and-cube-roots` with 64 original questions, worked explanations and a 60-minute route. Stage 8 SoW 7/4, 9/4 and 24/2. Distinguish the principal square root from solutions, use signed cube roots, move a strip to justify a product and classify rational values within nested sets. Checked both signs and zero across every input of the root model.
+- Checked independent answers and self-checks, 617 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 206 task-version mappings and 22 read-only checksums.

@@ -103,6 +103,7 @@ export const lowerLessons=[
   lower(7,"16.R","Interpreting results · Check your progress","resultsReview","interpreting-results-review","sorting-tables","collecting-data","averages-range"),
   lower(8,"1.1","Factors, multiples and primes","stageEightFactors","","factors-multiples","integer-calculations"),
   lower(8,"1.2","Multiplying and dividing integers","signedOperations","multiplying-and-dividing-integers","integer-calculations"),
+  lower(8,"1.3","Square roots and cube roots","rootsAndSets","square-roots-and-cube-roots","integer-calculations","factors-multiples"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
