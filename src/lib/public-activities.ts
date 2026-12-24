@@ -204,6 +204,7 @@ import {draftTrianglesLabs} from "./public-s8-constructions-tools";
 import {angleReview8Labs} from "./public-s8-angles-and-constructions-review-tools";
 import {planCollectionLabs} from "./public-s8-data-collection-tools";
 import {sampleChoicesLabs} from "./public-s8-sampling-tools";
+import {sampleReviewLabs} from "./public-s8-collecting-data-review-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -364,6 +365,7 @@ export const activities={
   ...angleReview8Labs,
   ...planCollectionLabs,
   ...sampleChoicesLabs,
+  ...sampleReviewLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
