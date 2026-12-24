@@ -2246,3 +2246,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/mole-and-goose` with 9 original questions, worked explanations and a 60-minute route. SoW 41/2, 43/2 (7As.01, TWM.01 and .03). Two trails distinguish visiting a shared mark from arriving in the same round. Verified all 13,689 settings, 37 SVG renders and all six Chapter 9 routes at both widths.
 - Checked independent answers and self-checks, 533 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 10.1 · 0862 Stage 7 Fractions, decimals and percentages
+
+- Added `/lessons/0862/stage-7/fractions-decimals-and-percentages` with 71 original questions, worked explanations and a 60-minute route. Mapped 7Nf.01, .05 and .06 to SoW 29/2–3. Includes 13 opening skills, 55 main prompts, three exits and interactive sectors, disjoint cell groups, bars and eighths.
+- Checked independent answers and self-checks, 535 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.

@@ -50,6 +50,7 @@ import {usingNthTermDeck} from "../../src/lib/public-s7-using-the-nth-term-deck"
 import {simpleFunctionsDeck} from "../../src/lib/public-s7-representing-simple-functions-deck";
 import {sequencesFunctionsReviewDeck} from "../../src/lib/public-s7-sequences-functions-review-deck";
 import {moleGooseDeck} from "../../src/lib/public-s7-mole-and-goose-deck";
+import {fractionPercentsDeck} from "../../src/lib/public-s7-fractions-decimals-percentages-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -529,4 +530,11 @@ checkLower(sequencesFunctionsReviewDeck,[
 checkLower(moleGooseDeck,[
   [1,[2,6,5,9,4,1],/First shared mark 14 · next 32 · gap 18/],
   [2,[2,5,8,2,3,1],/Together in round 3 · mark 12/]
+]);
+
+checkLower(fractionPercentsDeck,[
+  [11,[32,16,4,1],/12\/25 · 0.48 · 48%/],
+  [15,[7,1],/3\/10 · 0.3 · 30%/],
+  [34,[6,9,1],/Each 4% · 9\/25 · 0.36 · 36%/],
+  [66,[5,240,1],/5\/8 · 0.625 · 62.5% · amount 150/]
 ]);
