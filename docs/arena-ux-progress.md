@@ -2521,3 +2521,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/ordering-decimals` with 82 original questions, worked explanations and a 60-minute route. SoW 24/4 and 9/5. A 15-item warm-up precedes the full comparison sequence. Four models compare signed cards and common units, rank times and track fifth terms. All six comparison symbols are tested.
 - Checked independent answers and self-checks, 645 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 226 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 4.2 · 0862 Stage 8 Multiplying decimals
+
+- Added `/lessons/0862/stage-8/multiplying-decimals` with 69 original questions, worked explanations and a 60-minute route. SoW 9/5 (8Nf.07). Explore signed scale changes, factor pairs with a fixed product, area grids and a three-column table with estimates and exact results.
+- Checked independent answers and self-checks, 647 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.

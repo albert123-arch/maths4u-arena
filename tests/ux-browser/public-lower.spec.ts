@@ -105,6 +105,7 @@ import {tenthsAndHundredthsDeck} from "../../src/lib/public-s8-multiplying-and-d
 import {significantRoundingDeck} from "../../src/lib/public-s8-rounding-deck";
 import {scalesReviewDeck} from "../../src/lib/public-s8-place-value-and-rounding-review-deck";
 import {compareQuantitiesDeck} from "../../src/lib/public-s8-ordering-decimals-deck";
+import {scaledProductsDeck} from "../../src/lib/public-s8-multiplying-decimals-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -920,4 +921,10 @@ checkLower(compareQuantitiesDeck,[
   [28,[-3,8,-38,2,1],/-3\/8 > -0.38/],
   [64,[3271,3217,3270,1],/Fastest lane\(s\) 2 · spread 0.54 s/],
   [68,[45,8,60,3,5,1],/Term 5 · 0.77 > 0.72/]
+]);
+
+checkLower(scaledProductsDeck,[
+  [1,[-72,2,58,1,2],/Estimate -4.2 · exact -4.176/],
+  [4,[37,24,4],/600 \+ 140 \+ 120 \+ 28 hundredths = 8.88/],
+  [30,[6,8,1,3,1],/0.6 × 8 = 4.8/]
 ]);
