@@ -202,6 +202,7 @@ import {parallelAnglesLabs} from "./public-s8-parallel-lines-tools";
 import {triangleTurnsLabs} from "./public-s8-the-exterior-angle-of-a-triangle-tools";
 import {draftTrianglesLabs} from "./public-s8-constructions-tools";
 import {angleReview8Labs} from "./public-s8-angles-and-constructions-review-tools";
+import {planCollectionLabs} from "./public-s8-data-collection-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -360,6 +361,7 @@ export const activities={
   ...triangleTurnsLabs,
   ...draftTrianglesLabs,
   ...angleReview8Labs,
+  ...planCollectionLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

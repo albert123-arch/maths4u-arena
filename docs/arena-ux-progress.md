@@ -2566,3 +2566,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/angles-and-constructions-review` with 24 original questions, worked explanations and a 60-minute route. Stage 8 SoW 38/2, 37/2 and 40/2–3. All 15 ordered review positions, six design and critique prompts and three exits. A sliding intersection supports independent transversal arguments. Confirmed navigation between all four Chapter 5 routes at both widths.
 - Checked independent answers and self-checks, 664 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 232 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 6.1 · 0862 Stage 8 Data collection
+
+- Added `/lessons/0862/stage-8/data-collection` with 51 original questions, worked explanations and a 60-minute route. Mapped to Stage 8 SoW 57/2 and 62/9, 8Ss.01 and .02 with TWM.04, .07 and .08. Eight starter positions, 40 collection questions and three exits. The models test variable type, wording and response coverage, sampling fractions, pilot times and systematic observations.
+- Checked independent answers and self-checks, 666 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.

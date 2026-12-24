@@ -114,6 +114,7 @@ import {parallelAnglesDeck} from "../../src/lib/public-s8-parallel-lines-deck";
 import {triangleTurnsDeck} from "../../src/lib/public-s8-the-exterior-angle-of-a-triangle-deck";
 import {draftTrianglesDeck} from "../../src/lib/public-s8-constructions-deck";
 import {angleReview8Deck} from "../../src/lib/public-s8-angles-and-constructions-review-deck";
+import {planCollectionDeck} from "../../src/lib/public-s8-data-collection-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -136,6 +137,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-sampling":"Decide which type of data to collect",
   "lower-0862-s8-angles-bearings":"Follow a transversal across parallel lines",
   "lower-0862-s8-constructions-midpoints":"Find the midpoint of a segment",
   "lower-0862-s8-decimals-percentages":"Find a decimal product",
@@ -987,4 +989,12 @@ checkLower(angleReview8Deck,[
   [1,[32,75,95,1],/OCD = 75° · CDO = 32° · AOB = COD = 73° · BOD = 107°/],
   [18,[37,53,50,0],/COD = 90° · BOD = 90°/],
   [21,[6,6,0,1],/on AB · distance to each vertex 6/]
+]);
+
+checkLower(planCollectionDeck,[
+  [1,[9,3],/Match · Continuous/],
+  [9,[4,3],/2 matching boxes/],
+  [11,[90,150,30,50],/80 selected from 240 · equal sampling fractions/],
+  [29,[60,5],/7 completed · 1 timed out/],
+  [43,[1,2,3,12],/4 observed · 2 long sentences · 44 words/]
 ]);
