@@ -149,6 +149,7 @@ import {isSampleReviewModel} from "@/lib/public-s8-collecting-data-review-tools"
 import {isCycleDigitsModel} from "@/lib/public-s8-fractions-and-recurring-decimals-tools";
 import {isLineOrderingModel} from "@/lib/public-s8-ordering-fractions-tools";
 import {isMixedDifferencesModel} from "@/lib/public-s8-subtracting-mixed-numbers-tools";
+import {isScaleMixedModel} from "@/lib/public-s8-multiplying-an-integer-by-a-mixed-number-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -423,6 +424,7 @@ const SampleReviewLab=dynamic(()=>import("./s8-collecting-data-review-lab"));
 const CycleDigitsLab=dynamic(()=>import("./s8-fractions-and-recurring-decimals-lab"));
 const LineOrderingLab=dynamic(()=>import("./s8-ordering-fractions-lab"));
 const MixedDifferencesLab=dynamic(()=>import("./s8-subtracting-mixed-numbers-lab"));
+const ScaleMixedLab=dynamic(()=>import("./s8-multiplying-an-integer-by-a-mixed-number-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -637,6 +639,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isCycleDigitsModel(model))return <CycleDigitsLab model={model} values={values} change={change}/>;
   if(isLineOrderingModel(model))return <LineOrderingLab model={model} values={values} change={change}/>;
   if(isMixedDifferencesModel(model))return <MixedDifferencesLab model={model} values={values} change={change}/>;
+  if(isScaleMixedModel(model))return <ScaleMixedLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

@@ -120,6 +120,7 @@ import {sampleReviewDeck} from "../../src/lib/public-s8-collecting-data-review-d
 import {cycleDigitsDeck} from "../../src/lib/public-s8-fractions-and-recurring-decimals-deck";
 import {lineOrderingDeck} from "../../src/lib/public-s8-ordering-fractions-deck";
 import {mixedDifferencesDeck} from "../../src/lib/public-s8-subtracting-mixed-numbers-deck";
+import {scaleMixedDeck} from "../../src/lib/public-s8-multiplying-an-integer-by-a-mixed-number-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1036,4 +1037,10 @@ checkLower(mixedDifferencesDeck,[
   [1,[5,1,4,2,2,3,3],/Estimate 2 · exchange one whole · exact difference 2 7\/12/],
   [12,[3,1,2,2,2,4,2],/no exchange · exact difference 1/],
   [26,[9,10,15,4,1,1],/top 11 · B = 2 1\/2/]
+]);
+
+checkLower(scaleMixedDeck,[
+  [4,[9,4,1,4,1],/36 \+ 2 1\/4 = 38 1\/4/],
+  [11,[16,2,3,8,1],/32 \+ 6 = 38 square units/],
+  [35,[4,3,6,8,1],/First multiplier 4 gives 15 · selected product 15/]
 ]);

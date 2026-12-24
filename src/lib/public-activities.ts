@@ -208,6 +208,7 @@ import {sampleReviewLabs} from "./public-s8-collecting-data-review-tools";
 import {cycleDigitsLabs} from "./public-s8-fractions-and-recurring-decimals-tools";
 import {lineOrderingLabs} from "./public-s8-ordering-fractions-tools";
 import {mixedDifferencesLabs} from "./public-s8-subtracting-mixed-numbers-tools";
+import {scaleMixedLabs} from "./public-s8-multiplying-an-integer-by-a-mixed-number-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -372,6 +373,7 @@ export const activities={
   ...cycleDigitsLabs,
   ...lineOrderingLabs,
   ...mixedDifferencesLabs,
+  ...scaleMixedLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
