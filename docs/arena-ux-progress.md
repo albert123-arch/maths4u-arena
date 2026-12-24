@@ -2466,3 +2466,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/constructing-expressions` with 74 original questions, worked explanations and a 60-minute route. SoW 12/2 and 12/6. Read letters in different roles, model two-step and fractional operations, and compare charges and dimensions in three new models. Checked equivalent algebraic forms and invalid responses. Stage 8 reader first-title checks now share a map.
 - Checked independent answers and self-checks, 623 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 62 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 2.2 · 0862 Stage 8 Using expressions and formulae
+
+- Added `/lessons/0862/stage-8/using-expressions-and-formulae` with 81 original questions, worked explanations and a 60-minute route. Stage 8 SoW 12/2 and 12/5. Substitution with powers, measures, comparing volumes and changing a formula’s subject. Checked negative inputs, two conversion scales and a triangular prism with a matching box, including dragging and keyboard rotation.
+- Checked independent answers and self-checks, 625 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 138 task-version mappings and 22 read-only checksums.

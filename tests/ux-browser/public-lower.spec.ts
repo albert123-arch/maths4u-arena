@@ -94,6 +94,7 @@ import {rootsAndSetsDeck} from "../../src/lib/public-s8-square-roots-and-cube-ro
 import {indexPatternsDeck} from "../../src/lib/public-s8-indices-deck";
 import {integerCheckpointDeck} from "../../src/lib/public-s8-integers-review-deck";
 import {buildExpressionsDeck} from "../../src/lib/public-s8-constructing-expressions-deck";
+import {applyFormulaeDeck} from "../../src/lib/public-s8-using-expressions-and-formulae-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -116,6 +117,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-equations-intervals":"Two plans cost the same",
   "lower-0862-s8-factors-multiples":"Making identical activity packs",
   "lower-0862-s8-integer-calculations":"Signed movements",
   "lower-0862-s8-expressions":"Collecting terms with matching powers",
@@ -841,4 +843,10 @@ checkLower(buildExpressionsDeck,[
   [1,[6,3,4,2,1,1],/Steps 10 → 30 → 15/],
   [56,[8,3,4,2,1],/Height 8 · perimeter 32 · area 64/],
   [61,[6,2,3,4,3,2],/Goods 26 · charge 9 · total 35/]
+]);
+
+checkLower(applyFormulaeDeck,[
+  [20,[-2,3,2,4,-1,1],/Terms 12, -8, -1 · total 3/],
+  [49,[5,6,1],/66 in · 167.64 cm · estimate 165 cm/],
+  [58,[6,8,10,120,0,1],/End area 24 · volume 240/]
 ]);
