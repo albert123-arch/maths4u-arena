@@ -107,6 +107,7 @@ import {scalesReviewDeck} from "../../src/lib/public-s8-place-value-and-rounding
 import {compareQuantitiesDeck} from "../../src/lib/public-s8-ordering-decimals-deck";
 import {scaledProductsDeck} from "../../src/lib/public-s8-multiplying-decimals-deck";
 import {equivalentDivisionsDeck} from "../../src/lib/public-s8-dividing-by-decimals-deck";
+import {efficientDecimalsDeck} from "../../src/lib/public-s8-making-decimal-calculations-easier-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -933,4 +934,10 @@ checkLower(scaledProductsDeck,[
 checkLower(equivalentDivisionsDeck,[
   [1,[324,2,8,0,2,2],/32.4 ÷ 8 = 81\/20 · 2 d.p. 4.05/],
   [18,[950,25,380,1],/3.80 × 2.5 = 9.500 · Exact price · nearest cent 3.80/]
+]);
+
+checkLower(efficientDecimalsDeck,[
+  [1,[730,10,10,0,1],/73 − 0.73 = 72.27/],
+  [2,[6,4,15,0,1],/Grouped 1.5 · ungrouped 1.2/],
+  [40,[35,45,40,1],/Shares 14 and 18 · balance 8/]
 ]);

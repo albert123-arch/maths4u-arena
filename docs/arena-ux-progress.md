@@ -2531,3 +2531,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/dividing-by-decimals` with 58 original questions, worked explanations and a 60-minute route. SoW 9/5. Scale both parts of a division, check signed quotients and test a price per metre. Includes short division, zero placeholders, exact fractions and single rounding.
 - Checked independent answers and self-checks, 649 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 4.4 · 0862 Stage 8 Making decimal calculations easier
+
+- Added `/lessons/0862/stage-8/making-decimal-calculations-easier` with 48 original questions, worked explanations and a 60-minute route. SoW 9/6 and 26/4. Try different bracket placements, subtract a measured strip, pair factors and check a split of one whole. The combined decimal and fraction tasks use exact values throughout.
+- Checked independent answers and self-checks, 651 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.
