@@ -2591,3 +2591,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/ordering-fractions` with 57 original questions, worked explanations and a 60-minute route. SoW 24/4 (8Nf.06). Magnified signed fractions, three-card comparisons, strict grid interiors and success rates. Independently checked the signed endpoints, every card order and 3564 signed grid cases.
 - Checked independent answers and self-checks, 674 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 7.3 · 0862 Stage 8 Subtracting mixed numbers
+
+- Added `/lessons/0862/stage-8/subtracting-mixed-numbers` with 38 original questions, worked explanations and a 60-minute route. SoW 26/2 (8Nf.02). The exchange model separates whole and fractional parts and the second model links cut lengths with an addition pyramid. Tested all 18,225 pairs of proper fractional parts with denominators from 2 to 16, plus inverse and simplest-form checks.
+- Checked independent answers and self-checks, 676 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.

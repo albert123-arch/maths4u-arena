@@ -119,6 +119,7 @@ import {sampleChoicesDeck} from "../../src/lib/public-s8-sampling-deck";
 import {sampleReviewDeck} from "../../src/lib/public-s8-collecting-data-review-deck";
 import {cycleDigitsDeck} from "../../src/lib/public-s8-fractions-and-recurring-decimals-deck";
 import {lineOrderingDeck} from "../../src/lib/public-s8-ordering-fractions-deck";
+import {mixedDifferencesDeck} from "../../src/lib/public-s8-subtracting-mixed-numbers-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1029,4 +1030,10 @@ checkLower(lineOrderingDeck,[
   [32,[1,3,1,2,12],/1 inside · first 5\/12 · last 5\/12/],
   [36,[7,3,1],/Card order 2, 1, 3/],
   [51,[3,5,7,10,20],/first 13\/20/]
+]);
+
+checkLower(mixedDifferencesDeck,[
+  [1,[5,1,4,2,2,3,3],/Estimate 2 · exchange one whole · exact difference 2 7\/12/],
+  [12,[3,1,2,2,2,4,2],/no exchange · exact difference 1/],
+  [26,[9,10,15,4,1,1],/top 11 · B = 2 1\/2/]
 ]);
