@@ -133,6 +133,7 @@ import {sequenceSteps8Deck} from "../../src/lib/public-s8-generating-sequences-d
 import {spatialRules8Deck} from "../../src/lib/public-s8-finding-rules-for-sequences-deck";
 import {nthRules8Deck} from "../../src/lib/public-s8-using-the-nth-term-deck";
 import {simpleFunctions8Deck} from "../../src/lib/public-s8-representing-simple-functions-deck";
+import {sequenceReview8Deck} from "../../src/lib/public-s8-sequences-and-functions-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1133,4 +1134,10 @@ checkLower(simpleFunctions8Deck,[
   [1,[3,4,-2,10,1,1],/Output 10 · middle 12 · input 16/],
   [2,[3,2,1],/Input 3 has 2 outputs/],
   [42,[7,8,4,44,20],/A 148 · B 124 · B costs less · gap 24/]
+]);
+
+checkLower(sequenceReview8Deck,[
+  [1,[3,-1,4,5,1,0],/Step -1\/4 · 4 gaps · last term -1\/4/],
+  [13,[-2,1,3,7,1,1],/Output 7 · middle 4 · input -2/],
+  [17,[6,10,3,34,9],/A 64 · B 61 · B costs less · gap 3/]
 ]);
