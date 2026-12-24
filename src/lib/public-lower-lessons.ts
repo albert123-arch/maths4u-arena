@@ -123,10 +123,11 @@ export const lowerLessons=[
   lower(8,"4.4","Making decimal calculations easier","efficientDecimals","making-decimal-calculations-easier","decimals-percentages"),
   lower(8,"4.R","Decimals · Check your progress","decimalCheckpoint","decimals-review","decimals-percentages","place-value-rounding"),
   lower(8,"4.P","Project 2 · Diamond decimals","diamondDecimals","diamond-decimals","decimals-percentages"),
+  lower(8,"5.1","Parallel lines","parallelAngles","parallel-lines","angles-bearings","constructions-midpoints"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
-  8:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals"},
+  8:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions"},
   9:{}
 };
 export const lowerReaderPath=(topic:LowerReader)=>"/courses/maths4u-0862-stage-"+topic.split("-")[2].slice(1)+"/topics/"+topic;

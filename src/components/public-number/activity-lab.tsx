@@ -139,6 +139,7 @@ import {isScaledProductsModel} from "@/lib/public-s8-multiplying-decimals-tools"
 import {isEquivalentDivisionsModel} from "@/lib/public-s8-dividing-by-decimals-tools";
 import {isEfficientDecimalsModel} from "@/lib/public-s8-making-decimal-calculations-easier-tools";
 import {isDiamondDecimalsModel} from "@/lib/public-s8-diamond-decimals-tools";
+import {isParallelAnglesModel} from "@/lib/public-s8-parallel-lines-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -403,6 +404,7 @@ const ScaledProductsLab=dynamic(()=>import("./s8-multiplying-decimals-lab"));
 const EquivalentDivisionsLab=dynamic(()=>import("./s8-dividing-by-decimals-lab"));
 const EfficientDecimalsLab=dynamic(()=>import("./s8-making-decimal-calculations-easier-lab"));
 const DiamondDecimalsLab=dynamic(()=>import("./s8-diamond-decimals-lab"));
+const ParallelAnglesLab=dynamic(()=>import("./s8-parallel-lines-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -607,6 +609,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isEquivalentDivisionsModel(model))return <EquivalentDivisionsLab model={model} values={values} change={change}/>;
   if(isEfficientDecimalsModel(model))return <EfficientDecimalsLab model={model} values={values} change={change}/>;
   if(isDiamondDecimalsModel(model))return <DiamondDecimalsLab model={model} values={values} change={change}/>;
+  if(isParallelAnglesModel(model))return <ParallelAnglesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

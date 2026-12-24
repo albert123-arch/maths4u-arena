@@ -2546,3 +2546,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/diamond-decimals` with 23 original questions, worked explanations and a 60-minute route. SoW 9/6, 26/4. The six opening positions lead to a midpoint investigation, a return test for inconsistent clues and construction of several solutions. All six chapter routes passed at both widths.
 - Checked independent answers and self-checks, 655 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 5.1 · 0862 Stage 8 Parallel lines
+
+- Added `/lessons/0862/stage-8/parallel-lines` with 53 original questions, worked explanations and a 60-minute route. Mapped 8Gg.11, .10 and .12 to Stage 8 SoW 38/2, 37/2 and 40/2. All eight starter positions precede 42 angle investigations and three exits. Learners rotate two crossings, vary one line, challenge a false proof and derive triangle and parallelogram results. Checked labels in 32 configurations including extreme opposite inclinations.
+- Checked independent answers and self-checks, 657 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 232 task-version mappings and 22 read-only checksums.

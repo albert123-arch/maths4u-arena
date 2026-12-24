@@ -110,6 +110,7 @@ import {equivalentDivisionsDeck} from "../../src/lib/public-s8-dividing-by-decim
 import {efficientDecimalsDeck} from "../../src/lib/public-s8-making-decimal-calculations-easier-deck";
 import {decimalCheckpointDeck} from "../../src/lib/public-s8-decimals-review-deck";
 import {diamondDecimalsDeck} from "../../src/lib/public-s8-diamond-decimals-deck";
+import {parallelAnglesDeck} from "../../src/lib/public-s8-parallel-lines-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -132,6 +133,8 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-angles-bearings":"Follow a transversal across parallel lines",
+  "lower-0862-s8-constructions-midpoints":"Find the midpoint of a segment",
   "lower-0862-s8-decimals-percentages":"Find a decimal product",
   "lower-0862-s8-place-value-rounding":"Dividing by a small decimal",
   "lower-0862-s8-equations-intervals":"Two plans cost the same",
@@ -953,4 +956,11 @@ checkLower(decimalCheckpointDeck,[
 checkLower(diamondDecimalsDeck,[
   [1,[24,43,36,17,12,4],/Corners 1.2, 3.6, 5, 2.2 · returns to 1.2 · closes/],
   [2,[12,36,50,22,1,1],/Edges 2.4, 4.3, 3.6, 1.7 · opposite sum 6 · centre 3/]
+]);
+
+checkLower(parallelAnglesDeck,[
+  [10,[81,81,2,0],/Corresponding · a = 81° · e = 81° · sum 162° · XY parallel/],
+  [23,[104,109,1,1],/Alternate interior · c = 104° · e = 109° · sum 213° · XY and LM not parallel/],
+  [27,[63,62,2,2],/d = 117° · e = 62° · sum 179°/],
+  [39,[108,73,3,3],/Vertically opposite · a = 108° · c = 108°/]
 ]);
