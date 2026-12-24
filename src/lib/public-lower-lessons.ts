@@ -144,6 +144,7 @@ export const lowerLessons=[
   lower(8,"8.P","Project 3 · Quadrilateral tiling","tileProject8","quadrilateral-tiling","polygons-circles"),
   lower(8,"9.1","Generating sequences","sequenceSteps8","generating-sequences","sequences","linear-functions"),
   lower(8,"9.2","Finding rules for sequences","spatialRules8","finding-rules-for-sequences","sequences"),
+  lower(8,"9.3","Using the nth term","nthRules8","using-the-nth-term","sequences"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

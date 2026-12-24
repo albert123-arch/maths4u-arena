@@ -131,6 +131,7 @@ import {shapeReview8Deck} from "../../src/lib/public-s8-shapes-and-symmetry-revi
 import {tileProject8Deck} from "../../src/lib/public-s8-quadrilateral-tiling-deck";
 import {sequenceSteps8Deck} from "../../src/lib/public-s8-generating-sequences-deck";
 import {spatialRules8Deck} from "../../src/lib/public-s8-finding-rules-for-sequences-deck";
+import {nthRules8Deck} from "../../src/lib/public-s8-using-the-nth-term-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1118,4 +1119,11 @@ checkLower(spatialRules8Deck,[
   [1,[6,3,8,1,1],/Stage 8 · 51 pieces · rule 6n \+ 3/],
   [14,[11,3,1],/Border around an empty square · total 48 · rule 4n \+ 4/],
   [27,[2,5,3,4,1],/Rule 2n \+ 5 · values 11, 19, 27, 35, 43/]
+]);
+
+checkLower(nthRules8Deck,[
+  [1,[-3,4,2,5,1],/At position 5 · -11\/2 · step -3\/2/],
+  [30,[3,1,3,4,1,1],/First column 4 and 7 · shared in view 7, 10, 13, 16/],
+  [36,[4,-3,1,12,4,1],/Target 12 · trial 13 · n = 15\/4 · outside sequence/],
+  [64,[4,7,3,1],/First 11 · gap 28 · shared term 3 = 67/]
 ]);
