@@ -210,6 +210,7 @@ import {lineOrderingLabs} from "./public-s8-ordering-fractions-tools";
 import {mixedDifferencesLabs} from "./public-s8-subtracting-mixed-numbers-tools";
 import {scaleMixedLabs} from "./public-s8-multiplying-an-integer-by-a-mixed-number-tools";
 import {countFractionGroupsLabs} from "./public-s8-dividing-an-integer-by-a-fraction-tools";
+import {fractionStrategies8Labs} from "./public-s8-making-fraction-calculations-easier-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -376,6 +377,7 @@ export const activities={
   ...mixedDifferencesLabs,
   ...scaleMixedLabs,
   ...countFractionGroupsLabs,
+  ...fractionStrategies8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

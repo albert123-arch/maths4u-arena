@@ -122,6 +122,7 @@ import {lineOrderingDeck} from "../../src/lib/public-s8-ordering-fractions-deck"
 import {mixedDifferencesDeck} from "../../src/lib/public-s8-subtracting-mixed-numbers-deck";
 import {scaleMixedDeck} from "../../src/lib/public-s8-multiplying-an-integer-by-a-mixed-number-deck";
 import {countFractionGroupsDeck} from "../../src/lib/public-s8-dividing-an-integer-by-a-fraction-deck";
+import {fractionStrategies8Deck} from "../../src/lib/public-s8-making-fraction-calculations-easier-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1050,4 +1051,10 @@ checkLower(countFractionGroupsDeck,[
   [3,[5,3,4,1],/6 complete · 1\/2 units left · 2\/3 of a group · quotient 6 2\/3/],
   [16,[18,4,5,1],/9\/2 per interval · 45\/2 per hour/],
   [45,[6,2,7,4],/Quotients 21 and 10 1\/2 · first greater/]
+]);
+
+checkLower(fractionStrategies8Deck,[
+  [1,[4,5,6,8,1,1],/Products 16\/3 and 20\/3 · coefficient sum 3\/2 · total 12/],
+  [5,[2,4,6,2,1,1],/Without brackets 2\/3 · with brackets 1\/2/],
+  [51,[8,-3,4,6],/Last visible brick -7\/4 · 5 jumps/]
 ]);
