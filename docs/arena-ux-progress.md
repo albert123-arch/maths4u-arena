@@ -2346,3 +2346,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/translating-2d-shapes` with 31 original questions, worked explanations and a 60-minute route. SoW 52/3–4, 7Gp.03, 7Gp.02, 7Gg.02 and TWM.02. Match coordinates without a grid, restore a faulty corner, compare the intermediate and final positions and combine two slides. Tested both orders on each shape and all repair offsets.
 - Checked independent answers and self-checks, 573 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 188 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 14.4 · 0862 Stage 7 Reflecting shapes
+
+- Added `/lessons/0862/stage-7/reflecting-shapes` with 34 original questions, worked explanations and a 60-minute route. SoW 54/2 and 50/2, 7Gp.04, 7Gg.02 and TWM.04. Compare both coordinate axes, follow corresponding corners and justify congruence. Verified fixed points, signed perpendicular distances and every pairwise distance in all 968 grid configurations.
+- Checked independent answers and self-checks, 575 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 210 task-version mappings and 22 read-only checksums.

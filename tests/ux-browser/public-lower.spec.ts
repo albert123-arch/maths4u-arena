@@ -70,6 +70,7 @@ import {probabilityReviewDeck} from "../../src/lib/public-s7-probability-review-
 import {floorPlansDeck} from "../../src/lib/public-s7-maps-and-plans-deck";
 import {pointDistancesDeck} from "../../src/lib/public-s7-the-distance-between-two-points-deck";
 import {slideShapesDeck} from "../../src/lib/public-s7-translating-2d-shapes-deck";
+import {axisMirrorDeck} from "../../src/lib/public-s7-reflecting-shapes-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -674,4 +675,8 @@ checkLower(pointDistancesDeck,[
 checkLower(slideShapesDeck,[
   [7,[1,2,-3,4,2,0],/All three corners match/],
   [14,[-4,3,7,-2,-5,-6,2,1],/First A \(3, 1\) · final A \(-2, -5\) · across 2 · up -8/]
+]);
+
+checkLower(axisMirrorDeck,[
+  [1,[-3,4,1,1,3,1],/C′ \(3, 6\) · gap to mirror 3 · fixed vertices 0/]
 ]);
