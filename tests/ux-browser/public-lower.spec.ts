@@ -47,6 +47,7 @@ import {shapesSymmetryReviewDeck} from "../../src/lib/public-s7-shapes-symmetry-
 import {generatingSequencesOneDeck} from "../../src/lib/public-s7-generating-sequences-one-deck";
 import {generatingSequencesTwoDeck} from "../../src/lib/public-s7-generating-sequences-two-deck";
 import {usingNthTermDeck} from "../../src/lib/public-s7-using-the-nth-term-deck";
+import {simpleFunctionsDeck} from "../../src/lib/public-s7-representing-simple-functions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -508,4 +509,10 @@ checkLower(usingNthTermDeck,[
   [1,[3,11,6,1],/n − 11 · term 6 = -5/],
   [5,[1,8,73,9],/No position/],
   [15,[10,1],/Position rule 20 · previous-term rule 1024/]
+]);
+
+checkLower(simpleFunctionsDeck,[
+  [1,[3,2,1],/Input 2 has 2 outputs/],
+  [2,[-3,4,5,-6,1,1],/-1 → 5 → 1 → -3/],
+  [24,[7,3,8,1],/A 21 · B 15 · difference 6/]
 ]);
