@@ -216,6 +216,7 @@ import {unrollCircle8Labs} from "./public-s8-the-circumference-of-a-circle-tools
 import {solidViews8Labs} from "./public-s8-3d-shapes-tools";
 import {tileProject8Labs} from "./public-s8-quadrilateral-tiling-tools";
 import {sequenceSteps8Labs} from "./public-s8-generating-sequences-tools";
+import {spatialRules8Labs} from "./public-s8-finding-rules-for-sequences-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -388,6 +389,7 @@ export const activities={
   ...solidViews8Labs,
   ...tileProject8Labs,
   ...sequenceSteps8Labs,
+  ...spatialRules8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
