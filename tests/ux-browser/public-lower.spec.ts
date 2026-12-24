@@ -124,6 +124,7 @@ import {scaleMixedDeck} from "../../src/lib/public-s8-multiplying-an-integer-by-
 import {countFractionGroupsDeck} from "../../src/lib/public-s8-dividing-an-integer-by-a-fraction-deck";
 import {fractionStrategies8Deck} from "../../src/lib/public-s8-making-fraction-calculations-easier-deck";
 import {fractionReview8Deck} from "../../src/lib/public-s8-fractions-review-deck";
+import {polygonFamilies8Deck} from "../../src/lib/public-s8-quadrilaterals-and-polygons-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -146,6 +147,8 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-polygons-circles":"Identify a quadrilateral",
+  "lower-0862-s8-solids":"Count a prism’s faces, edges and vertices",
   "lower-0862-s8-fraction-calculations":"An exact fraction for a repeating decimal",
   "lower-0862-s8-sampling":"Decide which type of data to collect",
   "lower-0862-s8-angles-bearings":"Follow a transversal across parallel lines",
@@ -1064,4 +1067,10 @@ checkLower(fractionReview8Deck,[
   [1,[2,6,1,2],/Correct · dots at 1 and 2 · repeats 18/],
   [13,[1,4,3,4,8],/3 inside · first 3\/8 · last 5\/8/],
   [18,[7,2,5,1],/17 complete · 1\/5 units left · 1\/2 of a group · quotient 17 1\/2/]
+]);
+
+checkLower(polygonFamilies8Deck,[
+  [1,[8,1,2,0,1],/Turn 45° · match · 8 mirrors · order 8 · first turn 45°/],
+  [9,[7,1,90,30,1],/Pyramid · V 8 · F 8 · E 14 · V \+ F − E = 2/],
+  [28,[3,3,1],/Quadrilateral · Parallelogram · Rhombus/]
 ]);
