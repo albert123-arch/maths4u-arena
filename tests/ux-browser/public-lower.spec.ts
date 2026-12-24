@@ -121,6 +121,7 @@ import {cycleDigitsDeck} from "../../src/lib/public-s8-fractions-and-recurring-d
 import {lineOrderingDeck} from "../../src/lib/public-s8-ordering-fractions-deck";
 import {mixedDifferencesDeck} from "../../src/lib/public-s8-subtracting-mixed-numbers-deck";
 import {scaleMixedDeck} from "../../src/lib/public-s8-multiplying-an-integer-by-a-mixed-number-deck";
+import {countFractionGroupsDeck} from "../../src/lib/public-s8-dividing-an-integer-by-a-fraction-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1043,4 +1044,10 @@ checkLower(scaleMixedDeck,[
   [4,[9,4,1,4,1],/36 \+ 2 1\/4 = 38 1\/4/],
   [11,[16,2,3,8,1],/32 \+ 6 = 38 square units/],
   [35,[4,3,6,8,1],/First multiplier 4 gives 15 · selected product 15/]
+]);
+
+checkLower(countFractionGroupsDeck,[
+  [3,[5,3,4,1],/6 complete · 1\/2 units left · 2\/3 of a group · quotient 6 2\/3/],
+  [16,[18,4,5,1],/9\/2 per interval · 45\/2 per hour/],
+  [45,[6,2,7,4],/Quotients 21 and 10 1\/2 · first greater/]
 ]);

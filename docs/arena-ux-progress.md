@@ -2601,3 +2601,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/multiplying-an-integer-by-a-mixed-number` with 46 original questions, worked explanations and a 60-minute route. SoW 26/3 (8Nf.03, TWM.08). Compare partitioning, cancellation and correction from a nearby whole. Separate strip-area and multiplier models connect the diagrams to the calculation. Checked 8640 combinations of copies, whole parts and proper fractional parts.
 - Checked independent answers and self-checks, 678 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 7.5 · 0862 Stage 8 Dividing an integer by a fraction
+
+- Added `/lessons/0862/stage-8/dividing-an-integer-by-a-fraction` with 57 original questions, worked explanations and a 60-minute route. SoW 26/3, 8Nf.03 and TWM.08. Models connect grouping across unit boundaries, hourly scaling and changing a divisor. Worked solutions distinguish remaining units from partial groups. Verified all 2160 groupings for proper divisors in the model.
+- Checked independent answers and self-checks, 680 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.

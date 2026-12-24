@@ -209,6 +209,7 @@ import {cycleDigitsLabs} from "./public-s8-fractions-and-recurring-decimals-tool
 import {lineOrderingLabs} from "./public-s8-ordering-fractions-tools";
 import {mixedDifferencesLabs} from "./public-s8-subtracting-mixed-numbers-tools";
 import {scaleMixedLabs} from "./public-s8-multiplying-an-integer-by-a-mixed-number-tools";
+import {countFractionGroupsLabs} from "./public-s8-dividing-an-integer-by-a-fraction-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -374,6 +375,7 @@ export const activities={
   ...lineOrderingLabs,
   ...mixedDifferencesLabs,
   ...scaleMixedLabs,
+  ...countFractionGroupsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
