@@ -96,6 +96,7 @@ import {integerCheckpointDeck} from "../../src/lib/public-s8-integers-review-dec
 import {buildExpressionsDeck} from "../../src/lib/public-s8-constructing-expressions-deck";
 import {applyFormulaeDeck} from "../../src/lib/public-s8-using-expressions-and-formulae-deck";
 import {expandTermsDeck} from "../../src/lib/public-s8-expanding-brackets-deck";
+import {commonTermsDeck} from "../../src/lib/public-s8-factorising-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -855,4 +856,9 @@ checkLower(applyFormulaeDeck,[
 checkLower(expandTermsDeck,[
   [5,[4,1,3,1,-2,2,0],/Expanded · 12x²−8x/],
   [23,[-2,1,-3,2,7,2,1],/Expanded · 6x³−14x/]
+]);
+
+checkLower(commonTermsDeck,[
+  [38,[12,-8,20,1,4,1],/All divide · numerical HCF 4 · 4x\(3x²−2x\+5\)/],
+  [51,[24,36,18,0,12,1],/Try again · numerical HCF 6/]
 ]);
