@@ -49,6 +49,7 @@ import {generatingSequencesTwoDeck} from "../../src/lib/public-s7-generating-seq
 import {usingNthTermDeck} from "../../src/lib/public-s7-using-the-nth-term-deck";
 import {simpleFunctionsDeck} from "../../src/lib/public-s7-representing-simple-functions-deck";
 import {sequencesFunctionsReviewDeck} from "../../src/lib/public-s7-sequences-functions-review-deck";
+import {moleGooseDeck} from "../../src/lib/public-s7-mole-and-goose-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -523,4 +524,9 @@ checkLower(sequencesFunctionsReviewDeck,[
   [7,[6,3,1,1],/Vertical 7 · horizontal 36 · total 43 · next adds 7/],
   [12,[1,6,102,17],/Position 17/],
   [15,[-1,7,3,-5,1,1],/13 → 18 → 6 → -1/]
+]);
+
+checkLower(moleGooseDeck,[
+  [1,[2,6,5,9,4,1],/First shared mark 14 · next 32 · gap 18/],
+  [2,[2,5,8,2,3,1],/Together in round 3 · mark 12/]
 ]);

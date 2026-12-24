@@ -90,6 +90,7 @@ import {isGeneratingSequencesOneModel} from "@/lib/public-s7-generating-sequence
 import {isGeneratingSequencesTwoModel} from "@/lib/public-s7-generating-sequences-two-tools";
 import {isUsingNthTermModel} from "@/lib/public-s7-using-the-nth-term-tools";
 import {isSimpleFunctionsModel} from "@/lib/public-s7-representing-simple-functions-tools";
+import {isMoleGooseModel} from "@/lib/public-s7-mole-and-goose-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -305,6 +306,7 @@ const GeneratingSequencesOneLab=dynamic(()=>import("./s7-generating-sequences-on
 const GeneratingSequencesTwoLab=dynamic(()=>import("./s7-generating-sequences-two-lab"));
 const UsingNthTermLab=dynamic(()=>import("./s7-using-the-nth-term-lab"));
 const SimpleFunctionsLab=dynamic(()=>import("./s7-representing-simple-functions-lab"));
+const MoleGooseLab=dynamic(()=>import("./s7-mole-and-goose-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -460,6 +462,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isGeneratingSequencesTwoModel(model))return <GeneratingSequencesTwoLab model={model} values={values} change={change}/>;
   if(isUsingNthTermModel(model))return <UsingNthTermLab model={model} values={values} change={change}/>;
   if(isSimpleFunctionsModel(model))return <SimpleFunctionsLab model={model} values={values} change={change}/>;
+  if(isMoleGooseModel(model))return <MoleGooseLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

@@ -149,6 +149,7 @@ import {generatingSequencesOneLabs} from "./public-s7-generating-sequences-one-t
 import {generatingSequencesTwoLabs} from "./public-s7-generating-sequences-two-tools";
 import {usingNthTermLabs} from "./public-s7-using-the-nth-term-tools";
 import {simpleFunctionsLabs} from "./public-s7-representing-simple-functions-tools";
+import {moleGooseLabs} from "./public-s7-mole-and-goose-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -254,6 +255,7 @@ export const activities={
   ...generatingSequencesTwoLabs,
   ...usingNthTermLabs,
   ...simpleFunctionsLabs,
+  ...moleGooseLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
