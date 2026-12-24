@@ -90,6 +90,7 @@ export const lowerLessons=[
   lower(7,"15.1","Converting between units for area","areaUnits","converting-between-units-for-area","area"),
   lower(7,"15.2","Using hectares","hectares","using-hectares","area"),
   lower(7,"15.3","The area of a triangle","triangleMeasure","the-area-of-a-triangle","area"),
+  lower(7,"15.4","Calculating the volume of cubes and cuboids","volumeLayers","calculating-the-volume-of-cubes-and-cuboids","solids-volume"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume"},
