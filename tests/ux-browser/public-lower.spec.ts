@@ -65,6 +65,7 @@ import {unitRatesDeck} from "../../src/lib/public-s7-using-direct-proportion-dec
 import {ratioReviewDeck} from "../../src/lib/public-s7-ratio-and-proportion-review-deck";
 import {chanceMarksDeck} from "../../src/lib/public-s7-the-probability-scale-deck";
 import {exclusiveDeck} from "../../src/lib/public-s7-mutually-exclusive-outcomes-deck";
+import {trialRecordsDeck} from "../../src/lib/public-s7-experimental-probabilities-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -639,4 +640,9 @@ checkLower(exclusiveDeck,[
   [2,[4,2,2,1,3,1],/A 1\/2 · B 1\/4 · C 1\/4 · A or B 3\/4/],
   [58,[5,4,1],/18 of 100 · probability 9\/50/],
   [66,[7,10,2,1],/Lower 2\/11 · higher 9\/11/]
+]);
+
+checkLower(trialRecordsDeck,[
+  [29,[1,8,100,1],/Observed A 6\/25 · B 9\/20 · C 31\/100/],
+  [35,[4,100,7,1,1],/10 of 100 · observed fraction 1\/10/]
 ]);

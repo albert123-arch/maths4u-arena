@@ -162,6 +162,7 @@ import {ratioSharesLabs} from "./public-s7-sharing-in-a-ratio-tools";
 import {unitRatesLabs} from "./public-s7-using-direct-proportion-tools";
 import {chanceMarksLabs} from "./public-s7-the-probability-scale-tools";
 import {exclusiveLabs} from "./public-s7-mutually-exclusive-outcomes-tools";
+import {trialRecordsLabs} from "./public-s7-experimental-probabilities-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -280,6 +281,7 @@ export const activities={
   ...unitRatesLabs,
   ...chanceMarksLabs,
   ...exclusiveLabs,
+  ...trialRecordsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
