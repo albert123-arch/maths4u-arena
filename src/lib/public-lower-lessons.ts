@@ -65,6 +65,7 @@ export const lowerLessons=[
   lower(7,"9.P","Project 4 · Mole and goose","moleGoose","mole-and-goose","sequences"),
   lower(7,"10.1","Fractions, decimals and percentages","fractionPercents","fractions-decimals-and-percentages","fraction-links"),
   lower(7,"10.2","Percentages large and small","extremePercents","percentages-large-and-small","fraction-links"),
+  lower(7,"10.R","Percentages · Check your progress","percentagesReview","percentages-review","fraction-links"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages"},

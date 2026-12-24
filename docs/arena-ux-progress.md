@@ -2256,3 +2256,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/percentages-large-and-small` with 78 original questions, worked explanations and a 60-minute route. SoW 29/2–3, 7Nf.01, .05 and .06. A magnified cell, three boards and a thirds comparison show percentages outside 1–100, exact versus rounded values and how the reference changes.
 - Checked independent answers and self-checks, 537 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 10.R · 0862 Stage 7 Percentages · Check your progress
+
+- Added `/lessons/0862/stage-7/percentages-review` with 20 original questions, worked explanations and a 60-minute route. SoW 29/2–3, 7Nf.01 and .05. Review of whole and partial cells, changing the denominator, double counting, fractional amounts and increases. All three chapter routes checked through the contents at both widths.
+- Checked independent answers and self-checks, 539 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.
