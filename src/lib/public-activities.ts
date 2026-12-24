@@ -159,6 +159,7 @@ import {graphStoriesLabs} from "./public-s7-interpreting-graphs-tools";
 import {fourStepsLabs} from "./public-s7-four-steps-tools";
 import {simplifyRatiosLabs} from "./public-s7-simplifying-ratios-tools";
 import {ratioSharesLabs} from "./public-s7-sharing-in-a-ratio-tools";
+import {unitRatesLabs} from "./public-s7-using-direct-proportion-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -274,6 +275,7 @@ export const activities={
   ...fourStepsLabs,
   ...simplifyRatiosLabs,
   ...ratioSharesLabs,
+  ...unitRatesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
