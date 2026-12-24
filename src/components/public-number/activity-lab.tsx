@@ -106,6 +106,7 @@ import {isExclusiveModel} from "@/lib/public-s7-mutually-exclusive-outcomes-tool
 import {isTrialRecordsModel} from "@/lib/public-s7-experimental-probabilities-tools";
 import {isFloorPlansModel} from "@/lib/public-s7-maps-and-plans-tools";
 import {isPointDistancesModel} from "@/lib/public-s7-the-distance-between-two-points-tools";
+import {isSlideShapesModel} from "@/lib/public-s7-translating-2d-shapes-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -337,6 +338,7 @@ const ExclusiveLab=dynamic(()=>import("./s7-mutually-exclusive-outcomes-lab"));
 const TrialRecordsLab=dynamic(()=>import("./s7-experimental-probabilities-lab"));
 const FloorPlansLab=dynamic(()=>import("./s7-maps-and-plans-lab"));
 const PointDistancesLab=dynamic(()=>import("./s7-the-distance-between-two-points-lab"));
+const SlideShapesLab=dynamic(()=>import("./s7-translating-2d-shapes-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -508,6 +510,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isTrialRecordsModel(model))return <TrialRecordsLab model={model} values={values} change={change}/>;
   if(isFloorPlansModel(model))return <FloorPlansLab model={model} values={values} change={change}/>;
   if(isPointDistancesModel(model))return <PointDistancesLab model={model} values={values} change={change}/>;
+  if(isSlideShapesModel(model))return <SlideShapesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

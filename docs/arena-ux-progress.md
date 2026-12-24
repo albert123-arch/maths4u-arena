@@ -2341,3 +2341,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-7/the-distance-between-two-points` with 41 original questions, worked explanations and a 60-minute route. SoW 52/2–3, 7Gp.02, 7Gg.02 and TWM.04. Work without a grid before revealing a ruler. Reconstruct positions using six matching rectangles. Verified all half-unit endpoint pairs in both directions and all 144 tile sizes.
 - Checked independent answers and self-checks, 571 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 188 task-version mappings and 22 read-only checksums.
+
+### 2026-12-24 · Public lesson 14.3 · 0862 Stage 7 Translating 2D shapes
+
+- Added `/lessons/0862/stage-7/translating-2d-shapes` with 31 original questions, worked explanations and a 60-minute route. SoW 52/3–4, 7Gp.03, 7Gp.02, 7Gg.02 and TWM.02. Match coordinates without a grid, restore a faulty corner, compare the intermediate and final positions and combine two slides. Tested both orders on each shape and all repair offsets.
+- Checked independent answers and self-checks, 573 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 188 task-version mappings and 22 read-only checksums.

@@ -165,6 +165,7 @@ import {exclusiveLabs} from "./public-s7-mutually-exclusive-outcomes-tools";
 import {trialRecordsLabs} from "./public-s7-experimental-probabilities-tools";
 import {floorPlansLabs} from "./public-s7-maps-and-plans-tools";
 import {pointDistancesLabs} from "./public-s7-the-distance-between-two-points-tools";
+import {slideShapesLabs} from "./public-s7-translating-2d-shapes-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -286,6 +287,7 @@ export const activities={
   ...trialRecordsLabs,
   ...floorPlansLabs,
   ...pointDistancesLabs,
+  ...slideShapesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

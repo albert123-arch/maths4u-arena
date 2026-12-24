@@ -69,6 +69,7 @@ import {trialRecordsDeck} from "../../src/lib/public-s7-experimental-probabiliti
 import {probabilityReviewDeck} from "../../src/lib/public-s7-probability-review-deck";
 import {floorPlansDeck} from "../../src/lib/public-s7-maps-and-plans-deck";
 import {pointDistancesDeck} from "../../src/lib/public-s7-the-distance-between-two-points-deck";
+import {slideShapesDeck} from "../../src/lib/public-s7-translating-2d-shapes-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -668,4 +669,9 @@ checkLower(floorPlansDeck,[
 checkLower(pointDistancesDeck,[
   [1,[8,-3,1,1,1,1],/Change -11 · distance 11 · crosses zero/],
   [37,[-6,-7,4,5,1],/P \(-2, -2\) · Q \(2, 3\) · tile area 20/]
+]);
+
+checkLower(slideShapesDeck,[
+  [7,[1,2,-3,4,2,0],/All three corners match/],
+  [14,[-4,3,7,-2,-5,-6,2,1],/First A \(3, 1\) · final A \(-2, -5\) · across 2 · up -8/]
 ]);
