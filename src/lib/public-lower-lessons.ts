@@ -166,6 +166,7 @@ export const lowerLessons=[
   lower(8,"13.P","Project 5 · High fives","highFives8","high-fives","probability-models"),
   lower(8,"14.1","Bearings","bearingsStage8","bearings","angles-bearings","translations-reflections","area-distance"),
   lower(8,"14.2","The midpoint of a line segment","midpointSegment8","the-midpoint-of-a-line-segment","constructions-midpoints"),
+  lower(8,"14.3","Translating 2D shapes","translateShapes8","translating-2d-shapes","translations-reflections"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

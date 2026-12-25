@@ -153,6 +153,7 @@ import {probabilityReview8Deck} from "../../src/lib/public-s8-probability-review
 import {highFives8Deck} from "../../src/lib/public-s8-high-fives-deck";
 import {bearingsStage8Deck} from "../../src/lib/public-s8-bearings-deck";
 import {midpointSegment8Deck} from "../../src/lib/public-s8-the-midpoint-of-a-line-segment-deck";
+import {translateShapes8Deck} from "../../src/lib/public-s8-translating-2d-shapes-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1295,4 +1296,10 @@ checkLower(midpointSegment8Deck,[
   [26,[0,0,6,0,4,4,1],/AB, BC, CA · \(3, 0\) · \(5, 2\) · \(2, 2\)/],
   [36,[0,0,6,0,1,6,1,0],/AC \(4, 3\) · BD \(3.5, 3\) · different midpoints/],
   [41,[4,5,1,2,1],/endpoint \(-2, -1\)/]
+]);
+
+checkLower(translateShapes8Deck,[
+  [1,[2,3,-5,4,1,75,1],/Full move · A′ \(-3, 7\) · undo \(5, -4\)/],
+  [26,[1,1,2,3,1,2],/Move \(-2, 7\) · congruent, different moves/],
+  [29,[0,0,3,2,4,3],/Move \(4, 2\) · not congruent/]
 ]);
