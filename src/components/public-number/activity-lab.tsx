@@ -189,6 +189,7 @@ import {isFrequencyDiagrams8Model} from "@/lib/public-s8-interpreting-and-drawin
 import {isTimeSeries8Model} from "@/lib/public-s8-time-series-graphs-tools";
 import {isStemLeaves8Model} from "@/lib/public-s8-stem-and-leaf-diagrams-tools";
 import {isPieCharts8Model} from "@/lib/public-s8-pie-charts-tools";
+import {isDataDisplays8Model} from "@/lib/public-s8-representing-data-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -503,6 +504,7 @@ const FrequencyDiagrams8Lab=dynamic(()=>import("./s8-interpreting-and-drawing-fr
 const TimeSeries8Lab=dynamic(()=>import("./s8-time-series-graphs-lab"));
 const StemLeaves8Lab=dynamic(()=>import("./s8-stem-and-leaf-diagrams-lab"));
 const PieCharts8Lab=dynamic(()=>import("./s8-pie-charts-lab"));
+const DataDisplays8Lab=dynamic(()=>import("./s8-representing-data-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -757,6 +759,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isTimeSeries8Model(model))return <TimeSeries8Lab model={model} values={values} change={change}/>;
   if(isStemLeaves8Model(model))return <StemLeaves8Lab model={model} values={values} change={change}/>;
   if(isPieCharts8Model(model))return <PieCharts8Lab model={model} values={values} change={change}/>;
+  if(isDataDisplays8Model(model))return <DataDisplays8Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

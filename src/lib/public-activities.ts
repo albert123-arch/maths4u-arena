@@ -248,6 +248,7 @@ import {frequencyDiagrams8Labs} from "./public-s8-interpreting-and-drawing-frequ
 import {timeSeries8Labs} from "./public-s8-time-series-graphs-tools";
 import {stemLeaves8Labs} from "./public-s8-stem-and-leaf-diagrams-tools";
 import {pieCharts8Labs} from "./public-s8-pie-charts-tools";
+import {dataDisplays8Labs} from "./public-s8-representing-data-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -452,6 +453,7 @@ export const activities={
   ...timeSeries8Labs,
   ...stemLeaves8Labs,
   ...pieCharts8Labs,
+  ...dataDisplays8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

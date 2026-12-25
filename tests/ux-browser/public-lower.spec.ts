@@ -168,6 +168,7 @@ import {frequencyDiagrams8Deck} from "../../src/lib/public-s8-interpreting-and-d
 import {timeSeries8Deck} from "../../src/lib/public-s8-time-series-graphs-deck";
 import {stemLeaves8Deck} from "../../src/lib/public-s8-stem-and-leaf-diagrams-deck";
 import {pieCharts8Deck} from "../../src/lib/public-s8-pie-charts-deck";
+import {dataDisplays8Deck} from "../../src/lib/public-s8-representing-data-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1416,4 +1417,11 @@ checkLower(pieCharts8Deck,[
   [6,[10,15,5,15,20,25,0,1],/Larger share · left · larger count · right/],
   [19,[15,90,120,1],/Whole 60 · test 20 · whole counts/],
   [23,[7,100,150,1],/Whole 25.2 · test 10.5 · check fractions/]
+]);
+
+checkLower(dataDisplays8Deck,[
+  [1,[50,25,1,0],/Both 11 · A only 2 · B only 1 · neither 6/],
+  [3,[4,1,2,0,1],/B · 16 and 14 · total 30/],
+  [7,[20,1,1,0],/Room 20 · 92 m² · 12 visitors/],
+  [27,[10,20,0,10,25,0,0,1],/Larger share · left · larger count · equal/]
 ]);
