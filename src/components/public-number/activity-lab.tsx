@@ -169,6 +169,7 @@ import {isInterpretGraphs8Model} from "@/lib/public-s8-interpreting-graphs-tools
 import {isGraphReview8Model} from "@/lib/public-s8-graphs-review-tools";
 import {isLineProject8Model} from "@/lib/public-s8-straight-line-mix-up-tools";
 import {isSimplifyRatios8Model} from "@/lib/public-s8-simplifying-ratios-tools";
+import {isShareRatios8Model} from "@/lib/public-s8-sharing-in-a-ratio-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -463,6 +464,7 @@ const InterpretGraphs8Lab=dynamic(()=>import("./s8-interpreting-graphs-lab"));
 const GraphReview8Lab=dynamic(()=>import("./s8-graphs-review-lab"));
 const LineProject8Lab=dynamic(()=>import("./s8-straight-line-mix-up-lab"));
 const SimplifyRatios8Lab=dynamic(()=>import("./s8-simplifying-ratios-lab"));
+const ShareRatios8Lab=dynamic(()=>import("./s8-sharing-in-a-ratio-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -697,6 +699,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isGraphReview8Model(model))return <GraphReview8Lab model={model} values={values} change={change}/>;
   if(isLineProject8Model(model))return <LineProject8Lab model={model} values={values} change={change}/>;
   if(isSimplifyRatios8Model(model))return <SimplifyRatios8Lab model={model} values={values} change={change}/>;
+  if(isShareRatios8Model(model))return <ShareRatios8Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

@@ -2716,3 +2716,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/simplifying-ratios` with 83 original questions, worked explanations and a 60-minute route. SoW 28/3–4, 8Nf.10 with 8Nf.09 and 8Nf.11. Fourteen readiness and 66 ordered section positions plus exits. Test divisibility of every term, convert units and overlay similar rectangles. The model registry check caught a name collision before build. Assigned a separate identifier and reran validation.
 - Checked independent answers and self-checks, 736 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 12.2 · 0862 Stage 8 Sharing in a ratio
+
+- Added `/lessons/0862/stage-8/sharing-in-a-ratio` with 40 original questions, worked explanations and a 60-minute route. SoW 28/4, 8Nf.11. All 37 ordered positions plus three exits. Find one part, test whole shares under simplified and unsimplified weights, trace a full triangle or rectangle and allocate a fund according to contributions or shortfall.
+- Checked independent answers and self-checks, 739 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.

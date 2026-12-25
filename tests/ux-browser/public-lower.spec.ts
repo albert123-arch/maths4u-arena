@@ -144,6 +144,7 @@ import {interpretGraphs8Deck} from "../../src/lib/public-s8-interpreting-graphs-
 import {graphReview8Deck} from "../../src/lib/public-s8-graphs-review-deck";
 import {lineProject8Deck} from "../../src/lib/public-s8-straight-line-mix-up-deck";
 import {simplifyRatios8Deck} from "../../src/lib/public-s8-simplifying-ratios-deck";
+import {shareRatios8Deck} from "../../src/lib/public-s8-sharing-in-a-ratio-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1222,4 +1223,10 @@ checkLower(simplifyRatios8Deck,[
   [9,[1.25,875,3,1],/Same unit 875 : 1250 · simplest 7 : 10/],
   [28,[24,36,50,12],/Remainder present · HCF 2 · simplest 12 : 18 : 25/],
   [79,[4,6,5,1],/Largest 20 by 30 · width to height 2 : 3/]
+]);
+
+checkLower(shareRatios8Deck,[
+  [1,[45,4,6,8,1],/18 parts · one part 5\/2 · shares 10, 15, 20 · whole shares/],
+  [28,[112,3,5,0,1],/16 parts · sides 21, 35, 21, 35 cm/],
+  [36,[150,4,7,9,2],/Weights 6 : 3 : 1 · shares 90, 45, 15/]
 ]);

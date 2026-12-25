@@ -157,6 +157,7 @@ export const lowerLessons=[
   lower(8,"11.R","Graphs · Check your progress","graphReview8","graphs-review","linear-functions","straight-lines"),
   lower(8,"11.P","Project 4 · Straight line mix-up","lineProject8","straight-line-mix-up","straight-lines","linear-functions"),
   lower(8,"12.1","Simplifying ratios","simplifyRatios8","simplifying-ratios","ratio-proportion"),
+  lower(8,"12.2","Sharing in a ratio","shareRatios8","sharing-in-a-ratio","ratio-proportion"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
