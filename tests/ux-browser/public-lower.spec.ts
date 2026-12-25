@@ -140,6 +140,7 @@ import {percentReview8Deck} from "../../src/lib/public-s8-percentages-review-dec
 import {contextFunctions8Deck} from "../../src/lib/public-s8-functions-deck";
 import {plotting8Deck} from "../../src/lib/public-s8-plotting-graphs-deck";
 import {gradient8Deck} from "../../src/lib/public-s8-gradient-and-intercept-deck";
+import {interpretGraphs8Deck} from "../../src/lib/public-s8-interpreting-graphs-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1191,4 +1192,11 @@ checkLower(gradient8Deck,[
   [2,[-3,5,2,-2,1],/Horizontal -2 · vertical 6 · gradient -3/],
   [21,[-3,-5,2,10,1],/Gradient 3 · y-intercept 4/],
   [42,[2,3,2,-8,1],/Vertical line · no finite gradient/]
+]);
+
+checkLower(interpretGraphs8Deck,[
+  [1,[4.5,330,1],/A 510 · B 510 · absolute gap 0/],
+  [17,[12.5,1],/A 600 · B 350 · absolute gap 250/],
+  [24,[4.5,2,1],/A 28 · B 25\.5 · absolute gap 2\.5/],
+  [42,[5,6,8,3,23,0],/A 38 · B 38 · absolute gap 0/]
 ]);

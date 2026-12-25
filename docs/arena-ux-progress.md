@@ -2696,3 +2696,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/gradient-and-intercept` with 74 original questions, worked explanations and a 60-minute route. SoW 49/3–4, 8As.06 with 8As.04, 8As.05 and TWM.05. 71 ordered positions plus exits. Trace signed steps in both directions, compare line families, find a rule from two points and interpret rates with the correct units.
 - Checked independent answers and self-checks, 726 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 252 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 11.4 · 0862 Stage 8 Interpreting graphs
+
+- Added `/lessons/0862/stage-8/interpreting-graphs` with 52 original questions, worked explanations and a 60-minute route. SoW 49/5 and 49/4, 8As.07 with 8As.04 and TWM.05. All 49 positions followed by three exits. Trace two lead changes, adjust the race, interpret return trips, distinguish equal readings from equal rates, and explain when a quote crossing is off-screen.
+- Checked independent answers and self-checks, 729 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 252 task-version mappings and 22 read-only checksums.
