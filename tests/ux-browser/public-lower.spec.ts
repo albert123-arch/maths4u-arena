@@ -220,6 +220,7 @@ import {angleChain9Deck} from "../../src/lib/public-s9-angle-relationships-and-p
 import {modelWords9Deck} from "../../src/lib/public-s9-algebraic-expressions-deck";
 import {reverse9Deck} from "../../src/lib/public-s9-formulae-deck";
 import {trials9Deck} from "../../src/lib/public-s9-expected-and-relative-frequencies-deck";
+import {divide9Deck} from "../../src/lib/public-s9-equations-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1723,4 +1724,10 @@ checkLower(trials9Deck,[
   [1,[30,3,8,12,1],/Expected 11.25 · observed 12/],
   [2,[120,1,1,5,6,0,1],/34 of 120/],
   [24,[600,2,2,5,6,0,1],/202 of 600/]
+]);
+
+checkLower(divide9Deck,[
+  [1,[5,4,-7,0,1,13,0,1],/Left 13 · right 13 · balanced/],
+  [9,[36,24,0,1],/Total spoke length 864 cm/],
+  [18,[2,4,-8,1,-2,6,1,1],/Excluded input/]
 ]);

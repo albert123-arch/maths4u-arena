@@ -239,6 +239,7 @@ import {isAngleChain9Model} from "@/lib/public-s9-angle-relationships-and-polygo
 import {isModelWords9Model} from "@/lib/public-s9-algebraic-expressions-tools";
 import {isReverse9Model} from "@/lib/public-s9-formulae-tools";
 import {isTrials9Model} from "@/lib/public-s9-expected-and-relative-frequencies-tools";
+import {isDivide9Model} from "@/lib/public-s9-equations-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -603,6 +604,7 @@ const AngleChain9Lab=dynamic(()=>import("./s9-angle-relationships-and-polygons-l
 const ModelWords9Lab=dynamic(()=>import("./s9-algebraic-expressions-lab"));
 const Reverse9Lab=dynamic(()=>import("./s9-formulae-lab"));
 const Trials9Lab=dynamic(()=>import("./s9-expected-and-relative-frequencies-lab"));
+const Divide9Lab=dynamic(()=>import("./s9-equations-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -907,6 +909,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isModelWords9Model(model))return <ModelWords9Lab model={model} values={values} change={change}/>;
   if(isReverse9Model(model))return <Reverse9Lab model={model} values={values} change={change}/>;
   if(isTrials9Model(model))return <Trials9Lab model={model} values={values} change={change}/>;
+  if(isDivide9Model(model))return <Divide9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

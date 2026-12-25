@@ -3101,3 +3101,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/expected-and-relative-frequencies` with 42 original questions, worked explanations and a 60-minute route. 9Sp.04 from SoW 31/5 and 35/2–3. TWM.03–04 through prediction and evidence. Compare a manual tally, repeated die runs, linked sum grid, triangular spinner and complementary graphs. All 10 + 6 + 7 + 10 + 6 positions, exits and links.
 - Checked independent answers and self-checks, 890 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 72 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 20.1 · 0862 Stage 9 Equations
+
+- Added `/lessons/0862/stage-9/equations` with 34 original questions, worked explanations and a 60-minute route. 9Ae.05 from SoW 9/7 and 13/2. Preserve equivalence and excluded inputs, translate division into words, compare radial lengths, opposite sides and trapezium areas. All 9 + 12 + 10 positions and exits.
+- Checked independent answers and self-checks, 892 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 50 task-version mappings and 22 read-only checksums.
