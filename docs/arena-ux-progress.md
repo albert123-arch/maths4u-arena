@@ -2796,3 +2796,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/the-area-of-a-parallelogram-and-a-trapezium` with 32 original questions, worked explanations and a 60-minute route. SoW 15/4 and 19/3–4, 8Gg.04 and TWM.02. Slide an end triangle, split unequal ends, pair a rotated copy, compare the mean-width rectangle and work backwards from an area. Covers 9 + 14 + 6 positions and three exits.
 - Checked independent answers and self-checks, 771 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 100 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 15.3 · 0862 Stage 8 Calculating the volume of triangular prisms
+
+- Added `/lessons/0862/stage-8/calculating-the-volume-of-triangular-prisms` with 36 original questions, worked explanations and a 60-minute route. SoW 15/6 and 21/3, 21/5, 8Gg.06, 8Gg.07 and TWM.02. Compare a prism and its box, move an apex or a slice, separate a roof from its walls and design to a target volume. The 12 + 9 + 12 positions and exits all have rotatable models.
+- Checked independent answers and self-checks, 773 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.

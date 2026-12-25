@@ -160,6 +160,7 @@ import {enlargeShapes8Deck} from "../../src/lib/public-s8-enlarging-shapes-deck"
 import {positionReview8Deck} from "../../src/lib/public-s8-position-and-transformation-review-deck";
 import {distanceUnits8Deck} from "../../src/lib/public-s8-converting-between-miles-and-kilometres-deck";
 import {areaTrapezium8Deck} from "../../src/lib/public-s8-the-area-of-a-parallelogram-and-a-trapezium-deck";
+import {triangularVolume8Deck} from "../../src/lib/public-s8-calculating-the-volume-of-triangular-prisms-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1350,4 +1351,11 @@ checkLower(areaTrapezium8Deck,[
   [1,[14,8,70,100],/Rectangle 14 × 8 · area 112 square units/],
   [4,[17,9,8,10,2],/Pair 208 · mean width 13 · one area 104/],
   [28,[8,14,5,77,1],/Current area 55 · required height ≈ 7 · area minus target -22/]
+]);
+
+checkLower(triangularVolume8Deck,[
+  [1,[5,6,10,75,0,1],/End area 15 · volume 150/],
+  [3,[5,6,10,60,30,40,0],/End area 15 · to slice 60 · whole volume 150/],
+  [17,[7,4,10,85,3,1,1],/Block 210 · roof 140 · total 350/],
+  [22,[8,4,10,60,192,1,0],/Volume 160 · required length ≈ 12 · difference -32/]
 ]);
