@@ -3036,3 +3036,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/recurring-and-terminating-decimals` with 35 original questions, worked explanations and a 60-minute route. 9Nf.01 and TWM.03 from SoW 3/7, 8/3. Trace division and dot notation, classify reduced fractions and challenge six conjectures with a moving window of twelve fractions. All 11 + 7 + 14 positions and exits.
 - Checked independent answers and self-checks, 864 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 60 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 14.2 · 0862 Stage 9 Addition and subtraction
+
+- Added `/lessons/0862/stage-9/addition-and-subtraction` with 25 original questions, worked explanations and a 60-minute route. 9Nf.02, 9Nf.04 and SoW 24/2, 24/4, 26/2, 26/5. Predict, compare two signed paths, calculate in two exact forms and track stock to a whole-millilitre purchase. All 6 + 16 positions and exits.
+- Checked independent answers and self-checks, 866 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 104 task-version mappings and 22 read-only checksums.

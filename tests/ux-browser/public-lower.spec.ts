@@ -207,6 +207,7 @@ import {enlargeFrom9Deck} from "../../src/lib/public-s9-enlargement-deck";
 import {routes9Deck} from "../../src/lib/public-s9-combinations-of-transformations-deck";
 import {describeMoves9Deck} from "../../src/lib/public-s9-describing-transformations-deck";
 import {termination9Deck} from "../../src/lib/public-s9-recurring-and-terminating-decimals-deck";
+import {sumPaths9Deck} from "../../src/lib/public-s9-addition-and-subtraction-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -229,6 +230,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-mixed-calculations":"Compute a mixed calculation",
   "lower-0862-s9-fraction-sums":"Predict a decimal pattern",
   "lower-0862-s9-rigid-moves":"Divide a line segment",
   "lower-0862-s9-scale-and-area":"Scale distances from a centre",
@@ -1651,4 +1653,8 @@ checkLower(describeMoves9Deck,[
 
 checkLower(termination9Deck,[
   [1,[7,12,4],/Repeat begins at digit 3 · period 1/],[5,[6,9,1,2,1],/5 of 12 terminate · 6\/10 reduces to 3\/5/]
+]);
+
+checkLower(sumPaths9Deck,[
+  [1,[13,6,13,8,3,4,1,1],/grouped -5\/24 · gap 3\/2/],[9,[5,1,6,1,3,4,3],/exchange one whole · exact difference 3 5\/12/]
 ]);
