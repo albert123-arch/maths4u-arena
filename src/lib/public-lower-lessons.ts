@@ -250,6 +250,7 @@ export const lowerLessons=[
   lower(9,"27.3","Solving simultaneous equations graphically","crossing9","solving-simultaneous-equations-graphically","linear-systems"),
   lower(9,"27.4","Approximate solutions","lens9","approximate-solutions","linear-systems"),
   lower(9,"27.5","Solving simultaneous equations algebraically","rowOps9","solving-simultaneous-equations-algebraically","linear-systems"),
+  lower(9,"27.6","Harder cases","scaledRows9","harder-cases","linear-systems"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

@@ -255,6 +255,7 @@ import {isLineRule9Model} from "@/lib/public-s9-deducing-equations-from-graphs-t
 import {isCrossing9Model} from "@/lib/public-s9-solving-simultaneous-equations-graphically-tools";
 import {isLens9Model} from "@/lib/public-s9-approximate-solutions-tools";
 import {isRowOps9Model} from "@/lib/public-s9-solving-simultaneous-equations-algebraically-tools";
+import {isScaledRows9Model} from "@/lib/public-s9-harder-cases-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -635,6 +636,7 @@ const LineRule9Lab=dynamic(()=>import("./s9-deducing-equations-from-graphs-lab")
 const Crossing9Lab=dynamic(()=>import("./s9-solving-simultaneous-equations-graphically-lab"));
 const Lens9Lab=dynamic(()=>import("./s9-approximate-solutions-lab"));
 const RowOps9Lab=dynamic(()=>import("./s9-solving-simultaneous-equations-algebraically-lab"));
+const ScaledRows9Lab=dynamic(()=>import("./s9-harder-cases-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -955,6 +957,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isCrossing9Model(model))return <Crossing9Lab model={model} values={values} change={change}/>;
   if(isLens9Model(model))return <Lens9Lab model={model} values={values} change={change}/>;
   if(isRowOps9Model(model))return <RowOps9Lab model={model} values={values} change={change}/>;
+  if(isScaledRows9Model(model))return <ScaledRows9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

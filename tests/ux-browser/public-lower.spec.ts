@@ -237,6 +237,7 @@ import {lineRule9Deck} from "../../src/lib/public-s9-deducing-equations-from-gra
 import {crossing9Deck} from "../../src/lib/public-s9-solving-simultaneous-equations-graphically-deck";
 import {lens9Deck} from "../../src/lib/public-s9-approximate-solutions-deck";
 import {rowOps9Deck} from "../../src/lib/public-s9-solving-simultaneous-equations-algebraically-deck";
+import {scaledRows9Deck} from "../../src/lib/public-s9-harder-cases-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1843,4 +1844,8 @@ checkLower(lens9Deck,[
 
 checkLower(rowOps9Deck,[
   [2,[2,-5,9,3,5,1,1,1,0,1],/Eliminated y/], [6,[3,-2,1,3,4,13,1,1,1,1],/Eliminated x/]
+]);
+
+checkLower(scaledRows9Deck,[
+  [2,[2,-1,7,6,5,13,3,1,1,1],/Eliminated x/], [14,[6,2,2,3,1,1,1,1],/18 and 8 dollars/]
 ]);

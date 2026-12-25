@@ -314,6 +314,7 @@ import {lineRule9Labs} from "./public-s9-deducing-equations-from-graphs-tools";
 import {crossing9Labs} from "./public-s9-solving-simultaneous-equations-graphically-tools";
 import {lens9Labs} from "./public-s9-approximate-solutions-tools";
 import {rowOps9Labs} from "./public-s9-solving-simultaneous-equations-algebraically-tools";
+import {scaledRows9Labs} from "./public-s9-harder-cases-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -584,6 +585,7 @@ export const activities={
   ...crossing9Labs,
   ...lens9Labs,
   ...rowOps9Labs,
+  ...scaledRows9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
