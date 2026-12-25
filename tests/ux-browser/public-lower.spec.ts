@@ -211,6 +211,7 @@ import {sumPaths9Deck} from "../../src/lib/public-s9-addition-and-subtraction-de
 import {inverse9Deck} from "../../src/lib/public-s9-multiplication-and-division-deck";
 import {expandAreas9Deck} from "../../src/lib/public-s9-expanding-the-product-of-two-algebraic-expressions-deck";
 import {inspect9Deck} from "../../src/lib/public-s9-expanding-by-inspection-deck";
+import {monomials9Deck} from "../../src/lib/public-s9-simplifying-algebraic-expressions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1672,4 +1673,8 @@ checkLower(expandAreas9Deck,[
 
 checkLower(inspect9Deck,[
   [14,[12,27,3,9,1,1],/2 of 2 coefficients match/],[28,[100,0,7,1],/Square 10000 · rectangle 9951 · difference 49/]
+]);
+
+checkLower(monomials9Deck,[
+  [2,[12,5,3,-3,2,3,1,1],/Coefficient -4 · x index 3 · y index 0/],[9,[12,2,3,3,4,1],/A = 192 · B = 192 · gap 0/],[22,[4,2,2,1,1],/Area 160 cm²/]
 ]);
