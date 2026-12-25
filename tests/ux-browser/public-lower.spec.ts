@@ -185,6 +185,7 @@ import {circleArea9Deck} from "../../src/lib/public-s9-area-of-a-circle-deck";
 import {discsFrames9Deck} from "../../src/lib/public-s9-discs-frames-and-rings-deck";
 import {order9Deck} from "../../src/lib/public-s9-order-of-operations-deck";
 import {bracketsBars9Deck} from "../../src/lib/public-s9-brackets-fraction-bars-and-substitution-deck";
+import {distances9Deck} from "../../src/lib/public-s9-large-and-small-distances-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1522,4 +1523,8 @@ checkLower(order9Deck,[
 
 checkLower(bracketsBars9Deck,[
   [2,[8,24,6,2,1,0],/Group both · 8/], [4,[12,18,6,3,2,0],/Group bottom · 18/], [7,[3,3,2,2,1],/A 29 · B 83 · C 75/], [14,[-3,1,2,5,-6,1],/total -12/]
+]);
+
+checkLower(distances9Deck,[
+  [1,[1,5,0,100,1],/31536000 seconds · separation 9460800000000 km/], [7,[1.2,1,2,4,1],/1.2 × 10⁻⁵ m/], [8,[8,-6,3,-6,3,0],/Image A 8 mm/], [27,[4.8,4,1.6,1,1,90],/Exact 3 × 10⁴ turns/]
 ]);
