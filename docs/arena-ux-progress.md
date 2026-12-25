@@ -3076,3 +3076,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/constructions` with 33 original questions, worked explanations and a 60-minute route. 9Gg.11 and TWM.05 from SoW 36/5, 40/2–3. Reconstruct equal arcs, halve angles, repair a bisector, locate a centre and inscribe and nest four polygons. All 5 + 5 + 8 + 7 + 5 positions and exits.
 - Checked independent answers and self-checks, 880 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 17.2 · 0862 Stage 9 Polygons
+
+- Added `/lessons/0862/stage-9/polygons` with 27 original questions, worked explanations and a 60-minute route. 9Gg.07–08 and TWM.01, .02 and .04 from SoW 36/2–3 and 38/2–4. Derive the sum by triangles, measure signed turns and test tiling constraints and a growing honeycomb. All 6 + 7 + 6 + 5 positions and exits.
+- Checked independent answers and self-checks, 882 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 100 task-version mappings and 22 read-only checksums.

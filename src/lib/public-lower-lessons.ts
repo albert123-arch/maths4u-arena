@@ -228,6 +228,7 @@ export const lowerLessons=[
   lower(9,"15.4","Simplifying algebraic fractions","cancel9","simplifying-algebraic-fractions","expressions"),
   lower(9,"16.1","Independent and combined events","combined9","independent-and-combined-events","outcomes"),
   lower(9,"17.1","Constructions","arcs9","constructions","bearings-construction"),
+  lower(9,"17.2","Polygons","walk9","polygons","polygons-angles"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

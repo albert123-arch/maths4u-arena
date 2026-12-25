@@ -215,6 +215,7 @@ import {monomials9Deck} from "../../src/lib/public-s9-simplifying-algebraic-expr
 import {cancel9Deck} from "../../src/lib/public-s9-simplifying-algebraic-fractions-deck";
 import {combined9Deck} from "../../src/lib/public-s9-independent-and-combined-events-deck";
 import {arcs9Deck} from "../../src/lib/public-s9-constructions-deck";
+import {walk9Deck} from "../../src/lib/public-s9-polygons-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -237,6 +238,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-polygons-angles":"Find an interior angle sum",
   "lower-0862-s9-bearings-construction":"Reverse a bearing",
   "lower-0862-s9-mixed-calculations":"Compute a mixed calculation",
   "lower-0862-s9-fraction-sums":"Predict a decimal pattern",
@@ -1693,4 +1695,8 @@ checkLower(combined9Deck,[
 
 checkLower(arcs9Deck,[
   [1,[2,36,5],/90° split into 45° and 45°/],[11,[4,43,5],/8 sides · central angle 45° · interior angle 135°/],[26,[6,3,0,1],/Angle between outer rays 135°/]
+]);
+
+checkLower(walk9Deck,[
+  [7,[7,3,7,1],/Concave · 7 turns · total 360°/],[21,[6,2,1,1],/18 outer edges · perimeter 36 cm/]
 ]);
