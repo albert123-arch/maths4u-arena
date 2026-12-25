@@ -3136,3 +3136,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/compound-percentages` with 38 original questions, worked explanations and a 60-minute route. 9Nf.05 from SoW 24/5 and 28/2. Compare simple and compound growth, retention and inverse factors, two-fund crossings, first whole periods and four frequencies with final rounding only. All 6 + 7 + 9 + 6 + 7 positions, exits and links.
 - Checked independent answers and self-checks, 903 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 60 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 23.1 · 0862 Stage 9 Scale and area factors of enlargement
+
+- Added `/lessons/0862/stage-9/scale-and-area-factors-of-enlargement` with 21 original questions, worked explanations and a 60-minute route. 9Gp.07 with 9Gp.06 from SoW 48/5–6 and 52/2–3. Tiling proof, comparison plot, inverse area ratios, unequal stretches and moving the centre. All 6 + 7 + 5 positions, exits and links.
+- Checked independent answers and self-checks, 905 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 118 task-version mappings and 22 read-only checksums.

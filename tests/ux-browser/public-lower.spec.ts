@@ -227,6 +227,7 @@ import {step9Deck} from "../../src/lib/public-s9-term-to-term-rules-deck";
 import {position9Deck} from "../../src/lib/public-s9-the-nth-term-deck";
 import {patterns9Deck} from "../../src/lib/public-s9-non-linear-sequences-deck";
 import {compound9Deck} from "../../src/lib/public-s9-compound-percentages-deck";
+import {scaleArea9Deck} from "../../src/lib/public-s9-scale-and-area-factors-of-enlargement-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1775,4 +1776,10 @@ checkLower(compound9Deck,[
   [7,[1200,5,3,1,6,1,1800,1],/A 1389.15 · B 1416.00/],
   [24,[80,20,6,1,0,0,200,1],/A 238.88/],
   [30,[1500,8,3,4,8,2,2000,1],/A 1905.36 · B 1889.57/]
+]);
+
+checkLower(scaleArea9Deck,[
+  [1,[8,5,3,1,1,0,1],/Perimeter 78 cm · area 360 cm²/],
+  [17,[2,1,-1,3,1,1],/4 of 4 vertices/],
+  [21,[4,6,2,3,0,0,1],/area 144 cm² · unequal factors/]
 ]);

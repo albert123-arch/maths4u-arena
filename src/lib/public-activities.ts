@@ -304,6 +304,7 @@ import {step9Labs} from "./public-s9-term-to-term-rules-tools";
 import {position9Labs} from "./public-s9-the-nth-term-tools";
 import {patterns9Labs} from "./public-s9-non-linear-sequences-tools";
 import {compound9Labs} from "./public-s9-compound-percentages-tools";
+import {scaleArea9Labs} from "./public-s9-scale-and-area-factors-of-enlargement-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -564,6 +565,7 @@ export const activities={
   ...position9Labs,
   ...patterns9Labs,
   ...compound9Labs,
+  ...scaleArea9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
