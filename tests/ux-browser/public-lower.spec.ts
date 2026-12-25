@@ -209,6 +209,7 @@ import {describeMoves9Deck} from "../../src/lib/public-s9-describing-transformat
 import {termination9Deck} from "../../src/lib/public-s9-recurring-and-terminating-decimals-deck";
 import {sumPaths9Deck} from "../../src/lib/public-s9-addition-and-subtraction-deck";
 import {inverse9Deck} from "../../src/lib/public-s9-multiplication-and-division-deck";
+import {expandAreas9Deck} from "../../src/lib/public-s9-expanding-the-product-of-two-algebraic-expressions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1662,4 +1663,8 @@ checkLower(sumPaths9Deck,[
 
 checkLower(inverse9Deck,[
   [6,[1,2,1,3,2,1],/Sum raised to power 25\/36 · separate powers 13\/36/],[22,[240,85,55,8,1],/A at 6.8 m · B at 6.8 m · gap 0 m/],[32,[9,120,45,9,1],/10.8 kg · 24 full packs · 0 kg left/]
+]);
+
+checkLower(expandAreas9Deck,[
+  [1,[2,3,1,-4,5,4,1],/2x²−5x−12 · at x = 5 the value is 13/],[8,[5,8,5,4,1,1],/10x\+38 · area 78 cm²/]
 ]);

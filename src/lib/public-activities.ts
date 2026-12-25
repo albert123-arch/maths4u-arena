@@ -287,6 +287,7 @@ import {describeMoves9Labs} from "./public-s9-describing-transformations-tools";
 import {termination9Labs} from "./public-s9-recurring-and-terminating-decimals-tools";
 import {sumPaths9Labs} from "./public-s9-addition-and-subtraction-tools";
 import {inverse9Labs} from "./public-s9-multiplication-and-division-tools";
+import {expandAreas9Labs} from "./public-s9-expanding-the-product-of-two-algebraic-expressions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -530,6 +531,7 @@ export const activities={
   ...termination9Labs,
   ...sumPaths9Labs,
   ...inverse9Labs,
+  ...expandAreas9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
