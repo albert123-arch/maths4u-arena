@@ -152,6 +152,7 @@ import {experimentalProb8Deck} from "../../src/lib/public-s8-experimental-and-th
 import {probabilityReview8Deck} from "../../src/lib/public-s8-probability-review-deck";
 import {highFives8Deck} from "../../src/lib/public-s8-high-fives-deck";
 import {bearingsStage8Deck} from "../../src/lib/public-s8-bearings-deck";
+import {midpointSegment8Deck} from "../../src/lib/public-s8-the-midpoint-of-a-line-segment-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1287,4 +1288,11 @@ checkLower(bearingsStage8Deck,[
   [26,[317,7.5,2,1],/15 km · about 9.375 miles · back 137°/],
   [36,[348,45,1,1],/Departure 033° · back 168° · interior 135°/],
   [48,[189,1,1],/B → A · 009°/]
+]);
+
+checkLower(midpointSegment8Deck,[
+  [1,[-3,5,8,-2,1],/Half-step \(5.5, -3.5\) · midpoint \(2.5, 1.5\)/],
+  [26,[0,0,6,0,4,4,1],/AB, BC, CA · \(3, 0\) · \(5, 2\) · \(2, 2\)/],
+  [36,[0,0,6,0,1,6,1,0],/AC \(4, 3\) · BD \(3.5, 3\) · different midpoints/],
+  [41,[4,5,1,2,1],/endpoint \(-2, -1\)/]
 ]);

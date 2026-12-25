@@ -175,6 +175,7 @@ import {isCalculateProbabilities8Model} from "@/lib/public-s8-calculating-probab
 import {isExperimentalProb8Model} from "@/lib/public-s8-experimental-and-theoretical-probabilities-tools";
 import {isHighFives8Model} from "@/lib/public-s8-high-fives-tools";
 import {isBearingsStage8Model} from "@/lib/public-s8-bearings-tools";
+import {isMidpointSegment8Model} from "@/lib/public-s8-the-midpoint-of-a-line-segment-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -475,6 +476,7 @@ const CalculateProbabilities8Lab=dynamic(()=>import("./s8-calculating-probabilit
 const ExperimentalProb8Lab=dynamic(()=>import("./s8-experimental-and-theoretical-probabilities-lab"));
 const HighFives8Lab=dynamic(()=>import("./s8-high-fives-lab"));
 const BearingsStage8Lab=dynamic(()=>import("./s8-bearings-lab"));
+const MidpointSegment8Lab=dynamic(()=>import("./s8-the-midpoint-of-a-line-segment-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -715,6 +717,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isExperimentalProb8Model(model))return <ExperimentalProb8Lab model={model} values={values} change={change}/>;
   if(isHighFives8Model(model))return <HighFives8Lab model={model} values={values} change={change}/>;
   if(isBearingsStage8Model(model))return <BearingsStage8Lab model={model} values={values} change={change}/>;
+  if(isMidpointSegment8Model(model))return <MidpointSegment8Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

@@ -234,6 +234,7 @@ import {calculateProbabilities8Labs} from "./public-s8-calculating-probabilities
 import {experimentalProb8Labs} from "./public-s8-experimental-and-theoretical-probabilities-tools";
 import {highFives8Labs} from "./public-s8-high-fives-tools";
 import {bearingsStage8Labs} from "./public-s8-bearings-tools";
+import {midpointSegment8Labs} from "./public-s8-the-midpoint-of-a-line-segment-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -424,6 +425,7 @@ export const activities={
   ...experimentalProb8Labs,
   ...highFives8Labs,
   ...bearingsStage8Labs,
+  ...midpointSegment8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

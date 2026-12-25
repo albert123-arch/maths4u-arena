@@ -2756,3 +2756,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/bearings` with 67 original questions, worked explanations and a 60-minute route. SoW 34/2,6 and 36/2, 8Gp.01 with 8Gg.03. Revisit translations and reflections (50/2–3, 52/2 and 54/2). Eleven opening positions, 53 direction tasks and three exits. Plot a map radius and test a change of direction against parallel north lines, with exact three-digit checks.
 - Checked independent answers and self-checks, 756 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 308 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 14.2 · 0862 Stage 8 The midpoint of a line segment
+
+- Added `/lessons/0862/stage-8/the-midpoint-of-a-line-segment` with 48 original questions, worked explanations and a 60-minute route. SoW 34/7, 41/2, 8Gp.02 with TWM.07/.08. Compare three locating methods, critique estimates and recover endpoints. All 45 positions and three exits. An independent calculation caught and corrected the fractional midpoint at Q24 before the final checks.
+- Checked independent answers and self-checks, 758 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 136 task-version mappings and 22 read-only checksums.
