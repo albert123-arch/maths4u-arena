@@ -254,6 +254,7 @@ import {stageNineIndicesLabs} from "./public-s9-indices-tools";
 import {standardForm9Labs} from "./public-s9-standard-form-tools";
 import {smallNumbers9Labs} from "./public-s9-small-numbers-tools";
 import {squaresOnRight9Labs} from "./public-s9-squares-on-a-right-triangle-tools";
+import {hypotenuse9Labs} from "./public-s9-the-hypotenuse-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -464,6 +465,7 @@ export const activities={
   ...standardForm9Labs,
   ...smallNumbers9Labs,
   ...squaresOnRight9Labs,
+  ...hypotenuse9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

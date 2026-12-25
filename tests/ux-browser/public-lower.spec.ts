@@ -175,6 +175,7 @@ import {stageNineIndicesDeck} from "../../src/lib/public-s9-indices-deck";
 import {standardForm9Deck} from "../../src/lib/public-s9-standard-form-deck";
 import {smallNumbers9Deck} from "../../src/lib/public-s9-small-numbers-deck";
 import {squaresOnRight9Deck} from "../../src/lib/public-s9-squares-on-a-right-triangle-deck";
+import {hypotenuse9Deck} from "../../src/lib/public-s9-the-hypotenuse-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1470,4 +1471,8 @@ checkLower(smallNumbers9Deck,[
 
 checkLower(squaresOnRight9Deck,[
   [1,[5,12,3,1],/Starting areas 25 \+ 144 · frame area 169/], [6,[6,8,42],/Hypotenuse BC = 10/], [7,[3,4,1,1],/Areas 9 \+ 16 = 25/], [8,[5,12,1],/Uncovered area · 25 \+ 144 = 169/]
+]);
+
+checkLower(hypotenuse9Deck,[
+  [1,[5,12,31],/Hypotenuse BC = 13/], [12,[65,2,1],/All odd · 0 matches/], [16,[12,10,15,1],/Height difference 5 · top edge 13/], [18,[6,8,1],/Diameter 10 · radius 5/]
 ]);
