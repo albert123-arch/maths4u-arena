@@ -209,6 +209,7 @@ import {isDistances9Model} from "@/lib/public-s9-large-and-small-distances-tools
 import {isMassCapacity9Model} from "@/lib/public-s9-units-for-mass-and-capacity-tools";
 import {isDigitalStorage9Model} from "@/lib/public-s9-digital-storage-tools";
 import {isInterpretResults9Model} from "@/lib/public-s9-interpreting-and-discussing-results-tools";
+import {isStemsPolygons9Model} from "@/lib/public-s9-stem-and-leaf-diagrams-and-frequency-polygons-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -543,6 +544,7 @@ const Distances9Lab=dynamic(()=>import("./s9-large-and-small-distances-lab"));
 const MassCapacity9Lab=dynamic(()=>import("./s9-units-for-mass-and-capacity-lab"));
 const DigitalStorage9Lab=dynamic(()=>import("./s9-digital-storage-lab"));
 const InterpretResults9Lab=dynamic(()=>import("./s9-interpreting-and-discussing-results-lab"));
+const StemsPolygons9Lab=dynamic(()=>import("./s9-stem-and-leaf-diagrams-and-frequency-polygons-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -817,6 +819,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isMassCapacity9Model(model))return <MassCapacity9Lab model={model} values={values} change={change}/>;
   if(isDigitalStorage9Model(model))return <DigitalStorage9Lab model={model} values={values} change={change}/>;
   if(isInterpretResults9Model(model))return <InterpretResults9Lab model={model} values={values} change={change}/>;
+  if(isStemsPolygons9Model(model))return <StemsPolygons9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

@@ -189,6 +189,7 @@ import {distances9Deck} from "../../src/lib/public-s9-large-and-small-distances-
 import {massCapacity9Deck} from "../../src/lib/public-s9-units-for-mass-and-capacity-deck";
 import {digitalStorage9Deck} from "../../src/lib/public-s9-digital-storage-deck";
 import {interpretResults9Deck} from "../../src/lib/public-s9-interpreting-and-discussing-results-deck";
+import {stemsPolygons9Deck} from "../../src/lib/public-s9-stem-and-leaf-diagrams-and-frequency-polygons-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1550,4 +1551,9 @@ checkLower(interpretResults9Deck,[
   [1,[3,3,8,1],/Pair \(3, 9\).*Strong negative/], [14,[85,1],/6 km from depot · 18 km travelled/],
   [16,[12,24,1],/Second area ÷ first ≈ 2/], [20,[2,2,4.5,1],/11 cm · 3 above · 3 below/],
   [28,[1,3,4,1],/Mean 4 · range 4.*Mean 6 · range 4/], [32,[16,1,2],/12 observations · 6 per minute/]
+]);
+
+checkLower(stemsPolygons9Deck,[
+  [1,[1,1,4,1],/Median 19.5 · range 20.*Median 21 · range 17/], [6,[1,2,5,1,0],/First \(15, 6\).*second \(15, 2\)/],
+  [15,[2,3,5,1,1],/First \(50, 9\).*second \(50, 6\)/], [16,[4,1,3,1],/Median 35 · range 15.*range 22/]
 ]);

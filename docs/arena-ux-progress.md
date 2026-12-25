@@ -2946,3 +2946,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/interpreting-and-discussing-results` with 36 original questions, worked explanations and a 60-minute route. SoW 53/4–6, 55/3–5 and 57/3 for 9Ss.03–05 and TWM.08. Challenge headlines with two kinds of distance, scatter, fitted lines, circle areas, frequency profiles and unequal widths. Checked 7 + 10 + 8 + 8 positions and exits.
 - Checked independent answers and self-checks, 828 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 172 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 7.2 · 0862 Stage 9 Stem-and-leaf diagrams and frequency polygons
+
+- Added `/lessons/0862/stage-9/stem-and-leaf-diagrams-and-frequency-polygons` with 23 original questions, worked explanations and a 60-minute route. SoW 53/4–6, 55/5 and 57/3, 9Ss.03–05 and TWM.08. Preserve ordered leaves when splitting, compare centres, and test a claim about class midpoints. Four sets of five positions and three exits.
+- Checked independent answers and self-checks, 830 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 110 task-version mappings and 22 read-only checksums.

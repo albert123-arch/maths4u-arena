@@ -268,6 +268,7 @@ import {distances9Labs} from "./public-s9-large-and-small-distances-tools";
 import {massCapacity9Labs} from "./public-s9-units-for-mass-and-capacity-tools";
 import {digitalStorage9Labs} from "./public-s9-digital-storage-tools";
 import {interpretResults9Labs} from "./public-s9-interpreting-and-discussing-results-tools";
+import {stemsPolygons9Labs} from "./public-s9-stem-and-leaf-diagrams-and-frequency-polygons-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -492,6 +493,7 @@ export const activities={
   ...massCapacity9Labs,
   ...digitalStorage9Labs,
   ...interpretResults9Labs,
+  ...stemsPolygons9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
