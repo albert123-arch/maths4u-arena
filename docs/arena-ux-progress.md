@@ -2806,3 +2806,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/calculating-the-surface-area-of-triangular-prisms-and-pyramids` with 28 original questions, worked explanations and a 60-minute route. SoW 15/8 and 21/4–5, 8Gg.08 and TWM.02. Match faces of seven prism designs and six square pyramids to nets, inspect the underside, distinguish the face height and work back from the total. Includes all 15 + 10 positions and exits.
 - Checked independent answers and self-checks, 775 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 15.R · 0862 Stage 8 Distance, area and volume · Check your progress
+
+- Added `/lessons/0862/stage-8/distance-area-and-volume-review` with 21 original questions, worked explanations and a 60-minute route. SoW 19/3–4, 21/3–5 and 36/2, 8Gg.03, .04, .06 and .08. An exhibition route, panel cuts, capacity, nets and canopy compare length, area and volume. Twelve review positions plus six comparisons and three exits. Checked the five chapter links.
+- Checked independent answers and self-checks, 776 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 196 task-version mappings and 22 read-only checksums.
