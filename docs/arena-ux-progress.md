@@ -2706,3 +2706,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/graphs-review` with 25 original questions, worked explanations and a 60-minute route. SoW 49/2–5, 8As.04–07 and TWM.05. All 14 embedded review positions, a five-edge frame with a positive domain, investigation, critique and exits. The following project has its own lesson.
 - Checked independent answers and self-checks, 731 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 252 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 11.P · 0862 Stage 8 Project 4 · Straight line mix-up
+
+- Added `/lessons/0862/stage-8/straight-line-mix-up` with 24 original questions, worked explanations and a 60-minute route. SoW 49/2–3, 8As.05, 8As.06 and TWM.05. Separate Project 4 includes all 11 project positions and an extension. Recover nine equations, sort the graph cards by gradient and intercept, test intersections, and design a new row. Checked all six chapter links on both viewports.
+- Checked independent answers and self-checks, 733 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 252 task-version mappings and 22 read-only checksums.

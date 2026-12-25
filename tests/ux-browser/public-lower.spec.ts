@@ -142,6 +142,7 @@ import {plotting8Deck} from "../../src/lib/public-s8-plotting-graphs-deck";
 import {gradient8Deck} from "../../src/lib/public-s8-gradient-and-intercept-deck";
 import {interpretGraphs8Deck} from "../../src/lib/public-s8-interpreting-graphs-deck";
 import {graphReview8Deck} from "../../src/lib/public-s8-graphs-review-deck";
+import {lineProject8Deck} from "../../src/lib/public-s8-straight-line-mix-up-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1206,4 +1207,11 @@ checkLower(graphReview8Deck,[
   [3,[7,2,1,1],/Fixed length 32 cm · point \(7, 46\)/],
   [10,[-2,-1,3,9,1],/Gradient 2 · y-intercept 3/],
   [21,[6,0,4,4,2],/A 12 km · B 12 km · separation 0 km/]
+]);
+
+checkLower(lineProject8Deck,[
+  [1,[7,2,1],/G · gradient -2 · y-intercept -4/],
+  [10,[5,2,0],/E · both properties match/],
+  [18,[9,3,0],/I · intercept matches, change row/],
+  [23,[-3,5,-3,4,2],/A -1 · B -2 · parallel/]
 ]);
