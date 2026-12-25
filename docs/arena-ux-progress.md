@@ -3011,3 +3011,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/interpreting-graphs-and-fake-news` with 40 original questions, worked explanations and a 60-minute route. 9Ss.05, supporting 9Ss.01–02 and .04, SoW 53/6, 57/3 and 59/2, TWM.08. Repair a bar scale, compare counts and percentages, trial a travel enquiry and match age profiles to check a reversed ranking. All 7 + 10 + 6 + 6 + 8 positions, exits and Chapter 12 links.
 - Checked independent answers and self-checks, 854 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 170 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 13.1 · 0862 Stage 9 Symmetry in three dimensions
+
+- Added `/lessons/0862/stage-9/symmetry-in-three-dimensions` with 27 original questions, worked explanations and a 60-minute route. 9Gg.06 and SoW 16/7, 21/4. Find mirrors of six families, compare prisms and pyramids and build nine-column solids from 19,683 height plans. Test every candidate with 3D reflections including a staircase. All 13 + 11 positions and exits.
+- Checked independent answers and self-checks, 856 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 88 task-version mappings and 22 read-only checksums.

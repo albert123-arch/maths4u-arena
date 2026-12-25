@@ -202,6 +202,7 @@ import {powerScale9Deck} from "../../src/lib/public-s9-multiplying-and-dividing-
 import {furtherDecimal9Deck} from "../../src/lib/public-s9-further-multiplication-and-division-deck";
 import {grouped9Deck} from "../../src/lib/public-s9-analysing-and-comparing-grouped-data-deck";
 import {graphNews9Deck} from "../../src/lib/public-s9-interpreting-graphs-and-fake-news-deck";
+import {mirrorPlanes9Deck} from "../../src/lib/public-s9-symmetry-in-three-dimensions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1623,4 +1624,8 @@ checkLower(grouped9Deck,[
 
 checkLower(graphNews9Deck,[
   [1,[60,75,55,1],/Change 25% · visible ratio 4/],[11,[8,12,9,21,1,1],/A 40% · B 30% · pooled 34%/],[24,[3,1,3,1],/Mean 100 · last minus first 34/],[32,[50,50,1],/A 20% · B 25%/]
+]);
+
+checkLower(mirrorPlanes9Deck,[
+  [1,[3,8,0,50,1],/Mirror plane · total 9/],[14,[19306,8,21,1],/18 cubes · 2 mirror planes · match/],[22,[15310,3,20,1],/12 cubes · 0 mirror planes · no match/]
 ]);
