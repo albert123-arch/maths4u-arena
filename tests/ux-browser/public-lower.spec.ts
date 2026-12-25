@@ -187,6 +187,7 @@ import {order9Deck} from "../../src/lib/public-s9-order-of-operations-deck";
 import {bracketsBars9Deck} from "../../src/lib/public-s9-brackets-fraction-bars-and-substitution-deck";
 import {distances9Deck} from "../../src/lib/public-s9-large-and-small-distances-deck";
 import {massCapacity9Deck} from "../../src/lib/public-s9-units-for-mass-and-capacity-deck";
+import {digitalStorage9Deck} from "../../src/lib/public-s9-digital-storage-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -209,6 +210,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-products-and-decimals":"Cancel before multiplying",
   "lower-0862-s9-circles-compound":"Walk around a circular track",
   "lower-0862-s9-data-collection":"Choose the kind of data",
   "lower-0862-s9-pythagoras":"Find the direct distance",
@@ -1533,4 +1535,9 @@ checkLower(distances9Deck,[
 checkLower(massCapacity9Deck,[
   [1,[2,0,3,4,1,1],/2 mL = 0.002 L/], [5,[3,334,2,1],/1002 mg = 1.002 g/],
   [28,[30,16,5,25,1,65,1],/Full 2400000 L · contents 600000 L/], [35,[45,63,300,1],/2835 mL · 9 full · 135 mL left/]
+]);
+
+checkLower(digitalStorage9Deck,[
+  [1,[1,0,4,1,1],/1 GB = 1000000000 B/], [12,[1400,0,85,17,1],/16 whole files · 40 MB left/],
+  [18,[211,10,1,22,1],/27.5 MB transferred · first whole second 169/]
 ]);

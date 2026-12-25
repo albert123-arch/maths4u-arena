@@ -266,6 +266,7 @@ import {order9Labs} from "./public-s9-order-of-operations-tools";
 import {bracketsBars9Labs} from "./public-s9-brackets-fraction-bars-and-substitution-tools";
 import {distances9Labs} from "./public-s9-large-and-small-distances-tools";
 import {massCapacity9Labs} from "./public-s9-units-for-mass-and-capacity-tools";
+import {digitalStorage9Labs} from "./public-s9-digital-storage-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -488,6 +489,7 @@ export const activities={
   ...bracketsBars9Labs,
   ...distances9Labs,
   ...massCapacity9Labs,
+  ...digitalStorage9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
