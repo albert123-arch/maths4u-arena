@@ -214,6 +214,7 @@ import {inspect9Deck} from "../../src/lib/public-s9-expanding-by-inspection-deck
 import {monomials9Deck} from "../../src/lib/public-s9-simplifying-algebraic-expressions-deck";
 import {cancel9Deck} from "../../src/lib/public-s9-simplifying-algebraic-fractions-deck";
 import {combined9Deck} from "../../src/lib/public-s9-independent-and-combined-events-deck";
+import {arcs9Deck} from "../../src/lib/public-s9-constructions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -236,6 +237,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-bearings-construction":"Reverse a bearing",
   "lower-0862-s9-mixed-calculations":"Compute a mixed calculation",
   "lower-0862-s9-fraction-sums":"Predict a decimal pattern",
   "lower-0862-s9-rigid-moves":"Divide a line segment",
@@ -1687,4 +1689,8 @@ checkLower(cancel9Deck,[
 
 checkLower(combined9Deck,[
   [1,[3,5,2,0,1,1,1],/Same type · 28 of 90 · probability 14\/45/],[10,[40,75,25,5,1],/B overall · probability 9\/20 · dependent/],[40,[2,3,3,1,50],/Exactly one marked · 11\/20 · observed/]
+]);
+
+checkLower(arcs9Deck,[
+  [1,[2,36,5],/90° split into 45° and 45°/],[11,[4,43,5],/8 sides · central angle 45° · interior angle 135°/],[26,[6,3,0,1],/Angle between outer rays 135°/]
 ]);
