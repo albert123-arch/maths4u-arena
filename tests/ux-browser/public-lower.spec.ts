@@ -205,6 +205,7 @@ import {graphNews9Deck} from "../../src/lib/public-s9-interpreting-graphs-and-fa
 import {mirrorPlanes9Deck} from "../../src/lib/public-s9-symmetry-in-three-dimensions-deck";
 import {enlargeFrom9Deck} from "../../src/lib/public-s9-enlargement-deck";
 import {routes9Deck} from "../../src/lib/public-s9-combinations-of-transformations-deck";
+import {describeMoves9Deck} from "../../src/lib/public-s9-describing-transformations-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1640,4 +1641,8 @@ checkLower(enlargeFrom9Deck,[
 
 checkLower(routes9Deck,[
   [1,[1,1,1,1,2,1,2,1],/A′ \(1, -1\) · A″ \(4, 1\)/],[2,[3,2,4,2],/3 of 3 target vertices match/]
+]);
+
+checkLower(describeMoves9Deck,[
+  [1,[1,-1,1,0,1,3,1],/First 3\/3 · second alone 3\/3 · together 3\/3/],[4,[1,2,2,-4,3,3,1],/First 3\/3 · second alone 3\/3 · together 3\/3/]
 ]);

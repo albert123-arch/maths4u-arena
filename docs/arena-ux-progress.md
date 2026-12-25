@@ -3026,3 +3026,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/combinations-of-transformations` with 23 original questions, worked explanations and a 60-minute route. 9Gp.03–05 and SoW 48/2–4, 50/2. Reverse a pair of rigid moves, match a marker to four targets and justify congruence. All 6 + 8 + 6 positions and exits.
 - Checked independent answers and self-checks, 860 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 110 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 13.4 · 0862 Stage 9 Describing transformations
+
+- Added `/lessons/0862/stage-9/describing-transformations` with 9 original questions, worked explanations and a 60-minute route. 9Gp.03–06 and SoW 48/2–5, 50/2, 52/3. Recover each move independently, reconstruct the middle frame and refute a false match. Both sets of three positions, exits and all chapter links checked.
+- Checked independent answers and self-checks, 862 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 228 task-version mappings and 22 read-only checksums.
