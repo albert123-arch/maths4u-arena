@@ -2916,3 +2916,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/order-of-operations` with 10 original questions, worked explanations and a 60-minute route. SoW 9/3 and 11/2, 9Ae.01. The opening unit precedes 5.1. Calculate independent branches, distinguish signed powers and compare three operation paths with a common input. All seven positions and three exits.
 - Checked independent answers and self-checks, 818 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 58 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 5.1 · 0862 Stage 9 Brackets, fraction bars and substitution
+
+- Added `/lessons/0862/stage-9/brackets-fraction-bars-and-substitution` with 20 original questions, worked explanations and a 60-minute route. SoW 9/3, 11/2 for 9Ae.01. Both parts of 5.1 share a lesson in order, with 11 bracket and fraction positions, six substitution and comparison tasks and three exits. Check exact grouping, undefined expressions and Chapter 5 links.
+- Checked independent answers and self-checks, 820 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 58 task-version mappings and 22 read-only checksums.

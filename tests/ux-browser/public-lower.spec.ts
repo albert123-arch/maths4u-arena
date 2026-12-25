@@ -184,6 +184,7 @@ import {circumference9Deck} from "../../src/lib/public-s9-circumference-of-a-cir
 import {circleArea9Deck} from "../../src/lib/public-s9-area-of-a-circle-deck";
 import {discsFrames9Deck} from "../../src/lib/public-s9-discs-frames-and-rings-deck";
 import {order9Deck} from "../../src/lib/public-s9-order-of-operations-deck";
+import {bracketsBars9Deck} from "../../src/lib/public-s9-brackets-fraction-bars-and-substitution-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1517,4 +1518,8 @@ checkLower(discsFrames9Deck,[
 
 checkLower(order9Deck,[
   [1,[11,5,3,0],/Route A 26 · Route B 48/], [3,[18,24,10,3],/Route A 6/], [5,[6,2,8],/Route A -28 · Route B 44/], [6,[-3,2,5,2,3],/A 23 · B 41 · C 8/]
+]);
+
+checkLower(bracketsBars9Deck,[
+  [2,[8,24,6,2,1,0],/Group both · 8/], [4,[12,18,6,3,2,0],/Group bottom · 18/], [7,[3,3,2,2,1],/A 29 · B 83 · C 75/], [14,[-3,1,2,5,-6,1],/total -12/]
 ]);

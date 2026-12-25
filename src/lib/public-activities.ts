@@ -263,6 +263,7 @@ import {circumference9Labs} from "./public-s9-circumference-of-a-circle-tools";
 import {circleArea9Labs} from "./public-s9-area-of-a-circle-tools";
 import {discsFrames9Labs} from "./public-s9-discs-frames-and-rings-tools";
 import {order9Labs} from "./public-s9-order-of-operations-tools";
+import {bracketsBars9Labs} from "./public-s9-brackets-fraction-bars-and-substitution-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -482,6 +483,7 @@ export const activities={
   ...circleArea9Labs,
   ...discsFrames9Labs,
   ...order9Labs,
+  ...bracketsBars9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
