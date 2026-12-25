@@ -179,6 +179,7 @@ export const lowerLessons=[
   lower(8,"15.P","Project 6 · Biggest cuboid","biggestCuboid8","biggest-cuboid","solids"),
   lower(8,"16.1","Interpreting and drawing frequency diagrams","frequencyDiagrams8","interpreting-and-drawing-frequency-diagrams","tables-charts","data-graphs","compare-data"),
   lower(8,"16.2","Time series graphs","timeSeries8","time-series-graphs","tables-charts","data-graphs"),
+  lower(8,"16.3","Stem-and-leaf diagrams","stemLeaves8","stem-and-leaf-diagrams","tables-charts","compare-data"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

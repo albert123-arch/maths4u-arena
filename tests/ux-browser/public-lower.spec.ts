@@ -166,6 +166,7 @@ import {distanceReview8Deck} from "../../src/lib/public-s8-distance-area-and-vol
 import {biggestCuboid8Deck} from "../../src/lib/public-s8-biggest-cuboid-deck";
 import {frequencyDiagrams8Deck} from "../../src/lib/public-s8-interpreting-and-drawing-frequency-diagrams-deck";
 import {timeSeries8Deck} from "../../src/lib/public-s8-time-series-graphs-deck";
+import {stemLeaves8Deck} from "../../src/lib/public-s8-stem-and-leaf-diagrams-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1400,4 +1401,11 @@ checkLower(timeSeries8Deck,[
   [1,[2,2,50,1,1],/Time 2.5 · value 21 · change 6 over 3/],
   [22,[2,6,1,1],/Period 6 · A 27 · B 23 · A minus B 4/],
   [34,[8,2,19,1],/Quarter 2 counts 24, 27 · next 22 · absolute error 3/]
+]);
+
+checkLower(stemLeaves8Deck,[
+  [1,[2,0,1,0,36,1],/Count 11 · median 37 · range 17/],
+  [18,[3,0,1,1,33,1],/Count 13 · median 24 · range 44/],
+  [21,[4,1,1,0,20,1],/Count 10 · median 3.35 · range 1.6/],
+  [25,[5,6,1,1],/Left median 29 · range 15 · Right median 29 · range 29/]
 ]);

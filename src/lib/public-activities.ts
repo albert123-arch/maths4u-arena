@@ -246,6 +246,7 @@ import {prismSurfaces8Labs} from "./public-s8-calculating-the-surface-area-of-tr
 import {biggestCuboid8Labs} from "./public-s8-biggest-cuboid-tools";
 import {frequencyDiagrams8Labs} from "./public-s8-interpreting-and-drawing-frequency-diagrams-tools";
 import {timeSeries8Labs} from "./public-s8-time-series-graphs-tools";
+import {stemLeaves8Labs} from "./public-s8-stem-and-leaf-diagrams-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -448,6 +449,7 @@ export const activities={
   ...biggestCuboid8Labs,
   ...frequencyDiagrams8Labs,
   ...timeSeries8Labs,
+  ...stemLeaves8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
