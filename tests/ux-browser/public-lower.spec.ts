@@ -226,6 +226,7 @@ import {sectionTwo9Deck} from "../../src/lib/public-s9-section-2-review-deck";
 import {step9Deck} from "../../src/lib/public-s9-term-to-term-rules-deck";
 import {position9Deck} from "../../src/lib/public-s9-the-nth-term-deck";
 import {patterns9Deck} from "../../src/lib/public-s9-non-linear-sequences-deck";
+import {compound9Deck} from "../../src/lib/public-s9-compound-percentages-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -248,6 +249,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-compound-percentages":"Use the new amount for the second percentage",
   "lower-0862-s9-sequencing":"Find the nth term of a linear sequence",
   "lower-0862-s9-expected-frequency":"Predict the number of successes",
   "lower-0862-s9-formulae":"Reverse a formula",
@@ -1767,4 +1769,10 @@ checkLower(patterns9Deck,[
   [1,[6,2,1,0,0,2,1],/Term 6 = 36 · second differences 2, 2, 2, 2/],
   [8,[3,2,1,1],/Square 9 · orange 6 · total 15/],
   [53,[4,2,1,0,30,1],/40 unit cubes/]
+]);
+
+checkLower(compound9Deck,[
+  [7,[1200,5,3,1,6,1,1800,1],/A 1389.15 · B 1416.00/],
+  [24,[80,20,6,1,0,0,200,1],/A 238.88/],
+  [30,[1500,8,3,4,8,2,2000,1],/A 1905.36 · B 1889.57/]
 ]);

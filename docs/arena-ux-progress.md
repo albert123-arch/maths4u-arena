@@ -3131,3 +3131,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/non-linear-sequences` with 58 original questions, worked explanations and a 60-minute route. 9As.01–02 from SoW 41/2–3, 43/2–4. TWM.01, .07 and .08 through examples, a counterexample and an improved position rule. Difference triangles, shifted squares, coloured tile arrays and rotatable cuboids. All 12 + 16 + 16 + 11 positions, exits and links.
 - Checked independent answers and self-checks, 901 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 70 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 22.1 · 0862 Stage 9 Compound percentages
+
+- Added `/lessons/0862/stage-9/compound-percentages` with 38 original questions, worked explanations and a 60-minute route. 9Nf.05 from SoW 24/5 and 28/2. Compare simple and compound growth, retention and inverse factors, two-fund crossings, first whole periods and four frequencies with final rounding only. All 6 + 7 + 9 + 6 + 7 positions, exits and links.
+- Checked independent answers and self-checks, 903 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 60 task-version mappings and 22 read-only checksums.
