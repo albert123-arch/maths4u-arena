@@ -183,6 +183,7 @@ import {investigation9Deck} from "../../src/lib/public-s9-choose-one-investigati
 import {circumference9Deck} from "../../src/lib/public-s9-circumference-of-a-circle-deck";
 import {circleArea9Deck} from "../../src/lib/public-s9-area-of-a-circle-deck";
 import {discsFrames9Deck} from "../../src/lib/public-s9-discs-frames-and-rings-deck";
+import {order9Deck} from "../../src/lib/public-s9-order-of-operations-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1512,4 +1513,8 @@ checkLower(circleArea9Deck,[
 
 checkLower(discsFrames9Deck,[
   [1,[20,2,2,1,1],/Covered 314.16 · empty 85.84/], [8,[3,6,1,1],/Curved path 63π/], [10,[8,6],/Ring area = 132π/]
+]);
+
+checkLower(order9Deck,[
+  [1,[11,5,3,0],/Route A 26 · Route B 48/], [3,[18,24,10,3],/Route A 6/], [5,[6,2,8],/Route A -28 · Route B 44/], [6,[-3,2,5,2,3],/A 23 · B 41 · C 8/]
 ]);
