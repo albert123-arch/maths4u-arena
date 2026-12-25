@@ -2786,3 +2786,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/position-and-transformation-review` with 24 original questions, worked explanations and a 60-minute route. SoW 36/2, 41/2, 52/2, 54/2–4 and 8Gp.01–.06. Fifteen review positions plus a centre check, five comparison tasks and three exits. Verified the four reader links, Practice snapshots and all seven chapter links at both sizes.
 - Checked independent answers and self-checks, 767 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 8 Practice views, 464 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 15.1 · 0862 Stage 8 Converting between miles and kilometres
+
+- Added `/lessons/0862/stage-8/converting-between-miles-and-kilometres` with 61 original questions, worked explanations and a 60-minute route. SoW 34/2 and 36/2, 8Gg.03 with 8Gp.01. The nine opening positions include a metric ruler, triangle and two rotatable solid checks. Follow 26 conversion and 23 comparison positions using two scales, a journey graph and a scale map.
+- Checked independent answers and self-checks, 769 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 196 task-version mappings and 22 read-only checksums.

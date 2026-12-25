@@ -158,6 +158,7 @@ import {reflecting8Deck} from "../../src/lib/public-s8-reflecting-shapes-deck";
 import {rotating8Deck} from "../../src/lib/public-s8-rotating-shapes-deck";
 import {enlargeShapes8Deck} from "../../src/lib/public-s8-enlarging-shapes-deck";
 import {positionReview8Deck} from "../../src/lib/public-s8-position-and-transformation-review-deck";
+import {distanceUnits8Deck} from "../../src/lib/public-s8-converting-between-miles-and-kilometres-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1331,4 +1332,15 @@ checkLower(positionReview8Deck,[
   [5,[5,3,-7,-1,1],/midpoint \(-1, 1\)/],
   [11,[-2,5,0,2,0,1],/A′ \(6, 5\)/],
   [15,[3,0,-2,3,2,1,1],/A′ \(8, -3\)/]
+]);
+
+checkLower(distanceUnits8Deck,[
+  [1,[236,1],/236 mm · 23.6 cm · 0.236 m/],
+  [5,[9,6,0,1],/Half of 9 × 6 = 27/],
+  [7,[3,7,2,60,1],/21 per layer · 42 cubic units/],
+  [8,[3,7,2,1,1,60],/Marked area 12 · total 61/],
+  [10,[12,1,1],/7.5 miles ≈ 12 km/],
+  [16,[12,15,1],/A 19.2 km · B 15 km · gap 4.2 km · A/],
+  [54,[60,90,0],/144 km · 90 miles/],
+  [58,[147,5,4,1],/20 km · about 12.5 miles · back 327/]
 ]);

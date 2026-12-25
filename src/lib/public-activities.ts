@@ -239,6 +239,7 @@ import {translateShapes8Labs} from "./public-s8-translating-2d-shapes-tools";
 import {reflecting8Labs} from "./public-s8-reflecting-shapes-tools";
 import {rotating8Labs} from "./public-s8-rotating-shapes-tools";
 import {enlargeShapes8Labs} from "./public-s8-enlarging-shapes-tools";
+import {distanceUnits8Labs} from "./public-s8-converting-between-miles-and-kilometres-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -434,6 +435,7 @@ export const activities={
   ...reflecting8Labs,
   ...rotating8Labs,
   ...enlargeShapes8Labs,
+  ...distanceUnits8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

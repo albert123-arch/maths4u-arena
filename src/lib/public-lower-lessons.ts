@@ -171,10 +171,11 @@ export const lowerLessons=[
   lower(8,"14.5","Rotating shapes","rotating8","rotating-shapes","rotations-enlargements"),
   lower(8,"14.6","Enlarging shapes","enlargeShapes8","enlarging-shapes","rotations-enlargements"),
   lower(8,"14.R","Position and transformation · Check your progress","positionReview8","position-and-transformation-review","angles-bearings","constructions-midpoints","translations-reflections","rotations-enlargements"),
+  lower(8,"15.1","Converting between miles and kilometres","distanceUnits8","converting-between-miles-and-kilometres","area-distance","solids"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
-  8:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation"},
+  8:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Distance, area and volume"},
   9:{}
 };
 export const lowerReaderPath=(topic:LowerReader)=>"/courses/maths4u-0862-stage-"+topic.split("-")[2].slice(1)+"/topics/"+topic;
