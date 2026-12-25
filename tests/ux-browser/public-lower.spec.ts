@@ -233,6 +233,7 @@ import {pairs9Deck} from "../../src/lib/public-s9-linear-functions-deck";
 import {segments9Deck} from "../../src/lib/public-s9-line-segments-deck";
 import {estimate9Deck} from "../../src/lib/public-s9-surds-deck";
 import {plotLine9Deck} from "../../src/lib/public-s9-plotting-functions-deck";
+import {lineRule9Deck} from "../../src/lib/public-s9-deducing-equations-from-graphs-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1819,4 +1820,11 @@ checkLower(plotLine9Deck,[
   [4,[1,3,2,8,2,2,1],/At x = 2 · 1/],
   [8,[3,1,1,0,-3,2,1],/9, 13, 6/],
   [18,[4,1,1,0,3,2,1],/8, 1, 1, -4/]
+]);
+
+checkLower(lineRule9Deck,[
+  [5,[0,1,4,0,1,1],/Gradient 0 · intercept 4/],
+  [6,[1,0,-3,0,0,1],/Vertical · x = -3/],
+  [69,[3,2,9,0,1,1],/Gradient -3\/2 · intercept 9\/2/],
+  [81,[-2,1,5,1,0,1],/Gradient -2 · intercept -5/]
 ]);

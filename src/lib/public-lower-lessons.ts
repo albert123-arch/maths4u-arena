@@ -246,6 +246,7 @@ export const lowerLessons=[
   lower(9,"25.1","Line segments","segments9","line-segments","rigid-moves"),
   lower(9,"26.1","Surds","estimate9","surds","number-types"),
   lower(9,"27.1","Plotting functions","plotLine9","plotting-functions","draw-and-read-lines"),
+  lower(9,"27.2","Deducing equations from graphs","lineRule9","deducing-equations-from-graphs","draw-and-read-lines"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

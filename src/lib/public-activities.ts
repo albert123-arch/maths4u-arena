@@ -310,6 +310,7 @@ import {pairs9Labs} from "./public-s9-linear-functions-tools";
 import {segments9Labs} from "./public-s9-line-segments-tools";
 import {estimate9Labs} from "./public-s9-surds-tools";
 import {plotLine9Labs} from "./public-s9-plotting-functions-tools";
+import {lineRule9Labs} from "./public-s9-deducing-equations-from-graphs-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -576,6 +577,7 @@ export const activities={
   ...segments9Labs,
   ...estimate9Labs,
   ...plotLine9Labs,
+  ...lineRule9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
