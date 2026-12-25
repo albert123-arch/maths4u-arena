@@ -177,10 +177,11 @@ export const lowerLessons=[
   lower(8,"15.4","Calculating the surface area of triangular prisms and pyramids","prismSurfaces8","calculating-the-surface-area-of-triangular-prisms-and-pyramids","solids"),
   lower(8,"15.R","Distance, area and volume · Check your progress","distanceReview8","distance-area-and-volume-review","area-distance","solids"),
   lower(8,"15.P","Project 6 · Biggest cuboid","biggestCuboid8","biggest-cuboid","solids"),
+  lower(8,"16.1","Interpreting and drawing frequency diagrams","frequencyDiagrams8","interpreting-and-drawing-frequency-diagrams","tables-charts","data-graphs","compare-data"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
-  8:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Distance, area and volume"},
+  8:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Distance, area and volume","16":"Interpreting and discussing results"},
   9:{}
 };
 export const lowerReaderPath=(topic:LowerReader)=>"/courses/maths4u-0862-stage-"+topic.split("-")[2].slice(1)+"/topics/"+topic;

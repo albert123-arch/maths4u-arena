@@ -164,6 +164,7 @@ import {triangularVolume8Deck} from "../../src/lib/public-s8-calculating-the-vol
 import {prismSurfaces8Deck} from "../../src/lib/public-s8-calculating-the-surface-area-of-triangular-prisms-and-pyramids-deck";
 import {distanceReview8Deck} from "../../src/lib/public-s8-distance-area-and-volume-review-deck";
 import {biggestCuboid8Deck} from "../../src/lib/public-s8-biggest-cuboid-deck";
+import {frequencyDiagrams8Deck} from "../../src/lib/public-s8-interpreting-and-drawing-frequency-diagrams-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -186,6 +187,9 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-tables-charts":"Organise overlapping club choices",
+  "lower-0862-s8-data-graphs":"Read grouped measurements",
+  "lower-0862-s8-compare-data":"Find the mean using counts",
   "lower-0862-s8-rotations-enlargements":"Turn a point around a fixed centre",
   "lower-0862-s8-translations-reflections":"Translate a point and preserve its distances",
   "lower-0862-s8-area-distance":"Finding the area of a sloping panel",
@@ -1381,4 +1385,12 @@ checkLower(biggestCuboid8Deck,[
   [1,[8,2,4,4,65,1],/Surface 64 · volume 32 · fits · waste 0/],
   [4,[8,3,3,3,50,1],/Surface 54 · volume 27 · no grid layout/],
   [6,[10,3,4,5,65,1,1],/Surface 94 · volume 60 · fits · waste 6/]
+]);
+
+checkLower(frequencyDiagrams8Deck,[
+  [1,[7,12,9,2,2,1],/Total 30 · highest frequency 12/],
+  [4,[12,6,6,0,0,1],/A · 12 of 24 · 50% · 180°/],
+  [11,[1,5,1,1],/Mean 6 · median 6 · range 5 · mode 8/],
+  [26,[1,2,0,1],/Width 4 · frequencies 2, 5, 6, 4, 3 · total 20/],
+  [33,[10,1,1],/10 min · class 2 · 5 < t ≤ 10/]
 ]);

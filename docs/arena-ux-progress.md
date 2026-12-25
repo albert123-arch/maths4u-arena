@@ -2816,3 +2816,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/biggest-cuboid` with 13 original questions, worked explanations and a 60-minute route. SoW 15/8 and 21/4, 8Gg.08 and TWM.02. Six project positions, four transfer cases and three exits. Rotate the box, test exact grid layouts and compare capacity by shortest edge. A second search agreed for all ordered dimension triples on side lengths 6–10. Verified all six chapter links.
 - Checked independent answers and self-checks, 778 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 16.1 · 0862 Stage 8 Interpreting and drawing frequency diagrams
+
+- Added `/lessons/0862/stage-8/interpreting-and-drawing-frequency-diagrams` with 51 original questions, worked explanations and a 60-minute route. SoW 55/4–6, 59/2 and 61/2, 8Ss.03–.05. Keep 14 introductory positions and both sequences of 18 and 16. Draw bars, regroup a list of twenty times, move a boundary marker and compare samples of unequal size. Three exits.
+- Checked independent answers and self-checks, 780 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 392 task-version mappings and 22 read-only checksums.
