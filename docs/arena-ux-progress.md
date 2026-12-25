@@ -2821,3 +2821,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/interpreting-and-drawing-frequency-diagrams` with 51 original questions, worked explanations and a 60-minute route. SoW 55/4–6, 59/2 and 61/2, 8Ss.03–.05. Keep 14 introductory positions and both sequences of 18 and 16. Draw bars, regroup a list of twenty times, move a boundary marker and compare samples of unequal size. Three exits.
 - Checked independent answers and self-checks, 780 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 392 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 16.2 · 0862 Stage 8 Time series graphs
+
+- Added `/lessons/0862/stage-8/time-series-graphs` with 41 original questions, worked explanations and a 60-minute route. SoW 55/4, 55/6 and 59/2, 8Ss.03 and .05. Two runs of 19 positions plus exits move from unequal time intervals and straight-line estimates to paired series, forecast error and quarterly patterns.
+- Checked independent answers and self-checks, 782 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 248 task-version mappings and 22 read-only checksums.

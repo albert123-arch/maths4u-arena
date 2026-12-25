@@ -165,6 +165,7 @@ import {prismSurfaces8Deck} from "../../src/lib/public-s8-calculating-the-surfac
 import {distanceReview8Deck} from "../../src/lib/public-s8-distance-area-and-volume-review-deck";
 import {biggestCuboid8Deck} from "../../src/lib/public-s8-biggest-cuboid-deck";
 import {frequencyDiagrams8Deck} from "../../src/lib/public-s8-interpreting-and-drawing-frequency-diagrams-deck";
+import {timeSeries8Deck} from "../../src/lib/public-s8-time-series-graphs-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1393,4 +1394,10 @@ checkLower(frequencyDiagrams8Deck,[
   [11,[1,5,1,1],/Mean 6 · median 6 · range 5 · mode 8/],
   [26,[1,2,0,1],/Width 4 · frequencies 2, 5, 6, 4, 3 · total 20/],
   [33,[10,1,1],/10 min · class 2 · 5 < t ≤ 10/]
+]);
+
+checkLower(timeSeries8Deck,[
+  [1,[2,2,50,1,1],/Time 2.5 · value 21 · change 6 over 3/],
+  [22,[2,6,1,1],/Period 6 · A 27 · B 23 · A minus B 4/],
+  [34,[8,2,19,1],/Quarter 2 counts 24, 27 · next 22 · absolute error 3/]
 ]);

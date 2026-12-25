@@ -245,6 +245,7 @@ import {triangularVolume8Labs} from "./public-s8-calculating-the-volume-of-trian
 import {prismSurfaces8Labs} from "./public-s8-calculating-the-surface-area-of-triangular-prisms-and-pyramids-tools";
 import {biggestCuboid8Labs} from "./public-s8-biggest-cuboid-tools";
 import {frequencyDiagrams8Labs} from "./public-s8-interpreting-and-drawing-frequency-diagrams-tools";
+import {timeSeries8Labs} from "./public-s8-time-series-graphs-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -446,6 +447,7 @@ export const activities={
   ...prismSurfaces8Labs,
   ...biggestCuboid8Labs,
   ...frequencyDiagrams8Labs,
+  ...timeSeries8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
