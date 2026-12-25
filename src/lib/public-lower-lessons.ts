@@ -231,6 +231,7 @@ export const lowerLessons=[
   lower(9,"17.2","Polygons","walk9","polygons","polygons-angles"),
   lower(9,"17.3","Angle relationships and polygons","angleChain9","angle-relationships-and-polygons","polygons-angles"),
   lower(9,"18.1","Algebraic expressions","modelWords9","algebraic-expressions","expressions"),
+  lower(9,"18.2","Formulae","reverse9","formulae","formulae"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

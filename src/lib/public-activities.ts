@@ -296,6 +296,7 @@ import {arcs9Labs} from "./public-s9-constructions-tools";
 import {walk9Labs} from "./public-s9-polygons-tools";
 import {angleChain9Labs} from "./public-s9-angle-relationships-and-polygons-tools";
 import {modelWords9Labs} from "./public-s9-algebraic-expressions-tools";
+import {reverse9Labs} from "./public-s9-formulae-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -548,6 +549,7 @@ export const activities={
   ...walk9Labs,
   ...angleChain9Labs,
   ...modelWords9Labs,
+  ...reverse9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

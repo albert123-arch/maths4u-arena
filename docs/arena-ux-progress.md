@@ -3091,3 +3091,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/algebraic-expressions` with 37 original questions, worked explanations and a 60-minute route. 9Ae.03 from SoW 9/5 and 11/5. Translate words into expressions and back, check powers and real roots, model photograph margins and rotate a cube, gable prism and regular octahedron. All 10 + 12 + 12 positions and exits.
 - Checked independent answers and self-checks, 886 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 58 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 18.2 · 0862 Stage 9 Formulae
+
+- Added `/lessons/0862/stage-9/formulae` with 59 original questions, worked explanations and a 60-minute route. 9Ae.04 from SoW 9/6 and 11/6. Reverse operations, recover dimensions, inspect polyhedra and a cylinder, separate cube arrays and prove a hexagon area two ways. All 8 + 12 + 9 + 10 + 8 + 9 positions, exits and links.
+- Checked independent answers and self-checks, 888 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 88 task-version mappings and 22 read-only checksums.

@@ -218,6 +218,7 @@ import {arcs9Deck} from "../../src/lib/public-s9-constructions-deck";
 import {walk9Deck} from "../../src/lib/public-s9-polygons-deck";
 import {angleChain9Deck} from "../../src/lib/public-s9-angle-relationships-and-polygons-deck";
 import {modelWords9Deck} from "../../src/lib/public-s9-algebraic-expressions-deck";
+import {reverse9Deck} from "../../src/lib/public-s9-formulae-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -240,6 +241,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-formulae":"Reverse a formula",
   "lower-0862-s9-polygons-angles":"Find an interior angle sum",
   "lower-0862-s9-bearings-construction":"Reverse a bearing",
   "lower-0862-s9-mixed-calculations":"Compute a mixed calculation",
@@ -1709,4 +1711,8 @@ checkLower(angleChain9Deck,[
 
 checkLower(modelWords9Deck,[
   [1,[-2,3,4,3,0,1],/negative number has no real square root/],[2,[8,2,3,2,1,1],/visible border 136 cm²/],[21,[2,4,30,18,1],/End 48 cm² · volume 576 cm³/]
+]);
+
+checkLower(reverse9Deck,[
+  [5,[-2,7,-9,3,1,1],/Output -65 · input -2/],[8,[36,5,3,1],/thickness 0.5 mm · score 144/],[40,[1,16,8,9,1,1],/Area 108/],[48,[3,4,45,60,1],/27 blocks · assembled edge 12 cm · volume 1728 cm³/]
 ]);
