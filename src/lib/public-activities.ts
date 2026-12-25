@@ -225,6 +225,7 @@ import {contextFunctions8Labs} from "./public-s8-functions-tools";
 import {plotting8Labs} from "./public-s8-plotting-graphs-tools";
 import {gradient8Labs} from "./public-s8-gradient-and-intercept-tools";
 import {interpretGraphs8Labs} from "./public-s8-interpreting-graphs-tools";
+import {graphReview8Labs} from "./public-s8-graphs-review-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -406,6 +407,7 @@ export const activities={
   ...plotting8Labs,
   ...gradient8Labs,
   ...interpretGraphs8Labs,
+  ...graphReview8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

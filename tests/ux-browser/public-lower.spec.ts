@@ -141,6 +141,7 @@ import {contextFunctions8Deck} from "../../src/lib/public-s8-functions-deck";
 import {plotting8Deck} from "../../src/lib/public-s8-plotting-graphs-deck";
 import {gradient8Deck} from "../../src/lib/public-s8-gradient-and-intercept-deck";
 import {interpretGraphs8Deck} from "../../src/lib/public-s8-interpreting-graphs-deck";
+import {graphReview8Deck} from "../../src/lib/public-s8-graphs-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1199,4 +1200,10 @@ checkLower(interpretGraphs8Deck,[
   [17,[12.5,1],/A 600 · B 350 · absolute gap 250/],
   [24,[4.5,2,1],/A 28 · B 25\.5 · absolute gap 2\.5/],
   [42,[5,6,8,3,23,0],/A 38 · B 38 · absolute gap 0/]
+]);
+
+checkLower(graphReview8Deck,[
+  [3,[7,2,1,1],/Fixed length 32 cm · point \(7, 46\)/],
+  [10,[-2,-1,3,9,1],/Gradient 2 · y-intercept 3/],
+  [21,[6,0,4,4,2],/A 12 km · B 12 km · separation 0 km/]
 ]);

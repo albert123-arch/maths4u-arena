@@ -2701,3 +2701,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/interpreting-graphs` with 52 original questions, worked explanations and a 60-minute route. SoW 49/5 and 49/4, 8As.07 with 8As.04 and TWM.05. All 49 positions followed by three exits. Trace two lead changes, adjust the race, interpret return trips, distinguish equal readings from equal rates, and explain when a quote crossing is off-screen.
 - Checked independent answers and self-checks, 729 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 252 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 11.R · 0862 Stage 8 Graphs · Check your progress
+
+- Added `/lessons/0862/stage-8/graphs-review` with 25 original questions, worked explanations and a 60-minute route. SoW 49/2–5, 8As.04–07 and TWM.05. All 14 embedded review positions, a five-edge frame with a positive domain, investigation, critique and exits. The following project has its own lesson.
+- Checked independent answers and self-checks, 731 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 252 task-version mappings and 22 read-only checksums.
