@@ -2866,3 +2866,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/small-numbers` with 35 original questions, worked explanations and a 60-minute route. SoW 3/4, 3/6 and 5/5–6 for 9Ni.03 and 9Np.01. Use negative powers, equivalent forms and a shared microscope scale with clipping and zoom. Covered 11 + 15 + 6 positions, three exits and all three Chapter 1 links.
 - Checked independent answers and self-checks, 797 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 80 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 2.1 · 0862 Stage 9 Squares on a right triangle
+
+- Added `/lessons/0862/stage-9/squares-on-a-right-triangle` with 12 original questions, worked explanations and a 60-minute route. SoW 16/8 and 23/2–3, 9Gg.10, TWM.01 and TWM.02. Compare a five-piece dissection, adjoining squares and a second area proof. Checked all 361 dissection inputs. A1a–e, I1, T1, W1–2 and three exits.
+- Checked independent answers and self-checks, 799 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 104 task-version mappings and 22 read-only checksums.

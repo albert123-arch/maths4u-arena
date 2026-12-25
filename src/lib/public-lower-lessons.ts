@@ -187,11 +187,12 @@ export const lowerLessons=[
   lower(9,"1.1","Indices","stageNineIndices","","indices","expressions","units-volume"),
   lower(9,"1.2","Standard form","standardForm9","standard-form","standard-form"),
   lower(9,"1.3","Small numbers","smallNumbers9","small-numbers","standard-form"),
+  lower(9,"2.1","Squares on a right triangle","squaresOnRight9","squares-on-a-right-triangle","pythagoras"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
   8:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Distance, area and volume","16":"Interpreting and discussing results"},
-  9:{"1":"Indices and standard form"}
+  9:{"1":"Indices and standard form","2":"Pythagoras’ theorem"}
 };
 export const lowerReaderPath=(topic:LowerReader)=>"/courses/maths4u-0862-stage-"+topic.split("-")[2].slice(1)+"/topics/"+topic;
 export const lowerLessonsFor=(topic:string)=>lowerLessons.filter(item=>item.topic===topic||item.related.some(id=>id===topic));

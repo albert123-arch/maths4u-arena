@@ -174,6 +174,7 @@ import {resultsReview8Deck} from "../../src/lib/public-s8-interpreting-and-discu
 import {stageNineIndicesDeck} from "../../src/lib/public-s9-indices-deck";
 import {standardForm9Deck} from "../../src/lib/public-s9-standard-form-deck";
 import {smallNumbers9Deck} from "../../src/lib/public-s9-small-numbers-deck";
+import {squaresOnRight9Deck} from "../../src/lib/public-s9-squares-on-a-right-triangle-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -196,6 +197,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-pythagoras":"Find the direct distance",
   "lower-0862-s9-standard-form":"Shift the place values",
   "lower-0862-s9-indices":"Count the factors",
   "lower-0862-s9-expressions":"Evaluate in the right order",
@@ -1464,4 +1466,8 @@ checkLower(standardForm9Deck,[
 
 checkLower(smallNumbers9Deck,[
   [3,[4.6,-3],/4.6 × 10⁻³ = 0.0046/], [24,[2,-6,2,5],/2 × 10⁰ μm/], [25,[4,-5,5,-6,4,1],/Image A 400 mm · B 50 mm · A ÷ B = 8 × 10⁰/]
+]);
+
+checkLower(squaresOnRight9Deck,[
+  [1,[5,12,3,1],/Starting areas 25 \+ 144 · frame area 169/], [6,[6,8,42],/Hypotenuse BC = 10/], [7,[3,4,1,1],/Areas 9 \+ 16 = 25/], [8,[5,12,1],/Uncovered area · 25 \+ 144 = 169/]
 ]);

@@ -253,6 +253,7 @@ import {usingStats8Labs} from "./public-s8-using-statistics-tools";
 import {stageNineIndicesLabs} from "./public-s9-indices-tools";
 import {standardForm9Labs} from "./public-s9-standard-form-tools";
 import {smallNumbers9Labs} from "./public-s9-small-numbers-tools";
+import {squaresOnRight9Labs} from "./public-s9-squares-on-a-right-triangle-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -462,6 +463,7 @@ export const activities={
   ...stageNineIndicesLabs,
   ...standardForm9Labs,
   ...smallNumbers9Labs,
+  ...squaresOnRight9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
