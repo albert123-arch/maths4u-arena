@@ -155,6 +155,7 @@ import {bearingsStage8Deck} from "../../src/lib/public-s8-bearings-deck";
 import {midpointSegment8Deck} from "../../src/lib/public-s8-the-midpoint-of-a-line-segment-deck";
 import {translateShapes8Deck} from "../../src/lib/public-s8-translating-2d-shapes-deck";
 import {reflecting8Deck} from "../../src/lib/public-s8-reflecting-shapes-deck";
+import {rotating8Deck} from "../../src/lib/public-s8-rotating-shapes-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -177,6 +178,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-rotations-enlargements":"Turn a point around a fixed centre",
   "lower-0862-s8-translations-reflections":"Translate a point and preserve its distances",
   "lower-0862-s8-area-distance":"Finding the area of a sloping panel",
   "lower-0862-s8-probability-models":"Find a complementary probability",
@@ -1309,4 +1311,9 @@ checkLower(reflecting8Deck,[
   [1,[3,4,3,0,0,1],/y = −x · A′ \(-4, -3\) · fixed vertices 0/],
   [48,[2,3,-1,5,3,1],/\(-4, 3\) · \(2, 7\) · \(3, 2\) · \(-3, -2\)/],
   [52,[-5,6,2,6,1],/x = -1.5/]
+]);
+
+checkLower(rotating8Deck,[
+  [1,[5,3,1,1,90,1,1],/A′ \(3, -3\) · 90° clockwise · centre \(1, 1\)/],
+  [16,[1,3,7,3,0,1],/Centre \(4, 6\) · 90° anticlockwise/]
 ]);

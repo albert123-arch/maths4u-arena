@@ -2771,3 +2771,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/reflecting-shapes` with 73 original questions, worked explanations and a 60-minute route. SoW 50/3 and 54/2, 8Gp.04. All 70 positions and three exits use perpendicular joins, both diagonal rules, a four-mirror pattern, independent and successive images and a gallery to identify the mirror from corresponding pairs.
 - Checked independent answers and self-checks, 762 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 14.5 · 0862 Stage 8 Rotating shapes
+
+- Added `/lessons/0862/stage-8/rotating-shapes` with 38 original questions, worked explanations and a 60-minute route. SoW 50/4 and 54/3, 8Gp.05. Use a tracing pin, rotate about centres away from the origin, locate a pin from a labelled pair and compare equivalent turns. Covered 35 positions, three exits and independent numerical rotation checks.
+- Checked independent answers and self-checks, 764 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 120 task-version mappings and 22 read-only checksums.

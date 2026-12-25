@@ -237,6 +237,7 @@ import {bearingsStage8Labs} from "./public-s8-bearings-tools";
 import {midpointSegment8Labs} from "./public-s8-the-midpoint-of-a-line-segment-tools";
 import {translateShapes8Labs} from "./public-s8-translating-2d-shapes-tools";
 import {reflecting8Labs} from "./public-s8-reflecting-shapes-tools";
+import {rotating8Labs} from "./public-s8-rotating-shapes-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -430,6 +431,7 @@ export const activities={
   ...midpointSegment8Labs,
   ...translateShapes8Labs,
   ...reflecting8Labs,
+  ...rotating8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
