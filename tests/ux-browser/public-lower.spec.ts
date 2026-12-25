@@ -148,6 +148,7 @@ import {shareRatios8Deck} from "../../src/lib/public-s8-sharing-in-a-ratio-deck"
 import {ratioDirect8Deck} from "../../src/lib/public-s8-ratio-and-direct-proportion-deck";
 import {ratioReview8Deck} from "../../src/lib/public-s8-ratio-and-proportion-review-deck";
 import {calculateProbabilities8Deck} from "../../src/lib/public-s8-calculating-probabilities-deck";
+import {experimentalProb8Deck} from "../../src/lib/public-s8-experimental-and-theoretical-probabilities-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1256,4 +1257,11 @@ checkLower(calculateProbabilities8Deck,[
   [56,[2,2,5],/Event 1\/3 · complement 2\/3/],
   [85,[4,2,0],/6 of 16 paths · Event 3\/8/],
   [100,[3,3,830],/4 of 24 numbers · Event 1\/6/]
+]);
+
+checkLower(experimentalProb8Deck,[
+  [1,[17,33,1,3],/Record 17\/50 · model 1\/4 · gap 9\/100/],
+  [9,[3,200,1],/176 hits in 200 · observed 22\/25 · model 7\/8/],
+  [19,[7,13,12,28],/Combined 19 of 60 · fraction 19\/60/],
+  [31,[60,9],/9 occurs 10 times · fraction 1\/6 · equal share 6/]
 ]);

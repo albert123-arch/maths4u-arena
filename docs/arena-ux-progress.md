@@ -2736,3 +2736,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/calculating-probabilities` with 117 original questions, worked explanations and a 60-minute route. SoW 29/2–4, 31/2–4, 8Sp.01–.03 and TWM.02/.03/.04/.07. Ten introductory positions, all 104 section positions, three exit questions and seven models. Compare fair outcomes with unequal totals, test complements and trace ordered paths without replacement.
 - Checked independent answers and self-checks, 747 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 142 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 13.2 · 0862 Stage 8 Experimental and theoretical probabilities
+
+- Added `/lessons/0862/stage-8/experimental-and-theoretical-probabilities` with 45 original questions, worked explanations and a 60-minute route. SoW 29/5, 33/2–3, 8Sp.04 with 8Sp.02–.03 and TWM.03/.07. All 42 positions plus three exit prompts. Test a repeatable simulation of three independent dice, compare estimates and model probabilities, pool unequal samples and investigate a checked 60-place prefix of π.
+- Checked independent answers and self-checks, 750 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 142 task-version mappings and 22 read-only checksums.

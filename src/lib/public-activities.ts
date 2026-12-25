@@ -231,6 +231,7 @@ import {simplifyRatios8Labs} from "./public-s8-simplifying-ratios-tools";
 import {shareRatios8Labs} from "./public-s8-sharing-in-a-ratio-tools";
 import {ratioDirect8Labs} from "./public-s8-ratio-and-direct-proportion-tools";
 import {calculateProbabilities8Labs} from "./public-s8-calculating-probabilities-tools";
+import {experimentalProb8Labs} from "./public-s8-experimental-and-theoretical-probabilities-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -418,6 +419,7 @@ export const activities={
   ...shareRatios8Labs,
   ...ratioDirect8Labs,
   ...calculateProbabilities8Labs,
+  ...experimentalProb8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
