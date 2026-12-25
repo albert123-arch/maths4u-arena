@@ -227,6 +227,7 @@ import {gradient8Labs} from "./public-s8-gradient-and-intercept-tools";
 import {interpretGraphs8Labs} from "./public-s8-interpreting-graphs-tools";
 import {graphReview8Labs} from "./public-s8-graphs-review-tools";
 import {lineProject8Labs} from "./public-s8-straight-line-mix-up-tools";
+import {simplifyRatios8Labs} from "./public-s8-simplifying-ratios-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -410,6 +411,7 @@ export const activities={
   ...interpretGraphs8Labs,
   ...graphReview8Labs,
   ...lineProject8Labs,
+  ...simplifyRatios8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

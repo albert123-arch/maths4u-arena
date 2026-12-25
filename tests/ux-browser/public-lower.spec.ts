@@ -143,6 +143,7 @@ import {gradient8Deck} from "../../src/lib/public-s8-gradient-and-intercept-deck
 import {interpretGraphs8Deck} from "../../src/lib/public-s8-interpreting-graphs-deck";
 import {graphReview8Deck} from "../../src/lib/public-s8-graphs-review-deck";
 import {lineProject8Deck} from "../../src/lib/public-s8-straight-line-mix-up-deck";
+import {simplifyRatios8Deck} from "../../src/lib/public-s8-simplifying-ratios-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -165,6 +166,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-ratio-proportion":"Comparing lengths in different units",
   "lower-0862-s8-straight-lines":"Calculate rise per step across",
   "lower-0862-s8-sequences":"Continue an increasing fractional sequence",
   "lower-0862-s8-linear-functions":"Find the input of a function",
@@ -1214,4 +1216,10 @@ checkLower(lineProject8Deck,[
   [10,[5,2,0],/E · both properties match/],
   [18,[9,3,0],/I · intercept matches, change row/],
   [23,[-3,5,-3,4,2],/A -1 · B -2 · parallel/]
+]);
+
+checkLower(simplifyRatios8Deck,[
+  [9,[1.25,875,3,1],/Same unit 875 : 1250 · simplest 7 : 10/],
+  [28,[24,36,50,12],/Remainder present · HCF 2 · simplest 12 : 18 : 25/],
+  [79,[4,6,5,1],/Largest 20 by 30 · width to height 2 : 3/]
 ]);

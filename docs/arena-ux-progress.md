@@ -2711,3 +2711,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/straight-line-mix-up` with 24 original questions, worked explanations and a 60-minute route. SoW 49/2–3, 8As.05, 8As.06 and TWM.05. Separate Project 4 includes all 11 project positions and an extension. Recover nine equations, sort the graph cards by gradient and intercept, test intersections, and design a new row. Checked all six chapter links on both viewports.
 - Checked independent answers and self-checks, 733 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 252 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 12.1 · 0862 Stage 8 Simplifying ratios
+
+- Added `/lessons/0862/stage-8/simplifying-ratios` with 83 original questions, worked explanations and a 60-minute route. SoW 28/3–4, 8Nf.10 with 8Nf.09 and 8Nf.11. Fourteen readiness and 66 ordered section positions plus exits. Test divisibility of every term, convert units and overlay similar rectangles. The model registry check caught a name collision before build. Assigned a separate identifier and reran validation.
+- Checked independent answers and self-checks, 736 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
