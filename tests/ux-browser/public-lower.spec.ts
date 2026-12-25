@@ -236,6 +236,7 @@ import {plotLine9Deck} from "../../src/lib/public-s9-plotting-functions-deck";
 import {lineRule9Deck} from "../../src/lib/public-s9-deducing-equations-from-graphs-deck";
 import {crossing9Deck} from "../../src/lib/public-s9-solving-simultaneous-equations-graphically-deck";
 import {lens9Deck} from "../../src/lib/public-s9-approximate-solutions-deck";
+import {rowOps9Deck} from "../../src/lib/public-s9-solving-simultaneous-equations-algebraically-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1838,4 +1839,8 @@ checkLower(crossing9Deck,[
 
 checkLower(lens9Deck,[
   [1,[2,1,-1,6,1,0,0,1],/Point \(1.7, 4.3\)/], [9,[2,-3,-5,1,2,0,0,1],/vertical errors 0 and -0.01/]
+]);
+
+checkLower(rowOps9Deck,[
+  [2,[2,-5,9,3,5,1,1,1,0,1],/Eliminated y/], [6,[3,-2,1,3,4,13,1,1,1,1],/Eliminated x/]
 ]);
