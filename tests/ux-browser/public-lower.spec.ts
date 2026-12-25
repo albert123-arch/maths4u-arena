@@ -201,6 +201,7 @@ import {limits9Deck} from "../../src/lib/public-s9-upper-and-lower-limits-deck";
 import {powerScale9Deck} from "../../src/lib/public-s9-multiplying-and-dividing-by-powers-of-10-deck";
 import {furtherDecimal9Deck} from "../../src/lib/public-s9-further-multiplication-and-division-deck";
 import {grouped9Deck} from "../../src/lib/public-s9-analysing-and-comparing-grouped-data-deck";
+import {graphNews9Deck} from "../../src/lib/public-s9-interpreting-graphs-and-fake-news-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1618,4 +1619,8 @@ checkLower(furtherDecimal9Deck,[
 
 checkLower(grouped9Deck,[
   [1,[54,3,16,1],/Mean 39.125 · median 38.5 · range 20/],[11,[2,4,8,2,1,1],/Total 16 · weighted sum 340 · estimate 21.25/],[17,[2,4,1],/Mean 13.6667 · median 13.5 · range 18/]
+]);
+
+checkLower(graphNews9Deck,[
+  [1,[60,75,55,1],/Change 25% · visible ratio 4/],[11,[8,12,9,21,1,1],/A 40% · B 30% · pooled 34%/],[24,[3,1,3,1],/Mean 100 · last minus first 34/],[32,[50,50,1],/A 20% · B 25%/]
 ]);

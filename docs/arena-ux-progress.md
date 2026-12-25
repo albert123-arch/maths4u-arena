@@ -3006,3 +3006,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/analysing-and-comparing-grouped-data` with 40 original questions, worked explanations and a 60-minute route. 9Ss.04–05 and SoW 53/5–6, 57/2–3, TWM.08. Regroup integer sizes, slide continuous data without changing frequencies, compare raw times and illustrative monthly temperatures, improve claims and reconstruct tables. All 10 + 6 + 4 + 17 positions and exits.
 - Checked independent answers and self-checks, 852 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 110 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 12.2 · 0862 Stage 9 Interpreting graphs and ‘fake news’
+
+- Added `/lessons/0862/stage-9/interpreting-graphs-and-fake-news` with 40 original questions, worked explanations and a 60-minute route. 9Ss.05, supporting 9Ss.01–02 and .04, SoW 53/6, 57/3 and 59/2, TWM.08. Repair a bar scale, compare counts and percentages, trial a travel enquiry and match age profiles to check a reversed ranking. All 7 + 10 + 6 + 6 + 8 positions, exits and Chapter 12 links.
+- Checked independent answers and self-checks, 854 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 170 task-version mappings and 22 read-only checksums.
