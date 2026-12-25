@@ -217,6 +217,7 @@ import {combined9Deck} from "../../src/lib/public-s9-independent-and-combined-ev
 import {arcs9Deck} from "../../src/lib/public-s9-constructions-deck";
 import {walk9Deck} from "../../src/lib/public-s9-polygons-deck";
 import {angleChain9Deck} from "../../src/lib/public-s9-angle-relationships-and-polygons-deck";
+import {modelWords9Deck} from "../../src/lib/public-s9-algebraic-expressions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1704,4 +1705,8 @@ checkLower(walk9Deck,[
 
 checkLower(angleChain9Deck,[
   [2,[78,72,36,7,1,1],/C 144° · D 108° · E 138°/],[10,[74,31,5,1,1],/DCA 31° · CAD 43° · ACB 75°/]
+]);
+
+checkLower(modelWords9Deck,[
+  [1,[-2,3,4,3,0,1],/negative number has no real square root/],[2,[8,2,3,2,1,1],/visible border 136 cm²/],[21,[2,4,30,18,1],/End 48 cm² · volume 576 cm³/]
 ]);

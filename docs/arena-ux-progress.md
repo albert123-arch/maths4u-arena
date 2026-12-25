@@ -3086,3 +3086,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/angle-relationships-and-polygons` with 15 original questions, worked explanations and a 60-minute route. 9Gg.07–09 from SoW 36/2–4 and 38/5. Solve linked angles using marked equal sides and parallel lines, then exchange a hidden-angle diagram. Independent vector checks for every angle label. All 4 + 5 + 3 positions, exits and links.
 - Checked independent answers and self-checks, 884 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 100 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 18.1 · 0862 Stage 9 Algebraic expressions
+
+- Added `/lessons/0862/stage-9/algebraic-expressions` with 37 original questions, worked explanations and a 60-minute route. 9Ae.03 from SoW 9/5 and 11/5. Translate words into expressions and back, check powers and real roots, model photograph margins and rotate a cube, gable prism and regular octahedron. All 10 + 12 + 12 positions and exits.
+- Checked independent answers and self-checks, 886 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 58 task-version mappings and 22 read-only checksums.
