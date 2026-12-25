@@ -171,6 +171,7 @@ import {pieCharts8Deck} from "../../src/lib/public-s8-pie-charts-deck";
 import {dataDisplays8Deck} from "../../src/lib/public-s8-representing-data-deck";
 import {usingStats8Deck} from "../../src/lib/public-s8-using-statistics-deck";
 import {resultsReview8Deck} from "../../src/lib/public-s8-interpreting-and-discussing-results-review-deck";
+import {stageNineIndicesDeck} from "../../src/lib/public-s9-indices-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -193,6 +194,9 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-indices":"Count the factors",
+  "lower-0862-s9-expressions":"Evaluate in the right order",
+  "lower-0862-s9-units-volume":"Change units before comparing",
   "lower-0862-s8-tables-charts":"Organise overlapping club choices",
   "lower-0862-s8-data-graphs":"Read grouped measurements",
   "lower-0862-s8-compare-data":"Find the mean using counts",
@@ -1441,4 +1445,12 @@ checkLower(resultsReview8Deck,[
   [10,[8,5,3,12,10,8,0,1],/Larger share · left · larger count · right/],
   [11,[5,6,1,1],/Left median 29 · range 15 · Right median 29 · range 29/],
   [18,[1,1,2,4,2,1,1],/Count 10 · sum 35 · mean 3.5 · median 4/]
+]);
+
+checkLower(stageNineIndicesDeck,[
+  [1,[5,-3,0,1],/Base 5 · index -3 · value 1\/125/],
+  [3,[7,-3,-5,1,1],/Final index 2 · value 49/],
+  [14,[3,-2,4,1,1],/Partner 6 · target 1\/9/],
+  [50,[4,-1,-1,0,0,45],/Area 1\/16 · index -2/],
+  [51,[2,-1,-2,-3,1,75],/Volume 1\/64 · index -6/]
 ]);

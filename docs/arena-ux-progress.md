@@ -2851,3 +2851,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/interpreting-and-discussing-results-review` with 22 original questions, worked explanations and a 60-minute route. SoW 55/4–6, 59/2 and 61/2, 8Ss.03–.05. Thirteen review positions cover boundaries, leaves, shares and distributions. Six applied comparisons and three exits check the conclusions in a museum report. Verified all seven chapter links.
 - Checked independent answers and self-checks, 791 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 392 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 1.1 · 0862 Stage 9 Indices
+
+- Added `/lessons/0862/stage-9` with 58 original questions, worked explanations and a 60-minute route. Stage 9 opens at its own book route. SoW 3/3, 5/2–4, 9Ni.02 and 9Ae.02 with TWM.01 and TWM.02. Explore an index ladder, match signed powers and turn a cuboid with fractional sides. Kept the opening I0 and all 8 + 15 + 26 + 6 positions before three exits.
+- Checked independent answers and self-checks, 793 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 202 task-version mappings and 22 read-only checksums.
