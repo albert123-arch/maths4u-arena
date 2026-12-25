@@ -205,6 +205,7 @@ export const lowerLessons=[
   lower(9,"7.2","Stem-and-leaf diagrams and frequency polygons","stemsPolygons9","stem-and-leaf-diagrams-and-frequency-polygons","chart-choices","compare-and-question"),
   lower(9,"7.3","Choosing a representation","chooseDisplay9","choosing-a-representation","categorical-displays","chart-choices"),
   lower(9,"8.1","Volume of a prism","prismVolume9","volume-of-a-prism","units-volume","circles-compound"),
+  lower(9,"8.2","Surface area of a prism","prismArea9","surface-area-of-a-prism","surface-symmetry","units-volume","pythagoras"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

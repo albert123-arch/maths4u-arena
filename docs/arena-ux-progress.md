@@ -2961,3 +2961,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/volume-of-a-prism` with 33 original questions, worked explanations and a 60-minute route. 9Gg.04 and SoW 16/5, 21/2. Derive volume by sweeping sections, compare equal-area ends and move between flat and rotated views. Check cylinder bores and immersed cubes in 3D. All 8 + 5 + 7 + 7 + 3 positions and exits.
 - Checked independent answers and self-checks, 834 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 212 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 8.2 · 0862 Stage 9 Surface area of a prism
+
+- Added `/lessons/0862/stage-9/surface-area-of-a-prism` with 18 original questions, worked explanations and a 60-minute route. 9Gg.04–05 and SoW 16/5–6, 21/3–4. Unroll a cylinder, reconstruct exposed faces, check roof slopes by Pythagoras and test a fixed-volume conjecture with three rotatable models. All 5 + 6 + 4 positions and exits.
+- Checked independent answers and self-checks, 836 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 280 task-version mappings and 22 read-only checksums.

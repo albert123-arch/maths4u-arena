@@ -192,6 +192,7 @@ import {interpretResults9Deck} from "../../src/lib/public-s9-interpreting-and-di
 import {stemsPolygons9Deck} from "../../src/lib/public-s9-stem-and-leaf-diagrams-and-frequency-polygons-deck";
 import {chooseDisplay9Deck} from "../../src/lib/public-s9-choosing-a-representation-deck";
 import {prismVolume9Deck} from "../../src/lib/public-s9-volume-of-a-prism-deck";
+import {prismArea9Deck} from "../../src/lib/public-s9-surface-area-of-a-prism-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -214,6 +215,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-surface-symmetry":"Count opposing faces",
   "lower-0862-s9-chart-choices":"Read changes over time",
   "lower-0862-s9-categorical-displays":"Count data that belongs to two groups",
   "lower-0862-s9-compare-and-question":"Compare representative values",
@@ -1569,4 +1571,8 @@ checkLower(prismVolume9Deck,[
   [4,[8,6,5,4,75,30,1],/Section 36 · swept 135 · total 180/],
   [24,[6,20,50,100,54,1],/Section 27π · material 540π/], [29,[20,16,8,100,22,1],/Displaced 512 cm³ · rise ≈ 1.6 cm/],
   [30,[60,40,50,25,0,25,1],/Full 120 L · contents 30 L/]
+]);
+
+checkLower(prismArea9Deck,[
+  [1,[3,4,2,100,0,1],/Wrap 24π · exposed 42π/],[3,[8,3,10,1,1,0,20,1],/fabric ≈ 192/],[15,[2,16,4,1,10,30,1],/72π and 64π/]
 ]);
