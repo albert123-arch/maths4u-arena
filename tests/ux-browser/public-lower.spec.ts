@@ -203,6 +203,7 @@ import {furtherDecimal9Deck} from "../../src/lib/public-s9-further-multiplicatio
 import {grouped9Deck} from "../../src/lib/public-s9-analysing-and-comparing-grouped-data-deck";
 import {graphNews9Deck} from "../../src/lib/public-s9-interpreting-graphs-and-fake-news-deck";
 import {mirrorPlanes9Deck} from "../../src/lib/public-s9-symmetry-in-three-dimensions-deck";
+import {enlargeFrom9Deck} from "../../src/lib/public-s9-enlargement-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -225,6 +226,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-scale-and-area":"Scale distances from a centre",
   "lower-0862-s9-equations-limits":"Set up a booking equation",
   "lower-0862-s9-outcomes":"Add mutually exclusive outcomes",
   "lower-0862-s9-number-types":"Classify the number",
@@ -1628,4 +1630,8 @@ checkLower(graphNews9Deck,[
 
 checkLower(mirrorPlanes9Deck,[
   [1,[3,8,0,50,1],/Mirror plane · total 9/],[14,[19306,8,21,1],/18 cubes · 2 mirror planes · match/],[22,[15310,3,20,1],/12 cubes · 0 mirror planes · no match/]
+]);
+
+checkLower(enlargeFrom9Deck,[
+  [2,[1,1,-1,2,2,3,1,1],/Factor 3 · A′ \(5, -1\)/],[5,[1,-1,1,2,1,1],/3 of 3 vertices match/],[11,[6,0,0,2,1,1],/2 of 4 vertices match/]
 ]);

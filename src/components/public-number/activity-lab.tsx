@@ -222,6 +222,7 @@ import {isFurtherDecimal9Model} from "@/lib/public-s9-further-multiplication-and
 import {isGrouped9Model} from "@/lib/public-s9-analysing-and-comparing-grouped-data-tools";
 import {isGraphNews9Model} from "@/lib/public-s9-interpreting-graphs-and-fake-news-tools";
 import {isMirrorPlanes9Model} from "@/lib/public-s9-symmetry-in-three-dimensions-tools";
+import {isEnlargeFrom9Model} from "@/lib/public-s9-enlargement-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -569,6 +570,7 @@ const FurtherDecimal9Lab=dynamic(()=>import("./s9-further-multiplication-and-div
 const Grouped9Lab=dynamic(()=>import("./s9-analysing-and-comparing-grouped-data-lab"));
 const GraphNews9Lab=dynamic(()=>import("./s9-interpreting-graphs-and-fake-news-lab"));
 const MirrorPlanes9Lab=dynamic(()=>import("./s9-symmetry-in-three-dimensions-lab"));
+const EnlargeFrom9Lab=dynamic(()=>import("./s9-enlargement-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -856,6 +858,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isGrouped9Model(model))return <Grouped9Lab model={model} values={values} change={change}/>;
   if(isGraphNews9Model(model))return <GraphNews9Lab model={model} values={values} change={change}/>;
   if(isMirrorPlanes9Model(model))return <MirrorPlanes9Lab model={model} values={values} change={change}/>;
+  if(isEnlargeFrom9Model(model))return <EnlargeFrom9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
