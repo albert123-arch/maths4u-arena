@@ -210,6 +210,7 @@ import {termination9Deck} from "../../src/lib/public-s9-recurring-and-terminatin
 import {sumPaths9Deck} from "../../src/lib/public-s9-addition-and-subtraction-deck";
 import {inverse9Deck} from "../../src/lib/public-s9-multiplication-and-division-deck";
 import {expandAreas9Deck} from "../../src/lib/public-s9-expanding-the-product-of-two-algebraic-expressions-deck";
+import {inspect9Deck} from "../../src/lib/public-s9-expanding-by-inspection-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1667,4 +1668,8 @@ checkLower(inverse9Deck,[
 
 checkLower(expandAreas9Deck,[
   [1,[2,3,1,-4,5,4,1],/2x²−5x−12 · at x = 5 the value is 13/],[8,[5,8,5,4,1,1],/10x\+38 · area 78 cm²/]
+]);
+
+checkLower(inspect9Deck,[
+  [14,[12,27,3,9,1,1],/2 of 2 coefficients match/],[28,[100,0,7,1],/Square 10000 · rectangle 9951 · difference 49/]
 ]);

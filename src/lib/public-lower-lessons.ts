@@ -223,6 +223,7 @@ export const lowerLessons=[
   lower(9,"14.2","Addition and subtraction","sumPaths9","addition-and-subtraction","fraction-sums","mixed-calculations"),
   lower(9,"14.3","Multiplication and division","inverse9","multiplication-and-division","products-and-decimals","mixed-calculations"),
   lower(9,"15.1","Expanding the product of two algebraic expressions","expandAreas9","expanding-the-product-of-two-algebraic-expressions","expressions"),
+  lower(9,"15.2","Expanding by inspection","inspect9","expanding-by-inspection","expressions"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

@@ -3051,3 +3051,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/expanding-the-product-of-two-algebraic-expressions` with 20 original questions, worked explanations and a 60-minute route. 9Ae.02, TWM.02 and SoW 9/4, 11/3–4. Distribute with signed and proportional grids, identify perpendicular heights and remove a corner. Check coefficients by interpolation. All 7 + 10 positions and exits.
 - Checked independent answers and self-checks, 870 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 58 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 15.2 · 0862 Stage 9 Expanding by inspection
+
+- Added `/lessons/0862/stage-9/expanding-by-inspection` with 36 original questions, worked explanations and a 60-minute route. 9Ae.02 and TWM.02 from SoW 9/4, 11/3–4. Generalise sign changes, test both conditions for integer factors and explain the missing square in a fixed-perimeter construction. All 13 + 13 + 7 positions and exits.
+- Checked independent answers and self-checks, 872 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 58 task-version mappings and 22 read-only checksums.
