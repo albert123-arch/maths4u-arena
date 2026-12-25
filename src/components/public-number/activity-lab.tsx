@@ -249,6 +249,7 @@ import {isScaleArea9Model} from "@/lib/public-s9-scale-and-area-factors-of-enlar
 import {isInputs9Model} from "@/lib/public-s9-inputs-and-outputs-tools";
 import {isPairs9Model} from "@/lib/public-s9-linear-functions-tools";
 import {isSegments9Model} from "@/lib/public-s9-line-segments-tools";
+import {isEstimate9Model} from "@/lib/public-s9-surds-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -623,6 +624,7 @@ const ScaleArea9Lab=dynamic(()=>import("./s9-scale-and-area-factors-of-enlargeme
 const Inputs9Lab=dynamic(()=>import("./s9-inputs-and-outputs-lab"));
 const Pairs9Lab=dynamic(()=>import("./s9-linear-functions-lab"));
 const Segments9Lab=dynamic(()=>import("./s9-line-segments-lab"));
+const Estimate9Lab=dynamic(()=>import("./s9-surds-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -937,6 +939,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isInputs9Model(model))return <Inputs9Lab model={model} values={values} change={change}/>;
   if(isPairs9Model(model))return <Pairs9Lab model={model} values={values} change={change}/>;
   if(isSegments9Model(model))return <Segments9Lab model={model} values={values} change={change}/>;
+  if(isEstimate9Model(model))return <Estimate9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

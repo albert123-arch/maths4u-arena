@@ -3156,3 +3156,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/line-segments` with 42 original questions, worked explanations and a 60-minute route. 9Gp.02 from SoW 41/9 and 47/7–8. Signed coordinate splits, midpoint and missing endpoints, symmetric kite, labelled steps, extensions and a tower with collinear corners. All 7 + 12 + 12 + 8 positions, exits and links.
 - Checked independent answers and self-checks, 911 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 110 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 26.1 · 0862 Stage 9 Surds
+
+- Added `/lessons/0862/stage-9/surds` with 29 original questions, worked explanations and a 60-minute route. 9Ni.04 and 9Ni.01 from SoW 3/5 and 7/2. Classify irrational roots, bracket and round with a midpoint test, transfer bounds to a rectangle diagonal, perimeters and surfaces of rotatable cubes. All 7 + 7 + 6 + 6 positions, exits and links.
+- Checked independent answers and self-checks, 913 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 44 task-version mappings and 22 read-only checksums.

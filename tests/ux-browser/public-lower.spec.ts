@@ -231,6 +231,7 @@ import {scaleArea9Deck} from "../../src/lib/public-s9-scale-and-area-factors-of-
 import {inputs9Deck} from "../../src/lib/public-s9-inputs-and-outputs-deck";
 import {pairs9Deck} from "../../src/lib/public-s9-linear-functions-deck";
 import {segments9Deck} from "../../src/lib/public-s9-line-segments-deck";
+import {estimate9Deck} from "../../src/lib/public-s9-surds-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1804,4 +1805,10 @@ checkLower(segments9Deck,[
   [3,[-5,7,7,-2,3,2,1,1],/point \(3, 1\)/],
   [18,[2,1,5,7,4,1],/left vertex \(-3, 1\)/],
   [32,[16,2,1,1],/current height 24/]
+]);
+
+checkLower(estimate9Deck,[
+  [3,[74,2,0,1,1],/8 < root < 9 · nearer 9/],
+  [15,[380,0,30,24,1],/7 < root < 8 · nearer 7/],
+  [23,[260,1,30,24,1],/6.3 < root < 6.4/]
 ]);

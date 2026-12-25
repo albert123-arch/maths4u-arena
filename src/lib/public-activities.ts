@@ -308,6 +308,7 @@ import {scaleArea9Labs} from "./public-s9-scale-and-area-factors-of-enlargement-
 import {inputs9Labs} from "./public-s9-inputs-and-outputs-tools";
 import {pairs9Labs} from "./public-s9-linear-functions-tools";
 import {segments9Labs} from "./public-s9-line-segments-tools";
+import {estimate9Labs} from "./public-s9-surds-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -572,6 +573,7 @@ export const activities={
   ...inputs9Labs,
   ...pairs9Labs,
   ...segments9Labs,
+  ...estimate9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
