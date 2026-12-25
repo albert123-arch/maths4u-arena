@@ -228,6 +228,7 @@ import {position9Deck} from "../../src/lib/public-s9-the-nth-term-deck";
 import {patterns9Deck} from "../../src/lib/public-s9-non-linear-sequences-deck";
 import {compound9Deck} from "../../src/lib/public-s9-compound-percentages-deck";
 import {scaleArea9Deck} from "../../src/lib/public-s9-scale-and-area-factors-of-enlargement-deck";
+import {inputs9Deck} from "../../src/lib/public-s9-inputs-and-outputs-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -250,6 +251,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-inputs-and-rules":"Use a rule in the forward direction",
   "lower-0862-s9-compound-percentages":"Use the new amount for the second percentage",
   "lower-0862-s9-sequencing":"Find the nth term of a linear sequence",
   "lower-0862-s9-expected-frequency":"Predict the number of successes",
@@ -1782,4 +1784,10 @@ checkLower(scaleArea9Deck,[
   [1,[8,5,3,1,1,0,1],/Perimeter 78 cm · area 360 cm²/],
   [17,[2,1,-1,3,1,1],/4 of 4 vertices/],
   [21,[4,6,2,3,0,0,1],/area 144 cm² · unequal factors/]
+]);
+
+checkLower(inputs9Deck,[
+  [1,[-4,1,3,5,-7,0,1,1],/-4 maps to -7/],
+  [18,[0,2,1,2,4,1,3,1],/inputs for 4 · -4 or 0/],
+  [25,[0,3,1,-2,-66,0,3,1],/inputs for -66 · -4/]
 ]);
