@@ -18,7 +18,9 @@ const nextConfig: NextConfig = {
       permanent: true,
     }];
   },
-  outputFileTracingIncludes: { "/*": ["./content/original/**/*.png", "./content/original/**/*.svg"] },
+  // The standalone server shares one asset tree. Trace it once with the API,
+  // otherwise every static lesson repeats the whole image catalogue during packaging.
+  outputFileTracingIncludes: { "/api/**": ["./content/original/**/*.png", "./content/original/**/*.svg"] },
   outputFileTracingExcludes: { "/*": ["./.env*", "./.local/**/*", "./tests/**/*", "./test-results/**/*", "./fixtures/**/*", "./dist/**/*"] },
 };
 

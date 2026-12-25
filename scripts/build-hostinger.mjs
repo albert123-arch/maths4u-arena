@@ -17,6 +17,10 @@ for (const command of [
   ["scripts/prepare-standalone.mjs"],
   ["scripts/package-hostinger.mjs"],
 ]) {
-  const result = spawnSync(process.execPath, command, { env: environment, stdio: "inherit" });
+  // Give only the Next build and its workers the heap used to verify the full catalogue.
+  const env = command[0] === "node_modules/next/dist/bin/next"
+    ? { ...environment, NODE_OPTIONS: [environment.NODE_OPTIONS, "--max-old-space-size=11264"].filter(Boolean).join(" ") }
+    : environment;
+  const result = spawnSync(process.execPath, command, { env, stdio: "inherit" });
   if (result.status !== 0) process.exit(result.status || 1);
 }

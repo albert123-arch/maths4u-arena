@@ -2926,3 +2926,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/large-and-small-distances` with 31 original questions, worked explanations and a 60-minute route. SoW 16/3 and 18/2 for 9Gg.02. Track a light signal, compare one-way and round-trip time, change eight metric prefixes, magnify specimens and count turns. Checked all 9 + 13 + 6 positions and exits.
 - Checked independent answers and self-checks, 822 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 168 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public release packaging
+
+- The first Hostinger build of e6d112ec generated 326 pages and exhausted the 6 GiB heap during file tracing. Keep the 7112 original figures in the shared standalone output through the API routes. Exclude the repeated include list from all 322 static public lessons. Use the verified 11 GiB heap ceiling for the Next build process and its workers only.
+- Checked route matching against the full public catalogue, source asset coverage, subprocess options, credential filtering and ESLint. The lesson content, runtime settings, access rules and database schema are unchanged.
