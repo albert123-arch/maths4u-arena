@@ -320,6 +320,7 @@ import {ratio9Labs} from "./public-s9-ratio-tools";
 import {backRatio9Labs} from "./public-s9-working-backwards-with-ratios-tools";
 import {directRate9Labs} from "./public-s9-direct-proportion-tools";
 import {fixedWork9Labs} from "./public-s9-inverse-proportion-tools";
+import {travel9Labs} from "./public-s9-travel-graphs-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -596,6 +597,7 @@ export const activities={
   ...backRatio9Labs,
   ...directRate9Labs,
   ...fixedWork9Labs,
+  ...travel9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

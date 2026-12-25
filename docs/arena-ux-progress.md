@@ -3216,3 +3216,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/inverse-proportion` with 21 original questions, worked explanations and a 60-minute route. 9Nf.07 from SoW 24/7 and 30/2. TWM.07 tests a fixed delay, percentage claim and strict deadline. Shared-scale work rectangles and a staffing comparison with the next smaller team. All 11 + 7 positions, exits and four chapter links.
 - Checked independent answers and self-checks, 935 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 52 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 30.1 · 0862 Stage 9 Travel graphs
+
+- Added `/lessons/0862/stage-9/travel-graphs` with 42 original questions, worked explanations and a 60-minute route. 9As.07, SoW 41/8 and 47/6. TWM.07 distinguishes a secant from a tangent. Seven graph settings with moving cursor, paired traces, switchable tangent and numerical data in prompts. All 6 + 10 + 15 + 8 positions and exits, checked using independent motion simulation, area sums and centred differences.
+- Checked independent answers and self-checks, 937 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 60 task-version mappings and 22 read-only checksums.

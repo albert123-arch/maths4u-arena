@@ -243,6 +243,7 @@ import {ratio9Deck} from "../../src/lib/public-s9-ratio-deck";
 import {backRatio9Deck} from "../../src/lib/public-s9-working-backwards-with-ratios-deck";
 import {directRate9Deck} from "../../src/lib/public-s9-direct-proportion-deck";
 import {fixedWork9Deck} from "../../src/lib/public-s9-inverse-proportion-deck";
+import {travel9Deck} from "../../src/lib/public-s9-travel-graphs-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -265,6 +266,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-compound-rates":"Read a rate from a distance graph",
   "lower-0862-s9-ratio-models":"Share a total in parts",
   "lower-0862-s9-linear-systems":"Match both conditions",
   "lower-0862-s9-draw-and-read-lines":"Build a table for an implicit line",
@@ -1874,4 +1876,8 @@ checkLower(directRate9Deck,[
 
 checkLower(fixedWork9Deck,[
   [10,[12,5,15,3,1],/new product 180 · time 12/], [18,[8,6,240,600,10,1,1],/13 workers/]
+]);
+
+checkLower(travel9Deck,[
+  [1,[0,30,0,1],/Trail 480/], [15,[3,50,0,1],/Shuttle 6/], [22,[4,50,0,1],/Aria 200 · Bo 200/], [33,[6,36,1,1],/tangent 12 m\/s/]
 ]);
