@@ -3111,3 +3111,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/inequalities` with 34 original questions, worked explanations and a 60-minute route. 9Ae.07 from SoW 9/9 and 15/3–4. Negative multipliers and reflection, compare linear graphs with a movable probe, draw strict and inclusive endpoints and intersect real-world restrictions. All 9 + 13 + 9 positions and exits.
 - Checked independent answers and self-checks, 894 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 50 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 20.R · 0862 Stage 9 Section 2 review
+
+- Added `/lessons/0862/stage-9/section-2-review` with 21 original questions, worked explanations and a 60-minute route. Section 2 review. Eleven objectives and eight readers from SoW 11, 15, 26, 33, 35, 40, 52 and 57. TWM.02, .03, .04, .05, .07 and .08 through generalisation, prediction, evidence, construction, challenge and improving estimates. All 5 + 6 + 7 positions, exits and links.
+- Checked independent answers and self-checks, 895 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 16 Practice views, 596 task-version mappings and 22 read-only checksums.

@@ -222,6 +222,7 @@ import {reverse9Deck} from "../../src/lib/public-s9-formulae-deck";
 import {trials9Deck} from "../../src/lib/public-s9-expected-and-relative-frequencies-deck";
 import {divide9Deck} from "../../src/lib/public-s9-equations-deck";
 import {bounds9Deck} from "../../src/lib/public-s9-inequalities-deck";
+import {sectionTwo9Deck} from "../../src/lib/public-s9-section-2-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1737,4 +1738,11 @@ checkLower(bounds9Deck,[
   [4,[6,4,3,0,27,0,1],/27 < 27 is false/],
   [12,[5,1,1,5],/5 belongs/],
   [22,[-2,6,1,0,3,1],/8 integers/]
+]);
+
+checkLower(sectionTwo9Deck,[
+  [3,[2,5,2,1,3,1],/weighted sum 170 · estimate 17/],
+  [11,[5,3,0,0,2,1,1],/Different types · 30 of 56/],
+  [12,[1,42,5],/60° split into 30°/],
+  [18,[7,8,4,5,25,2,1],/60 > 60 is false/]
 ]);
