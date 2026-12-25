@@ -282,6 +282,7 @@ import {grouped9Labs} from "./public-s9-analysing-and-comparing-grouped-data-too
 import {graphNews9Labs} from "./public-s9-interpreting-graphs-and-fake-news-tools";
 import {mirrorPlanes9Labs} from "./public-s9-symmetry-in-three-dimensions-tools";
 import {enlargeFrom9Labs} from "./public-s9-enlargement-tools";
+import {routes9Labs} from "./public-s9-combinations-of-transformations-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -520,6 +521,7 @@ export const activities={
   ...graphNews9Labs,
   ...mirrorPlanes9Labs,
   ...enlargeFrom9Labs,
+  ...routes9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

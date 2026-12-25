@@ -217,6 +217,7 @@ export const lowerLessons=[
   lower(9,"12.2","Interpreting graphs and ‘fake news’","graphNews9","interpreting-graphs-and-fake-news","chart-choices","data-collection","compare-and-question"),
   lower(9,"13.1","Symmetry in three dimensions","mirrorPlanes9","symmetry-in-three-dimensions","surface-symmetry"),
   lower(9,"13.2","Enlargement","enlargeFrom9","enlargement","scale-and-area"),
+  lower(9,"13.3","Combinations of transformations","routes9","combinations-of-transformations","rigid-moves"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
