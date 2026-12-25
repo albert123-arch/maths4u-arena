@@ -2931,3 +2931,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - The first Hostinger build of e6d112ec generated 326 pages and exhausted the 6 GiB heap during file tracing. Keep the 7112 original figures in the shared standalone output through the API routes. Exclude the repeated include list from all 322 static public lessons. Use the verified 11 GiB heap ceiling for the Next build process and its workers only.
 - Checked route matching against the full public catalogue, source asset coverage, subprocess options, credential filtering and ESLint. The lesson content, runtime settings, access rules and database schema are unchanged.
+
+### 2026-12-25 · Public lesson 6.2 · 0862 Stage 9 Units for mass and capacity
+
+- Added `/lessons/0862/stage-9/units-for-mass-and-capacity` with 42 original questions, worked explanations and a 60-minute route. SoW 16/3 and 18/2, 9Gg.02. Compare mass and capacity, estimate portions and correct unit errors. Rotatable tanks link changes in dimensions, depth and capacity. Four models cover all 15 + 12 + 12 positions, then three exits.
+- Checked independent answers and self-checks, 824 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 168 task-version mappings and 22 read-only checksums.

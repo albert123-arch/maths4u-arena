@@ -186,6 +186,7 @@ import {discsFrames9Deck} from "../../src/lib/public-s9-discs-frames-and-rings-d
 import {order9Deck} from "../../src/lib/public-s9-order-of-operations-deck";
 import {bracketsBars9Deck} from "../../src/lib/public-s9-brackets-fraction-bars-and-substitution-deck";
 import {distances9Deck} from "../../src/lib/public-s9-large-and-small-distances-deck";
+import {massCapacity9Deck} from "../../src/lib/public-s9-units-for-mass-and-capacity-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1527,4 +1528,9 @@ checkLower(bracketsBars9Deck,[
 
 checkLower(distances9Deck,[
   [1,[1,5,0,100,1],/31536000 seconds · separation 9460800000000 km/], [7,[1.2,1,2,4,1],/1.2 × 10⁻⁵ m/], [8,[8,-6,3,-6,3,0],/Image A 8 mm/], [27,[4.8,4,1.6,1,1,90],/Exact 3 × 10⁴ turns/]
+]);
+
+checkLower(massCapacity9Deck,[
+  [1,[2,0,3,4,1,1],/2 mL = 0.002 L/], [5,[3,334,2,1],/1002 mg = 1.002 g/],
+  [28,[30,16,5,25,1,65,1],/Full 2400000 L · contents 600000 L/], [35,[45,63,300,1],/2835 mL · 9 full · 135 mL left/]
 ]);
