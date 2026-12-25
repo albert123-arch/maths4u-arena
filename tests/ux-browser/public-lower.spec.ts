@@ -177,6 +177,7 @@ import {smallNumbers9Deck} from "../../src/lib/public-s9-small-numbers-deck";
 import {squaresOnRight9Deck} from "../../src/lib/public-s9-squares-on-a-right-triangle-deck";
 import {hypotenuse9Deck} from "../../src/lib/public-s9-the-hypotenuse-deck";
 import {shorterSide9Deck} from "../../src/lib/public-s9-a-shorter-side-deck";
+import {linkedTriangles9Deck} from "../../src/lib/public-s9-linked-triangles-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1480,4 +1481,8 @@ checkLower(hypotenuse9Deck,[
 
 checkLower(shorterSide9Deck,[
   [1,[10,6],/Missing leg · 8/], [10,[25,15,20,1,1],/Heights A 20 · B 15/], [12,[3,4,25,1],/Width 15.00 · height 20.00/], [13,[5,144,9],/Left length 13 · right length 15/]
+]);
+
+checkLower(linkedTriangles9Deck,[
+  [1,[4,4,7,1,1],/AC² = 32 · AD² = 81 · AD = 9/], [4,[9,144,16],/Left length 15 · right length 20/], [8,[5,12,9],/Left slope 13 · right slope 15/]
 ]);
