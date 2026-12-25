@@ -190,6 +190,7 @@ import {massCapacity9Deck} from "../../src/lib/public-s9-units-for-mass-and-capa
 import {digitalStorage9Deck} from "../../src/lib/public-s9-digital-storage-deck";
 import {interpretResults9Deck} from "../../src/lib/public-s9-interpreting-and-discussing-results-deck";
 import {stemsPolygons9Deck} from "../../src/lib/public-s9-stem-and-leaf-diagrams-and-frequency-polygons-deck";
+import {chooseDisplay9Deck} from "../../src/lib/public-s9-choosing-a-representation-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1556,4 +1557,9 @@ checkLower(interpretResults9Deck,[
 checkLower(stemsPolygons9Deck,[
   [1,[1,1,4,1],/Median 19.5 · range 20.*Median 21 · range 17/], [6,[1,2,5,1,0],/First \(15, 6\).*second \(15, 2\)/],
   [15,[2,3,5,1,1],/First \(50, 9\).*second \(50, 6\)/], [16,[4,1,3,1],/Median 35 · range 15.*range 22/]
+]);
+
+checkLower(chooseDisplay9Deck,[
+  [1,[2,2,1],/22 art · 16 science · 40 pupils/], [2,[5,1,12],/12 visits · 54 in the week/],
+  [3,[4,1,1],/18 of 30 · 60%.*24 of 40 · 60%/], [6,[2,5,8,1],/Pair \(5, 9\).*Positive with scatter/]
 ]);
