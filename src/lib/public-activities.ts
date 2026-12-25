@@ -229,6 +229,7 @@ import {graphReview8Labs} from "./public-s8-graphs-review-tools";
 import {lineProject8Labs} from "./public-s8-straight-line-mix-up-tools";
 import {simplifyRatios8Labs} from "./public-s8-simplifying-ratios-tools";
 import {shareRatios8Labs} from "./public-s8-sharing-in-a-ratio-tools";
+import {ratioDirect8Labs} from "./public-s8-ratio-and-direct-proportion-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -414,6 +415,7 @@ export const activities={
   ...lineProject8Labs,
   ...simplifyRatios8Labs,
   ...shareRatios8Labs,
+  ...ratioDirect8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

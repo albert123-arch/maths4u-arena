@@ -2721,3 +2721,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/sharing-in-a-ratio` with 40 original questions, worked explanations and a 60-minute route. SoW 28/4, 8Nf.11. All 37 ordered positions plus three exits. Find one part, test whole shares under simplified and unsimplified weights, trace a full triangle or rectangle and allocate a fund according to contributions or shortfall.
 - Checked independent answers and self-checks, 739 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 12.3 · 0862 Stage 8 Ratio and direct proportion
+
+- Added `/lessons/0862/stage-8/ratio-and-direct-proportion` with 39 original questions, worked explanations and a 60-minute route. SoW 28/3, 8Nf.09 with 8Nf.10. The 36 section positions lead into three exits. Compare equal wholes, scale two quantities together, predict admissible totals and settle close comparisons by exact fractions.
+- Checked independent answers and self-checks, 742 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
