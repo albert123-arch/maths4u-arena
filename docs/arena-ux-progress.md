@@ -2841,3 +2841,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/representing-data` with 46 original questions, worked explanations and a 60-minute route. SoW 55/4, 55/6 and 59/2, 8Ss.03 and .05. A set of twenty paired observations links a scatter diagram, Venn regions and a Carroll table. Compare totals and proportions, spot an unusual observation and distinguish association from causation. Includes 24 + 19 positions and three exits.
 - Checked independent answers and self-checks, 788 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 248 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 16.6 · 0862 Stage 8 Using statistics
+
+- Added `/lessons/0862/stage-8/using-statistics` with 45 original questions, worked explanations and a 60-minute route. SoW 55/2, 55/5–6, 57/2 and 61/2, 8Ss.01, .04 and .05. Compare means, medians, modes and spread on one scale, unpack a frequency table, test dice predictions and challenge claims about a wider population. Includes 28 + 14 positions and exits.
+- Checked independent answers and self-checks, 790 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 374 task-version mappings and 22 read-only checksums.
