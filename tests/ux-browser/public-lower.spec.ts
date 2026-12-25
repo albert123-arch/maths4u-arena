@@ -244,6 +244,7 @@ import {backRatio9Deck} from "../../src/lib/public-s9-working-backwards-with-rat
 import {directRate9Deck} from "../../src/lib/public-s9-direct-proportion-deck";
 import {fixedWork9Deck} from "../../src/lib/public-s9-inverse-proportion-deck";
 import {travel9Deck} from "../../src/lib/public-s9-travel-graphs-deck";
+import {realGraphs9Deck} from "../../src/lib/public-s9-graphs-in-real-life-contexts-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1880,4 +1881,8 @@ checkLower(fixedWork9Deck,[
 
 checkLower(travel9Deck,[
   [1,[0,30,0,1],/Trail 480/], [15,[3,50,0,1],/Shuttle 6/], [22,[4,50,0,1],/Aria 200 · Bo 200/], [33,[6,36,1,1],/tangent 12 m\/s/]
+]);
+
+checkLower(realGraphs9Deck,[
+  [3,[0,30,1],/A 24 · B 24/], [17,[3,30,1],/P 48 · Q 48/], [20,[12,3,450,1,1],/Steady 32 · Staged 34/]
 ]);

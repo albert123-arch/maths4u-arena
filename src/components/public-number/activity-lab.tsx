@@ -262,6 +262,7 @@ import {isBackRatio9Model} from "@/lib/public-s9-working-backwards-with-ratios-t
 import {isDirectRate9Model} from "@/lib/public-s9-direct-proportion-tools";
 import {isFixedWork9Model} from "@/lib/public-s9-inverse-proportion-tools";
 import {isTravel9Model} from "@/lib/public-s9-travel-graphs-tools";
+import {isRealGraphs9Model} from "@/lib/public-s9-graphs-in-real-life-contexts-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -649,6 +650,7 @@ const BackRatio9Lab=dynamic(()=>import("./s9-working-backwards-with-ratios-lab")
 const DirectRate9Lab=dynamic(()=>import("./s9-direct-proportion-lab"));
 const FixedWork9Lab=dynamic(()=>import("./s9-inverse-proportion-lab"));
 const Travel9Lab=dynamic(()=>import("./s9-travel-graphs-lab"));
+const RealGraphs9Lab=dynamic(()=>import("./s9-graphs-in-real-life-contexts-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -976,6 +978,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isDirectRate9Model(model))return <DirectRate9Lab model={model} values={values} change={change}/>;
   if(isFixedWork9Model(model))return <FixedWork9Lab model={model} values={values} change={change}/>;
   if(isTravel9Model(model))return <Travel9Lab model={model} values={values} change={change}/>;
+  if(isRealGraphs9Model(model))return <RealGraphs9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
