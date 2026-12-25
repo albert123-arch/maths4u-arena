@@ -193,11 +193,12 @@ export const lowerLessons=[
   lower(9,"2.4","Linked triangles","linkedTriangles9","linked-triangles","pythagoras"),
   lower(9,"3.0","Data collection and sampling","dataSampling9","data-collection-and-sampling","data-collection"),
   lower(9,"3.1","Choose one investigation","investigation9","choose-one-investigation","data-collection"),
+  lower(9,"4.1","Circumference of a circle","circumference9","circumference-of-a-circle","circles-compound"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
   8:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Distance, area and volume","16":"Interpreting and discussing results"},
-  9:{"1":"Indices and standard form","2":"Pythagoras’ theorem","3":"Data collection and sampling"}
+  9:{"1":"Indices and standard form","2":"Pythagoras’ theorem","3":"Data collection and sampling","4":"Area and circumference of a circle"}
 };
 export const lowerReaderPath=(topic:LowerReader)=>"/courses/maths4u-0862-stage-"+topic.split("-")[2].slice(1)+"/topics/"+topic;
 export const lowerLessonsFor=(topic:string)=>lowerLessons.filter(item=>item.topic===topic||item.related.some(id=>id===topic));

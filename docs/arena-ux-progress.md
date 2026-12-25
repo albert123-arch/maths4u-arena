@@ -2896,3 +2896,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/choose-one-investigation` with 20 original questions, worked explanations and a 60-minute route. SoW 53/2–3, 55/2, 59/2, 9Ss.01–02 and TWM.08. Five original investigations let pupils collect simulated data, compare pilot and full samples, present evidence and improve a plan. All 15 project positions, K2, T6, three exits and both Chapter 3 routes verified.
 - Checked independent answers and self-checks, 810 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 60 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 4.1 · 0862 Stage 9 Circumference of a circle
+
+- Added `/lessons/0862/stage-9/circumference-of-a-circle` with 22 original questions, worked explanations and a 60-minute route. SoW 16/2 and 18/3–4, 9Gg.01 with TWM.07–08. Unroll a wheel, compare values of π, trace five boundary types, critique a join and measure extra distance between circular lanes. Covered 8 + 7 + 4 positions and exits.
+- Checked independent answers and self-checks, 812 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.

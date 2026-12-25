@@ -180,6 +180,7 @@ import {shorterSide9Deck} from "../../src/lib/public-s9-a-shorter-side-deck";
 import {linkedTriangles9Deck} from "../../src/lib/public-s9-linked-triangles-deck";
 import {dataSampling9Deck} from "../../src/lib/public-s9-data-collection-and-sampling-deck";
 import {investigation9Deck} from "../../src/lib/public-s9-choose-one-investigation-deck";
+import {circumference9Deck} from "../../src/lib/public-s9-circumference-of-a-circle-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -202,6 +203,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-circles-compound":"Walk around a circular track",
   "lower-0862-s9-data-collection":"Choose the kind of data",
   "lower-0862-s9-pythagoras":"Find the direct distance",
   "lower-0862-s9-standard-form":"Shift the place values",
@@ -1496,4 +1498,8 @@ checkLower(dataSampling9Deck,[
 
 checkLower(investigation9Deck,[
   [1,[1,6,1,1,1],/Mean · Captions 4 · Articles 6/], [11,[4,6,1,3,1],/Range · Shade 12 · Sun 28/], [14,[5,6,1,2,1],/Median · West 14 · East 13/], [17,[3,10,1],/ticks 12/]
+]);
+
+checkLower(circumference9Deck,[
+  [1,[16,360,0],/Travel 50.265/], [8,[100,0,1],/Diameter 31.831/], [11,[10,18,3,3],/Perimeter 46 \+ 5π/], [18,[22,1.5,3,0,1],/extra 28.27 m/]
 ]);
