@@ -318,6 +318,7 @@ import {scaledRows9Labs} from "./public-s9-harder-cases-tools";
 import {fix9Labs} from "./public-s9-bearings-and-distances-tools";
 import {ratio9Labs} from "./public-s9-ratio-tools";
 import {backRatio9Labs} from "./public-s9-working-backwards-with-ratios-tools";
+import {directRate9Labs} from "./public-s9-direct-proportion-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -592,6 +593,7 @@ export const activities={
   ...fix9Labs,
   ...ratio9Labs,
   ...backRatio9Labs,
+  ...directRate9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

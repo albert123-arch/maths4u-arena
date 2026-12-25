@@ -3206,3 +3206,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/working-backwards-with-ratios` with 23 original questions, worked explanations and a 60-minute route. 9Nf.08, SoW 24/8 and 30/3. Added TWM.04 by testing proposed counts and polygon designs. A movable bracket identifies a share or gap, and an angle display checks strict convexity. Full 13 + 7 positions, linked ratios and three exits.
 - Checked independent answers and self-checks, 931 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 52 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 29.3 · 0862 Stage 9 Direct proportion
+
+- Added `/lessons/0862/stage-9/direct-proportion` with 23 original questions, worked explanations and a 60-minute route. 9Nf.07, SoW 24/7 and 30/2. TWM.07 critiques fixed fees and purchase constraints. Reversible double number line with additive charge, pack comparison, classroom exchange rates and fixed-team bridge model. Complete 14 + 6 positions and exits.
+- Checked independent answers and self-checks, 933 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 52 task-version mappings and 22 read-only checksums.
