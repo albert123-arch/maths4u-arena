@@ -2981,3 +2981,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/mutually-exclusive-events` with 32 original questions, worked explanations and a 60-minute route. 9Sp.01 and SoW 31/2, 33/2. Decide when to add, challenge a partition, balance linked probabilities and test exact prime counts against rounded displays. All 9 + 8 + 6 + 6 positions and exits.
 - Checked independent answers and self-checks, 842 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 62 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 10.R · 0862 Stage 9 Section 1 review
+
+- Added `/lessons/0862/stage-9/section-1-review` with 22 original questions, worked explanations and a 60-minute route. Section 1 review across 11 readers and 12 objectives. SoW 5, 8, 11, 18, 21, 23, 33, 55 and 57. Test special cases, generalise, challenge evidence and improve a sampling frame. All 7 + 7 + 5 positions, three exits, two rotatable prisms and Chapter 10 links.
+- Checked independent answers and self-checks, 844 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 22 Practice views, 812 task-version mappings and 22 read-only checksums.

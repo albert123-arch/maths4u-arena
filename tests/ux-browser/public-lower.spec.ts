@@ -196,6 +196,7 @@ import {prismArea9Deck} from "../../src/lib/public-s9-surface-area-of-a-prism-de
 import {pendants9Deck} from "../../src/lib/public-s9-pendant-design-and-plane-symmetry-deck";
 import {rationalTypes9Deck} from "../../src/lib/public-s9-rational-and-irrational-numbers-deck";
 import {exclusive9Deck} from "../../src/lib/public-s9-mutually-exclusive-events-deck";
+import {sectionOne9Deck} from "../../src/lib/public-s9-section-1-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1592,4 +1593,8 @@ checkLower(rationalTypes9Deck,[
 
 checkLower(exclusive9Deck,[
   [1,[18,8,9,1,1],/100% · Complete/],[24,[24,2,1,1,1],/9\/20, 3\/10, 1\/4 · rounded sum 1.1/],[27,[200,38,76,1],/75, 76/]
+]);
+
+checkLower(sectionOne9Deck,[
+  [3,[10,4,13,1,100,15,1],/total 520/],[4,[4,4,3,1],/fiction 12 · information 8/],[6,[-2,3,2,2,3],/A 14 · B 38 · C 0/],[9,[3,4,8,1],/Strong negative/],[14,[16,15,18,0,2,0,0,1],/fabric ≈ 852/],[16,[27,12,2,1],/√39 · Irrational/],[22,[12,3,10,5,4],/probability 1\/6/]
 ]);

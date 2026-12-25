@@ -209,6 +209,7 @@ export const lowerLessons=[
   lower(9,"8.3","Pendant design and plane symmetry","pendants9","pendant-design-and-plane-symmetry","surface-symmetry","units-volume"),
   lower(9,"9.1","Rational and irrational numbers","rationalTypes9","rational-and-irrational-numbers","number-types"),
   lower(9,"10.1","Mutually exclusive events","exclusive9","mutually-exclusive-events","outcomes"),
+  lower(9,"10.R","Section 1 review","sectionOne9","section-1-review","indices","units-volume","data-collection","circles-compound","expressions","standard-form","chart-choices","pythagoras","surface-symmetry","number-types","outcomes"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
