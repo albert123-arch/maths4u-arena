@@ -234,6 +234,7 @@ import {segments9Deck} from "../../src/lib/public-s9-line-segments-deck";
 import {estimate9Deck} from "../../src/lib/public-s9-surds-deck";
 import {plotLine9Deck} from "../../src/lib/public-s9-plotting-functions-deck";
 import {lineRule9Deck} from "../../src/lib/public-s9-deducing-equations-from-graphs-deck";
+import {crossing9Deck} from "../../src/lib/public-s9-solving-simultaneous-equations-graphically-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -256,6 +257,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-linear-systems":"Match both conditions",
   "lower-0862-s9-draw-and-read-lines":"Build a table for an implicit line",
   "lower-0862-s9-inputs-and-rules":"Use a rule in the forward direction",
   "lower-0862-s9-compound-percentages":"Use the new amount for the second percentage",
@@ -1827,4 +1829,8 @@ checkLower(lineRule9Deck,[
   [6,[1,0,-3,0,0,1],/Vertical · x = -3/],
   [69,[3,2,9,0,1,1],/Gradient -3\/2 · intercept 9\/2/],
   [81,[-2,1,5,1,0,1],/Gradient -2 · intercept -5/]
+]);
+
+checkLower(crossing9Deck,[
+  [1,[1,1,7,1,-1,1,1,1],/Common point \(4, 3\)/], [9,[-2,1,4,-4,2,-6,1,1],/Parallel/]
 ]);

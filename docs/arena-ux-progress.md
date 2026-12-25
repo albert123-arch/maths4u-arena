@@ -3171,3 +3171,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/deducing-equations-from-graphs` with 95 original questions, worked explanations and a 60-minute route. 9As.06 from SoW 41/7 and 47/4. TWM.05–06 through signed triangles, horizontal and vertical exceptions, classifying equations and reflecting a graph. Corrected the fractional intercept of D in independent QA. All 27 + 35 + 18 + 12 positions and exits.
 - Checked independent answers and self-checks, 917 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 64 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 27.3 · 0862 Stage 9 Solving simultaneous equations graphically
+
+- Added `/lessons/0862/stage-9/solving-simultaneous-equations-graphically` with 18 original questions, worked explanations and a 60-minute route. 9Ae.06 from SoW 13/3. TWM.07 by critiquing reversed coordinates and dependent conditions. Two-line plotter with exact signed coordinates, parallel and coincident lines, constructions and triangle area. All 10 + 5 positions and three exits.
+- Checked independent answers and self-checks, 919 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 48 task-version mappings and 22 read-only checksums.
