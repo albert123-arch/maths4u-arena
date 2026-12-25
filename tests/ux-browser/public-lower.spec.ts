@@ -213,6 +213,7 @@ import {expandAreas9Deck} from "../../src/lib/public-s9-expanding-the-product-of
 import {inspect9Deck} from "../../src/lib/public-s9-expanding-by-inspection-deck";
 import {monomials9Deck} from "../../src/lib/public-s9-simplifying-algebraic-expressions-deck";
 import {cancel9Deck} from "../../src/lib/public-s9-simplifying-algebraic-fractions-deck";
+import {combined9Deck} from "../../src/lib/public-s9-independent-and-combined-events-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1682,4 +1683,8 @@ checkLower(monomials9Deck,[
 
 checkLower(cancel9Deck,[
   [2,[4,5,-1,-4,1],/Original has no value at x = -4/],[11,[3,6,4,5,1,1],/Area 153 · width 17/],[22,[7,3,1,1],/Border 120 · one strip 30 · length 10/]
+]);
+
+checkLower(combined9Deck,[
+  [1,[3,5,2,0,1,1,1],/Same type · 28 of 90 · probability 14\/45/],[10,[40,75,25,5,1],/B overall · probability 9\/20 · dependent/],[40,[2,3,3,1,50],/Exactly one marked · 11\/20 · observed/]
 ]);

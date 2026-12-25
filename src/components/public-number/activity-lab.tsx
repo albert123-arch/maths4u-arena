@@ -232,6 +232,7 @@ import {isExpandAreas9Model} from "@/lib/public-s9-expanding-the-product-of-two-
 import {isInspect9Model} from "@/lib/public-s9-expanding-by-inspection-tools";
 import {isMonomials9Model} from "@/lib/public-s9-simplifying-algebraic-expressions-tools";
 import {isCancel9Model} from "@/lib/public-s9-simplifying-algebraic-fractions-tools";
+import {isCombined9Model} from "@/lib/public-s9-independent-and-combined-events-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -589,6 +590,7 @@ const ExpandAreas9Lab=dynamic(()=>import("./s9-expanding-the-product-of-two-alge
 const Inspect9Lab=dynamic(()=>import("./s9-expanding-by-inspection-lab"));
 const Monomials9Lab=dynamic(()=>import("./s9-simplifying-algebraic-expressions-lab"));
 const Cancel9Lab=dynamic(()=>import("./s9-simplifying-algebraic-fractions-lab"));
+const Combined9Lab=dynamic(()=>import("./s9-independent-and-combined-events-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -886,6 +888,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isInspect9Model(model))return <Inspect9Lab model={model} values={values} change={change}/>;
   if(isMonomials9Model(model))return <Monomials9Lab model={model} values={values} change={change}/>;
   if(isCancel9Model(model))return <Cancel9Lab model={model} values={values} change={change}/>;
+  if(isCombined9Model(model))return <Combined9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

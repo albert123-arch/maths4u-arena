@@ -3066,3 +3066,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/simplifying-algebraic-fractions` with 31 original questions, worked explanations and a 60-minute route. 9Ae.02 and SoW 24/9, 26/4. Preserve excluded inputs, simplify complete factors and reconstruct lengths with tiles and four border strips. Extended the coefficient range of the Stage 9 board for the new fractions. All 10 + 11 + 7 positions, exits and four links.
 - Checked independent answers and self-checks, 876 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 58 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 16.1 · 0862 Stage 9 Independent and combined events
+
+- Added `/lessons/0862/stage-9/independent-and-combined-events` with 63 original questions, worked explanations and a 60-minute route. 9Sp.02–03 and TWM.07 from SoW 31/3–4 and 33/3–5. Compare sampling rules, audit independence in six samples, simulate unequal spinners and calculate paths with two and three types. All 9 + 10 + 14 + 9 + 11 + 7 positions, exits and chapter navigation.
+- Checked independent answers and self-checks, 878 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 62 task-version mappings and 22 read-only checksums.

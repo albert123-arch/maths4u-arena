@@ -291,6 +291,7 @@ import {expandAreas9Labs} from "./public-s9-expanding-the-product-of-two-algebra
 import {inspect9Labs} from "./public-s9-expanding-by-inspection-tools";
 import {monomials9Labs} from "./public-s9-simplifying-algebraic-expressions-tools";
 import {cancel9Labs} from "./public-s9-simplifying-algebraic-fractions-tools";
+import {combined9Labs} from "./public-s9-independent-and-combined-events-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -538,6 +539,7 @@ export const activities={
   ...inspect9Labs,
   ...monomials9Labs,
   ...cancel9Labs,
+  ...combined9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
