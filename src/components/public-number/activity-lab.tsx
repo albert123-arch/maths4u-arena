@@ -218,6 +218,7 @@ import {isRationalTypes9Model} from "@/lib/public-s9-rational-and-irrational-num
 import {isExclusive9Model} from "@/lib/public-s9-mutually-exclusive-events-tools";
 import {isLimits9Model} from "@/lib/public-s9-upper-and-lower-limits-tools";
 import {isPowerScale9Model} from "@/lib/public-s9-multiplying-and-dividing-by-powers-of-10-tools";
+import {isFurtherDecimal9Model} from "@/lib/public-s9-further-multiplication-and-division-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -561,6 +562,7 @@ const RationalTypes9Lab=dynamic(()=>import("./s9-rational-and-irrational-numbers
 const Exclusive9Lab=dynamic(()=>import("./s9-mutually-exclusive-events-lab"));
 const Limits9Lab=dynamic(()=>import("./s9-upper-and-lower-limits-lab"));
 const PowerScale9Lab=dynamic(()=>import("./s9-multiplying-and-dividing-by-powers-of-10-lab"));
+const FurtherDecimal9Lab=dynamic(()=>import("./s9-further-multiplication-and-division-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -844,6 +846,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isExclusive9Model(model))return <Exclusive9Lab model={model} values={values} change={change}/>;
   if(isLimits9Model(model))return <Limits9Lab model={model} values={values} change={change}/>;
   if(isPowerScale9Model(model))return <PowerScale9Lab model={model} values={values} change={change}/>;
+  if(isFurtherDecimal9Model(model))return <FurtherDecimal9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

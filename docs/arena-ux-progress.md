@@ -2996,3 +2996,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/multiplying-and-dividing-by-powers-of-10` with 55 original questions, worked explanations and a 60-minute route. 9Np.01 and SoW 3/6, 5/5–6. Shift digits between fixed columns, compare inverse operations and extend one-step rows to a gridded rotatable cube. Test ratio direction and recover missing powers. All 23 + 29 positions and exits.
 - Checked independent answers and self-checks, 848 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 80 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 11.3 · 0862 Stage 9 Further multiplication and division
+
+- Added `/lessons/0862/stage-9/further-multiplication-and-division` with 44 original questions, worked explanations and a 60-minute route. 9Nf.06, SoW 24/6 and 26/6, TWM.02. Compare lattice and area products, generalise the effect of decimal factors and check layouts and fuel prices. All 7 + 16 + 12 + 6 positions and exits. Verified Chapter 11 links.
+- Checked independent answers and self-checks, 850 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 54 task-version mappings and 22 read-only checksums.

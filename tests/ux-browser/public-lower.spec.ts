@@ -199,6 +199,7 @@ import {exclusive9Deck} from "../../src/lib/public-s9-mutually-exclusive-events-
 import {sectionOne9Deck} from "../../src/lib/public-s9-section-1-review-deck";
 import {limits9Deck} from "../../src/lib/public-s9-upper-and-lower-limits-deck";
 import {powerScale9Deck} from "../../src/lib/public-s9-multiplying-and-dividing-by-powers-of-10-deck";
+import {furtherDecimal9Deck} from "../../src/lib/public-s9-further-multiplication-and-division-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1608,4 +1609,8 @@ checkLower(limits9Deck,[
 
 checkLower(powerScale9Deck,[
   [3,[34,2,-4,1,1],/0.34 ÷ 10\^\(-4\) = 3400/],[39,[3,2,-2,14,1],/8 × 0.000001 = 0.000008/]
+]);
+
+checkLower(furtherDecimal9Deck,[
+  [5,[67,38,1,2,4,1],/6.7 × 0.38 = 2.546/],[10,[50,200,25,1],/A = 1 · B = 1\/8 · C = 1\/4 · D = 2/],[37,[60,40,12,8,1,1],/7 × 3 = 21 · unused 3.84/],[38,[375,68,174,1,1],/26.25 L · \$44.63/]
 ]);

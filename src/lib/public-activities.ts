@@ -277,6 +277,7 @@ import {rationalTypes9Labs} from "./public-s9-rational-and-irrational-numbers-to
 import {exclusive9Labs} from "./public-s9-mutually-exclusive-events-tools";
 import {limits9Labs} from "./public-s9-upper-and-lower-limits-tools";
 import {powerScale9Labs} from "./public-s9-multiplying-and-dividing-by-powers-of-10-tools";
+import {furtherDecimal9Labs} from "./public-s9-further-multiplication-and-division-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -510,6 +511,7 @@ export const activities={
   ...exclusive9Labs,
   ...limits9Labs,
   ...powerScale9Labs,
+  ...furtherDecimal9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
