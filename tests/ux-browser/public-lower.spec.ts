@@ -150,6 +150,7 @@ import {ratioReview8Deck} from "../../src/lib/public-s8-ratio-and-proportion-rev
 import {calculateProbabilities8Deck} from "../../src/lib/public-s8-calculating-probabilities-deck";
 import {experimentalProb8Deck} from "../../src/lib/public-s8-experimental-and-theoretical-probabilities-deck";
 import {probabilityReview8Deck} from "../../src/lib/public-s8-probability-review-deck";
+import {highFives8Deck} from "../../src/lib/public-s8-high-fives-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1271,4 +1272,9 @@ checkLower(probabilityReview8Deck,[
   [1,[625,1],/Event 5\/8 · complement 3\/8/],
   [6,[3,4,0,4,0],/3 of 12 · Event 1\/4/],
   [11,[10,30,20,40],/Combined 30 of 100 · fraction 3\/10/]
+]);
+
+checkLower(highFives8Deck,[
+  [1,[6,100,1,1],/Top score 35 of 100 · model 11\/36/],
+  [2,[4,7,6,1],/24 − 20 = 4 pairs · probability 1\/7/]
 ]);

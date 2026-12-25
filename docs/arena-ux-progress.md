@@ -2746,3 +2746,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/probability-review` with 20 original questions, worked explanations and a 60-minute route. SoW 29/2–5, 31/2–4 and 33/2–3, 8Sp.01–.04. The eleven review positions lead to an audit of probability claims, small and large samples and three exits. Checked all three chapter links at both widths.
 - Checked independent answers and self-checks, 751 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 142 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 13.P · 0862 Stage 8 Project 5 · High fives
+
+- Added `/lessons/0862/stage-8/high-fives` with 20 original questions, worked explanations and a 60-minute route. SoW 31/3–4, 33/2–3 and 8Sp.02–.04. All fourteen project positions, three extensions and three exits. Compare replayable trials with counts from nested rectangles, account for ties and test unequal wheel sizes. Verified every maximum on grids up to 10 by 10 and all four chapter links.
+- Checked independent answers and self-checks, 754 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 142 task-version mappings and 22 read-only checksums.
