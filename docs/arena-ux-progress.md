@@ -3176,3 +3176,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/solving-simultaneous-equations-graphically` with 18 original questions, worked explanations and a 60-minute route. 9Ae.06 from SoW 13/3. TWM.07 by critiquing reversed coordinates and dependent conditions. Two-line plotter with exact signed coordinates, parallel and coincident lines, constructions and triangle area. All 10 + 5 positions and three exits.
 - Checked independent answers and self-checks, 919 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 48 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 27.4 · 0862 Stage 9 Approximate solutions
+
+- Added `/lessons/0862/stage-9/approximate-solutions` with 14 original questions, worked explanations and a 60-minute route. 9Ae.06 and TWM.07 from SoW 13/3. Evaluate precision, compare competing readings and diagnose early rounding with a three-scale plot and signed discrepancies. W7, D1a–D5b and three exits. Checked readings by bisection and the required decimal places.
+- Checked independent answers and self-checks, 921 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 48 task-version mappings and 22 read-only checksums.

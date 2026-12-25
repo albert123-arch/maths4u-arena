@@ -312,6 +312,7 @@ import {estimate9Labs} from "./public-s9-surds-tools";
 import {plotLine9Labs} from "./public-s9-plotting-functions-tools";
 import {lineRule9Labs} from "./public-s9-deducing-equations-from-graphs-tools";
 import {crossing9Labs} from "./public-s9-solving-simultaneous-equations-graphically-tools";
+import {lens9Labs} from "./public-s9-approximate-solutions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -580,6 +581,7 @@ export const activities={
   ...plotLine9Labs,
   ...lineRule9Labs,
   ...crossing9Labs,
+  ...lens9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

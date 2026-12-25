@@ -235,6 +235,7 @@ import {estimate9Deck} from "../../src/lib/public-s9-surds-deck";
 import {plotLine9Deck} from "../../src/lib/public-s9-plotting-functions-deck";
 import {lineRule9Deck} from "../../src/lib/public-s9-deducing-equations-from-graphs-deck";
 import {crossing9Deck} from "../../src/lib/public-s9-solving-simultaneous-equations-graphically-deck";
+import {lens9Deck} from "../../src/lib/public-s9-approximate-solutions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1833,4 +1834,8 @@ checkLower(lineRule9Deck,[
 
 checkLower(crossing9Deck,[
   [1,[1,1,7,1,-1,1,1,1],/Common point \(4, 3\)/], [9,[-2,1,4,-4,2,-6,1,1],/Parallel/]
+]);
+
+checkLower(lens9Deck,[
+  [1,[2,1,-1,6,1,0,0,1],/Point \(1.7, 4.3\)/], [9,[2,-3,-5,1,2,0,0,1],/vertical errors 0 and -0.01/]
 ]);
