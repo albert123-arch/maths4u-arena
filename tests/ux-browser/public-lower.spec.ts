@@ -173,6 +173,7 @@ import {usingStats8Deck} from "../../src/lib/public-s8-using-statistics-deck";
 import {resultsReview8Deck} from "../../src/lib/public-s8-interpreting-and-discussing-results-review-deck";
 import {stageNineIndicesDeck} from "../../src/lib/public-s9-indices-deck";
 import {standardForm9Deck} from "../../src/lib/public-s9-standard-form-deck";
+import {smallNumbers9Deck} from "../../src/lib/public-s9-small-numbers-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1459,4 +1460,8 @@ checkLower(stageNineIndicesDeck,[
 
 checkLower(standardForm9Deck,[
   [1,[2.51,4],/2.51 × 10⁴ = 25100/], [19,[2,4,3,2,0],/Exact · 6 × 10⁶/], [28,[9.6,4,2.4,1,1,180],/Exact 4 × 10⁴ turns/], [30,[8,1,1,1],/On square 128 · through square 255/]
+]);
+
+checkLower(smallNumbers9Deck,[
+  [3,[4.6,-3],/4.6 × 10⁻³ = 0.0046/], [24,[2,-6,2,5],/2 × 10⁰ μm/], [25,[4,-5,5,-6,4,1],/Image A 400 mm · B 50 mm · A ÷ B = 8 × 10⁰/]
 ]);
