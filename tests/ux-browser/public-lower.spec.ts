@@ -245,6 +245,7 @@ import {directRate9Deck} from "../../src/lib/public-s9-direct-proportion-deck";
 import {fixedWork9Deck} from "../../src/lib/public-s9-inverse-proportion-deck";
 import {travel9Deck} from "../../src/lib/public-s9-travel-graphs-deck";
 import {realGraphs9Deck} from "../../src/lib/public-s9-graphs-in-real-life-contexts-deck";
+import {sectionThree9Deck} from "../../src/lib/public-s9-section-3-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1885,4 +1886,8 @@ checkLower(travel9Deck,[
 
 checkLower(realGraphs9Deck,[
   [3,[0,30,1],/A 24 · B 24/], [17,[3,30,1],/P 48 · Q 48/], [20,[12,3,450,1,1],/Steady 32 · Staged 34/]
+]);
+
+checkLower(sectionThree9Deck,[
+  [1,[5,3,1,1],/total 29/], [9,[3,2,12,0,1,1],/Gradient -3\/2/], [13,[180,1,30,20,1],/5.6 < root < 5.7/], [19,[1,2,216,252,1],/Change -24 thousand/], [25,[0,4,216,252,1],/35%/]
 ]);

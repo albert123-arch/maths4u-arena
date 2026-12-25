@@ -3226,3 +3226,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/graphs-in-real-life-contexts` with 25 original questions, worked explanations and a 60-minute route. 9As.07 from SoW 41/8 and 47/5. TWM.07 critiques extrapolation and distinguishes observations from hypotheses. Five cost, value, water and conversion plots, adjustable fan ramps and paired cooling predictions. All 10 + 9 + 3 positions and exits.
 - Checked independent answers and self-checks, 939 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 60 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 30.R · 0862 Stage 9 Section 3 review
+
+- Added `/lessons/0862/stage-9/section-3-review` with 25 original questions, worked explanations and a 60-minute route. Complete Section 3 review through K10c with three exits, ten objectives mapped to nine readers (SoW 7/2, 28/2, 30/2, 40/4–5, 43/3–4, 47/2–8 and 52/2). TWM.05–07 by characterising rules, classifying lines and evaluating estimates. Includes a rotatable cube and adjustable price plot with accessible table. Checked all three chapter links.
+- Checked independent answers and self-checks, 941 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 18 Practice views, 692 task-version mappings and 22 read-only checksums.
