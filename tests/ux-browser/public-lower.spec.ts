@@ -139,6 +139,7 @@ import {multiplier8Deck} from "../../src/lib/public-s8-using-a-multiplier-deck";
 import {percentReview8Deck} from "../../src/lib/public-s8-percentages-review-deck";
 import {contextFunctions8Deck} from "../../src/lib/public-s8-functions-deck";
 import {plotting8Deck} from "../../src/lib/public-s8-plotting-graphs-deck";
+import {gradient8Deck} from "../../src/lib/public-s8-gradient-and-intercept-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1183,4 +1184,11 @@ checkLower(plotting8Deck,[
   [1,[-2,1,2,1,1,2],/Point \(2, -3\) · 5 of 5 in view/],
   [14,[3,2,1,10,4,1,2],/A 14 · B 14 · vertical gap 0/],
   [26,[4,7,30,126,1,1],/Expected 127 · proposed minus expected -1 · candidate off grid/]
+]);
+
+checkLower(gradient8Deck,[
+  [1,[3,6,3,-2,2],/A 12 · B 4 · parallel/],
+  [2,[-3,5,2,-2,1],/Horizontal -2 · vertical 6 · gradient -3/],
+  [21,[-3,-5,2,10,1],/Gradient 3 · y-intercept 4/],
+  [42,[2,3,2,-8,1],/Vertical line · no finite gradient/]
 ]);
