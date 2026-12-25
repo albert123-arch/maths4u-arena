@@ -258,6 +258,7 @@ import {hypotenuse9Labs} from "./public-s9-the-hypotenuse-tools";
 import {shorterSide9Labs} from "./public-s9-a-shorter-side-tools";
 import {linkedTriangles9Labs} from "./public-s9-linked-triangles-tools";
 import {dataSampling9Labs} from "./public-s9-data-collection-and-sampling-tools";
+import {investigation9Labs} from "./public-s9-choose-one-investigation-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -472,6 +473,7 @@ export const activities={
   ...shorterSide9Labs,
   ...linkedTriangles9Labs,
   ...dataSampling9Labs,
+  ...investigation9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

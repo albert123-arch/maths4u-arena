@@ -179,6 +179,7 @@ import {hypotenuse9Deck} from "../../src/lib/public-s9-the-hypotenuse-deck";
 import {shorterSide9Deck} from "../../src/lib/public-s9-a-shorter-side-deck";
 import {linkedTriangles9Deck} from "../../src/lib/public-s9-linked-triangles-deck";
 import {dataSampling9Deck} from "../../src/lib/public-s9-data-collection-and-sampling-deck";
+import {investigation9Deck} from "../../src/lib/public-s9-choose-one-investigation-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1491,4 +1492,8 @@ checkLower(linkedTriangles9Deck,[
 
 checkLower(dataSampling9Deck,[
   [1,[4,3,8,0],/By shelf · fiction 9 · information 6/], [14,[90,60,18,12],/equal sampling fractions/], [16,[4,3,6],/23 of 50/], [19,[1,10,1],/No box 0 · two boxes 3 · ticks 15/]
+]);
+
+checkLower(investigation9Deck,[
+  [1,[1,6,1,1,1],/Mean · Captions 4 · Articles 6/], [11,[4,6,1,3,1],/Range · Shade 12 · Sun 28/], [14,[5,6,1,2,1],/Median · West 14 · East 13/], [17,[3,10,1],/ticks 12/]
 ]);
