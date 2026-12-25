@@ -2781,3 +2781,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/enlarging-shapes` with 37 original questions, worked explanations and a 60-minute route. SoW 50/5, 54/4, 8Gp.06 with TWM.05. Use whole-number factors on rays, compare corresponding lengths and find a centre by undoing equal steps. All 34 positions followed by three exit prompts.
 - Checked independent answers and self-checks, 766 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 120 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 14.R · 0862 Stage 8 Position and transformation · Check your progress
+
+- Added `/lessons/0862/stage-8/position-and-transformation-review` with 24 original questions, worked explanations and a 60-minute route. SoW 36/2, 41/2, 52/2, 54/2–4 and 8Gp.01–.06. Fifteen review positions plus a centre check, five comparison tasks and three exits. Verified the four reader links, Practice snapshots and all seven chapter links at both sizes.
+- Checked independent answers and self-checks, 767 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 8 Practice views, 464 task-version mappings and 22 read-only checksums.

@@ -157,6 +157,7 @@ import {translateShapes8Deck} from "../../src/lib/public-s8-translating-2d-shape
 import {reflecting8Deck} from "../../src/lib/public-s8-reflecting-shapes-deck";
 import {rotating8Deck} from "../../src/lib/public-s8-rotating-shapes-deck";
 import {enlargeShapes8Deck} from "../../src/lib/public-s8-enlarging-shapes-deck";
+import {positionReview8Deck} from "../../src/lib/public-s8-position-and-transformation-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1323,4 +1324,11 @@ checkLower(enlargeShapes8Deck,[
   [1,[2,3,2,3,4,1,1],/A′ \(2, 3\) · fixed vertices 1/],
   [3,[6,2,24,10],/Width × 4 · height × 5 · different ratios/],
   [18,[2,5,8,1,3,1,1],/Centre \(−1, 7\)/]
+]);
+
+checkLower(positionReview8Deck,[
+  [1,[2,27,0,1],/Bearing 153° · return 333°/],
+  [5,[5,3,-7,-1,1],/midpoint \(-1, 1\)/],
+  [11,[-2,5,0,2,0,1],/A′ \(6, 5\)/],
+  [15,[3,0,-2,3,2,1,1],/A′ \(8, -3\)/]
 ]);
