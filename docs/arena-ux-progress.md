@@ -2971,3 +2971,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/pendant-design-and-plane-symmetry` with 9 original questions, worked explanations and a 60-minute route. 9Gg.04–06 and SoW 16/5–7, 21/4. Design six new pendants T9–T14, sketch and unfold the nets, test reflected vertices and compare equal areas or perimeters in a rotating 3D lab. Checked all Chapter 8 links.
 - Checked independent answers and self-checks, 838 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 176 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 9.1 · 0862 Stage 9 Rational and irrational numbers
+
+- Added `/lessons/0862/stage-9/rational-and-irrational-numbers` with 45 original questions, worked explanations and a 60-minute route. 9Ni.01, supporting 9Ni.04, SoW 3/2, 3/5, 7/2 and 8/2, TWM.01 and .04. Test decimal rules, enumerate unordered root pairs, compare areas and diagonals, justify universal claims and supply counterexamples. All 9 + 8 + 7 + 9 + 9 positions and exits.
+- Checked independent answers and self-checks, 840 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 44 task-version mappings and 22 read-only checksums.

@@ -214,6 +214,7 @@ import {isChooseDisplay9Model} from "@/lib/public-s9-choosing-a-representation-t
 import {isPrismVolume9Model} from "@/lib/public-s9-volume-of-a-prism-tools";
 import {isPrismArea9Model} from "@/lib/public-s9-surface-area-of-a-prism-tools";
 import {isPendants9Model} from "@/lib/public-s9-pendant-design-and-plane-symmetry-tools";
+import {isRationalTypes9Model} from "@/lib/public-s9-rational-and-irrational-numbers-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -553,6 +554,7 @@ const ChooseDisplay9Lab=dynamic(()=>import("./s9-choosing-a-representation-lab")
 const PrismVolume9Lab=dynamic(()=>import("./s9-volume-of-a-prism-lab"));
 const PrismArea9Lab=dynamic(()=>import("./s9-surface-area-of-a-prism-lab"));
 const Pendants9Lab=dynamic(()=>import("./s9-pendant-design-and-plane-symmetry-lab"));
+const RationalTypes9Lab=dynamic(()=>import("./s9-rational-and-irrational-numbers-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -832,6 +834,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isPrismVolume9Model(model))return <PrismVolume9Lab model={model} values={values} change={change}/>;
   if(isPrismArea9Model(model))return <PrismArea9Lab model={model} values={values} change={change}/>;
   if(isPendants9Model(model))return <Pendants9Lab model={model} values={values} change={change}/>;
+  if(isRationalTypes9Model(model))return <RationalTypes9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

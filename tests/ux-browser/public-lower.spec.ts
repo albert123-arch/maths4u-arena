@@ -194,6 +194,7 @@ import {chooseDisplay9Deck} from "../../src/lib/public-s9-choosing-a-representat
 import {prismVolume9Deck} from "../../src/lib/public-s9-volume-of-a-prism-deck";
 import {prismArea9Deck} from "../../src/lib/public-s9-surface-area-of-a-prism-deck";
 import {pendants9Deck} from "../../src/lib/public-s9-pendant-design-and-plane-symmetry-deck";
+import {rationalTypes9Deck} from "../../src/lib/public-s9-rational-and-irrational-numbers-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -216,6 +217,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-number-types":"Classify the number",
   "lower-0862-s9-surface-symmetry":"Count opposing faces",
   "lower-0862-s9-chart-choices":"Read changes over time",
   "lower-0862-s9-categorical-displays":"Count data that belongs to two groups",
@@ -1580,4 +1582,8 @@ checkLower(prismArea9Deck,[
 
 checkLower(pendants9Deck,[
   [1,[1,1,3,12,3,1,0,1],/Volume 144 mm³ · paint 180 mm² · no match/],[6,[6,2,1,20,4,0,1,1],/80 mm³ · paint 208 mm² · mirror match/]
+]);
+
+checkLower(rationalTypes9Deck,[
+  [10,[-4,2,1],/Outside the real numbers/],[19,[2,4,1],/√36 · Rational/],[30,[3,6,2,1],/√9 · Rational/],[37,[2,8,2,1,1],/· Rational/]
 ]);
