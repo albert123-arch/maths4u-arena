@@ -219,6 +219,7 @@ import {walk9Deck} from "../../src/lib/public-s9-polygons-deck";
 import {angleChain9Deck} from "../../src/lib/public-s9-angle-relationships-and-polygons-deck";
 import {modelWords9Deck} from "../../src/lib/public-s9-algebraic-expressions-deck";
 import {reverse9Deck} from "../../src/lib/public-s9-formulae-deck";
+import {trials9Deck} from "../../src/lib/public-s9-expected-and-relative-frequencies-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -241,6 +242,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-expected-frequency":"Predict the number of successes",
   "lower-0862-s9-formulae":"Reverse a formula",
   "lower-0862-s9-polygons-angles":"Find an interior angle sum",
   "lower-0862-s9-bearings-construction":"Reverse a bearing",
@@ -1715,4 +1717,10 @@ checkLower(modelWords9Deck,[
 
 checkLower(reverse9Deck,[
   [5,[-2,7,-9,3,1,1],/Output -65 · input -2/],[8,[36,5,3,1],/thickness 0.5 mm · score 144/],[40,[1,16,8,9,1,1],/Area 108/],[48,[3,4,45,60,1],/27 blocks · assembled edge 12 cm · volume 1728 cm³/]
+]);
+
+checkLower(trials9Deck,[
+  [1,[30,3,8,12,1],/Expected 11.25 · observed 12/],
+  [2,[120,1,1,5,6,0,1],/34 of 120/],
+  [24,[600,2,2,5,6,0,1],/202 of 600/]
 ]);

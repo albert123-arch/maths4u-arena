@@ -3096,3 +3096,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/formulae` with 59 original questions, worked explanations and a 60-minute route. 9Ae.04 from SoW 9/6 and 11/6. Reverse operations, recover dimensions, inspect polyhedra and a cylinder, separate cube arrays and prove a hexagon area two ways. All 8 + 12 + 9 + 10 + 8 + 9 positions, exits and links.
 - Checked independent answers and self-checks, 888 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 88 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 19.1 · 0862 Stage 9 Expected and relative frequencies
+
+- Added `/lessons/0862/stage-9/expected-and-relative-frequencies` with 42 original questions, worked explanations and a 60-minute route. 9Sp.04 from SoW 31/5 and 35/2–3. TWM.03–04 through prediction and evidence. Compare a manual tally, repeated die runs, linked sum grid, triangular spinner and complementary graphs. All 10 + 6 + 7 + 10 + 6 positions, exits and links.
+- Checked independent answers and self-checks, 890 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 72 task-version mappings and 22 read-only checksums.
