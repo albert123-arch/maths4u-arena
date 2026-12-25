@@ -198,6 +198,7 @@ import {isSquaresOnRight9Model} from "@/lib/public-s9-squares-on-a-right-triangl
 import {isHypotenuse9Model} from "@/lib/public-s9-the-hypotenuse-tools";
 import {isShorterSide9Model} from "@/lib/public-s9-a-shorter-side-tools";
 import {isLinkedTriangles9Model} from "@/lib/public-s9-linked-triangles-tools";
+import {isDataSampling9Model} from "@/lib/public-s9-data-collection-and-sampling-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -521,6 +522,7 @@ const SquaresOnRight9Lab=dynamic(()=>import("./s9-squares-on-a-right-triangle-la
 const Hypotenuse9Lab=dynamic(()=>import("./s9-the-hypotenuse-lab"));
 const ShorterSide9Lab=dynamic(()=>import("./s9-a-shorter-side-lab"));
 const LinkedTriangles9Lab=dynamic(()=>import("./s9-linked-triangles-lab"));
+const DataSampling9Lab=dynamic(()=>import("./s9-data-collection-and-sampling-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -784,6 +786,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isHypotenuse9Model(model))return <Hypotenuse9Lab model={model} values={values} change={change}/>;
   if(isShorterSide9Model(model))return <ShorterSide9Lab model={model} values={values} change={change}/>;
   if(isLinkedTriangles9Model(model))return <LinkedTriangles9Lab model={model} values={values} change={change}/>;
+  if(isDataSampling9Model(model))return <DataSampling9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

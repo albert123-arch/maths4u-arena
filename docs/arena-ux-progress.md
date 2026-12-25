@@ -2886,3 +2886,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/linked-triangles` with 9 original questions, worked explanations and a 60-minute route. SoW 16/8 and 23/2–3, 9Gg.10 with TWM.01 and TWM.02. Build a second triangle on a shared hypotenuse, keep an exact intermediate square and reverse a target design. Six linked positions, three exits and all four Chapter 2 routes.
 - Checked independent answers and self-checks, 805 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 104 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 3.0 · 0862 Stage 9 Data collection and sampling
+
+- Added `/lessons/0862/stage-9/data-collection-and-sampling` with 27 original questions, worked explanations and a 60-minute route. Unit opener 3.0 preserves the three introductory parts (6 + 11 + 7 positions) before the project. SoW 53/2–3, 55/2 and 59/2, 9Ss.01–02 with TWM.08. Compare 384 repeatable book samples and pilot overlapping, incomplete and corrected time bands. The chapter picker now opens the first listed lesson, with Stage 7 and 8 entries unchanged.
+- Checked independent answers and self-checks, 808 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 60 task-version mappings and 22 read-only checksums.

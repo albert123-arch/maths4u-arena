@@ -191,16 +191,19 @@ export const lowerLessons=[
   lower(9,"2.2","The hypotenuse","hypotenuse9","the-hypotenuse","pythagoras"),
   lower(9,"2.3","A shorter side","shorterSide9","a-shorter-side","pythagoras"),
   lower(9,"2.4","Linked triangles","linkedTriangles9","linked-triangles","pythagoras"),
+  lower(9,"3.0","Data collection and sampling","dataSampling9","data-collection-and-sampling","data-collection"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
   8:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Distance, area and volume","16":"Interpreting and discussing results"},
-  9:{"1":"Indices and standard form","2":"Pythagoras’ theorem"}
+  9:{"1":"Indices and standard form","2":"Pythagoras’ theorem","3":"Data collection and sampling"}
 };
 export const lowerReaderPath=(topic:LowerReader)=>"/courses/maths4u-0862-stage-"+topic.split("-")[2].slice(1)+"/topics/"+topic;
 export const lowerLessonsFor=(topic:string)=>lowerLessons.filter(item=>item.topic===topic||item.related.some(id=>id===topic));
 export function lowerBook(stage:LowerStage){
   const course=lowerLessons.filter(item=>item.stage===stage);
-  return {course,chapters:titles[stage],chapterStarts:course.filter(item=>item.section.endsWith(".1")),
+  // A unit can have an introductory lesson before its first numbered investigation.
+  const chapterStarts=course.filter((item,i)=>i===0||item.section.split(".")[0]!==course[i-1].section.split(".")[0]);
+  return {course,chapters:titles[stage],chapterStarts,
     code:"0862",level:"Stage "+stage,title:"Lower Secondary Mathematics",store:"0862.s"+stage};
 }

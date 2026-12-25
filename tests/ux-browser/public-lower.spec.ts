@@ -178,6 +178,7 @@ import {squaresOnRight9Deck} from "../../src/lib/public-s9-squares-on-a-right-tr
 import {hypotenuse9Deck} from "../../src/lib/public-s9-the-hypotenuse-deck";
 import {shorterSide9Deck} from "../../src/lib/public-s9-a-shorter-side-deck";
 import {linkedTriangles9Deck} from "../../src/lib/public-s9-linked-triangles-deck";
+import {dataSampling9Deck} from "../../src/lib/public-s9-data-collection-and-sampling-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -200,6 +201,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-data-collection":"Choose the kind of data",
   "lower-0862-s9-pythagoras":"Find the direct distance",
   "lower-0862-s9-standard-form":"Shift the place values",
   "lower-0862-s9-indices":"Count the factors",
@@ -1485,4 +1487,8 @@ checkLower(shorterSide9Deck,[
 
 checkLower(linkedTriangles9Deck,[
   [1,[4,4,7,1,1],/AC² = 32 · AD² = 81 · AD = 9/], [4,[9,144,16],/Left length 15 · right length 20/], [8,[5,12,9],/Left slope 13 · right slope 15/]
+]);
+
+checkLower(dataSampling9Deck,[
+  [1,[4,3,8,0],/By shelf · fiction 9 · information 6/], [14,[90,60,18,12],/equal sampling fractions/], [16,[4,3,6],/23 of 50/], [19,[1,10,1],/No box 0 · two boxes 3 · ticks 15/]
 ]);
