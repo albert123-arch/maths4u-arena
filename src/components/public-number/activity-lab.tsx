@@ -208,6 +208,7 @@ import {isBracketsBars9Model} from "@/lib/public-s9-brackets-fraction-bars-and-s
 import {isDistances9Model} from "@/lib/public-s9-large-and-small-distances-tools";
 import {isMassCapacity9Model} from "@/lib/public-s9-units-for-mass-and-capacity-tools";
 import {isDigitalStorage9Model} from "@/lib/public-s9-digital-storage-tools";
+import {isInterpretResults9Model} from "@/lib/public-s9-interpreting-and-discussing-results-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -541,6 +542,7 @@ const BracketsBars9Lab=dynamic(()=>import("./s9-brackets-fraction-bars-and-subst
 const Distances9Lab=dynamic(()=>import("./s9-large-and-small-distances-lab"));
 const MassCapacity9Lab=dynamic(()=>import("./s9-units-for-mass-and-capacity-lab"));
 const DigitalStorage9Lab=dynamic(()=>import("./s9-digital-storage-lab"));
+const InterpretResults9Lab=dynamic(()=>import("./s9-interpreting-and-discussing-results-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -814,6 +816,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isDistances9Model(model))return <Distances9Lab model={model} values={values} change={change}/>;
   if(isMassCapacity9Model(model))return <MassCapacity9Lab model={model} values={values} change={change}/>;
   if(isDigitalStorage9Model(model))return <DigitalStorage9Lab model={model} values={values} change={change}/>;
+  if(isInterpretResults9Model(model))return <InterpretResults9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

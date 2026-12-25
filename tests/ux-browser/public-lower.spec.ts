@@ -188,6 +188,7 @@ import {bracketsBars9Deck} from "../../src/lib/public-s9-brackets-fraction-bars-
 import {distances9Deck} from "../../src/lib/public-s9-large-and-small-distances-deck";
 import {massCapacity9Deck} from "../../src/lib/public-s9-units-for-mass-and-capacity-deck";
 import {digitalStorage9Deck} from "../../src/lib/public-s9-digital-storage-deck";
+import {interpretResults9Deck} from "../../src/lib/public-s9-interpreting-and-discussing-results-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -210,6 +211,9 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-chart-choices":"Read changes over time",
+  "lower-0862-s9-categorical-displays":"Count data that belongs to two groups",
+  "lower-0862-s9-compare-and-question":"Compare representative values",
   "lower-0862-s9-products-and-decimals":"Cancel before multiplying",
   "lower-0862-s9-circles-compound":"Walk around a circular track",
   "lower-0862-s9-data-collection":"Choose the kind of data",
@@ -1540,4 +1544,10 @@ checkLower(massCapacity9Deck,[
 checkLower(digitalStorage9Deck,[
   [1,[1,0,4,1,1],/1 GB = 1000000000 B/], [12,[1400,0,85,17,1],/16 whole files · 40 MB left/],
   [18,[211,10,1,22,1],/27.5 MB transferred · first whole second 169/]
+]);
+
+checkLower(interpretResults9Deck,[
+  [1,[3,3,8,1],/Pair \(3, 9\).*Strong negative/], [14,[85,1],/6 km from depot · 18 km travelled/],
+  [16,[12,24,1],/Second area ÷ first ≈ 2/], [20,[2,2,4.5,1],/11 cm · 3 above · 3 below/],
+  [28,[1,3,4,1],/Mean 4 · range 4.*Mean 6 · range 4/], [32,[16,1,2],/12 observations · 6 per minute/]
 ]);

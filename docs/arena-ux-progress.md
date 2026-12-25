@@ -2941,3 +2941,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/digital-storage` with 21 original questions, worked explanations and a 60-minute route. All 18 positions and exits. 9Gg.02 prefix transfer (SoW 16/3 and 18/2), 9Nf.06 decimal division and TWM.02 (24/6 and 26/6). Predict the last file that fits, challenge a rule about doubling file size and distinguish bits from bytes.
 - Checked independent answers and self-checks, 826 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 222 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 7.1 · 0862 Stage 9 Interpreting and discussing results
+
+- Added `/lessons/0862/stage-9/interpreting-and-discussing-results` with 36 original questions, worked explanations and a 60-minute route. SoW 53/4–6, 55/3–5 and 57/3 for 9Ss.03–05 and TWM.08. Challenge headlines with two kinds of distance, scatter, fitted lines, circle areas, frequency profiles and unequal widths. Checked 7 + 10 + 8 + 8 positions and exits.
+- Checked independent answers and self-checks, 828 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 172 task-version mappings and 22 read-only checksums.
