@@ -206,6 +206,7 @@ import {mirrorPlanes9Deck} from "../../src/lib/public-s9-symmetry-in-three-dimen
 import {enlargeFrom9Deck} from "../../src/lib/public-s9-enlargement-deck";
 import {routes9Deck} from "../../src/lib/public-s9-combinations-of-transformations-deck";
 import {describeMoves9Deck} from "../../src/lib/public-s9-describing-transformations-deck";
+import {termination9Deck} from "../../src/lib/public-s9-recurring-and-terminating-decimals-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -228,6 +229,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-fraction-sums":"Predict a decimal pattern",
   "lower-0862-s9-rigid-moves":"Divide a line segment",
   "lower-0862-s9-scale-and-area":"Scale distances from a centre",
   "lower-0862-s9-equations-limits":"Set up a booking equation",
@@ -1645,4 +1647,8 @@ checkLower(routes9Deck,[
 
 checkLower(describeMoves9Deck,[
   [1,[1,-1,1,0,1,3,1],/First 3\/3 · second alone 3\/3 · together 3\/3/],[4,[1,2,2,-4,3,3,1],/First 3\/3 · second alone 3\/3 · together 3\/3/]
+]);
+
+checkLower(termination9Deck,[
+  [1,[7,12,4],/Repeat begins at digit 3 · period 1/],[5,[6,9,1,2,1],/5 of 12 terminate · 6\/10 reduces to 3\/5/]
 ]);

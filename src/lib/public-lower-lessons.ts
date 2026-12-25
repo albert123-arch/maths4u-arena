@@ -219,11 +219,12 @@ export const lowerLessons=[
   lower(9,"13.2","Enlargement","enlargeFrom9","enlargement","scale-and-area"),
   lower(9,"13.3","Combinations of transformations","routes9","combinations-of-transformations","rigid-moves"),
   lower(9,"13.4","Describing transformations","describeMoves9","describing-transformations","rigid-moves","scale-and-area"),
+  lower(9,"14.1","Recurring and terminating decimals","termination9","recurring-and-terminating-decimals","fraction-sums"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
   8:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Distance, area and volume","16":"Interpreting and discussing results"},
-  9:{"1":"Indices and standard form","2":"Pythagoras’ theorem","3":"Data collection and sampling","4":"Area and circumference of a circle","5":"Order of operations with algebra","6":"Large and small units","7":"Record, organise and represent data","8":"Surface area and volume of prisms","9":"Rational and irrational numbers","10":"Mutually exclusive events","11":"Rounding and estimating numbers","12":"Further data interpretation","13":"Further transformations"}
+  9:{"1":"Indices and standard form","2":"Pythagoras’ theorem","3":"Data collection and sampling","4":"Area and circumference of a circle","5":"Order of operations with algebra","6":"Large and small units","7":"Record, organise and represent data","8":"Surface area and volume of prisms","9":"Rational and irrational numbers","10":"Mutually exclusive events","11":"Rounding and estimating numbers","12":"Further data interpretation","13":"Further transformations","14":"Further fractions and decimals"}
 };
 export const lowerReaderPath=(topic:LowerReader)=>"/courses/maths4u-0862-stage-"+topic.split("-")[2].slice(1)+"/topics/"+topic;
 export const lowerLessonsFor=(topic:string)=>lowerLessons.filter(item=>item.topic===topic||item.related.some(id=>id===topic));
