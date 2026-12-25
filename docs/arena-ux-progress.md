@@ -3001,3 +3001,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/further-multiplication-and-division` with 44 original questions, worked explanations and a 60-minute route. 9Nf.06, SoW 24/6 and 26/6, TWM.02. Compare lattice and area products, generalise the effect of decimal factors and check layouts and fuel prices. All 7 + 16 + 12 + 6 positions and exits. Verified Chapter 11 links.
 - Checked independent answers and self-checks, 850 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 54 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 12.1 · 0862 Stage 9 Analysing and comparing grouped data
+
+- Added `/lessons/0862/stage-9/analysing-and-comparing-grouped-data` with 40 original questions, worked explanations and a 60-minute route. 9Ss.04–05 and SoW 53/5–6, 57/2–3, TWM.08. Regroup integer sizes, slide continuous data without changing frequencies, compare raw times and illustrative monthly temperatures, improve claims and reconstruct tables. All 10 + 6 + 4 + 17 positions and exits.
+- Checked independent answers and self-checks, 852 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 110 task-version mappings and 22 read-only checksums.
