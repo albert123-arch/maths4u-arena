@@ -2906,3 +2906,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/area-of-a-circle` with 29 original questions, worked explanations and a 60-minute route. SoW 16/2, 16/4, 18/3–4 and 19/2, 9Gg.01 and 9Gg.03 with TWM.07–08. Rearrange sectors, count partial cells, critique early rounding and test all 256 configurations of a square logo. Covered 11 + 7 + 8 positions and exits.
 - Checked independent answers and self-checks, 814 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 4.3 · 0862 Stage 9 Discs, frames and rings
+
+- Added `/lessons/0862/stage-9/discs-frames-and-rings` with 15 original questions, worked explanations and a 60-minute route. SoW 16/2, 16/4, 18/3–4 and 19/2 for 9Gg.01, 9Gg.03 and TWM.07–08. Contrast constant coverage with rim length, trace a spiral and test a claim about semicircles. Covered all 7 + 5 positions and exits and checked Chapter 4 navigation.
+- Checked independent answers and self-checks, 816 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.

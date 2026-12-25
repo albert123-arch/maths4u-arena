@@ -202,6 +202,7 @@ import {isDataSampling9Model} from "@/lib/public-s9-data-collection-and-sampling
 import {isInvestigation9Model} from "@/lib/public-s9-choose-one-investigation-tools";
 import {isCircumference9Model} from "@/lib/public-s9-circumference-of-a-circle-tools";
 import {isCircleArea9Model} from "@/lib/public-s9-area-of-a-circle-tools";
+import {isDiscsFrames9Model} from "@/lib/public-s9-discs-frames-and-rings-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -529,6 +530,7 @@ const DataSampling9Lab=dynamic(()=>import("./s9-data-collection-and-sampling-lab
 const Investigation9Lab=dynamic(()=>import("./s9-choose-one-investigation-lab"));
 const Circumference9Lab=dynamic(()=>import("./s9-circumference-of-a-circle-lab"));
 const CircleArea9Lab=dynamic(()=>import("./s9-area-of-a-circle-lab"));
+const DiscsFrames9Lab=dynamic(()=>import("./s9-discs-frames-and-rings-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -796,6 +798,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isInvestigation9Model(model))return <Investigation9Lab model={model} values={values} change={change}/>;
   if(isCircumference9Model(model))return <Circumference9Lab model={model} values={values} change={change}/>;
   if(isCircleArea9Model(model))return <CircleArea9Lab model={model} values={values} change={change}/>;
+  if(isDiscsFrames9Model(model))return <DiscsFrames9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

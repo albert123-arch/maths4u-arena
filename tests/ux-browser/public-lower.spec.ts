@@ -182,6 +182,7 @@ import {dataSampling9Deck} from "../../src/lib/public-s9-data-collection-and-sam
 import {investigation9Deck} from "../../src/lib/public-s9-choose-one-investigation-deck";
 import {circumference9Deck} from "../../src/lib/public-s9-circumference-of-a-circle-deck";
 import {circleArea9Deck} from "../../src/lib/public-s9-area-of-a-circle-deck";
+import {discsFrames9Deck} from "../../src/lib/public-s9-discs-frames-and-rings-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1507,4 +1508,8 @@ checkLower(circumference9Deck,[
 
 checkLower(circleArea9Deck,[
   [1,[5,16,1],/32 sectors · area 25π/], [3,[4,1,1],/Full 32 · partial 28 · estimate 46/], [12,[6,120],/area = 12π/], [21,[8,1,1,1,1,1],/Badge 128.00 · frame 256/]
+]);
+
+checkLower(discsFrames9Deck,[
+  [1,[20,2,2,1,1],/Covered 314.16 · empty 85.84/], [8,[3,6,1,1],/Curved path 63π/], [10,[8,6],/Ring area = 132π/]
 ]);

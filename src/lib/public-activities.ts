@@ -261,6 +261,7 @@ import {dataSampling9Labs} from "./public-s9-data-collection-and-sampling-tools"
 import {investigation9Labs} from "./public-s9-choose-one-investigation-tools";
 import {circumference9Labs} from "./public-s9-circumference-of-a-circle-tools";
 import {circleArea9Labs} from "./public-s9-area-of-a-circle-tools";
+import {discsFrames9Labs} from "./public-s9-discs-frames-and-rings-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -478,6 +479,7 @@ export const activities={
   ...investigation9Labs,
   ...circumference9Labs,
   ...circleArea9Labs,
+  ...discsFrames9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
