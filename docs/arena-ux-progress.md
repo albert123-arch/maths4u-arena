@@ -3146,3 +3146,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/inputs-and-outputs` with 32 original questions, worked explanations and a 60-minute route. 9As.03 from SoW 41/4 and 45/2. Link four function representations, distinguish missing or shared outputs, reverse square and cube operations and compare two graphs at a horizontal target. All 6 + 7 + 6 + 10 positions and exits.
 - Checked independent answers and self-checks, 907 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 44 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 24.2 · 0862 Stage 9 Linear functions
+
+- Added `/lessons/0862/stage-9/linear-functions` with 33 original questions, worked explanations and a 60-minute route. 9As.04 from SoW 41/5, 45/2 and 47/2. Rearrange linear rules, distinguish fixed charges and variable rates and enumerate feasible whole pairs for seats, sales and transport. All 10 + 8 + 12 positions, exits and links.
+- Checked independent answers and self-checks, 909 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 44 task-version mappings and 22 read-only checksums.

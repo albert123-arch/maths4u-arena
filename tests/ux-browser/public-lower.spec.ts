@@ -229,6 +229,7 @@ import {patterns9Deck} from "../../src/lib/public-s9-non-linear-sequences-deck";
 import {compound9Deck} from "../../src/lib/public-s9-compound-percentages-deck";
 import {scaleArea9Deck} from "../../src/lib/public-s9-scale-and-area-factors-of-enlargement-deck";
 import {inputs9Deck} from "../../src/lib/public-s9-inputs-and-outputs-deck";
+import {pairs9Deck} from "../../src/lib/public-s9-linear-functions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1790,4 +1791,10 @@ checkLower(inputs9Deck,[
   [1,[-4,1,3,5,-7,0,1,1],/-4 maps to -7/],
   [18,[0,2,1,2,4,1,3,1],/inputs for 4 · -4 or 0/],
   [25,[0,3,1,-2,-66,0,3,1],/inputs for -66 · -4/]
+]);
+
+checkLower(pairs9Deck,[
+  [4,[4,6,3,42,1,1],/x = 4 · y = 6 · feasible/],
+  [17,[7,3,4,51,1,1],/15\/2 · not feasible/],
+  [22,[3,8,12,120,1,1],/6 whole pairs/]
 ]);

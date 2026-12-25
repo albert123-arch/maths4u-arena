@@ -242,6 +242,7 @@ export const lowerLessons=[
   lower(9,"22.1","Compound percentages","compound9","compound-percentages","compound-percentages"),
   lower(9,"23.1","Scale and area factors of enlargement","scaleArea9","scale-and-area-factors-of-enlargement","scale-and-area"),
   lower(9,"24.1","Inputs and outputs","inputs9","inputs-and-outputs","inputs-and-rules"),
+  lower(9,"24.2","Linear functions","pairs9","linear-functions","inputs-and-rules"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
