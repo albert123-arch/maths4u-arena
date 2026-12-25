@@ -223,6 +223,7 @@ import {trials9Deck} from "../../src/lib/public-s9-expected-and-relative-frequen
 import {divide9Deck} from "../../src/lib/public-s9-equations-deck";
 import {bounds9Deck} from "../../src/lib/public-s9-inequalities-deck";
 import {sectionTwo9Deck} from "../../src/lib/public-s9-section-2-review-deck";
+import {step9Deck} from "../../src/lib/public-s9-term-to-term-rules-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -245,6 +246,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-sequencing":"Find the nth term of a linear sequence",
   "lower-0862-s9-expected-frequency":"Predict the number of successes",
   "lower-0862-s9-formulae":"Reverse a formula",
   "lower-0862-s9-polygons-angles":"Find an interior angle sum",
@@ -1745,4 +1747,10 @@ checkLower(sectionTwo9Deck,[
   [11,[5,3,0,0,2,1,1],/Different types · 30 of 56/],
   [12,[1,42,5],/60° split into 30°/],
   [18,[7,8,4,5,25,2,1],/60 > 60 is false/]
+]);
+
+checkLower(step9Deck,[
+  [1,[1,3,1,4,1,1],/Term 4 = 65/],
+  [7,[4,1,0,30,1],/64 blocks/],
+  [16,[44,-5,2,1],/Previous -7 or 7/]
 ]);
