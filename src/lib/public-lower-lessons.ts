@@ -237,6 +237,7 @@ export const lowerLessons=[
   lower(9,"20.2","Inequalities","bounds9","inequalities","equations-limits"),
   lower(9,"20.R","Section 2 review","sectionTwo9","section-2-review","equations-limits","compare-and-question","scale-and-area","fraction-sums","expressions","outcomes","bearings-construction","expected-frequency"),
   lower(9,"21.1","Term-to-term rules","step9","term-to-term-rules","sequencing"),
+  lower(9,"21.2","The nth term","position9","the-nth-term","sequencing"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

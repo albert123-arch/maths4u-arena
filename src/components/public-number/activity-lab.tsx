@@ -242,6 +242,7 @@ import {isTrials9Model} from "@/lib/public-s9-expected-and-relative-frequencies-
 import {isDivide9Model} from "@/lib/public-s9-equations-tools";
 import {isBounds9Model} from "@/lib/public-s9-inequalities-tools";
 import {isStep9Model} from "@/lib/public-s9-term-to-term-rules-tools";
+import {isPosition9Model} from "@/lib/public-s9-the-nth-term-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -609,6 +610,7 @@ const Trials9Lab=dynamic(()=>import("./s9-expected-and-relative-frequencies-lab"
 const Divide9Lab=dynamic(()=>import("./s9-equations-lab"));
 const Bounds9Lab=dynamic(()=>import("./s9-inequalities-lab"));
 const Step9Lab=dynamic(()=>import("./s9-term-to-term-rules-lab"));
+const Position9Lab=dynamic(()=>import("./s9-the-nth-term-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -916,6 +918,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isDivide9Model(model))return <Divide9Lab model={model} values={values} change={change}/>;
   if(isBounds9Model(model))return <Bounds9Lab model={model} values={values} change={change}/>;
   if(isStep9Model(model))return <Step9Lab model={model} values={values} change={change}/>;
+  if(isPosition9Model(model))return <Position9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

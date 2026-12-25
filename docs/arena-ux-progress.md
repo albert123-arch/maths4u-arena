@@ -3121,3 +3121,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/term-to-term-rules` with 27 original questions, worked explanations and a 60-minute route. 9As.01 from SoW 41/2 and 43/2. TWM.01, .07, .08 through sample selection, critique and revision. Compare position and feedback, turn layers of cubes, reverse powers and reach a target. All 7 + 11 + 6 positions and exits.
 - Checked independent answers and self-checks, 897 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 70 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 21.2 · 0862 Stage 9 The nth term
+
+- Added `/lessons/0862/stage-9/the-nth-term` with 25 original questions, worked explanations and a 60-minute route. 9As.02 from SoW 41/3 and 43/3. Discrete positions, coverable card sequences, exact fractional changes, proving a match and inverse membership. All 18 + 4 positions and exits.
+- Checked independent answers and self-checks, 899 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 70 task-version mappings and 22 read-only checksums.

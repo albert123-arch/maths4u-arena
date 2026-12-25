@@ -224,6 +224,7 @@ import {divide9Deck} from "../../src/lib/public-s9-equations-deck";
 import {bounds9Deck} from "../../src/lib/public-s9-inequalities-deck";
 import {sectionTwo9Deck} from "../../src/lib/public-s9-section-2-review-deck";
 import {step9Deck} from "../../src/lib/public-s9-term-to-term-rules-deck";
+import {position9Deck} from "../../src/lib/public-s9-the-nth-term-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1753,4 +1754,10 @@ checkLower(step9Deck,[
   [1,[1,3,1,4,1,1],/Term 4 = 65/],
   [7,[4,1,0,30,1],/64 blocks/],
   [16,[44,-5,2,1],/Previous -7 or 7/]
+]);
+
+checkLower(position9Deck,[
+  [1,[3,7,1,6,0,1],/Term 6 = 38/],
+  [16,[4,3,2,48,0,1],/Term 48 = 145\/2/],
+  [18,[5,-2,3,20,0,1],/Term 20 = -11/]
 ]);
