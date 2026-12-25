@@ -272,6 +272,7 @@ import {stemsPolygons9Labs} from "./public-s9-stem-and-leaf-diagrams-and-frequen
 import {chooseDisplay9Labs} from "./public-s9-choosing-a-representation-tools";
 import {prismVolume9Labs} from "./public-s9-volume-of-a-prism-tools";
 import {prismArea9Labs} from "./public-s9-surface-area-of-a-prism-tools";
+import {pendants9Labs} from "./public-s9-pendant-design-and-plane-symmetry-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -500,6 +501,7 @@ export const activities={
   ...chooseDisplay9Labs,
   ...prismVolume9Labs,
   ...prismArea9Labs,
+  ...pendants9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

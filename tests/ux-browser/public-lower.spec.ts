@@ -193,6 +193,7 @@ import {stemsPolygons9Deck} from "../../src/lib/public-s9-stem-and-leaf-diagrams
 import {chooseDisplay9Deck} from "../../src/lib/public-s9-choosing-a-representation-deck";
 import {prismVolume9Deck} from "../../src/lib/public-s9-volume-of-a-prism-deck";
 import {prismArea9Deck} from "../../src/lib/public-s9-surface-area-of-a-prism-deck";
+import {pendants9Deck} from "../../src/lib/public-s9-pendant-design-and-plane-symmetry-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1575,4 +1576,8 @@ checkLower(prismVolume9Deck,[
 
 checkLower(prismArea9Deck,[
   [1,[3,4,2,100,0,1],/Wrap 24π · exposed 42π/],[3,[8,3,10,1,1,0,20,1],/fabric ≈ 192/],[15,[2,16,4,1,10,30,1],/72π and 64π/]
+]);
+
+checkLower(pendants9Deck,[
+  [1,[1,1,3,12,3,1,0,1],/Volume 144 mm³ · paint 180 mm² · no match/],[6,[6,2,1,20,4,0,1,1],/80 mm³ · paint 208 mm² · mirror match/]
 ]);

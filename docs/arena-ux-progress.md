@@ -2966,3 +2966,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/surface-area-of-a-prism` with 18 original questions, worked explanations and a 60-minute route. 9Gg.04–05 and SoW 16/5–6, 21/3–4. Unroll a cylinder, reconstruct exposed faces, check roof slopes by Pythagoras and test a fixed-volume conjecture with three rotatable models. All 5 + 6 + 4 positions and exits.
 - Checked independent answers and self-checks, 836 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 280 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 8.3 · 0862 Stage 9 Pendant design and plane symmetry
+
+- Added `/lessons/0862/stage-9/pendant-design-and-plane-symmetry` with 9 original questions, worked explanations and a 60-minute route. 9Gg.04–06 and SoW 16/5–7, 21/4. Design six new pendants T9–T14, sketch and unfold the nets, test reflected vertices and compare equal areas or perimeters in a rotating 3D lab. Checked all Chapter 8 links.
+- Checked independent answers and self-checks, 838 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 176 task-version mappings and 22 read-only checksums.
