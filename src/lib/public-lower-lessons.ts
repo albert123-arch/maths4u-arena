@@ -189,6 +189,7 @@ export const lowerLessons=[
   lower(9,"1.3","Small numbers","smallNumbers9","small-numbers","standard-form"),
   lower(9,"2.1","Squares on a right triangle","squaresOnRight9","squares-on-a-right-triangle","pythagoras"),
   lower(9,"2.2","The hypotenuse","hypotenuse9","the-hypotenuse","pythagoras"),
+  lower(9,"2.3","A shorter side","shorterSide9","a-shorter-side","pythagoras"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

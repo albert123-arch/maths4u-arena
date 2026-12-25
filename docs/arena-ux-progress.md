@@ -2876,3 +2876,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/the-hypotenuse` with 22 original questions, worked explanations and a 60-minute route. SoW 16/8, 23/2–3 for 9Gg.10, TWM.01–02. Identify a direct length, filter integer triples and analyse a field and a semicircle. Checked all filter results through 65, the arc construction, 8 + 7 + 4 positions and three exits.
 - Checked independent answers and self-checks, 801 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 104 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 2.3 · 0862 Stage 9 A shorter side
+
+- Added `/lessons/0862/stage-9/a-shorter-side` with 16 original questions, worked explanations and a 60-minute route. SoW 16/8 and 23/2–3, 9Gg.10 with TWM.01 and TWM.02. Subtract square areas, check a proposed triangle, compare tiles and use a ratio or a shared height. Covered 9 + 4 positions and three exits.
+- Checked independent answers and self-checks, 803 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 104 task-version mappings and 22 read-only checksums.
