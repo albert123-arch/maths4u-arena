@@ -2901,3 +2901,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/circumference-of-a-circle` with 22 original questions, worked explanations and a 60-minute route. SoW 16/2 and 18/3–4, 9Gg.01 with TWM.07–08. Unroll a wheel, compare values of π, trace five boundary types, critique a join and measure extra distance between circular lanes. Covered 8 + 7 + 4 positions and exits.
 - Checked independent answers and self-checks, 812 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 4.2 · 0862 Stage 9 Area of a circle
+
+- Added `/lessons/0862/stage-9/area-of-a-circle` with 29 original questions, worked explanations and a 60-minute route. SoW 16/2, 16/4, 18/3–4 and 19/2, 9Gg.01 and 9Gg.03 with TWM.07–08. Rearrange sectors, count partial cells, critique early rounding and test all 256 configurations of a square logo. Covered 11 + 7 + 8 positions and exits.
+- Checked independent answers and self-checks, 814 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 124 task-version mappings and 22 read-only checksums.
