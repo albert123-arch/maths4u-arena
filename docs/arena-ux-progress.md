@@ -2731,3 +2731,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/ratio-and-proportion-review` with 25 original questions, worked explanations and a 60-minute route. SoW 28/3–4, 8Nf.09, 8Nf.10 and 8Nf.11. All eleven embedded review positions, a similar-sign investigation, an allocation audit and three exit checks. Checked all four chapter links at both widths.
 - Checked independent answers and self-checks, 744 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 13.1 · 0862 Stage 8 Calculating probabilities
+
+- Added `/lessons/0862/stage-8/calculating-probabilities` with 117 original questions, worked explanations and a 60-minute route. SoW 29/2–4, 31/2–4, 8Sp.01–.03 and TWM.02/.03/.04/.07. Ten introductory positions, all 104 section positions, three exit questions and seven models. Compare fair outcomes with unequal totals, test complements and trace ordered paths without replacement.
+- Checked independent answers and self-checks, 747 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 142 task-version mappings and 22 read-only checksums.

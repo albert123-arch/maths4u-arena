@@ -147,6 +147,7 @@ import {simplifyRatios8Deck} from "../../src/lib/public-s8-simplifying-ratios-de
 import {shareRatios8Deck} from "../../src/lib/public-s8-sharing-in-a-ratio-deck";
 import {ratioDirect8Deck} from "../../src/lib/public-s8-ratio-and-direct-proportion-deck";
 import {ratioReview8Deck} from "../../src/lib/public-s8-ratio-and-proportion-review-deck";
+import {calculateProbabilities8Deck} from "../../src/lib/public-s8-calculating-probabilities-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -169,6 +170,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-probability-models":"Find a complementary probability",
   "lower-0862-s8-ratio-proportion":"Comparing lengths in different units",
   "lower-0862-s8-straight-lines":"Calculate rise per step across",
   "lower-0862-s8-sequences":"Continue an increasing fractional sequence",
@@ -1244,4 +1246,14 @@ checkLower(ratioReview8Deck,[
   [10,[5,7,7,10,1],/A 85\/204 · B 84\/204 · A larger/],
   [14,[5,3,4,1],/Largest 20 by 12 · width to height 5 : 3/],
   [18,[6,10,53],/Batch 8 · neighbours 48 and 56/]
+]);
+
+checkLower(calculateProbabilities8Deck,[
+  [1,[5,7,3],/Event 5\/12 · complement 7\/12/],
+  [11,[375,1],/Event 3\/8 · complement 5\/8/],
+  [18,[4,6,1,6,0],/product = 6 · 3 of 24 · Event 1\/8/],
+  [37,[4,6,7],/4 of 24 · Event 1\/6/],
+  [56,[2,2,5],/Event 1\/3 · complement 2\/3/],
+  [85,[4,2,0],/6 of 16 paths · Event 3\/8/],
+  [100,[3,3,830],/4 of 24 numbers · Event 1\/6/]
 ]);
