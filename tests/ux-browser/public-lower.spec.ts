@@ -230,6 +230,7 @@ import {compound9Deck} from "../../src/lib/public-s9-compound-percentages-deck";
 import {scaleArea9Deck} from "../../src/lib/public-s9-scale-and-area-factors-of-enlargement-deck";
 import {inputs9Deck} from "../../src/lib/public-s9-inputs-and-outputs-deck";
 import {pairs9Deck} from "../../src/lib/public-s9-linear-functions-deck";
+import {segments9Deck} from "../../src/lib/public-s9-line-segments-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1797,4 +1798,10 @@ checkLower(pairs9Deck,[
   [4,[4,6,3,42,1,1],/x = 4 · y = 6 · feasible/],
   [17,[7,3,4,51,1,1],/15\/2 · not feasible/],
   [22,[3,8,12,120,1,1],/6 whole pairs/]
+]);
+
+checkLower(segments9Deck,[
+  [3,[-5,7,7,-2,3,2,1,1],/point \(3, 1\)/],
+  [18,[2,1,5,7,4,1],/left vertex \(-3, 1\)/],
+  [32,[16,2,1,1],/current height 24/]
 ]);
