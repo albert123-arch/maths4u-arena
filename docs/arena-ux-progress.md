@@ -3211,3 +3211,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/direct-proportion` with 23 original questions, worked explanations and a 60-minute route. 9Nf.07, SoW 24/7 and 30/2. TWM.07 critiques fixed fees and purchase constraints. Reversible double number line with additive charge, pack comparison, classroom exchange rates and fixed-team bridge model. Complete 14 + 6 positions and exits.
 - Checked independent answers and self-checks, 933 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 52 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 29.4 · 0862 Stage 9 Inverse proportion
+
+- Added `/lessons/0862/stage-9/inverse-proportion` with 21 original questions, worked explanations and a 60-minute route. 9Nf.07 from SoW 24/7 and 30/2. TWM.07 tests a fixed delay, percentage claim and strict deadline. Shared-scale work rectangles and a staffing comparison with the next smaller team. All 11 + 7 positions, exits and four chapter links.
+- Checked independent answers and self-checks, 935 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 52 task-version mappings and 22 read-only checksums.

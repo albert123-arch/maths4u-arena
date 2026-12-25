@@ -242,6 +242,7 @@ import {fix9Deck} from "../../src/lib/public-s9-bearings-and-distances-deck";
 import {ratio9Deck} from "../../src/lib/public-s9-ratio-deck";
 import {backRatio9Deck} from "../../src/lib/public-s9-working-backwards-with-ratios-deck";
 import {directRate9Deck} from "../../src/lib/public-s9-direct-proportion-deck";
+import {fixedWork9Deck} from "../../src/lib/public-s9-inverse-proportion-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1869,4 +1870,8 @@ checkLower(backRatio9Deck,[
 
 checkLower(directRate9Deck,[
   [3,[1,4,2,0,6,1],/output 14 · fixed addition/], [15,[8,360,12,504,1],/45 and 42 cents/]
+]);
+
+checkLower(fixedWork9Deck,[
+  [10,[12,5,15,3,1],/new product 180 · time 12/], [18,[8,6,240,600,10,1,1],/13 workers/]
 ]);
