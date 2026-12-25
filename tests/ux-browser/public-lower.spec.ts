@@ -156,6 +156,7 @@ import {midpointSegment8Deck} from "../../src/lib/public-s8-the-midpoint-of-a-li
 import {translateShapes8Deck} from "../../src/lib/public-s8-translating-2d-shapes-deck";
 import {reflecting8Deck} from "../../src/lib/public-s8-reflecting-shapes-deck";
 import {rotating8Deck} from "../../src/lib/public-s8-rotating-shapes-deck";
+import {enlargeShapes8Deck} from "../../src/lib/public-s8-enlarging-shapes-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1316,4 +1317,10 @@ checkLower(reflecting8Deck,[
 checkLower(rotating8Deck,[
   [1,[5,3,1,1,90,1,1],/A′ \(3, -3\) · 90° clockwise · centre \(1, 1\)/],
   [16,[1,3,7,3,0,1],/Centre \(4, 6\) · 90° anticlockwise/]
+]);
+
+checkLower(enlargeShapes8Deck,[
+  [1,[2,3,2,3,4,1,1],/A′ \(2, 3\) · fixed vertices 1/],
+  [3,[6,2,24,10],/Width × 4 · height × 5 · different ratios/],
+  [18,[2,5,8,1,3,1,1],/Centre \(−1, 7\)/]
 ]);

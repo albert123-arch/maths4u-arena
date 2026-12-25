@@ -169,6 +169,7 @@ export const lowerLessons=[
   lower(8,"14.3","Translating 2D shapes","translateShapes8","translating-2d-shapes","translations-reflections"),
   lower(8,"14.4","Reflecting shapes","reflecting8","reflecting-shapes","translations-reflections"),
   lower(8,"14.5","Rotating shapes","rotating8","rotating-shapes","rotations-enlargements"),
+  lower(8,"14.6","Enlarging shapes","enlargeShapes8","enlarging-shapes","rotations-enlargements"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

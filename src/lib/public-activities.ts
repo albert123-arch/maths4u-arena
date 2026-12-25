@@ -238,6 +238,7 @@ import {midpointSegment8Labs} from "./public-s8-the-midpoint-of-a-line-segment-t
 import {translateShapes8Labs} from "./public-s8-translating-2d-shapes-tools";
 import {reflecting8Labs} from "./public-s8-reflecting-shapes-tools";
 import {rotating8Labs} from "./public-s8-rotating-shapes-tools";
+import {enlargeShapes8Labs} from "./public-s8-enlarging-shapes-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -432,6 +433,7 @@ export const activities={
   ...translateShapes8Labs,
   ...reflecting8Labs,
   ...rotating8Labs,
+  ...enlargeShapes8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

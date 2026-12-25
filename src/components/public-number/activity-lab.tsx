@@ -179,6 +179,7 @@ import {isMidpointSegment8Model} from "@/lib/public-s8-the-midpoint-of-a-line-se
 import {isTranslateShapes8Model} from "@/lib/public-s8-translating-2d-shapes-tools";
 import {isReflecting8Model} from "@/lib/public-s8-reflecting-shapes-tools";
 import {isRotating8Model} from "@/lib/public-s8-rotating-shapes-tools";
+import {isEnlargeShapes8Model} from "@/lib/public-s8-enlarging-shapes-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -483,6 +484,7 @@ const MidpointSegment8Lab=dynamic(()=>import("./s8-the-midpoint-of-a-line-segmen
 const TranslateShapes8Lab=dynamic(()=>import("./s8-translating-2d-shapes-lab"));
 const Reflecting8Lab=dynamic(()=>import("./s8-reflecting-shapes-lab"));
 const Rotating8Lab=dynamic(()=>import("./s8-rotating-shapes-lab"));
+const EnlargeShapes8Lab=dynamic(()=>import("./s8-enlarging-shapes-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -727,6 +729,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isTranslateShapes8Model(model))return <TranslateShapes8Lab model={model} values={values} change={change}/>;
   if(isReflecting8Model(model))return <Reflecting8Lab model={model} values={values} change={change}/>;
   if(isRotating8Model(model))return <Rotating8Lab model={model} values={values} change={change}/>;
+  if(isEnlargeShapes8Model(model))return <EnlargeShapes8Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
