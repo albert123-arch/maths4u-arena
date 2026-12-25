@@ -198,6 +198,7 @@ import {rationalTypes9Deck} from "../../src/lib/public-s9-rational-and-irrationa
 import {exclusive9Deck} from "../../src/lib/public-s9-mutually-exclusive-events-deck";
 import {sectionOne9Deck} from "../../src/lib/public-s9-section-1-review-deck";
 import {limits9Deck} from "../../src/lib/public-s9-upper-and-lower-limits-deck";
+import {powerScale9Deck} from "../../src/lib/public-s9-multiplying-and-dividing-by-powers-of-10-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1603,4 +1604,8 @@ checkLower(sectionOne9Deck,[
 
 checkLower(limits9Deck,[
   [6,[14,2,1],/First 68 · last 72 · 5 possible/],[19,[246,5,5,1],/24.55 ≤ x < 24.65 · 24.65 outside/],[29,[184,9,2,1],/18.35 ≤ x < 18.45 · 18.35 passes/],[44,[15,9,-50,-50,1],/123.25 ≤ area < 147.25 m² · valid/]
+]);
+
+checkLower(powerScale9Deck,[
+  [3,[34,2,-4,1,1],/0.34 ÷ 10\^\(-4\) = 3400/],[39,[3,2,-2,14,1],/8 × 0.000001 = 0.000008/]
 ]);

@@ -2991,3 +2991,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/upper-and-lower-limits` with 48 original questions, worked explanations and a 60-minute route. 9Np.02 and SoW 9/2, 15/2. Recover possible counts, test continuous boundaries on a seven-pin production run, compare records and vary both field dimensions. All 18 + 27 positions and exits.
 - Checked independent answers and self-checks, 846 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 50 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 11.2 · 0862 Stage 9 Multiplying and dividing by powers of 10
+
+- Added `/lessons/0862/stage-9/multiplying-and-dividing-by-powers-of-10` with 55 original questions, worked explanations and a 60-minute route. 9Np.01 and SoW 3/6, 5/5–6. Shift digits between fixed columns, compare inverse operations and extend one-step rows to a gridded rotatable cube. Test ratio direction and recover missing powers. All 23 + 29 positions and exits.
+- Checked independent answers and self-checks, 848 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 80 task-version mappings and 22 read-only checksums.
