@@ -3196,3 +3196,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/bearings-and-distances` with 27 original questions, worked explanations and a 60-minute route. 9Gp.01 from SoW 36/6 and 40/4–5. Added TWM.04 evidence through independent bearings and route verification. Movable sight rays and a shared flight ruler, island and town clues. Complete 6 + 5 + 4 + 3 + 6 sequence and exits.
 - Checked independent answers and self-checks, 927 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 29.1 · 0862 Stage 9 Ratio
+
+- Added `/lessons/0862/stage-9/ratio` with 26 original questions, worked explanations and a 60-minute route. 9Nf.08, SoW 24/8 and 30/3. Added TWM.04 by justifying comparison denominators and triangle feasibility. Counts and normalised bars, decimal weights, fixed totals and perimeter lab. Complete 9 + 8 + 6 positions and exits.
+- Checked independent answers and self-checks, 929 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 52 task-version mappings and 22 read-only checksums.

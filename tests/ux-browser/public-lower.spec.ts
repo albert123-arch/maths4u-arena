@@ -239,6 +239,7 @@ import {lens9Deck} from "../../src/lib/public-s9-approximate-solutions-deck";
 import {rowOps9Deck} from "../../src/lib/public-s9-solving-simultaneous-equations-algebraically-deck";
 import {scaledRows9Deck} from "../../src/lib/public-s9-harder-cases-deck";
 import {fix9Deck} from "../../src/lib/public-s9-bearings-and-distances-deck";
+import {ratio9Deck} from "../../src/lib/public-s9-ratio-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -261,6 +262,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-ratio-models":"Share a total in parts",
   "lower-0862-s9-linear-systems":"Match both conditions",
   "lower-0862-s9-draw-and-read-lines":"Build a table for an implicit line",
   "lower-0862-s9-inputs-and-rules":"Use a rule in the forward direction",
@@ -1853,4 +1855,8 @@ checkLower(scaledRows9Deck,[
 
 checkLower(fix9Deck,[
   [5,[45,315,8,2,1,1],/AP ≈ 11.31 km/], [13,[4,300,72,1],/540 km/]
+]);
+
+checkLower(ratio9Deck,[
+  [5,[15,9,14,6,1,1],/B higher/], [8,[18,12,24,16,1,1],/Equal rates/]
 ]);
