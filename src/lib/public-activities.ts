@@ -275,6 +275,7 @@ import {prismArea9Labs} from "./public-s9-surface-area-of-a-prism-tools";
 import {pendants9Labs} from "./public-s9-pendant-design-and-plane-symmetry-tools";
 import {rationalTypes9Labs} from "./public-s9-rational-and-irrational-numbers-tools";
 import {exclusive9Labs} from "./public-s9-mutually-exclusive-events-tools";
+import {limits9Labs} from "./public-s9-upper-and-lower-limits-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -506,6 +507,7 @@ export const activities={
   ...pendants9Labs,
   ...rationalTypes9Labs,
   ...exclusive9Labs,
+  ...limits9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

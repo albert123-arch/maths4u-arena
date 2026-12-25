@@ -2986,3 +2986,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/section-1-review` with 22 original questions, worked explanations and a 60-minute route. Section 1 review across 11 readers and 12 objectives. SoW 5, 8, 11, 18, 21, 23, 33, 55 and 57. Test special cases, generalise, challenge evidence and improve a sampling frame. All 7 + 7 + 5 positions, three exits, two rotatable prisms and Chapter 10 links.
 - Checked independent answers and self-checks, 844 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 22 Practice views, 812 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 11.1 · 0862 Stage 9 Upper and lower limits
+
+- Added `/lessons/0862/stage-9/upper-and-lower-limits` with 48 original questions, worked explanations and a 60-minute route. 9Np.02 and SoW 9/2, 15/2. Recover possible counts, test continuous boundaries on a seven-pin production run, compare records and vary both field dimensions. All 18 + 27 positions and exits.
+- Checked independent answers and self-checks, 846 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 50 task-version mappings and 22 read-only checksums.

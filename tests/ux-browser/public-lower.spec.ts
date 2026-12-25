@@ -197,6 +197,7 @@ import {pendants9Deck} from "../../src/lib/public-s9-pendant-design-and-plane-sy
 import {rationalTypes9Deck} from "../../src/lib/public-s9-rational-and-irrational-numbers-deck";
 import {exclusive9Deck} from "../../src/lib/public-s9-mutually-exclusive-events-deck";
 import {sectionOne9Deck} from "../../src/lib/public-s9-section-1-review-deck";
+import {limits9Deck} from "../../src/lib/public-s9-upper-and-lower-limits-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -219,6 +220,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-equations-limits":"Set up a booking equation",
   "lower-0862-s9-outcomes":"Add mutually exclusive outcomes",
   "lower-0862-s9-number-types":"Classify the number",
   "lower-0862-s9-surface-symmetry":"Count opposing faces",
@@ -1597,4 +1599,8 @@ checkLower(exclusive9Deck,[
 
 checkLower(sectionOne9Deck,[
   [3,[10,4,13,1,100,15,1],/total 520/],[4,[4,4,3,1],/fiction 12 · information 8/],[6,[-2,3,2,2,3],/A 14 · B 38 · C 0/],[9,[3,4,8,1],/Strong negative/],[14,[16,15,18,0,2,0,0,1],/fabric ≈ 852/],[16,[27,12,2,1],/√39 · Irrational/],[22,[12,3,10,5,4],/probability 1\/6/]
+]);
+
+checkLower(limits9Deck,[
+  [6,[14,2,1],/First 68 · last 72 · 5 possible/],[19,[246,5,5,1],/24.55 ≤ x < 24.65 · 24.65 outside/],[29,[184,9,2,1],/18.35 ≤ x < 18.45 · 18.35 passes/],[44,[15,9,-50,-50,1],/123.25 ≤ area < 147.25 m² · valid/]
 ]);
