@@ -3191,3 +3191,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/harder-cases` with 21 original questions, worked explanations and a 60-minute route. 9Ae.06 from SoW 13/3 with TWM.07. Scale full equations and critique dependent or inconsistent data. Two proportional strips model lengths, prices and tile areas. All 8 + 10 positions and exits, checked all six chapter links.
 - Checked independent answers and self-checks, 925 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 48 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public lesson 28.1 · 0862 Stage 9 Bearings and distances
+
+- Added `/lessons/0862/stage-9/bearings-and-distances` with 27 original questions, worked explanations and a 60-minute route. 9Gp.01 from SoW 36/6 and 40/4–5. Added TWM.04 evidence through independent bearings and route verification. Movable sight rays and a shared flight ruler, island and town clues. Complete 6 + 5 + 4 + 3 + 6 sequence and exits.
+- Checked independent answers and self-checks, 927 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 114 task-version mappings and 22 read-only checksums.

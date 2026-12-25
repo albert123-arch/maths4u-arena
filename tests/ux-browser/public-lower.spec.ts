@@ -238,6 +238,7 @@ import {crossing9Deck} from "../../src/lib/public-s9-solving-simultaneous-equati
 import {lens9Deck} from "../../src/lib/public-s9-approximate-solutions-deck";
 import {rowOps9Deck} from "../../src/lib/public-s9-solving-simultaneous-equations-algebraically-deck";
 import {scaledRows9Deck} from "../../src/lib/public-s9-harder-cases-deck";
+import {fix9Deck} from "../../src/lib/public-s9-bearings-and-distances-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1848,4 +1849,8 @@ checkLower(rowOps9Deck,[
 
 checkLower(scaledRows9Deck,[
   [2,[2,-1,7,6,5,13,3,1,1,1],/Eliminated x/], [14,[6,2,2,3,1,1,1,1],/18 and 8 dollars/]
+]);
+
+checkLower(fix9Deck,[
+  [5,[45,315,8,2,1,1],/AP ≈ 11.31 km/], [13,[4,300,72,1],/540 km/]
 ]);
