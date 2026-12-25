@@ -299,6 +299,7 @@ import {modelWords9Labs} from "./public-s9-algebraic-expressions-tools";
 import {reverse9Labs} from "./public-s9-formulae-tools";
 import {trials9Labs} from "./public-s9-expected-and-relative-frequencies-tools";
 import {divide9Labs} from "./public-s9-equations-tools";
+import {bounds9Labs} from "./public-s9-inequalities-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -554,6 +555,7 @@ export const activities={
   ...reverse9Labs,
   ...trials9Labs,
   ...divide9Labs,
+  ...bounds9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

@@ -221,6 +221,7 @@ import {modelWords9Deck} from "../../src/lib/public-s9-algebraic-expressions-dec
 import {reverse9Deck} from "../../src/lib/public-s9-formulae-deck";
 import {trials9Deck} from "../../src/lib/public-s9-expected-and-relative-frequencies-deck";
 import {divide9Deck} from "../../src/lib/public-s9-equations-deck";
+import {bounds9Deck} from "../../src/lib/public-s9-inequalities-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1730,4 +1731,10 @@ checkLower(divide9Deck,[
   [1,[5,4,-7,0,1,13,0,1],/Left 13 · right 13 · balanced/],
   [9,[36,24,0,1],/Total spoke length 864 cm/],
   [18,[2,4,-8,1,-2,6,1,1],/Excluded input/]
+]);
+
+checkLower(bounds9Deck,[
+  [4,[6,4,3,0,27,0,1],/27 < 27 is false/],
+  [12,[5,1,1,5],/5 belongs/],
+  [22,[-2,6,1,0,3,1],/8 integers/]
 ]);
