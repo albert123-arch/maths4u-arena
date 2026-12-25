@@ -170,6 +170,7 @@ import {stemLeaves8Deck} from "../../src/lib/public-s8-stem-and-leaf-diagrams-de
 import {pieCharts8Deck} from "../../src/lib/public-s8-pie-charts-deck";
 import {dataDisplays8Deck} from "../../src/lib/public-s8-representing-data-deck";
 import {usingStats8Deck} from "../../src/lib/public-s8-using-statistics-deck";
+import {resultsReview8Deck} from "../../src/lib/public-s8-interpreting-and-discussing-results-review-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1432,4 +1433,12 @@ checkLower(usingStats8Deck,[
   [17,[2,2,4,1,1,1,1],/Count 10 · sum 27 · mean 2.7 · median 3/],
   [29,[20,7,1],/5 hits in 20 trials · 6 possible pairs of 36/],
   [41,[40,120,10,30],/40 selected from 160 · equal sampling fractions/]
+]);
+
+checkLower(resultsReview8Deck,[
+  [1,[10,1,1],/10 min · class 2 · 5 < t ≤ 10/],
+  [4,[5,0,1,1,29,1],/Count 9 · median 29 · range 15/],
+  [10,[8,5,3,12,10,8,0,1],/Larger share · left · larger count · right/],
+  [11,[5,6,1,1],/Left median 29 · range 15 · Right median 29 · range 29/],
+  [18,[1,1,2,4,2,1,1],/Count 10 · sum 35 · mean 3.5 · median 4/]
 ]);

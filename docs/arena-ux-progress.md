@@ -2846,3 +2846,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/using-statistics` with 45 original questions, worked explanations and a 60-minute route. SoW 55/2, 55/5–6, 57/2 and 61/2, 8Ss.01, .04 and .05. Compare means, medians, modes and spread on one scale, unpack a frequency table, test dice predictions and challenge claims about a wider population. Includes 28 + 14 positions and exits.
 - Checked independent answers and self-checks, 790 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 374 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 16.R · 0862 Stage 8 Interpreting and discussing results · Check your progress
+
+- Added `/lessons/0862/stage-8/interpreting-and-discussing-results-review` with 22 original questions, worked explanations and a 60-minute route. SoW 55/4–6, 59/2 and 61/2, 8Ss.03–.05. Thirteen review positions cover boundaries, leaves, shares and distributions. Six applied comparisons and three exits check the conclusions in a museum report. Verified all seven chapter links.
+- Checked independent answers and self-checks, 791 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 392 task-version mappings and 22 read-only checksums.
