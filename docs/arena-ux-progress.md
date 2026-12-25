@@ -2766,3 +2766,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/translating-2d-shapes` with 47 original questions, worked explanations and a 60-minute route. SoW 50/2, 52/2, 8Gp.03. All 44 positions and three exits, with a live KaTeX vector, vertex tracks and five candidates for testing translation and congruence. Reverse and combine vectors to recover unknown coordinates.
 - Checked independent answers and self-checks, 760 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 14.4 · 0862 Stage 8 Reflecting shapes
+
+- Added `/lessons/0862/stage-8/reflecting-shapes` with 73 original questions, worked explanations and a 60-minute route. SoW 50/3 and 54/2, 8Gp.04. All 70 positions and three exits use perpendicular joins, both diagonal rules, a four-mirror pattern, independent and successive images and a gallery to identify the mirror from corresponding pairs.
+- Checked independent answers and self-checks, 762 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 112 task-version mappings and 22 read-only checksums.

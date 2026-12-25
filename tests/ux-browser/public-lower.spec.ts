@@ -154,6 +154,7 @@ import {highFives8Deck} from "../../src/lib/public-s8-high-fives-deck";
 import {bearingsStage8Deck} from "../../src/lib/public-s8-bearings-deck";
 import {midpointSegment8Deck} from "../../src/lib/public-s8-the-midpoint-of-a-line-segment-deck";
 import {translateShapes8Deck} from "../../src/lib/public-s8-translating-2d-shapes-deck";
+import {reflecting8Deck} from "../../src/lib/public-s8-reflecting-shapes-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1302,4 +1303,10 @@ checkLower(translateShapes8Deck,[
   [1,[2,3,-5,4,1,75,1],/Full move · A′ \(-3, 7\) · undo \(5, -4\)/],
   [26,[1,1,2,3,1,2],/Move \(-2, 7\) · congruent, different moves/],
   [29,[0,0,3,2,4,3],/Move \(4, 2\) · not congruent/]
+]);
+
+checkLower(reflecting8Deck,[
+  [1,[3,4,3,0,0,1],/y = −x · A′ \(-4, -3\) · fixed vertices 0/],
+  [48,[2,3,-1,5,3,1],/\(-4, 3\) · \(2, 7\) · \(3, 2\) · \(-3, -2\)/],
+  [52,[-5,6,2,6,1],/x = -1.5/]
 ]);
