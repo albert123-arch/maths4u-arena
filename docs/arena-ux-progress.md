@@ -2791,3 +2791,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/converting-between-miles-and-kilometres` with 61 original questions, worked explanations and a 60-minute route. SoW 34/2 and 36/2, 8Gg.03 with 8Gp.01. The nine opening positions include a metric ruler, triangle and two rotatable solid checks. Follow 26 conversion and 23 comparison positions using two scales, a journey graph and a scale map.
 - Checked independent answers and self-checks, 769 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 196 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 15.2 · 0862 Stage 8 The area of a parallelogram and a trapezium
+
+- Added `/lessons/0862/stage-8/the-area-of-a-parallelogram-and-a-trapezium` with 32 original questions, worked explanations and a 60-minute route. SoW 15/4 and 19/3–4, 8Gg.04 and TWM.02. Slide an end triangle, split unequal ends, pair a rotated copy, compare the mean-width rectangle and work backwards from an area. Covers 9 + 14 + 6 positions and three exits.
+- Checked independent answers and self-checks, 771 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 100 task-version mappings and 22 read-only checksums.

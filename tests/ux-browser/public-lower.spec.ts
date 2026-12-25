@@ -159,6 +159,7 @@ import {rotating8Deck} from "../../src/lib/public-s8-rotating-shapes-deck";
 import {enlargeShapes8Deck} from "../../src/lib/public-s8-enlarging-shapes-deck";
 import {positionReview8Deck} from "../../src/lib/public-s8-position-and-transformation-review-deck";
 import {distanceUnits8Deck} from "../../src/lib/public-s8-converting-between-miles-and-kilometres-deck";
+import {areaTrapezium8Deck} from "../../src/lib/public-s8-the-area-of-a-parallelogram-and-a-trapezium-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1343,4 +1344,10 @@ checkLower(distanceUnits8Deck,[
   [16,[12,15,1],/A 19.2 km · B 15 km · gap 4.2 km · A/],
   [54,[60,90,0],/144 km · 90 miles/],
   [58,[147,5,4,1],/20 km · about 12.5 miles · back 327/]
+]);
+
+checkLower(areaTrapezium8Deck,[
+  [1,[14,8,70,100],/Rectangle 14 × 8 · area 112 square units/],
+  [4,[17,9,8,10,2],/Pair 208 · mean width 13 · one area 104/],
+  [28,[8,14,5,77,1],/Current area 55 · required height ≈ 7 · area minus target -22/]
 ]);
