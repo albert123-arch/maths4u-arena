@@ -195,6 +195,7 @@ import {prismVolume9Deck} from "../../src/lib/public-s9-volume-of-a-prism-deck";
 import {prismArea9Deck} from "../../src/lib/public-s9-surface-area-of-a-prism-deck";
 import {pendants9Deck} from "../../src/lib/public-s9-pendant-design-and-plane-symmetry-deck";
 import {rationalTypes9Deck} from "../../src/lib/public-s9-rational-and-irrational-numbers-deck";
+import {exclusive9Deck} from "../../src/lib/public-s9-mutually-exclusive-events-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -217,6 +218,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-outcomes":"Add mutually exclusive outcomes",
   "lower-0862-s9-number-types":"Classify the number",
   "lower-0862-s9-surface-symmetry":"Count opposing faces",
   "lower-0862-s9-chart-choices":"Read changes over time",
@@ -1586,4 +1588,8 @@ checkLower(pendants9Deck,[
 
 checkLower(rationalTypes9Deck,[
   [10,[-4,2,1],/Outside the real numbers/],[19,[2,4,1],/√36 · Rational/],[30,[3,6,2,1],/√9 · Rational/],[37,[2,8,2,1,1],/· Rational/]
+]);
+
+checkLower(exclusive9Deck,[
+  [1,[18,8,9,1,1],/100% · Complete/],[24,[24,2,1,1,1],/9\/20, 3\/10, 1\/4 · rounded sum 1.1/],[27,[200,38,76,1],/75, 76/]
 ]);

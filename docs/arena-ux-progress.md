@@ -2976,3 +2976,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/rational-and-irrational-numbers` with 45 original questions, worked explanations and a 60-minute route. 9Ni.01, supporting 9Ni.04, SoW 3/2, 3/5, 7/2 and 8/2, TWM.01 and .04. Test decimal rules, enumerate unordered root pairs, compare areas and diagonals, justify universal claims and supply counterexamples. All 9 + 8 + 7 + 9 + 9 positions and exits.
 - Checked independent answers and self-checks, 840 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 44 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 10.1 · 0862 Stage 9 Mutually exclusive events
+
+- Added `/lessons/0862/stage-9/mutually-exclusive-events` with 32 original questions, worked explanations and a 60-minute route. 9Sp.01 and SoW 31/2, 33/2. Decide when to add, challenge a partition, balance linked probabilities and test exact prime counts against rounded displays. All 9 + 8 + 6 + 6 positions and exits.
+- Checked independent answers and self-checks, 842 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 62 task-version mappings and 22 read-only checksums.

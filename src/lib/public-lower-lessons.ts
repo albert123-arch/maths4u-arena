@@ -208,11 +208,12 @@ export const lowerLessons=[
   lower(9,"8.2","Surface area of a prism","prismArea9","surface-area-of-a-prism","surface-symmetry","units-volume","pythagoras"),
   lower(9,"8.3","Pendant design and plane symmetry","pendants9","pendant-design-and-plane-symmetry","surface-symmetry","units-volume"),
   lower(9,"9.1","Rational and irrational numbers","rationalTypes9","rational-and-irrational-numbers","number-types"),
+  lower(9,"10.1","Mutually exclusive events","exclusive9","mutually-exclusive-events","outcomes"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},
   8:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Distance, area and volume","16":"Interpreting and discussing results"},
-  9:{"1":"Indices and standard form","2":"Pythagoras’ theorem","3":"Data collection and sampling","4":"Area and circumference of a circle","5":"Order of operations with algebra","6":"Large and small units","7":"Record, organise and represent data","8":"Surface area and volume of prisms","9":"Rational and irrational numbers"}
+  9:{"1":"Indices and standard form","2":"Pythagoras’ theorem","3":"Data collection and sampling","4":"Area and circumference of a circle","5":"Order of operations with algebra","6":"Large and small units","7":"Record, organise and represent data","8":"Surface area and volume of prisms","9":"Rational and irrational numbers","10":"Mutually exclusive events"}
 };
 export const lowerReaderPath=(topic:LowerReader)=>"/courses/maths4u-0862-stage-"+topic.split("-")[2].slice(1)+"/topics/"+topic;
 export const lowerLessonsFor=(topic:string)=>lowerLessons.filter(item=>item.topic===topic||item.related.some(id=>id===topic));
