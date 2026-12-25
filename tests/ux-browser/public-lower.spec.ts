@@ -161,6 +161,7 @@ import {positionReview8Deck} from "../../src/lib/public-s8-position-and-transfor
 import {distanceUnits8Deck} from "../../src/lib/public-s8-converting-between-miles-and-kilometres-deck";
 import {areaTrapezium8Deck} from "../../src/lib/public-s8-the-area-of-a-parallelogram-and-a-trapezium-deck";
 import {triangularVolume8Deck} from "../../src/lib/public-s8-calculating-the-volume-of-triangular-prisms-deck";
+import {prismSurfaces8Deck} from "../../src/lib/public-s8-calculating-the-surface-area-of-triangular-prisms-and-pyramids-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1358,4 +1359,10 @@ checkLower(triangularVolume8Deck,[
   [3,[5,6,10,60,30,40,0],/End area 15 · to slice 60 · whole volume 150/],
   [17,[7,4,10,85,3,1,1],/Block 210 · roof 140 · total 350/],
   [22,[8,4,10,60,192,1,0],/Volume 160 · required length ≈ 12 · difference -32/]
+]);
+
+checkLower(prismSurfaces8Deck,[
+  [1,[4,10,1,65,2,1],/Marked 50 · both ends 24 · wrap 160 · total 184/],
+  [16,[3,4,5,2,0,90],/Marked area 40 · total 94/],
+  [17,[1,2,45,1,1],/One triangle 60 · four 240 · base 144 · total 384/]
 ]);
