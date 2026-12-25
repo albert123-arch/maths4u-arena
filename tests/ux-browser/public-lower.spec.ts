@@ -232,6 +232,7 @@ import {inputs9Deck} from "../../src/lib/public-s9-inputs-and-outputs-deck";
 import {pairs9Deck} from "../../src/lib/public-s9-linear-functions-deck";
 import {segments9Deck} from "../../src/lib/public-s9-line-segments-deck";
 import {estimate9Deck} from "../../src/lib/public-s9-surds-deck";
+import {plotLine9Deck} from "../../src/lib/public-s9-plotting-functions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -254,6 +255,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-draw-and-read-lines":"Build a table for an implicit line",
   "lower-0862-s9-inputs-and-rules":"Use a rule in the forward direction",
   "lower-0862-s9-compound-percentages":"Use the new amount for the second percentage",
   "lower-0862-s9-sequencing":"Find the nth term of a linear sequence",
@@ -1811,4 +1813,10 @@ checkLower(estimate9Deck,[
   [3,[74,2,0,1,1],/8 < root < 9 · nearer 9/],
   [15,[380,0,30,24,1],/7 < root < 8 · nearer 7/],
   [23,[260,1,30,24,1],/6.3 < root < 6.4/]
+]);
+
+checkLower(plotLine9Deck,[
+  [4,[1,3,2,8,2,2,1],/At x = 2 · 1/],
+  [8,[3,1,1,0,-3,2,1],/9, 13, 6/],
+  [18,[4,1,1,0,3,2,1],/8, 1, 1, -4/]
 ]);
