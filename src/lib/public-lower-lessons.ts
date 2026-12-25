@@ -253,6 +253,7 @@ export const lowerLessons=[
   lower(9,"27.6","Harder cases","scaledRows9","harder-cases","linear-systems"),
   lower(9,"28.1","Bearings and distances","fix9","bearings-and-distances","bearings-construction"),
   lower(9,"29.1","Ratio","ratio9","ratio","ratio-models"),
+  lower(9,"29.2","Working backwards with ratios","backRatio9","working-backwards-with-ratios","ratio-models"),
 ];
 const titles:Record<LowerStage,Record<string,string>>={
   7:{"1":"Integers","2":"Expressions, formulae and equations","3":"Place value and rounding","4":"Decimals","5":"Angles and constructions","6":"Collecting data","7":"Fractions","8":"Shapes and symmetry","9":"Sequences and functions","10":"Percentages","11":"Graphs","12":"Ratio and proportion","13":"Probability","14":"Position and transformation","15":"Shapes, area and volume","16":"Interpreting results"},

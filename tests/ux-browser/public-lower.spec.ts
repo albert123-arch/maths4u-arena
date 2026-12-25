@@ -240,6 +240,7 @@ import {rowOps9Deck} from "../../src/lib/public-s9-solving-simultaneous-equation
 import {scaledRows9Deck} from "../../src/lib/public-s9-harder-cases-deck";
 import {fix9Deck} from "../../src/lib/public-s9-bearings-and-distances-deck";
 import {ratio9Deck} from "../../src/lib/public-s9-ratio-deck";
+import {backRatio9Deck} from "../../src/lib/public-s9-working-backwards-with-ratios-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1859,4 +1860,8 @@ checkLower(fix9Deck,[
 
 checkLower(ratio9Deck,[
   [5,[15,9,14,6,1,1],/B higher/], [8,[18,12,24,16,1,1],/Equal rates/]
+]);
+
+checkLower(backRatio9Deck,[
+  [3,[7,11,64,2,1],/total 288/], [20,[5,1,2,2,3,4,1],/fails strict convexity/]
 ]);

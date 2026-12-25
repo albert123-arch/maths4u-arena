@@ -317,6 +317,7 @@ import {rowOps9Labs} from "./public-s9-solving-simultaneous-equations-algebraica
 import {scaledRows9Labs} from "./public-s9-harder-cases-tools";
 import {fix9Labs} from "./public-s9-bearings-and-distances-tools";
 import {ratio9Labs} from "./public-s9-ratio-tools";
+import {backRatio9Labs} from "./public-s9-working-backwards-with-ratios-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -590,6 +591,7 @@ export const activities={
   ...scaledRows9Labs,
   ...fix9Labs,
   ...ratio9Labs,
+  ...backRatio9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
