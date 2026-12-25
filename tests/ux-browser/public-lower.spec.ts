@@ -208,6 +208,7 @@ import {routes9Deck} from "../../src/lib/public-s9-combinations-of-transformatio
 import {describeMoves9Deck} from "../../src/lib/public-s9-describing-transformations-deck";
 import {termination9Deck} from "../../src/lib/public-s9-recurring-and-terminating-decimals-deck";
 import {sumPaths9Deck} from "../../src/lib/public-s9-addition-and-subtraction-deck";
+import {inverse9Deck} from "../../src/lib/public-s9-multiplication-and-division-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1657,4 +1658,8 @@ checkLower(termination9Deck,[
 
 checkLower(sumPaths9Deck,[
   [1,[13,6,13,8,3,4,1,1],/grouped -5\/24 · gap 3\/2/],[9,[5,1,6,1,3,4,3],/exchange one whole · exact difference 3 5\/12/]
+]);
+
+checkLower(inverse9Deck,[
+  [6,[1,2,1,3,2,1],/Sum raised to power 25\/36 · separate powers 13\/36/],[22,[240,85,55,8,1],/A at 6.8 m · B at 6.8 m · gap 0 m/],[32,[9,120,45,9,1],/10.8 kg · 24 full packs · 0 kg left/]
 ]);
