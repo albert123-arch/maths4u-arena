@@ -151,6 +151,7 @@ import {calculateProbabilities8Deck} from "../../src/lib/public-s8-calculating-p
 import {experimentalProb8Deck} from "../../src/lib/public-s8-experimental-and-theoretical-probabilities-deck";
 import {probabilityReview8Deck} from "../../src/lib/public-s8-probability-review-deck";
 import {highFives8Deck} from "../../src/lib/public-s8-high-fives-deck";
+import {bearingsStage8Deck} from "../../src/lib/public-s8-bearings-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -173,6 +174,8 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s8-translations-reflections":"Translate a point and preserve its distances",
+  "lower-0862-s8-area-distance":"Finding the area of a sloping panel",
   "lower-0862-s8-probability-models":"Find a complementary probability",
   "lower-0862-s8-ratio-proportion":"Comparing lengths in different units",
   "lower-0862-s8-straight-lines":"Calculate rise per step across",
@@ -1277,4 +1280,11 @@ checkLower(probabilityReview8Deck,[
 checkLower(highFives8Deck,[
   [1,[6,100,1,1],/Top score 35 of 100 · model 11\/36/],
   [2,[4,7,6,1],/24 − 20 = 4 pairs · probability 1\/7/]
+]);
+
+checkLower(bearingsStage8Deck,[
+  [14,[3,60,1,1],/Bearing 330° · return 150°/],
+  [26,[317,7.5,2,1],/15 km · about 9.375 miles · back 137°/],
+  [36,[348,45,1,1],/Departure 033° · back 168° · interior 135°/],
+  [48,[189,1,1],/B → A · 009°/]
 ]);

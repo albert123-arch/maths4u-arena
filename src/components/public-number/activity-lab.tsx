@@ -174,6 +174,7 @@ import {isRatioDirect8Model} from "@/lib/public-s8-ratio-and-direct-proportion-t
 import {isCalculateProbabilities8Model} from "@/lib/public-s8-calculating-probabilities-tools";
 import {isExperimentalProb8Model} from "@/lib/public-s8-experimental-and-theoretical-probabilities-tools";
 import {isHighFives8Model} from "@/lib/public-s8-high-fives-tools";
+import {isBearingsStage8Model} from "@/lib/public-s8-bearings-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -473,6 +474,7 @@ const RatioDirect8Lab=dynamic(()=>import("./s8-ratio-and-direct-proportion-lab")
 const CalculateProbabilities8Lab=dynamic(()=>import("./s8-calculating-probabilities-lab"));
 const ExperimentalProb8Lab=dynamic(()=>import("./s8-experimental-and-theoretical-probabilities-lab"));
 const HighFives8Lab=dynamic(()=>import("./s8-high-fives-lab"));
+const BearingsStage8Lab=dynamic(()=>import("./s8-bearings-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -712,6 +714,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isCalculateProbabilities8Model(model))return <CalculateProbabilities8Lab model={model} values={values} change={change}/>;
   if(isExperimentalProb8Model(model))return <ExperimentalProb8Lab model={model} values={values} change={change}/>;
   if(isHighFives8Model(model))return <HighFives8Lab model={model} values={values} change={change}/>;
+  if(isBearingsStage8Model(model))return <BearingsStage8Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
