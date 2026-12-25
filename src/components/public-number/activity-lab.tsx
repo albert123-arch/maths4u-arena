@@ -184,6 +184,7 @@ import {isDistanceUnits8Model} from "@/lib/public-s8-converting-between-miles-an
 import {isAreaTrapezium8Model} from "@/lib/public-s8-the-area-of-a-parallelogram-and-a-trapezium-tools";
 import {isTriangularVolume8Model} from "@/lib/public-s8-calculating-the-volume-of-triangular-prisms-tools";
 import {isPrismSurfaces8Model} from "@/lib/public-s8-calculating-the-surface-area-of-triangular-prisms-and-pyramids-tools";
+import {isBiggestCuboid8Model} from "@/lib/public-s8-biggest-cuboid-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -493,6 +494,7 @@ const DistanceUnits8Lab=dynamic(()=>import("./s8-converting-between-miles-and-ki
 const AreaTrapezium8Lab=dynamic(()=>import("./s8-the-area-of-a-parallelogram-and-a-trapezium-lab"));
 const TriangularVolume8Lab=dynamic(()=>import("./s8-calculating-the-volume-of-triangular-prisms-lab"));
 const PrismSurfaces8Lab=dynamic(()=>import("./s8-calculating-the-surface-area-of-triangular-prisms-and-pyramids-lab"));
+const BiggestCuboid8Lab=dynamic(()=>import("./s8-biggest-cuboid-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -742,6 +744,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAreaTrapezium8Model(model))return <AreaTrapezium8Lab model={model} values={values} change={change}/>;
   if(isTriangularVolume8Model(model))return <TriangularVolume8Lab model={model} values={values} change={change}/>;
   if(isPrismSurfaces8Model(model))return <PrismSurfaces8Lab model={model} values={values} change={change}/>;
+  if(isBiggestCuboid8Model(model))return <BiggestCuboid8Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

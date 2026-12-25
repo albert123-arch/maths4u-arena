@@ -2811,3 +2811,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-8/distance-area-and-volume-review` with 21 original questions, worked explanations and a 60-minute route. SoW 19/3–4, 21/3–5 and 36/2, 8Gg.03, .04, .06 and .08. An exhibition route, panel cuts, capacity, nets and canopy compare length, area and volume. Twelve review positions plus six comparisons and three exits. Checked the five chapter links.
 - Checked independent answers and self-checks, 776 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 196 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 15.P · 0862 Stage 8 Project 6 · Biggest cuboid
+
+- Added `/lessons/0862/stage-8/biggest-cuboid` with 13 original questions, worked explanations and a 60-minute route. SoW 15/8 and 21/4, 8Gg.08 and TWM.02. Six project positions, four transfer cases and three exits. Rotate the box, test exact grid layouts and compare capacity by shortest edge. A second search agreed for all ordered dimension triples on side lengths 6–10. Verified all six chapter links.
+- Checked independent answers and self-checks, 778 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 96 task-version mappings and 22 read-only checksums.

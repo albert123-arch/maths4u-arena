@@ -163,6 +163,7 @@ import {areaTrapezium8Deck} from "../../src/lib/public-s8-the-area-of-a-parallel
 import {triangularVolume8Deck} from "../../src/lib/public-s8-calculating-the-volume-of-triangular-prisms-deck";
 import {prismSurfaces8Deck} from "../../src/lib/public-s8-calculating-the-surface-area-of-triangular-prisms-and-pyramids-deck";
 import {distanceReview8Deck} from "../../src/lib/public-s8-distance-area-and-volume-review-deck";
+import {biggestCuboid8Deck} from "../../src/lib/public-s8-biggest-cuboid-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1374,4 +1375,10 @@ checkLower(distanceReview8Deck,[
   [8,[9,6,10,45,50,50,0],/End area 27 · to slice 135 · whole volume 270/],
   [9,[1,8,1,30,2,0],/Marked 40 · both ends 12 · wrap 96 · total 108/],
   [11,[2,1,28,0,0],/One triangle 20 · four 80 · base 64 · total 144/]
+]);
+
+checkLower(biggestCuboid8Deck,[
+  [1,[8,2,4,4,65,1],/Surface 64 · volume 32 · fits · waste 0/],
+  [4,[8,3,3,3,50,1],/Surface 54 · volume 27 · no grid layout/],
+  [6,[10,3,4,5,65,1,1],/Surface 94 · volume 60 · fits · waste 6/]
 ]);

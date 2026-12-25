@@ -243,6 +243,7 @@ import {distanceUnits8Labs} from "./public-s8-converting-between-miles-and-kilom
 import {areaTrapezium8Labs} from "./public-s8-the-area-of-a-parallelogram-and-a-trapezium-tools";
 import {triangularVolume8Labs} from "./public-s8-calculating-the-volume-of-triangular-prisms-tools";
 import {prismSurfaces8Labs} from "./public-s8-calculating-the-surface-area-of-triangular-prisms-and-pyramids-tools";
+import {biggestCuboid8Labs} from "./public-s8-biggest-cuboid-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -442,6 +443,7 @@ export const activities={
   ...areaTrapezium8Labs,
   ...triangularVolume8Labs,
   ...prismSurfaces8Labs,
+  ...biggestCuboid8Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
