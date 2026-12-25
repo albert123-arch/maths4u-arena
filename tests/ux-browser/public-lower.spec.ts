@@ -212,6 +212,7 @@ import {inverse9Deck} from "../../src/lib/public-s9-multiplication-and-division-
 import {expandAreas9Deck} from "../../src/lib/public-s9-expanding-the-product-of-two-algebraic-expressions-deck";
 import {inspect9Deck} from "../../src/lib/public-s9-expanding-by-inspection-deck";
 import {monomials9Deck} from "../../src/lib/public-s9-simplifying-algebraic-expressions-deck";
+import {cancel9Deck} from "../../src/lib/public-s9-simplifying-algebraic-fractions-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1677,4 +1678,8 @@ checkLower(inspect9Deck,[
 
 checkLower(monomials9Deck,[
   [2,[12,5,3,-3,2,3,1,1],/Coefficient -4 · x index 3 · y index 0/],[9,[12,2,3,3,4,1],/A = 192 · B = 192 · gap 0/],[22,[4,2,2,1,1],/Area 160 cm²/]
+]);
+
+checkLower(cancel9Deck,[
+  [2,[4,5,-1,-4,1],/Original has no value at x = -4/],[11,[3,6,4,5,1,1],/Area 153 · width 17/],[22,[7,3,1,1],/Border 120 · one strip 30 · length 10/]
 ]);

@@ -290,6 +290,7 @@ import {inverse9Labs} from "./public-s9-multiplication-and-division-tools";
 import {expandAreas9Labs} from "./public-s9-expanding-the-product-of-two-algebraic-expressions-tools";
 import {inspect9Labs} from "./public-s9-expanding-by-inspection-tools";
 import {monomials9Labs} from "./public-s9-simplifying-algebraic-expressions-tools";
+import {cancel9Labs} from "./public-s9-simplifying-algebraic-fractions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -536,6 +537,7 @@ export const activities={
   ...expandAreas9Labs,
   ...inspect9Labs,
   ...monomials9Labs,
+  ...cancel9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

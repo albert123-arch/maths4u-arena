@@ -24,7 +24,7 @@ export type Monomials9Model="s9IndexBoard"|"s9CompareSides"|"s9ShapeTerms";
 export const monomials9Labs:Record<Monomials9Model,Activity>={
   s9IndexBoard:{
     title:"Keep the numbers and letters separate",
-    fields:[["First coefficient",-36,36,1],["First x index",0,6,1],["First y index",0,6,1],["Second coefficient",-18,18,1],["Second x index",0,6,1],["Second y index",0,6,1],["Divide",0,1,1],["Show result",0,1,1]],
+    fields:[["First coefficient",-36,36,1],["First x index",0,6,1],["First y index",0,6,1],["Second coefficient",-36,36,1],["Second x index",0,6,1],["Second y index",0,6,1],["Divide",0,1,1],["Show result",0,1,1]],
     guide:["Take x and y to be non-zero. Multiply or divide the coefficients in the first row.",
       "Read each letter separately. For multiplication add its indices. For division subtract the second index from the first.",
       "Try equal indices. What happens to that letter? A negative index gives a reciprocal."],
