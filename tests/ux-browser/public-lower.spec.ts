@@ -172,6 +172,7 @@ import {dataDisplays8Deck} from "../../src/lib/public-s8-representing-data-deck"
 import {usingStats8Deck} from "../../src/lib/public-s8-using-statistics-deck";
 import {resultsReview8Deck} from "../../src/lib/public-s8-interpreting-and-discussing-results-review-deck";
 import {stageNineIndicesDeck} from "../../src/lib/public-s9-indices-deck";
+import {standardForm9Deck} from "../../src/lib/public-s9-standard-form-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -194,6 +195,7 @@ async function fits(page:Page){
 }
 
 const firstPracticeTitle:Record<string,string>={
+  "lower-0862-s9-standard-form":"Shift the place values",
   "lower-0862-s9-indices":"Count the factors",
   "lower-0862-s9-expressions":"Evaluate in the right order",
   "lower-0862-s9-units-volume":"Change units before comparing",
@@ -1453,4 +1455,8 @@ checkLower(stageNineIndicesDeck,[
   [14,[3,-2,4,1,1],/Partner 6 · target 1\/9/],
   [50,[4,-1,-1,0,0,45],/Area 1\/16 · index -2/],
   [51,[2,-1,-2,-3,1,75],/Volume 1\/64 · index -6/]
+]);
+
+checkLower(standardForm9Deck,[
+  [1,[2.51,4],/2.51 × 10⁴ = 25100/], [19,[2,4,3,2,0],/Exact · 6 × 10⁶/], [28,[9.6,4,2.4,1,1,180],/Exact 4 × 10⁴ turns/], [30,[8,1,1,1],/On square 128 · through square 255/]
 ]);

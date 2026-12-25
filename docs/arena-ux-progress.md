@@ -2856,3 +2856,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9` with 58 original questions, worked explanations and a 60-minute route. Stage 9 opens at its own book route. SoW 3/3, 5/2–4, 9Ni.02 and 9Ae.02 with TWM.01 and TWM.02. Explore an index ladder, match signed powers and turn a cuboid with fractional sides. Kept the opening I0 and all 8 + 15 + 26 + 6 positions before three exits.
 - Checked independent answers and self-checks, 793 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 6 Practice views, 202 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 1.2 · 0862 Stage 9 Standard form
+
+- Added `/lessons/0862/stage-9/standard-form` with 37 original questions, worked explanations and a 60-minute route. SoW 3/4, 3/6, 5/5–6 for 9Ni.03 and 9Np.01. Explore normalisation, the effect of a carry, a rolling wheel and an exact 64-square doubling board. Covered 13 + 11 + 10 positions and three exits.
+- Checked independent answers and self-checks, 795 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 80 task-version mappings and 22 read-only checksums.

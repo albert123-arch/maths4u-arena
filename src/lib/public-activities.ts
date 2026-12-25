@@ -251,6 +251,7 @@ import {pieCharts8Labs} from "./public-s8-pie-charts-tools";
 import {dataDisplays8Labs} from "./public-s8-representing-data-tools";
 import {usingStats8Labs} from "./public-s8-using-statistics-tools";
 import {stageNineIndicesLabs} from "./public-s9-indices-tools";
+import {standardForm9Labs} from "./public-s9-standard-form-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -458,6 +459,7 @@ export const activities={
   ...dataDisplays8Labs,
   ...usingStats8Labs,
   ...stageNineIndicesLabs,
+  ...standardForm9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
