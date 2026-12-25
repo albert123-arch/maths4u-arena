@@ -167,6 +167,7 @@ import {biggestCuboid8Deck} from "../../src/lib/public-s8-biggest-cuboid-deck";
 import {frequencyDiagrams8Deck} from "../../src/lib/public-s8-interpreting-and-drawing-frequency-diagrams-deck";
 import {timeSeries8Deck} from "../../src/lib/public-s8-time-series-graphs-deck";
 import {stemLeaves8Deck} from "../../src/lib/public-s8-stem-and-leaf-diagrams-deck";
+import {pieCharts8Deck} from "../../src/lib/public-s8-pie-charts-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1408,4 +1409,11 @@ checkLower(stemLeaves8Deck,[
   [18,[3,0,1,1,33,1],/Count 13 · median 24 · range 44/],
   [21,[4,1,1,0,20,1],/Count 10 · median 3.35 · range 1.6/],
   [25,[5,6,1,1],/Left median 29 · range 15 · Right median 29 · range 29/]
+]);
+
+checkLower(pieCharts8Deck,[
+  [1,[20,15,5,1,0,1],/B · 15 of 40 · 37.5% · 135°/],
+  [6,[10,15,5,15,20,25,0,1],/Larger share · left · larger count · right/],
+  [19,[15,90,120,1],/Whole 60 · test 20 · whole counts/],
+  [23,[7,100,150,1],/Whole 25.2 · test 10.5 · check fractions/]
 ]);
