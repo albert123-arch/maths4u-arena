@@ -191,6 +191,7 @@ import {digitalStorage9Deck} from "../../src/lib/public-s9-digital-storage-deck"
 import {interpretResults9Deck} from "../../src/lib/public-s9-interpreting-and-discussing-results-deck";
 import {stemsPolygons9Deck} from "../../src/lib/public-s9-stem-and-leaf-diagrams-and-frequency-polygons-deck";
 import {chooseDisplay9Deck} from "../../src/lib/public-s9-choosing-a-representation-deck";
+import {prismVolume9Deck} from "../../src/lib/public-s9-volume-of-a-prism-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1562,4 +1563,10 @@ checkLower(stemsPolygons9Deck,[
 checkLower(chooseDisplay9Deck,[
   [1,[2,2,1],/22 art · 16 science · 40 pupils/], [2,[5,1,12],/12 visits · 54 in the week/],
   [3,[4,1,1],/18 of 30 · 60%.*24 of 40 · 60%/], [6,[2,5,8,1],/Pair \(5, 9\).*Positive with scatter/]
+]);
+
+checkLower(prismVolume9Deck,[
+  [4,[8,6,5,4,75,30,1],/Section 36 · swept 135 · total 180/],
+  [24,[6,20,50,100,54,1],/Section 27π · material 540π/], [29,[20,16,8,100,22,1],/Displaced 512 cm³ · rise ≈ 1.6 cm/],
+  [30,[60,40,50,25,0,25,1],/Full 120 L · contents 30 L/]
 ]);

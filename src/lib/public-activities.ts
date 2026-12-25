@@ -270,6 +270,7 @@ import {digitalStorage9Labs} from "./public-s9-digital-storage-tools";
 import {interpretResults9Labs} from "./public-s9-interpreting-and-discussing-results-tools";
 import {stemsPolygons9Labs} from "./public-s9-stem-and-leaf-diagrams-and-frequency-polygons-tools";
 import {chooseDisplay9Labs} from "./public-s9-choosing-a-representation-tools";
+import {prismVolume9Labs} from "./public-s9-volume-of-a-prism-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -496,6 +497,7 @@ export const activities={
   ...interpretResults9Labs,
   ...stemsPolygons9Labs,
   ...chooseDisplay9Labs,
+  ...prismVolume9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

@@ -2956,3 +2956,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/choosing-a-representation` with 10 original questions, worked explanations and a 60-minute route. SoW 53/4, 53/6, 55/3–5, 9Ss.03 and 9Ss.05 with TWM.08. Translate overlaps, tally visits, compare counts with proportions and challenge a prediction at a tie. T6–T12 and three exits complete.
 - Checked independent answers and self-checks, 832 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 110 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 8.1 · 0862 Stage 9 Volume of a prism
+
+- Added `/lessons/0862/stage-9/volume-of-a-prism` with 33 original questions, worked explanations and a 60-minute route. 9Gg.04 and SoW 16/5, 21/2. Derive volume by sweeping sections, compare equal-area ends and move between flat and rotated views. Check cylinder bores and immersed cubes in 3D. All 8 + 5 + 7 + 7 + 3 positions and exits.
+- Checked independent answers and self-checks, 834 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 4 Practice views, 212 task-version mappings and 22 read-only checksums.
