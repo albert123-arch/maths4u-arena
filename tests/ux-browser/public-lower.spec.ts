@@ -225,6 +225,7 @@ import {bounds9Deck} from "../../src/lib/public-s9-inequalities-deck";
 import {sectionTwo9Deck} from "../../src/lib/public-s9-section-2-review-deck";
 import {step9Deck} from "../../src/lib/public-s9-term-to-term-rules-deck";
 import {position9Deck} from "../../src/lib/public-s9-the-nth-term-deck";
+import {patterns9Deck} from "../../src/lib/public-s9-non-linear-sequences-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1760,4 +1761,10 @@ checkLower(position9Deck,[
   [1,[3,7,1,6,0,1],/Term 6 = 38/],
   [16,[4,3,2,48,0,1],/Term 48 = 145\/2/],
   [18,[5,-2,3,20,0,1],/Term 20 = -11/]
+]);
+
+checkLower(patterns9Deck,[
+  [1,[6,2,1,0,0,2,1],/Term 6 = 36 · second differences 2, 2, 2, 2/],
+  [8,[3,2,1,1],/Square 9 · orange 6 · total 15/],
+  [53,[4,2,1,0,30,1],/40 unit cubes/]
 ]);
