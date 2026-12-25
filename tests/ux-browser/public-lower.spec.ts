@@ -216,6 +216,7 @@ import {cancel9Deck} from "../../src/lib/public-s9-simplifying-algebraic-fractio
 import {combined9Deck} from "../../src/lib/public-s9-independent-and-combined-events-deck";
 import {arcs9Deck} from "../../src/lib/public-s9-constructions-deck";
 import {walk9Deck} from "../../src/lib/public-s9-polygons-deck";
+import {angleChain9Deck} from "../../src/lib/public-s9-angle-relationships-and-polygons-deck";
 import {primeList} from "../../src/lib/public-prime-tools";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
@@ -1699,4 +1700,8 @@ checkLower(arcs9Deck,[
 
 checkLower(walk9Deck,[
   [7,[7,3,7,1],/Concave · 7 turns · total 360°/],[21,[6,2,1,1],/18 outer edges · perimeter 36 cm/]
+]);
+
+checkLower(angleChain9Deck,[
+  [2,[78,72,36,7,1,1],/C 144° · D 108° · E 138°/],[10,[74,31,5,1,1],/DCA 31° · CAD 43° · ACB 75°/]
 ]);

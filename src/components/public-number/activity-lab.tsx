@@ -235,6 +235,7 @@ import {isCancel9Model} from "@/lib/public-s9-simplifying-algebraic-fractions-to
 import {isCombined9Model} from "@/lib/public-s9-independent-and-combined-events-tools";
 import {isArcs9Model} from "@/lib/public-s9-constructions-tools";
 import {isWalk9Model} from "@/lib/public-s9-polygons-tools";
+import {isAngleChain9Model} from "@/lib/public-s9-angle-relationships-and-polygons-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -595,6 +596,7 @@ const Cancel9Lab=dynamic(()=>import("./s9-simplifying-algebraic-fractions-lab"))
 const Combined9Lab=dynamic(()=>import("./s9-independent-and-combined-events-lab"));
 const Arcs9Lab=dynamic(()=>import("./s9-constructions-lab"));
 const Walk9Lab=dynamic(()=>import("./s9-polygons-lab"));
+const AngleChain9Lab=dynamic(()=>import("./s9-angle-relationships-and-polygons-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -895,6 +897,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isCombined9Model(model))return <Combined9Lab model={model} values={values} change={change}/>;
   if(isArcs9Model(model))return <Arcs9Lab model={model} values={values} change={change}/>;
   if(isWalk9Model(model))return <Walk9Lab model={model} values={values} change={change}/>;
+  if(isAngleChain9Model(model))return <AngleChain9Lab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

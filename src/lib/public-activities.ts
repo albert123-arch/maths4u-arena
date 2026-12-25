@@ -294,6 +294,7 @@ import {cancel9Labs} from "./public-s9-simplifying-algebraic-fractions-tools";
 import {combined9Labs} from "./public-s9-independent-and-combined-events-tools";
 import {arcs9Labs} from "./public-s9-constructions-tools";
 import {walk9Labs} from "./public-s9-polygons-tools";
+import {angleChain9Labs} from "./public-s9-angle-relationships-and-polygons-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -544,6 +545,7 @@ export const activities={
   ...combined9Labs,
   ...arcs9Labs,
   ...walk9Labs,
+  ...angleChain9Labs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

@@ -3081,3 +3081,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/polygons` with 27 original questions, worked explanations and a 60-minute route. 9Gg.07–08 and TWM.01, .02 and .04 from SoW 36/2–3 and 38/2–4. Derive the sum by triangles, measure signed turns and test tiling constraints and a growing honeycomb. All 6 + 7 + 6 + 5 positions and exits.
 - Checked independent answers and self-checks, 882 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 100 task-version mappings and 22 read-only checksums.
+
+### 2026-12-25 · Public lesson 17.3 · 0862 Stage 9 Angle relationships and polygons
+
+- Added `/lessons/0862/stage-9/angle-relationships-and-polygons` with 15 original questions, worked explanations and a 60-minute route. 9Gg.07–09 from SoW 36/2–4 and 38/5. Solve linked angles using marked equal sides and parallel lines, then exchange a hidden-angle diagram. Independent vector checks for every angle label. All 4 + 5 + 3 positions, exits and links.
+- Checked independent answers and self-checks, 884 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 2 Practice views, 100 task-version mappings and 22 read-only checksums.
