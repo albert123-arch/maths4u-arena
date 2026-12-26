@@ -3573,3 +3573,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §9.1, table 21 row 3. Fold two right triangles to bisect a chord, drag its endpoints, compare boundaries and separate sectors into triangles and segments. Six examples, 21 timed questions in 60 minutes, 30 original questions in full and five SVG models.
 - Rechecked the answers and homework using the cosine rule, Heron’s formula and the two parts of the disc. Compared 19,770 earlier prompts and five unit files. Checked 10,881 renders, 516 Night touch states and 120 endpoint drag positions. M now clears the upper arc for shallow chords, with a browser regression check.
 - Passed 1,217 native tests, ESLint, TypeScript, Webpack and 12 Edge tests at 375 and 1280 px including themes, resume, A4, no-JS and worked answers. Checked a 1366 × 768 board. Both Practice views, 65 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Circular measure · 9.1e Compound circular areas and boundaries
+
+- SoW 2025–27 §9.1, table 21 row 3. Compare inner and outer arcs, flip a semicircle, drill a plate, separate a tangent gap and vary a shared radius. Six examples, 21 timed questions in 60 minutes, 30 original questions in full and five SVG experiments.
+- Checked solutions independently using midpoint arcs, right triangles and separate perimeters. Compared 19,800 prompts and five unit files. Checked 6,972 SVG renders, 411 Night touch states and 56 drag positions including swapped radii and reflex angles.
+- Passed 1,221 native tests, ESLint, TypeScript, Webpack and 12 Edge tests at 375 and 1280 px. Checked a 1366 × 768 board, themes, timer, notes, A4, all worked answers and no-JS reading. Both Practice views, 64 mappings and 22 local table checksums matched.

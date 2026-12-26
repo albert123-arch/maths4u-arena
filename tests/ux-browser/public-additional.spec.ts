@@ -54,6 +54,7 @@ import {amRadiansDeck} from "../../src/lib/public-am-radians-deck";
 import {amArcLengthsDeck} from "../../src/lib/public-am-arc-lengths-deck";
 import {amSectorAreasDeck} from "../../src/lib/public-am-sector-areas-deck";
 import {amChordsAndSegmentsDeck} from "../../src/lib/public-am-chords-and-segments-deck";
+import {amCompoundCircularDeck} from "../../src/lib/public-am-compound-circular-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1662,6 +1663,80 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amCompoundCircularDeck,"A ring sector with concentric arcs",[
+  [1,[3,5,20,2],/Area = 55 cm²\. Perimeter = 32 cm/],
+  [6,[4,15,0,2],/Exact area = 120 \+ 8π cm²/],
+  [12,[2,24,2,2],/Outer perimeter = 72 cm\. Area ≈ 262\.87 cm²/],
+  [17,[6,5,0,2],/Gap area ≈ 7\.73 cm²\. Perimeter ≈ 21\.42 cm/],
+  [22,[6,4,15,20,2],/Exposed step = 2 cm\. Area = 43 cm²/]
+]);
+
+test("0606 9.1e touch traces edges, flips an end, drills holes and moves the shared join",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const visit=async(n:number)=>{
+    await page.goto(amCompoundCircularDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amCompoundCircularDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const result=lab.locator("[data-compound-result]");
+  const value=(v:string)=>expect(result).toHaveAttribute("data-compound-result",v);
+  const point=async(x:number,y:number)=>{
+    const svg=lab.locator("svg[role=img]").first();
+    const rect=await svg.boundingBox();
+    await svg.tap({position:{x:x*rect!.width/440,y:y*rect!.height/420}});
+  };
+  await visit(1);
+  await tap("Explain");
+  await expect(result).toHaveCount(0);
+  await tap("Check shape");
+  await value("65,36");
+  await point(220,56);
+  await value("48.75,29.5");
+  await tap("Larger angle");
+  await value("65,36");
+  await visit(6);
+  await tap("Check shape");
+  await value("137.13,48.57");
+  await tap("Cut notch");
+  await expect(lab.locator("[data-bend]")).toHaveAttribute("data-bend","in");
+  await value("86.87,48.57");
+  await tap("Add cap");
+  await value("137.13,48.57");
+  await visit(12);
+  await tap("Fill one hole");
+  await tap("Check shape");
+  await value("240,64");
+  await tap("Drill a hole");
+  await tap("Drill a hole");
+  await expect(lab.locator("[data-hole]")).toHaveCount(2);
+  await value("183.45,101.70");
+  await visit(17);
+  await tap("Check shape");
+  await value("6.82,23.11");
+  for(const name of ["Sector","Gap","Two triangles"]){
+    await tap(name);
+    await expect(lab.locator("[data-layer]")).toHaveAttribute("data-layer",name);
+    await value("6.82,23.11");
+  }
+  await tap("Next angle");
+  await value("11.53,27.76");
+  await visit(22);
+  await tap("Check shape");
+  await value("50.75,31.5");
+  await tap("Equal radii");
+  await expect(lab.locator("[data-step]")).toHaveAttribute("data-step","0");
+  await value("80,36");
+  await point(272,176);
+  await expect(lab.locator("[data-seam]")).toHaveAttribute("data-seam","4");
+  await value("44,30");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
