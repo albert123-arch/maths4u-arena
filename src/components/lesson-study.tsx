@@ -3,6 +3,7 @@
 import {assessmentChapters} from "@/lib/night-assessment-index";
 import { lowerLessonsFor } from "@/lib/public-lower-lessons";
 import { publicLessonsFor } from "@/lib/public-lesson";
+import { additionalLessons } from "@/lib/public-additional-lessons";
 import { numberEdition } from "@/lib/number-path";
 import { measurementTopic, measurementTitles } from "@/lib/measurement-index";
 import { normalPilot, prismPilot, publicPilot, rootsPilot, symmetryPilot } from "@/lib/lesson-pilots";
@@ -75,6 +76,7 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   const conePilot = igcse0580 && lesson.topic.lessonId === "igcse-0580-mensuration-cones";
   const pathLesson=igcse0580 && numberEdition(lesson.topic.lessonId,lesson.topic.version);
   const publicLessons=igcse0580&&!pathLesson?publicLessonsFor(lesson.topic.lessonId)
+    :additionalMaths?additionalLessons.filter(item=>item.topic===lesson.topic.lessonId)
     :lesson.topic.lessonId.startsWith("lower-0862-")?lowerLessonsFor(lesson.topic.lessonId):[];
   const pilot = publicPilot(lesson.topic.lessonId);
   const measure = igcse0580 ? measurementTopic(lesson.topic.lessonId) : undefined;

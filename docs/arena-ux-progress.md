@@ -3242,3 +3242,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Reconciled the [work queue](arena-public-lessons-queue.json) with the published directory and the [production plan](ARENA-PUBLIC-LESSONS-AND-PRACTICE-PLAN-RU.md#queue). Retain the 382 complete book entries and extend both 9709 pilot topics in place. Start with 0606 Quadratic functions, objective 2.1.
 - Mapped 65 queued units to 252 local SoW rows. Defer 9709 P2 and P6 until a separate decision. Keep 9231 Further Statistics in scope. Track separate Practice and deployment checks outside the lesson queue. No shift started.
+
+### 2026-12-26 · 0606 Quadratic functions · 2.1 Completing the square and turning points
+
+- Added the public 0606 book at `/lessons/0606` and linked it from Interactive Lessons and the existing turning-point reader. SoW 2025–27 table 3 row 3 covers objective 2.1. The new 60-minute route selects 21 of 29 original questions, with six examples, worked solutions, two square models and two new SVG experiments on symmetry and restricted domains.
+- Verified all answers, equivalent inputs, KaTeX and 4,160 closed interval cases. No matching prompts found among 18,181 public questions or in the nine local 0606 quadratics files. ESLint, 958 native tests, TypeScript, Webpack and standalone output passed.
+- Edge passed five library checks and six lesson checks including 375 and 1280 px, touch edits, reading without JavaScript, saved position, themes and A4. Also tested the 1366 × 768 classroom fallback without the fullscreen API. Both Practice views, 72 task/version mappings and checksums for 22 local tables matched the baseline. Local only.

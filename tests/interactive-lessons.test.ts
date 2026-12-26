@@ -3,15 +3,16 @@ import assert from "node:assert/strict";
 import {books,findLessons,lessonCount,libraryChapters} from "../src/lib/interactive-lessons";
 import {lowerLessons} from "../src/lib/public-lower-lessons";
 import {course} from "../src/lib/public-lesson";
+import {additionalLessons} from "../src/lib/public-additional-lessons";
 
 test("every published book entry has a unique contents link and its own 60-minute route",()=>{
   const chapters=libraryChapters.filter(g=>g.book.code!=="9709");
   const lessons=chapters.flatMap(g=>g.chapter.lessons);
-  assert.deepEqual(lessons,[...lowerLessons,...course].map(l=>({
+  assert.deepEqual(lessons,[...lowerLessons,...course,...additionalLessons].map(l=>({
     name:l.name,section:l.section,contents:l.path+"#contents",start:l.path+"#"+l.anchor+"/60"
   })));
   const all=libraryChapters.flatMap(g=>g.chapter.lessons);
-  assert.equal(lessonCount,lowerLessons.length+course.length+2);
+  assert.equal(lessonCount,lowerLessons.length+course.length+additionalLessons.length+2);
   assert.equal(new Set(all.map(l=>l.start)).size,lessonCount);
   assert.equal(new Set(all.map(l=>l.contents)).size,lessonCount);
   assert.equal(new Set(libraryChapters.map(c=>c.hash)).size,libraryChapters.length);
@@ -23,6 +24,7 @@ test("the index keeps introductions, reviews, projects and the two public 9709 f
   const first=(hash:string)=>libraryChapters.find(c=>c.hash===hash)!.chapter.lessons[0];
   assert.equal(first("#0862.s9/3").section,"3.0");
   assert.equal(first("#0580/1").start,"/lessons/0580#different-types-of-numbers/60");
+  assert.equal(first("#0606/2").start,"/lessons/0606#show/60");
   assert.equal(first("#9709.p1/1").start,"/courses/maths4u-9709-p1/topics/orig_quadratics_factorisation#present-roots-product");
   assert.equal(first("#9709.s1/8").start,"/courses/maths4u-9709-s1/topics/orig_9709_s1_norm_normal_areas#present-area-notation");
   assert.equal(books.filter(b=>b.code==="0862").length,3);

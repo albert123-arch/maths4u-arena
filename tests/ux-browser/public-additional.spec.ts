@@ -1,0 +1,182 @@
+import {expect,test,type BrowserContext,type Locator,type Page} from "@playwright/test";
+import {chapterOf,lessonBook,readingLinks,type Deck} from "../../src/lib/public-lesson";
+import {amTurningDeck} from "../../src/lib/public-am-turning-deck";
+
+async function localOnly(context:BrowserContext,baseURL:string|undefined){
+  if(!baseURL)throw new Error("Set the Arena preview URL");
+  const host=new URL(baseURL).origin;
+  await context.route("**/*",route=>{
+    const request=route.request(),url=new URL(request.url());
+    return url.origin===host&&["GET","HEAD"].includes(request.method())&&!url.pathname.startsWith("/api/presentations")
+      ?route.continue():route.abort();
+  });
+}
+test.beforeEach(async({context,baseURL})=>localOnly(context,baseURL));
+
+const button=(area:Page|Locator,name:string)=>area.getByRole("button",{name,exact:true});
+async function fits(page:Page){
+  const wide=await page.evaluate(()=>[document.documentElement,...document.querySelectorAll("main,article,aside,form,[data-lab]")]
+    .filter(node=>node.scrollWidth>node.clientWidth+2).map(node=>node.tagName+" "+node.scrollWidth+"/"+node.clientWidth));
+  expect(wide).toEqual([]);
+  await expect(page.locator(".katex-error")).toHaveCount(0);
+}
+
+function checkAdditional(deck:Deck,practiceTitle:string,edits:[number,number[],RegExp][]){
+  if(!("programme" in deck))throw new Error("Additional Mathematics lesson expected");
+  const {section,path,fullLesson,hour,groups,name,reader}=deck;
+  const title="0606 "+section+" ",book=lessonBook(deck);
+  const entry=book.course[0].path,chapter=chapterOf(section);
+  for(const width of [375,1280])test(title+"full lesson, checks and models at "+width,async({page})=>{
+    test.setTimeout(250000);
+    const errors:string[]=[];
+    page.on("pageerror",e=>errors.push(e.message));
+    page.on("request",req=>{
+      const url=new URL(req.url());
+      if(url.origin===new URL(page.url()).origin&&(req.method()==="POST"||url.pathname.includes("/api/presentations")))errors.push(url.pathname);
+    });
+    await page.setViewportSize({width,height:840});
+    await page.goto(path+"#show/full/1");
+    const article=page.locator("article"),lab=page.locator("[data-lab]");
+    await expect(article.getByRole("heading",{level:1})).toHaveText(fullLesson[0].title);
+    if(width===375)await page.getByLabel("Colour theme").selectOption("Night");
+    for(const q of fullLesson){
+      await expect(article.getByRole("heading",{level:1})).toHaveText(q.title);
+      await expect(lab).toHaveAttribute("data-lab",q.model);
+      const check=button(article,"Check");
+      await check.click();
+      await expect(article.locator("[data-correct=false]")).toHaveCount(1);
+      if(q.choices){
+        const answers=article.getByRole("group",{name:"Answer cards"}).getByRole("button");
+        for(const opt of q.answer.split("|"))await answers.nth(q.choices.indexOf(opt)).click();
+      }else{
+        const inputs=article.getByRole("textbox");
+        const vals=q.answer.split(",");
+        for(const [i,v] of vals.entries())await inputs.nth(i).fill(v);
+      }
+      await check.click();
+      await expect(article.locator("[data-correct=true]")).toHaveCount(1);
+      if(q.n<groups.at(-1)!.start)await article.locator("summary").first().click();
+      await expect(lab.getByRole("img").first()).toBeVisible();
+      await button(lab,"Check model").click();
+      await expect(button(lab,"Hide result")).toBeVisible();
+      await button(page,"All").click();
+      await expect(article.locator("[data-working] p")).toHaveCount(q.steps.length);
+      await fits(page);
+      if(q.n<fullLesson.length)await button(page,"Next →").click();
+    }
+    await button(page,"Finish →").click();
+    await expect(page.getByRole("dialog")).toContainText(fullLesson.length+" correct from "+fullLesson.length+" attempted");
+    expect(errors).toEqual([]);
+  });
+
+  test(title+"from Interactive Lessons to the reader, Practice and A4",async({page})=>{
+    await page.goto("/lessons#0606/"+chapter);
+    const link=page.getByRole("link",{name:section+" "+name,exact:true});
+    await expect(link).toHaveAttribute("href",path+"#contents");
+    await link.click();
+    await expect(page.getByLabel("Colour theme")).toBeVisible();
+    await page.goto(reader+"#notes");
+    await expect(page.getByRole("link",{name:name+" · Start 60 min lesson →",exact:true})).toHaveAttribute("href",path+"#show/60");
+    await expect(page.locator("#practice h3").first()).toHaveText(practiceTitle);
+    await page.goto(reader+"?view=revision");
+    await expect(page.locator("article").first()).toBeVisible();
+    const pdf=await page.pdf({format:"A4",preferCSSPageSize:true});
+    expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+  });
+
+  test(title+"all worked solutions without JavaScript",async({browser,baseURL})=>{
+    const ctx=await browser.newContext({baseURL,javaScriptEnabled:false,viewport:{width:375,height:840}});
+    await localOnly(ctx,baseURL);
+    const page=await ctx.newPage();
+    await page.goto(path);
+    await expect(page.getByRole("heading",{level:1,name,exact:true})).toBeVisible();
+    const worked=page.locator("main details");
+    await expect(worked).toHaveCount(fullLesson.length);
+    for(const q of fullLesson){
+      const solution=worked.nth(q.n-1);
+      await solution.locator("summary").click();
+      await expect(solution.locator("p")).toHaveCount(q.steps.length);
+      await expect(solution.locator("p").last()).toBeVisible();
+    }
+    await fits(page);
+    await ctx.close();
+  });
+
+  test(title+"book, independent theme, saved position and timed route",async({page})=>{
+    await page.goto(entry);
+    await page.evaluate(()=>localStorage.setItem("arena.public.0580.theme","Night"));
+    await page.getByLabel("Colour theme").selectOption("Linen");
+    const nav=page.getByRole("navigation",{name:"Chapters"});
+    await nav.getByRole("link",{name:chapter+" · "+book.chapters[chapter],exact:true}).click();
+    const item=page.getByRole("link",{name:section+" "+name,exact:true});
+    await item.click();
+    await expect(item).toHaveAttribute("aria-current","page");
+    await expect(page.getByLabel("Colour theme")).toHaveValue("Linen");
+    await expect(page.locator("main")).toContainText("0606");
+    await expect(page.locator("main")).not.toContainText("0580");
+    for(const [i,g] of groups.entries()){
+      await page.getByRole("combobox",{name:"Section",exact:true}).selectOption(String(i));
+      await expect(page.getByRole("link",{name:"Practice",exact:true})).toHaveAttribute("href",readingLinks(deck,g).reader+"#practice");
+    }
+    await button(page,"Start lesson →").click();
+    await expect(page.locator("article")).toContainText(hour.length+" selected · "+fullLesson.length+" total");
+    await button(page,"60 min plan").click();
+    await expect(page.getByRole("dialog")).toContainText((60-groups.at(-1)!.min)+"–60");
+    await button(page,"Close").click();
+    for(const n of hour){
+      await button(page,n===hour[0]?"Start lesson →":"Next →").click();
+      await expect(page.getByRole("heading",{level:1})).toHaveText(fullLesson[n-1].title);
+      if(n===hour[1])await button(page,"Bookmark question").click();
+    }
+    await button(page,"Finish →").click();
+    await button(page.getByRole("dialog"),"Retry exit").click();
+    const exit=groups.at(-1)!.start;
+    await expect(page).toHaveURL(new RegExp(path+"#show/60/"+exit+"$"));
+    await page.goto(path+"#contents");
+    await page.reload();
+    await expect(page.getByText("Resume 60 min · Question "+exit,{exact:false})).toBeVisible();
+    await button(page,"Saved (1)").click();
+    await expect(button(page,"Bookmark question "+hour[1])).toHaveAttribute("aria-pressed","true");
+    expect(await page.evaluate(()=>localStorage.getItem("arena.public.0580.theme"))).toBe("Night");
+  });
+
+  test(title+"touchscreen, lab instructions, edits and reset",async({browser,baseURL})=>{
+    const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:1366,height:768}});
+    await localOnly(ctx,baseURL);
+    const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+    for(const [n,values,expected] of edits){
+      const q=fullLesson[n-1];
+      await page.goto(path+"#show/full/"+n);
+      await expect(lab).toHaveAttribute("data-lab",q.model);
+      await expect(lab.getByRole("img").first()).toHaveAccessibleName(/.+/);
+      await button(lab,"Lab guide").tap();
+      await expect(page.getByRole("dialog")).toContainText("Explain");
+      await button(page,"Close").tap();
+      if(q.model==="amPair"||q.model==="amBounds"){
+        const direction=lab.getByRole("slider").nth(3);
+        await button(lab,"Turn over").tap();
+        await expect(direction).toHaveValue(String(1-q.seed[3]));
+        await button(lab,"Reset").tap();
+      }
+      await button(lab,"Edit").tap();
+      const fields=lab.getByRole("spinbutton");
+      await expect(fields).toHaveCount(values.length);
+      for(const [i,v] of values.entries())await fields.nth(i).fill(String(v));
+      await button(lab,"Apply").tap();
+      await button(lab,"Check model").tap();
+      await expect(lab).toContainText(expected);
+      await button(lab,"Reset").tap();
+      for(const [i,v] of q.seed.entries())await expect(lab.getByRole("slider").nth(i)).toHaveValue(String(v));
+      await fits(page);
+    }
+    await ctx.close();
+  });
+}
+
+checkAdditional(amTurningDeck,"Complete the square and interpret the turning point",[
+  [1,[4,10,1],/Net area · 196/],
+  [4,[1,-10,7,5],/both give −18/],
+  [8,[1,3,2,1,2],/Maximum 3 at x = 1.+height is -5/],
+  [22,[4,1,1,0,3,2],/minimum is 1 and the maximum is 10/],
+  [26,[4,16,1,1,2,0.5],/minimum is 9.75 and the maximum is 13.75/]
+]);

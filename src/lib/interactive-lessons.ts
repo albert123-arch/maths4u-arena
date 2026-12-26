@@ -1,6 +1,7 @@
 import {normalPilot,rootsPilot} from "./lesson-pilots";
 import {chapterOf,chapters,course} from "./public-lesson";
 import {lowerBook} from "./public-lower-lessons";
+import {additionalBook as additional} from "./public-additional-lessons";
 
 // The catalogue only needs the public route metadata. The selected page loads its own lesson.
 export type LessonLink = {section:string; name:string; contents:string; start:string};
@@ -32,6 +33,7 @@ export const books:LibraryBook[]=[
     return book(b.store,b.code,b.level,b.title,b.chapters,b.course);
   }),
   book("0580","0580","IGCSE Mathematics","Core & Extended",chapters,course),
+  book(additional.store,additional.code,additional.title,additional.level,additional.chapters,additional.course),
   pilot(rootsPilot,"p1","1.1","Quadratics"),
   pilot(normalPilot,"s1","8.1","The normal distribution")
 ];
