@@ -85,7 +85,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"11.3c",name:"Selections with restrictions",
     path:"/lessons/0606/selections-with-restrictions",id:"amGroupQuotas",anchor:"show",topic:"addmaths-0606-count-group-choices"},
   {programme:"0606",section:"11.3d",name:"Algebraic counting problems",
-    path:"/lessons/0606/algebraic-counting-problems",id:"amCountEquations",anchor:"show",topic:"addmaths-0606-count-reverse-counts"}
+    path:"/lessons/0606/algebraic-counting-problems",id:"amCountEquations",anchor:"show",topic:"addmaths-0606-count-reverse-counts"},
+  {programme:"0606",section:"12.1",name:"The binomial theorem",
+    path:"/lessons/0606/binomial-theorem",id:"amBinomial",anchor:"show",topic:"addmaths-0606-series-pascal-binomial"}
 ];
 
 export const additionalBook={
@@ -93,7 +95,7 @@ export const additionalBook={
   course:additionalLessons,
   chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs",
     "4":"Equations, inequalities and graphs","3":"Factors of polynomials","5":"Simultaneous equations",
-    "11":"Permutations and combinations"} as Record<string,string>,
+    "11":"Permutations and combinations","12":"Series"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 

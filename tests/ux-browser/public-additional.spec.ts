@@ -41,6 +41,7 @@ import {amArrangementsDeck} from "../../src/lib/public-am-arrangements-deck";
 import {amRestrictedOrdersDeck} from "../../src/lib/public-am-restricted-orders-deck";
 import {amGroupQuotasDeck} from "../../src/lib/public-am-group-quotas-deck";
 import {amCountEquationsDeck} from "../../src/lib/public-am-count-equations-deck";
+import {amBinomialDeck} from "../../src/lib/public-am-binomial-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1645,6 +1646,89 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amBinomialDeck,"Expand a positive integer binomial",[
+  [1,[8,4,2],/Row 8, column 4 gives 70/],
+  [6,[6,2,7,2],/15 patterns with 4 a choices and 2 b choices/],
+  [11,[4,2,3,0,2,2],/Column 2 gives coefficient 216/],
+  [16,[3,1,2,1,2],/1, -6, 12, -8/],
+  [21,[3,2,3,1,1,2],/Column 1 gives coefficient -36/],
+  [26,[4,2,1,1,1,1,2],/Direct = 1\. Expanded = 65\. This test exposes the error/]
+]);
+
+test("0606 12.1 touch explores Pascal parents, factor choices, powers, signs and false matches",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amBinomialDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amBinomialDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const answer=lab.locator("[data-binomial-result]");
+  const value=(v:number)=>expect(answer).toHaveAttribute("data-binomial-result",String(v));
+  await visit(1);
+  await expect(lab.locator("[data-parent=true]")).toHaveCount(2);
+  await tap("Explain");
+  await expect(answer).toHaveCount(0);
+  await tap("Check expansion");
+  await value(2);
+  await tap("Next column");
+  await expect(lab.locator("[data-parent=true]")).toHaveCount(1);
+  await value(1);
+  await tap("Lower power");
+  await expect(answer).toContainText("columns 0 to 1");
+  await tap("Raise power");
+  await tap("Previous column");
+  await value(2);
+  await visit(6);
+  const pattern=()=>lab.locator("[data-letter]").evaluateAll(els=>els.map(e=>e.getAttribute("data-letter")).join(""));
+  await expect.poll(pattern).toBe("baaba");
+  await tap("Next pattern");
+  await expect.poll(pattern).toBe("babaa");
+  await tap("Check expansion");
+  await value(10);
+  await tap("Next column");
+  await expect(lab.locator("[data-letter=b]")).toHaveCount(3);
+  await value(10);
+  await visit(15);
+  await tap("Check expansion");
+  await value(216);
+  await expect(lab.locator("[data-weight] text:nth-of-type(2)")).toHaveText(["6","4","9"]);
+  await tap("Second negative");
+  await value(216);
+  await tap("Previous column");
+  await value(-96);
+  await tap("Both positive");
+  await value(96);
+  await visit(17);
+  await tap("Check expansion");
+  await expect(answer).toContainText("1, -6, 12, -8");
+  await tap("Both negative");
+  await expect(answer).toContainText("-1, -6, -12, -8");
+  await tap("First negative");
+  await expect(answer).toContainText("-1, 6, -12, 8");
+  await visit(23);
+  await expect(lab.locator("[data-variable=x]")).toHaveCount(2);
+  await tap("Check expansion");
+  await value(-36);
+  await tap("Next column");
+  await expect(lab.locator("[data-variable=y]")).toHaveCount(2);
+  await value(54);
+  await visit(30);
+  await tap("Check expansion");
+  await expect(answer).toContainText("Direct = 1. Expanded = 65");
+  await tap("Try 0");
+  await expect(answer).toContainText("The error is hidden at zero.");
+  await tap("Try -1");
+  await expect(answer).toContainText("Direct = 81. Expanded = 17");
+  await tap("Flip linear sign");
+  await expect(answer).toContainText("Direct = 81. Expanded = 81");
+  await tap("Try 1");
+  await expect(answer).toContainText("Direct = 1. Expanded = 1");
   await fits(page);
   await ctx.close();
 });
