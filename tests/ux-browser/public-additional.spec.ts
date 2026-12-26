@@ -22,6 +22,7 @@ import {amDataModelsDeck} from "../../src/lib/public-am-data-models-deck";
 import {amLinearModulusDeck} from "../../src/lib/public-am-linear-modulus-deck";
 import {amQuadraticModulusDeck} from "../../src/lib/public-am-quadratic-modulus-deck";
 import {amLinearBandsDeck} from "../../src/lib/public-am-linear-bands-deck";
+import {amQuadraticBandsDeck} from "../../src/lib/public-am-quadratic-bands-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1270,6 +1271,71 @@ test("0606 4.2a touch changes closed intervals to open rays, tests integer limit
   await above.tap();
   await expect(lab).toContainText("No real x");
   await expect(bands).toHaveCount(0);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amQuadraticBandsDeck,"Use both signed levels of a quadratic modulus",[
+  [1,[1,0,0,-5,4,0,1,2],/-3 ≤ x ≤ -1 or 1 ≤ x ≤ 3\. At x = 1, included/],
+  [6,[1,0,0,-4,4,1,2],/x < -2√2 or x > 2√2\. 3 distinct equality points/],
+  [16,[2,1,-1,-4,4,0,-1,2],/x = -1\. At x = -1, included/],
+  [22,[1,0,-4,-1,4,1,6,1,2],/Integer solutions in range · 2, 6/]
+]);
+
+test("0606 4.2b touch compares both views, joins closed intervals at a turn and switches sampling domain",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  await page.goto(amQuadraticBandsDeck.reader+"#notes");
+  for(const deck of [amQuadraticModulusDeck,amQuadraticBandsDeck]){
+    await expect(page.getByRole("link",{name:deck.name+" · Start 60 min lesson →",exact:true})).toHaveAttribute("href",deck.path+"#show/60");
+  }
+  const visit=async(n:number)=>{
+    await page.goto(amQuadraticBandsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amQuadraticBandsDeck.fullLesson[n-1].title);
+  };
+  const shade=button(lab,"Shade x"),above=button(lab,"Greater than"),below=button(lab,"At most");
+  const bands=lab.locator("[data-band]"),edges=lab.locator("[data-edge]");
+  await visit(1);
+  await expect(lab.locator("[data-strip]")).toHaveCount(1);
+  await expect(lab.locator("[data-height]")).toHaveCount(2);
+  await button(lab,"Fold graph").tap();
+  await expect(lab.locator("[data-height]")).toHaveCount(1);
+  await expect(lab.locator("[data-equality]")).toHaveCount(4);
+  await shade.tap();
+  await expect(bands).toHaveCount(2);
+  await expect(lab.locator("[data-closed=true]")).toHaveCount(4);
+  await above.tap();
+  await expect(lab.locator("[data-closed=false]")).toHaveCount(4);
+  await expect(bands).toHaveCount(3);
+  await visit(6);
+  await shade.tap();
+  await expect(lab.locator("tbody tr")).toHaveCount(5);
+  await expect(lab.locator("tbody tr td:last-child")).toHaveText(["Reject","Keep","Reject","Keep","Reject"]);
+  await visit(16);
+  await shade.tap();
+  await expect(edges).toHaveCount(3);
+  await expect(lab).toContainText("At x = 0, included");
+  await button(lab,"Below turn").tap();
+  await expect(edges).toHaveCount(4);
+  await button(lab,"Above turn").tap();
+  await expect(edges).toHaveCount(2);
+  await button(lab,"At turn").tap();
+  await above.tap();
+  await expect(lab).toContainText("At x = 0, excluded");
+  await expect(bands).toHaveCount(2);
+  await visit(19);
+  await shade.tap();
+  await expect(bands).toHaveCount(0);
+  await expect(edges).toHaveCount(2);
+  await visit(25);
+  await shade.tap();
+  await expect(lab.locator("[data-pass=true]")).toHaveCount(2);
+  await button(lab,"Both signs").tap();
+  await expect(lab.locator("[data-pass=true]")).toHaveCount(7);
+  await button(lab,"From zero").tap();
+  await below.tap();
+  await expect(lab).toContainText("Integer solutions in range · 0, 1, 3, 4, 5");
   await fits(page);
   await ctx.close();
 });
