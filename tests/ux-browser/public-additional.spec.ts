@@ -10,6 +10,7 @@ import {amExponentialDeck} from "../../src/lib/public-am-exponential-deck";
 import {amLogarithmsDeck} from "../../src/lib/public-am-logarithms-deck";
 import {amLogGraphsDeck} from "../../src/lib/public-am-log-graphs-deck";
 import {amLogLawsDeck} from "../../src/lib/public-am-log-laws-deck";
+import {amChangeBaseDeck} from "../../src/lib/public-am-change-base-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -594,6 +595,57 @@ test("0606 6.2a touch compares shortcuts, moves powers and rejects invalid equat
   await button(lab,"One step inside").tap();
   await expect(lab.locator("[data-allowed=true]")).toHaveCount(1);
   await expect(lab.locator("td")).toHaveText(["3","1","3","8"]);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amChangeBaseDeck,"Choose a shared base to compare two logarithms",[
+  [1,[2,11,0,2],/Full inputs give 3\.459432\. Rounding first gives 3\.478261/],
+  [12,[3,-2,3,0],/Exact logarithm −3\/2/],
+  [18,[2,5,8,0],/Product ≈ 3\. Direct logarithm ≈ 3/],
+  [22,[3,2,1,1,2],/One solution\. w ≈ 2, x ≈ 9\. Trial matches/]
+]);
+
+test("0606 6.2b touch changes calculator keys, exchanges powers and tests a cancelled coefficient",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amChangeBaseDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amChangeBaseDeck.fullLesson[n-1].title);
+  };
+  await visit(7);
+  const full=lab.locator("tr").last().locator("td").first();
+  await expect(full).toHaveText("3.459432");
+  await button(lab,"Base ½").tap();
+  await expect(full).toHaveText("3.459432");
+  for(const marker of await lab.locator("[data-log]").all())expect(Number(await marker.getAttribute("cx"))).toBeLessThan(285);
+  await button(lab,"lg").tap();
+  await expect(full).toHaveText("3.459432");
+  await visit(12);
+  const dot=lab.locator("[data-exponents]");
+  await expect(dot).toHaveAttribute("data-exponents","2,3");
+  await button(lab,"Swap powers").tap();
+  await expect(dot).toHaveAttribute("data-exponents","3,2");
+  await button(lab,"Invert base").tap();
+  await expect(lab).toContainText("slope −2/3");
+  await button(lab,"Invert argument").tap();
+  await expect(dot).toHaveAttribute("data-exponents","-3,-2");
+  await visit(18);
+  await button(lab,"Return to a").tap();
+  await expect(lab.locator("td").last()).toHaveText("1");
+  await button(lab,"Reverse second").tap();
+  await expect(lab.locator("[data-direction]")).toHaveAttribute("data-direction","back");
+  await button(lab,"Reverse second").tap();
+  await button(lab,"Try b = 1").tap();
+  await expect(lab.locator("td").nth(2)).toHaveText("Invalid");
+  await visit(26);
+  await expect(lab).toContainText("Lines coincide");
+  await expect(lab.locator("[data-solved=true]")).toHaveCount(1);
+  await button(lab,"Subtract terms").tap();
+  await expect(lab.locator("[data-match]")).toHaveAttribute("data-match","0");
+  await button(lab,"Test w = 0").tap();
+  await expect(lab.locator("td")).toHaveText(["0","1","0"]);
   await fits(page);
   await ctx.close();
 });
