@@ -33,6 +33,7 @@ import {amLongDivisionDeck} from "../../src/lib/public-am-long-division-deck";
 import {amSyntheticDeck} from "../../src/lib/public-am-synthetic-deck";
 import {amSolveCubicsDeck} from "../../src/lib/public-am-solve-cubics-deck";
 import {amLineSystemsDeck} from "../../src/lib/public-am-line-systems-deck";
+import {amProductSystemsDeck} from "../../src/lib/public-am-product-systems-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1637,6 +1638,76 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amProductSystemsDeck,"Choose a substitution or division for a nonlinear system",[
+  [1,[6,9,2],/One real pair\. For each root/],
+  [6,[12,7,2],/No real pairs\. One required square/],
+  [11,[0,0,1,2],/Infinitely many pairs\. Either factor/],
+  [17,[2,-4,0,2],/Infinitely many pairs\. Every pair/],
+  [22,[4,-16,2,2],/No real pairs\. A real square/]
+]);
+
+test("0606 5.1b touch explores axes, signs, cancellation, excluded origin and sequence gaps",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amProductSystemsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amProductSystemsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const dots=lab.locator("[data-solution]"),count=lab.locator("[data-count]");
+  await visit(1);
+  await expect(lab.locator("[data-branch]")).toHaveCount(2);
+  await tap("Eliminate");
+  await expect(dots).toHaveCount(0);
+  await tap("All pairs");
+  await expect(dots).toHaveCount(2);
+  await tap("Zero product");
+  await expect(lab.locator("[data-axes]")).toHaveCount(1);
+  await expect(lab.locator("[data-branch]")).toHaveCount(0);
+  await expect(dots).toHaveCount(2);
+  await visit(6);
+  await tap("All pairs");
+  await expect(dots).toHaveCount(4);
+  const y=Number(await dots.first().getAttribute("cy"));
+  await tap("Reverse sign");
+  await expect(dots).toHaveCount(4);
+  expect(y+Number(await dots.first().getAttribute("cy"))).toBeCloseTo(362);
+  await visit(11);
+  await tap("All pairs");
+  const first=lab.locator("[data-answer-pair] annotation").first();
+  await expect(first).toHaveText("(x,y)=(-5,\\ 2)");
+  await tap("Swap powers");
+  await expect(first).toHaveText("(x,y)=(2,\\ -5)");
+  await tap("Zero first product");
+  await expect(count).toHaveAttribute("data-count","0");
+  await tap("Zero last value");
+  await expect(count).toHaveAttribute("data-count","infinite");
+  await visit(17);
+  await tap("All pairs");
+  await expect(lab.locator("[data-ratio]")).toHaveCount(2);
+  await expect(lab.locator("[data-open]")).toHaveCount(1);
+  await tap("Zero sum");
+  await expect(count).toHaveAttribute("data-count","0");
+  await tap("Set ratio sum to −2");
+  await expect(count).toHaveAttribute("data-count","infinite");
+  await expect(lab.locator("[data-open]")).toHaveCount(1);
+  await expect(dots).toHaveCount(0);
+  await visit(24);
+  await tap("All pairs");
+  await expect(lab.locator("[data-term='3']")).toHaveCount(2);
+  await expect(count).toHaveAttribute("data-count","2");
+  await tap("Reverse sign");
+  await expect(count).toHaveAttribute("data-count","0");
+  await tap("Use third term");
+  await expect(count).toHaveAttribute("data-count","1");
+  await expect(lab.locator("[data-term='0']")).toHaveAttribute("data-value","-2");
+  await tap("Chain");
+  await expect(lab.locator("[data-term='0']")).toHaveCount(0);
   await fits(page);
   await ctx.close();
 });

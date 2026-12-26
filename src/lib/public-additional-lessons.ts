@@ -69,7 +69,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"3.3",name:"Solving cubic equations",
     path:"/lessons/0606/solving-cubic-equations",id:"amSolveCubics",anchor:"show",topic:"addmaths-0606-factors-polynomials-cubic-roots"},
   {programme:"0606",section:"5.1a",name:"Solving a linear and a non-linear equation",
-    path:"/lessons/0606/linear-and-non-linear-equations",id:"amLineSystems",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-line-curve"}
+    path:"/lessons/0606/linear-and-non-linear-equations",id:"amLineSystems",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-line-curve"},
+  {programme:"0606",section:"5.1b",name:"Non-linear simultaneous equations",
+    path:"/lessons/0606/non-linear-simultaneous-equations",id:"amProductSystems",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-nonlinear-systems"}
 ];
 
 export const additionalBook={

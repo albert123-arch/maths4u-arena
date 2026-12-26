@@ -356,6 +356,7 @@ import {amLongDivisionLabs} from "./public-am-long-division-tools";
 import {amSyntheticLabs} from "./public-am-synthetic-tools";
 import {amSolveCubicsLabs} from "./public-am-solve-cubics-tools";
 import {amLineSystemsLabs} from "./public-am-line-systems-tools";
+import {amProductSystemsLabs} from "./public-am-product-systems-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -668,6 +669,7 @@ export const activities={
   ...amSyntheticLabs,
   ...amSolveCubicsLabs,
   ...amLineSystemsLabs,
+  ...amProductSystemsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
