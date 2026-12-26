@@ -368,6 +368,7 @@ import {amBinomialLabs} from "./public-am-binomial-tools";
 import {amTargetCoefficientsLabs} from "./public-am-target-coefficients-tools";
 import {amGeneralTermLabs} from "./public-am-general-term-tools";
 import {amRecogniseProgressionsLabs} from "./public-am-recognise-progressions-tools";
+import {amArithmeticTermsLabs} from "./public-am-arithmetic-terms-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -692,6 +693,7 @@ export const activities={
   ...amTargetCoefficientsLabs,
   ...amGeneralTermLabs,
   ...amRecogniseProgressionsLabs,
+  ...amArithmeticTermsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

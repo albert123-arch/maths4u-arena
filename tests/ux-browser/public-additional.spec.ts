@@ -45,6 +45,7 @@ import {amBinomialDeck} from "../../src/lib/public-am-binomial-deck";
 import {amTargetCoefficientsDeck} from "../../src/lib/public-am-target-coefficients-deck";
 import {amGeneralTermDeck} from "../../src/lib/public-am-general-term-deck";
 import {amRecogniseProgressionsDeck} from "../../src/lib/public-am-recognise-progressions-deck";
+import {amArithmeticTermsDeck} from "../../src/lib/public-am-arithmetic-terms-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1652,6 +1653,83 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amArithmeticTermsDeck,"Find a specified arithmetic term",[
+  [1,[-2,5,4,2],/Position 4 gives 13/],
+  [6,[9,-3,10,2],/Position 10 gives -18/],
+  [12,[2,0,2],/position is not an integer\. No match/],
+  [17,[6,4,2],/First term = 6\. Difference = 4\. Position 4 gives 18/],
+  [22,[2,6,2],/Position 6 gives 61 litres/]
+]);
+
+test("0606 12.4a touch counts gaps, checks targets, reconstructs terms and respects model limits",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amArithmeticTermsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amArithmeticTermsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const answer=lab.locator("[data-term-result]");
+  const value=(v:string)=>expect(answer).toHaveAttribute("data-term-result",v);
+  await visit(1);
+  await expect(lab.locator("[data-jump]")).toHaveCount(5);
+  await tap("Explain");
+  await expect(answer).toHaveCount(0);
+  await tap("Check term");
+  await value("27");
+  await tap("Previous position");
+  await value("23");
+  await tap("Reverse difference");
+  await value("-9");
+  await visit(7);
+  await tap("Check term");
+  await value("-8.5");
+  await tap("Explore");
+  await expect(lab.locator("svg")).not.toContainText("-8.5");
+  await expect(lab.locator("[data-point]")).toHaveCount(11);
+  await expect(lab.locator('[data-position="12"] [data-point]')).toHaveCount(0);
+  await tap("Check term");
+  await tap("Next position");
+  await value("-10");
+  await tap("Reverse difference");
+  await value("26");
+  await visit(13);
+  await tap("Check term");
+  await value("none");
+  await tap("Raise target");
+  await value("10");
+  await tap("Lower target");
+  await value("none");
+  await visit(15);
+  await tap("Check term");
+  await expect(answer).toContainText("below 1");
+  await tap("Next case");
+  await value("all");
+  await tap("Lower target");
+  await value("none");
+  await visit(17);
+  await expect(lab.locator("[data-point]")).toHaveCount(2);
+  await tap("Check term");
+  await value("3");
+  await tap("Next position");
+  await value("7");
+  await tap("Next pair");
+  await value("30");
+  await visit(26);
+  await tap("Check term");
+  await value("0");
+  await tap("Next position");
+  await value("outside");
+  await tap("Next situation");
+  await expect(answer).toContainText("1 to 12");
+  await tap("Previous position");
+  await tap("Previous position");
+  await value("63");
   await fits(page);
   await ctx.close();
 });

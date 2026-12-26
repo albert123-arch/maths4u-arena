@@ -93,7 +93,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"12.2b",name:"General terms and constant terms",
     path:"/lessons/0606/general-terms-and-constant-terms",id:"amGeneralTerm",anchor:"show",topic:"addmaths-0606-series-general-term"},
   {programme:"0606",section:"12.3",name:"Arithmetic and geometric progressions",
-    path:"/lessons/0606/arithmetic-and-geometric-progressions",id:"amRecogniseProgressions",anchor:"show",topic:"addmaths-0606-series-sequence-models"}
+    path:"/lessons/0606/arithmetic-and-geometric-progressions",id:"amRecogniseProgressions",anchor:"show",topic:"addmaths-0606-series-sequence-models"},
+  {programme:"0606",section:"12.4a",name:"Arithmetic terms and missing values",
+    path:"/lessons/0606/arithmetic-terms-and-missing-values",id:"amArithmeticTerms",anchor:"show",topic:"addmaths-0606-series-arithmetic-progressions"}
 ];
 
 export const additionalBook={
