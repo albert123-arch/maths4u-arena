@@ -5,6 +5,7 @@ import {amRangeDeck} from "../../src/lib/public-am-range-deck";
 import {amDiscriminantDeck} from "../../src/lib/public-am-discriminant-deck";
 import {amTangencyDeck} from "../../src/lib/public-am-tangency-deck";
 import {amSolvingDeck} from "../../src/lib/public-am-solving-deck";
+import {amInequalitiesDeck} from "../../src/lib/public-am-inequalities-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -359,6 +360,47 @@ test("0606 2.4 touch checks of the zero product, both signs and calculator view"
   await expect(lab).toContainText("−2.29099 and 0.29099");
   await button(lab,"Hide roots").tap();
   await expect(lab).not.toContainText("decimal places");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amInequalitiesDeck,"Use two zeros to solve a quadratic inequality",[
+  [4,[-4,3,1,0,1,0],/−4 ≤ x ≤ 3/],
+  [17,[2,5,1,0,1,0],/2 − √5 ≤ x ≤ 2 \+ √5/],
+  [25,[1,5,1,1,3,3,3],/\{1, 2, 3, 4, 5\}\. 5 integer solutions/]
+]);
+
+test("0606 2.5 changing endpoints, touching and filtering by touch",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amInequalitiesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amInequalitiesDeck.fullLesson[n-1].title);
+  };
+  await visit(4);
+  await expect(lab.locator("[data-inclusive=false]")).toHaveCount(2);
+  await button(lab,"Choose ≤").tap();
+  await expect(lab.locator("[data-inclusive=true]")).toHaveCount(2);
+  await expect(lab.locator("td")).toHaveText(["0","-12","Yes"]);
+  await button(lab,"Turn over").tap();
+  await expect(lab.locator("td")).toHaveText(["0","12","No"]);
+  await visit(17);
+  const boundaries=lab.locator("[data-boundary]");
+  await expect(boundaries).toHaveCount(1);
+  await button(lab,"Target -1").tap();
+  await expect(boundaries).toHaveCount(0);
+  await button(lab,"Target 4").tap();
+  await expect(boundaries).toHaveCount(2);
+  await button(lab,"Target 0").tap();
+  await button(lab,"Choose ≤").tap();
+  await expect(boundaries).toHaveAttribute("data-inclusive","true");
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/x = 2\. At x = 2/);
+  await visit(25);
+  const allowed=lab.locator("[data-integer][data-allowed=true]");
+  await expect(allowed).toHaveText(["2","3","4"]);
+  await button(lab,"Choose ≥").tap();
+  await expect(allowed).toHaveText(["1","2","3","4","5"]);
   await fits(page);
   await ctx.close();
 });
