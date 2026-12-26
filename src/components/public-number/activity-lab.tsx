@@ -306,6 +306,7 @@ import {isAmRestrictedOrdersModel} from "@/lib/public-am-restricted-orders-tools
 import {isAmGroupQuotasModel} from "@/lib/public-am-group-quotas-tools";
 import {isAmCountEquationsModel} from "@/lib/public-am-count-equations-tools";
 import {isAmBinomialModel} from "@/lib/public-am-binomial-tools";
+import {isAmTargetCoefficientsModel} from "@/lib/public-am-target-coefficients-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -737,6 +738,7 @@ const AmRestrictedOrdersLab=dynamic(()=>import("./am-restricted-orders-lab"));
 const AmGroupQuotasLab=dynamic(()=>import("./am-group-quotas-lab"));
 const AmCountEquationsLab=dynamic(()=>import("./am-count-equations-lab"));
 const AmBinomialLab=dynamic(()=>import("./am-binomial-lab"));
+const AmTargetCoefficientsLab=dynamic(()=>import("./am-target-coefficients-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1108,6 +1110,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmGroupQuotasModel(model))return <AmGroupQuotasLab model={model} values={values} change={change}/>;
   if(isAmCountEquationsModel(model))return <AmCountEquationsLab model={model} values={values} change={change}/>;
   if(isAmBinomialModel(model))return <AmBinomialLab model={model} values={values} change={change}/>;
+  if(isAmTargetCoefficientsModel(model))return <AmTargetCoefficientsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

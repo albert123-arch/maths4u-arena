@@ -42,6 +42,7 @@ import {amRestrictedOrdersDeck} from "../../src/lib/public-am-restricted-orders-
 import {amGroupQuotasDeck} from "../../src/lib/public-am-group-quotas-deck";
 import {amCountEquationsDeck} from "../../src/lib/public-am-count-equations-deck";
 import {amBinomialDeck} from "../../src/lib/public-am-binomial-deck";
+import {amTargetCoefficientsDeck} from "../../src/lib/public-am-target-coefficients-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -107,6 +108,7 @@ function checkAdditional(deck:Deck,practiceTitle:string,edits:[number,number[],R
     }
     await button(page,"Finish →").click();
     await expect(page.getByRole("dialog")).toContainText(fullLesson.length+" correct from "+fullLesson.length+" attempted");
+    if(deck.homework.includes("~"))await expect(page.getByRole("dialog").locator(".katex").first()).toBeVisible();
     expect(errors).toEqual([]);
   });
 
@@ -161,8 +163,10 @@ function checkAdditional(deck:Deck,practiceTitle:string,edits:[number,number[],R
     }
     await button(page,"Start lesson →").click();
     await expect(page.locator("article")).toContainText(hour.length+" selected · "+fullLesson.length+" total");
+    if(deck.hook.includes("~"))await expect(page.locator("article .katex").first()).toBeVisible();
     await button(page,"60 min plan").click();
     await expect(page.getByRole("dialog")).toContainText((60-groups.at(-1)!.min)+"–60");
+    if(groups.some(g=>g.aim.includes("~")))await expect(page.getByRole("dialog").locator(".katex").first()).toBeVisible();
     await button(page,"Close").click();
     for(const n of hour){
       await button(page,n===hour[0]?"Start lesson →":"Next →").click();
@@ -1646,6 +1650,86 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amTargetCoefficientsDeck,"Select one coefficient without expanding",[
+  [1,[8,4,2],/Column 4 is term 5\. Coefficient = 70/],
+  [6,[5,3,2,-3,2],/Power 3 uses column 3\. Coefficient = -1080/],
+  [12,[5,2,3,-2,2],/Power 2 uses column 3\. Coefficient = -720/],
+  [17,[5,8,3,-2,2],/No matching column\. Coefficient = 0/],
+  [22,[4,2,2,-1,2,2],/Power 2 gets 48 and -8\. Coefficient = 40/]
+]);
+
+test("0606 12.2a touch explores signs, reverse powers, missing columns and cancellation",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amTargetCoefficientsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amTargetCoefficientsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const answer=lab.locator("[data-target-result]");
+  const value=(v:number)=>expect(answer).toHaveAttribute("data-target-result",String(v));
+  await visit(1);
+  await expect(lab.locator("[data-match=true]")).toHaveCount(1);
+  await tap("Explain");
+  await expect(answer).toHaveCount(0);
+  await tap("Check coefficient");
+  await value(35);
+  await tap("Last column");
+  await value(1);
+  await tap("Next target");
+  await expect(answer).toContainText("No such column");
+  await tap("Previous target");
+  await expect(answer).toContainText("term 8");
+  await visit(6);
+  await tap("Check coefficient");
+  await value(135);
+  await tap("Reverse second sign");
+  await value(135);
+  await tap("Previous target");
+  await value(-18);
+  await visit(12);
+  await tap("Check coefficient");
+  await expect(answer).toContainText("column 4");
+  await value(60);
+  await tap("Next target");
+  await expect(answer).toContainText("column 3");
+  await value(160);
+  await tap("Reverse second sign");
+  await value(-160);
+  await visit(20);
+  await tap("Check coefficient");
+  await value(-32);
+  await tap("Change step");
+  await value(24);
+  await tap("Next target");
+  await expect(lab.locator("[data-match=true]")).toHaveCount(0);
+  await value(0);
+  await visit(25);
+  await tap("Check coefficient");
+  await expect(answer).toContainText("gets 10 and -10");
+  await value(0);
+  await tap("Reverse outside sign");
+  await value(20);
+  await tap("Reverse inside sign");
+  await value(0);
+  await expect(answer).toContainText("gets -10 and 10");
+  await visit(29);
+  const article=page.locator("article");
+  await button(article,"Hint").tap();
+  await expect(article.locator("form .katex").first()).toBeVisible();
+  for(const input of await article.getByRole("textbox").all())await input.fill("99");
+  await button(article,"Check").tap();
+  await expect(article.locator("[data-correct=false] .katex").first()).toBeVisible();
+  await expect(article.locator("form")).not.toContainText("~");
+  await visit(26);
+  await tap("Check coefficient");
+  await expect(answer).toContainText("gets 0 and -32");
+  await value(-32);
   await fits(page);
   await ctx.close();
 });

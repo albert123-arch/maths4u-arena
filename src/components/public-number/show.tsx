@@ -8,6 +8,7 @@ import {isPrimeModel,primeLabs} from "@/lib/public-prime-tools";
 import {isPowerModel,powerLabs} from "@/lib/public-power-tools";
 import {activities,isActivity} from "@/lib/public-activities";
 import {DeckContext} from "./deck-context";
+import {Text} from "./text";
 import { Book, palettes, Theme, type Visit } from "./book";
 import { Board, type Pad } from "./board";
 import { experiments } from "./lab";
@@ -174,7 +175,7 @@ export default function NumberShow({deck}:{deck:Deck}){
   });
   const summary=<div className={s.info}><h3>{score(list)} correct from {attempted(list)} attempted</h3>
     <p>Exit check · {score(exit)} of {exit.length} correct. These self-checks do not affect your marks.</p>
-    <p>Independent work · {deck.homework}</p>
+    <p>Independent work · <Text value={deck.homework}/></p>
     <div className={s.actions}>
       {list.some(i=>!attempts[i]?.result?.correct)&&<button onClick={()=>go(list.find(i=>!attempts[i]?.result?.correct)!)}>Review first unfinished</button>}
       <button onClick={()=>go(exit[0])}>Retry exit</button>
@@ -230,11 +231,11 @@ export default function NumberShow({deck}:{deck:Deck}){
           {!q?<div className={s.cover}>
             <div className={s.kicker}>{code} · {chapters[chapter]} · {level}</div>
             <h1>{lessonName}</h1>
-            <p className={s.subtitle}>{deck.hook}</p>
+            <p className={s.subtitle}><Text value={deck.hook}/></p>
             <h3>Lesson objective</h3>
-            <p>{deck.objective}</p>
+            <p><Text value={deck.objective}/></p>
             <h3>Success check</h3>
-            <p>{deck.success}</p>
+            <p><Text value={deck.success}/></p>
             <small>{deck.codes} · {hour.length} selected · {allNumbers.length} total</small>
             <div className={s.actions}><button onClick={()=>open("plan")}>60 min plan</button><button onClick={()=>open("list")}>Questions</button>
               <button onClick={()=>go(-1)}>Chapter</button></div>

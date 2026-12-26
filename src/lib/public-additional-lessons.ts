@@ -87,7 +87,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"11.3d",name:"Algebraic counting problems",
     path:"/lessons/0606/algebraic-counting-problems",id:"amCountEquations",anchor:"show",topic:"addmaths-0606-count-reverse-counts"},
   {programme:"0606",section:"12.1",name:"The binomial theorem",
-    path:"/lessons/0606/binomial-theorem",id:"amBinomial",anchor:"show",topic:"addmaths-0606-series-pascal-binomial"}
+    path:"/lessons/0606/binomial-theorem",id:"amBinomial",anchor:"show",topic:"addmaths-0606-series-pascal-binomial"},
+  {programme:"0606",section:"12.2a",name:"Finding coefficients",
+    path:"/lessons/0606/finding-coefficients",id:"amTargetCoefficients",anchor:"show",topic:"addmaths-0606-series-target-coefficients"}
 ];
 
 export const additionalBook={

@@ -64,8 +64,8 @@ export function Question({card:q,attempt,patch,check,marked,toggle}:Props){
         <button type="button" onClick={()=>patch({hint:!hint})}>{hint?"Hide hint":"Hint"}</button>
         <button type="button" onClick={()=>{request.current++;checking(false);patch({hint:false,result:undefined,values:undefined});}}>Try again</button></div>
       <div role="status" aria-live="polite">
-        {result&&<p data-correct={result.correct} className={s.result}>{!result.correct&&<strong>Try again. </strong>}{result.message}</p>}
-        {hint&&result?.message!==q.hint&&<p className={s.hint}>{q.hint}</p>}
+        {result&&<p data-correct={result.correct} className={s.result}>{!result.correct&&<strong>Try again. </strong>}{result.message===q.hint?<Text value={q.hint}/>:result.message}</p>}
+        {hint&&result?.message!==q.hint&&<p className={s.hint}><Text value={q.hint}/></p>}
       </div>
     </form>}
     {shown>0&&<div className={s.solution} data-working aria-live="polite">
@@ -80,7 +80,7 @@ export function Plan({open}:{open:(n:number)=>void}){
   return <div className={s.plan}>{groups.map((group,i)=>{
     const from=groups.slice(0,i).reduce((sum,item)=>sum+item.min,0);
     const t=from+group.min;
-    return <button key={group.title} onClick={()=>open(group.picks[0])}><b>{from}–{t} min</b><span>{group.title}<small>{group.aim} · Q{group.picks.join(", ")}</small></span></button>;
+    return <button key={group.title} onClick={()=>open(group.picks[0])}><b>{from}–{t} min</b><span>{group.title}<small><Text value={group.aim}/> · Q{group.picks.join(", ")}</small></span></button>;
   })}</div>;
 }
 
