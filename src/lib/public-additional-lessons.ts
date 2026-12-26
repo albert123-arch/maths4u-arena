@@ -63,7 +63,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"3.1c",name:"The remainder theorem",
     path:"/lessons/0606/remainder-theorem",id:"amRemainders",anchor:"show",topic:"addmaths-0606-factors-polynomials-remainders"},
   {programme:"0606",section:"3.2a",name:"Polynomial long division",
-    path:"/lessons/0606/polynomial-long-division",id:"amLongDivision",anchor:"show",topic:"addmaths-0606-factors-polynomials-long-division"}
+    path:"/lessons/0606/polynomial-long-division",id:"amLongDivision",anchor:"show",topic:"addmaths-0606-factors-polynomials-long-division"},
+  {programme:"0606",section:"3.2b",name:"Comparing coefficients and synthetic division",
+    path:"/lessons/0606/comparing-coefficients-and-synthetic-division",id:"amSynthetic",anchor:"show",topic:"addmaths-0606-factors-polynomials-known-factors"}
 ];
 
 export const additionalBook={

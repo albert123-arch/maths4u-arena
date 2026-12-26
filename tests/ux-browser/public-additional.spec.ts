@@ -30,6 +30,7 @@ import {amPolynomialRootsDeck} from "../../src/lib/public-am-polynomial-roots-de
 import {amKnownFactorsDeck} from "../../src/lib/public-am-known-factors-deck";
 import {amRemaindersDeck} from "../../src/lib/public-am-remainders-deck";
 import {amLongDivisionDeck} from "../../src/lib/public-am-long-division-deck";
+import {amSyntheticDeck} from "../../src/lib/public-am-synthetic-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1634,6 +1635,64 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amSyntheticDeck,"Use a known factor to determine an unknown coefficient",[
+  [1,[3,-2,2,5,1,-1,2],/Target square coefficient 1\. b = 5\/3\. Trial gives -7/],
+  [6,[1,0,-19,30,1,5,4],/a = 1, b = -5, c = 6\. Remainder 0/],
+  [11,[2,-7,5,6,-1,4],/Use -1\. Quotient coefficients 2, -9, 14\. Remainder -8/],
+  [17,[1,3,-2,5,2,-1,4],/Use 1\/2\. Quotient coefficients 1\/2, 7\/4, -1\/8\. Remainder 39\/8/],
+  [22,[2,-1,-2,3,1,2],/First root 3\. Quadratic coefficients 2, 3, -2\. Last factor 2x-1/]
+]);
+
+test("0606 3.2b touch matches a grid, compares powers, scales a synthetic row and swaps factor order",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amSyntheticDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amSyntheticDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const quotient=lab.locator("[data-quotient]"),remainder=lab.locator("[data-remainder]");
+  await visit(4);
+  await tap("Compare");
+  await expect(lab.locator("[data-gap]")).toHaveAttribute("data-gap","8");
+  await tap("Solve for b");
+  await expect(lab.locator("[data-match]")).toHaveAttribute("data-match","5/3");
+  await visit(10);
+  await tap("Find b");
+  await expect(lab.locator('[data-system="pending"]')).toHaveCount(2);
+  await tap("Find c");
+  await expect(quotient).toHaveAttribute("data-quotient","2,3,0");
+  await tap("Check R");
+  await expect(remainder).toHaveAttribute("data-remainder","5");
+  await visit(12);
+  await tap("Next column →");
+  await expect(lab.locator("[data-output]").first()).toHaveAttribute("data-output","2");
+  await tap("Next column →");
+  await expect(lab.locator("[data-output]").nth(1)).toHaveAttribute("data-output","-3");
+  await tap("Remainder");
+  await expect(quotient).toHaveAttribute("data-quotient","2,-3,-2");
+  await expect(remainder).toHaveAttribute("data-remainder","0");
+  await tap("Opposite root");
+  await expect(remainder).toHaveAttribute("data-remainder","42");
+  await visit(20);
+  await tap("Third");
+  await expect(lab.locator("[data-output]").nth(2)).toHaveAttribute("data-output","-1/4");
+  await tap("Remainder");
+  await expect(quotient).toHaveAttribute("data-quotient","1/2,7/4,-1/8");
+  await expect(remainder).toHaveAttribute("data-remainder","39/8");
+  await visit(22);
+  await tap("First quotient");
+  await expect(lab.locator("[data-quadratic]")).toHaveAttribute("data-quadratic","1,7,12");
+  await tap("Last factor");
+  await expect(lab.locator("[data-last]")).toHaveAttribute("data-last","x+4");
+  await tap("Swap order");
+  await expect(lab.locator("[data-quadratic]")).toHaveAttribute("data-quadratic","1,2,-8");
+  await expect(lab.locator("[data-last]")).toHaveAttribute("data-last","x+4");
   await fits(page);
   await ctx.close();
 });

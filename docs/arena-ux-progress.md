@@ -3426,3 +3426,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Covered syllabus 3.2 and SoW 2025–27 table 13 row 4. Six examples and 30 original questions include 21 on the 60-minute route. Five SVG experiments show how to cancel leading terms, align powers, divide by non-monic linear polynomials, rebuild a cubic and obtain a quadratic factor.
 - Verified all questions, examples and homework by independent exact division, substitution and expansion. Checked 5,932 SVG renders, 160 additional Night touch states and 30 bar selections. No repeated prompts across 19,050 previous questions or either unit bank.
 - Passed ESLint, TypeScript, 1,098 native tests, Webpack, standalone preparation and 12 Edge tests including 375 and 1280 widths, touch, no JavaScript and A4. Verified board fallback, timer and notes. Both Practice views, 50 task/version mappings and 22 local table checksums matched. Local only.
+
+### 2026-12-26 · 0606 Factors of polynomials · 3.2b Comparing coefficients and synthetic division
+
+- Completed the alternatives to long division in syllabus 3.2 and SoW 2025–27 table 13 row 4. Five SVG experiments connect a product grid to coefficient equations, synthetic rows, non-monic scaling and changing factor order. The 60-minute route uses 21 of 30 original questions and six examples.
+- Checked all answers, examples and homework independently by expansion and exact division. Compared both methods with long division and checked 6,207 SVG states and 210 additional Night touch states. No prompt matches across 19,080 earlier questions or the two unit banks.
+- Passed ESLint, TypeScript, 1,103 native tests, Webpack, standalone preparation and 12 Edge tests including 375 and 1280 widths, touch, no JavaScript and A4. Tested the 3.1b and 3.2b links on the shared reader, board fallback, notes and timer. Both Practice views, 90 task/version mappings and 22 local table checksums matched. Local only.
