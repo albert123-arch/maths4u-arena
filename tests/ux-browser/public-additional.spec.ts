@@ -34,6 +34,7 @@ import {amSyntheticDeck} from "../../src/lib/public-am-synthetic-deck";
 import {amSolveCubicsDeck} from "../../src/lib/public-am-solve-cubics-deck";
 import {amLineSystemsDeck} from "../../src/lib/public-am-line-systems-deck";
 import {amProductSystemsDeck} from "../../src/lib/public-am-product-systems-deck";
+import {amCountOrderDeck} from "../../src/lib/public-am-count-order-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1638,6 +1639,80 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amCountOrderDeck,"Use the product rule to arrange distinct objects",[
+  [1,[4,0,1,2],/Combination\. The same members remain\. One group/],
+  [6,[5,4,2],/5 possible starters\. 24 rows per starter\. 120 line-ups/],
+  [11,[7,0,3,2],/21 unordered pairs/],
+  [16,[6,3,2],/20 groups of size 3\. Leave out 3/],
+  [22,[8,4,0,2],/70 teams\. 24 orders represent each team/]
+]);
+
+test("0606 11.1 touch swaps cards, partitions rows, folds pairs and checks complement sizes",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amCountOrderDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amCountOrderDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const records=lab.locator("[data-records]"),rows=lab.locator("[data-row]");
+  await visit(1);
+  await tap("Reverse row");
+  await expect(lab.locator("[data-move]").first()).toHaveAttribute("data-move","0-2");
+  await tap("Reason");
+  await expect(records).toHaveCount(0);
+  await tap("Check count");
+  await expect(records).toHaveAttribute("data-records","6");
+  await tap("Ignore order");
+  await expect(records).toHaveAttribute("data-records","1");
+  await visit(6);
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first()).toHaveAttribute("data-row","BAC");
+  await tap("Next starter");
+  await expect(rows.first()).toHaveAttribute("data-row","CAB");
+  await tap("Next starter");
+  await expect(rows.first()).toHaveAttribute("data-row","ABC");
+  await visit(11);
+  await expect(lab.locator("[data-pair]")).toHaveCount(20);
+  await expect(lab.locator("[data-highlight]")).toHaveCount(2);
+  await tap("Ignore order");
+  await expect(lab.locator("[data-pair]")).toHaveCount(10);
+  await tap("Next partner");
+  await expect(lab.locator("[data-highlight]")).toHaveAttribute("data-pair","AD");
+  await visit(19);
+  const teams=lab.locator("[data-team]");
+  await expect(teams).toHaveCount(10);
+  await expect(teams.first()).toHaveAttribute("data-out","CDE");
+  await tap("Use size left out");
+  await expect(teams).toHaveCount(10);
+  await expect(teams.first()).toHaveAttribute("data-out","DE");
+  await tap("Size 0");
+  await expect(teams).toHaveCount(1);
+  await tap("Use size left out");
+  await expect(teams.first()).toHaveAttribute("data-team","ABCDE");
+  await visit(22);
+  await expect(rows).toHaveCount(6);
+  const placement=await rows.evaluateAll(items=>items.map(item=>{
+    const rect=item.querySelector("rect")!.getBoundingClientRect(),box=item.closest("svg")!.getBoundingClientRect();
+    return {x:rect.x,y:rect.y,inside:rect.left>=box.left&&rect.right<=box.right&&rect.top>=box.top&&rect.bottom<=box.bottom};
+  }));
+  expect(new Set(placement.map(p=>p.x)).size).toBe(3);
+  expect(new Set(placement.map(p=>p.y)).size).toBe(2);
+  expect(placement.every(p=>p.inside)).toBe(true);
+  await visit(26);
+  await expect(rows).toHaveCount(24);
+  await tap("Check count");
+  await expect(records).toHaveAttribute("data-records","1680");
+  await tap("Ignore order");
+  await expect(rows).toHaveCount(1);
+  await expect(records).toHaveAttribute("data-records","70");
+  await tap("Record positions");
+  await expect(rows).toHaveCount(24);
   await fits(page);
   await ctx.close();
 });

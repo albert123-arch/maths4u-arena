@@ -3452,3 +3452,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SymPy verified every answer, the examples and three homework systems. Checked all 15,674 model settings, 18,570 exact coordinate pairs, 6,837 rendered diagrams and 150 Night touch states. No prompt matched the 19,170 previous questions or either unit bank.
 - ESLint, TypeScript, 1,119 native tests, Webpack, standalone preparation and 12 Edge tests passed at 375 and 1280, including touch, A4 and reading without JavaScript. Checked board fallback, timer, notes and navigation. Both Practice views, 55 task/version mappings and 22 local table checksums matched.
 - Unit 5 review passed across both lessons, 60 questions, 42 timed selections, 12 examples, ten models, two readers and 123 mappings. Verified directory links, timed starts, graphics, reader links and Practice headings. Local only.
+
+### 2026-12-26 · 0606 Permutations and combinations · 11.1 Permutations or combinations?
+
+- Opened unit 11 in SoW order. Covered syllabus 11.1 and SoW 2025–27 table 17 row 3 through swaps, systematic line-ups, a pair grid, complementary groups and labelled positions. Six examples and five SVG models support 30 original questions, with 21 on the 60-minute route.
+- Independent enumeration confirmed every key, example and homework problem. No prompt matched the 19,200 earlier questions or either unit bank. Checked 675 rendered states and 150 Night touch states. Fixed the layout for six orders of three people and added a regression check for tile bounds.
+- Passed ESLint, TypeScript, 1,125 native tests, Webpack, standalone preparation and 12 Edge tests across 375 and 1280, including touch, A4 and reading without JavaScript. Checked all group sizes on a small phone, board fallback, timer, notes and navigation. Both Practice views, 47 task/version mappings and 22 local table checksums matched. Local only.

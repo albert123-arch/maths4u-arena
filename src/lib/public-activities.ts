@@ -357,6 +357,7 @@ import {amSyntheticLabs} from "./public-am-synthetic-tools";
 import {amSolveCubicsLabs} from "./public-am-solve-cubics-tools";
 import {amLineSystemsLabs} from "./public-am-line-systems-tools";
 import {amProductSystemsLabs} from "./public-am-product-systems-tools";
+import {amCountOrderLabs} from "./public-am-count-order-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -670,6 +671,7 @@ export const activities={
   ...amSolveCubicsLabs,
   ...amLineSystemsLabs,
   ...amProductSystemsLabs,
+  ...amCountOrderLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

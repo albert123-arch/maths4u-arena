@@ -71,14 +71,17 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"5.1a",name:"Solving a linear and a non-linear equation",
     path:"/lessons/0606/linear-and-non-linear-equations",id:"amLineSystems",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-line-curve"},
   {programme:"0606",section:"5.1b",name:"Non-linear simultaneous equations",
-    path:"/lessons/0606/non-linear-simultaneous-equations",id:"amProductSystems",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-nonlinear-systems"}
+    path:"/lessons/0606/non-linear-simultaneous-equations",id:"amProductSystems",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-nonlinear-systems"},
+  {programme:"0606",section:"11.1",name:"Permutations or combinations?",
+    path:"/lessons/0606/permutations-or-combinations",id:"amCountOrder",anchor:"show",topic:"addmaths-0606-count-factorial-notation"}
 ];
 
 export const additionalBook={
   code:"0606",title:"Additional Mathematics",level:"Cambridge IGCSE",store:"0606",
   course:additionalLessons,
   chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs",
-    "4":"Equations, inequalities and graphs","3":"Factors of polynomials","5":"Simultaneous equations"} as Record<string,string>,
+    "4":"Equations, inequalities and graphs","3":"Factors of polynomials","5":"Simultaneous equations",
+    "11":"Permutations and combinations"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 
