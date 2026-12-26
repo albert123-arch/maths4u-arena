@@ -48,6 +48,7 @@ import {amRecogniseProgressionsDeck} from "../../src/lib/public-am-recognise-pro
 import {amArithmeticTermsDeck} from "../../src/lib/public-am-arithmetic-terms-deck";
 import {amArithmeticSumsDeck} from "../../src/lib/public-am-arithmetic-sums-deck";
 import {amGeometricTermsDeck} from "../../src/lib/public-am-geometric-terms-deck";
+import {amGeometricSumsDeck} from "../../src/lib/public-am-geometric-sums-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1656,6 +1657,96 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amGeometricSumsDeck,"Find a specified geometric term",[
+  [1,[3,2,4,2],/Sum = 45/],
+  [6,[8,4,0,2],/Sum = 65/],
+  [12,[7,5,2],/Sum = 93\. Target met/],
+  [17,[7,4,2],/First term 4 gives ratio 2\. First term 16 gives ratio 1\/2/],
+  [22,[6,4,2],/Sum = 75/]
+]);
+
+test("0606 12.4d touch aligns copies, changes formulas, tests clues and counts complete rebounds",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amGeometricSumsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amGeometricSumsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const answer=lab.locator("[data-finite-result]");
+  const value=(v:string)=>expect(answer).toHaveAttribute("data-finite-result",v);
+  await visit(1);
+  await expect(lab.locator("[data-cancel]")).toHaveCount(0);
+  await tap("Align rows");
+  await expect(lab.locator("[data-cancel]")).toHaveCount(3);
+  await expect(lab.locator('[data-power="4"]')).toHaveText("162");
+  await expect(answer).toHaveCount(0);
+  await tap("Check sum");
+  await value("80");
+  await tap("One more");
+  await value("242");
+  await visit(5);
+  await tap("Check sum");
+  await value("20");
+  await expect(lab).toContainText("Equal terms");
+  await visit(6);
+  await tap("Check sum");
+  await value("765");
+  await expect(lab.locator("[data-contribution]")).toHaveCount(8);
+  expect(await lab.locator("[data-contribution]").evaluateAll(nodes=>nodes.every(el=>
+    Number.isFinite(Number(el.getAttribute("y")))&&Number(el.getAttribute("height"))>0))).toBe(true);
+  await tap("Switch formula");
+  await value("765");
+  await tap("One fewer");
+  await value("381");
+  await visit(12);
+  await tap("Check sum");
+  await tap("One more");
+  await value("155");
+  await tap("One more");
+  await value("315");
+  await expect(answer).toContainText("Target met");
+  await visit(15);
+  await tap("Check sum");
+  await expect(lab).toContainText("1, 3, 5, 7");
+  await visit(17);
+  await tap("Decrease trial");
+  await tap("Decrease trial");
+  await expect(lab).toContainText("Both clues met");
+  await tap("Check sum");
+  await value("2");
+  await tap("Next clues");
+  await value("2");
+  await tap("Next clues");
+  await value("1");
+  await tap("Next clues");
+  await value("0");
+  await visit(24);
+  await expect(lab.locator("[data-height]")).toHaveCount(5);
+  await tap("Check sum");
+  await value("44");
+  await tap("One more");
+  await value("46");
+  await tap("One more");
+  await value("47");
+  await tap("One more");
+  await value("outside");
+  await visit(25);
+  await expect(lab.locator("[data-ap]")).toHaveCount(6);
+  await tap("Check sum");
+  await tap("One more");
+  await tap("One more");
+  await value("30");
+  await expect(answer).toContainText("Arithmetic total = 30");
+  await fits(page);
+  await page.goto(amGeometricSumsDeck.reader+"#notes");
+  for(const d of [amGeometricTermsDeck,amGeometricSumsDeck]){
+    await expect(page.getByRole("link",{name:d.name+" · Start 60 min lesson →",exact:true})).toHaveAttribute("href",d.path+"#show/60");
+  }
   await ctx.close();
 });
 

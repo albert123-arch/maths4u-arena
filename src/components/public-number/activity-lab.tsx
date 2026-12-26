@@ -312,6 +312,7 @@ import {isAmRecogniseProgressionsModel} from "@/lib/public-am-recognise-progress
 import {isAmArithmeticTermsModel} from "@/lib/public-am-arithmetic-terms-tools";
 import {isAmArithmeticSumsModel} from "@/lib/public-am-arithmetic-sums-tools";
 import {isAmGeometricTermsModel} from "@/lib/public-am-geometric-terms-tools";
+import {isAmGeometricSumsModel} from "@/lib/public-am-geometric-sums-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -749,6 +750,7 @@ const AmRecogniseProgressionsLab=dynamic(()=>import("./am-recognise-progressions
 const AmArithmeticTermsLab=dynamic(()=>import("./am-arithmetic-terms-lab"));
 const AmArithmeticSumsLab=dynamic(()=>import("./am-arithmetic-sums-lab"));
 const AmGeometricTermsLab=dynamic(()=>import("./am-geometric-terms-lab"));
+const AmGeometricSumsLab=dynamic(()=>import("./am-geometric-sums-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1126,6 +1128,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmArithmeticTermsModel(model))return <AmArithmeticTermsLab model={model} values={values} change={change}/>;
   if(isAmArithmeticSumsModel(model))return <AmArithmeticSumsLab model={model} values={values} change={change}/>;
   if(isAmGeometricTermsModel(model))return <AmGeometricTermsLab model={model} values={values} change={change}/>;
+  if(isAmGeometricSumsModel(model))return <AmGeometricSumsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
