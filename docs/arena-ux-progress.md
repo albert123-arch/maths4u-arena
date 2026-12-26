@@ -3439,3 +3439,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Independently checked all answers, examples and homework with exact real roots and multiplicities. Verified 5,232 SVG states, 150 additional Night touch states and label bounds. No prompt matched the 19,110 earlier questions or either unit bank.
 - Passed ESLint, TypeScript, 1,108 native tests, Webpack, standalone preparation and 12 Edge tests across 375 and 1280 widths, touch, A4 and no JavaScript. Checked board fallback, timer and notes. Both Practice views, 87 mappings and 22 local table checksums matched.
 - Unit 3 review passed for all six lessons, 180 questions, 126 timed selections, 36 examples, 30 models, five readers and 387 distinct task/version mappings. Verified the directory, first timed questions, graphics, reader links and Practice headings. Local only.
+
+### 2026-12-26 · 0606 Simultaneous equations · 5.1a Solving a linear and a non-linear equation
+
+- Covered the line and curve work in syllabus 5.1 and SoW 2025–27 table 15 row 3. Six examples and 30 original questions cover substitution in either direction, coordinate pairing, chords, tangency, no intersection and mixed products. The 60-minute route selects 21 questions. Five SVG models let learners test points and swap partners.
+- Independently solved all questions, examples and homework with SymPy. Verified exact coordinates and chord lengths across 455,625 systems, 6,519 rendered diagrams and 150 Night touch states. No prompt matched the 19,140 earlier questions or either unit bank.
+- Passed ESLint, TypeScript, 1,113 native tests, Webpack, standalone preparation and 12 Edge tests at 375 and 1280, including touch, A4 and reading without JavaScript. Checked board fallback, timer, notes and navigation. Both Practice views, 68 task/version mappings and 22 local table checksums matched. Local only.

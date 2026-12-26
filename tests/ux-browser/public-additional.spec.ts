@@ -32,6 +32,7 @@ import {amRemaindersDeck} from "../../src/lib/public-am-remainders-deck";
 import {amLongDivisionDeck} from "../../src/lib/public-am-long-division-deck";
 import {amSyntheticDeck} from "../../src/lib/public-am-synthetic-deck";
 import {amSolveCubicsDeck} from "../../src/lib/public-am-solve-cubics-deck";
+import {amLineSystemsDeck} from "../../src/lib/public-am-line-systems-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1636,6 +1637,76 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLineSystemsDeck,"Find both intersections and verify the ordered pairs",[
+  [1,[25,0,5,2],/D = 0\. One pair\. Tangent/],
+  [6,[1,0,-1,-2,2,1,2],/D = 16\. Two distinct pairs\. Swapped pairs fail/],
+  [12,[1,-6,7,0,-4,0,1],/D = -8\. No real pairs/],
+  [17,[-2,1,25,0,1,1,2],/D = 64\. Two distinct pairs/],
+  [23,[-1,1,-1,2,2],/D = 0\. One pair\. Tangent/]
+]);
+
+test("0606 5.1a touch checks coordinates, swaps partners and moves a secant through contact",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amLineSystemsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLineSystemsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const dots=lab.locator("[data-pair]"),first=lab.locator("[data-coordinates]").first();
+  const discriminant=lab.locator("[data-discriminant]");
+  await visit(1);
+  await expect(dots).toHaveCount(0);
+  await tap("Substitute");
+  await expect(discriminant).toHaveAttribute("data-discriminant","400");
+  await expect(dots).toHaveCount(0);
+  await tap("Check pairs");
+  await expect(first).toHaveAttribute("data-coordinates","(-2,\\ 4)");
+  await tap("Reverse gradient");
+  await expect(first).toHaveAttribute("data-coordinates","(-2,\\ -4)");
+  await visit(7);
+  await tap("Check pairs");
+  await tap("Swap partners");
+  await expect(first).toHaveAttribute("data-coordinates","(-3,\\ 0)");
+  await expect(lab.locator("[data-pair=swapped]")).toHaveCount(2);
+  await tap("Restore pairs");
+  await expect(first).toHaveAttribute("data-coordinates","(-3,\\ 8)");
+  await visit(9);
+  await tap("Check pairs");
+  await tap("Swap partners");
+  await expect(lab.locator("[data-pair=valid]")).toHaveCount(2);
+  await visit(12);
+  await tap("Check pairs");
+  await expect(lab.locator("[data-parabola]")).toHaveAttribute("data-parabola","y");
+  await expect(first).toHaveAttribute("data-coordinates","(2,\\ -2)");
+  await tap("Swap partners");
+  await expect(first).toHaveAttribute("data-coordinates","(7,\\ -2)");
+  await visit(18);
+  await tap("Check pairs");
+  await expect(dots).toHaveCount(1);
+  await tap("k + 1");
+  await expect(dots).toHaveCount(0);
+  await tap("k − 1");
+  await tap("k − 1");
+  await expect(dots).toHaveCount(2);
+  await expect(lab.locator("[data-chord]")).toHaveAttribute("data-chord","6");
+  await tap("Switch variables");
+  await expect(first).toHaveAttribute("data-coordinates",/^\(2,/);
+  await visit(23);
+  await tap("Check pairs");
+  await expect(discriminant).toHaveAttribute("data-discriminant","81");
+  await tap("Change xy term");
+  await expect(lab.locator("[data-conic]")).toHaveAttribute("data-conic","-1");
+  await expect(discriminant).toHaveAttribute("data-discriminant","25");
+  await tap("Change xy term");
+  await expect(lab.locator("[data-conic]")).toHaveAttribute("data-conic","0");
+  await tap("Graphs");
+  await expect(dots).toHaveCount(0);
   await fits(page);
   await ctx.close();
 });

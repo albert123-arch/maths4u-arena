@@ -67,14 +67,16 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"3.2b",name:"Comparing coefficients and synthetic division",
     path:"/lessons/0606/comparing-coefficients-and-synthetic-division",id:"amSynthetic",anchor:"show",topic:"addmaths-0606-factors-polynomials-known-factors"},
   {programme:"0606",section:"3.3",name:"Solving cubic equations",
-    path:"/lessons/0606/solving-cubic-equations",id:"amSolveCubics",anchor:"show",topic:"addmaths-0606-factors-polynomials-cubic-roots"}
+    path:"/lessons/0606/solving-cubic-equations",id:"amSolveCubics",anchor:"show",topic:"addmaths-0606-factors-polynomials-cubic-roots"},
+  {programme:"0606",section:"5.1a",name:"Solving a linear and a non-linear equation",
+    path:"/lessons/0606/linear-and-non-linear-equations",id:"amLineSystems",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-line-curve"}
 ];
 
 export const additionalBook={
   code:"0606",title:"Additional Mathematics",level:"Cambridge IGCSE",store:"0606",
   course:additionalLessons,
   chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs",
-    "4":"Equations, inequalities and graphs","3":"Factors of polynomials"} as Record<string,string>,
+    "4":"Equations, inequalities and graphs","3":"Factors of polynomials","5":"Simultaneous equations"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 
