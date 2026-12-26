@@ -3633,3 +3633,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §10.2, table 26 row 4. Test a proposed repeat with linked markers, measure a half-height, compare input scales in two units, inspect tangent branches and overlay each wave on its original. Six examples, 30 original questions and 21 in the hour.
 - Independently checked answers, examples and homework using extrema, direct substitution and searches for the first repeat. Compared 20,070 prompts and four trigonometry files. Checked 2,568 SVG renders, 122 Night states and 31 drag positions.
 - Passed 1,259 native tests, ESLint, TypeScript, Webpack and 12 Edge tests. Verified 375 and 1280 px, the emulated classroom board, notes, timer, themes, A4 and all solutions without JavaScript. Two Practice views, 68 mappings and 22 table checksums matched.
+
+### 2026-12-27 · 0606 Trigonometry · 10.3a Sketching sine and cosine graphs
+
+- SoW 2025–27 §10.3, table 26 row 5. Plot five landmarks, translate a wave, scale inputs using all five specified fractional denominators, restrict a closed interval and reconstruct a rule. Six worked examples, 30 original questions and 21 in the hour.
+- Checked answers, examples and homework by independent sampling and substitution. Compared 20,100 prior questions and four trigonometry files. Verified all 17,496 model renders, 2,506 radian labels, 150 Night states and 37 drag positions.
+- Passed 1,263 native tests, ESLint, TypeScript, Webpack and 12 Edge tests. Checked the 375 and 1280 px layouts, emulated classroom board, themes, A4 and all worked solutions without JavaScript. Both Practice views, 118 mappings and 22 local table checksums matched.

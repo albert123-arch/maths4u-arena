@@ -131,7 +131,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"10.1b",name:"Reciprocal trigonometric functions",
     path:"/lessons/0606/reciprocal-trigonometric-functions",id:"amReciprocalTrig",anchor:"show",topic:"addmaths-0606-trig-reciprocal-functions"},
   {programme:"0606",section:"10.2",name:"Amplitude and period",
-    path:"/lessons/0606/amplitude-and-period",id:"amAmplitudePeriod",anchor:"show",topic:"addmaths-0606-trig-periodic-graphs"}
+    path:"/lessons/0606/amplitude-and-period",id:"amAmplitudePeriod",anchor:"show",topic:"addmaths-0606-trig-periodic-graphs"},
+  {programme:"0606",section:"10.3a",name:"Sketching sine and cosine graphs",
+    path:"/lessons/0606/sketching-sine-and-cosine-graphs",id:"amScaledWaves",anchor:"show",topic:"addmaths-0606-trig-scaled-waves"}
 ];
 
 export const additionalBook={

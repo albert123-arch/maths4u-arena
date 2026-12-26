@@ -64,6 +64,7 @@ import {amTwoCirclesDeck} from "../../src/lib/public-am-two-circles-deck";
 import {amUnitCircleDeck} from "../../src/lib/public-am-unit-circle-deck";
 import {amReciprocalTrigDeck} from "../../src/lib/public-am-reciprocal-trig-deck";
 import {amAmplitudePeriodDeck} from "../../src/lib/public-am-amplitude-period-deck";
+import {amScaledWavesDeck} from "../../src/lib/public-am-scaled-waves-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1672,6 +1673,60 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amScaledWavesDeck,"Read a maximum from the midline",[
+  [1,[4,2,-2,0,2],/Point fits.+Point \(60°, −2\)/],
+  [6,[0,4,-2,0,2],/Midline −2 · range -6 to 2/],
+  [11,[9,1,1,2],/Quarter step 3π\/5 · y = 6/],
+  [18,[6,-4,4,0,2],/Min −1 · max 3/],
+  [23,[7,4,3,-2,1,2],/All three settings match.+Target y = 4sin\(3x\/2\) − 2/]
+]);
+
+test("0606 10.3a touch places a point, changes the domain and fits the target",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amScaledWavesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amScaledWavesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-wave-result]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await expect(lab.locator("tbody tr")).toHaveCount(5);
+  await touch(136,144);
+  await expect(result).toContainText("Point fits");
+  await tap("Next point");
+  await expect(result).toContainText("Try y = 1");
+  await visit(6);
+  await tap("Undo shift");
+  await expect(result).toContainText("range -4 to 4");
+  await visit(11);
+  await tap("Use radians");
+  await touch(317,180);
+  await expect(result).toContainText("Point (3π, −1)");
+  await visit(18);
+  await tap("Trim right");
+  await expect(result).toContainText("max ≈ 2.414");
+  await touch(166,130);
+  await expect(result).toContainText("Min −1");
+  await expect(lab.locator("[data-limit]").first()).toHaveAttribute("data-limit","-90");
+  await visit(24);
+  await tap("Next multiplier");
+  await expect(result).toContainText("All three settings match");
+  await expect(lab.locator("[data-trace]")).toHaveCount(2);
+  await tap("Next height");
+  await expect(result).toContainText("Check the vertical span");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
