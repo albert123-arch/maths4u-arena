@@ -13,6 +13,7 @@ import {amLogLawsDeck} from "../../src/lib/public-am-log-laws-deck";
 import {amChangeBaseDeck} from "../../src/lib/public-am-change-base-deck";
 import {amExpEquationsDeck} from "../../src/lib/public-am-exp-equations-deck";
 import {amStraightLinesDeck} from "../../src/lib/public-am-straight-lines-deck";
+import {amParallelsDeck} from "../../src/lib/public-am-parallels-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -767,6 +768,57 @@ test("0606 7.1 touch tests a point, reverses a run, stops the pump and moves an 
   const leftMargin=await lab.getByRole("img").evaluate(svg=>Math.min(
     ...Array.from(svg.querySelectorAll("text"),t=>t.getBoundingClientRect().left-svg.getBoundingClientRect().left)));
   expect(leftMargin).toBeGreaterThan(0);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amParallelsDeck,"Find and use a parallel line",[
+  [1,[3,4,6,4,-3,1,0],/Perpendicular lines\. Gradient product -1/],
+  [6,[5,-3,1],/New run 3, new rise 5\. Gradient 5\/3\. A right angle/],
+  [11,[4,1,5,4,-2,1],/Perpendicular through \(4, -2\)\. Gradient 1\/4\. Vertical intercept -3/],
+  [21,[-4,-2,0,6,2,-2],/Perpendicular bisector\. PA squared = 40, PB squared = 40/]
+]);
+
+test("0606 7.2 touch compares equations, turns a step, anchors a line and slides a perpendicular",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amParallelsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amParallelsDeck.fullLesson[n-1].title);
+  };
+  await visit(1);
+  const result=lab.locator("[data-relation]"),angle=lab.locator("[data-right]");
+  await expect(result).toHaveAttribute("data-relation","Distinct parallel lines");
+  await button(lab,"Both through O").tap();
+  await expect(result).toHaveAttribute("data-relation","Same line");
+  await button(lab,"Turn second 90°").tap();
+  await expect(angle).toHaveCount(1);
+  await expect(result).toHaveAttribute("data-relation","Perpendicular lines");
+  await visit(6);
+  await button(lab,"180°").tap();
+  await expect(angle).toHaveCount(0);
+  await expect(lab.locator("tbody tr").last().locator("td")).toHaveText(["-4","-3","3/4"]);
+  await button(lab,"270°").tap();
+  await expect(angle).toHaveCount(1);
+  await expect(lab.locator("tbody tr").last().locator("td")).toHaveText(["3","-4","-4/3"]);
+  await visit(13);
+  await expect(lab).toContainText("The two lines coincide");
+  await button(lab,"Perpendicular").tap();
+  await expect(lab).toContainText("Foot of perpendicular (3, -5)");
+  await button(lab,"P on y-axis").tap();
+  await expect(lab.locator("[data-anchor]")).toHaveAttribute("data-anchor","0,-5");
+  await expect(angle).toHaveCount(1);
+  await visit(21);
+  await expect(lab.locator("td")).toHaveText(["25","65"]);
+  await button(lab,"Midpoint").tap();
+  await expect(lab).toContainText("F (2, 1) · P (0, 5)");
+  await expect(lab.locator("td")).toHaveText(["40","40"]);
+  await button(lab,"Reflect P in AB").tap();
+  await expect(lab).toContainText("F (2, 1) · P (4, -3)");
+  await expect(lab.locator("[data-equal]")).toHaveAttribute("data-equal","true");
+  await button(lab,"Quarter point").tap();
+  await expect(lab.locator("[data-equal]")).toHaveAttribute("data-equal","false");
   await fits(page);
   await ctx.close();
 });

@@ -29,7 +29,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"6.3",name:"Solving exponential equations",
     path:"/lessons/0606/solving-exponential-equations",id:"amExpEquations",anchor:"show",topic:"addmaths-0606-logs-exp-equations"},
   {programme:"0606",section:"7.1",name:"Equations of straight lines",
-    path:"/lessons/0606/equations-of-straight-lines",id:"amStraightLines",anchor:"show",topic:"addmaths-0606-lines-line-equations-intersection"}
+    path:"/lessons/0606/equations-of-straight-lines",id:"amStraightLines",anchor:"show",topic:"addmaths-0606-lines-line-equations-intersection"},
+  {programme:"0606",section:"7.2",name:"Parallel and perpendicular lines",
+    path:"/lessons/0606/parallel-and-perpendicular-lines",id:"amParallels",anchor:"show",topic:"addmaths-0606-lines-parallel-perpendicular"}
 ];
 
 export const additionalBook={
