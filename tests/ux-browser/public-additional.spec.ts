@@ -27,6 +27,7 @@ import {amSubstitutionDeck} from "../../src/lib/public-am-substitution-deck";
 import {amCubicGraphsDeck} from "../../src/lib/public-am-cubic-graphs-deck";
 import {amCubicInequalitiesDeck} from "../../src/lib/public-am-cubic-inequalities-deck";
 import {amPolynomialRootsDeck} from "../../src/lib/public-am-polynomial-roots-deck";
+import {amKnownFactorsDeck} from "../../src/lib/public-am-known-factors-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1573,6 +1574,64 @@ test("0606 3.1a touch compares powers, signed columns, root products and factor 
   await expect(lab.locator("[data-test]")).toHaveAttribute("data-test","-8");
   await button(lab,"Test zero").tap();
   await expect(lab.locator("[data-test]")).toHaveAttribute("data-test","8");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amKnownFactorsDeck,"Use a known factor to determine an unknown coefficient",[
+  [1,[3,2,-3,-2,3,2,2],/Root of the bracket -2\/3\. P\(-2\/3\) = 0\. Factor confirmed/],
+  [6,[2,1,-3,-2,6,2],/Root -2\. k = 6\. P\(-2\) at k = 6 is 0/],
+  [11,[1,2,-3,2,0,3,2],/Root 0\. No real k/],
+  [17,[3,1,-4,0,3,-2,0,2],/Root 2\/3\. k = 4\/3\. P\(2\/3\) at k = 0 is -4\/3/],
+  [22,[2,-1,-2,0,-10,2],/p = -10, q = 0/]
+]);
+
+test("0606 3.1b touch checks the input, solves for k, identifies missing constraints and meets two lines",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amKnownFactorsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amKnownFactorsDeck.fullLesson[n-1].title);
+  };
+  const solve=button(lab,"Find k"),result=lab.locator("[data-result]");
+  await visit(4);
+  await button(lab,"Mark root").tap();
+  await expect(lab.locator("[data-bracket-root]")).toHaveAttribute("data-bracket-root","-2/3");
+  await button(lab,"Test factor").tap();
+  await expect(lab.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+  await button(lab,"Reverse offset").tap();
+  await expect(lab).toContainText("factor rejected");
+  await visit(6);
+  await solve.tap();
+  await expect(result).toHaveAttribute("data-result","-4");
+  await button(lab,"Use root zero").tap();
+  await expect(result).toHaveAttribute("data-result","0");
+  await visit(13);
+  await button(lab,"Equation").tap();
+  await expect(lab.locator("[data-equation]")).toHaveAttribute("data-equation","8k-6=0");
+  await solve.tap();
+  await expect(result).toHaveAttribute("data-result","3/4");
+  await button(lab,"Try the solution").tap();
+  await expect(lab.locator("[data-height]")).toHaveAttribute("data-height","0");
+  await visit(15);
+  await solve.tap();
+  await expect(result).toHaveAttribute("data-result","Every real k");
+  await button(lab,"k").tap();
+  await expect(result).toHaveAttribute("data-result","0");
+  await visit(17);
+  await solve.tap();
+  await expect(result).toHaveAttribute("data-result","-10");
+  await button(lab,"Reverse offset").tap();
+  await expect(result).toHaveAttribute("data-result","9");
+  await visit(22);
+  await button(lab,"Equations").tap();
+  await expect(lab.locator("[data-pair]")).toHaveCount(0);
+  await button(lab,"Solve pair").tap();
+  await expect(lab.locator("[data-pair]")).toHaveAttribute("data-pair","-5,6");
+  await button(lab,"Repeat first test").tap();
+  await expect(lab.locator("[data-pair]")).toHaveCount(0);
+  await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
   await ctx.close();
 });

@@ -57,7 +57,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"4.5",name:"Cubic inequalities",
     path:"/lessons/0606/cubic-inequalities",id:"amCubicInequalities",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-cubic-inequalities"},
   {programme:"0606",section:"3.1a",name:"Polynomials, roots and factors",
-    path:"/lessons/0606/polynomials-roots-and-factors",id:"amPolynomialRoots",anchor:"show",topic:"addmaths-0606-factors-polynomials-operations"}
+    path:"/lessons/0606/polynomials-roots-and-factors",id:"amPolynomialRoots",anchor:"show",topic:"addmaths-0606-factors-polynomials-operations"},
+  {programme:"0606",section:"3.1b",name:"The factor theorem and unknown coefficients",
+    path:"/lessons/0606/factor-theorem-and-unknown-coefficients",id:"amKnownFactors",anchor:"show",topic:"addmaths-0606-factors-polynomials-known-factors"}
 ];
 
 export const additionalBook={
