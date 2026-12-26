@@ -36,6 +36,7 @@ import {amLineSystemsDeck} from "../../src/lib/public-am-line-systems-deck";
 import {amProductSystemsDeck} from "../../src/lib/public-am-product-systems-deck";
 import {amCountOrderDeck} from "../../src/lib/public-am-count-order-deck";
 import {amFactorialsDeck} from "../../src/lib/public-am-factorials-deck";
+import {amCombinationsDeck} from "../../src/lib/public-am-combinations-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1640,6 +1641,81 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amCombinationsDeck,"Count unordered selections",[
+  [1,[7,3,3,2],/Different group\. 144 full rows per selection\. Total = 35/],
+  [6,[12,4,3,2],/All denominator factors are 1\. Total = 495/],
+  [12,[10,8,3,1,2],/Choose 2 or leave out 8\. The counts match\. Total = 45/],
+  [17,[7,3,2],/Next size gives 35\. The count stays equal/],
+  [22,[10,3,2],/Include the new card in 36\. Omit it in 84\. Total = 120/]
+]);
+
+test("0606 11.2b touch exchanges members, reduces factors and tests symmetry and cases",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amCombinationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amCombinationsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const count=lab.locator("[data-selection-count]");
+  const total=(v:number)=>expect(count).toHaveAttribute("data-selection-count",String(v));
+  await visit(1);
+  const chosen=lab.locator("[data-block]").nth(2);
+  await tap("Reverse chosen");
+  await expect(chosen).toHaveAttribute("data-block","BA");
+  await tap("Check total");
+  await expect(count).toContainText("Same group.");
+  await tap("Exchange one");
+  await expect(chosen).toHaveAttribute("data-block","AC");
+  await expect(count).toContainText("Different group.");
+  await total(15);
+  await visit(7);
+  const tiles=lab.locator("[data-tile]");
+  await expect(tiles).toHaveCount(8);
+  await tap("Cancel next");
+  await expect(tiles.first()).toHaveAttribute("data-tile","6");
+  await tap("Undo step");
+  await expect(tiles.first()).toHaveAttribute("data-tile","12");
+  await tap("Reduce fully");
+  await expect(button(lab,"Cancel next")).toBeDisabled();
+  for(let i=4;i<8;i++)await expect(tiles.nth(i)).toHaveAttribute("data-tile","1");
+  await tap("Check total");
+  await total(495);
+  await visit(12);
+  const kept=lab.locator("[data-picked=true]");
+  await expect(kept).toHaveCount(7);
+  await tap("Exchange groups");
+  await expect(kept).toHaveCount(2);
+  await expect(kept.first()).toHaveAttribute("data-member","H");
+  await tap("Check total");
+  await total(36);
+  await tap("Rotate cards");
+  await expect(kept.first()).toHaveAttribute("data-member","A");
+  await tap("Exchange groups");
+  await total(36);
+  await visit(18);
+  await tap("Check total");
+  await total(35);
+  await tap("Larger group");
+  await total(35);
+  await tap("Larger group");
+  await total(21);
+  await tap("Smaller group");
+  await total(35);
+  await visit(27);
+  await tap("Explain");
+  await expect(lab.locator("[data-case='1']")).toContainText("Impossible");
+  await expect(count).toHaveCount(0);
+  await tap("Check total");
+  await total(1);
+  await tap("Add a card");
+  await total(11);
+  await expect(lab.locator("[data-case='1']")).toContainText("Pick 10 from 10");
   await fits(page);
   await ctx.close();
 });
