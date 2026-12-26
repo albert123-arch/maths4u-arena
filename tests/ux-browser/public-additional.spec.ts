@@ -40,6 +40,7 @@ import {amCombinationsDeck} from "../../src/lib/public-am-combinations-deck";
 import {amArrangementsDeck} from "../../src/lib/public-am-arrangements-deck";
 import {amRestrictedOrdersDeck} from "../../src/lib/public-am-restricted-orders-deck";
 import {amGroupQuotasDeck} from "../../src/lib/public-am-group-quotas-deck";
+import {amCountEquationsDeck} from "../../src/lib/public-am-count-equations-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1644,6 +1645,84 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amCountEquationsDeck,"Recover the group size from ordered pairs",[
+  [1,[8,2,amCountEquationsDeck.fullLesson[0].seed[2],2],/56 = 56\. Target met/],
+  [6,[10,amCountEquationsDeck.fullLesson[5].seed[1],2],/45 = 45\. Target met/],
+  [11,[14,0,amCountEquationsDeck.fullLesson[10].seed[2],2],/15 = 15\. Target met/],
+  [17,[11,3,2,1,2],/8 = 8\. Target met/],
+  [23,[8,6,amCountEquationsDeck.fullLesson[22].seed[2],2],/Target met\. All solutions · 2, 6/]
+]);
+
+test("0606 11.3d touch tests trials, boundaries, cancelled factors and all symmetric roots",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amCountEquationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amCountEquationsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const answer=lab.locator("[data-match]");
+  const match=(yes:boolean)=>expect(answer).toHaveAttribute("data-match",String(yes));
+  await visit(1);
+  await tap("Explain");
+  await expect(answer).toHaveCount(0);
+  await expect(lab.locator("[data-trial='6']")).toHaveAttribute("data-orders","30");
+  await tap("Test value");
+  await match(false);
+  await tap("Increase n");
+  await tap("Increase n");
+  await match(true);
+  await tap("Use three roles");
+  await expect(answer).toContainText("336 > 56");
+  await tap("Use two roles");
+  await tap("Next target");
+  await match(false);
+  await tap("Previous target");
+  await match(true);
+  await visit(6);
+  await expect(lab.locator("[data-earlier]")).toHaveCount(28);
+  await tap("Increase n");
+  await expect(lab.locator("[data-earlier]")).toHaveCount(36);
+  await tap("Increase n");
+  await expect(lab.locator("[data-person='10'] circle")).toHaveCount(9);
+  await tap("Test value");
+  await match(true);
+  await visit(16);
+  await tap("Test value");
+  await expect(answer).toHaveAttribute("data-valid","false");
+  await tap("Try the boundary");
+  await expect(lab.locator("[data-tail='0']")).toHaveCount(2);
+  await match(true);
+  await tap("Next equation");
+  await expect(answer).toHaveAttribute("data-valid","false");
+  await tap("Try the boundary");
+  await expect(lab.locator("[data-term]")).toHaveCount(3);
+  await expect(answer).toContainText("6 > 2");
+  await visit(21);
+  await tap("Test value");
+  await match(false);
+  await tap("Increase r");
+  await expect(lab.locator("[data-product='10']")).toHaveCount(2);
+  await match(true);
+  await tap("Decrease n");
+  await match(false);
+  await visit(23);
+  await tap("Increase r");
+  await tap("Test value");
+  await expect(answer).toContainText("All solutions · 2, 6");
+  await tap("Complement");
+  await expect(answer).toContainText("Trial r = 6");
+  await match(true);
+  await tap("Decrease r");
+  await match(false);
+  await visit(26);
+  await tap("Test value");
+  await expect(answer).toContainText("All solutions · none");
   await fits(page);
   await ctx.close();
 });

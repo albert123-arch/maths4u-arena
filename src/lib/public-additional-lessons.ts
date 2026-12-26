@@ -83,7 +83,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"11.3b",name:"Ordered selections with restrictions",
     path:"/lessons/0606/restricted-ordered-selections",id:"amRestrictedOrders",anchor:"show",topic:"addmaths-0606-count-ordered-selections"},
   {programme:"0606",section:"11.3c",name:"Selections with restrictions",
-    path:"/lessons/0606/selections-with-restrictions",id:"amGroupQuotas",anchor:"show",topic:"addmaths-0606-count-group-choices"}
+    path:"/lessons/0606/selections-with-restrictions",id:"amGroupQuotas",anchor:"show",topic:"addmaths-0606-count-group-choices"},
+  {programme:"0606",section:"11.3d",name:"Algebraic counting problems",
+    path:"/lessons/0606/algebraic-counting-problems",id:"amCountEquations",anchor:"show",topic:"addmaths-0606-count-reverse-counts"}
 ];
 
 export const additionalBook={
