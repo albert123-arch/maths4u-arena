@@ -26,6 +26,7 @@ import {amQuadraticBandsDeck} from "../../src/lib/public-am-quadratic-bands-deck
 import {amSubstitutionDeck} from "../../src/lib/public-am-substitution-deck";
 import {amCubicGraphsDeck} from "../../src/lib/public-am-cubic-graphs-deck";
 import {amCubicInequalitiesDeck} from "../../src/lib/public-am-cubic-inequalities-deck";
+import {amPolynomialRootsDeck} from "../../src/lib/public-am-polynomial-roots-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1515,6 +1516,63 @@ test("0606 4.5 touch compares levels, snaps to tangencies, reverses a scale and 
   await shade.tap();
   await expect(lab.locator("[data-keep=true]")).toHaveCount(3);
   await expect(lab).toContainText("Integers in range · -1, 3, 4");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amPolynomialRootsDeck,"Combine polynomial terms accurately",[
+  [1,[2,0,-1,4,4],/Degree 1 · leading coefficient -1/],
+  [6,[4,1,-2,3,4,1,-2,-4,1,2],/Coefficients 0, 0, 0, 7\. Degree 0/],
+  [11,[-2,0.5,2,0,2],/Roots -2, 0\.5\. Coefficients 2, 3, -2/],
+  [16,[-1,0,1,2,1,2],/Roots -1, 0, 1\. Coefficients -2, 0, 2, 0/],
+  [22,[2,3,-10,4,0.5,2],/f\(0\.5\) = 0\. x-0\.5 is a factor/]
+]);
+
+test("0606 3.1a touch compares powers, signed columns, root products and factor tests",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amPolynomialRootsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amPolynomialRootsDeck.fullLesson[n-1].title);
+  };
+  await visit(2);
+  await expect(lab.locator("[data-degree]")).toHaveText("Degree 2 · leading coefficient -5.");
+  await button(lab,"Reciprocal").tap();
+  await expect(lab).toContainText("exponent −1");
+  await button(lab,"Fourth power").tap();
+  await expect(lab.locator("[data-column]").first()).toHaveAttribute("data-column","2");
+  await visit(7);
+  await button(lab,"Line up").tap();
+  await expect(lab.locator("tbody tr").last().locator("td")).toHaveText(["-1","-2","6","-3"]);
+  await button(lab,"Combine").tap();
+  await expect(lab.locator("[data-total]")).toHaveAttribute("data-total","1,-5,7,-7");
+  await button(lab,"Add Q").tap();
+  await expect(lab.locator("[data-total]")).toHaveAttribute("data-total","3,-1,-5,-1");
+  await visit(14);
+  await button(lab,"Expand").tap();
+  const expanded=lab.locator("[data-expanded]");
+  await expect(expanded).toHaveAttribute("data-expanded","2,5,-3");
+  await button(lab,"Match roots 1 and 2").tap();
+  await expect(lab.locator("[data-zero]")).toHaveCount(1);
+  await expect(expanded).toHaveAttribute("data-expanded","2,-2,0.5");
+  await visit(16);
+  await button(lab,"First two factors").tap();
+  await expect(expanded).toHaveCount(0);
+  await button(lab,"Expand").tap();
+  await expect(expanded).toHaveAttribute("data-expanded","1,0,-7,-6");
+  await button(lab,"Third root at zero").tap();
+  await button(lab,"Reverse sign").tap();
+  await expect(expanded).toHaveAttribute("data-expanded","-1,2,3,0");
+  await visit(26);
+  await button(lab,"Evaluate terms").tap();
+  await expect(lab.locator("[data-column]").first()).toHaveAttribute("data-column","8");
+  await button(lab,"Add terms").tap();
+  await expect(lab.locator("[data-test]")).toHaveAttribute("data-test","0");
+  await button(lab,"Opposite input").tap();
+  await expect(lab.locator("[data-test]")).toHaveAttribute("data-test","-8");
+  await button(lab,"Test zero").tap();
+  await expect(lab.locator("[data-test]")).toHaveAttribute("data-test","8");
   await fits(page);
   await ctx.close();
 });

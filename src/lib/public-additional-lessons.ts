@@ -55,13 +55,16 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"4.4",name:"Cubic graphs and their moduli",
     path:"/lessons/0606/cubic-graphs-and-their-moduli",id:"amCubicGraphs",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-cubic-sketches"},
   {programme:"0606",section:"4.5",name:"Cubic inequalities",
-    path:"/lessons/0606/cubic-inequalities",id:"amCubicInequalities",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-cubic-inequalities"}
+    path:"/lessons/0606/cubic-inequalities",id:"amCubicInequalities",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-cubic-inequalities"},
+  {programme:"0606",section:"3.1a",name:"Polynomials, roots and factors",
+    path:"/lessons/0606/polynomials-roots-and-factors",id:"amPolynomialRoots",anchor:"show",topic:"addmaths-0606-factors-polynomials-operations"}
 ];
 
 export const additionalBook={
   code:"0606",title:"Additional Mathematics",level:"Cambridge IGCSE",store:"0606",
   course:additionalLessons,
-  chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs","4":"Equations, inequalities and graphs"} as Record<string,string>,
+  chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs",
+    "4":"Equations, inequalities and graphs","3":"Factors of polynomials"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 

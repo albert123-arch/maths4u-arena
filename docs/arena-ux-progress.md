@@ -3402,3 +3402,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Checked all keys, examples, rounding and homework independently with SymPy. Verified boundary counts and interval tests for 125,001 combinations of roots and line heights, 5,853 rendered SVG states and 120 additional mobile touch states. No prompt matches across 18,930 earlier questions and four relevant bank files.
 - Passed ESLint, TypeScript, 1,077 native tests, Webpack, standalone preparation and 12 Edge tests covering 375 and 1280 px, no-JavaScript reading and A4. Checked a 1366 × 768 emulated board, notes and timer. Both Practice views, 55 task/version mappings and 22 local table checksums matched.
 - Completed 0606/4 (table 11 rows 3–7) with seven timed lessons, 210 questions, 147 selected, 42 examples and 30 models. Verified all seven book entries, timed starts, graphics, reader links and Practice headings across six readers with 398 preserved mappings. Local only.
+
+### 2026-12-26 · 0606 Factors of polynomials · 3.1a Polynomials, roots and factors
+
+- Opened the chapter with the first part of 0606 objective 3.1 (2025–27 SoW table 13 row 3). Six worked examples and 21 of 30 original questions form a 60-minute route. Five labs sort powers, combine coefficient rows, build quadratic and cubic graphs and test factors by substitution.
+- Verified all keys, examples and homework independently with SymPy. Checked 651,605 power selections, 260,642 row operations, 78,141 factor tests, 39,304 scaled products, 5,695 SVG renders and 150 extra mobile touch states. No matching prompts across 18,960 existing questions and two polynomial files.
+- Passed ESLint, TypeScript, 1,082 native tests, Webpack, standalone preparation and 12 Edge tests including 375 and 1280 px, no-JavaScript reading and A4. Checked the emulated 1366 × 768 board fallback, timer and notes. Both Practice views, 76 task/version mappings and 22 local table checksums matched. Local only.
