@@ -21,7 +21,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"6.1b",name:"Logarithms as powers and natural inverses",
     path:"/lessons/0606/logarithms-as-powers",id:"amLogarithms",anchor:"show",topic:"addmaths-0606-logs-bases-and-powers"},
   {programme:"0606",section:"6.1c",name:"Graphs of transformed logarithms",
-    path:"/lessons/0606/transformed-logarithms",id:"amLogGraphs",anchor:"show",topic:"addmaths-0606-logs-log-graphs"}
+    path:"/lessons/0606/transformed-logarithms",id:"amLogGraphs",anchor:"show",topic:"addmaths-0606-logs-log-graphs"},
+  {programme:"0606",section:"6.2a",name:"Laws of logarithms",
+    path:"/lessons/0606/laws-of-logarithms",id:"amLogLaws",anchor:"show",topic:"addmaths-0606-logs-log-laws"}
 ];
 
 export const additionalBook={

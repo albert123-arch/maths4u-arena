@@ -9,6 +9,7 @@ import {amInequalitiesDeck} from "../../src/lib/public-am-inequalities-deck";
 import {amExponentialDeck} from "../../src/lib/public-am-exponential-deck";
 import {amLogarithmsDeck} from "../../src/lib/public-am-logarithms-deck";
 import {amLogGraphsDeck} from "../../src/lib/public-am-log-graphs-deck";
+import {amLogLawsDeck} from "../../src/lib/public-am-log-laws-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -545,6 +546,54 @@ test("0606 6.1c touch experiments distinguish an excluded boundary from a zero",
   await expect(trace).toHaveAttribute("data-trial","0");
   await button(lab,"Height -1").tap();
   expect(Number(await trace.getAttribute("data-trial"))).toBeCloseTo((Math.exp(-1)-1)/2);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLogLawsDeck,"Use the quotient law before evaluating",[
+  [1,[2,3,-1.5,2],/Resulting exponent −4\.5/],
+  [4,[2,0,4,2,1],/shortcut also agrees/],
+  [16,[10,1,2,1,-3],/Powers of e, x and y respectively are 2, 1, −3/],
+  [26,[2,-1,-3,0,3,5],/Both positive\. The equation holds/]
+]);
+
+test("0606 6.2a touch compares shortcuts, moves powers and rejects invalid equation roots",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amLogLawsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLogLawsDeck.fullLesson[n-1].title);
+  };
+  await visit(1);
+  const index=lab.locator("[data-result]");
+  await expect(index).toHaveAttribute("data-result","5");
+  await button(lab,"Quotient").tap();
+  await expect(index).toHaveAttribute("data-result","-1");
+  await button(lab,"Power").tap();
+  await button(lab,"Reverse q").tap();
+  await expect(index).toHaveAttribute("data-result","-6");
+  await visit(4);
+  const values=lab.locator("tbody tr td:last-child");
+  await expect(values).toHaveText(["2","2","2"]);
+  await button(lab,"Subtract logs").tap();
+  await expect(values).toHaveText(["0","0","Undefined"]);
+  await button(lab,"Use natural logs").tap();
+  await expect(lab.locator("annotation").first()).toContainText("\\ln");
+  await visit(16);
+  const bottom=lab.locator("[data-side='-1']");
+  await expect(bottom.locator("[data-factor=y]")).toHaveCount(1);
+  await button(lab,"Reverse y term").tap();
+  await expect(bottom).toHaveText("1");
+  await button(lab,"Reverse constant").tap();
+  await expect(bottom.locator("[data-factor='10']")).toHaveCount(1);
+  await visit(26);
+  await expect(lab.locator("[data-solution=false]")).toContainText("Target met");
+  await button(lab,"Try boundary").tap();
+  await expect(lab.locator("[data-allowed=false]")).toHaveCount(1);
+  await button(lab,"One step inside").tap();
+  await expect(lab.locator("[data-allowed=true]")).toHaveCount(1);
+  await expect(lab.locator("td")).toHaveText(["3","1","3","8"]);
   await fits(page);
   await ctx.close();
 });
