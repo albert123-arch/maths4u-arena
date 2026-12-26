@@ -57,6 +57,7 @@ import {amChordsAndSegmentsDeck} from "../../src/lib/public-am-chords-and-segmen
 import {amCompoundCircularDeck} from "../../src/lib/public-am-compound-circular-deck";
 import {amMixedCircularDeck} from "../../src/lib/public-am-mixed-circular-deck";
 import {amCircleEquationsDeck} from "../../src/lib/public-am-circle-equations-deck";
+import {amCircleConditionsDeck} from "../../src/lib/public-am-circle-conditions-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1665,6 +1666,65 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amCircleConditionsDeck,"The centre hidden in an expanded circle",[
+  [1,[2,1,3,2],/Centre \(-4, 1\)\. Squared radius = 29/],
+  [6,[4,4,-1,2],/Centre \(3\.5, 1\.5\)\. Squared radius = 6\.5/],
+  [11,[4,1,2],/Centre \(1, 1\)\. Squared radius = 10/],
+  [17,[2,4,2],/One centre\. Midpoint \(-2, 1\)/],
+  [22,[3,3,2],/Centre \(3\/2, 1\)\. Squared radius = 65\/4/]
+]);
+
+test("0606 8.1b touch moves an endpoint and distinguishes missing, unique and paired circles",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amCircleConditionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amCircleConditionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-count]"),circle=lab.locator("[data-solution]");
+  await visit(1);
+  await tap("Match x");
+  await expect(circle).toHaveAttribute("data-solution","9");
+  await tap("Match y");
+  await expect(circle).toHaveCount(0);
+  await expect(result).toContainText("coincide");
+  await visit(6);
+  await tap("Match x");
+  await expect(result).toContainText("Centre (-4, 3). Squared radius = 4");
+  const svg=lab.locator("svg[role=img]").first(),rect=await svg.boundingBox();
+  await svg.tap({position:{x:220*rect!.width/440,y:185*rect!.height/402}});
+  await expect(lab.locator("[data-moving]")).toHaveAttribute("data-moving","0,5");
+  await expect(result).toContainText("Centre (-2, 3). Squared radius = 8");
+  await visit(13);
+  await tap("Increase step");
+  await expect(result).toContainText("Centre (-3, 3). Squared radius = 16");
+  await tap("Other side");
+  await expect(result).toContainText("Centre (1, -1). Squared radius = 16");
+  await visit(17);
+  await expect(circle).toHaveCount(2);
+  await tap("Decrease radius");
+  await tap("Decrease radius");
+  await expect(circle).toHaveCount(1);
+  await tap("Decrease radius");
+  await expect(circle).toHaveCount(0);
+  await expect(result).toContainText("exceeds the diameter");
+  await visit(27);
+  await expect(lab.locator("[data-bisector]")).toHaveCount(2);
+  await expect(result).toContainText("collinear");
+  await tap("Increase height");
+  await expect(circle).toHaveCount(1);
+  await expect(lab.locator("[data-vertex]")).toHaveAttribute("data-vertex","2,2");
+  await tap("Next triangle");
+  await expect(lab.locator("[data-vertex]")).toHaveAttribute("data-vertex","0,2");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

@@ -321,6 +321,7 @@ import {isAmChordsAndSegmentsModel} from "@/lib/public-am-chords-and-segments-to
 import {isAmCompoundCircularModel} from "@/lib/public-am-compound-circular-tools";
 import {isAmMixedCircularModel} from "@/lib/public-am-mixed-circular-tools";
 import {isAmCircleEquationsModel} from "@/lib/public-am-circle-equations-tools";
+import {isAmCircleConditionsModel} from "@/lib/public-am-circle-conditions-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -767,6 +768,7 @@ const AmChordsAndSegmentsLab=dynamic(()=>import("./am-chords-and-segments-lab"))
 const AmCompoundCircularLab=dynamic(()=>import("./am-compound-circular-lab"));
 const AmMixedCircularLab=dynamic(()=>import("./am-mixed-circular-lab"));
 const AmCircleEquationsLab=dynamic(()=>import("./am-circle-equations-lab"));
+const AmCircleConditionsLab=dynamic(()=>import("./am-circle-conditions-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1153,6 +1155,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmCompoundCircularModel(model))return <AmCompoundCircularLab model={model} values={values} change={change}/>;
   if(isAmMixedCircularModel(model))return <AmMixedCircularLab model={model} values={values} change={change}/>;
   if(isAmCircleEquationsModel(model))return <AmCircleEquationsLab model={model} values={values} change={change}/>;
+  if(isAmCircleConditionsModel(model))return <AmCircleConditionsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

@@ -380,6 +380,7 @@ import {amChordsAndSegmentsLabs} from "./public-am-chords-and-segments-tools";
 import {amCompoundCircularLabs} from "./public-am-compound-circular-tools";
 import {amMixedCircularLabs} from "./public-am-mixed-circular-tools";
 import {amCircleEquationsLabs} from "./public-am-circle-equations-tools";
+import {amCircleConditionsLabs} from "./public-am-circle-conditions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -716,6 +717,7 @@ export const activities={
   ...amCompoundCircularLabs,
   ...amMixedCircularLabs,
   ...amCircleEquationsLabs,
+  ...amCircleConditionsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

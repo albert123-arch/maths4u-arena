@@ -117,7 +117,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"9.1f",name:"Mixed circular measure problems",
     path:"/lessons/0606/mixed-circular-measure-problems",id:"amMixedCircular",anchor:"show",topic:"addmaths-0606-circular-multistep-circular-models"},
   {programme:"0606",section:"8.1a",name:"Centre, radius and the equation of a circle",
-    path:"/lessons/0606/centre-radius-and-the-equation-of-a-circle",id:"amCircleEquations",anchor:"show",topic:"addmaths-0606-circles-equations-of-circles"}
+    path:"/lessons/0606/centre-radius-and-the-equation-of-a-circle",id:"amCircleEquations",anchor:"show",topic:"addmaths-0606-circles-equations-of-circles"},
+  {programme:"0606",section:"8.1b",name:"Finding a circle from geometric conditions",
+    path:"/lessons/0606/finding-a-circle-from-geometric-conditions",id:"amCircleConditions",anchor:"show",topic:"addmaths-0606-circles-equations-of-circles"}
 ];
 
 export const additionalBook={
