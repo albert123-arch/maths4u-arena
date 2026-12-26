@@ -8,6 +8,7 @@ import {amSolvingDeck} from "../../src/lib/public-am-solving-deck";
 import {amInequalitiesDeck} from "../../src/lib/public-am-inequalities-deck";
 import {amExponentialDeck} from "../../src/lib/public-am-exponential-deck";
 import {amLogarithmsDeck} from "../../src/lib/public-am-logarithms-deck";
+import {amLogGraphsDeck} from "../../src/lib/public-am-log-graphs-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -501,6 +502,49 @@ test("0606 6.1b touch switches notation, tests the domain and reflects the exact
   expect(log[1]+exp[0]).toBeCloseTo(358);
   await button(lab,"Set t = 0").tap();
   await expect(lab.locator("td")).toHaveText(["0","1","1","0"]);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLogGraphsDeck,"Locate the boundary and intercept of a logarithmic curve",[
+  [6,[3,1,4,1,0,2],/Domain x < 4\/3.*Trial input excluded/],
+  [15,[2,1,4,3,1,-1,1],/Marked point ≈ \(1\.8161, 3\)/],
+  [20,[1,1,3,2,0,-2],/Marked point ≈ \(2\.6321, −2\)/]
+]);
+
+test("0606 6.1c touch experiments distinguish an excluded boundary from a zero",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amLogGraphsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLogGraphsDeck.fullLesson[n-1].title);
+  };
+  await visit(5);
+  await expect(lab.locator("[data-excluded]")).toHaveAttribute("data-excluded","2");
+  await expect(lab.locator("td")).toHaveText(["2","0","Undefined"]);
+  await expect(lab.locator("[data-asymptote]")).toHaveAttribute("data-asymptote","2");
+  await expect(lab.locator("[data-zero]")).toHaveAttribute("data-zero","3");
+  await visit(7);
+  await button(lab,"Test zero").tap();
+  await expect(lab.locator("td")).toHaveText(["0","4","1.3863"]);
+  await button(lab,"Reverse k").tap();
+  await expect(lab.locator("td")).toHaveText(["0","4","−1.3863"]);
+  await button(lab,"Reverse a").tap();
+  await expect(lab.locator("[data-zero]")).toHaveAttribute("data-zero","-1");
+  await visit(15);
+  await button(lab,"Hide original").tap();
+  await expect(lab.locator("[data-original]")).toHaveCount(0);
+  await button(lab,"Original height 0").tap();
+  await expect(lab.locator("td")).toHaveText(["1","0","1","0"]);
+  await button(lab,"Show original").tap();
+  await expect(lab.locator("[data-original]")).toHaveCount(1);
+  await visit(20);
+  const trace=lab.locator("[data-trial]");
+  await button(lab,"Height 0").tap();
+  await expect(trace).toHaveAttribute("data-trial","0");
+  await button(lab,"Height -1").tap();
+  expect(Number(await trace.getAttribute("data-trial"))).toBeCloseTo((Math.exp(-1)-1)/2);
   await fits(page);
   await ctx.close();
 });

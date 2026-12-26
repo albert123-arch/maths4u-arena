@@ -19,7 +19,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"6.1a",name:"Exponential graphs and the number e",
     path:"/lessons/0606/exponential-graphs-and-e",id:"amExponential",anchor:"show",topic:"addmaths-0606-logs-exp-graphs"},
   {programme:"0606",section:"6.1b",name:"Logarithms as powers and natural inverses",
-    path:"/lessons/0606/logarithms-as-powers",id:"amLogarithms",anchor:"show",topic:"addmaths-0606-logs-bases-and-powers"}
+    path:"/lessons/0606/logarithms-as-powers",id:"amLogarithms",anchor:"show",topic:"addmaths-0606-logs-bases-and-powers"},
+  {programme:"0606",section:"6.1c",name:"Graphs of transformed logarithms",
+    path:"/lessons/0606/transformed-logarithms",id:"amLogGraphs",anchor:"show",topic:"addmaths-0606-logs-log-graphs"}
 ];
 
 export const additionalBook={
