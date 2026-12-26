@@ -351,6 +351,7 @@ import {amCubicGraphsLabs} from "./public-am-cubic-graphs-tools";
 import {amCubicInequalitiesLabs} from "./public-am-cubic-inequalities-tools";
 import {amPolynomialRootsLabs} from "./public-am-polynomial-roots-tools";
 import {amKnownFactorsLabs} from "./public-am-known-factors-tools";
+import {amRemaindersLabs} from "./public-am-remainders-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -658,6 +659,7 @@ export const activities={
   ...amCubicInequalitiesLabs,
   ...amPolynomialRootsLabs,
   ...amKnownFactorsLabs,
+  ...amRemaindersLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

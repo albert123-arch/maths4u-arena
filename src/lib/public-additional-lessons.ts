@@ -59,7 +59,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"3.1a",name:"Polynomials, roots and factors",
     path:"/lessons/0606/polynomials-roots-and-factors",id:"amPolynomialRoots",anchor:"show",topic:"addmaths-0606-factors-polynomials-operations"},
   {programme:"0606",section:"3.1b",name:"The factor theorem and unknown coefficients",
-    path:"/lessons/0606/factor-theorem-and-unknown-coefficients",id:"amKnownFactors",anchor:"show",topic:"addmaths-0606-factors-polynomials-known-factors"}
+    path:"/lessons/0606/factor-theorem-and-unknown-coefficients",id:"amKnownFactors",anchor:"show",topic:"addmaths-0606-factors-polynomials-known-factors"},
+  {programme:"0606",section:"3.1c",name:"The remainder theorem",
+    path:"/lessons/0606/remainder-theorem",id:"amRemainders",anchor:"show",topic:"addmaths-0606-factors-polynomials-remainders"}
 ];
 
 export const additionalBook={

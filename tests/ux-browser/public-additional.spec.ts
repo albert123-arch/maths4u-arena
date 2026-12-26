@@ -28,6 +28,7 @@ import {amCubicGraphsDeck} from "../../src/lib/public-am-cubic-graphs-deck";
 import {amCubicInequalitiesDeck} from "../../src/lib/public-am-cubic-inequalities-deck";
 import {amPolynomialRootsDeck} from "../../src/lib/public-am-polynomial-roots-deck";
 import {amKnownFactorsDeck} from "../../src/lib/public-am-known-factors-deck";
+import {amRemaindersDeck} from "../../src/lib/public-am-remainders-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1631,6 +1632,75 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveAttribute("data-pair","-5,6");
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
+  await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amRemaindersDeck,"Use two remainders to determine two coefficients",[
+  [1,[1,3,-2,1,4,-2,2],/Remainder for x-1 is 4\. Remainder for x\+2 is 16/],
+  [6,[1,0,-6,1,-3,2],/P\(-3\) = -8\. Remainder -8/],
+  [11,[9,3,-1,-2,3,1,2],/P\(-1\/3\) = -5\/3\. Remainder -5\/3/],
+  [16,[1,2,-4,2,1,0,0,3,2],/P\(0\) must equal 0\. No real k/],
+  [22,[2,1,-2,-1,1,8,3,2],/p = -2, q = 7\. P\(3\) = 64/]
+]);
+
+test("0606 3.1c touch compares divisors, changes targets and handles repeated readings",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amRemaindersDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amRemaindersDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const remainder=lab.locator("[data-remainder]"),result=lab.locator("[data-result]");
+  await visit(1);
+  await expect(lab.locator("[data-height]")).toHaveAttribute("data-height","-13");
+  await tap("At divisor root");
+  await expect(lab.locator("[data-product]")).toHaveAttribute("data-product","0");
+  await expect(lab.locator("[data-height]")).toHaveAttribute("data-height","-7");
+  await tap("Expand");
+  await expect(lab.locator("[data-expanded]")).toHaveAttribute("data-expanded","1,-5,10,-19");
+  await tap("Set R to zero");
+  await expect(lab.locator("[data-height]")).toHaveAttribute("data-height","0");
+  await visit(8);
+  await tap("Read remainder");
+  await expect(remainder).toHaveAttribute("data-remainder","-8");
+  await tap("Opposite input");
+  await expect(remainder).toHaveAttribute("data-remainder","10");
+  await tap("Test zero");
+  await expect(remainder).toHaveAttribute("data-remainder","1");
+  await visit(13);
+  await tap("Mark input");
+  await expect(lab).toContainText("Use x = 2/3");
+  await tap("Read remainder");
+  await expect(lab).toContainText("Sum 75 · divide by 27");
+  await expect(remainder).toHaveAttribute("data-remainder","25/9");
+  await tap("Reverse offset");
+  await expect(remainder).toHaveAttribute("data-remainder","-5/3");
+  await visit(19);
+  await tap("Equation");
+  await expect(lab.locator("[data-equation]")).toHaveAttribute("data-equation","-4k+10=40");
+  await tap("Solve for k");
+  await expect(result).toHaveAttribute("data-result","-15/2");
+  await tap("Set R to zero");
+  await expect(result).toHaveAttribute("data-result","5/2");
+  await visit(20);
+  await tap("Solve for k");
+  await expect(result).toHaveAttribute("data-result","Every real k");
+  await tap("Set R to zero");
+  await expect(result).toHaveAttribute("data-result","No real k");
+  await visit(24);
+  await tap("Fit line");
+  await expect(lab.locator("[data-fit-result]")).toContainText("p = -2, q = 7");
+  await tap("Predict");
+  await expect(lab.locator("[data-forecast]")).toHaveAttribute("data-forecast","64");
+  await expect(lab).toContainText("restore the known terms worth 63");
+  await tap("Repeat first input");
+  await expect(lab.locator("[data-fit]")).toHaveCount(0);
+  await expect(lab).toContainText("No polynomial fits both values");
+  await tap("Match remainders");
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
   await ctx.close();
