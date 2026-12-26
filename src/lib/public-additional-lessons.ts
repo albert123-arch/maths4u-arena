@@ -113,7 +113,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"9.1d",name:"Chords and circular segments",
     path:"/lessons/0606/chords-and-segments",id:"amChordsAndSegments",anchor:"show",topic:"addmaths-0606-circular-chords-and-segments"},
   {programme:"0606",section:"9.1e",name:"Compound circular areas and boundaries",
-    path:"/lessons/0606/compound-circular-areas-and-boundaries",id:"amCompoundCircular",anchor:"show",topic:"addmaths-0606-circular-compound-circular-shapes"}
+    path:"/lessons/0606/compound-circular-areas-and-boundaries",id:"amCompoundCircular",anchor:"show",topic:"addmaths-0606-circular-compound-circular-shapes"},
+  {programme:"0606",section:"9.1f",name:"Mixed circular measure problems",
+    path:"/lessons/0606/mixed-circular-measure-problems",id:"amMixedCircular",anchor:"show",topic:"addmaths-0606-circular-multistep-circular-models"}
 ];
 
 export const additionalBook={

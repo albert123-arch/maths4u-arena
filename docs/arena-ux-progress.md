@@ -3579,3 +3579,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §9.1, table 21 row 3. Compare inner and outer arcs, flip a semicircle, drill a plate, separate a tangent gap and vary a shared radius. Six examples, 21 timed questions in 60 minutes, 30 original questions in full and five SVG experiments.
 - Checked solutions independently using midpoint arcs, right triangles and separate perimeters. Compared 19,800 prompts and five unit files. Checked 6,972 SVG renders, 411 Night touch states and 56 drag positions including swapped radii and reflex angles.
 - Passed 1,221 native tests, ESLint, TypeScript, Webpack and 12 Edge tests at 375 and 1280 px. Checked a 1366 × 768 board, themes, timer, notes, A4, all worked answers and no-JS reading. Both Practice views, 64 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Circular measure · 9.1f Mixed circular measure problems
+
+- SoW 2025–27 §9.1, table 21 row 3. Compare equal and unequal disc overlaps, test fixed areas, recover measurements from arcs and trace gaps and cutouts. Seven examples, 21 timed questions in 60 minutes, 30 original questions in full and six SVG experiments.
+- Verified all solutions independently including a cross-section integral for overlaps. Compared against 19,830 questions and five unit files. Checked 4,719 SVG renders, 507 Night touch states and 72 drag positions. Both centre labels move clear of the arcs and common chord. Passed 1,226 native tests, ESLint, TypeScript, Webpack and 12 Edge tests, including A4, themes, resume and controls. Checked a 1366 × 768 board, 74 mappings and 22 table checksums.
+- Circular measure now has six 60-minute lessons. Checked all 180 worked solutions without JavaScript, 682 formulae, 12 timed starts and book links, 12 reader links and 12 unchanged Practice views at 375 and 1280 px.

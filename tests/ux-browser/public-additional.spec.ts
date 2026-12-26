@@ -55,6 +55,7 @@ import {amArcLengthsDeck} from "../../src/lib/public-am-arc-lengths-deck";
 import {amSectorAreasDeck} from "../../src/lib/public-am-sector-areas-deck";
 import {amChordsAndSegmentsDeck} from "../../src/lib/public-am-chords-and-segments-deck";
 import {amCompoundCircularDeck} from "../../src/lib/public-am-compound-circular-deck";
+import {amMixedCircularDeck} from "../../src/lib/public-am-mixed-circular-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1663,6 +1664,89 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amMixedCircularDeck,"Two equal circles and their shared region",[
+  [1,[6,10,1,2],/Union area ≈ 181\.97 cm²\. Boundary ≈ 50\.27 cm/],
+  [6,[3,0,2],/Overlap area ≈ 24\.22 cm²\. Boundary ≈ 19\.81 cm/],
+  [11,[36,6,2],/Angle = 2 rad\. Arc = 12 cm\. Perimeter = 24 cm/],
+  [15,[8,6,3,2],/Radii = 4 and 7 cm\. Area = 33 cm²/],
+  [19,[6,5,0,2],/Gap area ≈ 3\.86 cm²\. Boundary ≈ 13\.20 cm/],
+  [23,[16,10,4,1,2],/Straight edges = 44 cm\. Area ≈ 147\.43 cm²/]
+]);
+
+test("0606 9.1f touch changes overlap, tests feasibility and traces all six models",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const visit=async(n:number)=>{
+    await page.goto(amMixedCircularDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amMixedCircularDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const result=lab.locator("[data-mixed-result]");
+  const value=(v:string)=>expect(result).toHaveAttribute("data-mixed-result",v);
+  await visit(1);
+  await tap("Explain");
+  await expect(result).toHaveCount(0);
+  await tap("Check values");
+  await value("44.22,25.13");
+  await tap("Show union");
+  await value("181.97,50.27");
+  await expect(lab.locator("[data-shape]")).toHaveAttribute("data-shape","union");
+  await tap("Show overlap");
+  const svg=lab.locator("svg[role=img]").first();
+  const rect=await svg.boundingBox();
+  await svg.tap({position:{x:252*rect!.width/440,y:175*rect!.height/416}});
+  await value("32.21,22.26");
+  for(const distance of [0.8,0.9,1]){
+    await svg.tap({position:{x:(139+94*distance)*rect!.width/440,y:175*rect!.height/416}});
+    const guards=await svg.locator("[data-centre]").evaluateAll(nodes=>nodes.map(node=>{
+      const x=Number(node.getAttribute("x")),y=Number(node.getAttribute("y"))-7;
+      const p=Number(node.parentElement!.querySelector("[data-centres]")!.getAttribute("cx"));
+      return Math.min(Math.abs(Math.hypot(x,y)-94),Math.abs(Math.hypot(x-p,y)-94));
+    }));
+    expect(guards).toHaveLength(2);
+    expect(Math.min(...guards)).toBeGreaterThan(13);
+  }
+  await visit(6);
+  await tap("Check values");
+  await value("239.39,58.39");
+  await tap("Next card");
+  await value("26.57,21.42");
+  await visit(14);
+  await tap("Check values");
+  await value("impossible");
+  await expect(lab.locator("[data-sector]")).toHaveCount(0);
+  await tap("Increase radius");
+  await value("108/25");
+  await expect(lab.locator("[data-sector]")).toHaveCount(1);
+  await visit(15);
+  await tap("Check values");
+  await value("2");
+  await tap("Increase difference");
+  await value("9/4");
+  await visit(19);
+  await tap("Check values");
+  await value("8.56,18.90");
+  await tap("Sector");
+  await expect(lab.locator("[data-piece]")).toHaveAttribute("data-piece","2");
+  await tap("Gap");
+  await value("8.56,18.90");
+  await tap("Next angle");
+  await value("10.81,21.35");
+  await visit(23);
+  await tap("Check values");
+  await value("223.73,61.42");
+  await tap("Cut both corners");
+  await expect(lab.locator("[data-cut]")).toHaveCount(2);
+  await value("195.45,58.85");
+  await tap("Restore one corner");
+  await value("223.73,61.42");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
