@@ -58,6 +58,7 @@ import {amCompoundCircularDeck} from "../../src/lib/public-am-compound-circular-
 import {amMixedCircularDeck} from "../../src/lib/public-am-mixed-circular-deck";
 import {amCircleEquationsDeck} from "../../src/lib/public-am-circle-equations-deck";
 import {amCircleConditionsDeck} from "../../src/lib/public-am-circle-conditions-deck";
+import {amLineCircleDeck} from "../../src/lib/public-am-line-circle-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1666,6 +1667,61 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLineCircleDeck,"The two ends of a horizontal chord",[
+  [1,[1,1,2,2],/Two intersections\. Points \(2, -2\) and \(2, 6\)/],
+  [6,[1,-2,5,2],/Points \(-1, 7\) and \(3, -1\)/],
+  [12,[9,1,5,2],/No intersection\. Discriminant = -36/],
+  [17,[1,2,-6,2],/Foot \(3, 0\)\. Chord length ≈ 4\.472/],
+  [23,[2,-9,2],/Tangent\. Contact \(3, -3\)\. Tangent intercepts -9 and 1/]
+]);
+
+test("0606 8.2 touch matches the two graph views, a perpendicular foot and both tangent limits",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amLineCircleDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLineCircleDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-cut-count]"),meet=lab.locator("[data-meeting]");
+  await visit(1);
+  await tap("Vertical");
+  await expect(meet).toHaveCount(0);
+  const svg=lab.locator("svg[role=img]").first(),rect=await svg.boundingBox();
+  await svg.tap({position:{x:241.6*rect!.width/440,y:184*rect!.height/370}});
+  await expect(result).toContainText("Points (2, -2) and (2, 6)");
+  await visit(6);
+  await tap("Decrease constant");
+  await expect(lab.locator("[data-intercept]")).toHaveAttribute("data-intercept","0");
+  await expect(meet).toHaveCount(2);
+  await visit(12);
+  for(const count of [2,1,0]){
+    if(count!==2)await tap("Increase constant");
+    await expect(meet).toHaveCount(count);
+    await expect(lab.locator("[data-roots]")).toHaveAttribute("data-roots",String(count));
+  }
+  await tap("Decrease constant");
+  await expect(result).toContainText("Contact (-2, 2)");
+  await visit(17);
+  await expect(lab.locator("[data-chord]")).toHaveAttribute("data-chord","8");
+  await tap("Increase constant");
+  await expect(lab.locator("[data-foot]")).toHaveAttribute("data-foot","0,4");
+  await expect(lab.locator("[data-chord]")).toHaveAttribute("data-chord","6");
+  await visit(24);
+  await tap("Lower tangent");
+  await expect(result).toContainText("Tangent. Contact (0, -1)");
+  await tap("Through centre");
+  await expect(meet).toHaveCount(2);
+  await tap("Upper tangent");
+  await expect(result).toContainText("Tangent. Contact (-4, 3)");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

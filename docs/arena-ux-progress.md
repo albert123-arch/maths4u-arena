@@ -3597,3 +3597,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §8.1, table 23 row 3. Use a point and a centre, opposite ends of a diameter, constraints on a centre, a fixed radius or three points to determine a circle. Five SVG experiments include coincident ends, two possible centres and collinear triples. Six demonstrations and 30 original questions, 21 in 60 minutes.
 - Checked the answers and homework independently by distance tests, enumeration and a separate three-point construction. Tested all 7,668 model renders, 145 Night states and 26 touch-drag positions. Compared against 19,890 previous prompts and four circle bank files.
 - Passed ESLint, TypeScript, 1,234 native tests, Webpack and 12 Edge tests at 375 and 1280 px, including A4, no-JS worked solutions, themes and timed entry. Also checked the 1366 × 768 emulated board, notes and timer. Both Practice views, 47 mappings and 22 table checksums matched.
+
+### 2026-12-27 · 0606 Coordinate geometry of the circle · 8.2 A straight line and a circle
+
+- SoW 2025–27 §8.2, table 23 row 4. Find both coordinates, classify tangency and non-intersection, measure chords and determine when a moving line cuts the circle twice. Five SVG experiments include a line that can be dragged and a second graph linking crossings to roots of a quadratic. Six demonstrations, 30 original questions and 21 selected for 60 minutes.
+- Independently verified the answers, examples and homework using perpendicular projections. Compared against 19,920 prior questions and four circle files. Checked all 17,310 model renders, 261 Night states across six starting questions and 68 touch-drag positions.
+- Passed 1,238 native tests, ESLint, TypeScript, Webpack and 12 Edge tests at 375 and 1280 px covering themes, timed entry, A4 and reading without JavaScript. Checked a 1366 × 768 emulated board including notes and timer. Both Practice views, 34 mappings and 22 table checksums matched.
