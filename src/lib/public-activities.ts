@@ -374,6 +374,7 @@ import {amGeometricTermsLabs} from "./public-am-geometric-terms-tools";
 import {amGeometricSumsLabs} from "./public-am-geometric-sums-tools";
 import {amInfiniteSeriesLabs} from "./public-am-infinite-series-tools";
 import {amRadiansLabs} from "./public-am-radians-tools";
+import {amArcLengthsLabs} from "./public-am-arc-lengths-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -704,6 +705,7 @@ export const activities={
   ...amGeometricSumsLabs,
   ...amInfiniteSeriesLabs,
   ...amRadiansLabs,
+  ...amArcLengthsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

@@ -66,7 +66,7 @@ function CircularMeasureCase({ definition, storage }: { definition: Definition; 
           <path d={definition.drawing} className={styles.region} fillRule="evenodd" />
           {definition.edges.map((edge, index) => <path key={edge.id} d={edge.path} data-selected={draft.selected.includes(edge.id)}
             className={styles.edge} aria-hidden="true" onClick={() => toggle(edge.id)}>
-            <title>{index + 1}. {edge.label}</title>
+            <title>{(index + 1) + ". " + edge.label}</title>
           </path>)}
         </g>
       </svg>

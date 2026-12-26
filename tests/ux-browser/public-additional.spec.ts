@@ -51,6 +51,7 @@ import {amGeometricTermsDeck} from "../../src/lib/public-am-geometric-terms-deck
 import {amGeometricSumsDeck} from "../../src/lib/public-am-geometric-sums-deck";
 import {amInfiniteSeriesDeck} from "../../src/lib/public-am-infinite-series-deck";
 import {amRadiansDeck} from "../../src/lib/public-am-radians-deck";
+import {amArcLengthsDeck} from "../../src/lib/public-am-arc-lengths-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1659,6 +1660,85 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amArcLengthsDeck,"From an arc to the whole sector edge",[
+  [1,[8,60,2],/Fraction of a turn = 1\/6\. Arc = 8π\/3 cm/],
+  [6,[12,14,2],/Arc = 16\.8 cm\. Sector perimeter = 40\.8 cm/],
+  [12,[6,0,0,2],/Angle = 3\.6 rad/],
+  [17,[9,16,7,2],/Sector perimeter = 32\.4 cm\. Your edges match/],
+  [22,[4,3,20,2],/Ends = 6 cm in total\. Perimeter = 28 cm/]
+]);
+
+test("0606 9.1b touch changes the arc, selects the boundary and checks the reader edge labels",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const visit=async(n:number)=>{
+    await page.goto(amArcLengthsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amArcLengthsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const result=lab.locator("[data-rim-result]");
+  const value=(v:string)=>expect(result).toHaveAttribute("data-rim-result",v);
+  const point=async(x:number,y:number)=>{
+    const svg=lab.locator("svg[role=img]").first();
+    const rect=await svg.boundingBox();
+    await svg.tap({position:{x:x*rect!.width/440,y:y*rect!.height/395}});
+  };
+  await visit(1);
+  await tap("Explain");
+  await expect(result).toHaveCount(0);
+  await tap("Check length");
+  await value("6π");
+  await tap("Other arc");
+  await value("18π");
+  await point(104,170);
+  await value("12π");
+  await visit(6);
+  await tap("One radian");
+  await expect(lab.locator("[data-tape]")).toHaveAttribute("data-tape","60");
+  await tap("Check length");
+  await value("8");
+  await tap("Larger angle");
+  await value("8.8");
+  await visit(12);
+  await tap("Check card");
+  await value("1.5");
+  await tap("Use perimeter");
+  await expect(lab).toContainText("Perimeter 28 cm");
+  await tap("Swap unknown");
+  await value("8");
+  await tap("Next card");
+  await value("5");
+  await visit(17);
+  await tap("Chord");
+  await expect(lab).toContainText("Does the chord follow the edge?");
+  await tap("Chord");
+  for(const label of ["Arc","First radius","Second radius"])await tap(label);
+  await expect(lab.locator("[data-chosen=true]")).toHaveCount(3);
+  await expect(lab).toContainText("Exactly one complete boundary");
+  await tap("Check length");
+  await value("22.4");
+  await visit(30);
+  await tap("Change width");
+  await tap("Change width");
+  await expect(lab.locator("[data-width]")).toHaveAttribute("data-width","4");
+  await tap("Check length");
+  await value("36");
+  await point(220,54);
+  await value("30.4");
+  await fits(page);
+
+  const response=await page.goto(amArcLengthsDeck.reader+"#notes");
+  const labels=["1. Swept arc","2. First radius","3. Second radius","4. Chord between the endpoints"];
+  const html=await response!.text();
+  for(const label of labels)expect(html).toContain("<title>"+label+"</title>");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("svg path title")).toHaveText(labels);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
