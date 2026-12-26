@@ -15,6 +15,7 @@ import {amExpEquationsDeck} from "../../src/lib/public-am-exp-equations-deck";
 import {amStraightLinesDeck} from "../../src/lib/public-am-straight-lines-deck";
 import {amParallelsDeck} from "../../src/lib/public-am-parallels-deck";
 import {amMidpointsDeck} from "../../src/lib/public-am-midpoints-deck";
+import {amPolygonsDeck} from "../../src/lib/public-am-polygons-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -873,6 +874,60 @@ test("0606 7.3a touch checks midpoint recovery, both circle cuts and the reflect
   await visit(26);
   await expect(lab).toContainText("Collinear points · no triangle");
   await expect(lab.locator("[data-axis]")).toHaveAttribute("data-axis","false");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amPolygonsDeck,"Find an intercept and use it in an area",[
+  [1,[-4,5,10],/Intercepts -5\/2 and 2\. Area 5\/2 square units/],
+  [11,[-2,-3,2,-1,0,3,2,1,2],/Square\. Constructed D \(-4, 1\)\. Midpoints AC \(-1, 0\) and BD \(-1, 0\)/],
+  [18,[1,2,9,5,-6,8,1],/Perpendicular height 6\. Area 42\./],
+  [22,[4,4,6,-3,3],/Grid area 36\. Actual area 324 m²\. Full boundary 90 m/]
+]);
+
+test("0606 7.3b touch checks reflections, a constructed vertex, sliding sides and a changed scale",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amPolygonsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amPolygonsDeck.fullLesson[n-1].title);
+  };
+  const area=lab.locator("[data-area]");
+  await visit(1);
+  await button(lab,"Reflect in y-axis").tap();
+  await expect(lab).toContainText("x-intercept -6");
+  await expect(area).toHaveAttribute("data-area","27");
+  await button(lab,"Reflect in x-axis").tap();
+  await expect(lab).toContainText("y-intercept -9");
+  await button(lab,"Set constant to zero").tap();
+  await expect(area).toHaveCount(0);
+  await expect(lab).toContainText("No triangle");
+  await visit(7);
+  await expect(lab.locator("caption")).toHaveText("Not a parallelogram");
+  await button(lab,"Complete ABCD").tap();
+  await expect(lab.locator("caption")).toHaveText("Parallelogram");
+  await expect(lab).toContainText("D (0, -4)");
+  await button(lab,"Sides").tap();
+  await expect(lab.locator("tbody tr")).toHaveCount(4);
+  await button(lab,"Diagonals").tap();
+  await expect(lab.locator("tbody tr")).toHaveCount(2);
+  await visit(18);
+  await expect(area).toHaveAttribute("data-area","32");
+  await button(lab,"Align starts").tap();
+  await button(lab,"Vertical bases").tap();
+  await expect(area).toHaveAttribute("data-area","32");
+  await button(lab,"Match lengths").tap();
+  await expect(area).toHaveAttribute("data-area","40");
+  await button(lab,"Triangle").tap();
+  await expect(area).toHaveAttribute("data-area","20");
+  await visit(30);
+  await button(lab,"Reflect peak or notch").tap();
+  await expect(lab).toContainText("Actual area 540 m². Full boundary 90 m.");
+  await button(lab,"Use unit scale").tap();
+  await expect(lab).toContainText("Actual area 60 m². Full boundary 30 m.");
+  await button(lab,"Flatten edge").tap();
+  await expect(lab).toContainText("Actual area 48 m². Full boundary 28 m.");
   await fits(page);
   await ctx.close();
 });

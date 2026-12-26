@@ -338,6 +338,7 @@ import {amExpEquationsLabs} from "./public-am-exp-equations-tools";
 import {amStraightLinesLabs} from "./public-am-straight-lines-tools";
 import {amParallelsLabs} from "./public-am-parallels-tools";
 import {amMidpointsLabs} from "./public-am-midpoints-tools";
+import {amPolygonsLabs} from "./public-am-polygons-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -632,6 +633,7 @@ export const activities={
   ...amStraightLinesLabs,
   ...amParallelsLabs,
   ...amMidpointsLabs,
+  ...amPolygonsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
