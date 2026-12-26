@@ -31,7 +31,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"7.1",name:"Equations of straight lines",
     path:"/lessons/0606/equations-of-straight-lines",id:"amStraightLines",anchor:"show",topic:"addmaths-0606-lines-line-equations-intersection"},
   {programme:"0606",section:"7.2",name:"Parallel and perpendicular lines",
-    path:"/lessons/0606/parallel-and-perpendicular-lines",id:"amParallels",anchor:"show",topic:"addmaths-0606-lines-parallel-perpendicular"}
+    path:"/lessons/0606/parallel-and-perpendicular-lines",id:"amParallels",anchor:"show",topic:"addmaths-0606-lines-parallel-perpendicular"},
+  {programme:"0606",section:"7.3a",name:"Midpoints, lengths and perpendicular bisectors",
+    path:"/lessons/0606/midpoints-and-lengths",id:"amMidpoints",anchor:"show",topic:"addmaths-0606-lines-distance-midpoint-gradient"}
 ];
 
 export const additionalBook={

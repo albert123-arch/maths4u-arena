@@ -14,6 +14,7 @@ import {amChangeBaseDeck} from "../../src/lib/public-am-change-base-deck";
 import {amExpEquationsDeck} from "../../src/lib/public-am-exp-equations-deck";
 import {amStraightLinesDeck} from "../../src/lib/public-am-straight-lines-deck";
 import {amParallelsDeck} from "../../src/lib/public-am-parallels-deck";
+import {amMidpointsDeck} from "../../src/lib/public-am-midpoints-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -819,6 +820,59 @@ test("0606 7.2 touch compares equations, turns a step, anchors a line and slides
   await expect(lab.locator("[data-equal]")).toHaveAttribute("data-equal","true");
   await button(lab,"Quarter point").tap();
   await expect(lab.locator("[data-equal]")).toHaveAttribute("data-equal","false");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amMidpointsDeck,"Find a distance from two points",[
+  [1,[-3,-2,1,6,1,1],/Signed changes \(4, 8\)\. AB squared = 80\. Midpoint \(-1, 2\)/],
+  [7,[2,-1,-1.5,2.5,2],/Required endpoint \(-5, 6\).*It matches M/],
+  [11,[3,4,6,0,-6],/y = -2\. One point\. The line touches the circle/],
+  [22,[-5,0,1,2,-3,4,0,1],/Squared distances from C are 20 and 20\. The bisector is a symmetry axis/]
+]);
+
+test("0606 7.3a touch checks midpoint recovery, both circle cuts and the reflected vertex",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amMidpointsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amMidpointsDeck.fullLesson[n-1].title);
+  };
+  await visit(1);
+  await button(lab,"Swap corner").tap();
+  await expect(lab.locator("[data-square]")).toHaveAttribute("data-square","100");
+  await button(lab,"Mark midpoint").tap();
+  await expect(lab).toContainText("Midpoint (0, 2)");
+  await button(lab,"Match heights").tap();
+  await expect(lab.locator("[data-square]")).toHaveAttribute("data-square","64");
+  await visit(7);
+  await button(lab,"2 steps").tap();
+  await expect(lab.locator("td")).toHaveText(["(9, -4)","(2, 1)"]);
+  await expect(lab.locator("[data-match]")).toHaveAttribute("data-match","true");
+  await button(lab,"3 steps").tap();
+  await expect(lab.locator("[data-match]")).toHaveAttribute("data-match","false");
+  await visit(11);
+  const hits=lab.locator("[data-hit]");
+  await expect(hits).toHaveCount(2);
+  await button(lab,"Touch circle").tap();
+  await expect(hits).toHaveCount(1);
+  await button(lab,"Outside circle").tap();
+  await expect(hits).toHaveCount(0);
+  await button(lab,"Through centre").tap();
+  await button(lab,"Vertical line").tap();
+  await expect(hits).toHaveCount(2);
+  await expect(lab).toContainText("x = 2");
+  await visit(22);
+  await expect(lab.locator("[data-axis]")).toHaveAttribute("data-axis","true");
+  await button(lab,"Show reflection").tap();
+  await expect(lab.locator("[data-image]")).toHaveAttribute("data-image","C");
+  await button(lab,"Base BC").tap();
+  await expect(lab.locator("[data-image]")).toHaveAttribute("data-image","A");
+  await expect(lab.locator("[data-axis]")).toHaveAttribute("data-axis","false");
+  await visit(26);
+  await expect(lab).toContainText("Collinear points · no triangle");
+  await expect(lab.locator("[data-axis]")).toHaveAttribute("data-axis","false");
   await fits(page);
   await ctx.close();
 });
