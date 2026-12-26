@@ -18,6 +18,7 @@ import {amMidpointsDeck} from "../../src/lib/public-am-midpoints-deck";
 import {amPolygonsDeck} from "../../src/lib/public-am-polygons-deck";
 import {amLinearisingDeck} from "../../src/lib/public-am-linearising-deck";
 import {amRecoveryDeck} from "../../src/lib/public-am-recovery-deck";
+import {amDataModelsDeck} from "../../src/lib/public-am-data-models-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1040,6 +1041,62 @@ test("0606 7.4b touch restores log bases, sign branches and both sides of a stri
   await expect(count).toHaveAttribute("data-pairs","2");
   await button(lab,"Test intercept").tap();
   await expect(count).toHaveAttribute("data-pairs","1");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amDataModelsDeck,"Fit and use a line in transformed coordinates",[
+  [1,[2,1,4,2,0,2,216,1],/Gradient -8\. Intercept 9\. Interpolation\. Estimated x = 2\.66667/],
+  [6,[3,1,4,2,0,3,10,1,0],/Gradient 0\.5\. Intercept 2\. Interpolation\. Estimated x = 6\.25/],
+  [12,[2,1,4,2,0,3,6,1,0],/Extrapolation\. Estimated x = 8/],
+  [18,[2,1,4,2,0,18,0,0],/The fitted square is negative\. No real output/]
+]);
+
+test("0606 7.4c touch links original data, fitted pairs, changed observations and inverse estimates",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amDataModelsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amDataModelsDeck.fullLesson[n-1].title);
+  };
+  const row=(n:number)=>lab.locator("tbody tr").nth(n-1);
+  const trial=lab.locator("[data-trial]");
+  await visit(1);
+  await expect(row(3).locator("td")).toHaveText(["3","64"]);
+  await button(lab,"Transform").tap();
+  await expect(row(3).locator("td")).toHaveText(["3","64","0.333333","4"]);
+  await button(lab,"Fit line").tap();
+  await expect(trial).toHaveAttribute("data-trial","Recorded input");
+  await button(lab,"Estimate x").tap();
+  await expect(lab).toContainText("Estimated x = 3.");
+  await visit(7);
+  await button(lab,"Fit line").tap();
+  await expect(trial).toHaveAttribute("data-trial","Interpolation");
+  await expect(lab).toContainText("Estimated y = 75.");
+  await button(lab,"Base 2").tap();
+  await button(lab,"Raise row 3 by 25%").tap();
+  await expect(lab.locator("[data-gap]")).toHaveAttribute("data-gap","3");
+  await expect(lab).toContainText("observed Y minus fitted Y = 0.321928");
+  await row(3).getByRole("button").tap();
+  await expect(lab).toContainText("Gradient 2.16096");
+  await expect(lab.locator("[data-gap]")).toHaveCount(2);
+  await button(lab,"Restore row 3").tap();
+  await expect(lab.locator("[data-gap]")).toHaveCount(0);
+  await row(1).getByRole("button").tap();
+  await expect(lab).toContainText("Choose two different rows.");
+  await expect(lab.locator("[data-fit]")).toHaveCount(0);
+  await visit(15);
+  await button(lab,"Fit line").tap();
+  await expect(trial).toHaveAttribute("data-trial","Extrapolation");
+  await button(lab,"Base e").tap();
+  await expect(lab).toContainText("Estimated x = 8.");
+  await visit(21);
+  await button(lab,"Fit line").tap();
+  await expect(trial).toHaveCount(0);
+  await expect(lab).toContainText("No real output.");
+  await button(lab,"Estimate x").tap();
+  await expect(lab).toContainText("Estimated x = 15.");
   await fits(page);
   await ctx.close();
 });

@@ -3352,3 +3352,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Added `/lessons/0606/recovering-equations-from-transformed-graphs` and linked the existing reader. The reverse direction of SoW 2025–27 table 8 row 6 has six examples, 21 timed questions and 30 original worked problems. Five SVG experiments trace the slope triangle, substitution and recovery of original pairs under log, square, exponential and cube transformations.
 - Independently checked all 30 answers, exact gradients, coincident and vertical points, invalid inputs, strict endpoints, sign branches and 5,151 SVG renders. No matching prompts among 18,690 prior questions and three local banks.
 - Passed ESLint, TypeScript, 1,036 native tests, Webpack, standalone preparation and 12 Edge tests. Checked 375 and 1280 px, 121 extra Night theme touch cases, board fallback, A4 and reading without JavaScript. Both Practice views, 116 task/version mappings and 22 local table checksums matched. Local only.
+
+### 2026-12-26 · 0606 Straight-line graphs · 7.4c Finding and using straight-line models from data
+
+- Added `/lessons/0606/straight-line-models-from-data` and linked the existing reader. Six examples and 21 of 30 original questions form the hour. Four SVG labs use 16 data sets to fit two transformed readings, check another observation, estimate either variable and test extrapolations.
+- Independently checked the 30 answers, all row pairs and adjustments, inverse domains, rounding, horizontal fits and 4,831 SVG renders. No matching prompts among 18,720 prior questions and three local banks.
+- Passed ESLint, TypeScript, 1,041 native tests, Webpack, standalone preparation and 12 Edge tests. Checked 375 and 1280 px, 112 extra Night theme touch cases, board fallback, A4 and reading without JavaScript. Both Practice views, 123 task/version mappings and 22 local table checksums matched.
+- Completed SoW 2025–27 table 8 rows 3–6. Rechecked all seven book entries, readers, timed routes and Practice titles against the unit and confirmed all 836 task/version mappings unchanged. The unit contains 210 questions and 29 experiments across seven hours. Local only.

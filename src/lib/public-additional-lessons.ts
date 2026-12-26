@@ -39,7 +39,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"7.4a",name:"Transforming relationships to straight-line form",
     path:"/lessons/0606/transforming-to-straight-line-form",id:"amLinearising",anchor:"show",topic:"addmaths-0606-lines-make-model-linear"},
   {programme:"0606",section:"7.4b",name:"Recovering equations from transformed graphs",
-    path:"/lessons/0606/recovering-equations-from-transformed-graphs",id:"amRecovery",anchor:"show",topic:"addmaths-0606-lines-recover-original-relation"}
+    path:"/lessons/0606/recovering-equations-from-transformed-graphs",id:"amRecovery",anchor:"show",topic:"addmaths-0606-lines-recover-original-relation"},
+  {programme:"0606",section:"7.4c",name:"Finding and using straight-line models from data",
+    path:"/lessons/0606/straight-line-models-from-data",id:"amDataModels",anchor:"show",topic:"addmaths-0606-lines-data-and-predictions"}
 ];
 
 export const additionalBook={
