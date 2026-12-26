@@ -43,6 +43,7 @@ import {amGroupQuotasDeck} from "../../src/lib/public-am-group-quotas-deck";
 import {amCountEquationsDeck} from "../../src/lib/public-am-count-equations-deck";
 import {amBinomialDeck} from "../../src/lib/public-am-binomial-deck";
 import {amTargetCoefficientsDeck} from "../../src/lib/public-am-target-coefficients-deck";
+import {amGeneralTermDeck} from "../../src/lib/public-am-general-term-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1650,6 +1651,69 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amGeneralTermDeck,"Find the term independent of x",[
+  [1,[5,2,1,2,2],/Column 2 gives power 4\. Coefficient = 10/],
+  [6,[6,2,1,2],/Column 4 gives power 0\. Constant term = 15/],
+  [11,[6,1,1,2,-3,3,2],/Column 3 gives power 0\. Coefficient = -4320/],
+  [17,[5,2,2,2],/Power 2 has coefficient 40\. Matching k in the table · -2, 2/],
+  [22,[8,-2,2,2],/Power 2 has coefficient 112\. Matching n in the table · 8/]
+]);
+
+test("0606 12.2b touch explores reciprocal choices, skipped zero, sign changes and possible values",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amGeneralTermDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amGeneralTermDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const answer=lab.locator("[data-general-result]");
+  const value=(v:number)=>expect(answer).toHaveAttribute("data-general-result",String(v));
+  await visit(1);
+  await tap("Explain");
+  await expect(answer).toHaveCount(0);
+  await expect(lab.locator("[data-balance]")).toHaveCount(2);
+  await tap("Check term");
+  await expect(answer).toContainText("power 2");
+  await tap("Raise column");
+  await expect(answer).toContainText("power -2");
+  await visit(8);
+  await tap("Check term");
+  await expect(answer).toContainText("No integer column");
+  await tap("Raise power");
+  await value(15);
+  await expect(lab.locator('[data-exponent="0"]')).toHaveCount(1);
+  await tap("Change upper power");
+  await value(0);
+  await visit(13);
+  await tap("Check term");
+  await value(-12);
+  await tap("Reverse second sign");
+  await value(12);
+  await tap("Raise column");
+  await value(6);
+  await visit(18);
+  await tap("Check term");
+  await expect(lab.locator("[data-candidate]")).toHaveCount(7);
+  await value(10);
+  await tap("Raise k");
+  await value(40);
+  await expect(answer).toContainText("table · -2, 2");
+  await tap("Change target");
+  await value(80);
+  await visit(25);
+  await tap("Check term");
+  await expect(lab.locator("[data-candidate]")).toHaveCount(10);
+  await value(21);
+  await tap("Raise power");
+  await value(28);
+  await tap("Change target");
+  await value(56);
   await fits(page);
   await ctx.close();
 });

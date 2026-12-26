@@ -89,7 +89,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"12.1",name:"The binomial theorem",
     path:"/lessons/0606/binomial-theorem",id:"amBinomial",anchor:"show",topic:"addmaths-0606-series-pascal-binomial"},
   {programme:"0606",section:"12.2a",name:"Finding coefficients",
-    path:"/lessons/0606/finding-coefficients",id:"amTargetCoefficients",anchor:"show",topic:"addmaths-0606-series-target-coefficients"}
+    path:"/lessons/0606/finding-coefficients",id:"amTargetCoefficients",anchor:"show",topic:"addmaths-0606-series-target-coefficients"},
+  {programme:"0606",section:"12.2b",name:"General terms and constant terms",
+    path:"/lessons/0606/general-terms-and-constant-terms",id:"amGeneralTerm",anchor:"show",topic:"addmaths-0606-series-general-term"}
 ];
 
 export const additionalBook={
