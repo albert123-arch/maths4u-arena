@@ -91,7 +91,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"12.2a",name:"Finding coefficients",
     path:"/lessons/0606/finding-coefficients",id:"amTargetCoefficients",anchor:"show",topic:"addmaths-0606-series-target-coefficients"},
   {programme:"0606",section:"12.2b",name:"General terms and constant terms",
-    path:"/lessons/0606/general-terms-and-constant-terms",id:"amGeneralTerm",anchor:"show",topic:"addmaths-0606-series-general-term"}
+    path:"/lessons/0606/general-terms-and-constant-terms",id:"amGeneralTerm",anchor:"show",topic:"addmaths-0606-series-general-term"},
+  {programme:"0606",section:"12.3",name:"Arithmetic and geometric progressions",
+    path:"/lessons/0606/arithmetic-and-geometric-progressions",id:"amRecogniseProgressions",anchor:"show",topic:"addmaths-0606-series-sequence-models"}
 ];
 
 export const additionalBook={

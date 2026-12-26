@@ -44,6 +44,7 @@ import {amCountEquationsDeck} from "../../src/lib/public-am-count-equations-deck
 import {amBinomialDeck} from "../../src/lib/public-am-binomial-deck";
 import {amTargetCoefficientsDeck} from "../../src/lib/public-am-target-coefficients-deck";
 import {amGeneralTermDeck} from "../../src/lib/public-am-general-term-deck";
+import {amRecogniseProgressionsDeck} from "../../src/lib/public-am-recognise-progressions-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1651,6 +1652,86 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amRecogniseProgressionsDeck,"Use an arithmetic sum in a model",[
+  [1,[4,-3,2],/d = -3\. Terms · 4, 1, -2, -5, -8/],
+  [6,[-16,-0.5,2],/r = -0\.5\. Terms · -16, 8, -4, 2, -1/],
+  [12,[7,1,2],/GP only\. Check all three steps/],
+  [17,[2,2,2],/r = -3\. Terms · 1, -3, 9, -27, 81/],
+  [22,[8,1.5,2],/Third term · AP 16, GP 18/]
+]);
+
+test("0606 12.3 touch compares differences, signed ratios, competing rules and repairs",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amRecogniseProgressionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amRecogniseProgressionsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const answer=lab.locator("[data-rule-result]");
+  const value=(v:string)=>expect(answer).toContainText(v);
+  await visit(1);
+  await expect(lab.locator("[data-plotted]")).toHaveCount(4);
+  await tap("Explain");
+  await expect(answer).toHaveCount(0);
+  await expect(lab.locator("[data-plotted]")).toHaveCount(5);
+  await tap("Check rule");
+  await value("5, 8, 11, 14, 17");
+  await tap("Reverse step");
+  await value("5, 2, -1, -4, -7");
+  await tap("Raise difference");
+  await value("5, 3, 1, -1, -3");
+  await visit(7);
+  await tap("Check rule");
+  await tap("× -0.5");
+  await value("12, -6, 3, -1.5, 0.75");
+  await tap("× 0");
+  await value("12, 0, 0, 0, 0");
+  await tap("Edit");
+  const controls=lab.getByRole("spinbutton");
+  for(const [index,v] of [-15,-2.5,2].entries())await controls.nth(index).fill(String(v));
+  await tap("Apply");
+  await value("-585.9375");
+  const last=lab.locator("[data-index='5']");
+  const digits=await last.getByText("-585.9375",{exact:true}).boundingBox();
+  const cell=await last.locator("rect").boundingBox();
+  expect(digits&&cell&&digits.x>=cell.x&&digits.x+digits.width<=cell.x+cell.width).toBeTruthy();
+  await visit(12);
+  await tap("Check rule");
+  await value("AP only");
+  await expect(lab.locator('[data-ratio="—"]')).toHaveCount(1);
+  await tap("Next sequence");
+  await value("GP only");
+  await visit(15);
+  await tap("Check rule");
+  await value("Neither");
+  await tap("Last term +1");
+  await value("GP only");
+  await tap("Last term −1");
+  await value("Neither");
+  await visit(17);
+  await expect(lab.locator("[data-plotted]")).toHaveCount(2);
+  await tap("Check rule");
+  await value("2, 9.5, 17, 24.5, 32");
+  await tap("Negative ratio");
+  await value("2, -4, 8, -16, 32");
+  await tap("Positive ratio");
+  await value("2, 4, 8, 16, 32");
+  await tap("Next pair");
+  await value("1, 3, 9, 27, 81");
+  await visit(22);
+  await expect(lab.locator('[data-forecast="?"]')).toHaveCount(6);
+  await tap("Check rule");
+  await value("AP 20, GP 22.5");
+  await tap("× 1");
+  await value("These two rules agree throughout");
+  await tap("× -2");
+  await value("AP -50, GP 40");
   await fits(page);
   await ctx.close();
 });
