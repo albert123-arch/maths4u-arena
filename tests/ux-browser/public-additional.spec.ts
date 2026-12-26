@@ -37,6 +37,7 @@ import {amProductSystemsDeck} from "../../src/lib/public-am-product-systems-deck
 import {amCountOrderDeck} from "../../src/lib/public-am-count-order-deck";
 import {amFactorialsDeck} from "../../src/lib/public-am-factorials-deck";
 import {amCombinationsDeck} from "../../src/lib/public-am-combinations-deck";
+import {amArrangementsDeck} from "../../src/lib/public-am-arrangements-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1641,6 +1642,102 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amArrangementsDeck,"Use the product rule to arrange distinct objects",[
+  [1,[8,4,7,2],/7 free places\. Total = 30240/],
+  [6,[7,3,1,1,2,2],/5 outer units · 6 inner orders\. Total = 720/],
+  [12,[7,2,0,2,2],/4 possible starts\. A before B\. Total = 480/],
+  [17,[5,4,2,2],/Different gaps\. This row counts\. Total = 72/],
+  [23,[8,4,3,2],/This example is excluded\. Total = 17280/]
+]);
+
+test("0606 11.3a touch fixes ends, packs a run, slides a pair, chooses gaps and counts cells",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amArrangementsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amArrangementsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const row=(s:string)=>expect(lab.locator("[data-row]")).toHaveAttribute("data-row",s);
+  const count=lab.locator("[data-row-count]");
+  const total=(v:number)=>expect(count).toHaveAttribute("data-row-count",String(v));
+  await visit(1);
+  await row("ABCDEF");
+  await tap("A and B at the ends");
+  await row("ACDEFB");
+  await tap("Next example");
+  await row("BCDEFA");
+  await tap("Check total");
+  await total(48);
+  await tap("A inside");
+  await total(480);
+  await visit(6);
+  await row("CABDEFG");
+  await tap("Move block");
+  await row("CDABEFG");
+  await tap("Reorder inside");
+  await row("CDBAEFG");
+  await tap("Add to block");
+  await expect(lab.locator("[data-unit]")).toHaveCount(5);
+  await tap("Check total");
+  await total(720);
+  await tap("Fixed order");
+  await row("DEABCFG");
+  await expect(button(lab,"Reorder inside")).toBeDisabled();
+  await total(120);
+  await tap("Remove from block");
+  await total(720);
+  await visit(12);
+  await row("ACDBEF");
+  await tap("Shift pair");
+  await row("CADEBF");
+  await tap("Swap A and B");
+  await row("CBDEAF");
+  await tap("Explain");
+  await expect(count).toHaveCount(0);
+  await tap("Check total");
+  await total(144);
+  await tap("Require A before B");
+  await expect(button(lab,"Swap A and B")).toBeDisabled();
+  await row("CADEBF");
+  await total(72);
+  await tap("Closer");
+  await total(96);
+  await tap("Wider");
+  await total(72);
+  await visit(17);
+  await expect(lab.locator("[data-gap='1']")).toHaveAttribute("data-letters","AB");
+  await tap("Move A");
+  await row("BCADEF");
+  await expect(lab).toContainText("Different gaps");
+  await tap("Same gap");
+  await row("CABDEF");
+  await expect(lab).toContainText("Same gap.");
+  await tap("Move B");
+  await row("CADBEF");
+  await tap("Check total");
+  await total(480);
+  await visit(23);
+  const cells=lab.locator("[data-included=true]");
+  await tap("Check total");
+  await total(96);
+  await expect(cells).toHaveCount(1);
+  await tap("Exactly one pair");
+  await total(288);
+  await expect(cells).toHaveCount(2);
+  await tap("Next cell");
+  await expect(lab).toContainText("This example counts.");
+  await tap("At least one pair");
+  await total(384);
+  await expect(cells).toHaveCount(3);
+  await tap("Neither pair");
+  await total(336);
+  await expect(lab).toContainText("This example is excluded.");
   await fits(page);
   await ctx.close();
 });

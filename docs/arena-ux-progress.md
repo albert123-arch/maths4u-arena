@@ -3470,3 +3470,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Completed syllabus 11.2 and SoW 2025–27 table 17 row 4 with six examples, 30 original questions and five SVG models. The 60-minute route selects 21 questions. Learners derive both factorials, cancel factors, exchange chosen and omitted objects, compare neighbouring counts and check totals by including or omitting a card.
 - Independently enumerated every key, example and homework problem. Checked 26,061 rendered states and 150 Night touch states including tile reduction, complement sizes, adjacent counts and empty selections. No prompt matched the 19,260 earlier questions or either unit bank.
 - Passed ESLint, TypeScript, 1,137 native tests, Webpack, standalone preparation and 12 Edge tests at 375 and 1280 including touch, A4 and no JavaScript. Checked board fallback, timer, notes and navigation. Both Practice views, 97 task/version mappings and 22 local table checksums matched. Local only.
+
+### 2026-12-26 · 0606 Permutations and combinations · 11.3a Arrangements in a row
+
+- Covered the arrangements part of syllabus 11.3 and SoW 2025–27 table 17 row 5. Six worked examples, 30 original questions and five SVG models explore fixed places, packing a block, exact separation, different gaps and cases for two pairs. The 60-minute route uses 21 questions.
+- Independently enumerated 46,232 rows to check all answers, examples and homework. Checked 27,189 rendered model states and 150 Night touch settings, including impossible positions and overlaps between the pair counts. No prompt duplicated any of 19,290 previous questions or either unit bank.
+- Passed ESLint, TypeScript, 1,143 native tests, Webpack, standalone preparation and 12 Edge tests at 375 and 1280 including touch, A4 and no JavaScript. Checked board fallback, timer, notes and navigation. Both Practice views, 72 task/version mappings and 22 local table checksums matched. Local only.

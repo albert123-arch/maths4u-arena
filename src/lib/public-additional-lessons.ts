@@ -77,7 +77,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"11.2a",name:"Factorials and ordered selections",
     path:"/lessons/0606/factorials-and-ordered-selections",id:"amFactorials",anchor:"show",topic:"addmaths-0606-count-factorial-notation"},
   {programme:"0606",section:"11.2b",name:"Combinations and symmetry",
-    path:"/lessons/0606/combinations-and-symmetry",id:"amCombinations",anchor:"show",topic:"addmaths-0606-count-group-choices"}
+    path:"/lessons/0606/combinations-and-symmetry",id:"amCombinations",anchor:"show",topic:"addmaths-0606-count-group-choices"},
+  {programme:"0606",section:"11.3a",name:"Arrangements in a row",
+    path:"/lessons/0606/arrangements-in-a-row",id:"amArrangements",anchor:"show",topic:"addmaths-0606-count-arrangements"}
 ];
 
 export const additionalBook={
