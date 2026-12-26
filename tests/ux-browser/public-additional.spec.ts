@@ -24,6 +24,7 @@ import {amQuadraticModulusDeck} from "../../src/lib/public-am-quadratic-modulus-
 import {amLinearBandsDeck} from "../../src/lib/public-am-linear-bands-deck";
 import {amQuadraticBandsDeck} from "../../src/lib/public-am-quadratic-bands-deck";
 import {amSubstitutionDeck} from "../../src/lib/public-am-substitution-deck";
+import {amCubicGraphsDeck} from "../../src/lib/public-am-cubic-graphs-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1395,6 +1396,62 @@ test("0606 4.3 touch changes the inverse, sign restrictions, centre, log base an
   await recover.tap();
   await expect(lab).toContainText("Discriminant -3 · no real roots");
   await expect(xs).toHaveCount(0);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amCubicGraphsDeck,"Sketch a factored cubic and its key features",[
+  [1,[-2,0.5,3,2,0,1,2],/x-intercepts at -2, 0\.5, 3\. y-intercept 6\. Left end down/],
+  [11,[2,2,2,1,1,-1,2],/x-intercepts at 2\. y-intercept 8\. Left end up/],
+  [16,[-1,-1,3,3,0,-2,1],/x-intercepts at -1, 3\. y-intercept -9\. Left end down/],
+  [22,[1,2,3,4,0,0.5,2],/x-intercepts at 1, 2, 3\. y-intercept 24\. Both ends rise/]
+]);
+
+test("0606 4.4 touch merges roots, recovers scale, compares folds and plots a level",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amCubicGraphsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amCubicGraphsDeck.fullLesson[n-1].title);
+  };
+  const dots=lab.locator("[data-zero]"),contacts=lab.locator("[data-contact]"),point=lab.locator("[data-test-height]");
+  await visit(1);
+  await button(lab,"Label axes").tap();
+  await expect(dots).toHaveCount(3);
+  await expect(lab).toContainText("y-intercept (0, -12)");
+  await button(lab,"First root at zero").tap();
+  await expect(lab).toContainText("y-intercept (0, 0)");
+  await visit(15);
+  await button(lab,"Count factors").tap();
+  await button(lab,"Match second to first").tap();
+  await expect(contacts).toHaveText(["Touches","Crosses"]);
+  await button(lab,"Match third to first").tap();
+  await button(lab,"Near the roots").tap();
+  await expect(dots).toHaveCount(1);
+  await expect(contacts).toHaveText("Flat crossing");
+  await visit(17);
+  await button(lab,"Compare with k = 1").tap();
+  await button(lab,"Scale 2").tap();
+  await button(lab,"Reverse sign").tap();
+  await expect(point).toHaveAttribute("data-test-height","-24");
+  await expect(lab.locator("[data-reference]")).toHaveCount(1);
+  await visit(22);
+  await expect(point).toHaveAttribute("data-test-height","-8");
+  await button(lab,"Reflect").tap();
+  await expect(point).toHaveAttribute("data-test-height","8");
+  await expect(lab.locator("[data-reference]")).toHaveCount(1);
+  await button(lab,"Modulus only").tap();
+  await expect(lab.locator("[data-reference]")).toHaveCount(0);
+  await button(lab,"Reverse sign").tap();
+  await expect(point).toHaveAttribute("data-test-height","8");
+  await visit(24);
+  await button(lab,"Modulus only").tap();
+  await expect(contacts).toHaveText(["Corner","Smooth touch"]);
+  await visit(27);
+  await button(lab,"Compare y = 2").tap();
+  await expect(lab.locator('[data-curve="modulus"]')).toHaveCount(1);
+  await expect(lab.locator('[data-level="2"]')).toHaveCount(1);
   await fits(page);
   await ctx.close();
 });

@@ -288,6 +288,7 @@ import {isAmQuadraticModulusModel} from "@/lib/public-am-quadratic-modulus-tools
 import {isAmLinearBandsModel} from "@/lib/public-am-linear-bands-tools";
 import {isAmQuadraticBandsModel} from "@/lib/public-am-quadratic-bands-tools";
 import {isAmSubstitutionModel} from "@/lib/public-am-substitution-tools";
+import {isAmCubicGraphsModel} from "@/lib/public-am-cubic-graphs-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -701,6 +702,7 @@ const AmQuadraticModulusLab=dynamic(()=>import("./am-quadratic-modulus-lab"));
 const AmLinearBandsLab=dynamic(()=>import("./am-linear-bands-lab"));
 const AmQuadraticBandsLab=dynamic(()=>import("./am-quadratic-bands-lab"));
 const AmSubstitutionLab=dynamic(()=>import("./am-substitution-lab"));
+const AmCubicGraphsLab=dynamic(()=>import("./am-cubic-graphs-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1054,6 +1056,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmLinearBandsModel(model))return <AmLinearBandsLab model={model} values={values} change={change}/>;
   if(isAmQuadraticBandsModel(model))return <AmQuadraticBandsLab model={model} values={values} change={change}/>;
   if(isAmSubstitutionModel(model))return <AmSubstitutionLab model={model} values={values} change={change}/>;
+  if(isAmCubicGraphsModel(model))return <AmCubicGraphsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
