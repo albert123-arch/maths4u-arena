@@ -115,7 +115,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"9.1e",name:"Compound circular areas and boundaries",
     path:"/lessons/0606/compound-circular-areas-and-boundaries",id:"amCompoundCircular",anchor:"show",topic:"addmaths-0606-circular-compound-circular-shapes"},
   {programme:"0606",section:"9.1f",name:"Mixed circular measure problems",
-    path:"/lessons/0606/mixed-circular-measure-problems",id:"amMixedCircular",anchor:"show",topic:"addmaths-0606-circular-multistep-circular-models"}
+    path:"/lessons/0606/mixed-circular-measure-problems",id:"amMixedCircular",anchor:"show",topic:"addmaths-0606-circular-multistep-circular-models"},
+  {programme:"0606",section:"8.1a",name:"Centre, radius and the equation of a circle",
+    path:"/lessons/0606/centre-radius-and-the-equation-of-a-circle",id:"amCircleEquations",anchor:"show",topic:"addmaths-0606-circles-equations-of-circles"}
 ];
 
 export const additionalBook={
@@ -123,7 +125,8 @@ export const additionalBook={
   course:additionalLessons,
   chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs",
     "4":"Equations, inequalities and graphs","3":"Factors of polynomials","5":"Simultaneous equations",
-    "11":"Permutations and combinations","12":"Series","9":"Circular measure"} as Record<string,string>,
+    "11":"Permutations and combinations","12":"Series","9":"Circular measure",
+    "8":"Coordinate geometry of the circle"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 

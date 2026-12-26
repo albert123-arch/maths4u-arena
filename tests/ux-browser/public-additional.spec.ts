@@ -56,6 +56,7 @@ import {amSectorAreasDeck} from "../../src/lib/public-am-sector-areas-deck";
 import {amChordsAndSegmentsDeck} from "../../src/lib/public-am-chords-and-segments-deck";
 import {amCompoundCircularDeck} from "../../src/lib/public-am-compound-circular-deck";
 import {amMixedCircularDeck} from "../../src/lib/public-am-mixed-circular-deck";
+import {amCircleEquationsDeck} from "../../src/lib/public-am-circle-equations-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1664,6 +1665,76 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amCircleEquationsDeck,"The centre hidden in an expanded circle",[
+  [1,[-2,0,5,3,2],/Equation \(x\+2\)²\+y²=25\. CP² = 25/],
+  [6,[4,3,3,2],/CP² = 8, r² = 10\. P is inside/],
+  [11,[-1,5,9,2],/Coefficients 2, -10, 17/],
+  [16,[4,2,2],/Centre \(1\.5, -2\.5\)\. Radius √6\.5/],
+  [22,[5,26,2],/Critical F = 25\. Squared distance required = -1\. No real points/]
+]);
+
+test("0606 8.1a touch turns a radius, tests a point, reflects, rescales and crosses the critical value",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const visit=async(n:number)=>{
+    await page.goto(amCircleEquationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amCircleEquationsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const centre=lab.locator("[data-centre]"),result=lab.locator("[data-circle-kind]");
+  const probe=lab.locator("[data-probe]"),circle=lab.locator("[data-radius-squared]");
+  const svg=lab.locator("svg[role=img]").first();
+  const plot=async(x:number,y:number)=>{
+    const rect=await svg.boundingBox();
+    await svg.tap({position:{x:x*rect!.width/440,y:y*rect!.height/406}});
+  };
+  await visit(4);
+  await tap("Turn 30°");
+  await tap("Opposite point");
+  await expect(probe).toHaveAttribute("data-probe","7");
+  await plot(233.5,89.5);
+  await expect(probe).toHaveAttribute("data-probe","3");
+  await expect(circle).toHaveAttribute("data-radius-squared","25");
+  await visit(6);
+  await tap("Explain");
+  await expect(result).toHaveCount(0);
+  await tap("Check values");
+  await expect(result).toContainText("P is on the circle");
+  await tap("Line up with C");
+  await tap("Level with C");
+  await expect(result).toContainText("CP² = 0");
+  await plot(316,196);
+  await expect(result).toContainText("P is outside");
+  await visit(11);
+  await tap("Reflect in y-axis");
+  await tap("Check values");
+  await expect(result).toContainText("Coefficients -6, -8, 9");
+  await tap("Reflect in x-axis");
+  await expect(result).toContainText("Coefficients -6, 8, 9");
+  await visit(19);
+  await tap("Change scale");
+  await expect(lab).toContainText("-3x²-3y²+9x-15y-6=0");
+  await expect(centre).toHaveAttribute("data-centre","1.5,-2.5");
+  await tap("Next card");
+  await expect(circle).toHaveAttribute("data-radius-squared","25");
+  await visit(22);
+  await tap("Check values");
+  await tap("Just below");
+  await expect(circle).toHaveAttribute("data-radius-squared","1");
+  await tap("Critical value");
+  await expect(result).toContainText("One point (3, -2)");
+  await expect(circle).toHaveCount(0);
+  await expect(centre).toHaveCount(1);
+  await tap("Just above");
+  await expect(centre).toHaveCount(0);
+  await expect(result).toContainText("No real points");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
