@@ -39,6 +39,7 @@ import {amFactorialsDeck} from "../../src/lib/public-am-factorials-deck";
 import {amCombinationsDeck} from "../../src/lib/public-am-combinations-deck";
 import {amArrangementsDeck} from "../../src/lib/public-am-arrangements-deck";
 import {amRestrictedOrdersDeck} from "../../src/lib/public-am-restricted-orders-deck";
+import {amGroupQuotasDeck} from "../../src/lib/public-am-group-quotas-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1643,6 +1644,98 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amGroupQuotasDeck,"Count unordered selections",[
+  [1,[10,4,2,1,2],/Choose 2 more from 7\. Total = 21/],
+  [6,[6,4,4,3,1,2],/One required red fills a red place\. Total = 40/],
+  [12,[6,4,4,2,4,2],/Excluded groups = 25\. Total = 185/],
+  [17,[9,4,6,2],/Only A without B is forbidden\. Total = 91/],
+  [23,[2,1,4,5,0,2],/Selected split = 8\. Total = 14/]
+]);
+
+test("0606 11.3c touch reserves names, shifts quotas, filters pairs and checks each split",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amGroupQuotasDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amGroupQuotasDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const count=lab.locator("[data-group-count]");
+  const total=(v:number)=>expect(count).toHaveAttribute("data-group-count",String(v));
+  await visit(1);
+  await tap("Explain");
+  await expect(count).toHaveCount(0);
+  await tap("Require one more");
+  await expect(lab.locator("[data-state=In]")).toHaveCount(2);
+  await expect(button(lab,"Require one more")).toBeDisabled();
+  await tap("Check total");
+  await total(21);
+  await tap("Exclude one more");
+  await total(15);
+  await expect(lab.locator("[data-name=I]")).toHaveAttribute("data-state","Out");
+  await tap("Release one");
+  await total(35);
+  await tap("Allow one back");
+  await total(56);
+  await visit(6);
+  await tap("Check total");
+  await total(60);
+  await tap("Require red 1");
+  await expect(lab.locator("[data-pool=Red]")).toHaveAttribute("data-ways","4");
+  await total(24);
+  await tap("Fewer red");
+  await total(4);
+  await tap("Fewer red");
+  await total(0);
+  await expect(lab).toContainText("Impossible");
+  await tap("Require red 1");
+  await total(1);
+  await tap("More red");
+  await total(20);
+  await visit(12);
+  await tap("Check total");
+  await total(74);
+  await tap("Raise minimum");
+  await total(34);
+  await tap("Lower maximum");
+  await total(30);
+  await expect(lab.locator("[data-allowed=true]")).toHaveCount(1);
+  await tap("Lower maximum");
+  await total(0);
+  await tap("Lower minimum");
+  await total(40);
+  await visit(17);
+  await tap("Check total");
+  await total(4);
+  await tap("A requires B");
+  await total(7);
+  await expect(lab.locator("[data-pair='B only']")).toHaveAttribute("data-yes","true");
+  await expect(lab.locator("[data-pair='A only']")).toHaveAttribute("data-yes","false");
+  await tap("At most one");
+  await total(9);
+  await tap("Exactly one");
+  await total(6);
+  await visit(23);
+  const focus=lab.locator("[data-focus=true]");
+  await expect(focus).toHaveAttribute("data-split","2,1,2");
+  await tap("Check total");
+  await total(590);
+  await expect(focus).toContainText("180");
+  await tap("Next split");
+  await expect(focus).toHaveAttribute("data-split","2,2,1");
+  await expect(focus).toContainText("90");
+  await tap("Previous split");
+  await expect(focus).toContainText("180");
+  await tap("Smaller group");
+  await total(270);
+  await expect(lab.locator("[data-split]")).toHaveCount(3);
+  await tap("Larger group");
+  await total(590);
   await fits(page);
   await ctx.close();
 });

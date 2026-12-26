@@ -81,7 +81,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"11.3a",name:"Arrangements in a row",
     path:"/lessons/0606/arrangements-in-a-row",id:"amArrangements",anchor:"show",topic:"addmaths-0606-count-arrangements"},
   {programme:"0606",section:"11.3b",name:"Ordered selections with restrictions",
-    path:"/lessons/0606/restricted-ordered-selections",id:"amRestrictedOrders",anchor:"show",topic:"addmaths-0606-count-ordered-selections"}
+    path:"/lessons/0606/restricted-ordered-selections",id:"amRestrictedOrders",anchor:"show",topic:"addmaths-0606-count-ordered-selections"},
+  {programme:"0606",section:"11.3c",name:"Selections with restrictions",
+    path:"/lessons/0606/selections-with-restrictions",id:"amGroupQuotas",anchor:"show",topic:"addmaths-0606-count-group-choices"}
 ];
 
 export const additionalBook={
