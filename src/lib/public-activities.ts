@@ -342,6 +342,7 @@ import {amPolygonsLabs} from "./public-am-polygons-tools";
 import {amLinearisingLabs} from "./public-am-linearising-tools";
 import {amRecoveryLabs} from "./public-am-recovery-tools";
 import {amDataModelsLabs} from "./public-am-data-models-tools";
+import {amLinearModulusLabs} from "./public-am-linear-modulus-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -640,6 +641,7 @@ export const activities={
   ...amLinearisingLabs,
   ...amRecoveryLabs,
   ...amDataModelsLabs,
+  ...amLinearModulusLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

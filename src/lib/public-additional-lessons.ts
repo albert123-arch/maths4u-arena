@@ -41,13 +41,15 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"7.4b",name:"Recovering equations from transformed graphs",
     path:"/lessons/0606/recovering-equations-from-transformed-graphs",id:"amRecovery",anchor:"show",topic:"addmaths-0606-lines-recover-original-relation"},
   {programme:"0606",section:"7.4c",name:"Finding and using straight-line models from data",
-    path:"/lessons/0606/straight-line-models-from-data",id:"amDataModels",anchor:"show",topic:"addmaths-0606-lines-data-and-predictions"}
+    path:"/lessons/0606/straight-line-models-from-data",id:"amDataModels",anchor:"show",topic:"addmaths-0606-lines-data-and-predictions"},
+  {programme:"0606",section:"4.1a",name:"Linear modulus equations",
+    path:"/lessons/0606/linear-modulus-equations",id:"amLinearModulus",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-linear-modulus-equations"}
 ];
 
 export const additionalBook={
   code:"0606",title:"Additional Mathematics",level:"Cambridge IGCSE",store:"0606",
   course:additionalLessons,
-  chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs"} as Record<string,string>,
+  chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs","4":"Equations, inequalities and graphs"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 

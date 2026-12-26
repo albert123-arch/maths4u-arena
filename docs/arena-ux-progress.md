@@ -3359,3 +3359,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Independently checked the 30 answers, all row pairs and adjustments, inverse domains, rounding, horizontal fits and 4,831 SVG renders. No matching prompts among 18,720 prior questions and three local banks.
 - Passed ESLint, TypeScript, 1,041 native tests, Webpack, standalone preparation and 12 Edge tests. Checked 375 and 1280 px, 112 extra Night theme touch cases, board fallback, A4 and reading without JavaScript. Both Practice views, 123 task/version mappings and 22 local table checksums matched.
 - Completed SoW 2025–27 table 8 rows 3–6. Rechecked all seven book entries, readers, timed routes and Practice titles against the unit and confirmed all 836 task/version mappings unchanged. The unit contains 210 questions and 29 experiments across seven hours. Local only.
+
+### 2026-12-26 · 0606 Equations, inequalities and graphs · 4.1a Linear modulus equations
+
+- Opened chapter 4 in the public book following the SoW order. Covered the linear cases of 0606 4.1 (2025–27 table 11 row 3) through a signed height table, reflection and intersections with a level, a line and another modulus. The 60-minute route uses 21 of 30 original questions with six worked examples.
+- Verified all 30 answers, six examples and homework independently by linear interpolation and substitution. Checked 6,090 rendered models, 87 extra touch states, rejected roots and coincident branches. No prompt matches across 18,750 existing questions and four relevant bank files.
+- Passed ESLint, TypeScript, 1,046 native tests, Webpack, standalone preparation and 12 Edge tests including 375 and 1280 px, reading without JavaScript and A4. Checked the emulated 1366 × 768 board fallback, timer and notes. Both Practice views, 73 task/version mappings and 22 local table checksums matched. Local only.

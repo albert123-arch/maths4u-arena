@@ -19,6 +19,7 @@ import {amPolygonsDeck} from "../../src/lib/public-am-polygons-deck";
 import {amLinearisingDeck} from "../../src/lib/public-am-linearising-deck";
 import {amRecoveryDeck} from "../../src/lib/public-am-recovery-deck";
 import {amDataModelsDeck} from "../../src/lib/public-am-data-models-deck";
+import {amLinearModulusDeck} from "../../src/lib/public-am-linear-modulus-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1097,6 +1098,64 @@ test("0606 7.4c touch links original data, fitted pairs, changed observations an
   await expect(lab).toContainText("No real output.");
   await button(lab,"Estimate x").tap();
   await expect(lab).toContainText("Estimated x = 15.");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLinearModulusDeck,"Solve a modulus equation and check its candidates",[
+  [1,[-3,4,2.5,1],/At x = 2.5, the line gives -3.5 and the modulus gives 3.5. Vertex at \(4\/3, 0\)/],
+  [6,[3,1,7,1],/x = -8\/3 or x = 2\./],
+  [11,[1,3,2,0,2],/x = 3\. Reject any candidate with a negative right side/],
+  [17,[2,-3,-2,3,2],/Every real x\./]
+]);
+
+test("0606 4.1a touch reveals reflected points, candidate signs, shared arms and opposite values",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amLinearModulusDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLinearModulusDeck.fullLesson[n-1].title);
+  };
+  const dots=lab.locator("[data-solution]");
+  await visit(1);
+  const value=lab.locator("tbody tr").nth(1).locator("td").last();
+  await expect(value).toHaveText("?");
+  await button(lab,"Reflect").tap();
+  await expect(value).toHaveText("8");
+  await expect(lab.locator("[data-reflection]")).toHaveCount(3);
+  await button(lab,"Modulus only").tap();
+  await expect(lab.locator("[data-reflection]")).toHaveCount(0);
+  await expect(lab).toContainText("Vertex at (5/3, 0)");
+  await visit(6);
+  await button(lab,"Mark solutions").tap();
+  await expect(dots).toHaveCount(2);
+  await button(lab,"At zero").tap();
+  await expect(dots).toHaveAttribute("data-solution","2/3");
+  await button(lab,"Below zero").tap();
+  await expect(lab).toContainText("No real solution.");
+  await expect(dots).toHaveCount(0);
+  await button(lab,"Above zero").tap();
+  await expect(dots).toHaveCount(2);
+  await visit(13);
+  await button(lab,"Sign cases").tap();
+  await expect(lab.locator("[data-rejected]")).toHaveAttribute("data-rejected","2");
+  await expect(dots).toHaveAttribute("data-solution","4");
+  await expect(lab).toContainText("V = -1 · Reject");
+  await visit(21);
+  await button(lab,"Sign cases").tap();
+  await expect(dots).toHaveCount(2);
+  await expect(lab).toContainText("V = -1 · Keep");
+  await button(lab,"Reverse slope").tap();
+  await button(lab,"Negate constant").tap();
+  await expect(lab).toContainText("x = 2 or x = 4.");
+  await visit(22);
+  await button(lab,"Mark solutions").tap();
+  await expect(lab.locator("[data-shared]")).toHaveCount(1);
+  await expect(lab).toContainText("x ≥ 2.");
+  await button(lab,"Through origin").tap();
+  await expect(lab.locator("[data-shared]")).toHaveCount(0);
+  await expect(dots).toHaveAttribute("data-solution","1");
   await fits(page);
   await ctx.close();
 });
