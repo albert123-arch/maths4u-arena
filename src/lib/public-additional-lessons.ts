@@ -109,7 +109,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"9.1b",name:"Arc lengths and sector perimeters",
     path:"/lessons/0606/arc-lengths-and-sector-perimeters",id:"amArcLengths",anchor:"show",topic:"addmaths-0606-circular-arcs-and-perimeters"},
   {programme:"0606",section:"9.1c",name:"Sector areas and inverse problems",
-    path:"/lessons/0606/sector-areas-and-inverse-problems",id:"amSectorAreas",anchor:"show",topic:"addmaths-0606-circular-areas-of-sectors"}
+    path:"/lessons/0606/sector-areas-and-inverse-problems",id:"amSectorAreas",anchor:"show",topic:"addmaths-0606-circular-areas-of-sectors"},
+  {programme:"0606",section:"9.1d",name:"Chords and circular segments",
+    path:"/lessons/0606/chords-and-segments",id:"amChordsAndSegments",anchor:"show",topic:"addmaths-0606-circular-chords-and-segments"}
 ];
 
 export const additionalBook={

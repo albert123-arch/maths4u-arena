@@ -53,6 +53,7 @@ import {amInfiniteSeriesDeck} from "../../src/lib/public-am-infinite-series-deck
 import {amRadiansDeck} from "../../src/lib/public-am-radians-deck";
 import {amArcLengthsDeck} from "../../src/lib/public-am-arc-lengths-deck";
 import {amSectorAreasDeck} from "../../src/lib/public-am-sector-areas-deck";
+import {amChordsAndSegmentsDeck} from "../../src/lib/public-am-chords-and-segments-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1661,6 +1662,81 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amChordsAndSegmentsDeck,"The region cut off by a chord",[
+  [1,[8,0,1,2],/AB = 16 cm\. OM = 6 cm\. Radius = 10 cm/],
+  [6,[6,15,2],/Chord ≈ 8\.49 cm/],
+  [12,[5,16,0,2],/Perimeter ≈ 15\.17 cm/],
+  [17,[6,16,2,2],/Segment area to 2 d\.p\. ≈ 10\.81 cm²/],
+  [22,[7,23,1,2],/Major segment area ≈ 119\.85 cm²/]
+]);
+
+test("0606 9.1d touch folds the chord, moves its endpoints, separates layers and swaps segments",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const visit=async(n:number)=>{
+    await page.goto(amChordsAndSegmentsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amChordsAndSegmentsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const result=lab.locator("[data-chord-result]");
+  const value=(v:string)=>expect(result).toHaveAttribute("data-chord-result",v);
+  const point=async(x:number,y:number)=>{
+    const svg=lab.locator("svg[role=img]").first();
+    const rect=await svg.boundingBox();
+    await svg.tap({position:{x:x*rect!.width/440,y:y*rect!.height/430}});
+  };
+  await visit(1);
+  await tap("Fold halves");
+  await expect(lab.locator("[data-folded=true]")).toHaveAttribute("transform","scale(-1 1)");
+  await tap("Explain");
+  await expect(result).toHaveCount(0);
+  await tap("Check figure");
+  await value("8");
+  await tap("Swap unknown");
+  await value("3");
+  await tap("Next card");
+  await value("5");
+  await visit(6);
+  await tap("Check figure");
+  await value("8.00");
+  const rim=await lab.locator("svg[role=img] circle").first().boundingBox();
+  const mid=await lab.locator("[data-midpoint]").boundingBox();
+  expect(mid!.y+mid!.height).toBeLessThan(rim!.y);
+  await tap("Diameter");
+  await value("16.00");
+  await point(138,97);
+  await value("11.31");
+  await visit(14);
+  await tap("Check figure");
+  await value("61.27");
+  await tap("Other side");
+  await expect(lab.locator("[data-curve]")).toHaveAttribute("data-curve","short");
+  await value("29.85");
+  await visit(19);
+  await tap("Check figure");
+  await value("86.23");
+  await tap("Sector");
+  await value("120.00");
+  await tap("Triangle");
+  await value("33.77");
+  await tap("Diameter");
+  await value("0.00");
+  await tap("Segment");
+  await value("157.08");
+  await visit(24);
+  await tap("Check figure");
+  await value("174.63");
+  await tap("Other side");
+  await value("26.44");
+  await tap("Right angle");
+  await value("18.27");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
