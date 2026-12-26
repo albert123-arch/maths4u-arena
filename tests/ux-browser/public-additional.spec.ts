@@ -1,6 +1,7 @@
 import {expect,test,type BrowserContext,type Locator,type Page} from "@playwright/test";
 import {chapterOf,lessonBook,readingLinks,type Deck} from "../../src/lib/public-lesson";
 import {amTurningDeck} from "../../src/lib/public-am-turning-deck";
+import {amRangeDeck} from "../../src/lib/public-am-range-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -180,3 +181,49 @@ checkAdditional(amTurningDeck,"Complete the square and interpret the turning poi
   [22,[4,1,1,0,3,2],/minimum is 1 and the maximum is 10/],
   [26,[4,16,1,1,2,0.5],/minimum is 9.75 and the maximum is 13.75/]
 ]);
+
+checkAdditional(amRangeDeck,"Compare the vertex and endpoints on a closed interval",[
+  [1,[-1,-8,2,0,1],/Crosses at x = -3 and 1/],
+  [17,[2,1,1,0,2,2,1,1],/range \[1, 5\)/],
+  [19,[-1,-2,3,0,0,1,0,0],/range \[-2, 10\]/],
+  [24,[0,9,1,1,0,2,1],/give \{5, 8, 9\}/]
+]);
+
+test("0606 2.2 touch controls reveal intercepts, retain a shared height and separate integer stops",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:824}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amRangeDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amRangeDeck.fullLesson[n-1].title);
+  };
+  await visit(3);
+  await button(lab,"Show intercepts").tap();
+  await expect(lab).toContainText("Crosses at x = -1 and 3");
+  await button(lab,"Turn over").tap();
+  await expect(lab).toContainText("No x-intercept");
+  await visit(17);
+  const graph=lab.getByRole("img").first();
+  await expect(graph).toHaveAccessibleName(/range \[1, 5\]/);
+  await button(lab,"Exclude left end").tap();
+  await expect(graph).toHaveAccessibleName(/range \[1, 5\)/);
+  await button(lab,"Include right end").tap();
+  await expect(graph).toHaveAccessibleName(/range \[1, 5\]/);
+  await visit(24);
+  const marks=graph.locator("[data-reading]");
+  await expect(marks).toHaveCount(4);
+  const heights=await marks.evaluateAll(items=>items.map(el=>{
+    const box=el.getBoundingClientRect();
+    return {value:el.getAttribute("data-reading"),top:box.top,bottom:box.bottom};
+  }));
+  expect(heights.map(h=>h.value)).toEqual(["2","3","6","11"]);
+  expect(heights.slice(1).every((h,i)=>h.bottom<heights[i].top)).toBe(true);
+  await visit(25);
+  await button(lab,"Integer inputs").tap();
+  await expect(graph).toHaveAccessibleName(/give \{5, 8, 9\}/);
+  await expect(lab.locator("tbody tr")).toHaveCount(5);
+  await button(lab,"All real inputs").tap();
+  await expect(graph).toHaveAccessibleName(/range \[5, 9\]/);
+  await fits(page);
+  await ctx.close();
+});

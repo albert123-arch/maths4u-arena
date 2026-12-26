@@ -5,7 +5,9 @@ export type AdditionalLesson={
 
 export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"2.1",name:"Completing the square and turning points",
-    path:"/lessons/0606",id:"amTurning",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-turning-point"}
+    path:"/lessons/0606",id:"amTurning",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-turning-point"},
+  {programme:"0606",section:"2.2",name:"Sketching quadratics and finding the range",
+    path:"/lessons/0606/sketching-and-range",id:"amRange",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-bounded-range"}
 ];
 
 export const additionalBook={
