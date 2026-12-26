@@ -49,7 +49,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"4.2a",name:"Linear modulus inequalities",
     path:"/lessons/0606/linear-modulus-inequalities",id:"amLinearBands",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-linear-modulus-inequalities"},
   {programme:"0606",section:"4.2b",name:"Quadratic modulus inequalities",
-    path:"/lessons/0606/quadratic-modulus-inequalities",id:"amQuadraticBands",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-quadratic-modulus"}
+    path:"/lessons/0606/quadratic-modulus-inequalities",id:"amQuadraticBands",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-quadratic-modulus"},
+  {programme:"0606",section:"4.3",name:"Equations by quadratic substitution",
+    path:"/lessons/0606/equations-by-quadratic-substitution",id:"amSubstitution",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-quadratic-substitution"}
 ];
 
 export const additionalBook={

@@ -23,6 +23,7 @@ import {amLinearModulusDeck} from "../../src/lib/public-am-linear-modulus-deck";
 import {amQuadraticModulusDeck} from "../../src/lib/public-am-quadratic-modulus-deck";
 import {amLinearBandsDeck} from "../../src/lib/public-am-linear-bands-deck";
 import {amQuadraticBandsDeck} from "../../src/lib/public-am-quadratic-bands-deck";
+import {amSubstitutionDeck} from "../../src/lib/public-am-substitution-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1336,6 +1337,64 @@ test("0606 4.2b touch compares both views, joins closed intervals at a turn and 
   await button(lab,"From zero").tap();
   await below.tap();
   await expect(lab).toContainText("Integer solutions in range · 0, 1, 3, 4, 5");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amSubstitutionDeck,"Identify and reverse a quadratic substitution",[
+  [1,[1,-5,4,0,2],/2 distinct u values\. 0 rejected\. 4 real solutions for x/],
+  [6,[1,-4,0,2,2],/2 distinct u values\. 0 rejected\. 3 real solutions for x/],
+  [11,[1,1,-6,2,2],/2 distinct u values\. 1 rejected\. 2 real solutions for x/],
+  [17,[1,-4,4,3,5,2],/1 distinct u value\. 0 rejected\. 1 real solution for x/],
+  [22,[1,-4,0,1,2],/2 distinct u values\. 1 rejected\. 1 real solution for x/]
+]);
+
+test("0606 4.3 touch changes the inverse, sign restrictions, centre, log base and reciprocal",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amSubstitutionDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amSubstitutionDeck.fullLesson[n-1].title);
+  };
+  const recover=button(lab,"Recover x"),xs=lab.locator("[data-inverse]");
+  await visit(5);
+  await button(lab,"Find u").tap();
+  await expect(lab.locator("[data-kept]")).toHaveCount(2);
+  await expect(xs).toHaveCount(0);
+  await recover.tap();
+  await expect(xs).toHaveText(["Values -1 and 1","Values -2 and 2"]);
+  await button(lab,"Square root").tap();
+  await expect(xs).toHaveText(["Values 1","Values 16"]);
+  await button(lab,"Exponential").tap();
+  await expect(xs.first()).toHaveText("Values 0");
+  await visit(8);
+  await recover.tap();
+  await button(lab,"Centre 2").tap();
+  await expect(xs).toHaveText(["Values 2","Values 0 and 4"]);
+  await visit(13);
+  await recover.tap();
+  await expect(xs).toHaveText(["Values -27","Values 8"]);
+  await button(lab,"Square root").tap();
+  await expect(lab.locator("[data-rejected]")).toHaveAttribute("data-rejected","-3");
+  await expect(xs).toHaveText("Values 4");
+  await button(lab,"Two thirds").tap();
+  await expect(xs).toHaveAttribute("data-inverse","2");
+  await visit(17);
+  await recover.tap();
+  await expect(xs).toHaveText(["Values 0.125","Values 4"]);
+  await button(lab,"Base 10").tap();
+  await expect(xs).toHaveText(["Values 0.001","Values 100"]);
+  await visit(22);
+  await recover.tap();
+  await expect(xs).toHaveText(["Values 1","Values 2"]);
+  await button(lab,"Set c to zero").tap();
+  await expect(lab.locator("[data-rejected]")).toHaveAttribute("data-rejected","0");
+  await expect(xs).toHaveCount(1);
+  await visit(27);
+  await recover.tap();
+  await expect(lab).toContainText("Discriminant -3 · no real roots");
+  await expect(xs).toHaveCount(0);
   await fits(page);
   await ctx.close();
 });
