@@ -29,6 +29,7 @@ import {amCubicInequalitiesDeck} from "../../src/lib/public-am-cubic-inequalitie
 import {amPolynomialRootsDeck} from "../../src/lib/public-am-polynomial-roots-deck";
 import {amKnownFactorsDeck} from "../../src/lib/public-am-known-factors-deck";
 import {amRemaindersDeck} from "../../src/lib/public-am-remainders-deck";
+import {amLongDivisionDeck} from "../../src/lib/public-am-long-division-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1633,6 +1634,65 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLongDivisionDeck,"Divide a cubic by a linear polynomial",[
+  [1,[5,-1,2,-7,3,-2,2,1],/First coefficient 5\/3\. Next square coefficient 7\/3/],
+  [6,[1,-2,5,-6,-2,3],/Quotient coefficients 1, 0, 5\. Remainder 4/],
+  [12,[3,0,-5,1,3,1,3],/Quotient coefficients 1, -1\/3, -14\/9\. Remainder 23\/9/],
+  [17,[1,2,1,-2,3,-6,2],/Dividend coefficients 1, 0, -1, 0\. Remainder -6/],
+  [22,[1,-2,-3,10,-2,2],/P\(-2\) = 0\. Exact division\. Quotient coefficients 1, -4, 5/]
+]);
+
+test("0606 3.2a touch cancels powers, steps through zero terms, restores R and tests a second input",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amLongDivisionDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLongDivisionDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const last=lab.locator("[data-row]").last(),remainder=lab.locator("[data-remainder]");
+  await visit(4);
+  await expect(last).toHaveAttribute("data-row","-1,3,2,-7");
+  await tap("Use exact term");
+  await expect(lab.locator("[data-chosen]")).toHaveAttribute("data-chosen","5/3");
+  await expect(last).toHaveAttribute("data-row","0,7/3,2,-7");
+  await tap("Reverse offset");
+  await expect(last).toHaveAttribute("data-row","0,-13/3,2,-7");
+  await visit(9);
+  await tap("Next subtraction →");
+  await expect(last).toHaveAttribute("data-row","0,0,5,-6");
+  await tap("Next subtraction →");
+  await expect(lab.locator("[data-quotient]")).toHaveAttribute("data-quotient","1,0");
+  await expect(last).toHaveAttribute("data-row","0,0,5,-6");
+  await tap("Next subtraction →");
+  await expect(remainder).toHaveAttribute("data-remainder","4");
+  await tap("Start");
+  await expect(lab.locator("[data-row]")).toHaveCount(1);
+  await visit(14);
+  await tap("Third");
+  await expect(lab.locator("[data-quotient]")).toHaveAttribute("data-quotient","1,-1/3,-14/9");
+  await expect(remainder).toHaveAttribute("data-remainder","23/9");
+  await tap("Swap multiplier");
+  await expect(remainder).toHaveAttribute("data-remainder","25/8");
+  await visit(17);
+  await tap("Combine");
+  await expect(last).toHaveAttribute("data-row","2,-5,-8,15");
+  await tap("Restore R");
+  await expect(last).toHaveAttribute("data-row","2,-5,-8,19");
+  await tap("Set R to zero");
+  await expect(last).toHaveAttribute("data-row","2,-5,-8,15");
+  await visit(26);
+  await tap("Check product");
+  await expect(lab).toContainText("needs a correction of 4");
+  await lab.locator('[data-candidate="-2"]').tap();
+  await expect(lab.locator("[data-height]")).toHaveAttribute("data-height","0");
+  await expect(lab.locator("[data-quadratic]")).toHaveAttribute("data-quadratic","1,-4,5");
+  await expect(lab).toContainText("factor confirmed");
   await fits(page);
   await ctx.close();
 });

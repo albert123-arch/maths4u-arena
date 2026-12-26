@@ -3420,3 +3420,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Covered 0606 syllabus 3.1 and SoW 2025–27 table 13 row 3. The 60-minute lesson selects 21 of 30 original questions. Six examples and five SVG experiments link the division identity to signed and fractional remainders, missing coefficients and predictions from two readings.
 - Verified all solutions, examples and homework independently by exact polynomial division. Checked the model seeds, 6,431 SVG renders and 150 extra Night touch states. Found no repeated prompts across 19,020 earlier questions and two unit banks.
 - Passed ESLint, TypeScript, 1,092 native tests, Webpack, standalone preparation and 12 Edge tests including 375 and 1280 widths, touch, no JavaScript and A4. Checked board fallback, notes and timer. Both Practice views, 84 task/version mappings and 22 local table checksums matched. Local only.
+
+### 2026-12-26 · 0606 Factors of polynomials · 3.2a Polynomial long division
+
+- Covered syllabus 3.2 and SoW 2025–27 table 13 row 4. Six examples and 30 original questions include 21 on the 60-minute route. Five SVG experiments show how to cancel leading terms, align powers, divide by non-monic linear polynomials, rebuild a cubic and obtain a quadratic factor.
+- Verified all questions, examples and homework by independent exact division, substitution and expansion. Checked 5,932 SVG renders, 160 additional Night touch states and 30 bar selections. No repeated prompts across 19,050 previous questions or either unit bank.
+- Passed ESLint, TypeScript, 1,098 native tests, Webpack, standalone preparation and 12 Edge tests including 375 and 1280 widths, touch, no JavaScript and A4. Verified board fallback, timer and notes. Both Practice views, 50 task/version mappings and 22 local table checksums matched. Local only.

@@ -293,6 +293,7 @@ import {isAmCubicInequalitiesModel} from "@/lib/public-am-cubic-inequalities-too
 import {isAmPolynomialRootsModel} from "@/lib/public-am-polynomial-roots-tools";
 import {isAmKnownFactorsModel} from "@/lib/public-am-known-factors-tools";
 import {isAmRemaindersModel} from "@/lib/public-am-remainders-tools";
+import {isAmLongDivisionModel} from "@/lib/public-am-long-division-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -711,6 +712,7 @@ const AmCubicInequalitiesLab=dynamic(()=>import("./am-cubic-inequalities-lab"));
 const AmPolynomialRootsLab=dynamic(()=>import("./am-polynomial-roots-lab"));
 const AmKnownFactorsLab=dynamic(()=>import("./am-known-factors-lab"));
 const AmRemaindersLab=dynamic(()=>import("./am-remainders-lab"));
+const AmLongDivisionLab=dynamic(()=>import("./am-long-division-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1069,6 +1071,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmPolynomialRootsModel(model))return <AmPolynomialRootsLab model={model} values={values} change={change}/>;
   if(isAmKnownFactorsModel(model))return <AmKnownFactorsLab model={model} values={values} change={change}/>;
   if(isAmRemaindersModel(model))return <AmRemaindersLab model={model} values={values} change={change}/>;
+  if(isAmLongDivisionModel(model))return <AmLongDivisionLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

@@ -61,7 +61,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"3.1b",name:"The factor theorem and unknown coefficients",
     path:"/lessons/0606/factor-theorem-and-unknown-coefficients",id:"amKnownFactors",anchor:"show",topic:"addmaths-0606-factors-polynomials-known-factors"},
   {programme:"0606",section:"3.1c",name:"The remainder theorem",
-    path:"/lessons/0606/remainder-theorem",id:"amRemainders",anchor:"show",topic:"addmaths-0606-factors-polynomials-remainders"}
+    path:"/lessons/0606/remainder-theorem",id:"amRemainders",anchor:"show",topic:"addmaths-0606-factors-polynomials-remainders"},
+  {programme:"0606",section:"3.2a",name:"Polynomial long division",
+    path:"/lessons/0606/polynomial-long-division",id:"amLongDivision",anchor:"show",topic:"addmaths-0606-factors-polynomials-long-division"}
 ];
 
 export const additionalBook={
