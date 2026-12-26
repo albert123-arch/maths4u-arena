@@ -25,6 +25,7 @@ import {amLinearBandsDeck} from "../../src/lib/public-am-linear-bands-deck";
 import {amQuadraticBandsDeck} from "../../src/lib/public-am-quadratic-bands-deck";
 import {amSubstitutionDeck} from "../../src/lib/public-am-substitution-deck";
 import {amCubicGraphsDeck} from "../../src/lib/public-am-cubic-graphs-deck";
+import {amCubicInequalitiesDeck} from "../../src/lib/public-am-cubic-inequalities-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1452,6 +1453,68 @@ test("0606 4.4 touch merges roots, recovers scale, compares folds and plots a le
   await button(lab,"Compare y = 2").tap();
   await expect(lab.locator('[data-curve="modulus"]')).toHaveCount(1);
   await expect(lab.locator('[data-level="2"]')).toHaveCount(1);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amCubicInequalitiesDeck,"Read a cubic inequality at a nonzero level",[
+  [1,[-2,0,3,0,0,3,0,2],/x ≤ -2 or 0 ≤ x ≤ 3\. At x = 0, included/],
+  [6,[-4,0,1,0,12,3,2],/x ≤ -3 or -2 ≤ x ≤ 2\. 3 distinct meetings/],
+  [12,[-2,1,1,0,0,1,1,2],/x = -1 or x ≥ 2\. 2 distinct meetings/],
+  [17,[-2,-1,3,0,-12,1,1,2],/x ≤ -3 or 1 ≤ x ≤ 2\. 3 distinct meetings/],
+  [22,[-2,1,1,0,4,1,3,2],/Integers in range · -1, 2, 3/]
+]);
+
+test("0606 4.5 touch compares levels, snaps to tangencies, reverses a scale and keeps integers",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amCubicInequalitiesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amCubicInequalitiesDeck.fullLesson[n-1].title);
+  };
+  const shade=button(lab,"Shade x"),solution=lab.locator("[data-solution]"),line=lab.locator("[data-level]");
+  await visit(2);
+  await shade.tap();
+  await expect(lab.locator("[data-closed=true]")).toHaveCount(3);
+  await button(lab,"Below").tap();
+  await expect(lab.locator("[data-closed=false]")).toHaveCount(3);
+  await expect(lab).toContainText("At x = 0, excluded");
+  await visit(6);
+  await button(lab,"Mark meetings").tap();
+  await expect(lab.locator("[data-meeting]")).toHaveCount(3);
+  await expect(solution).toHaveCount(0);
+  await shade.tap();
+  await expect(solution).toHaveText("-2 ≤ x ≤ -1 or x ≥ 3");
+  await expect(lab.locator("tbody tr")).toHaveCount(4);
+  await button(lab,"Raise line").tap();
+  await expect(line).toHaveAttribute("data-level","13");
+  await button(lab,"Set y = 0").tap();
+  await expect(solution).toHaveText("-3 ≤ x ≤ 1 or x ≥ 2");
+  await visit(12);
+  await button(lab,"Left tangent").tap();
+  await shade.tap();
+  await expect(solution).toHaveText("x = -1 or x ≥ 2");
+  await button(lab,"Above").tap();
+  await expect(solution).toHaveText("x > 2");
+  await button(lab,"At most").tap();
+  await expect(solution).toHaveText("x ≤ 2");
+  await button(lab,"Right tangent").tap();
+  await expect(solution).toHaveText("x ≤ -2 or x = 1");
+  await button(lab,"Manual height").tap();
+  await expect(line).toHaveAttribute("data-level","4");
+  await visit(17);
+  await shade.tap();
+  await expect(solution).toHaveText("-2 < x < -1 or x > 3");
+  await button(lab,"Subtract 2f(x)").tap();
+  await expect(solution).toHaveText("x < -2 or -1 < x < 3");
+  await visit(25);
+  await shade.tap();
+  await expect(solution).toHaveText("-1.861 < x < -0.254 or x > 2.115");
+  await visit(27);
+  await shade.tap();
+  await expect(lab.locator("[data-keep=true]")).toHaveCount(3);
+  await expect(lab).toContainText("Integers in range · -1, 3, 4");
   await fits(page);
   await ctx.close();
 });

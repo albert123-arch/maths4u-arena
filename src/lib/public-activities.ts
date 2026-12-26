@@ -348,6 +348,7 @@ import {amLinearBandsLabs} from "./public-am-linear-bands-tools";
 import {amQuadraticBandsLabs} from "./public-am-quadratic-bands-tools";
 import {amSubstitutionLabs} from "./public-am-substitution-tools";
 import {amCubicGraphsLabs} from "./public-am-cubic-graphs-tools";
+import {amCubicInequalitiesLabs} from "./public-am-cubic-inequalities-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -652,6 +653,7 @@ export const activities={
   ...amQuadraticBandsLabs,
   ...amSubstitutionLabs,
   ...amCubicGraphsLabs,
+  ...amCubicInequalitiesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
