@@ -3231,3 +3231,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added `/lessons/0862/stage-9/section-3-review` with 25 original questions, worked explanations and a 60-minute route. Complete Section 3 review through K10c with three exits, ten objectives mapped to nine readers (SoW 7/2, 28/2, 30/2, 40/4–5, 43/3–4, 47/2–8 and 52/2). TWM.05–07 by characterising rules, classifying lines and evaluating estimates. Includes a rotatable cube and adjustable price plot with accessible table. Checked all three chapter links.
 - Checked independent answers and self-checks, 941 native tests, ESLint, isolated Webpack, five Edge tests at 375 and 1280 px including touch, A4, keyboard and no-JS access. Matched 18 Practice views, 692 task-version mappings and 22 read-only checksums.
+
+### 2026-12-26 · Public Interactive Lessons directory
+
+- Added Interactive Lessons beside Practice on Home. The book at `/lessons` links to 384 public lessons across 88 chapters. The 246 Lower Secondary lessons cover Stage 7 (88), Stage 8 (83) and Stage 9 (75), including 60 new Stage 9 lessons since 2410c7c3. IGCSE 0580 has 136 lessons and 9709 has two pilots.
+- Search by stage, course, topic or section. Choose a title for contents or the 60 min button to present. The library remembers the selected chapter and shares colour settings with each public book. Private Presentations, assessment, Practice and database logic are unchanged.
+- Local release checks passed. ESLint, 955 native tests, Webpack and standalone output, all 382 lesson documents with 18,181 questions and solutions, and 7,112 original figure checksums. Edge covered the 768 directory links at 375 and 1280 px, five navigation tests including a JavaScript-disabled reader, 15 representative routes and touch checks with the fullscreen API unavailable in all 60 new lessons.

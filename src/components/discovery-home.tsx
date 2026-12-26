@@ -88,6 +88,7 @@ export function DiscoveryHome({ data, view, direction, query = "", resumeLessons
         <div className="discovery-actions">
           <ButtonLink variant="primary" href="/courses">Courses <Arrow /></ButtonLink>
           <ButtonLink href="/practice" prefetch={false}>Practice <Arrow /></ButtonLink>
+          <ButtonLink href="/lessons" prefetch={false}>Interactive Lessons <Arrow /></ButtonLink>
         </div>
       </header>
       {directionCards}

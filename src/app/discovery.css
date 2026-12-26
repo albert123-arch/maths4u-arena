@@ -3,6 +3,10 @@
 .discovery-hero h1 { font-size:var(--fs-h1); line-height:1.15; letter-spacing:-.03em; margin:0 0 var(--sp-2); }
 .discovery-lead { margin:0; color:var(--muted); font-size:var(--fs-body); }
 .discovery-actions { display:flex; align-items:center; flex-wrap:wrap; gap:var(--sp-4) var(--sp-5); margin:calc(var(--sp-1) * 25 / 4) 0 var(--sp-3); }
+@media (max-width:600px) {
+  .discovery-hero .discovery-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-3); }
+  .discovery-hero .discovery-actions a:last-child { grid-column:1/-1; }
+}
 .discovery-text-link { color:var(--brand); font-weight:650; padding:var(--sp-3) 0; }
 .discovery-fine { font-size:var(--fs-small); color:var(--muted); margin:var(--sp-3) 0; }
 .discovery-search { background:var(--discovery-surface); border:1px solid var(--line); border-radius:var(--radius-control); padding:var(--sp-5); margin:0 0 calc(var(--sp-6) + var(--sp-3)); }

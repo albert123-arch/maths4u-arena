@@ -25,7 +25,7 @@ export type Visit={n:number;full:boolean};
 type Props={go:(n:number,full:boolean)=>void;last:Visit|null;marks:number[];toggle:(n:number)=>void;theme:React.ReactNode};
 export function Book({go,last,marks,toggle,theme}:Props){
   const deck=useDeck();
-  const {chapters,chapterStarts,course,code,title,level}=lessonBook(deck);
+  const {chapters,chapterStarts,course,code,title,level,store}=lessonBook(deck);
   const {fullLesson,hour,groups,name:lessonName,section}=deck;
   const [search,find]=useState(""),[saved,filter]=useState(false),[index,choose]=useState(0);
   const chapter=chapterOf(section);
@@ -44,7 +44,10 @@ export function Book({go,last,marks,toggle,theme}:Props){
       <div className={s.tabs}><button aria-pressed={!saved} onClick={()=>filter(false)}>Contents</button><button aria-pressed={saved} onClick={()=>filter(true)}>Saved ({marks.length})</button></div>
       <nav aria-label="Lesson sections">{groups.map((g,i)=>
         <button key={g.title} aria-current={!saved&&!term&&index===i} onClick={()=>select(i)}><small>{String(i+1).padStart(2,"0")}</small>{g.title}</button>)}</nav>
-      <Link href={reader}>← Back to Arena</Link>
+      <div className={s.bookLinks}>
+        <Link href={"/lessons#"+store+"/"+chapter} prefetch={false}>← Interactive Lessons</Link>
+        <Link href={reader}>← Back to Arena</Link>
+      </div>
     </aside>
     <section className={s.right}>
       <div className={s.row}>
