@@ -123,7 +123,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"8.2",name:"A straight line and a circle",
     path:"/lessons/0606/a-straight-line-and-a-circle",id:"amLineCircle",anchor:"show",topic:"addmaths-0606-circles-intersections-with-a-line"},
   {programme:"0606",section:"8.3",name:"Tangents to a circle",
-    path:"/lessons/0606/tangents-to-a-circle",id:"amCircleTangents",anchor:"show",topic:"addmaths-0606-circles-equations-of-tangents"}
+    path:"/lessons/0606/tangents-to-a-circle",id:"amCircleTangents",anchor:"show",topic:"addmaths-0606-circles-equations-of-tangents"},
+  {programme:"0606",section:"8.4",name:"Two circles and their common chord",
+    path:"/lessons/0606/two-circles-and-their-common-chord",id:"amTwoCircles",anchor:"show",topic:"addmaths-0606-circles-two-circles"}
 ];
 
 export const additionalBook={

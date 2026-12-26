@@ -60,6 +60,7 @@ import {amCircleEquationsDeck} from "../../src/lib/public-am-circle-equations-de
 import {amCircleConditionsDeck} from "../../src/lib/public-am-circle-conditions-deck";
 import {amLineCircleDeck} from "../../src/lib/public-am-line-circle-deck";
 import {amCircleTangentsDeck} from "../../src/lib/public-am-circle-tangents-deck";
+import {amTwoCirclesDeck} from "../../src/lib/public-am-two-circles-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1668,6 +1669,68 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amTwoCirclesDeck,"Using radii and centre distance",[
+  [1,[5,2,3,2],/Internal contact\. One point ≈ \(0, 0\)/],
+  [6,[1,2,3,2],/External contact\. One point ≈ \(1\.2, 1\.6\)/],
+  [11,[13,2,2],/Common chord on x\+y = 4/],
+  [17,[7,0,2],/Common chord on x = -4.*Length ≈ 6/],
+  [22,[7,1,2],/Common chord on 2x-y = 4/]
+]);
+
+test("0606 8.4 touch checks both boundaries, coincidence and lines with and without a real chord",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amTwoCirclesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amTwoCirclesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const kind=(s:string)=>expect(lab.locator("[data-meeting-kind]")).toHaveAttribute("data-meeting-kind",s);
+  const points=lab.locator("[data-meet]"),line=lab.locator("[data-difference]");
+  await visit(1);
+  await kind("Two crossings");
+  await tap("Difference");
+  await kind("Internal contact");
+  await expect(points).toHaveCount(1);
+  await tap("Sum");
+  await kind("External contact");
+  await tap("Same centre");
+  await kind("Concentric");
+  const svg=lab.locator("svg[role=img]").first(),rect=await svg.boundingBox();
+  await svg.tap({position:{x:252.4*rect!.width/440,y:184*rect!.height/404}});
+  await kind("Separate");
+  await visit(4);
+  await kind("Coincident");
+  await expect(lab).toContainText("Every point is shared");
+  await visit(6);
+  await tap("Grow second");
+  await kind("Two crossings");
+  await tap("Shrink second");
+  await kind("External contact");
+  await visit(14);
+  await tap("Rescale second");
+  await expect(lab).toContainText("3x²+3y²-24x-24y+66=0");
+  await expect(line).toHaveAttribute("data-difference","x+y = 4");
+  await visit(15);
+  await expect(line).toHaveAttribute("data-difference","2x = 5");
+  await expect(points).toHaveCount(0);
+  await visit(19);
+  await expect(lab.locator("[data-midpoint]")).toHaveAttribute("data-midpoint","-4,0");
+  await tap("Next pair");
+  await expect(lab.locator("[data-chord-squared]")).toHaveAttribute("data-chord-squared","20");
+  await visit(22);
+  await tap("Project onto x");
+  await expect(lab.locator("[data-projection]")).toHaveCount(2);
+  await tap("Hide projections");
+  await expect(lab.locator("[data-projection]")).toHaveCount(0);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
