@@ -3651,3 +3651,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §10.4, table 26 row 6. Use a quadrant to recover signs, divide the unit-circle identity safely, rewrite in one ratio and preserve zero factors when solving. Six worked examples and 30 original questions with 21 selected for the hour.
 - Independently checked all answers, examples and home tasks. Compared 20,160 earlier questions and four bank files. Verified 2,946 SVG renders, 165 Night states and 79 touch positions. Corrected the touch test to expect 210° after reflecting 150° in the horizontal axis.
 - Passed 1,270 native tests, TypeScript, ESLint, Webpack and 12 Edge tests including 375 and 1280 px, themes, A4 and solutions without JavaScript. Checked the classroom controls. Both Practice views, 89 mappings and 22 local checksums matched.
+
+### 2026-12-27 · 0606 Trigonometry · 10.5a Trigonometric equations on an interval
+
+- SoW 2025–27 §10.5, table 26 row 7. Compare all six functions on signed and half-open intervals, handle zero cotangent and transform the bounds before solving. Six examples and 30 original questions with 21 selected for 60 minutes.
+- Checked each solution, example and home task by direct evaluation and bisection. Compared 20,190 questions and four bank files. Verified 3,384 SVG renders. Clarified the equivalent plot and the rounding labels, then rebuilt and checked them in Edge.
+- Passed 1,274 native tests, TypeScript, ESLint, Webpack and 12 Edge tests at 375 and 1280 px including themes, A4, saved position and reading without JavaScript. Checked 115 Night states, 39 drag positions, five keyboard controls and the classroom display. Both Practice views, 96 mappings and 22 checksums matched.

@@ -67,6 +67,7 @@ import {amAmplitudePeriodDeck} from "../../src/lib/public-am-amplitude-period-de
 import {amScaledWavesDeck} from "../../src/lib/public-am-scaled-waves-deck";
 import {amTangentGraphsDeck} from "../../src/lib/public-am-tangent-graphs-deck";
 import {amTrigIdentitiesDeck} from "../../src/lib/public-am-trig-identities-deck";
+import {amIntervalTrigDeck} from "../../src/lib/public-am-interval-trig-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1675,6 +1676,65 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amIntervalTrigDeck,"Find every solution in the domain",[
+  [1,[9,0,2],/1 solution · x = 90°/],
+  [6,[9,0,1,0,2],/1 solution · x = 360°/],
+  [11,[4,4,1,0,2],/5 solutions · x = −360°, −180°, 0°, 180°, 360°/],
+  [17,[2,3,0,2],/cos x = 0.+2 solutions · x = 90°, 270°/],
+  [23,[1,5,3,-1,1,0,2],/u values 60°, 300°, 420°.+3 solutions · x = 30°, 110°, 150°/]
+]);
+
+test("0606 10.5a touch follows an open end, a zero target and a shifted last root",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amIntervalTrigDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amIntervalTrigDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-interval-result]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:box!.width/2,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await tap("Compare 0.5 and 0.6");
+  await expect(result).toContainText("≈36.87°, ≈143.13°");
+  await touch(281);
+  await expect(result).toContainText("1 solution · x = 270°");
+  await visit(6);
+  await tap("Exclude left end");
+  await expect(result).toContainText("1 solution · x = 360°");
+  await tap("Exclude right end");
+  await expect(lab.locator("[data-rejected]")).toHaveCount(2);
+  await expect(result).toContainText("0 solutions");
+  await visit(11);
+  await expect(lab.locator("[data-pole]")).toHaveCount(2);
+  await touch(176);
+  await expect(result).toContainText("−180°, 0°, 180°");
+  await tap("Use radians");
+  await expect(result).toContainText("−π, 0, π");
+  await visit(17);
+  await tap("Set target to zero");
+  await expect(result).toContainText("0 solutions");
+  await tap("Next function");
+  await expect(result).toContainText("0 solutions");
+  await tap("Next function");
+  await expect(result).toContainText("90°, 270°");
+  await visit(25);
+  await tap("Exclude right end");
+  await expect(lab.locator("[data-rejected]")).toHaveCount(1);
+  await expect(result).toContainText("2 solutions · x = 60°, 100°");
+  await tap("Next shift");
+  await expect(result).toContainText("3 solutions · x = 0°, 80°, 120°");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

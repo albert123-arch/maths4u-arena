@@ -137,7 +137,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"10.3b",name:"Sketching tangent graphs",
     path:"/lessons/0606/sketching-tangent-graphs",id:"amTangentGraphs",anchor:"show",topic:"addmaths-0606-trig-tangent-modulus"},
   {programme:"0606",section:"10.4",name:"Using trigonometric identities",
-    path:"/lessons/0606/using-trigonometric-identities",id:"amTrigIdentities",anchor:"show",topic:"addmaths-0606-trig-reciprocal-functions"}
+    path:"/lessons/0606/using-trigonometric-identities",id:"amTrigIdentities",anchor:"show",topic:"addmaths-0606-trig-reciprocal-functions"},
+  {programme:"0606",section:"10.5a",name:"Trigonometric equations on an interval",
+    path:"/lessons/0606/trigonometric-equations-on-an-interval",id:"amIntervalTrig",anchor:"show",topic:"addmaths-0606-trig-interval-solutions"}
 ];
 
 export const additionalBook={
