@@ -15,14 +15,16 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"2.4",name:"Solving quadratic equations exactly",
     path:"/lessons/0606/solving-quadratics-exactly",id:"amSolving",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-quadratic-roots"},
   {programme:"0606",section:"2.5",name:"Quadratic inequalities and sign diagrams",
-    path:"/lessons/0606/quadratic-inequalities",id:"amInequalities",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-signs-and-inequalities"}
+    path:"/lessons/0606/quadratic-inequalities",id:"amInequalities",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-signs-and-inequalities"},
+  {programme:"0606",section:"6.1a",name:"Exponential graphs and the number e",
+    path:"/lessons/0606/exponential-graphs-and-e",id:"amExponential",anchor:"show",topic:"addmaths-0606-logs-exp-graphs"}
 ];
 
 export const additionalBook={
   code:"0606",title:"Additional Mathematics",level:"Cambridge IGCSE",store:"0606",
   course:additionalLessons,
-  chapters:{"2":"Quadratic functions"} as Record<string,string>,
-  chapterStarts:additionalLessons.filter(item=>item.section.endsWith(".1"))
+  chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions"} as Record<string,string>,
+  chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 
 export function additionalReaderPath(topic:AdditionalReader){

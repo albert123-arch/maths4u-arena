@@ -6,6 +6,7 @@ import {amDiscriminantDeck} from "../../src/lib/public-am-discriminant-deck";
 import {amTangencyDeck} from "../../src/lib/public-am-tangency-deck";
 import {amSolvingDeck} from "../../src/lib/public-am-solving-deck";
 import {amInequalitiesDeck} from "../../src/lib/public-am-inequalities-deck";
+import {amExponentialDeck} from "../../src/lib/public-am-exponential-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -401,6 +402,53 @@ test("0606 2.5 changing endpoints, touching and filtering by touch",async({brows
   await expect(allowed).toHaveText(["2","3","4"]);
   await button(lab,"Choose ≥").tap();
   await expect(allowed).toHaveText(["1","2","3","4","5"]);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amExponentialDeck,"Read the asymptote and intercepts of an exponential graph",[
+  [2,[1,2,1],/Base e\. At x = 2, y ≈ 7\.38906/],
+  [9,[0,4],/h = 0\.01, chord gradient ≈ 0\.693153/],
+  [13,[2,1,2,1,5,3],/Asymptote y = 5\. Intercept \(0, 3\)\. Increasing with y < 5/]
+]);
+
+test("0606 6.1a touch compares bases, zooms towards a tangent and tests a missing height",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amExponentialDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amExponentialDeck.fullLesson[n-1].title);
+  };
+  await visit(4);
+  await expect(lab.locator("[data-base]")).toHaveCount(4);
+  await button(lab,"One curve").tap();
+  await expect(lab.locator("[data-base]")).toHaveCount(1);
+  await button(lab,"Base ½").tap();
+  await expect(lab.locator("td strong")).toHaveText("2");
+  await button(lab,"Compare all").tap();
+  await expect(lab.locator("[data-base]")).toHaveCount(4);
+  await visit(7);
+  await expect(lab.locator("td").last()).toHaveText("0.707107");
+  await button(lab,"Base e").tap();
+  await expect(lab.locator("td").last()).toHaveText("1.042191");
+  await button(lab,"h = 0.01").tap();
+  await expect(lab.locator("td").last()).toHaveText("1.000017");
+  await button(lab,"Base ½").tap();
+  await expect(lab.locator("td").last()).toHaveText("-0.693153");
+  await visit(22);
+  const crossing=lab.locator("[data-crossing]");
+  await expect(crossing).toHaveCount(1);
+  const right=Number(await crossing.getAttribute("cx"));
+  expect(right).toBeGreaterThan(225);
+  await button(lab,"Reverse n").tap();
+  expect(Number(await crossing.getAttribute("cx"))).toBeCloseTo(450-right);
+  await button(lab,"Test asymptote").tap();
+  await expect(crossing).toHaveCount(0);
+  await button(lab,"Test zero").tap();
+  await expect(crossing).toHaveCount(1);
+  await button(lab,"Reverse k").tap();
+  await expect(crossing).toHaveCount(0);
   await fits(page);
   await ctx.close();
 });
