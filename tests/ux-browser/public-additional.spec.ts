@@ -7,6 +7,7 @@ import {amTangencyDeck} from "../../src/lib/public-am-tangency-deck";
 import {amSolvingDeck} from "../../src/lib/public-am-solving-deck";
 import {amInequalitiesDeck} from "../../src/lib/public-am-inequalities-deck";
 import {amExponentialDeck} from "../../src/lib/public-am-exponential-deck";
+import {amLogarithmsDeck} from "../../src/lib/public-am-logarithms-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -449,6 +450,57 @@ test("0606 6.1a touch compares bases, zooms towards a tangent and tests a missin
   await expect(crossing).toHaveCount(1);
   await button(lab,"Reverse k").tap();
   await expect(crossing).toHaveCount(0);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLogarithmsDeck,"Read a logarithm as a power",[
+  [2,[3,1,0,-3,1],/logarithm of 1\/27 to base 9 is −3\/2/],
+  [13,[0.5,4],/Both conditions hold\. The logarithm is approximately −2/],
+  [20,[-1,1],/Stop\. The first input to ln must be positive/],
+  [26,[0,1],/Reflected point \(1, 0\)/]
+]);
+
+test("0606 6.1b touch switches notation, tests the domain and reflects the exact input",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amLogarithmsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLogarithmsDeck.fullLesson[n-1].title);
+  };
+  await visit(7);
+  const middle=lab.locator("[data-power-step='1'] text");
+  await expect(middle).toHaveText(["3/2","27"]);
+  await button(lab,"Read as a logarithm").tap();
+  await expect(lab.locator("annotation")).toContainText("\\log_{9}");
+  await button(lab,"Step left").tap();
+  await expect(middle).toHaveText(["1","9"]);
+  await button(lab,"Flip base").tap();
+  await expect(middle).toHaveText(["1","1/9"]);
+  await visit(12);
+  await button(lab,"Base 1").tap();
+  await expect(lab.locator("[data-valid=false]")).toHaveCount(2);
+  await button(lab,"Base 0.5").tap();
+  await button(lab,"Argument 4").tap();
+  await expect(lab.locator("[data-valid=true]")).toHaveCount(2);
+  await visit(25);
+  const nodes=lab.locator("[data-step]");
+  await expect(nodes).toHaveText(["−1","Undefined","—"]);
+  await button(lab,"Reverse order").tap();
+  await expect(nodes).toHaveText(["−1","0.36788","−1"]);
+  await button(lab,"Try 0").tap();
+  await expect(nodes).toHaveText(["0","1","0"]);
+  await visit(26);
+  const pair=lab.locator("[data-pair]");
+  await expect(pair).toHaveCount(1);
+  await button(lab,"Show reflection").tap();
+  await expect(pair).toHaveCount(2);
+  const [log,exp]=await pair.evaluateAll(ns=>ns.map(n=>[Number(n.getAttribute("cx")),Number(n.getAttribute("cy"))]));
+  expect(log[0]+exp[1]).toBeCloseTo(358);
+  expect(log[1]+exp[0]).toBeCloseTo(358);
+  await button(lab,"Set t = 0").tap();
+  await expect(lab.locator("td")).toHaveText(["0","1","1","0"]);
   await fits(page);
   await ctx.close();
 });

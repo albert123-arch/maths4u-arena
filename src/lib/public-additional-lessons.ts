@@ -17,7 +17,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"2.5",name:"Quadratic inequalities and sign diagrams",
     path:"/lessons/0606/quadratic-inequalities",id:"amInequalities",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-signs-and-inequalities"},
   {programme:"0606",section:"6.1a",name:"Exponential graphs and the number e",
-    path:"/lessons/0606/exponential-graphs-and-e",id:"amExponential",anchor:"show",topic:"addmaths-0606-logs-exp-graphs"}
+    path:"/lessons/0606/exponential-graphs-and-e",id:"amExponential",anchor:"show",topic:"addmaths-0606-logs-exp-graphs"},
+  {programme:"0606",section:"6.1b",name:"Logarithms as powers and natural inverses",
+    path:"/lessons/0606/logarithms-as-powers",id:"amLogarithms",anchor:"show",topic:"addmaths-0606-logs-bases-and-powers"}
 ];
 
 export const additionalBook={

@@ -330,6 +330,7 @@ import {amTangencyLabs} from "./public-am-tangency-tools";
 import {amSolvingLabs} from "./public-am-solving-tools";
 import {amInequalityLabs} from "./public-am-inequalities-tools";
 import {amExponentialLabs} from "./public-am-exponential-tools";
+import {amLogarithmLabs} from "./public-am-logarithms-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -616,6 +617,7 @@ export const activities={
   ...amSolvingLabs,
   ...amInequalityLabs,
   ...amExponentialLabs,
+  ...amLogarithmLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
