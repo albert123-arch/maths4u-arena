@@ -2,6 +2,7 @@ import {expect,test,type BrowserContext,type Locator,type Page} from "@playwrigh
 import {chapterOf,lessonBook,readingLinks,type Deck} from "../../src/lib/public-lesson";
 import {amTurningDeck} from "../../src/lib/public-am-turning-deck";
 import {amRangeDeck} from "../../src/lib/public-am-range-deck";
+import {amDiscriminantDeck} from "../../src/lib/public-am-discriminant-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -224,6 +225,52 @@ test("0606 2.2 touch controls reveal intercepts, retain a shared height and sepa
   await expect(lab.locator("tbody tr")).toHaveCount(5);
   await button(lab,"All real inputs").tap();
   await expect(graph).toHaveAccessibleName(/range \[5, 9\]/);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amDiscriminantDeck,"Use the discriminant to distinguish root cases",[
+  [1,[2,-5,3],/D = 1\. Two distinct real roots/],
+  [12,[0,5,6.25],/D = 0\. Two equal real roots/],
+  [21,[0,-6,3],/Linear equation\. One solution\. x = 0\.5/],
+  [23,[1,2,-2,-3],/D = 108\. Two distinct real roots/]
+]);
+
+test("0606 2.3a touch experiments merge, separate and preserve zeros",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:824}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),roots=lab.locator("[data-root]");
+  const visit=async(n:number)=>{
+    await page.goto(amDiscriminantDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amDiscriminantDeck.fullLesson[n-1].title);
+  };
+  await visit(1);
+  await expect(roots).toHaveCount(2);
+  await button(lab,"Reflect in y-axis").tap();
+  await expect(roots.first()).toHaveAttribute("data-root","-5");
+  await expect(roots.last()).toHaveAttribute("data-root","-1");
+  await visit(11);
+  await button(lab,"Zoom at the x-axis").tap();
+  await expect(roots).toHaveCount(2);
+  await button(lab,"Restore scale").tap();
+  await visit(20);
+  await button(lab,"Move to contact").tap();
+  await expect(roots).toHaveCount(1);
+  await expect(roots.first()).toHaveAttribute("data-root","-2.5");
+  await button(lab,"Raise by 1").tap();
+  await expect(roots).toHaveCount(0);
+  await button(lab,"Lower by 1").tap();
+  await button(lab,"Lower by 1").tap();
+  await expect(roots).toHaveCount(2);
+  await visit(24);
+  await expect(roots).toHaveCount(2);
+  const coords=()=>roots.evaluateAll(ns=>ns.map(node=>node.getAttribute("cx")));
+  const before=await coords();
+  await button(lab,"× 2").tap();
+  expect(await coords()).toEqual(before);
+  await button(lab,"× 0").tap();
+  await expect(lab).toContainText("Every real input is a solution.");
+  await expect(roots).toHaveCount(0);
   await fits(page);
   await ctx.close();
 });

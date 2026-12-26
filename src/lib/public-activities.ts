@@ -325,6 +325,7 @@ import {realGraphs9Labs} from "./public-s9-graphs-in-real-life-contexts-tools";
 import {sectionThree9Labs} from "./public-s9-section-3-review-tools";
 import {amTurningLabs} from "./public-am-turning-tools";
 import {amRangeLabs} from "./public-am-range-tools";
+import {amDiscLabs} from "./public-am-discriminant-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -606,6 +607,7 @@ export const activities={
   ...sectionThree9Labs,
   ...amTurningLabs,
   ...amRangeLabs,
+  ...amDiscLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

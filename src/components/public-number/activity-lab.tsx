@@ -266,6 +266,7 @@ import {isRealGraphs9Model} from "@/lib/public-s9-graphs-in-real-life-contexts-t
 import {isSectionThree9Model} from "@/lib/public-s9-section-3-review-tools";
 import {isAmTurningModel} from "@/lib/public-am-turning-tools";
 import {isAmRangeModel} from "@/lib/public-am-range-tools";
+import {isAmDiscModel} from "@/lib/public-am-discriminant-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -657,6 +658,7 @@ const RealGraphs9Lab=dynamic(()=>import("./s9-graphs-in-real-life-contexts-lab")
 const SectionThree9Lab=dynamic(()=>import("./s9-section-3-review-lab"));
 const AmTurningLab=dynamic(()=>import("./am-turning-lab"));
 const AmRangeLab=dynamic(()=>import("./am-range-lab"));
+const AmDiscriminantLab=dynamic(()=>import("./am-discriminant-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -988,6 +990,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isSectionThree9Model(model))return <SectionThree9Lab model={model} values={values} change={change}/>;
   if(isAmTurningModel(model))return <AmTurningLab model={model} values={values} change={change}/>;
   if(isAmRangeModel(model))return <AmRangeLab model={model} values={values} change={change}/>;
+  if(isAmDiscModel(model))return <AmDiscriminantLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

@@ -7,7 +7,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"2.1",name:"Completing the square and turning points",
     path:"/lessons/0606",id:"amTurning",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-turning-point"},
   {programme:"0606",section:"2.2",name:"Sketching quadratics and finding the range",
-    path:"/lessons/0606/sketching-and-range",id:"amRange",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-bounded-range"}
+    path:"/lessons/0606/sketching-and-range",id:"amRange",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-bounded-range"},
+  {programme:"0606",section:"2.3a",name:"The discriminant and real roots",
+    path:"/lessons/0606/discriminant-and-real-roots",id:"amDiscriminant",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-discriminant"}
 ];
 
 export const additionalBook={
