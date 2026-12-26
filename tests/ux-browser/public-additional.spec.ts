@@ -4,6 +4,7 @@ import {amTurningDeck} from "../../src/lib/public-am-turning-deck";
 import {amRangeDeck} from "../../src/lib/public-am-range-deck";
 import {amDiscriminantDeck} from "../../src/lib/public-am-discriminant-deck";
 import {amTangencyDeck} from "../../src/lib/public-am-tangency-deck";
+import {amSolvingDeck} from "../../src/lib/public-am-solving-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -315,6 +316,49 @@ test("0606 2.3b the line and its difference share inputs on a touchscreen",async
   await expect(lab).toContainText("Pivot (1, 0) · line intercept -4");
   await expect(dots).toHaveCount(1);
   await expect(dots.first()).toHaveAttribute("data-meet","2");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amSolvingDeck,"Use a suitable method to solve a quadratic",[
+  [1,[3,-5,2,1,1],/x = -1\/2 or 5\/3\. At x = 5\/3 the product is 0/],
+  [7,[-1.5,2.75,1],/x = \(-3±√11\)\/2/],
+  [14,[2,1,7,-3,1],/D = 25\. x = 1\/2 or 3/],
+  [25,[2,1,4,7,1],/D = 72\. x = \(2±3√2\)\/2/]
+]);
+
+test("0606 2.4 touch checks of the zero product, both signs and calculator view",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amSolvingDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amSolvingDeck.fullLesson[n-1].title);
+  };
+  await visit(4);
+  await button(lab,"First root").tap();
+  await expect(lab.locator("caption")).toHaveText("Substitute x = 5/3");
+  await expect(lab.locator("td")).toHaveText(["0","13/3","0"]);
+  await button(lab,"Second root").tap();
+  await expect(lab.locator("td")).toHaveText(["-13/2","0","0"]);
+  await button(lab,"Test zero").tap();
+  await expect(lab.locator("td")).toHaveText(["-5","1","-5"]);
+  await visit(10);
+  const dots=lab.locator("svg[role=img] circle");
+  await expect(dots).toHaveCount(0);
+  await button(lab,"Target 0").tap();
+  await expect(dots).toHaveCount(1);
+  await button(lab,"Target 4").tap();
+  await expect(dots).toHaveCount(2);
+  await button(lab,"Target −1").tap();
+  await expect(dots).toHaveCount(0);
+  await visit(19);
+  await button(lab,"Exact roots").tap();
+  await expect(lab.locator("annotation").last()).toContainText("\\sqrt{15}");
+  await button(lab,"Calculator view").tap();
+  await expect(lab).toContainText("−2.29099 and 0.29099");
+  await button(lab,"Hide roots").tap();
+  await expect(lab).not.toContainText("decimal places");
   await fits(page);
   await ctx.close();
 });

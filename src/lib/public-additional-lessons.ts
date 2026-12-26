@@ -11,7 +11,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"2.3a",name:"The discriminant and real roots",
     path:"/lessons/0606/discriminant-and-real-roots",id:"amDiscriminant",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-discriminant"},
   {programme:"0606",section:"2.3b",name:"Lines, parabolas and tangency",
-    path:"/lessons/0606/lines-and-parabolas",id:"amTangency",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-tangency"}
+    path:"/lessons/0606/lines-and-parabolas",id:"amTangency",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-tangency"},
+  {programme:"0606",section:"2.4",name:"Solving quadratic equations exactly",
+    path:"/lessons/0606/solving-quadratics-exactly",id:"amSolving",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-quadratic-roots"}
 ];
 
 export const additionalBook={
