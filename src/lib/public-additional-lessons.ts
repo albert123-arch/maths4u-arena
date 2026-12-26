@@ -129,7 +129,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"10.1a",name:"The unit circle and exact values",
     path:"/lessons/0606/the-unit-circle-and-exact-values",id:"amUnitCircle",anchor:"show",topic:"addmaths-0606-trig-exact-values"},
   {programme:"0606",section:"10.1b",name:"Reciprocal trigonometric functions",
-    path:"/lessons/0606/reciprocal-trigonometric-functions",id:"amReciprocalTrig",anchor:"show",topic:"addmaths-0606-trig-reciprocal-functions"}
+    path:"/lessons/0606/reciprocal-trigonometric-functions",id:"amReciprocalTrig",anchor:"show",topic:"addmaths-0606-trig-reciprocal-functions"},
+  {programme:"0606",section:"10.2",name:"Amplitude and period",
+    path:"/lessons/0606/amplitude-and-period",id:"amAmplitudePeriod",anchor:"show",topic:"addmaths-0606-trig-periodic-graphs"}
 ];
 
 export const additionalBook={

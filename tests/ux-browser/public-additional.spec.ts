@@ -63,6 +63,7 @@ import {amCircleTangentsDeck} from "../../src/lib/public-am-circle-tangents-deck
 import {amTwoCirclesDeck} from "../../src/lib/public-am-two-circles-deck";
 import {amUnitCircleDeck} from "../../src/lib/public-am-unit-circle-deck";
 import {amReciprocalTrigDeck} from "../../src/lib/public-am-reciprocal-trig-deck";
+import {amAmplitudePeriodDeck} from "../../src/lib/public-am-amplitude-period-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1671,6 +1672,62 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amAmplitudePeriodDeck,"Read a point on a basic graph",[
+  [1,[0,90,2,0,2],/Different heights.+Heights 1 and −1/],
+  [6,[1,3,-4,1,2],/Amplitude 3 · midline -4.+Range -7 to -1/],
+  [11,[0,3,1,2],/Amplitude 1 · period 4π\/3/],
+  [17,[4,6,1,2],/Period π\/4 · no amplitude.+Gaps at π\/8 and 3π\/8/],
+  [22,[0,3,4,0,2],/Amplitude 3 · period 180°/]
+]);
+
+test("0606 10.2 touch tests a false repeat, rescales height and compares branches",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amAmplitudePeriodDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amAmplitudePeriodDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-cycle-result]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await expect(result).toContainText("Equal height · different phase");
+  await touch(91,130);
+  await expect(result).toContainText("Heights 1 and −1");
+  await tap("Next gap");
+  await tap("Next gap");
+  await expect(result).toContainText("Same phase");
+  await expect(lab.locator("[data-gap]")).toHaveAttribute("data-gap","360");
+  await visit(6);
+  await tap("Centre on zero");
+  await touch(136,160);
+  await expect(result).toContainText("Amplitude 2 · midline 0");
+  await visit(11);
+  await tap("Next multiplier");
+  await tap("Use radians");
+  await expect(result).toContainText("period π/2");
+  await visit(17);
+  await expect(lab.locator("[data-curve=current]")).toHaveCount(3);
+  await tap("Next multiplier");
+  await expect(lab.locator("[data-pole]").first()).toHaveAttribute("data-pole","60");
+  await tap("Next vertical factor");
+  await expect(result).toContainText("Period 120° · no amplitude");
+  await visit(22);
+  await expect(lab.locator("[data-curve=original]")).toHaveCount(1);
+  await tap("Use sine");
+  await tap("Next vertical factor");
+  await expect(result).toContainText("6sin(3x)");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

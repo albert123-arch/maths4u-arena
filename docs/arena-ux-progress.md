@@ -3627,3 +3627,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §10.1, table 26 row 3. Explore reciprocal pairs, intersect the two tangent lines, choose inverse keys, match a radian dial and recover signed directions. Six worked examples and 30 original questions, with 21 on the 60-minute route.
 - Checked every answer and written precision independently using Cartesian coordinates, signed projections and atan2. Verified 40 neighbouring wrong answers, 26,928 SVG states, 311 Night states and 41 touch positions. Compared 20,040 previous questions and four trigonometry files.
 - Passed 1,255 native tests, TypeScript, ESLint, Webpack and 12 Edge tests including full solutions with JavaScript disabled. Checked the emulated board, timer, notes, themes, A4 and both screen sizes. Two Practice views, 89 mappings and 22 local checksums matched.
+
+### 2026-12-27 · 0606 Trigonometry · 10.2 Amplitude and period
+
+- SoW 2025–27 §10.2, table 26 row 4. Test a proposed repeat with linked markers, measure a half-height, compare input scales in two units, inspect tangent branches and overlay each wave on its original. Six examples, 30 original questions and 21 in the hour.
+- Independently checked answers, examples and homework using extrema, direct substitution and searches for the first repeat. Compared 20,070 prompts and four trigonometry files. Checked 2,568 SVG renders, 122 Night states and 31 drag positions.
+- Passed 1,259 native tests, ESLint, TypeScript, Webpack and 12 Edge tests. Verified 375 and 1280 px, the emulated classroom board, notes, timer, themes, A4 and all solutions without JavaScript. Two Practice views, 68 mappings and 22 table checksums matched.

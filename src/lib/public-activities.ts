@@ -386,6 +386,7 @@ import {amCircleTangentsLabs} from "./public-am-circle-tangents-tools";
 import {amTwoCirclesLabs} from "./public-am-two-circles-tools";
 import {amUnitCircleLabs} from "./public-am-unit-circle-tools";
 import {amReciprocalTrigLabs} from "./public-am-reciprocal-trig-tools";
+import {amAmplitudePeriodLabs} from "./public-am-amplitude-period-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -728,6 +729,7 @@ export const activities={
   ...amTwoCirclesLabs,
   ...amUnitCircleLabs,
   ...amReciprocalTrigLabs,
+  ...amAmplitudePeriodLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
