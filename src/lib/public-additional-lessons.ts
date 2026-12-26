@@ -73,7 +73,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"5.1b",name:"Non-linear simultaneous equations",
     path:"/lessons/0606/non-linear-simultaneous-equations",id:"amProductSystems",anchor:"show",topic:"addmaths-0606-quadratics-simultaneous-nonlinear-systems"},
   {programme:"0606",section:"11.1",name:"Permutations or combinations?",
-    path:"/lessons/0606/permutations-or-combinations",id:"amCountOrder",anchor:"show",topic:"addmaths-0606-count-factorial-notation"}
+    path:"/lessons/0606/permutations-or-combinations",id:"amCountOrder",anchor:"show",topic:"addmaths-0606-count-factorial-notation"},
+  {programme:"0606",section:"11.2a",name:"Factorials and ordered selections",
+    path:"/lessons/0606/factorials-and-ordered-selections",id:"amFactorials",anchor:"show",topic:"addmaths-0606-count-factorial-notation"}
 ];
 
 export const additionalBook={

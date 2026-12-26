@@ -35,6 +35,7 @@ import {amSolveCubicsDeck} from "../../src/lib/public-am-solve-cubics-deck";
 import {amLineSystemsDeck} from "../../src/lib/public-am-line-systems-deck";
 import {amProductSystemsDeck} from "../../src/lib/public-am-product-systems-deck";
 import {amCountOrderDeck} from "../../src/lib/public-am-count-order-deck";
+import {amFactorialsDeck} from "../../src/lib/public-am-factorials-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1639,6 +1640,81 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amFactorialsDeck,"Use the product rule to arrange distinct objects",[
+  [1,[7,4,2],/7 gaps per old row\. 5040 possible rows/],
+  [6,[8,2],/8! = 40320/],
+  [11,[8,6,1,2],/Cancel 6! from both parts\. Value = 1\/56/],
+  [17,[6,7,2],/Too many places\. No valid rows/],
+  [23,[7,2,2,2],/120 completions per start\. 42 distinct starts/]
+]);
+
+test("0606 11.2a touch moves an insertion, cancels factorials, fills places and hides endings",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  await page.goto(amFactorialsDeck.reader+"#notes");
+  for(const d of [amCountOrderDeck,amFactorialsDeck]){
+    await expect(page.getByRole("link",{name:d.name+" · Start 60 min lesson →",exact:true})).toHaveAttribute("href",d.path+"#show/60");
+  }
+  const visit=async(n:number)=>{
+    await page.goto(amFactorialsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amFactorialsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const result=lab.locator("[data-factorial-answer]");
+  const answer=(x:string)=>expect(result).toHaveAttribute("data-factorial-answer",x);
+  await visit(2);
+  await expect(lab.locator("[data-gap]")).toHaveCount(6);
+  await expect(lab.locator("[data-card]").nth(2)).toHaveAttribute("data-card","F");
+  await tap("Next gap");
+  await expect(lab.locator("[data-card]").nth(3)).toHaveAttribute("data-card","F");
+  await tap("One more");
+  await tap("Count");
+  await answer("5040");
+  await visit(9);
+  await tap("Go to zero");
+  await expect(button(lab,"One fewer")).toBeDisabled();
+  await tap("Count");
+  await answer("1");
+  await tap("One more");
+  await answer("1");
+  await expect(lab.locator("[data-current=true]")).toHaveAttribute("data-index","1");
+  await visit(11);
+  await tap("Cancel");
+  await expect(lab.locator("[data-removed=true]")).toHaveCount(14);
+  await expect(result).toHaveCount(0);
+  await tap("Value");
+  await answer("72");
+  await tap("Invert fraction");
+  await answer("1/72");
+  await visit(17);
+  await tap("Count");
+  await answer("210");
+  await tap("Add a place");
+  await answer("840");
+  await tap("Use all");
+  await answer("5040");
+  await tap("Add a place");
+  await answer("0");
+  await expect(lab.locator("[data-choices='0']")).toHaveCount(1);
+  await tap("No places");
+  await answer("1");
+  await visit(23);
+  await expect(lab.locator("[data-start='ABC']")).toHaveCount(6);
+  await tap("Rotate cards");
+  await expect(lab.locator("[data-start='BCD']")).toHaveCount(6);
+  await tap("Hide endings");
+  await expect(lab.locator("[data-ending=hidden]")).toHaveCount(1);
+  await tap("Count");
+  await answer("120");
+  await tap("Use all");
+  await answer("720");
+  await tap("Full rows");
+  await expect(lab.locator("[data-ending]")).toHaveAttribute("data-ending","");
   await fits(page);
   await ctx.close();
 });
