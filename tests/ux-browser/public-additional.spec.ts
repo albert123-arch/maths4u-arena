@@ -17,6 +17,7 @@ import {amParallelsDeck} from "../../src/lib/public-am-parallels-deck";
 import {amMidpointsDeck} from "../../src/lib/public-am-midpoints-deck";
 import {amPolygonsDeck} from "../../src/lib/public-am-polygons-deck";
 import {amLinearisingDeck} from "../../src/lib/public-am-linearising-deck";
+import {amRecoveryDeck} from "../../src/lib/public-am-recovery-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -983,6 +984,62 @@ test("0606 7.4a touch follows a row through log changes, restricted roots and op
   await row(7).getByRole("button").tap();
   await expect(dot).toHaveCount(0);
   await expect(row(7).locator("td")).toHaveText(["—","3","—"]);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amRecoveryDeck,"Undo a vertical transformation",[
+  [1,[1,5,5,-1,0,2],/Gradient -3\/2\. Intercept 13\/2\. At X = 0, Y = 13\/2\. One original pair/],
+  [6,[0,3,3,-3,1,2,2],/Gradient -2\. Intercept 3\. At X = 1, Y = 1\. One original pair/],
+  [12,[-2,6,2,2,0,0,2],/Gradient -1\. Intercept 4\. At X = 0, Y = 4\. One original pair/],
+  [19,[-1,3,1,7,0,0,2],/Gradient 2\. Intercept 5\. At X = 0, Y = 5\. Two original pairs/],
+  [24,[1,8,4,5,9,2],/Gradient -1\. Intercept 9\. At X = 9, Y = 0\. No original pair/]
+]);
+
+test("0606 7.4b touch restores log bases, sign branches and both sides of a strict endpoint",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amRecoveryDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amRecoveryDeck.fullLesson[n-1].title);
+  };
+  const trial=lab.locator("tbody tr").last().locator("td");
+  const count=lab.locator("[data-pairs]");
+  await visit(1);
+  await button(lab,"Substitute axes").tap();
+  await expect(lab).toContainText("Gradient 3/2 · intercept 4");
+  await button(lab,"Recover y").tap();
+  await button(lab,"Test P").tap();
+  await expect(lab).toContainText("Test X = -2 · Y = 1");
+  await button(lab,"Test Q").tap();
+  await expect(lab).toContainText("Test X = 4 · Y = 10");
+  await visit(5);
+  await expect(lab).toContainText("Vertical line. No finite gradient.");
+  await expect(count).toHaveCount(0);
+  await visit(6);
+  await button(lab,"Recover y").tap();
+  await expect(trial).toHaveText("(1, 10)");
+  await button(lab,"Base 2").tap();
+  await expect(trial).toHaveText("(1, 2)");
+  await visit(12);
+  await button(lab,"Recover y").tap();
+  await expect(trial).toHaveText("(0, 8)");
+  await visit(19);
+  await button(lab,"Recover y").tap();
+  await expect(count).toHaveAttribute("data-pairs","2");
+  await button(lab,"Non-positive y").tap();
+  await expect(trial).toHaveText("(-1, -3)");
+  await button(lab,"Non-negative y").tap();
+  await expect(trial).toHaveText("(-1, 3)");
+  await visit(24);
+  await button(lab,"Recover y").tap();
+  await expect(lab.locator("[data-excluded]")).toHaveCount(1);
+  await expect(trial).toHaveText("None");
+  await button(lab,"Test Q").tap();
+  await expect(count).toHaveAttribute("data-pairs","2");
+  await button(lab,"Test intercept").tap();
+  await expect(count).toHaveAttribute("data-pairs","1");
   await fits(page);
   await ctx.close();
 });

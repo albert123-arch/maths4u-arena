@@ -3346,3 +3346,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Added `/lessons/0606/transforming-to-straight-line-form` with six worked examples, 21 of 30 original questions in the hour and links to the existing reader. Four SVG experiments track the same reading through changes of axes for power, exponential, reciprocal and quadratic expressions. This covers the forward direction of SoW 2025–27 table 8 row 6.
 - Independently checked all 30 answers, log bases, root restrictions, paired inputs, line extensions, rounding and 4,581 SVG renders. No matching prompts among 18,660 prior questions and three local banks.
 - Passed ESLint, TypeScript, 1,031 native tests, Webpack, standalone preparation and 12 Edge tests. Checked 375 and 1280 px, 93 additional Night theme touch states, board fallback, reading without JavaScript and A4. Both Practice views, 148 task/version mappings and 22 local table checksums matched. Local only.
+
+### 2026-12-26 · 0606 Straight-line graphs · 7.4b Recovering equations from transformed graphs
+
+- Added `/lessons/0606/recovering-equations-from-transformed-graphs` and linked the existing reader. The reverse direction of SoW 2025–27 table 8 row 6 has six examples, 21 timed questions and 30 original worked problems. Five SVG experiments trace the slope triangle, substitution and recovery of original pairs under log, square, exponential and cube transformations.
+- Independently checked all 30 answers, exact gradients, coincident and vertical points, invalid inputs, strict endpoints, sign branches and 5,151 SVG renders. No matching prompts among 18,690 prior questions and three local banks.
+- Passed ESLint, TypeScript, 1,036 native tests, Webpack, standalone preparation and 12 Edge tests. Checked 375 and 1280 px, 121 extra Night theme touch cases, board fallback, A4 and reading without JavaScript. Both Practice views, 116 task/version mappings and 22 local table checksums matched. Local only.

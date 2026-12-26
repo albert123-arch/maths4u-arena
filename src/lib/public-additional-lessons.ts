@@ -37,7 +37,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"7.3b",name:"Quadrilaterals, area and perimeter",
     path:"/lessons/0606/quadrilaterals-area-and-perimeter",id:"amPolygons",anchor:"show",topic:"addmaths-0606-lines-areas-from-lines"},
   {programme:"0606",section:"7.4a",name:"Transforming relationships to straight-line form",
-    path:"/lessons/0606/transforming-to-straight-line-form",id:"amLinearising",anchor:"show",topic:"addmaths-0606-lines-make-model-linear"}
+    path:"/lessons/0606/transforming-to-straight-line-form",id:"amLinearising",anchor:"show",topic:"addmaths-0606-lines-make-model-linear"},
+  {programme:"0606",section:"7.4b",name:"Recovering equations from transformed graphs",
+    path:"/lessons/0606/recovering-equations-from-transformed-graphs",id:"amRecovery",anchor:"show",topic:"addmaths-0606-lines-recover-original-relation"}
 ];
 
 export const additionalBook={
