@@ -38,6 +38,7 @@ import {amCountOrderDeck} from "../../src/lib/public-am-count-order-deck";
 import {amFactorialsDeck} from "../../src/lib/public-am-factorials-deck";
 import {amCombinationsDeck} from "../../src/lib/public-am-combinations-deck";
 import {amArrangementsDeck} from "../../src/lib/public-am-arrangements-deck";
+import {amRestrictedOrdersDeck} from "../../src/lib/public-am-restricted-orders-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1642,6 +1643,95 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amRestrictedOrdersDeck,"Count ordered selections",[
+  [1,[8,3,2,2,2],/A can still fill a different slot\. Total = 294/],
+  [6,[7,3,3,2],/Each order falls in one cell\. Total = 120/],
+  [12,[5,4,1,0,2],/Leading zero\. This example is excluded\. Total = 300/],
+  [17,[7,4,0,2],/A zero ending frees every nonzero start\. Total = 750/],
+  [23,[6,4,3,1,0,2],/The boundary itself is excluded\. Total = 73/]
+]);
+
+test("0606 11.3b touch changes bans, roles, starts, endings and boundary digits",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amRestrictedOrdersDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amRestrictedOrdersDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const count=lab.locator("[data-order-count]");
+  const total=(v:number)=>expect(count).toHaveAttribute("data-order-count",String(v));
+  await visit(3);
+  await tap("Explain");
+  await expect(count).toHaveCount(0);
+  await expect(lab.locator("[data-factor='7']")).toHaveCount(2);
+  await tap("Move restriction");
+  await expect(lab.locator("[data-slot]").first()).toHaveAttribute("data-slot","2");
+  await tap("Check total");
+  await total(294);
+  await tap("Fix A here");
+  await total(42);
+  await tap("Omit A");
+  await total(210);
+  await tap("Any person");
+  await total(336);
+  await visit(6);
+  const chosen=lab.locator("[data-admit=true]");
+  await tap("Check total");
+  await total(60);
+  await tap("Include both");
+  await total(24);
+  await expect(chosen).toHaveCount(1);
+  await tap("Exactly one");
+  await total(72);
+  await tap("At least one");
+  await total(96);
+  await expect(chosen).toHaveCount(3);
+  await tap("One fewer place");
+  await total(18);
+  await tap("One more place");
+  await total(96);
+  await visit(12);
+  await tap("Check total");
+  await total(360);
+  await tap("Integer");
+  await total(300);
+  await expect(lab.locator("[data-start='0']")).toHaveAttribute("data-available","false");
+  await tap("Next start");
+  await expect(lab.locator("[data-sample]")).toHaveAttribute("data-sample","1023");
+  await expect(lab).toContainText("This example counts.");
+  await tap("Start with zero");
+  await expect(lab).toContainText("Leading zero.");
+  await visit(17);
+  await tap("Check total");
+  await total(52);
+  await expect(chosen).toHaveCount(2);
+  await tap("Ends in 0");
+  await total(20);
+  await tap("Even, last digit nonzero");
+  await total(32);
+  await tap("Odd");
+  await total(48);
+  await visit(23);
+  await tap("Check total");
+  await total(51);
+  await expect(lab.locator("[data-prefix='32']")).toHaveAttribute("data-higher","145");
+  await tap("Allow equality");
+  await total(52);
+  await tap("Cycle units");
+  await total(51);
+  await tap("Cycle tens");
+  await total(48);
+  await expect(lab.locator("[data-prefix='33']")).toContainText("Blocked");
+  await tap("Strictly greater");
+  await total(48);
+  await tap("Cycle hundreds");
+  await total(26);
   await fits(page);
   await ctx.close();
 });

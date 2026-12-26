@@ -79,7 +79,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"11.2b",name:"Combinations and symmetry",
     path:"/lessons/0606/combinations-and-symmetry",id:"amCombinations",anchor:"show",topic:"addmaths-0606-count-group-choices"},
   {programme:"0606",section:"11.3a",name:"Arrangements in a row",
-    path:"/lessons/0606/arrangements-in-a-row",id:"amArrangements",anchor:"show",topic:"addmaths-0606-count-arrangements"}
+    path:"/lessons/0606/arrangements-in-a-row",id:"amArrangements",anchor:"show",topic:"addmaths-0606-count-arrangements"},
+  {programme:"0606",section:"11.3b",name:"Ordered selections with restrictions",
+    path:"/lessons/0606/restricted-ordered-selections",id:"amRestrictedOrders",anchor:"show",topic:"addmaths-0606-count-ordered-selections"}
 ];
 
 export const additionalBook={

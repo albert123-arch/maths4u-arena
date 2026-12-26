@@ -361,6 +361,7 @@ import {amCountOrderLabs} from "./public-am-count-order-tools";
 import {amFactorialsLabs} from "./public-am-factorials-tools";
 import {amCombinationsLabs} from "./public-am-combinations-tools";
 import {amArrangementsLabs} from "./public-am-arrangements-tools";
+import {amRestrictedOrdersLabs} from "./public-am-restricted-orders-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -678,6 +679,7 @@ export const activities={
   ...amFactorialsLabs,
   ...amCombinationsLabs,
   ...amArrangementsLabs,
+  ...amRestrictedOrdersLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
