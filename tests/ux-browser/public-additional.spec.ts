@@ -12,6 +12,7 @@ import {amLogGraphsDeck} from "../../src/lib/public-am-log-graphs-deck";
 import {amLogLawsDeck} from "../../src/lib/public-am-log-laws-deck";
 import {amChangeBaseDeck} from "../../src/lib/public-am-change-base-deck";
 import {amExpEquationsDeck} from "../../src/lib/public-am-exp-equations-deck";
+import {amStraightLinesDeck} from "../../src/lib/public-am-straight-lines-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -695,6 +696,77 @@ test("0606 6.3 touch checks crossings, the positive gate, an overtaking round an
   await expect(lab.locator("[data-accepted=false]")).toHaveCount(2);
   await button(lab,"Set q = 0").tap();
   await expect(lab.locator("td")).toHaveText(["−6","Reject","0","Reject"]);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amStraightLinesDeck,"Find an equation of a straight line",[
+  [1,[4,-3,-6,3,6],/Gradient 4\/3.*gives -6, so it lies on the line/],
+  [7,[-4,6,2,-3,1],/Run -6, rise 9\. Gradient -3\/2\. Vertical intercept 0/],
+  [17,[45,-6,8,0],/Trial after emptying.*Target reached at t = 15\/2 min/],
+  [22,[2,-1,-5,1,3,-1],/Intersection \(-16\/7, 3\/7\)/]
+]);
+
+test("0606 7.1 touch tests a point, reverses a run, stops the pump and moves an intersection",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amStraightLinesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amStraightLinesDeck.fullLesson[n-1].title);
+  };
+  await visit(1);
+  const dot=lab.locator("[data-fits]");
+  await expect(dot).toHaveAttribute("data-fits","true");
+  await button(lab,"Test x = 0").tap();
+  await expect(dot).toHaveAttribute("data-fits","false");
+  await button(lab,"Test y = 0").tap();
+  await button(lab,"Set C = 0").tap();
+  await button(lab,"Make vertical").tap();
+  await expect(dot).toHaveAttribute("data-fits","true");
+  await expect(lab.locator("td")).toHaveText(["Vertical","0","Whole axis"]);
+  await visit(7);
+  await button(lab,"Reverse points").tap();
+  await expect(lab.locator("[data-step]")).toHaveAttribute("data-step","-8,-12");
+  await button(lab,"Match x").tap();
+  await expect(lab.getByRole("img")).toHaveAccessibleName(/Vertical line/);
+  await button(lab,"Match y").tap();
+  await expect(lab).toContainText("One distinct point");
+  await visit(19);
+  await expect(lab.locator("[data-time]")).toHaveAttribute("data-time","7.5");
+  await expect(lab).toContainText("emptied before 9 min");
+  await button(lab,"Reverse pump").tap();
+  await expect(lab.locator("[data-volume]")).toHaveAttribute("data-volume","99");
+  await expect(lab.locator("[data-time]")).toHaveCount(0);
+  await button(lab,"At 12 min").tap();
+  await expect(lab.locator("[data-volume]")).toHaveAttribute("data-volume","117");
+  await visit(22);
+  const meet=lab.locator("[data-meeting]");
+  await expect(meet).toHaveAttribute("data-meeting","(3, 5)");
+  await button(lab,"First vertical").tap();
+  await expect(meet).toHaveAttribute("data-meeting","(1/2, 15/2)");
+  await button(lab,"Second horizontal").tap();
+  await button(lab,"Second constant +1").tap();
+  await expect(meet).toHaveAttribute("data-meeting","(1/2, 9)");
+  await button(lab,"Edit").tap();
+  const controls=lab.getByRole("spinbutton");
+  for(const [i,v] of [-5,-4,-12,-1,-1,-12].entries())await controls.nth(i).fill(String(v));
+  await button(lab,"Apply").tap();
+  await expect(meet).toHaveAttribute("data-meeting","(-36, 48)");
+  const visible=await meet.evaluate(marker=>{
+    const box=(marker as SVGGraphicsElement).getBBox();
+    const clip=marker.closest("svg")!.querySelector<SVGRectElement>("clipPath rect")!.getBBox();
+    return box.x>=clip.x&&box.y>=clip.y&&box.x+box.width<=clip.x+clip.width&&box.y+box.height<=clip.y+clip.height;
+  });
+  expect(visible).toBe(true);
+  await button(lab,"Edit").tap();
+  for(const [i,v] of [-5,-4,12,-4,-3,-12].entries())await controls.nth(i).fill(String(v));
+  await button(lab,"Apply").tap();
+  await expect(meet).toHaveAttribute("data-meeting","(84, -108)");
+  await expect(lab.locator("svg text").filter({hasText:"-120"})).toHaveCount(1);
+  const leftMargin=await lab.getByRole("img").evaluate(svg=>Math.min(
+    ...Array.from(svg.querySelectorAll("text"),t=>t.getBoundingClientRect().left-svg.getBoundingClientRect().left)));
+  expect(leftMargin).toBeGreaterThan(0);
   await fits(page);
   await ctx.close();
 });

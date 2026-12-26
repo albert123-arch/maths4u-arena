@@ -335,6 +335,7 @@ import {amLogGraphLabs} from "./public-am-log-graphs-tools";
 import {amLogLawLabs} from "./public-am-log-laws-tools";
 import {amChangeBaseLabs} from "./public-am-change-base-tools";
 import {amExpEquationsLabs} from "./public-am-exp-equations-tools";
+import {amStraightLinesLabs} from "./public-am-straight-lines-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -626,6 +627,7 @@ export const activities={
   ...amLogLawLabs,
   ...amChangeBaseLabs,
   ...amExpEquationsLabs,
+  ...amStraightLinesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

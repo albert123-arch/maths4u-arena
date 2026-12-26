@@ -27,13 +27,15 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"6.2b",name:"Changing the base of a logarithm",
     path:"/lessons/0606/change-of-base",id:"amChangeBase",anchor:"show",topic:"addmaths-0606-logs-change-of-base"},
   {programme:"0606",section:"6.3",name:"Solving exponential equations",
-    path:"/lessons/0606/solving-exponential-equations",id:"amExpEquations",anchor:"show",topic:"addmaths-0606-logs-exp-equations"}
+    path:"/lessons/0606/solving-exponential-equations",id:"amExpEquations",anchor:"show",topic:"addmaths-0606-logs-exp-equations"},
+  {programme:"0606",section:"7.1",name:"Equations of straight lines",
+    path:"/lessons/0606/equations-of-straight-lines",id:"amStraightLines",anchor:"show",topic:"addmaths-0606-lines-line-equations-intersection"}
 ];
 
 export const additionalBook={
   code:"0606",title:"Additional Mathematics",level:"Cambridge IGCSE",store:"0606",
   course:additionalLessons,
-  chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions"} as Record<string,string>,
+  chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 
