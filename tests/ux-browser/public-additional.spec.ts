@@ -11,6 +11,7 @@ import {amLogarithmsDeck} from "../../src/lib/public-am-logarithms-deck";
 import {amLogGraphsDeck} from "../../src/lib/public-am-log-graphs-deck";
 import {amLogLawsDeck} from "../../src/lib/public-am-log-laws-deck";
 import {amChangeBaseDeck} from "../../src/lib/public-am-change-base-deck";
+import {amExpEquationsDeck} from "../../src/lib/public-am-exp-equations-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -646,6 +647,54 @@ test("0606 6.2b touch changes calculator keys, exchanges powers and tests a canc
   await expect(lab.locator("[data-match]")).toHaveAttribute("data-match","0");
   await button(lab,"Test w = 0").tap();
   await expect(lab.locator("td")).toHaveText(["0","1","0"]);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amExpEquationsDeck,"Solve by rewriting two powers in one base",[
+  [1,[3,1,3,3,-1],/One crossing\. x ≈ 3\. The common exponent is about 6/],
+  [12,[4,5,-2,0,1,3],/Required power value ≈ 0\.4.*Solution x ≈ 0\.45814537/],
+  [17,[18,6,2,2,-2],/meet at x ≈ −2\. The trial gives equality/],
+  [22,[2,-10,9],/Two solutions\. x ≈ 0 or 2/]
+]);
+
+test("0606 6.3 touch checks crossings, the positive gate, an overtaking round and inadmissible roots",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amExpEquationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amExpEquationsDeck.fullLesson[n-1].title);
+  };
+  await visit(1);
+  await expect(lab.locator("[data-crossing]")).toHaveAttribute("data-crossing","5");
+  await button(lab,"Match slopes").tap();
+  await expect(lab).toContainText("Parallel lines");
+  await expect(lab.locator("[data-crossing]")).toHaveCount(0);
+  await button(lab,"Reverse k").tap();
+  await expect(lab.locator("[data-crossing]")).toHaveAttribute("data-crossing","-0.75");
+  await visit(12);
+  await button(lab,"T = d").tap();
+  await expect(lab.locator("[data-positive]")).toHaveAttribute("data-positive","false");
+  await expect(lab.locator("td").last()).toHaveText("None");
+  await button(lab,"T = d + 1").tap();
+  await button(lab,"Base 3").tap();
+  await expect(lab.locator("td").last()).toHaveText("0");
+  await visit(21);
+  await expect(lab.locator("td")).toHaveText(["3","375","459"]);
+  await button(lab,"Add one").tap();
+  await expect(lab.locator("td")).toHaveText(["4","1875","1377"]);
+  await button(lab,"Match rates").tap();
+  await button(lab,"Match starts").tap();
+  await expect(lab.locator("[data-equal]")).toHaveAttribute("data-equal","true");
+  await visit(22);
+  await expect(lab.locator("[data-accepted=true]")).toHaveCount(2);
+  await button(lab,"Base ½").tap();
+  await expect(lab.locator("td")).toHaveText(["2","−1","4","−2"]);
+  await button(lab,"Reflect roots").tap();
+  await expect(lab.locator("[data-accepted=false]")).toHaveCount(2);
+  await button(lab,"Set q = 0").tap();
+  await expect(lab.locator("td")).toHaveText(["−6","Reject","0","Reject"]);
   await fits(page);
   await ctx.close();
 });

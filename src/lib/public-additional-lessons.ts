@@ -25,7 +25,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"6.2a",name:"Laws of logarithms",
     path:"/lessons/0606/laws-of-logarithms",id:"amLogLaws",anchor:"show",topic:"addmaths-0606-logs-log-laws"},
   {programme:"0606",section:"6.2b",name:"Changing the base of a logarithm",
-    path:"/lessons/0606/change-of-base",id:"amChangeBase",anchor:"show",topic:"addmaths-0606-logs-change-of-base"}
+    path:"/lessons/0606/change-of-base",id:"amChangeBase",anchor:"show",topic:"addmaths-0606-logs-change-of-base"},
+  {programme:"0606",section:"6.3",name:"Solving exponential equations",
+    path:"/lessons/0606/solving-exponential-equations",id:"amExpEquations",anchor:"show",topic:"addmaths-0606-logs-exp-equations"}
 ];
 
 export const additionalBook={
