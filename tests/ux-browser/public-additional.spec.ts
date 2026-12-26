@@ -66,6 +66,7 @@ import {amReciprocalTrigDeck} from "../../src/lib/public-am-reciprocal-trig-deck
 import {amAmplitudePeriodDeck} from "../../src/lib/public-am-amplitude-period-deck";
 import {amScaledWavesDeck} from "../../src/lib/public-am-scaled-waves-deck";
 import {amTangentGraphsDeck} from "../../src/lib/public-am-tangent-graphs-deck";
+import {amTrigIdentitiesDeck} from "../../src/lib/public-am-trig-identities-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1674,6 +1675,64 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amTrigIdentitiesDeck,"Read an exact trigonometric value",[
+  [1,[90,2],/Sine squared ≈ 1.+Cosine squared ≈ 0/],
+  [6,[5,1,0,2],/Cannot divide by zero/],
+  [12,[2,-1,4,0,2],/Coefficient 3.+Constant -4.+sin A ≠ 0/],
+  [17,[1,4,1,1,2],/2 solutions.+≈0.644, ≈2.50/],
+  [22,[0,1,1,1,0,2],/3 lost · 2 left.+Lost at 0°, 180°, 360°/]
+]);
+
+test("0606 10.4 touch preserves squares, rejects zero division and restores lost roots",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amTrigIdentitiesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amTrigIdentitiesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-identity-result]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await tap("Reflect in x-axis");
+  await expect(result).toContainText("Unit circle · 210°");
+  await expect(result).toContainText("Sine squared ≈ 0.25");
+  await touch(220,56);
+  await expect(lab.locator("[data-angle]")).toHaveAttribute("data-angle","90");
+  await visit(9);
+  await expect(result).toContainText("Cannot divide by zero");
+  await tap("Divide by sin²");
+  await expect(result).toContainText("cosec² = 1. cot² = 0");
+  await tap("Swap legs");
+  await expect(result).toContainText("Cannot divide by zero");
+  await visit(12);
+  await tap("Keep the other ratio");
+  await expect(result).toContainText("Coefficient -1. Constant 3");
+  await visit(17);
+  await touch(200,179);
+  await expect(result).toContainText("45°, 135°");
+  await tap("Next interval");
+  await expect(lab.locator("[data-solution]")).toHaveCount(4);
+  await visit(22);
+  await expect(lab.locator("[data-open]")).toHaveCount(1);
+  await tap("Try division");
+  await expect(lab.locator("[data-lost]")).toHaveCount(2);
+  await tap("Include right end");
+  await expect(lab.locator("[data-lost]")).toHaveCount(3);
+  await tap("Restore factor");
+  await expect(lab.locator("[data-solution]")).toHaveCount(5);
+  await expect(lab.locator("[data-lost]")).toHaveCount(0);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

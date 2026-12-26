@@ -3645,3 +3645,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §10.3, table 26 row 5. Locate vertical asymptotes, construct a branch, change one transformation, trim the window and read a horizontal cut. Six worked examples and 30 original questions, with 21 selected for the hour.
 - Independently checked every answer, example and home task using sine and cosine. Compared 20,130 previous questions and four bank files. Verified 10,776 SVG renders and 21,120 asymptote labels. Fixed a duplicate axis tick on the single-branch view and rechecked all 72 mobile intersection windows.
 - Passed 1,266 native tests, TypeScript, ESLint, Webpack and 12 Edge tests. Checked 163 Night states, 37 drag positions, 375 and 1280 px, classroom controls, themes, A4 and all worked solutions without JavaScript. Both Practice views, 80 mappings and 22 local checksums matched.
+
+### 2026-12-27 · 0606 Trigonometry · 10.4 Using trigonometric identities
+
+- SoW 2025–27 §10.4, table 26 row 6. Use a quadrant to recover signs, divide the unit-circle identity safely, rewrite in one ratio and preserve zero factors when solving. Six worked examples and 30 original questions with 21 selected for the hour.
+- Independently checked all answers, examples and home tasks. Compared 20,160 earlier questions and four bank files. Verified 2,946 SVG renders, 165 Night states and 79 touch positions. Corrected the touch test to expect 210° after reflecting 150° in the horizontal axis.
+- Passed 1,270 native tests, TypeScript, ESLint, Webpack and 12 Edge tests including 375 and 1280 px, themes, A4 and solutions without JavaScript. Checked the classroom controls. Both Practice views, 89 mappings and 22 local checksums matched.

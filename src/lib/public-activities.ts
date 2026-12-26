@@ -389,6 +389,7 @@ import {amReciprocalTrigLabs} from "./public-am-reciprocal-trig-tools";
 import {amAmplitudePeriodLabs} from "./public-am-amplitude-period-tools";
 import {amScaledWavesLabs} from "./public-am-scaled-waves-tools";
 import {amTangentGraphsLabs} from "./public-am-tangent-graphs-tools";
+import {amTrigIdentitiesLabs} from "./public-am-trig-identities-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -734,6 +735,7 @@ export const activities={
   ...amAmplitudePeriodLabs,
   ...amScaledWavesLabs,
   ...amTangentGraphsLabs,
+  ...amTrigIdentitiesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
