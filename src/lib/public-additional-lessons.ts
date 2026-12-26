@@ -133,7 +133,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"10.2",name:"Amplitude and period",
     path:"/lessons/0606/amplitude-and-period",id:"amAmplitudePeriod",anchor:"show",topic:"addmaths-0606-trig-periodic-graphs"},
   {programme:"0606",section:"10.3a",name:"Sketching sine and cosine graphs",
-    path:"/lessons/0606/sketching-sine-and-cosine-graphs",id:"amScaledWaves",anchor:"show",topic:"addmaths-0606-trig-scaled-waves"}
+    path:"/lessons/0606/sketching-sine-and-cosine-graphs",id:"amScaledWaves",anchor:"show",topic:"addmaths-0606-trig-scaled-waves"},
+  {programme:"0606",section:"10.3b",name:"Sketching tangent graphs",
+    path:"/lessons/0606/sketching-tangent-graphs",id:"amTangentGraphs",anchor:"show",topic:"addmaths-0606-trig-tangent-modulus"}
 ];
 
 export const additionalBook={

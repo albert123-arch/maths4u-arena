@@ -65,6 +65,7 @@ import {amUnitCircleDeck} from "../../src/lib/public-am-unit-circle-deck";
 import {amReciprocalTrigDeck} from "../../src/lib/public-am-reciprocal-trig-deck";
 import {amAmplitudePeriodDeck} from "../../src/lib/public-am-amplitude-period-deck";
 import {amScaledWavesDeck} from "../../src/lib/public-am-scaled-waves-deck";
+import {amTangentGraphsDeck} from "../../src/lib/public-am-tangent-graphs-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1673,6 +1674,65 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amTangentGraphsDeck,"Label the vertical asymptotes",[
+  [1,[3,0,2,1,2],/Asymptote · no height.+x = −π\/6, π\/6/],
+  [7,[2,-1,-4,0,2],/Point fits.+Point \(−22.5°, −4\)/],
+  [12,[2,10,-1,1,2],/Centre height -1 · period 2π\/3/],
+  [17,[2,-6,6,0,2],/4 asymptotes · 3 pieces/],
+  [23,[7,1,-1,1,2],/2 intersections.+x = 3π\/16, 7π\/16/]
+]);
+
+test("0606 10.3b touch distinguishes labelled gaps, open boundaries and actual curve hits",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amTangentGraphsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amTangentGraphsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-branch-result]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  const poles=lab.locator("[data-asymptote]"),pieces=lab.locator("[data-branch=wave]");
+  await visit(1);
+  await expect(result).toContainText("Asymptote · no height");
+  await touch(91,165);
+  await expect(result).toContainText("Height 1");
+  await tap("Use radians");
+  await expect(poles).toHaveText(["π/2","3π/2"]);
+  await visit(7);
+  await touch(316,147);
+  await expect(result).toContainText("Point fits");
+  await tap("Next point");
+  await expect(result).toContainText("Try y = −1");
+  await visit(12);
+  await tap("Move up");
+  await expect(result).toContainText("Centre height -2");
+  await expect(poles).toHaveText(["−270°","270°"]);
+  await visit(17);
+  await expect(poles).toHaveCount(2);
+  await expect(pieces).toHaveCount(1);
+  await tap("Extend right");
+  await expect(pieces).toHaveCount(2);
+  await touch(106,100);
+  await expect(pieces).toHaveCount(3);
+  await visit(23);
+  await expect(lab.locator("[data-hit]")).toHaveCount(2);
+  await tap("Next level");
+  await expect(result).toContainText("135°, 315°");
+  await tap("Next interval");
+  await expect(lab.locator("[data-hit]")).toHaveCount(1);
+  await expect(lab.locator("[data-axis-mark]")).toHaveText(["−90°","0°","90°"]);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
