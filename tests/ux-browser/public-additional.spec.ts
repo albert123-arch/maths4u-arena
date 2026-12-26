@@ -59,6 +59,7 @@ import {amMixedCircularDeck} from "../../src/lib/public-am-mixed-circular-deck";
 import {amCircleEquationsDeck} from "../../src/lib/public-am-circle-equations-deck";
 import {amCircleConditionsDeck} from "../../src/lib/public-am-circle-conditions-deck";
 import {amLineCircleDeck} from "../../src/lib/public-am-line-circle-deck";
+import {amCircleTangentsDeck} from "../../src/lib/public-am-circle-tangents-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1667,6 +1668,64 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amCircleTangentsDeck,"The tangent perpendicular to a sloping radius",[
+  [1,[3,0,2],/Tangent x = 2\. Vertical tangent/],
+  [6,[2,2,1,2],/Tangent at P\. The directions are perpendicular/],
+  [12,[3,2,2,2],/At P, 3x\+4y = 24\. At Q \(-6, -2\), 3x\+4y = -26/],
+  [17,[3,8,-5,2],/OM = 4\. Two crossings/],
+  [23,[3,6,10,2],/Two tangents\. Each squared tangent length is 64/]
+]);
+
+test("0606 8.3 touch rotates the contact, corrects a line and counts outside tangents",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amCircleTangentsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amCircleTangentsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-tangent-report]"),lines=lab.locator("[data-through]"),extra=lab.locator("[data-extra]");
+  await visit(1);
+  await tap("Quarter turn");
+  await expect(lines).toHaveAttribute("data-through","-3,4");
+  const svg=lab.locator("svg[role=img]").first(),rect=await svg.boundingBox();
+  await svg.tap({position:{x:220*rect!.width/440,y:130*rect!.height/406}});
+  await expect(result).toContainText("Tangent y = 5");
+  await visit(6);
+  await expect(extra).toHaveCount(1);
+  await tap("Make perpendicular");
+  await expect(extra).toHaveCount(0);
+  await expect(lab.locator("[data-normal]")).toHaveCount(1);
+  await tap("Try next line");
+  await expect(extra).toHaveCount(1);
+  await visit(12);
+  await tap("At Q");
+  await expect(lines).toHaveAttribute("data-through","-2,-4");
+  await tap("Show pair");
+  await expect(lines).toHaveCount(2);
+  await visit(17);
+  await tap("Move in");
+  await expect(result).toContainText("Two crossings");
+  await tap("Move out");
+  await expect(result).toContainText("No crossing");
+  await tap("Touch");
+  await expect(result).toContainText("Contact (4, 3)");
+  await visit(23);
+  await tap("Inside");
+  await expect(lines).toHaveCount(0);
+  await tap("On circle");
+  await expect(lines).toHaveCount(1);
+  await tap("Outside");
+  await expect(lines).toHaveCount(2);
+  await expect(lab.locator("[data-normal]")).toHaveCount(2);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

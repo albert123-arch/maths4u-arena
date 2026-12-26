@@ -121,7 +121,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"8.1b",name:"Finding a circle from geometric conditions",
     path:"/lessons/0606/finding-a-circle-from-geometric-conditions",id:"amCircleConditions",anchor:"show",topic:"addmaths-0606-circles-equations-of-circles"},
   {programme:"0606",section:"8.2",name:"A straight line and a circle",
-    path:"/lessons/0606/a-straight-line-and-a-circle",id:"amLineCircle",anchor:"show",topic:"addmaths-0606-circles-intersections-with-a-line"}
+    path:"/lessons/0606/a-straight-line-and-a-circle",id:"amLineCircle",anchor:"show",topic:"addmaths-0606-circles-intersections-with-a-line"},
+  {programme:"0606",section:"8.3",name:"Tangents to a circle",
+    path:"/lessons/0606/tangents-to-a-circle",id:"amCircleTangents",anchor:"show",topic:"addmaths-0606-circles-equations-of-tangents"}
 ];
 
 export const additionalBook={
