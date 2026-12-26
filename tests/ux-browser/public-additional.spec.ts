@@ -50,6 +50,7 @@ import {amArithmeticSumsDeck} from "../../src/lib/public-am-arithmetic-sums-deck
 import {amGeometricTermsDeck} from "../../src/lib/public-am-geometric-terms-deck";
 import {amGeometricSumsDeck} from "../../src/lib/public-am-geometric-sums-deck";
 import {amInfiniteSeriesDeck} from "../../src/lib/public-am-infinite-series-deck";
+import {amRadiansDeck} from "../../src/lib/public-am-radians-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1657,6 +1658,89 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amRadiansDeck,"Measuring a turn in two units",[
+  [1,[4,10,2],/Angle = 5\/2 rad/],
+  [6,[105,0,2],/105° = 7π\/12 rad/],
+  [12,[6,2,1,2],/Card 2 matches\. 210° = 7π\/6 rad/],
+  [17,[15,86,2],/Nearest degree = 86°\. Your trial matches/],
+  [22,[60,4,2],/Each equal part = 75° = 5π\/12 rad/]
+]);
+
+test("0606 9.1a touch wraps a radius, moves the dial, matches both units and shares a turn",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amRadiansDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amRadiansDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const answer=lab.locator("[data-angle-result]");
+  const value=(v:string)=>expect(answer).toHaveAttribute("data-angle-result",v);
+  const point=async(x:number,y:number)=>{
+    const svg=lab.locator("svg[role=img]").first();
+    const rect=await svg.boundingBox();
+    await svg.tap({position:{x:x*rect!.width/440,y:y*rect!.height/410}});
+  };
+  await visit(2);
+  await tap("Explain");
+  await expect(answer).toHaveCount(0);
+  await tap("Check angle");
+  await value("3/2");
+  await tap("Match radius");
+  await value("1");
+  await tap("Shorten arc");
+  await value("5/6");
+  await visit(6);
+  await point(108,174);
+  await expect(lab.locator("[data-degrees]")).toHaveAttribute("data-degrees","180");
+  await tap("Check angle");
+  await value("π");
+  await tap("Full turn");
+  await value("2π");
+  await tap("Zero turn");
+  await value("0");
+  await point(220,286);
+  await value("3π/2");
+  await tap("Swap units");
+  await value("270");
+  await visit(12);
+  const card=(i:number)=>lab.locator('[data-card="'+i+'"]');
+  await card(1).tap();
+  await expect(lab).toContainText("Try another card");
+  await card(3).tap();
+  await expect(lab).toContainText("The arcs match");
+  await tap("Swap units");
+  await expect(card(3)).toHaveAttribute("aria-pressed","true");
+  await tap("Check angle");
+  await value("135");
+  await card(3).tap();
+  await expect(lab.locator("[data-trial]")).toHaveCount(0);
+  await tap("Next round");
+  await value("72");
+  await visit(17);
+  await expect(lab.locator("svg[role=img]")).toHaveAccessibleName("Compare 1 radian with 60 degrees");
+  await point(134,174);
+  await expect(lab.locator("[data-trial]")).toHaveAttribute("data-trial","180");
+  await tap("Lower estimate");
+  await expect(lab.locator("[data-trial]")).toHaveAttribute("data-trial","179");
+  await tap("Check angle");
+  await value("57");
+  await visit(20);
+  await tap("Check angle");
+  await expect(answer).toContainText("4.8 rad ≈ 275.01974°");
+  await visit(22);
+  await expect(lab.locator("[data-piece]")).toHaveCount(3);
+  await tap("Check angle");
+  await value("4π/9");
+  await tap("More parts");
+  await value("π/3");
+  await tap("Change sector");
+  await value("5π/16");
   await fits(page);
   await ctx.close();
 });

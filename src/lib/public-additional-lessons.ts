@@ -103,7 +103,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"12.4d",name:"Finite geometric series",
     path:"/lessons/0606/finite-geometric-series",id:"amGeometricSums",anchor:"show",topic:"addmaths-0606-series-geometric-progressions"},
   {programme:"0606",section:"12.5",name:"Convergence and sums to infinity",
-    path:"/lessons/0606/convergence-and-sums-to-infinity",id:"amInfiniteSeries",anchor:"show",topic:"addmaths-0606-series-infinite-series"}
+    path:"/lessons/0606/convergence-and-sums-to-infinity",id:"amInfiniteSeries",anchor:"show",topic:"addmaths-0606-series-infinite-series"},
+  {programme:"0606",section:"9.1a",name:"Angles in radians",
+    path:"/lessons/0606/angles-in-radians",id:"amRadians",anchor:"show",topic:"addmaths-0606-circular-angles-in-radians"}
 ];
 
 export const additionalBook={
@@ -111,7 +113,7 @@ export const additionalBook={
   course:additionalLessons,
   chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs",
     "4":"Equations, inequalities and graphs","3":"Factors of polynomials","5":"Simultaneous equations",
-    "11":"Permutations and combinations","12":"Series"} as Record<string,string>,
+    "11":"Permutations and combinations","12":"Series","9":"Circular measure"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 
