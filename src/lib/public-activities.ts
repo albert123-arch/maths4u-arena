@@ -369,6 +369,7 @@ import {amTargetCoefficientsLabs} from "./public-am-target-coefficients-tools";
 import {amGeneralTermLabs} from "./public-am-general-term-tools";
 import {amRecogniseProgressionsLabs} from "./public-am-recognise-progressions-tools";
 import {amArithmeticTermsLabs} from "./public-am-arithmetic-terms-tools";
+import {amArithmeticSumsLabs} from "./public-am-arithmetic-sums-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -694,6 +695,7 @@ export const activities={
   ...amGeneralTermLabs,
   ...amRecogniseProgressionsLabs,
   ...amArithmeticTermsLabs,
+  ...amArithmeticSumsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

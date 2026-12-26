@@ -46,6 +46,7 @@ import {amTargetCoefficientsDeck} from "../../src/lib/public-am-target-coefficie
 import {amGeneralTermDeck} from "../../src/lib/public-am-general-term-deck";
 import {amRecogniseProgressionsDeck} from "../../src/lib/public-am-recognise-progressions-deck";
 import {amArithmeticTermsDeck} from "../../src/lib/public-am-arithmetic-terms-deck";
+import {amArithmeticSumsDeck} from "../../src/lib/public-am-arithmetic-sums-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1654,6 +1655,91 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amArithmeticSumsDeck,"Find a specified arithmetic term",[
+  [1,[2,4,4,2],/Last term = 14\. Sum = 32/],
+  [6,[7,10,0,2],/Last term = -10\. Sum = -10/],
+  [12,[15,3,4,2],/Positions 4 to 7 total 64/],
+  [17,[7,2,2],/First term = 5\. Difference = 4/],
+  [22,[7,8,2],/Total = 96\. Target met exactly/]
+]);
+
+test("0606 12.4b touch pairs rows, moves the cut, tests dependent clues and checks the plan boundary",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amArithmeticSumsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amArithmeticSumsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const answer=lab.locator("[data-sum-result]");
+  const value=(v:string)=>expect(answer).toHaveAttribute("data-sum-result",v);
+  await visit(1);
+  await expect(lab.locator("[data-column]")).toHaveCount(5);
+  await tap("Pair rows");
+  await expect(lab.locator("[data-column]").nth(2).locator("text").last()).toHaveText("20");
+  await expect(answer).toHaveCount(0);
+  await tap("Check sum");
+  await value("50");
+  await tap("One more");
+  await value("69");
+  await visit(6);
+  await tap("Explain");
+  await expect(lab.locator("[data-average]")).toHaveAttribute("data-average","31");
+  await tap("Check sum");
+  await value("434");
+  await tap("Use endpoints");
+  await value("434");
+  await tap("One fewer");
+  await value("377");
+  await visit(12);
+  await tap("Check sum");
+  await value("125");
+  await tap("Move cut");
+  await expect(lab.locator("[data-split]")).toHaveAttribute("data-split","4");
+  await value("145");
+  await visit(13);
+  await tap("Check sum");
+  await value("36");
+  await tap("Move cut");
+  await expect(lab.locator("[data-split]")).toHaveCount(0);
+  await value("9");
+  await visit(17);
+  for(let i=0;i<4;i++)await tap("Increase trial");
+  await expect(lab).toContainText("Both clues met");
+  await tap("Check sum");
+  await value("unique");
+  await expect(answer).toContainText("First term = 5. Difference = 3.");
+  await visit(20);
+  await tap("Check sum");
+  await value("many");
+  await tap("Decrease trial");
+  await expect(lab).toContainText("Both clues met");
+  await tap("Next clues");
+  await value("none");
+  await visit(24);
+  await tap("Check sum");
+  await tap("Next position");
+  await value("88");
+  await tap("Next position");
+  await value("90");
+  await tap("Next position");
+  await value("90");
+  await tap("Next position");
+  await value("outside");
+  await tap("Next plan");
+  await expect(answer).toContainText("ends at position 8");
+  await visit(27);
+  await tap("Check sum");
+  await expect(answer).toContainText("35 below target");
+  await fits(page);
+  await page.goto(amArithmeticSumsDeck.reader+"#notes");
+  for(const d of [amArithmeticTermsDeck,amArithmeticSumsDeck]){
+    await expect(page.getByRole("link",{name:d.name+" · Start 60 min lesson →",exact:true})).toHaveAttribute("href",d.path+"#show/60");
+  }
   await ctx.close();
 });
 

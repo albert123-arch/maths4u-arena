@@ -95,7 +95,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"12.3",name:"Arithmetic and geometric progressions",
     path:"/lessons/0606/arithmetic-and-geometric-progressions",id:"amRecogniseProgressions",anchor:"show",topic:"addmaths-0606-series-sequence-models"},
   {programme:"0606",section:"12.4a",name:"Arithmetic terms and missing values",
-    path:"/lessons/0606/arithmetic-terms-and-missing-values",id:"amArithmeticTerms",anchor:"show",topic:"addmaths-0606-series-arithmetic-progressions"}
+    path:"/lessons/0606/arithmetic-terms-and-missing-values",id:"amArithmeticTerms",anchor:"show",topic:"addmaths-0606-series-arithmetic-progressions"},
+  {programme:"0606",section:"12.4b",name:"Arithmetic series and sums",
+    path:"/lessons/0606/arithmetic-series-and-sums",id:"amArithmeticSums",anchor:"show",topic:"addmaths-0606-series-arithmetic-progressions"}
 ];
 
 export const additionalBook={
