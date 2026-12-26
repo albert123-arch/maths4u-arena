@@ -47,6 +47,7 @@ import {amGeneralTermDeck} from "../../src/lib/public-am-general-term-deck";
 import {amRecogniseProgressionsDeck} from "../../src/lib/public-am-recognise-progressions-deck";
 import {amArithmeticTermsDeck} from "../../src/lib/public-am-arithmetic-terms-deck";
 import {amArithmeticSumsDeck} from "../../src/lib/public-am-arithmetic-sums-deck";
+import {amGeometricTermsDeck} from "../../src/lib/public-am-geometric-terms-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1654,6 +1655,88 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amGeometricTermsDeck,"Find a specified geometric term",[
+  [1,[4,3,4,2],/Position 4 gives 108/],
+  [6,[8,5,0,2],/Position 5 gives -1/],
+  [12,[7,0,2],/Ratio -2 gives first term 7\. Ratio 2 gives first term 7/],
+  [17,[7,-3,2],/GP\. Ratio = -1/],
+  [22,[7,4,2],/Cycle 4 gives 192/]
+]);
+
+test("0606 12.4c touch counts multiplications and checks sign, zero, competing roots and time origin",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amGeometricTermsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amGeometricTermsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const answer=lab.locator("[data-geo-result]");
+  const value=(v:string)=>expect(answer).toHaveAttribute("data-geo-result",v);
+  await visit(1);
+  await expect(lab.locator("[data-step]")).toHaveCount(5);
+  await tap("Explain");
+  await expect(answer).toHaveCount(0);
+  await expect(lab.locator('[data-place="6"]')).toContainText("?");
+  await tap("Check rule");
+  await value("96");
+  await tap("Next position");
+  await value("192");
+  await visit(6);
+  await expect(lab.locator("[data-term]")).toHaveCount(5);
+  await tap("Check rule");
+  await value("-0.5");
+  await tap("Reverse sign");
+  await value("0.5");
+  await tap("Next position");
+  await value("0.25");
+  await tap("Reverse sign");
+  await value("0.25");
+  await visit(13);
+  await tap("Increase ratio");
+  await tap("Increase ratio");
+  await expect(lab).toContainText("Both clues met");
+  await tap("Reverse trial");
+  await expect(lab).toContainText("Both clues met");
+  await tap("Check rule");
+  await value("2");
+  await tap("Next clues");
+  await value("1");
+  await tap("Next clues");
+  await value("0");
+  await visit(19);
+  await tap("Check rule");
+  await value("no");
+  await expect(answer).toContainText("zero cannot produce");
+  await tap("Increase x");
+  await tap("Increase x");
+  await value("yes");
+  await tap("Next triple");
+  await value("no");
+  await tap("Decrease x");
+  await value("yes");
+  await visit(22);
+  await tap("Check rule");
+  await value("256");
+  await tap("Next situation");
+  await value("outside");
+  await tap("Previous position");
+  await value("243");
+  for(let i=0;i<5;i++)await tap("Previous position");
+  await value("1024");
+  await tap("Next position");
+  await value("768");
+  await visit(27);
+  await expect(lab.locator("[data-other]")).toHaveCount(6);
+  await tap("Check rule");
+  await tap("Next position");
+  await value("27");
+  await expect(answer).toContainText("Arithmetic model = 25.");
   await fits(page);
   await ctx.close();
 });

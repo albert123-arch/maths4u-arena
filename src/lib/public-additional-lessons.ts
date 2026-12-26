@@ -97,7 +97,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"12.4a",name:"Arithmetic terms and missing values",
     path:"/lessons/0606/arithmetic-terms-and-missing-values",id:"amArithmeticTerms",anchor:"show",topic:"addmaths-0606-series-arithmetic-progressions"},
   {programme:"0606",section:"12.4b",name:"Arithmetic series and sums",
-    path:"/lessons/0606/arithmetic-series-and-sums",id:"amArithmeticSums",anchor:"show",topic:"addmaths-0606-series-arithmetic-progressions"}
+    path:"/lessons/0606/arithmetic-series-and-sums",id:"amArithmeticSums",anchor:"show",topic:"addmaths-0606-series-arithmetic-progressions"},
+  {programme:"0606",section:"12.4c",name:"Geometric terms and ratios",
+    path:"/lessons/0606/geometric-terms-and-ratios",id:"amGeometricTerms",anchor:"show",topic:"addmaths-0606-series-geometric-progressions"}
 ];
 
 export const additionalBook={
