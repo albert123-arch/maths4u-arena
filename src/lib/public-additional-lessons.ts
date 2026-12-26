@@ -65,7 +65,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"3.2a",name:"Polynomial long division",
     path:"/lessons/0606/polynomial-long-division",id:"amLongDivision",anchor:"show",topic:"addmaths-0606-factors-polynomials-long-division"},
   {programme:"0606",section:"3.2b",name:"Comparing coefficients and synthetic division",
-    path:"/lessons/0606/comparing-coefficients-and-synthetic-division",id:"amSynthetic",anchor:"show",topic:"addmaths-0606-factors-polynomials-known-factors"}
+    path:"/lessons/0606/comparing-coefficients-and-synthetic-division",id:"amSynthetic",anchor:"show",topic:"addmaths-0606-factors-polynomials-known-factors"},
+  {programme:"0606",section:"3.3",name:"Solving cubic equations",
+    path:"/lessons/0606/solving-cubic-equations",id:"amSolveCubics",anchor:"show",topic:"addmaths-0606-factors-polynomials-cubic-roots"}
 ];
 
 export const additionalBook={

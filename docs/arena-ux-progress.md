@@ -3432,3 +3432,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Completed the alternatives to long division in syllabus 3.2 and SoW 2025–27 table 13 row 4. Five SVG experiments connect a product grid to coefficient equations, synthetic rows, non-monic scaling and changing factor order. The 60-minute route uses 21 of 30 original questions and six examples.
 - Checked all answers, examples and homework independently by expansion and exact division. Compared both methods with long division and checked 6,207 SVG states and 210 additional Night touch states. No prompt matches across 19,080 earlier questions or the two unit banks.
 - Passed ESLint, TypeScript, 1,103 native tests, Webpack, standalone preparation and 12 Edge tests including 375 and 1280 widths, touch, no JavaScript and A4. Tested the 3.1b and 3.2b links on the shared reader, board fallback, notes and timer. Both Practice views, 90 task/version mappings and 22 local table checksums matched. Local only.
+
+### 2026-12-26 · 0606 Factors of polynomials · 3.3 Solving cubic equations
+
+- Covered syllabus 3.3 and SoW 2025–27 table 13 row 5. Six examples, 30 original questions and five SVG experiments address first factors, zero roots, multiplicity, exact surds and line intersections. The 60-minute route selects 21 questions.
+- Independently checked all answers, examples and homework with exact real roots and multiplicities. Verified 5,232 SVG states, 150 additional Night touch states and label bounds. No prompt matched the 19,110 earlier questions or either unit bank.
+- Passed ESLint, TypeScript, 1,108 native tests, Webpack, standalone preparation and 12 Edge tests across 375 and 1280 widths, touch, A4 and no JavaScript. Checked board fallback, timer and notes. Both Practice views, 87 mappings and 22 local table checksums matched.
+- Unit 3 review passed for all six lessons, 180 questions, 126 timed selections, 36 examples, 30 models, five readers and 387 distinct task/version mappings. Verified the directory, first timed questions, graphics, reader links and Practice headings. Local only.

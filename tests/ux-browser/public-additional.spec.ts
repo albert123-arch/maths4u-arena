@@ -31,6 +31,7 @@ import {amKnownFactorsDeck} from "../../src/lib/public-am-known-factors-deck";
 import {amRemaindersDeck} from "../../src/lib/public-am-remainders-deck";
 import {amLongDivisionDeck} from "../../src/lib/public-am-long-division-deck";
 import {amSyntheticDeck} from "../../src/lib/public-am-synthetic-deck";
+import {amSolveCubicsDeck} from "../../src/lib/public-am-solve-cubics-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1635,6 +1636,73 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amSolveCubicsDeck,"Reduce a cubic to a linear factor and a quadratic",[
+  [1,[3,2,2,-7,3,2],/Linear root -2\/3\. The quadratic gives x = 1\/2 or 3\. 3 distinct real solutions/],
+  [6,[0,1,-1,-12,1,2],/P\(1\) = -12\. Try another input/],
+  [12,[2,2,2],/Linear root 2\. The quadratic gives x = 2\. 1 distinct real solution\./],
+  [17,[-3,1,0,7,2],/Linear root -3\. The quadratic has no real roots/],
+  [23,[-2,1,-1,-6,-3,4,2],/Linear root -2\. The quadratic gives x = -2 or 3\. 2 distinct real solutions/]
+]);
+
+test("0606 3.3 touch tests roots, merges contacts, changes the discriminant and shifts a line",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amSolveCubicsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amSolveCubicsDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const dots=lab.locator("[data-root]"),factor=lab.locator("[data-factor]");
+  await visit(3);
+  await tap("Split");
+  await expect(factor).toHaveAttribute("data-factor","2x-1");
+  await tap("All roots");
+  await expect(dots).toHaveCount(3);
+  await expect(dots.nth(1)).toHaveAttribute("data-root","0.5");
+  await visit(6);
+  await tap("All roots");
+  await expect(dots).toHaveCount(0);
+  await expect(lab.locator("[data-trial]")).toHaveAttribute("data-trial","20");
+  await tap("Opposite input");
+  await expect(factor).toHaveAttribute("data-factor","x-1");
+  await expect(dots).toHaveCount(3);
+  await visit(8);
+  await tap("Test zero");
+  await tap("Divide");
+  await expect(factor).toHaveAttribute("data-factor","x");
+  await visit(12);
+  await tap("Multiplicity");
+  await expect(lab.locator("[data-multiplicity]")).toHaveAttribute("data-multiplicity","2");
+  await tap("Merge roots");
+  await expect(dots).toHaveCount(1);
+  await expect(lab.locator("[data-multiplicity]")).toHaveAttribute("data-multiplicity","3");
+  await tap("Separate roots");
+  await expect(dots).toHaveCount(2);
+  await visit(21);
+  await tap("Quadratic");
+  await expect(lab.locator("[data-curve]")).toHaveAttribute("data-curve","quadratic");
+  await expect(dots).toHaveCount(1);
+  await tap("Raise c");
+  await expect(dots).toHaveCount(0);
+  await tap("Exact roots");
+  await expect(dots).toHaveCount(1);
+  await tap("Lower c");
+  await expect(dots).toHaveCount(2);
+  await visit(24);
+  const contact=dots.first();
+  await expect(contact).toHaveAttribute("data-root","-2");
+  await tap("Reverse gradient");
+  await expect(contact).toHaveAttribute("data-root","-2");
+  await tap("Subtract");
+  await expect(lab.locator("[data-line]")).toHaveCount(0);
+  await tap("Solutions");
+  await expect(dots).toHaveCount(2);
+  await expect(lab.locator("[data-multiplicity]")).toHaveAttribute("data-multiplicity","2");
   await fits(page);
   await ctx.close();
 });
