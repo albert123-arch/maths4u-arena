@@ -43,7 +43,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"7.4c",name:"Finding and using straight-line models from data",
     path:"/lessons/0606/straight-line-models-from-data",id:"amDataModels",anchor:"show",topic:"addmaths-0606-lines-data-and-predictions"},
   {programme:"0606",section:"4.1a",name:"Linear modulus equations",
-    path:"/lessons/0606/linear-modulus-equations",id:"amLinearModulus",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-linear-modulus-equations"}
+    path:"/lessons/0606/linear-modulus-equations",id:"amLinearModulus",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-linear-modulus-equations"},
+  {programme:"0606",section:"4.1b",name:"Quadratic modulus equations",
+    path:"/lessons/0606/quadratic-modulus-equations",id:"amQuadraticModulus",anchor:"show",topic:"addmaths-0606-equations-inequalities-graphs-quadratic-modulus"}
 ];
 
 export const additionalBook={

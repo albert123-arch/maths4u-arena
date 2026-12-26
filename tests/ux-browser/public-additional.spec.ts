@@ -20,6 +20,7 @@ import {amLinearisingDeck} from "../../src/lib/public-am-linearising-deck";
 import {amRecoveryDeck} from "../../src/lib/public-am-recovery-deck";
 import {amDataModelsDeck} from "../../src/lib/public-am-data-models-deck";
 import {amLinearModulusDeck} from "../../src/lib/public-am-linear-modulus-deck";
+import {amQuadraticModulusDeck} from "../../src/lib/public-am-quadratic-modulus-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1156,6 +1157,63 @@ test("0606 4.1a touch reveals reflected points, candidate signs, shared arms and
   await button(lab,"Through origin").tap();
   await expect(lab.locator("[data-shared]")).toHaveCount(0);
   await expect(dots).toHaveAttribute("data-solution","1");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amQuadraticModulusDeck,"Use both signed levels of a quadratic modulus",[
+  [1,[2,1,3,0,2.5,1],/At x = 2.5, q = -5 and .q. = 5. Turning point of q at \(3\/4, 9\/8\)/],
+  [6,[2,0,-8,3,5,2],/q = 5 gives 2\. q = -5 gives 1\. In total · 3 distinct solutions/],
+  [17,[1,1,0,-4,2,1],/q = 2 gives 0\. q = -2 gives 0\. In total · 0 distinct solutions/],
+  [23,[1,0,0,-5,4,1,3,2],/In the interval · 2 distinct solutions/]
+]);
+
+test("0606 4.1b touch folds arcs, counts tangent roots and tests both endpoints",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amQuadraticModulusDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amQuadraticModulusDeck.fullLesson[n-1].title);
+  };
+  const dots=lab.locator("[data-root]"),cuts=lab.locator("[data-level]");
+  await visit(1);
+  await expect(lab.locator("tbody tr").nth(1).locator("td").last()).toHaveText("?");
+  await button(lab,"Reflect").tap();
+  await expect(lab.locator("[data-reflection]")).toHaveCount(3);
+  await expect(lab.locator("tbody tr").nth(1).locator("td").last()).toHaveText("8");
+  await button(lab,"Modulus only").tap();
+  await expect(lab.locator("[data-curve=original]")).toHaveCount(0);
+  await expect(lab.locator("[data-curve=folded]")).toHaveCount(1);
+  await visit(6);
+  await expect(cuts).toHaveCount(2);
+  await button(lab,"Fold graph").tap();
+  await expect(cuts).toHaveCount(1);
+  await expect(dots).toHaveCount(4);
+  await button(lab,"Exact roots").tap();
+  await expect(lab).toContainText("q = -6 · discriminant 16");
+  await visit(10);
+  await expect(cuts).toHaveCount(1);
+  await visit(15);
+  await expect(lab).toContainText("A modulus cannot be negative.");
+  await button(lab,"Exact roots").tap();
+  await expect(dots).toHaveCount(0);
+  await visit(21);
+  await button(lab,"Exact roots").tap();
+  await expect(dots).toHaveCount(4);
+  await button(lab,"At turn").tap();
+  await expect(lab).toContainText("Repeated root");
+  await expect(dots).toHaveCount(3);
+  await button(lab,"Above turn").tap();
+  await expect(dots).toHaveCount(2);
+  await button(lab,"Zero").tap();
+  await expect(lab).toContainText("q = 0 · discriminant 40");
+  await visit(23);
+  await button(lab,"Mark roots").tap();
+  await expect(dots).toHaveCount(3);
+  await expect(lab.locator("[data-outside]")).toHaveAttribute("data-outside","-3");
+  await button(lab,"Exact roots").tap();
+  await expect(lab).toContainText("In the interval · 3 distinct solutions.");
   await fits(page);
   await ctx.close();
 });
