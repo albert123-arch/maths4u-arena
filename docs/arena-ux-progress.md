@@ -3340,3 +3340,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Added `/lessons/0606/quadrilaterals-area-and-perimeter` and linked the existing areas reader. This completes the polygon work in SoW 2025–27 table 8 row 5 with six examples, 21 of 30 original questions in the hour and four SVG experiments on intercept triangles, quadrilateral proofs, sliding sides and scaled plots.
 - Independently checked all 30 answers, 8,281 line settings, 28,561 quadrilateral constructions, 124,488 signed-height cases, 54,400 plot settings and 7,327 SVG renders. No matching prompts among 18,630 prior questions and three local banks.
 - Passed ESLint, TypeScript, 1,026 native tests, Webpack, standalone preparation and 12 Edge tests. Checked 375 and 1280 px, 42 additional Night theme touch cases, board fallback, A4 and reading without JavaScript. Both Practice views, 90 task/version mappings and 22 local table checksums matched. Local only.
+
+### 2026-12-26 · 0606 Straight-line graphs · 7.4a Transforming relationships to straight-line form
+
+- Added `/lessons/0606/transforming-to-straight-line-form` with six worked examples, 21 of 30 original questions in the hour and links to the existing reader. Four SVG experiments track the same reading through changes of axes for power, exponential, reciprocal and quadratic expressions. This covers the forward direction of SoW 2025–27 table 8 row 6.
+- Independently checked all 30 answers, log bases, root restrictions, paired inputs, line extensions, rounding and 4,581 SVG renders. No matching prompts among 18,660 prior questions and three local banks.
+- Passed ESLint, TypeScript, 1,031 native tests, Webpack, standalone preparation and 12 Edge tests. Checked 375 and 1280 px, 93 additional Night theme touch states, board fallback, reading without JavaScript and A4. Both Practice views, 148 task/version mappings and 22 local table checksums matched. Local only.

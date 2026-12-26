@@ -16,6 +16,7 @@ import {amStraightLinesDeck} from "../../src/lib/public-am-straight-lines-deck";
 import {amParallelsDeck} from "../../src/lib/public-am-parallels-deck";
 import {amMidpointsDeck} from "../../src/lib/public-am-midpoints-deck";
 import {amPolygonsDeck} from "../../src/lib/public-am-polygons-deck";
+import {amLinearisingDeck} from "../../src/lib/public-am-linearising-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -928,6 +929,60 @@ test("0606 7.3b touch checks reflections, a constructed vertex, sliding sides an
   await expect(lab).toContainText("Actual area 60 m². Full boundary 30 m.");
   await button(lab,"Flatten edge").tap();
   await expect(lab).toContainText("Actual area 48 m². Full boundary 28 m.");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLinearisingDeck,"Linearise a reciprocal model",[
+  [3,[8,-2,3,4,0],/Gradient -2\. Line intercept 3\. Plotted point \(2, -1\)/],
+  [12,[4,8,3,1,1,0],/Gradient -3\. Line intercept 2\. Plotted point \(-1, 5\)/],
+  [20,[-5,8,2,2,1],/Gradient -5\. Line intercept 8\. Selected x has no real y/],
+  [23,[2,-3,1,2,2],/Gradient 2\. Line intercept -3\. Plotted point \(4, 5\)/]
+]);
+
+test("0606 7.4a touch follows a row through log changes, restricted roots and opposite inputs",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amLinearisingDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLinearisingDeck.fullLesson[n-1].title);
+  };
+  const plot=lab.locator("[data-plot]"),dot=lab.locator("[data-row]");
+  const row=(n:number)=>lab.locator("tbody tr").nth(n-1);
+  await visit(3);
+  await button(lab,"lg y only").tap();
+  await expect(plot).toHaveAttribute("data-plot","relation");
+  await button(lab,"Base 2").tap();
+  await expect(plot).toHaveAttribute("data-plot","line");
+  await expect(row(1).locator("td")).toHaveText(["16","-1","4"]);
+  await button(lab,"Use reciprocal of A").tap();
+  await expect(row(1).locator("td")).toHaveText(["1","-1","0"]);
+  await visit(12);
+  await button(lab,"Use reciprocal of b").tap();
+  await expect(row(3).locator("td")).toHaveText(["0.5","1","-1"]);
+  await row(1).getByRole("button").tap();
+  await expect(dot).toHaveAttribute("data-row","1");
+  await expect(row(1).locator("td")).toHaveText(["32","-1","5"]);
+  await visit(20);
+  await button(lab,"Both axes").tap();
+  await expect(lab.locator("[data-extension]")).toHaveAttribute("data-extension","2");
+  await expect(row(3).locator("td")).toHaveText(["-0.125","0.5","-0.5"]);
+  await button(lab,"Square root").tap();
+  await expect(dot).toHaveCount(0);
+  await expect(lab).toContainText("No real y at x = 2");
+  await button(lab,"Cube").tap();
+  await expect(dot).toHaveCount(1);
+  await visit(24);
+  const centre=await dot.getAttribute("cx");
+  await button(lab,"Opposite input").tap();
+  await expect(dot).toHaveAttribute("data-row","2");
+  await expect(dot).toHaveAttribute("cx",centre!);
+  await button(lab,"Original").tap();
+  await expect(dot).not.toHaveAttribute("cx",centre!);
+  await row(7).getByRole("button").tap();
+  await expect(dot).toHaveCount(0);
+  await expect(row(7).locator("td")).toHaveText(["—","3","—"]);
   await fits(page);
   await ctx.close();
 });
