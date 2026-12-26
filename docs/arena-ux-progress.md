@@ -3561,3 +3561,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §9.1, table 21 row 3. Derive arc length from the fraction of a turn. Trace a sector, recover a radius or angle and count the exposed edges of a circular band. Six examples, 21 timed questions in 60 minutes, 30 original questions in full and five SVG experiments.
 - The linked reader now gives each edge a single SVG title string. The four server-rendered labels match the hydrated labels in Edge, resolving the observed React 418 error. Practice and grading are unchanged.
 - Checked answers, examples and homework independently. Compared with 19,710 public questions and five unit files. Passed 1,208 native tests, ESLint, TypeScript, Webpack and 12 Edge tests at 375 and 1280 px, including A4, themes, resume, timed and no-JS reading. Checked 69,465 SVG renders, 444 Night touch states, 118 drag positions and a 1366 × 768 board. Both Practice views, 57 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Circular measure · 9.1c Sector areas and inverse problems
+
+- SoW 2025–27 §9.1, table 21 row 3. Derive area as a fraction of the disc, rearrange 4–64 wedges and relate the area to the arc. Test every quadratic root against the angular limit, including repeated roots and unattainable target areas. Six examples, 21 timed questions in 60 minutes, 30 original questions in full and five SVG models.
+- Verified all keys, examples and homework independently and compared prompts against 19,740 earlier questions and five unit files. Checked 6,957 SVG renders including wedge geometry, quadratic curves and admissible intersections.
+- Passed 1,213 native tests, ESLint, TypeScript, Webpack and 12 Edge tests at 375 and 1280 px. Verified themes, resume, no-JS reading, A4, all solutions, 474 Night touch states, 110 drag positions and an emulated 1366 × 768 board. Both Practice views, 56 mappings and 22 local table checksums matched.

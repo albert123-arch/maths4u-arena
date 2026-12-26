@@ -107,7 +107,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"9.1a",name:"Angles in radians",
     path:"/lessons/0606/angles-in-radians",id:"amRadians",anchor:"show",topic:"addmaths-0606-circular-angles-in-radians"},
   {programme:"0606",section:"9.1b",name:"Arc lengths and sector perimeters",
-    path:"/lessons/0606/arc-lengths-and-sector-perimeters",id:"amArcLengths",anchor:"show",topic:"addmaths-0606-circular-arcs-and-perimeters"}
+    path:"/lessons/0606/arc-lengths-and-sector-perimeters",id:"amArcLengths",anchor:"show",topic:"addmaths-0606-circular-arcs-and-perimeters"},
+  {programme:"0606",section:"9.1c",name:"Sector areas and inverse problems",
+    path:"/lessons/0606/sector-areas-and-inverse-problems",id:"amSectorAreas",anchor:"show",topic:"addmaths-0606-circular-areas-of-sectors"}
 ];
 
 export const additionalBook={

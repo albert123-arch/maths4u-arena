@@ -52,6 +52,7 @@ import {amGeometricSumsDeck} from "../../src/lib/public-am-geometric-sums-deck";
 import {amInfiniteSeriesDeck} from "../../src/lib/public-am-infinite-series-deck";
 import {amRadiansDeck} from "../../src/lib/public-am-radians-deck";
 import {amArcLengthsDeck} from "../../src/lib/public-am-arc-lengths-deck";
+import {amSectorAreasDeck} from "../../src/lib/public-am-sector-areas-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1660,6 +1661,87 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amSectorAreasDeck,"Using arc, area and radius together",[
+  [1,[9,60,2],/Fraction of disc = 1\/6\. Area = 27π\/2 cm²/],
+  [6,[4,15,2],/Area = 12 cm²\. Arc = 6 cm/],
+  [12,[2,1,2],/Radius = 10 cm/],
+  [17,[9,12,3,2],/Half the arc = 6 cm\. Area = 54 cm²/],
+  [22,[7,6,2],/6 cm at 3 rad and 9 cm at 4\/3 rad/]
+]);
+
+test("0606 9.1c touch changes the disc share, refines the wedges and tests every design outcome",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const visit=async(n:number)=>{
+    await page.goto(amSectorAreasDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amSectorAreasDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const result=lab.locator("[data-sector-result]");
+  const value=(v:string)=>expect(result).toHaveAttribute("data-sector-result",v);
+  const point=async(x:number,y:number)=>{
+    const svg=lab.locator("svg[role=img]").first();
+    const rect=await svg.boundingBox();
+    await svg.tap({position:{x:x*rect!.width/440,y:y*rect!.height/425}});
+  };
+  await visit(1);
+  await expect(lab.locator("[data-part=true]")).toHaveCount(6);
+  await tap("Explain");
+  await expect(result).toHaveCount(0);
+  await tap("Check sector");
+  await value("16π");
+  await tap("Remaining disc");
+  await value("48π");
+  await point(103,177);
+  await value("32π");
+  await visit(9);
+  await tap("Check sector");
+  await value("29.4");
+  await tap("Double radius");
+  await value("117.6");
+  await visit(12);
+  await tap("Check sector");
+  await value("1.5");
+  await tap("Radius and angle");
+  await value("8,1.5");
+  await tap("Next card");
+  await tap("Radius");
+  await value("10");
+  await visit(17);
+  await tap("Check sector");
+  for(const n of [4,8,16,32,64]){
+    if(n>4)await tap("Double pieces");
+    await expect(lab.locator("[data-wedge]")).toHaveCount(n);
+    await expect(lab.locator("[data-tile]")).toHaveCount(n);
+    await value("40");
+  }
+  await tap("Change arc");
+  await value("44");
+  await visit(23);
+  await point(40+360*6/14,270);
+  await expect(lab).toContainText("This radius works");
+  await tap("Check sector");
+  await value("6,8");
+  await expect(lab.locator("[data-valid]")).toHaveCount(2);
+  await tap("Next design");
+  await value("7");
+  await tap("Next design");
+  await point(40+360*3/13,270);
+  await expect(lab).toContainText("The angle exceeds one turn.");
+  await value("10");
+  await visit(27);
+  await tap("Larger radius");
+  await expect(lab.locator("[data-trial]")).toHaveAttribute("data-trial","6.5");
+  await tap("Check sector");
+  await value("none");
+  await expect(result).toContainText("No sector fits. The largest area is 42.25 cm²");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
