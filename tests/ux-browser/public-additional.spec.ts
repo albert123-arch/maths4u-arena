@@ -61,6 +61,7 @@ import {amCircleConditionsDeck} from "../../src/lib/public-am-circle-conditions-
 import {amLineCircleDeck} from "../../src/lib/public-am-line-circle-deck";
 import {amCircleTangentsDeck} from "../../src/lib/public-am-circle-tangents-deck";
 import {amTwoCirclesDeck} from "../../src/lib/public-am-two-circles-deck";
+import {amUnitCircleDeck} from "../../src/lib/public-am-unit-circle-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1669,6 +1670,70 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amUnitCircleDeck,"Read an exact trigonometric value",[
+  [1,[-510,1,2],/Direction 210°. Quadrant III. Rotation −17π\/6 rad/],
+  [6,[2,1,2],/sin √2\/2, cos √2\/2, tan 1/],
+  [11,[270,2],/sin −, cos 0, tan not defined, cosec −, sec not defined, cot 0/],
+  [16,[13,-1,1,2],/sin −√3\/2, cos 1\/2, tan −√3/],
+  [22,[4,3,1,2],/sin -7\/25, cos -24\/25, tan 7\/24/]
+]);
+
+test("0606 10.1a touch turns, triangular constructions, reflections and reciprocal pairs",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amUnitCircleDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amUnitCircleDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const endpoint=lab.locator("[data-direction]"),shape=lab.locator("[data-whole]");
+  const ratio=(name:string)=>lab.locator("[data-ratio="+name+"]");
+  await visit(1);
+  await tap("Add a turn");
+  await expect(lab.locator("[data-rotation]")).toHaveAttribute("data-rotation","235");
+  await tap("Add a turn");
+  await expect(lab.locator("[data-turn]")).toHaveCount(2);
+  await expect(endpoint).toHaveAttribute("data-direction","235");
+  await tap("Show radians");
+  await expect(lab.getByRole("img").first()).toHaveAccessibleName(/119π\/36 rad/);
+  await tap("Subtract a turn");
+  await visit(6);
+  await expect(shape).toHaveAttribute("data-whole","equilateral");
+  await tap("Hide other half");
+  await expect(shape).toHaveCount(0);
+  await tap("Next triangle");
+  await tap("Next triangle");
+  await tap("Show whole shape");
+  await expect(shape).toHaveAttribute("data-whole","square");
+  await expect(ratio("tan")).toHaveText("1");
+  await visit(11);
+  await tap("Reflect in x-axis");
+  await expect(endpoint).toHaveAttribute("data-direction","205");
+  await expect(ratio("tan")).toHaveText("+");
+  await tap("Reflect in y-axis");
+  await expect(endpoint).toHaveAttribute("data-direction","335");
+  await visit(16);
+  await tap("Reflect in y-axis");
+  await expect(ratio("cos")).toHaveText("√3/2");
+  const svg=lab.locator("svg[role=img]").first(),rect=await svg.boundingBox();
+  await svg.tap({position:{x:220*rect!.width/440,y:70*rect!.height/402}});
+  await expect(endpoint).toHaveAttribute("data-direction","90");
+  await expect(ratio("cot")).toHaveText("0");
+  await expect(ratio("tan")).toHaveText("not defined");
+  await visit(22);
+  await tap("Next sign pattern");
+  await expect(ratio("sec")).toHaveText("-5/3");
+  await tap("Swap legs");
+  await expect(ratio("cosec")).toHaveText("-5/3");
+  await expect(ratio("cot")).toHaveText("4/3");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

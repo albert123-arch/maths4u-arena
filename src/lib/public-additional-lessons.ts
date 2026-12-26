@@ -125,7 +125,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"8.3",name:"Tangents to a circle",
     path:"/lessons/0606/tangents-to-a-circle",id:"amCircleTangents",anchor:"show",topic:"addmaths-0606-circles-equations-of-tangents"},
   {programme:"0606",section:"8.4",name:"Two circles and their common chord",
-    path:"/lessons/0606/two-circles-and-their-common-chord",id:"amTwoCircles",anchor:"show",topic:"addmaths-0606-circles-two-circles"}
+    path:"/lessons/0606/two-circles-and-their-common-chord",id:"amTwoCircles",anchor:"show",topic:"addmaths-0606-circles-two-circles"},
+  {programme:"0606",section:"10.1a",name:"The unit circle and exact values",
+    path:"/lessons/0606/the-unit-circle-and-exact-values",id:"amUnitCircle",anchor:"show",topic:"addmaths-0606-trig-exact-values"}
 ];
 
 export const additionalBook={
@@ -134,7 +136,7 @@ export const additionalBook={
   chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs",
     "4":"Equations, inequalities and graphs","3":"Factors of polynomials","5":"Simultaneous equations",
     "11":"Permutations and combinations","12":"Series","9":"Circular measure",
-    "8":"Coordinate geometry of the circle"} as Record<string,string>,
+    "8":"Coordinate geometry of the circle","10":"Trigonometry"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 

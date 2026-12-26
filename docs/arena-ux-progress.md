@@ -3615,3 +3615,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §8.4, table 23 row 6. Five interactive models cover both contact limits, concentric and coincident circles, scaled equations, the common chord and exact intersections. Six demonstrations, 30 original questions and 21 selected for the hour.
 - Independently checked all answers and homework by substitution and exact discriminants. Compared 19,980 earlier prompts and four bank files. Checked 2,778 SVG renders, 124 Night states, 42 touch-drag positions and the 1366 × 768 emulated board. Passed 1,246 native tests, ESLint, TypeScript, Webpack and 12 Edge tests. Both Practice views, 44 mappings and 22 local table checksums matched.
 - Chapter 8 covers all four objectives across five 60-minute lessons. Rechecked all 150 worked solutions without JavaScript and 970 formulae, ten book links and timed starts at 375 and 1280 px, ten reader links and eight unchanged Practice views.
+
+### 2026-12-27 · 0606 Trigonometry · 10.1a The unit circle and exact values
+
+- SoW 2025–27 §10.1, table 26 row 3. Explore signed rotations, construct special triangles, reflect points in both axes, select exact directions and check six ratios on a ray. Six worked examples, 30 original questions and 21 in the hour.
+- Independently checked all answers, examples and homework. Compared 20,010 earlier questions and four trigonometry files. Verified 2,568 model renders, 20,808 turn and drag combinations, 432 Night states and 113 touch positions.
+- Passed 1,250 native tests, TypeScript, ESLint, Webpack and 12 Edge tests at 375 and 1280 px. Checked the emulated classroom board, themes, A4, KaTeX, timer and all solutions without JavaScript. Both Practice views, 86 mappings and 22 local table checksums matched.

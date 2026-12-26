@@ -325,6 +325,7 @@ import {isAmCircleConditionsModel} from "@/lib/public-am-circle-conditions-tools
 import {isAmLineCircleModel} from "@/lib/public-am-line-circle-tools";
 import {isAmCircleTangentsModel} from "@/lib/public-am-circle-tangents-tools";
 import {isAmTwoCirclesModel} from "@/lib/public-am-two-circles-tools";
+import {isAmUnitCircleModel} from "@/lib/public-am-unit-circle-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -775,6 +776,7 @@ const AmCircleConditionsLab=dynamic(()=>import("./am-circle-conditions-lab"));
 const AmLineCircleLab=dynamic(()=>import("./am-line-circle-lab"));
 const AmCircleTangentsLab=dynamic(()=>import("./am-circle-tangents-lab"));
 const AmTwoCirclesLab=dynamic(()=>import("./am-two-circles-lab"));
+const AmUnitCircleLab=dynamic(()=>import("./am-unit-circle-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1165,6 +1167,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmLineCircleModel(model))return <AmLineCircleLab model={model} values={values} change={change}/>;
   if(isAmCircleTangentsModel(model))return <AmCircleTangentsLab model={model} values={values} change={change}/>;
   if(isAmTwoCirclesModel(model))return <AmTwoCirclesLab model={model} values={values} change={change}/>;
+  if(isAmUnitCircleModel(model))return <AmUnitCircleLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
