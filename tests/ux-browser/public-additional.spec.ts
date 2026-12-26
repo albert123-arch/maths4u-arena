@@ -21,6 +21,7 @@ import {amRecoveryDeck} from "../../src/lib/public-am-recovery-deck";
 import {amDataModelsDeck} from "../../src/lib/public-am-data-models-deck";
 import {amLinearModulusDeck} from "../../src/lib/public-am-linear-modulus-deck";
 import {amQuadraticModulusDeck} from "../../src/lib/public-am-quadratic-modulus-deck";
+import {amLinearBandsDeck} from "../../src/lib/public-am-linear-bands-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1214,6 +1215,61 @@ test("0606 4.1b touch folds arcs, counts tangent roots and tests both endpoints"
   await expect(lab.locator("[data-outside]")).toHaveAttribute("data-outside","-3");
   await button(lab,"Exact roots").tap();
   await expect(lab).toContainText("In the interval · 3 distinct solutions.");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLinearBandsDeck,"Read the crossings and choose the inequality regions",[
+  [1,[2,3,-1,10,0,2,2],/-4\/3 ≤ x ≤ 2\. At x = 2, included/],
+  [11,[2,1,1,6,1,5,2],/Integers from -5 to 5 · -5, 3, 4, 5/],
+  [16,[1,-2,3,-4,1,1,2],/x < 3\/2\. At x = 1, included/],
+  [22,[2,1,1,3,-4,0,1,2],/x ≤ 2\/5 or x ≥ 6\. At x = 1, excluded/]
+]);
+
+test("0606 4.2a touch changes closed intervals to open rays, tests integer limits and shared arms",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amLinearBandsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLinearBandsDeck.fullLesson[n-1].title);
+  };
+  const shade=button(lab,"Shade x"),above=button(lab,"Greater than"),below=button(lab,"At most");
+  const bands=lab.locator("[data-band]"),edges=lab.locator("[data-edge]");
+  await visit(1);
+  await button(lab,"Meetings").tap();
+  await expect(lab).toContainText("Equal heights · x = -1 or x = 5.");
+  await shade.tap();
+  await expect(bands).toHaveCount(1);
+  await expect(lab.locator("[data-closed=true]")).toHaveCount(2);
+  await above.tap();
+  await expect(lab.locator("[data-closed=false]")).toHaveCount(2);
+  await expect(bands).toHaveCount(2);
+  await expect(lab).toContainText("x < -1 or x > 5");
+  await visit(4);
+  await shade.tap();
+  await expect(edges).toHaveAttribute("data-edge","2/3");
+  await below.tap();
+  await expect(lab).toContainText("x = 2/3");
+  await expect(bands).toHaveCount(0);
+  await expect(edges).toHaveAttribute("data-closed","true");
+  await visit(12);
+  await shade.tap();
+  await expect(lab.locator("[data-kept=true]")).toHaveCount(4);
+  await expect(lab).toContainText("4 accepted · -5, 3, 4, 5");
+  await below.tap();
+  await expect(lab.locator("[data-kept=true]")).toHaveCount(7);
+  await visit(19);
+  await shade.tap();
+  await expect(lab).toContainText("x ≤ -3");
+  await above.tap();
+  await expect(lab).toContainText("x > -3");
+  await visit(26);
+  await shade.tap();
+  await expect(lab).toContainText("All real x");
+  await above.tap();
+  await expect(lab).toContainText("No real x");
+  await expect(bands).toHaveCount(0);
   await fits(page);
   await ctx.close();
 });

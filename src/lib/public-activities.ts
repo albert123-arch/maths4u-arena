@@ -344,6 +344,7 @@ import {amRecoveryLabs} from "./public-am-recovery-tools";
 import {amDataModelsLabs} from "./public-am-data-models-tools";
 import {amLinearModulusLabs} from "./public-am-linear-modulus-tools";
 import {amQuadraticModulusLabs} from "./public-am-quadratic-modulus-tools";
+import {amLinearBandsLabs} from "./public-am-linear-bands-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -644,6 +645,7 @@ export const activities={
   ...amDataModelsLabs,
   ...amLinearModulusLabs,
   ...amQuadraticModulusLabs,
+  ...amLinearBandsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
