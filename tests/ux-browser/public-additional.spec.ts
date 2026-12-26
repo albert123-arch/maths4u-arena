@@ -49,6 +49,7 @@ import {amArithmeticTermsDeck} from "../../src/lib/public-am-arithmetic-terms-de
 import {amArithmeticSumsDeck} from "../../src/lib/public-am-arithmetic-sums-deck";
 import {amGeometricTermsDeck} from "../../src/lib/public-am-geometric-terms-deck";
 import {amGeometricSumsDeck} from "../../src/lib/public-am-geometric-sums-deck";
+import {amInfiniteSeriesDeck} from "../../src/lib/public-am-infinite-series-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1656,6 +1657,84 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await button(lab,"Repeat first test").tap();
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amInfiniteSeriesDeck,"Decide which ratio gives convergence",[
+  [1,[7,4,2],/Sum = -15\/2\. Limit = -8/],
+  [6,[-.5,4,2],/Sum = 15\/4\. Limit = 4/],
+  [12,[3,.5,2,2],/Limit = 6\. Unfilled = 3\/2/],
+  [17,[4,2,2],/Limit = 8\. Signed remainder = 9\/2/],
+  [22,[8,-.5,2],/Ratio -1\/2 gives first term 36/]
+]);
+
+test("0606 12.5 touch compares partial sums, tests both boundaries, fills sectors and checks rejected roots",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]");
+  const visit=async(n:number)=>{
+    await page.goto(amInfiniteSeriesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amInfiniteSeriesDeck.fullLesson[n-1].title);
+  };
+  const tap=(name:string)=>button(lab,name).tap();
+  const answer=lab.locator("[data-limit-result]");
+  const value=(v:string)=>expect(answer).toHaveAttribute("data-limit-result",v);
+  await visit(1);
+  await expect(lab.locator("[data-dot]")).toHaveCount(4);
+  await tap("Explain");
+  await expect(answer).toHaveCount(0);
+  await tap("Check limit");
+  await value("none");
+  await tap("Next sequence");
+  await expect(answer).toContainText("decrease without bound");
+  await tap("Next sequence");
+  await value("none");
+  await tap("Next sequence");
+  await value("4");
+  await expect(lab.locator("[data-limit]")).toHaveAttribute("data-limit","4");
+  await visit(6);
+  await tap("Check limit");
+  await value("24/7");
+  await tap("Reverse sign");
+  await value("24");
+  await visit(7);
+  await tap("Check limit");
+  await value("none");
+  await tap("Reverse sign");
+  await value("none");
+  await expect(answer).toContainText("alternate");
+  await visit(12);
+  await expect(lab.locator("[data-sector]")).toHaveCount(3);
+  await tap("Check limit");
+  await value("12");
+  await expect(answer).toContainText("Unfilled = 3/2");
+  await tap("One more");
+  await expect(answer).toContainText("Unfilled = 3/4");
+  await tap("Next ratio");
+  await value("24");
+  await visit(17);
+  await tap("Check limit");
+  await expect(answer).toContainText("Signed remainder = -3/2");
+  await tap("One more");
+  await expect(answer).toContainText("Signed remainder = 3/4");
+  await expect(lab.locator("[data-gap]").last()).toHaveAttribute("data-gap","0.75");
+  await visit(23);
+  await tap("Check limit");
+  await value("2");
+  await tap("Lower trial");
+  await expect(lab).toContainText("Both clues met");
+  await tap("Next clues");
+  await value("1");
+  await visit(25);
+  await tap("Check limit");
+  await value("1");
+  await expect(lab).toContainText("Outside the open interval");
+  await expect(lab.locator("[data-trial]")).toHaveAttribute("data-trial","-5");
+  await tap("Next clues");
+  await value("0");
+  await tap("Next clues");
+  await value("2");
   await fits(page);
   await ctx.close();
 });
