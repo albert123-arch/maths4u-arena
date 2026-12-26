@@ -326,6 +326,7 @@ import {sectionThree9Labs} from "./public-s9-section-3-review-tools";
 import {amTurningLabs} from "./public-am-turning-tools";
 import {amRangeLabs} from "./public-am-range-tools";
 import {amDiscLabs} from "./public-am-discriminant-tools";
+import {amTangencyLabs} from "./public-am-tangency-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -608,6 +609,7 @@ export const activities={
   ...amTurningLabs,
   ...amRangeLabs,
   ...amDiscLabs,
+  ...amTangencyLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

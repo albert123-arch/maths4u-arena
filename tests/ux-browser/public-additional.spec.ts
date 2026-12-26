@@ -3,6 +3,7 @@ import {chapterOf,lessonBook,readingLinks,type Deck} from "../../src/lib/public-
 import {amTurningDeck} from "../../src/lib/public-am-turning-deck";
 import {amRangeDeck} from "../../src/lib/public-am-range-deck";
 import {amDiscriminantDeck} from "../../src/lib/public-am-discriminant-deck";
+import {amTangencyDeck} from "../../src/lib/public-am-tangency-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -271,6 +272,49 @@ test("0606 2.3a touch experiments merge, separate and preserve zeros",async({bro
   await button(lab,"× 0").tap();
   await expect(lab).toContainText("Every real input is a solution.");
   await expect(roots).toHaveCount(0);
+  await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amTangencyDeck,"Find a tangent in a family of parallel lines",[
+  [2,[0,-1,4,2,2,1,1],/D = 1\. Two intersections\. x = 1 and 2/],
+  [11,[0,1,2,4,-0.25,0],/D = 0\. Tangent at \(1.5, 5.75\)\. Tangent when k = -0.25/],
+  [18,[0,0,0,-4,0,-4,0],/Tangent at \(−2, 4\)/],
+  [24,[0,4,1,-4,-7,2,0],/D = 0\. Tangent at \(−2, 1\)/]
+]);
+
+test("0606 2.3b the line and its difference share inputs on a touchscreen",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),dots=lab.locator("[data-meet]");
+  const visit=async(n:number)=>{
+    await page.goto(amTangencyDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amTangencyDeck.fullLesson[n-1].title);
+  };
+  await visit(2);
+  await expect(dots).toHaveCount(2);
+  const positions=()=>dots.evaluateAll(ns=>ns.map(n=>[n.getAttribute("cx"),n.getAttribute("cy")]));
+  const plotted=await positions();
+  await button(lab,"Show difference").tap();
+  expect(await positions()).toEqual(plotted.map(([x])=>[x,"134"]));
+  await button(lab,"Show both graphs").tap();
+  expect(await positions()).toEqual(plotted);
+  await visit(14);
+  await button(lab,"Move to tangency").tap();
+  await expect(dots).toHaveCount(1);
+  await expect(lab.getByRole("slider",{name:"Line intercept k"})).toHaveValue("-0.25");
+  await button(lab,"Raise line").tap();
+  await expect(dots).toHaveCount(2);
+  await button(lab,"Lower line").tap();
+  await button(lab,"Lower line").tap();
+  await expect(dots).toHaveCount(0);
+  await visit(21);
+  await expect(lab).toContainText("Pivot (1, 0) · line intercept -2");
+  await button(lab,"Increase gradient").tap();
+  await button(lab,"Increase gradient").tap();
+  await expect(lab).toContainText("Pivot (1, 0) · line intercept -4");
+  await expect(dots).toHaveCount(1);
+  await expect(dots.first()).toHaveAttribute("data-meet","2");
   await fits(page);
   await ctx.close();
 });
