@@ -62,6 +62,7 @@ import {amLineCircleDeck} from "../../src/lib/public-am-line-circle-deck";
 import {amCircleTangentsDeck} from "../../src/lib/public-am-circle-tangents-deck";
 import {amTwoCirclesDeck} from "../../src/lib/public-am-two-circles-deck";
 import {amUnitCircleDeck} from "../../src/lib/public-am-unit-circle-deck";
+import {amReciprocalTrigDeck} from "../../src/lib/public-am-reciprocal-trig-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1670,6 +1671,67 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amReciprocalTrigDeck,"Read an exact trigonometric value",[
+  [1,[4,-2,3,2],/cosec θ = -2\/3\. sin θ · no angle/],
+  [6,[90,0,2],/Parallel to the tangent line\. sec not defined · tan not defined/],
+  [11,[2,1,0,2],/Input outside \[−1, 1\].+Acute angle 53.1°/],
+  [16,[1,14,49,2],/Nearest 0.01 rad.+Angle 0.490 rad/],
+  [21,[2,8,0,3,2],/208.1° · 3.632 rad.+Possible quadrants I and III/]
+]);
+
+test("0606 10.1b touch checks domains, tangent lines, inverse buttons, radians and signs",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amReciprocalTrigDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amReciprocalTrigDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-reciprocal-result]"),point=lab.locator("[data-intersection]");
+  await visit(1);
+  await tap("Change sign");
+  await expect(result).toContainText("sec θ · 7/4");
+  await tap("Change partner");
+  await expect(lab.locator("[data-exclusion]")).toHaveText("no angle");
+  await visit(6);
+  await expect(point).toHaveAttribute("data-intersection","front");
+  await tap("Quarter turn");
+  await expect(point).toHaveAttribute("data-intersection","back");
+  await tap("Use y = 1");
+  await expect(point).toHaveAttribute("data-intersection","front");
+  const svg=lab.locator("svg[role=img]").first(),box=await svg.boundingBox();
+  await svg.tap({position:{x:328*box!.width/440,y:180*box!.height/402}});
+  await expect(point).toHaveCount(0);
+  await expect(result).toContainText("Parallel");
+  await visit(11);
+  await tap("cos⁻¹");
+  await expect(result).toContainText("Correct key · 53.1°");
+  await tap("cot");
+  await tap("Next card");
+  await expect(lab.locator("[data-screen]")).toHaveText("No real result");
+  await tap("tan⁻¹");
+  await expect(result).toContainText("Correct key · 67.4°");
+  await visit(16);
+  await tap("+0.01 rad");
+  await expect(lab.locator("[data-trial]")).toHaveAttribute("data-trial","66");
+  await tap("−0.01 rad");
+  await expect(result).toContainText("Turn further");
+  await visit(21);
+  await expect(lab.locator("[data-match]")).toHaveCount(2);
+  await expect(result).toContainText("157.4°");
+  await tap("Change sign");
+  await expect(result).toContainText("Wrong sign");
+  await tap("Next quadrant");
+  await tap("Next quadrant");
+  await expect(result).toContainText("337.4°");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

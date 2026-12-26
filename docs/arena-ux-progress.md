@@ -3621,3 +3621,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §10.1, table 26 row 3. Explore signed rotations, construct special triangles, reflect points in both axes, select exact directions and check six ratios on a ray. Six worked examples, 30 original questions and 21 in the hour.
 - Independently checked all answers, examples and homework. Compared 20,010 earlier questions and four trigonometry files. Verified 2,568 model renders, 20,808 turn and drag combinations, 432 Night states and 113 touch positions.
 - Passed 1,250 native tests, TypeScript, ESLint, Webpack and 12 Edge tests at 375 and 1280 px. Checked the emulated classroom board, themes, A4, KaTeX, timer and all solutions without JavaScript. Both Practice views, 86 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Trigonometry · 10.1b Reciprocal trigonometric functions
+
+- SoW 2025–27 §10.1, table 26 row 3. Explore reciprocal pairs, intersect the two tangent lines, choose inverse keys, match a radian dial and recover signed directions. Six worked examples and 30 original questions, with 21 on the 60-minute route.
+- Checked every answer and written precision independently using Cartesian coordinates, signed projections and atan2. Verified 40 neighbouring wrong answers, 26,928 SVG states, 311 Night states and 41 touch positions. Compared 20,040 previous questions and four trigonometry files.
+- Passed 1,255 native tests, TypeScript, ESLint, Webpack and 12 Edge tests including full solutions with JavaScript disabled. Checked the emulated board, timer, notes, themes, A4 and both screen sizes. Two Practice views, 89 mappings and 22 local checksums matched.

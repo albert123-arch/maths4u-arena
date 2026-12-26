@@ -127,7 +127,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"8.4",name:"Two circles and their common chord",
     path:"/lessons/0606/two-circles-and-their-common-chord",id:"amTwoCircles",anchor:"show",topic:"addmaths-0606-circles-two-circles"},
   {programme:"0606",section:"10.1a",name:"The unit circle and exact values",
-    path:"/lessons/0606/the-unit-circle-and-exact-values",id:"amUnitCircle",anchor:"show",topic:"addmaths-0606-trig-exact-values"}
+    path:"/lessons/0606/the-unit-circle-and-exact-values",id:"amUnitCircle",anchor:"show",topic:"addmaths-0606-trig-exact-values"},
+  {programme:"0606",section:"10.1b",name:"Reciprocal trigonometric functions",
+    path:"/lessons/0606/reciprocal-trigonometric-functions",id:"amReciprocalTrig",anchor:"show",topic:"addmaths-0606-trig-reciprocal-functions"}
 ];
 
 export const additionalBook={
