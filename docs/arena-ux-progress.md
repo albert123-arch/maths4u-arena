@@ -3759,3 +3759,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 30 row 5. Apply scalar multiples to midpoint motion, ratios, missing endpoints, extensions and a proof with two sides of a triangle. Six examples and 21 of 30 questions in 60 minutes.
 - Independently checked all keys, examples and three further tasks. Compared 20,700 earlier prompts and three bank files. Checked 395 model keys, 6,500 sampled diagrams, 261 Night states and 61 touch drag positions.
 - TypeScript, ESLint, Webpack, 1,345 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 66 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Vectors in two dimensions · 13.3c Parallel lines and intersections
+
+- SoW 2025–27 table 30 row 5. Use scalar multiples and addition to prove collinearity and find intersections. Five models cover vertical and zero steps, separate parameters and the limits of rays and segments. Six examples and 21 of 30 questions in 60 minutes.
+- Checked all keys, examples and three further tasks by exact and symbolic calculation. Compared 20,730 previous questions and three bank files. Checked 400 model keys, 5,260 sampled diagrams, 176 Night states and 73 touch drag positions.
+- TypeScript, ESLint, Webpack, 1,349 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 70 mappings and 22 local table checksums matched.

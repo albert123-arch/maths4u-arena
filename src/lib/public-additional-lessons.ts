@@ -173,7 +173,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"13.3a",name:"Adding and scaling vectors",
     path:"/lessons/0606/adding-and-scaling-vectors",id:"amVectorOperations",anchor:"show",topic:"addmaths-0606-vectors-components"},
   {programme:"0606",section:"13.3b",name:"Dividing a line segment",
-    path:"/lessons/0606/dividing-a-line-segment",id:"amSegmentRatios",anchor:"show",topic:"addmaths-0606-vectors-ratios"}
+    path:"/lessons/0606/dividing-a-line-segment",id:"amSegmentRatios",anchor:"show",topic:"addmaths-0606-vectors-ratios"},
+  {programme:"0606",section:"13.3c",name:"Parallel lines and intersections",
+    path:"/lessons/0606/parallel-lines-and-intersections",id:"amVectorLines",anchor:"show",topic:"addmaths-0606-vectors-lines"}
 ];
 
 export const additionalBook={

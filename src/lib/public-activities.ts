@@ -408,6 +408,7 @@ import {amVectorNotationLabs} from "./public-am-vector-notation-tools";
 import {amUnitVectorsLabs} from "./public-am-unit-vectors-tools";
 import {amVectorOperationsLabs} from "./public-am-vector-operations-tools";
 import {amSegmentRatiosLabs} from "./public-am-segment-ratios-tools";
+import {amVectorLinesLabs} from "./public-am-vector-lines-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -772,6 +773,7 @@ export const activities={
   ...amUnitVectorsLabs,
   ...amVectorOperationsLabs,
   ...amSegmentRatiosLabs,
+  ...amVectorLinesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

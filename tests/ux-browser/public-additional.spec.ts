@@ -85,6 +85,7 @@ import {amVectorNotationDeck} from "../../src/lib/public-am-vector-notation-deck
 import {amUnitVectorsDeck} from "../../src/lib/public-am-unit-vectors-deck";
 import {amVectorOperationsDeck} from "../../src/lib/public-am-vector-operations-deck";
 import {amSegmentRatiosDeck} from "../../src/lib/public-am-segment-ratios-deck";
+import {amVectorLinesDeck} from "../../src/lib/public-am-vector-lines-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1693,6 +1694,59 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amVectorLinesDeck,"Compare corresponding components",[
+  [1,[2,-1,-4,2,0,2],/Parallel · b = −2 times a/],
+  [6,[-2,3,-2,1,1,2],/multiplier 1\/2/],
+  [11,[-1,2,2,-1,-2,2],/P \(−5, 4\)/],
+  [16,[2,4,2,1,2],/s = 2, t = 1 · Markers meet/],
+  [22,[4,1,2],/Outside the paths/]
+]);
+
+test("0606 13.3c touch tests independent steps and clips a meeting to both paths",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amVectorLinesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amVectorLinesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const result=lab.locator("[data-lines]");
+  await visit(1);
+  await touch(220);
+  await expect(result).toContainText("Different directions");
+  await visit(6);
+  await tap("Drag y");
+  await touch(220);
+  await expect(result).toContainText("off AB");
+  await visit(11);
+  await tap("Next step");
+  await expect(result).toContainText("P (−3, 3)");
+  await visit(16);
+  await touch(254);
+  await tap("Drag t");
+  await touch(254);
+  await expect(result).toContainText("Markers meet");
+  await visit(23);
+  await tap("Show rays");
+  await expect(result).toContainText("Included");
+  await tap("Show segments");
+  await expect(result).toContainText("Outside the paths");
+  await expect(lab.locator('[data-path="2"]')).toHaveCount(2);
+  await tap("Next pair");
+  await expect(result).toContainText("Included");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
