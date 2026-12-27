@@ -3663,3 +3663,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §10.5, table 26 row 7. Compare ratio roots with legal angles, turn a reciprocal square into a quadratic, mark forbidden inputs and solve a shifted combination of sine and cosine. Six examples and 30 original questions with 21 in the hour.
 - Checked every solution, example and home task in the original equations. Compared 20,220 earlier prompts and four bank files. Verified all 33,672 renders. A mobile sweep exposed overlapping vertical labels. Adjusted tick intervals and distinguished filled and open contacts, then rechecked 690 Night states and 115 touch positions.
 - Passed 1,278 native tests, TypeScript, ESLint, Webpack and 12 Edge tests at 375 and 1280 px including themes, saved position, A4 and worked solutions without JavaScript. Checked classroom controls. Both Practice views, 127 mappings and 22 local checksums matched.
+
+### 2026-12-27 · 0606 Trigonometry · 10.6 Proving trigonometric identities
+
+- SoW 2025–27 §10.6, table 26 row 8. Compare counterexamples with proof, build a left-to-right argument, combine fractions and preserve domain restrictions. Twenty interactive examples use statement and reason columns. Six worked examples and 30 original questions with 21 in the hour. Learners write the proof and check a requested step or value.
+- Checked all answers and 34 symbolic equalities using the unit-circle equation. Compared 20,250 previous prompts and four bank files. Verified all 9,600 model renders, 439 Night states, 125 touch positions and keyboard navigation through the proof table at 375 and 1280 px.
+- Passed 1,282 native tests, TypeScript, ESLint, Webpack and 12 Edge tests including saved position, themes, A4 and solutions without JavaScript. Checked classroom controls. Both Practice views, 93 mappings and 22 local checksums matched.

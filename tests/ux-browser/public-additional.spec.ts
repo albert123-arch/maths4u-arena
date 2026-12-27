@@ -69,6 +69,7 @@ import {amTangentGraphsDeck} from "../../src/lib/public-am-tangent-graphs-deck";
 import {amTrigIdentitiesDeck} from "../../src/lib/public-am-trig-identities-deck";
 import {amIntervalTrigDeck} from "../../src/lib/public-am-interval-trig-deck";
 import {amMixedTrigDeck} from "../../src/lib/public-am-mixed-trig-deck";
+import {amTrigProofsDeck} from "../../src/lib/public-am-trig-proofs-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1677,6 +1678,69 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amTrigProofsDeck,"Recognise a constant trigonometric expression",[
+  [1,[1,0,4,2],/Counterexample.+False claim/],
+  [6,[0,180,3,2],/Outside the original domain.+denominator is zero/],
+  [11,[3,30,4,2],/Left ≈ 2.667 · right ≈ 2.667/],
+  [17,[2,60,4,2],/Equal at this angle.+Left ≈ 1 · right ≈ 1/],
+  [22,[2,45,3,2,2],/Correct reason for line 3/]
+]);
+
+test("0606 10.6 touch challenges a claim, reveals justified lines and keeps exclusions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amTrigProofsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amTrigProofsDeck.fullLesson[n-1].title);
+  };
+  const result=lab.locator("[data-proof-result]"),svg=lab.locator("svg[role=img]").first();
+  const table=lab.locator("[data-proof-table]"),rows=table.locator("tbody tr");
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:250*box!.height/402}});
+  };
+  await visit(1);
+  await expect(svg).toContainText("Equal at this angle");
+  await touch(52);
+  await expect(svg).toContainText("Counterexample");
+  await tap("Show all lines");
+  await tap("Explain");
+  await expect(rows).toHaveCount(4);
+  await expect(rows.last()).toContainText("right side is 1");
+  await visit(6);
+  await expect(rows).toHaveCount(2);
+  await tap("Next line");
+  await expect(rows).toHaveCount(3);
+  await tap("Explain");
+  await expect(rows.last()).toContainText("Use one denominator");
+  await visit(11);
+  await touch(136);
+  await tap("Check values");
+  await expect(result).toContainText("Outside the original domain");
+  await visit(17);
+  await touch(220);
+  await expect(lab.locator("[data-hole]")).toHaveCount(1);
+  await expect(svg).toContainText("A denominator is zero");
+  await visit(22);
+  await tap("Explain");
+  await expect(rows.nth(2)).toContainText("Choose below");
+  await tap("Check values");
+  await expect(result).toContainText("Reconsider line 3");
+  await tap("Use the unit circle.");
+  await expect(result).toContainText("Correct reason for line 3");
+  await tap("Next proof");
+  await tap("Cancel a non-zero factor.");
+  await expect(result).toContainText("Correct reason for line 3");
+  await tap("Show all lines");
+  await expect(rows).toHaveCount(4);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

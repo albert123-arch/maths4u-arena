@@ -141,7 +141,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"10.5a",name:"Trigonometric equations on an interval",
     path:"/lessons/0606/trigonometric-equations-on-an-interval",id:"amIntervalTrig",anchor:"show",topic:"addmaths-0606-trig-interval-solutions"},
   {programme:"0606",section:"10.5b",name:"Quadratic and mixed trigonometric equations",
-    path:"/lessons/0606/quadratic-and-mixed-trigonometric-equations",id:"amMixedTrig",anchor:"show",topic:"addmaths-0606-trig-nonlinear-solutions"}
+    path:"/lessons/0606/quadratic-and-mixed-trigonometric-equations",id:"amMixedTrig",anchor:"show",topic:"addmaths-0606-trig-nonlinear-solutions"},
+  {programme:"0606",section:"10.6",name:"Proving trigonometric identities",
+    path:"/lessons/0606/proving-trigonometric-identities",id:"amTrigProofs",anchor:"show",topic:"addmaths-0606-trig-identity-proofs"}
 ];
 
 export const additionalBook={
