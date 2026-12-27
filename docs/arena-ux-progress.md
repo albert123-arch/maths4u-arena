@@ -4079,3 +4079,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 5 row 3 and 9709 §1.3. Six worked examples and 30 original questions, 21 timed. Six experiments compare signed changes with lengths, locate and reverse a midpoint, vary a fixed distance, test equidistance and draw the right angle on a diameter.
 - Independently verified all answers, examples and three follow-up tasks, including surds and both roots. Compared 22,200 prompts and four Coordinate geometry files. Checked 654 activity keys, 8,343 SVG states, 186 Night states, 63 drag positions and 185 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,497 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 P1 Coordinate geometry · 3.3 Parallel, perpendicular and exceptional lines
+
+- Linked `/lessons/9709/p1/parallel-perpendicular-and-exceptional-lines` to `orig_coordinate_geometry_parallel_perpendicular` in the P1 book. Checked navigation to the existing Quadratics pilot at both widths.
+- Pure Mathematics 1 SoW table 5 row 3 and 9709 §1.3. Six worked examples and 30 original questions, 21 timed. Five experiments on intercepts and coincidence, quarter turns, lines through a point, the exceptional axes and perpendicular bisectors. Includes a proof by rotation and a Pythagoras check.
+- Checked 30 keys, six worked examples and three follow-up tasks independently. Compared 22,230 existing prompts and four Coordinate geometry files. Verified 659 activity keys, all 5,124 SVG states, 129 Night states, 45 drag positions and 201 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,499 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 65 mappings and 22 local table checksums matched.
