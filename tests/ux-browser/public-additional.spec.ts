@@ -82,6 +82,7 @@ import {amCompositeFunctionsDeck} from "../../src/lib/public-am-composite-functi
 import {amInverseGraphsDeck} from "../../src/lib/public-am-inverse-graphs-deck";
 import {amChallengingFunctionsDeck} from "../../src/lib/public-am-challenging-functions-deck";
 import {amVectorNotationDeck} from "../../src/lib/public-am-vector-notation-deck";
+import {amUnitVectorsDeck} from "../../src/lib/public-am-unit-vectors-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1690,6 +1691,59 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amUnitVectorsDeck,"Measure the length of an arrow",[
+  [1,[-2,1,2,2,1,2],/O → P = 4i \+ j/],
+  [6,[-2,-4,0,2],/Length √20/],
+  [11,[0,0,1,0,2],/No direction/],
+  [17,[4,-3,5,1,2],/Opposite · \(−4, 3\) · length 5/],
+  [22,[-5,12,13,0,2],/Squared length 1 · Unit vector/]
+]);
+
+test("0606 13.2 touch checks similarity, magnification and a missing direction",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amUnitVectorsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amUnitVectorsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const result=lab.locator("[data-unit]");
+  await visit(1);
+  await touch(50);
+  await expect(result).toContainText("O → P = j");
+  await visit(6);
+  await touch(220);
+  await expect(result).toContainText("Length 4");
+  await visit(11);
+  await tap("Magnify circle");
+  await expect(lab.locator("[data-unit-circle]")).toHaveAttribute("r","96");
+  await expect(result).toContainText("3/5, −4/5");
+  await visit(16);
+  await expect(lab.locator("[data-normal]")).toHaveCount(0);
+  await expect(result).toContainText("No direction");
+  await visit(17);
+  await tap("Reverse target");
+  await touch(390);
+  await expect(result).toContainText("(−4, −3)");
+  await visit(22);
+  await tap("Next denominator");
+  await expect(result).toContainText("Too short");
+  await visit(30);
+  await touch(155);
+  await expect(result).toContainText("Unit vector");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

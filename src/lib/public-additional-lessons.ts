@@ -167,7 +167,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"1.X",name:"Challenging functions",
     path:"/lessons/0606/challenging-functions",id:"amChallengingFunctions",anchor:"show",topic:"addmaths-0606-functions-composites"},
   {programme:"0606",section:"13.1",name:"Vector notation and journeys",
-    path:"/lessons/0606/vector-notation-and-journeys",id:"amVectorNotation",anchor:"show",topic:"addmaths-0606-vectors-components"}
+    path:"/lessons/0606/vector-notation-and-journeys",id:"amVectorNotation",anchor:"show",topic:"addmaths-0606-vectors-components"},
+  {programme:"0606",section:"13.2",name:"Position and unit vectors",
+    path:"/lessons/0606/position-and-unit-vectors",id:"amUnitVectors",anchor:"show",topic:"addmaths-0606-vectors-length"}
 ];
 
 export const additionalBook={
