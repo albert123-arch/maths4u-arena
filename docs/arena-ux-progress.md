@@ -4237,3 +4237,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 8 row 2 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Five experiments show adjacent contributions, product diagonals, sparse powers, even and odd terms, and the expansion depth needed for a reciprocal shift.
 - Checked 30 answers, six examples and three follow-up tasks independently by polynomial arithmetic. Compared 22,860 prompts and eight Series files. Verified 769 distinct activity keys, 2,538 SVG states, 121 Night states, 47 drag positions and 174 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,541 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 66 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Series · 6.9 Unknown constants, exponents and complete cases
+
+- Added `/lessons/9709/p1/unknown-constants-exponents-and-complete-cases` in Series and linked `orig_binomial_expansion_parameters`. Verified reader links, the Series contents at both widths and the original pilot.
+- Pure Mathematics 1 SoW table 8 row 2 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Five experiments check a signed coefficient, opposite roots, zero in an equality or ratio, positive integer powers and linked parameter pairs.
+- Symbolically verified all 30 keys, six examples and three follow-up tasks. Compared 22,890 prompts and eight Series files. Verified 774 distinct activity keys, 2,943 SVG states, 125 Night states, 48 drag positions and 224 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,543 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 64 mappings and 22 local table checksums matched.

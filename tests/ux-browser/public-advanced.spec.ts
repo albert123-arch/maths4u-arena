@@ -34,6 +34,7 @@ import {p1SeriesModelsDeck} from "../../src/lib/public-p1-series-models-deck";
 import {p1BinomialDeck} from "../../src/lib/public-p1-binomial-deck";
 import {p1GeneralTermDeck} from "../../src/lib/public-p1-general-term-deck";
 import {p1BinomialProductsDeck} from "../../src/lib/public-p1-binomial-products-deck";
+import {p1BinomialParametersDeck} from "../../src/lib/public-p1-binomial-parameters-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -89,6 +90,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1BinomialParametersDeck,"Question 1 of 13",[
+  [1,[3,1,1,2],/Coefficient 96.*Target 96.*Match/],
+  [6,[-2,1,1,2],/Coefficient 60.*Excluded by condition.*Grid matches 1/],
+  [11,[0,1,1,2],/Excluded by condition.*Grid matches 1/],
+  [16,[6,2,1,2],/Coefficient 60.*Linear -12.*Match/],
+  [21,[-2,1,-3,2],/Linear 96.*Quadratic 216.*Grid matches 2/]
+]);
+
+test("9709 P1 6.9 touch tests sign restrictions, the zero branch and the two paired conditions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1BinomialParametersDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1BinomialParametersDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-parameter-report]");
+  await visit(1);
+  await touch(93);
+  await expect(report).toContainText("Coefficient -96. Target -96.");
+  await tap("Flip target");
+  await expect(report).toContainText("No match.");
+  await visit(6);
+  await expect(svg.locator("[data-match]")).toHaveCount(2);
+  await tap("Next rule");
+  await expect(svg.locator("[data-match]")).toHaveCount(1);
+  await tap("Next rule");
+  await expect(report).toContainText("Excluded by condition.");
+  await visit(11);
+  await tap("Rule out zero");
+  await expect(report).toContainText("Excluded by condition.");
+  await visit(18);
+  await tap("Flip inner sign");
+  await expect(report).toContainText("Linear 15. Match.");
+  await visit(21);
+  await expect(svg.locator("[data-pair=true]")).toHaveCount(2);
+  await tap("Flip a");
+  await expect(report).toContainText("Linear -96.");
+  await tap("Flip b");
+  await expect(report).toContainText("Linear 96. Quadratic 216. Match.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

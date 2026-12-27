@@ -75,6 +75,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/the-general-term-index-bounds-and-laurent-powers",id:"p1GeneralTerm",anchor:"show",topic:"orig_binomial_expansion_general_term"},
   {programme:"9709",paper:"p1",section:"6.8",name:"Coefficients in products, missing powers and parity",
     path:"/lessons/9709/p1/coefficients-in-products-missing-powers-and-parity",id:"p1BinomialProducts",anchor:"show",topic:"orig_binomial_expansion_products"},
+  {programme:"9709",paper:"p1",section:"6.9",name:"Unknown constants, exponents and complete cases",
+    path:"/lessons/9709/p1/unknown-constants-exponents-and-complete-cases",id:"p1BinomialParameters",anchor:"show",topic:"orig_binomial_expansion_parameters"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
