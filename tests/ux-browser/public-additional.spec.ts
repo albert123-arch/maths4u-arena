@@ -71,6 +71,7 @@ import {amIntervalTrigDeck} from "../../src/lib/public-am-interval-trig-deck";
 import {amMixedTrigDeck} from "../../src/lib/public-am-mixed-trig-deck";
 import {amTrigProofsDeck} from "../../src/lib/public-am-trig-proofs-deck";
 import {amMappingFunctionsDeck} from "../../src/lib/public-am-mapping-functions-deck";
+import {amFunctionRangesDeck} from "../../src/lib/public-am-function-ranges-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1679,6 +1680,63 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amFunctionRangesDeck,"Find all allowed inputs and outputs",[
+  [1,[0,-3,1,1,0,2],/Domain −2 < x < 2.+Range y = −3/],
+  [6,[1,2,1,1,2,2],/Domain x ≤ 1.+Range y ≤ 2.+no output/],
+  [12,[2,-1,3,3,2],/Domain x ≠ 2.+Range y ≠ −1.+x ≈ 2.5/],
+  [17,[0,1,0,1,2,2],/Range 1 ≤ y ≤ 5/],
+  [22,[3,1,3,2],/Domain −3 < x < 3.+Range y ≥ 1.+no output/]
+]);
+
+test("0606 1.2 touch opens limits, tests a missing height and checks the root divisor",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amFunctionRangesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amFunctionRangesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-range-result]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await tap("Open left end");
+  await expect(result).toContainText("Range −3 < y ≤ 5");
+  await tap("Reverse slope");
+  await expect(result).toContainText("Range −3 ≤ y < 5");
+  await visit(6);
+  await touch(213,167);
+  await expect(result).toContainText("no output");
+  await tap("Reflect horizontally");
+  await expect(lab.locator("[data-output]")).toHaveCount(1);
+  await tap("Subtract the root");
+  await expect(result).toContainText("Range y ≤ 1");
+  await visit(14);
+  await expect(lab.locator("[data-branch]")).toHaveCount(2);
+  await tap("Test missing height");
+  await expect(result).toContainText("no input");
+  await touch(178,167);
+  await expect(result).toContainText("y = 0 · x = 4");
+  await visit(19);
+  await expect(lab.locator('[data-strip="range"] [data-cap="out"]')).toHaveCount(0);
+  await tap("Open right end");
+  await expect(result).toContainText("Range 1 ≤ y < 5");
+  await visit(22);
+  await expect(result).toContainText("Range 0 ≤ y ≤ 4");
+  await tap("Divide by the root");
+  await expect(result).toContainText("no output");
+  await touch(213,180);
+  await expect(result).toContainText("x = 0 · y = 1");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
