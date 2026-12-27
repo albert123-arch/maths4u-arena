@@ -115,6 +115,7 @@ import {amSuppliedIntegralsDeck} from "../../src/lib/public-am-supplied-integral
 import {amAxisAreasDeck} from "../../src/lib/public-am-axis-areas-deck";
 import {amBetweenCurvesDeck} from "../../src/lib/public-am-between-curves-deck";
 import {amMotionDerivativesDeck} from "../../src/lib/public-am-motion-derivatives-deck";
+import {amMotionIntegralsDeck} from "../../src/lib/public-am-motion-integrals-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1723,6 +1724,57 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amMotionIntegralsDeck,"Recover initial conditions in a motion model",[
+  [1,[6,1,1,2,2],/v = 10 m\/s · s = 20 m · change 21 m/],
+  [6,[2,4,1,0,2],/s = −4 m · change −14 m/],
+  [11,[7,5,0,0,2],/v = 0 m\/s · s = 49\/2 m · change −6 m\/s/],
+  [16,[3,8,1,0,2],/s = 35\/4 m · change 3\/4 m/],
+  [22,[8,6,0,0,2],/v = 9 m\/s · s = 19 m · change 6 m\/s/]
+]);
+
+test("0606 14.14b touch changes a constant, reverses limits and checks the two integrals",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amMotionIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amMotionIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-recovery-report]");
+  await visit(6);
+  await tap("Reference time");
+  await expect(report).toContainText("s = 9 m · change 0 m");
+  await touch(50);
+  await expect(report).toContainText("s = −1 m · change −10 m");
+  await visit(21);
+  await tap("Raise v(0) by 2");
+  await expect(report).toContainText("v = 11 m/s · s = 25 m");
+  await expect(svg.locator("[data-recovery-before]")).toHaveCount(1);
+  await tap("Raise s(0) by 2");
+  await expect(report).toContainText("v = 9 m/s · s = 21 m");
+  await tap("Given values");
+  await expect(report).toContainText("v = 9 m/s · s = 19 m");
+  await expect(svg.locator("[data-recovery-before]")).toHaveCount(0);
+  await visit(27);
+  await tap("Find velocity");
+  await expect(report).toContainText("change 6 m/s");
+  await tap("Find position");
+  await expect(report).toContainText("change 9 m");
+  await touch(220);
+  await expect(report).toContainText("v = 3 m/s");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

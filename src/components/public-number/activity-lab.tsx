@@ -379,6 +379,7 @@ import {isAmSuppliedIntegralsModel} from "@/lib/public-am-supplied-integrals-too
 import {isAmAxisAreasModel} from "@/lib/public-am-axis-areas-tools";
 import {isAmBetweenCurvesModel} from "@/lib/public-am-between-curves-tools";
 import {isAmMotionDerivativesModel} from "@/lib/public-am-motion-derivatives-tools";
+import {isAmMotionIntegralsModel} from "@/lib/public-am-motion-integrals-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -883,6 +884,7 @@ const AmSuppliedIntegralsLab=dynamic(()=>import("./am-supplied-integrals-lab"));
 const AmAxisAreasLab=dynamic(()=>import("./am-axis-areas-lab"));
 const AmBetweenCurvesLab=dynamic(()=>import("./am-between-curves-lab"));
 const AmMotionDerivativesLab=dynamic(()=>import("./am-motion-derivatives-lab"));
+const AmMotionIntegralsLab=dynamic(()=>import("./am-motion-integrals-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1327,6 +1329,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmAxisAreasModel(model))return <AmAxisAreasLab model={model} values={values} change={change}/>;
   if(isAmBetweenCurvesModel(model))return <AmBetweenCurvesLab model={model} values={values} change={change}/>;
   if(isAmMotionDerivativesModel(model))return <AmMotionDerivativesLab model={model} values={values} change={change}/>;
+  if(isAmMotionIntegralsModel(model))return <AmMotionIntegralsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

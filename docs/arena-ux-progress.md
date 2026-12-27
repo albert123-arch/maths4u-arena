@@ -3939,3 +3939,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 16, syllabus p. 20. Trace a particle in half-second steps, compare chords and tangents and switch between three graphs. Test direction, instantaneous rates, speeding up, pauses and reversals for constant and variable acceleration. Six examples and 21 of 30 questions in 60 minutes.
 - Independently verified all 30 keys and starting positions, six examples and three extra tasks. Compared 21,600 prior prompts and 11 bank files. Checked all 3,510 SVG states, 546 model keys, 200 Night states, 65 drag positions and 120 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,447 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 154 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.14b Recovering motion by integration
+
+- SoW 2025–27 table 32 row 16, syllabus p. 20. Recover two constants from velocity and position readings. Compare changes with endpoint readings, reverse limits and adjust the two starting conditions independently on linked graphs. Six examples and 21 of 30 questions in 60 minutes.
+- Independently checked the 30 keys and starting readings, six examples and three extra tasks. Compared 21,630 prior prompts and 11 bank files. Checked all 7,020 SVG states, 551 model keys, 180 Night states, 65 drag positions and 176 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,450 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 138 mappings and 22 local table checksums matched.
