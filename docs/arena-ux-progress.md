@@ -4180,3 +4180,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Independently checked 30 keys, six examples and three follow-up tasks. Compared 22,620 prompts and four Trigonometry files. Verified 729 unique activity keys, all 1,635 SVG states, 112 Night states, 49 drag positions and 178 no-script KaTeX expressions.
 - Trigonometry review covered table 7 rows 2–6, five 60-minute lessons, 150 questions, 105 timed picks, 32 worked examples and 27 experiments. Checked all five starts, ten book and reader links at both widths, ten Practice snapshots and 349 mappings.
 - TypeScript, ESLint, Webpack, 1,525 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 71 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Series · 6.1 Arithmetic progressions, terms, sums and integer indices
+
+- Opened the Series chapter with `/lessons/9709/p1/arithmetic-progressions-terms-sums-and-integer-indices` and `orig_series_arithmetic`. Verified book and reader starts at both widths and navigation to the retained Quadratics pilot.
+- Pure Mathematics 1 SoW table 8 rows 3–4 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Learners move through terms, pivot a line through two observations, reverse a second set of bars, subtract running totals and compare strict and inclusive thresholds.
+- Checked every answer, six examples and three follow-up tasks by independent summation. Compared 22,650 prompts and eight Series files. Verified 734 distinct activity keys, all 7,152 SVG states, 166 Night states, 80 drag positions and 159 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,527 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
