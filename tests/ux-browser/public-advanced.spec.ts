@@ -35,6 +35,7 @@ import {p1BinomialDeck} from "../../src/lib/public-p1-binomial-deck";
 import {p1GeneralTermDeck} from "../../src/lib/public-p1-general-term-deck";
 import {p1BinomialProductsDeck} from "../../src/lib/public-p1-binomial-products-deck";
 import {p1BinomialParametersDeck} from "../../src/lib/public-p1-binomial-parameters-deck";
+import {p1BinomialApproximationsDeck} from "../../src/lib/public-p1-binomial-approximations-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -90,6 +91,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1BinomialApproximationsDeck,"Question 1 of 13",[
+  [1,[3,1,2,2],/Base 1.06.*Estimate 1.336/],
+  [6,[3,6,-10,2],/Estimate 0.656.*Remainder 0.0001/],
+  [11,[10,6,2,2],/Remainder 0.0041.*Bound 0.0041/],
+  [16,[-5,6,2,2],/Rounded 0.82 and 0.81.*Differ/],
+  [21,[2,1,1,2],/Quadratic 6.*Allowed.*Range \(-2, 6\]/]
+]);
+
+test("9709 P1 6.10 touch moves a finite cut, checks rounding and compares the linked ranges",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1BinomialApproximationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1BinomialApproximationsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-approximation-report]");
+  await visit(1);
+  await touch(271);
+  await expect(report).toContainText("Base 1.06.");
+  await visit(6);
+  await expect(svg.locator("[data-kept=true]")).toHaveCount(2);
+  await tap("Reverse input");
+  await expect(report).toContainText("Estimate 0.66.");
+  await visit(11);
+  await expect(svg.locator("[data-side]")).toHaveAttribute("data-side","-1");
+  await tap("Keep next term");
+  await expect(report).toContainText("Remainder 0.0001.");
+  await visit(16);
+  await expect(report).toContainText("Differ.");
+  await tap("More precision");
+  await expect(report).toContainText("Rounded 0.815 and 0.815. Agree.");
+  await visit(23);
+  await expect(svg.locator("[data-open=true]")).toHaveCount(2);
+  await expect(report).toContainText("Excluded.");
+  await tap("Multiply squares");
+  await expect(report).toContainText("Range (-2, 6].");
+  await touch(239);
+  await expect(report).toContainText("Quadratic 6. Allowed.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

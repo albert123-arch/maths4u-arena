@@ -476,6 +476,7 @@ import {p1BinomialLabs} from "./public-p1-binomial-tools";
 import {p1GeneralTermLabs} from "./public-p1-general-term-tools";
 import {p1BinomialProductsLabs} from "./public-p1-binomial-products-tools";
 import {p1BinomialParametersLabs} from "./public-p1-binomial-parameters-tools";
+import {p1BinomialApproximationsLabs} from "./public-p1-binomial-approximations-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -913,6 +914,7 @@ export const activities={
   ...p1GeneralTermLabs,
   ...p1BinomialProductsLabs,
   ...p1BinomialParametersLabs,
+  ...p1BinomialApproximationsLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,
