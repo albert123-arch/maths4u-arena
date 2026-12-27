@@ -4100,3 +4100,11 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 5 row 5 and 9709 §1.3. Seven worked examples and 30 original questions, 21 timed. Six experiments compare horizontal and vertical slices, substitution, the discriminant, chord symmetry, a sliding tangent and right angles on a diameter. Exact intersections include surds.
 - Independently verified 30 answers, seven examples and three follow-up tasks. Compared 22,290 prompts and four Coordinate geometry files. Checked 671 activity keys, all 5,544 SVG states, 183 Night states, 96 drag positions and 199 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,503 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 68 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 P1 Coordinate geometry · 3.6 Graph intersections and parameters
+
+- Linked `/lessons/9709/p1/graph-intersections-and-parameters` to `orig_coordinate_geometry_straight_lines` alongside 3.1. Checked direct starts and the original Quadratics pilot at both widths.
+- Pure Mathematics 1 SoW table 5 row 6 and 9709 §1.3. Six worked examples and 30 original questions, 21 timed. Five experiments relate a signed gap to common points, shift and pivot a line, construct a secant or tangent from prescribed roots and count only the points on an allowed segment.
+- Chapter check across 3.1–3.6 covers all five SoW rows, 360 minutes, 180 questions, 126 timed picks, 38 examples and 33 models. Tested both entry points for each lesson at 375 and 1280 px, six shows and ten Practice views. The five readers retained all 338 mapping rows.
+- Independently verified all answers, examples and three follow-up tasks. Compared 22,320 existing prompts and four Coordinate geometry files. Checked 676 activity keys, all 2,046 SVG states, [Night] Night states, [drag] drag positions and [formula] no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,505 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
