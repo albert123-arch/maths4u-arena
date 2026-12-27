@@ -49,6 +49,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/chords-triangles-and-circular-segments",id:"p1Segments",anchor:"show",topic:"orig_circular_measure_segments"},
   {programme:"9709",paper:"p1",section:"4.5",name:"Composite boundaries, overlaps and modelling",
     path:"/lessons/9709/p1/composite-boundaries-overlaps-and-modelling",id:"p1Composites",anchor:"show",topic:"orig_circular_measure_composite_sectors"},
+  {programme:"9709",paper:"p1",section:"5.1",name:"Exact ratios, quadrants and principal inverse values",
+    path:"/lessons/9709/p1/exact-ratios-quadrants-and-principal-inverse-values",id:"p1ExactRatios",anchor:"show",topic:"orig_trigonometry_ratios"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
@@ -77,6 +79,6 @@ function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,sectio
 }
 
 export const advancedBooks={
-  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure"}),
+  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry"}),
   s1:paperBook("s1",normalPilot,"8.1",{"8":"The normal distribution"})
 };

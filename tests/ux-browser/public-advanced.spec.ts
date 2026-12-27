@@ -21,6 +21,7 @@ import {p1ArcsDeck} from "../../src/lib/public-p1-arcs-deck";
 import {p1SectorAreaDeck} from "../../src/lib/public-p1-sector-area-deck";
 import {p1SegmentsDeck} from "../../src/lib/public-p1-segments-deck";
 import {p1CompositesDeck} from "../../src/lib/public-p1-composites-deck";
+import {p1ExactRatiosDeck} from "../../src/lib/public-p1-exact-ratios-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -76,6 +77,69 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1ExactRatiosDeck,"Question 1 of 18",[
+  [1,[3,1,1,2],/Hypotenuse 3√2.*Tangent 1/],
+  [6,[13,1,1,2],/Quadrant IV.*Sine −√3\/2/],
+  [11,[0,-5,1,2],/OP = 5.*Tangent not defined/],
+  [16,[-4,1,1,2],/Principal angle = 5π\/6 rad/],
+  [21,[9,2,0,2],/Tangent is not defined here/]
+]);
+
+test("9709 P1 5.1 touch compares projections and returns to the principal branch",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1ExactRatiosDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1ExactRatiosDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-exact-ratios-report]");
+  await visit(1);
+  await expect(svg.locator("[data-whole]")).toHaveCount(1);
+  await tap("Change angle");
+  await expect(report).toContainText("Hypotenuse 4√2");
+  await tap("Right triangle");
+  await expect(svg.locator("[data-whole]")).toHaveCount(0);
+  await visit(6);
+  await expect(svg.locator("[data-mark]")).toHaveCount(16);
+  await tap("Change turns");
+  await expect(svg).toHaveAccessibleName(/510°/);
+  await expect(report).toContainText("Cosine −√3/2");
+  await visit(11);
+  await tap("Unit circle");
+  await expect(svg.locator("[data-unit]")).toHaveCount(1);
+  await touch(220);
+  await expect(report).toContainText("Tangent not defined");
+  await visit(16);
+  await tap("Radians");
+  await expect(report).toContainText("-π/6 rad");
+  await touch(390);
+  await expect(report).toContainText("No real angle");
+  await tap("Change function");
+  await tap("Change function");
+  await expect(report).toContainText("π/3 rad");
+  await expect(svg.locator("[data-open=true]")).toHaveCount(2);
+  await visit(21);
+  await expect(report).toContainText("30°");
+  await tap("Change function");
+  await expect(report).toContainText("150°");
+  await visit(24);
+  await expect(svg.locator("[data-principal]")).toHaveCount(0);
+  await touch(220);
+  await expect(svg.locator("[data-principal]")).toHaveCount(1);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

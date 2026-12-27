@@ -462,6 +462,7 @@ import {p1ArcsLabs} from "./public-p1-arcs-tools";
 import {p1SectorAreaLabs} from "./public-p1-sector-area-tools";
 import {p1SegmentsLabs} from "./public-p1-segments-tools";
 import {p1CompositesLabs} from "./public-p1-composites-tools";
+import {p1ExactRatiosLabs} from "./public-p1-exact-ratios-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -885,6 +886,7 @@ export const activities={
   ...p1SectorAreaLabs,
   ...p1SegmentsLabs,
   ...p1CompositesLabs,
+  ...p1ExactRatiosLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

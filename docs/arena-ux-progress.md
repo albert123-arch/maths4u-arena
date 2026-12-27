@@ -4144,3 +4144,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Independently checked 30 keys, six examples and three follow-up problems. Compared 22,470 prompts and four Circular measure files. Verified 702 activity keys, all 10,218 SVG states, 187 Night states, 90 drag positions and 121 no-script KaTeX expressions.
 - Circular measure review across rows 2–3 and five readers covered 300 minutes, 31 examples, 150 unique questions, 105 timed picks and 26 interactive models. Matched ten Practice views, 331 mapping rows and 22 checksums on the isolated adapter.
 - TypeScript, ESLint, Webpack, 1,515 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 63 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Trigonometry · 5.1 Exact ratios, quadrants and principal inverse values
+
+- Opened Trigonometry in the P1 book and linked `/lessons/9709/p1/exact-ratios-quadrants-and-principal-inverse-values` to `orig_trigonometry_ratios`. Checked direct starts, the reader and navigation to the original Quadratics pilot.
+- Pure Mathematics 1 SoW table 7 rows 3–4 and 9709 §1.5. Six worked examples and 30 new questions, 21 timed. Five experiments derive ratios from two triangles, project marked turns, normalise signed points, compare inverse ranges and trace the angle returned by a composition.
+- Independently checked 30 answers, six examples and three follow-up problems. Compared 22,500 prompts and four Trigonometry files. Verified 707 activity keys, all 3,822 SVG states, 156 Night states, 85 drag positions and 149 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,517 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 69 mappings and 22 local table checksums matched.
