@@ -100,6 +100,7 @@ import {amQuotientRuleDeck} from "../../src/lib/public-am-quotient-rule-deck";
 import {amTangentNormalsDeck} from "../../src/lib/public-am-tangent-normals-deck";
 import {amStationaryPointsDeck} from "../../src/lib/public-am-stationary-points-deck";
 import {amConnectedRatesDeck} from "../../src/lib/public-am-connected-rates-deck";
+import {amSmallIncrementsDeck} from "../../src/lib/public-am-small-increments-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1708,6 +1709,61 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amSmallIncrementsDeck,"Use a tangent to estimate a small change",[
+  [1,[-3,5,2],/Linear change −0.3 · estimate 24.7/],
+  [6,[6,6,2],/estimate 6.005/],
+  [11,[-8,4,2],/estimate 0.255/],
+  [16,[6,5,2],/estimate 0.05235988/],
+  [22,[4,3,3,2],/estimated change 2%/]
+]);
+
+test("0606 14.7b touch halves a step, converts degrees and changes powers",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amSmallIncrementsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amSmallIncrementsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-increment-check]");
+  await visit(4);
+  await expect(out).toContainText("actual minus estimate 0.0064");
+  await tap("Halve step");
+  await expect(out).toContainText("actual minus estimate 0.0016");
+  await tap("Reverse step");
+  await expect(out).toContainText("Linear change −0.16");
+  await touch(220);
+  await expect(out).toContainText("0 (exact)");
+  await tap("Try four ticks");
+  await expect(out).toContainText("Linear change 0.16");
+  await visit(15);
+  await expect(out).toContainText("estimate 1.1");
+  await touch(390);
+  await expect(out).toContainText("estimate 0.9");
+  await visit(19);
+  await tap("Next function");
+  await expect(lab).toContainText("Target input 2.5°");
+  await touch(322);
+  await expect(out).toContainText("estimate 0.05235988");
+  await visit(22);
+  await expect(out).toContainText("estimated change 6%");
+  await tap("Next power");
+  await expect(out).toContainText("estimated change −3%");
+  await tap("Next power");
+  await expect(out).toContainText("estimated change 1.5%");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

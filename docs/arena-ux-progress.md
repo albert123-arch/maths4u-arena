@@ -3849,3 +3849,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 9, syllabus page 19. Connect signed rates, work backwards through zero factors, change plane measurements, rotate a cube, sphere, cylinder and cone, and slide a 5 m ladder. Six examples and 21 of 30 questions in 60 minutes.
 - Verified 30 answers and their model settings, six examples, three further tasks and 384 projected 3D positions. Compared 21,150 earlier questions and 11 bank files. Checked 471 model keys, 3,971 sampled diagrams, 411 Night states, 85 drag positions and 139 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,394 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 138 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.7b Small increments and approximations
+
+- SoW 2025–27 table 32 row 9, syllabus page 19. Predict signed changes and nearby values, magnify the tangent error, convert degrees to radians and compare percentage changes with percentage errors. Six examples and 21 of 30 questions in 60 minutes.
+- Verified 30 answers and starting positions, six examples, three further tasks and all 2,646 diagram states. Compared 21,180 earlier prompts and 11 bank files. Checked 476 model keys, 338 Night states, 126 drag positions and 107 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,397 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 153 mappings and 22 local table checksums matched.

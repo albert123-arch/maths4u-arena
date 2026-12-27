@@ -203,7 +203,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.6",name:"Finding stationary points",
     path:"/lessons/0606/finding-stationary-points",id:"amStationaryPoints",anchor:"show",topic:"addmaths-0606-d1-stationary-points"},
   {programme:"0606",section:"14.7a",name:"Connected rates of change",
-    path:"/lessons/0606/connected-rates-of-change",id:"amConnectedRates",anchor:"show",topic:"addmaths-0606-d1-connected-rates"}
+    path:"/lessons/0606/connected-rates-of-change",id:"amConnectedRates",anchor:"show",topic:"addmaths-0606-d1-connected-rates"},
+  {programme:"0606",section:"14.7b",name:"Small increments and approximations",
+    path:"/lessons/0606/small-increments-and-approximations",id:"amSmallIncrements",anchor:"show",topic:"addmaths-0606-d1-increments"}
 ];
 
 export const additionalBook={
