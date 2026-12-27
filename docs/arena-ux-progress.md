@@ -3927,3 +3927,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 15, syllabus p. 20. Move a boundary, classify axis contacts, reflect negative parts of polynomial and radian curves and compare running signed and geometric totals. Six examples and 21 of 30 questions in 60 minutes.
 - Verified 30 answers and starting positions, six examples and three further tasks independently. Compared 21,540 earlier prompts and 11 bank files. Checked all 1,620 SVG states, 536 model keys, 138 Night states, 45 drag positions and 149 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,441 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 156 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.13d Area between curves
+
+- SoW 2025–27 table 32 row 15, syllabus p. 20. Slide a vertical strip, compare a line and a curve or two curves, straighten one boundary and reverse the subtraction. Identify contact points and add two enclosed regions. Six examples and 21 of 30 questions in 60 minutes.
+- Checked 30 keys and starting pairs, six examples and three extra tasks independently. Compared 21,570 earlier prompts and 11 bank files. Checked all 4,680 SVG states, 541 model keys, 205 Night states, 65 drag positions and 198 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,444 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 200 mappings and 22 local table checksums matched.

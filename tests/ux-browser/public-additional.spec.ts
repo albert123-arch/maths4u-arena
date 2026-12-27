@@ -113,6 +113,7 @@ import {amMixedIntegralsDeck} from "../../src/lib/public-am-mixed-integrals-deck
 import {amDefiniteIntegralsDeck} from "../../src/lib/public-am-definite-integrals-deck";
 import {amSuppliedIntegralsDeck} from "../../src/lib/public-am-supplied-integrals-deck";
 import {amAxisAreasDeck} from "../../src/lib/public-am-axis-areas-deck";
+import {amBetweenCurvesDeck} from "../../src/lib/public-am-between-curves-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1721,6 +1722,62 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amBetweenCurvesDeck,"Find the area between two graphs",[
+  [1,[6,4,0,0,2],/x = 2 · touch · height 0/],
+  [6,[12,3,0,0,2],/f − g · signed −125\/6 · area 125\/6/],
+  [11,[12,5,1,1,2],/g − f · signed 1\/12 · area 1\/12/],
+  [16,[12,6,1,0,2],/f − g · signed 32\/3 · area 34\/3/],
+  [22,[12,7,0,1,2],/g − f · signed −32\/3 · area 71\/6/]
+]);
+
+test("0606 14.13d touch probes a strip and compares opposite orders on each side of a crossing",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amBetweenCurvesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amBetweenCurvesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-gap-report]");
+  await visit(1);
+  await touch(135);
+  await expect(report).toContainText("x = −1 · crossing · height 0");
+  await touch(220);
+  await expect(report).toContainText("x = 1 · g higher · height 4");
+  await visit(8);
+  await tap("Swap rules");
+  await expect(report).toHaveText("g − f · signed 125/6 · area 125/6");
+  await visit(14);
+  await tap("Show gap");
+  await expect(svg).toContainText("Graph of f − g");
+  await expect(report).toContainText("area 4");
+  await tap("Restore curves");
+  await expect(report).toContainText("area 4");
+  await visit(16);
+  await tap("Crossing at 2");
+  await expect(report).toContainText("signed −10/3 · area 10/3");
+  await tap("Full interval");
+  await expect(report).toContainText("signed −3/2 · area 31/6");
+  await visit(23);
+  await expect(lab.locator("[data-gap-meeting]")).toHaveCount(3);
+  await tap("Crossing at 1");
+  await expect(report).toContainText("area 5/12");
+  await tap("Full interval");
+  await expect(lab.locator("[data-gap-parts]")).toContainText("5/12, −8/3");
+  await expect(report).toContainText("area 37/12");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
