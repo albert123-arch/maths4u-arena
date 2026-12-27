@@ -219,7 +219,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.12a",name:"Powers of a linear expression",
     path:"/lessons/0606/powers-of-a-linear-expression",id:"amLinearPowerIntegrals",anchor:"show",topic:"addmaths-0606-int-linear-power"},
   {programme:"0606",section:"14.12b",name:"Trigonometric integrals",
-    path:"/lessons/0606/trigonometric-integrals",id:"amTrigIntegrals",anchor:"show",topic:"addmaths-0606-int-trigonometric"}
+    path:"/lessons/0606/trigonometric-integrals",id:"amTrigIntegrals",anchor:"show",topic:"addmaths-0606-int-trigonometric"},
+  {programme:"0606",section:"14.12c",name:"Exponential integrals",
+    path:"/lessons/0606/exponential-integrals",id:"amExponentialIntegrals",anchor:"show",topic:"addmaths-0606-int-exponential"}
 ];
 
 export const additionalBook={

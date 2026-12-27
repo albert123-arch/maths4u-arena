@@ -372,6 +372,7 @@ import {isAmIntegratingPowersModel} from "@/lib/public-am-integrating-powers-too
 import {isAmLogIntegralsModel} from "@/lib/public-am-log-integrals-tools";
 import {isAmLinearPowerIntegralsModel} from "@/lib/public-am-linear-power-integrals-tools";
 import {isAmTrigIntegralsModel} from "@/lib/public-am-trig-integrals-tools";
+import {isAmExponentialIntegralsModel} from "@/lib/public-am-exponential-integrals-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -869,6 +870,7 @@ const AmIntegratingPowersLab=dynamic(()=>import("./am-integrating-powers-lab"));
 const AmLogIntegralsLab=dynamic(()=>import("./am-log-integrals-lab"));
 const AmLinearPowerIntegralsLab=dynamic(()=>import("./am-linear-power-integrals-lab"));
 const AmTrigIntegralsLab=dynamic(()=>import("./am-trig-integrals-lab"));
+const AmExponentialIntegralsLab=dynamic(()=>import("./am-exponential-integrals-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1306,6 +1308,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmLogIntegralsModel(model))return <AmLogIntegralsLab model={model} values={values} change={change}/>;
   if(isAmLinearPowerIntegralsModel(model))return <AmLinearPowerIntegralsLab model={model} values={values} change={change}/>;
   if(isAmTrigIntegralsModel(model))return <AmTrigIntegralsLab model={model} values={values} change={change}/>;
+  if(isAmExponentialIntegralsModel(model))return <AmExponentialIntegralsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

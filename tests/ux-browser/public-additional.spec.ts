@@ -108,6 +108,7 @@ import {amIntegratingPowersDeck} from "../../src/lib/public-am-integrating-power
 import {amLogIntegralsDeck} from "../../src/lib/public-am-log-integrals-deck";
 import {amLinearPowerIntegralsDeck} from "../../src/lib/public-am-linear-power-integrals-deck";
 import {amTrigIntegralsDeck} from "../../src/lib/public-am-trig-integrals-deck";
+import {amExponentialIntegralsDeck} from "../../src/lib/public-am-exponential-integrals-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1716,6 +1717,54 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amExponentialIntegralsDeck,"Compare consecutive intervals of an exponential model",[
+  [1,[-7,3,2],/A = −7\/2 · derivative multiplier −7 · target −7 · match/],
+  [6,[0,1,2,2],/F = −1 · gradient 6 · C = 2/],
+  [11,[3,1,2],/First height 5 · target 5 · point reached · new height 7/],
+  [16,[-1,4,2],/First change 4 · second 4\/3 · ratio 1\/3/],
+  [22,[0,6,3,2],/F = 5 · gradient 0 · C = 3/]
+]);
+
+test("0606 14.12c touch checks exponential signs, fitted heights and consecutive changes",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amExponentialIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amExponentialIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const graph=lab.locator("[data-exp-graph]");
+  await visit(3);
+  await tap("Reverse sign");
+  await expect(lab.locator("[data-exp-match]")).toContainText("target −7 · match");
+  await visit(6);
+  await tap("Raise curve");
+  await expect(graph).toHaveText("F = −2 · gradient 6 · C = 1");
+  await visit(11);
+  await tap("Fit point");
+  await expect(lab.locator("[data-exponential-fit]")).toContainText("point reached · new height 7");
+  await visit(16);
+  await touch(220+340/6);
+  await expect(lab.locator("[data-exp-steps]")).toHaveText("First change 6 · second 12 · ratio 2");
+  await tap("Next rate");
+  await expect(lab.locator("[data-exp-steps]")).toHaveText("First change 1 · second 1/2 · ratio 1/2");
+  await visit(27);
+  await touch(50);
+  await tap("Set exponent to zero");
+  await expect(graph).toHaveText("F = 5 · gradient 0 · C = 3");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

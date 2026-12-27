@@ -3897,3 +3897,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 14, syllabus p. 20. Trace sine, cosine and secant squared integrals in radians, test phase shifts and tangent breaks, match a two-term gradient and fit exact heights. Six examples and 21 of 30 questions in 60 minutes.
 - Independently verified 30 keys and starting positions, six examples and three further tasks. Compared 21,390 earlier prompts and 11 bank files. Checked all 8,784 SVG states, 511 model keys, 225 Night states, 97 drag positions and 208 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,420 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 136 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.12c Exponential integrals
+
+- SoW 2025–27 table 32 row 14, syllabus p. 20. Integrate linear exponentials, overlay derivatives, fit points with logarithmic inputs, compare successive signed changes and combine a polynomial with an exponential. Six examples and 21 of 30 questions in 60 minutes.
+- Verified 30 answers, initial models, six examples and three further tasks independently. Compared 21,420 earlier prompts and 11 bank files. Checked 2,874 SVG states, 516 model keys, 155 Night states, 61 drag positions and 207 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,424 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 128 mappings and 22 local table checksums matched.
