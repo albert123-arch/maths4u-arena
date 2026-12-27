@@ -33,6 +33,7 @@ import {p1GpConditionsDeck} from "../../src/lib/public-p1-gp-conditions-deck";
 import {p1SeriesModelsDeck} from "../../src/lib/public-p1-series-models-deck";
 import {p1BinomialDeck} from "../../src/lib/public-p1-binomial-deck";
 import {p1GeneralTermDeck} from "../../src/lib/public-p1-general-term-deck";
+import {p1BinomialProductsDeck} from "../../src/lib/public-p1-binomial-products-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -88,6 +89,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1BinomialProductsDeck,"Question 1 of 15",[
+  [1,[3,1,1,2],/Pairs 2.*Coefficient 50/],
+  [6,[3,1,2,2],/Included 16.*Omitted 1.*Coefficient 17/],
+  [11,[4,1,1,2],/Pairs 2.*Coefficient 25/],
+  [16,[2,1,1,2],/Left 15.*Right 15.*Difference 0/],
+  [21,[3,1,4,2],/Included 55.*Omitted 0.*Required right power 4/]
+]);
+
+test("9709 P1 6.8 touch tests product pairs, cancellations, parity and expansion depth",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1BinomialProductsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1BinomialProductsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-products-report]");
+  await visit(1);
+  await tap("Flip sign");
+  await expect(report).toContainText("Coefficient 50.");
+  await touch(390);
+  await expect(report).toContainText("No matching pair.");
+  await visit(8);
+  await expect(svg.locator("[data-skipped]")).toHaveCount(1);
+  await tap("Raise limit");
+  await expect(report).toContainText("Included 61. Omitted 0.");
+  await expect(svg.locator("[data-skipped]")).toHaveCount(0);
+  await visit(12);
+  await expect(report).toContainText("Exact cancellation.");
+  await tap("Flip sign");
+  await expect(report).toContainText("Coefficient 20.");
+  await visit(17);
+  await tap("Add rows");
+  await expect(report).toContainText("Sum 0.");
+  await visit(21);
+  await expect(report).toContainText("Included 40. Omitted 1.");
+  await tap("Raise limit");
+  await expect(report).toContainText("Included 55. Omitted 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

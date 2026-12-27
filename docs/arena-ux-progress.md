@@ -4230,3 +4230,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 8 row 2 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Five experiments connect term numbers to indices, reveal power gaps, balance a constant, track signed powers and reject excluded inputs.
 - Independently checked all 30 answers, six examples and three follow-up tasks by multiplying Laurent polynomials. Compared 22,830 prompts and eight Series files. Verified 764 distinct activity keys, 2,601 SVG states, 136 Night states, 65 drag positions and 202 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,539 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 69 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Series · 6.8 Coefficients in products, missing powers and parity
+
+- Added `/lessons/9709/p1/coefficients-in-products-missing-powers-and-parity` in Series and linked `orig_binomial_expansion_products`. Checked book and reader access at both widths, the original pilot and the final Finish control.
+- Pure Mathematics 1 SoW table 8 row 2 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Five experiments show adjacent contributions, product diagonals, sparse powers, even and odd terms, and the expansion depth needed for a reciprocal shift.
+- Checked 30 answers, six examples and three follow-up tasks independently by polynomial arithmetic. Compared 22,860 prompts and eight Series files. Verified 769 distinct activity keys, 2,538 SVG states, 121 Night states, 47 drag positions and 174 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,541 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 66 mappings and 22 local table checksums matched.

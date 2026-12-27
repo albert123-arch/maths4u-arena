@@ -73,6 +73,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/finite-binomial-expansions-signs-and-substitutions",id:"p1Binomial",anchor:"show",topic:"orig_binomial_expansion_expansion"},
   {programme:"9709",paper:"p1",section:"6.7",name:"The general term, index bounds and Laurent powers",
     path:"/lessons/9709/p1/the-general-term-index-bounds-and-laurent-powers",id:"p1GeneralTerm",anchor:"show",topic:"orig_binomial_expansion_general_term"},
+  {programme:"9709",paper:"p1",section:"6.8",name:"Coefficients in products, missing powers and parity",
+    path:"/lessons/9709/p1/coefficients-in-products-missing-powers-and-parity",id:"p1BinomialProducts",anchor:"show",topic:"orig_binomial_expansion_products"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
