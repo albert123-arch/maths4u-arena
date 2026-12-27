@@ -104,6 +104,7 @@ import {amSmallIncrementsDeck} from "../../src/lib/public-am-small-increments-de
 import {amPracticalOptimisationDeck} from "../../src/lib/public-am-practical-optimisation-deck";
 import {amDerivativeTestsDeck} from "../../src/lib/public-am-derivative-tests-deck";
 import {amReverseDifferentiationDeck} from "../../src/lib/public-am-reverse-differentiation-deck";
+import {amIntegratingPowersDeck} from "../../src/lib/public-am-integrating-powers-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1712,6 +1713,59 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amIntegratingPowersDeck,"Simplify and integrate powers",[
+  [1,[-2,6,2],/New exponent −1 · coefficient −6/],
+  [6,[2,1,1,2],/F = 5 · integrand 7/],
+  [11,[-4,2,0,2],/F = 1 · integrand 1/],
+  [16,[-1,5,0,2],/F = 6 · integrand −8/],
+  [22,[0,1,0,2],/Input 0 is excluded/]
+]);
+
+test("0606 14.11a touch exposes the exception, moves a constant and checks real domains",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amIntegratingPowersDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amIntegratingPowersDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  await visit(1);
+  const index=lab.locator("[data-index-result]"),sum=lab.locator("[data-sum-result]");
+  await tap("Try −1");
+  await expect(index).toContainText("division by zero");
+  await tap("Try −2");
+  await tap("Flip coefficient");
+  await expect(index).toContainText("coefficient 6");
+  await visit(6);
+  await expect(sum).toContainText("F = 4 · integrand 7");
+  await tap("Raise constant");
+  await expect(sum).toContainText("F = 5 · integrand 7");
+  await visit(16);
+  await touch(177.5);
+  await expect(sum).toContainText("Outside the real domain");
+  await tap("Test zero");
+  await expect(sum).toContainText("Endpoint");
+  await tap("Next expression");
+  await expect(sum).toHaveText("Input 0 is excluded");
+  await visit(22);
+  await expect(sum).toHaveText("Input 0 is excluded");
+  await expect(lab.locator("[data-gap]")).toHaveCount(2);
+  await expect(lab.locator("[data-excluded]")).toHaveCount(2);
+  await tap("Next expression");
+  await expect(sum).toContainText("F = 0 · integrand 0");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

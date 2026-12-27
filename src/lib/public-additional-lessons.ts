@@ -211,7 +211,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.9",name:"First and second derivative tests",
     path:"/lessons/0606/first-and-second-derivative-tests",id:"amDerivativeTests",anchor:"show",topic:"addmaths-0606-d2-applications"},
   {programme:"0606",section:"14.10",name:"Integration as reverse differentiation",
-    path:"/lessons/0606/integration-as-reverse-differentiation",id:"amReverseDifferentiation",anchor:"show",topic:"addmaths-0606-int-reverse"}
+    path:"/lessons/0606/integration-as-reverse-differentiation",id:"amReverseDifferentiation",anchor:"show",topic:"addmaths-0606-int-reverse"},
+  {programme:"0606",section:"14.11a",name:"Integrating sums of powers",
+    path:"/lessons/0606/integrating-sums-of-powers",id:"amIntegratingPowers",anchor:"show",topic:"addmaths-0606-int-indefinite"}
 ];
 
 export const additionalBook={

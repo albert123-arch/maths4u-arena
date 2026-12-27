@@ -3873,3 +3873,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 12, syllabus page 19. Undo a power multiplier, move through a family, fit a point, compare heights and recover two constants from a gradient and a height. Six examples and 21 of 30 questions in 60 minutes.
 - Verified 30 answers and starting positions, six examples and three further tasks with independent symbolic checks. Compared 21,270 earlier prompts and 11 bank files. Checked all 8,790 SVG states, 491 model keys, 180 Night states, 75 drag positions and 193 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,406 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 164 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.11a Integrating sums of powers
+
+- SoW 2025–27 table 32 row 13, syllabus page 19. Explore the new exponent, separate terms, negative and fractional powers and simplification with excluded inputs. Open circles mark the missing values after cancellation. Six examples and 21 of 30 questions in 60 minutes.
+- Verified 30 answers and starting positions, six examples and three further tasks with independent symbolic checks. Compared 21,300 earlier prompts and 11 bank files. Checked all 8,118 SVG states, 496 model keys, 264 Night states, 47 drag positions and 183 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,409 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 120 mappings and 22 local table checksums matched.
