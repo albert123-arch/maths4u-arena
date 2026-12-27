@@ -3994,3 +3994,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Chapter check across rows 2–6 in both directions. The original 60-minute pilot remains alongside five new lessons, 150 unique questions, 30 examples and 25 activities. Verified each new show and 10 book links, 10 reader links, 10 Practice snapshots and 485 mappings across all five readers.
 - Verified all answers, examples and three follow-up tasks independently. Checked trigonometric branches by inversion and direct substitution. Compared 21,840 earlier prompts and four P1 files. Checked 586 activity keys, 1,518 SVG states, 147 Night states, 87 drag positions and 191 no-script KaTeX expressions. Corrected the slider endpoint labels to use actual levels and rechecked all five scales.
 - TypeScript, ESLint, Webpack, 1,468 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 98 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 S1 The normal distribution · 8.2 Normal tables and sketches
+
+- Added `/lessons/9709/s1/normal-tables-and-sketches` to the S1 book and `orig_9709_s1_norm_normal_areas`. Both the original 8.1 reader and its presentation remain available. Verified both directions and both display widths.
+- Probability & Statistics 1 SoW table 6 rows 2–3 and 9709 §5.5. Six examples and 30 original questions, with 21 in the hour. Five experiments connect a working cumulative table to reflections, measurements, moving strips and unequal tails. Calculations use the four-place values supplied.
+- Checked all keys, examples and three further tasks independently. Confirmed the table by numerical integration. Compared 21,870 earlier prompts and five S1 files. Checked 591 activity keys, 12,138 SVG states, 292 Night states, 165 drag positions and 136 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,471 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.

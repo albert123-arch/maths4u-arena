@@ -5,6 +5,7 @@ import {p1DiscriminantDeck} from "../../src/lib/public-p1-discriminant-deck";
 import {p1InequalitiesDeck} from "../../src/lib/public-p1-inequalities-deck";
 import {p1SimultaneousDeck} from "../../src/lib/public-p1-simultaneous-deck";
 import {p1DisguisedDeck} from "../../src/lib/public-p1-disguised-deck";
+import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 
 test.beforeEach(async({context,baseURL})=>localOnly(context,baseURL));
 
@@ -55,6 +56,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1NormalTablesDeck,"Question 1 of 12",[
+  [1,[12,4,2],/P\(Z < 1\.24\) ≈ 0\.8925/],
+  [6,[9,6,0,2],/P\(Z < -0\.96\) ≈ 0\.1685/],
+  [12,[12,1,1,2],/P\(X > 54\) ≈ 0\.1151/],
+  [17,[15,-5,2],/P\(-0\.5 < Z < 1\.5\) ≈ 0\.6247/],
+  [23,[-10,20,2],/P\(Z < -1 or Z > 2\) ≈ 0\.1815/]
+]);
+
+test("9709 S1 8.2 touch traces a table cell, equal areas, changing scales and vanishing strips",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1NormalTablesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1NormalTablesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-table-report]"),shade=svg.locator("[data-area]");
+  await visit(1);
+  await touch(220);
+  await tap("0.04");
+  await expect(lab.getByRole("table").locator("mark")).toHaveText("0.8925");
+  await visit(7);
+  await expect(report).toContainText("0.2061");
+  await tap("Reflect");
+  await expect(report).toContainText("Z < -0.82");
+  await tap("Switch side");
+  await expect(report).toContainText("0.7939");
+  await visit(12);
+  await touch(305);
+  await expect(report).toContainText("X < 54");
+  await tap("Change scale");
+  await expect(report).toContainText("P(X < 94) ≈ 0.8849");
+  await visit(17);
+  await touch(322);
+  await expect(shade).toHaveCount(0);
+  await tap("Move right");
+  await expect(shade).toHaveCount(1);
+  await visit(23);
+  await tap("Equal distances");
+  await expect(shade).toHaveCount(2);
+  await expect(report).toContainText("0.1096");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
