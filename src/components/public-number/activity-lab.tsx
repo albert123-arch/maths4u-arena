@@ -374,6 +374,7 @@ import {isAmLinearPowerIntegralsModel} from "@/lib/public-am-linear-power-integr
 import {isAmTrigIntegralsModel} from "@/lib/public-am-trig-integrals-tools";
 import {isAmExponentialIntegralsModel} from "@/lib/public-am-exponential-integrals-tools";
 import {isAmMixedIntegralsModel} from "@/lib/public-am-mixed-integrals-tools";
+import {isAmDefiniteIntegralsModel} from "@/lib/public-am-definite-integrals-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -873,6 +874,7 @@ const AmLinearPowerIntegralsLab=dynamic(()=>import("./am-linear-power-integrals-
 const AmTrigIntegralsLab=dynamic(()=>import("./am-trig-integrals-lab"));
 const AmExponentialIntegralsLab=dynamic(()=>import("./am-exponential-integrals-lab"));
 const AmMixedIntegralsLab=dynamic(()=>import("./am-mixed-integrals-lab"));
+const AmDefiniteIntegralsLab=dynamic(()=>import("./am-definite-integrals-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1312,6 +1314,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmTrigIntegralsModel(model))return <AmTrigIntegralsLab model={model} values={values} change={change}/>;
   if(isAmExponentialIntegralsModel(model))return <AmExponentialIntegralsLab model={model} values={values} change={change}/>;
   if(isAmMixedIntegralsModel(model))return <AmMixedIntegralsLab model={model} values={values} change={change}/>;
+  if(isAmDefiniteIntegralsModel(model))return <AmDefiniteIntegralsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

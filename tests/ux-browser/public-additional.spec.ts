@@ -110,6 +110,7 @@ import {amLinearPowerIntegralsDeck} from "../../src/lib/public-am-linear-power-i
 import {amTrigIntegralsDeck} from "../../src/lib/public-am-trig-integrals-deck";
 import {amExponentialIntegralsDeck} from "../../src/lib/public-am-exponential-integrals-deck";
 import {amMixedIntegralsDeck} from "../../src/lib/public-am-mixed-integrals-deck";
+import {amDefiniteIntegralsDeck} from "../../src/lib/public-am-definite-integrals-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1718,6 +1719,59 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amDefiniteIntegralsDeck,"Evaluate and compare definite integrals",[
+  [1,[4,1,1,2],/Right sum 30 · above · lower 14 · upper 30 · gap 16/],
+  [6,[2,3,0,2],/End 4 · start −2 · integral 6/],
+  [11,[-1,3,2,2],/From 3 to −1 · integral −12 · reversed/],
+  [16,[3,3,2],/First 3 · second 1 · total 4/],
+  [21,[2,2,2],/Break inside · do not subtract endpoints/]
+]);
+
+test("0606 14.13a touch refines a bound, moves an endpoint and tests for an interior break",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amDefiniteIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amDefiniteIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const strips=lab.locator("[data-strip-result]");
+  await visit(1);
+  await tap("Double strips");
+  await tap("Right");
+  await expect(strips).toContainText("Right sum 30");
+  await tap("Double strips");
+  await expect(lab.locator("[data-strip]")).toHaveCount(8);
+  await expect(strips).toContainText("gap 8");
+  await tap("Left");
+  await expect(strips).toContainText("Left sum 35/2");
+  await visit(8);
+  await tap("Raise C");
+  await expect(lab.locator("[data-height-result]")).toHaveText("End 5 · start −1 · integral 6");
+  await visit(12);
+  await tap("Equal limits");
+  await expect(lab.locator("[data-direction-result]")).toContainText("integral 0 · equal limits");
+  await visit(18);
+  await touch(220);
+  await expect(lab.locator("[data-split-result]")).toHaveText("First 0 · second 4 · total 4");
+  await visit(26);
+  await touch(305);
+  await expect(lab.locator("[data-exact-result]")).toContainText("Excluded endpoint");
+  await touch(390);
+  await expect(lab.locator("[data-exact-result]")).toContainText("Break inside");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

@@ -433,6 +433,7 @@ import {amLinearPowerIntegralsLabs} from "./public-am-linear-power-integrals-too
 import {amTrigIntegralsLabs} from "./public-am-trig-integrals-tools";
 import {amExponentialIntegralsLabs} from "./public-am-exponential-integrals-tools";
 import {amMixedIntegralsLabs} from "./public-am-mixed-integrals-tools";
+import {amDefiniteIntegralsLabs} from "./public-am-definite-integrals-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -822,6 +823,7 @@ export const activities={
   ...amTrigIntegralsLabs,
   ...amExponentialIntegralsLabs,
   ...amMixedIntegralsLabs,
+  ...amDefiniteIntegralsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

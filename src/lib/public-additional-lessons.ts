@@ -223,7 +223,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.12c",name:"Exponential integrals",
     path:"/lessons/0606/exponential-integrals",id:"amExponentialIntegrals",anchor:"show",topic:"addmaths-0606-int-exponential"},
   {programme:"0606",section:"14.12d",name:"Mixed integrals",
-    path:"/lessons/0606/mixed-integrals",id:"amMixedIntegrals",anchor:"show",topic:"addmaths-0606-int-mixed"}
+    path:"/lessons/0606/mixed-integrals",id:"amMixedIntegrals",anchor:"show",topic:"addmaths-0606-int-mixed"},
+  {programme:"0606",section:"14.13a",name:"Definite integrals",
+    path:"/lessons/0606/definite-integrals",id:"amDefiniteIntegrals",anchor:"show",topic:"addmaths-0606-int-definite"}
 ];
 
 export const additionalBook={
