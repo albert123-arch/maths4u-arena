@@ -3783,3 +3783,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 3 and [0606 syllabus, page 19](https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf#page=19). Move the second point on a chord from either side, plot local gradients, change polynomial coefficients and test a cubic. The 60-minute route uses 21 of 30 questions and six examples.
 - Independently checked all answers, examples and three further tasks. Compared 20,820 earlier questions and 11 bank files. Checked 415 model keys, 3,442 sampled diagrams, 133 Night states and 63 drag positions. Separated the lower axis labels and repeated the browser checks after rebuilding.
 - TypeScript, ESLint, Webpack, 1,361 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 161 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.2 Reading derivative notation
+
+- SoW 2025–27 table 32 row 4, syllabus page 19. Follow signed increments and shrinking ratios, switch between prime and differential notation, measure a slope on the gradient graph and contrast a second derivative with a square. Six examples and 21 of 30 questions in 60 minutes. A separate extension explains cancellation before taking the limit.
+- Independently verified all answers, six examples and three further tasks. Compared 20,850 previous questions and 11 bank files. Checked 420 model keys, 6,993 rendered states, 145 Night states, 70 touch positions and 148 KaTeX expressions at 390 px. All 60 working steps opened in no-script mode.
+- TypeScript, ESLint, Webpack, 1,364 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 105 mappings and 22 local table checksums matched.

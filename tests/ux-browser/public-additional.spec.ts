@@ -89,6 +89,7 @@ import {amVectorLinesDeck} from "../../src/lib/public-am-vector-lines-deck";
 import {amVelocityBearingsDeck} from "../../src/lib/public-am-velocity-bearings-deck";
 import {amVelocityCompositionDeck} from "../../src/lib/public-am-velocity-composition-deck";
 import {amDerivedFunctionDeck} from "../../src/lib/public-am-derived-function-deck";
+import {amDerivativeNotationDeck} from "../../src/lib/public-am-derivative-notation-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1697,6 +1698,65 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amDerivativeNotationDeck,"Differentiate twice without confusing the two functions",[
+  [1,[2,1,3,2],/Step −0.5 · change in y −2.25 · ratio 4.5 · derivative 5/],
+  [6,[1,5,3,2],/Gap 0.1 · left 2.71 · right 3.31 · derivative 3/],
+  [11,[2,6,2,1,2],/d²y\/dx² = 6x · value 12 at x = 2/],
+  [16,[2,5,8,2],/ratio 12.3 · second derivative 12/],
+  [22,[2,4,2],/Second derivative −2 · squared first derivative 16/]
+]);
+
+test("0606 14.2 touch distinguishes derivatives, finite ratios and squared values",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amDerivativeNotationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amDerivativeNotationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-notation]");
+  await visit(1);
+  await expect(lab.locator("[data-increments]")).toHaveCount(1);
+  await tap("Flip step");
+  await expect(out).toContainText("Step 0.5 · change in y 2.75");
+  await touch(50);
+  await expect(out).toContainText("ratio 3 · derivative 5");
+  await visit(6);
+  await tap("Shrink gap");
+  await expect(out).toContainText("left 3.95 · right 4.05");
+  await expect(lab.getByRole("row")).toHaveCount(4);
+  await touch(390);
+  await expect(lab.locator("tbody tr").last()).toContainText("4.0025");
+  await visit(11);
+  await tap("Use d notation");
+  await expect(out).toContainText("dy/dx = 2x+1 · value −3");
+  await tap("Differentiate");
+  await expect(out).toContainText("d²y/dx² = 2");
+  await tap("Use primes");
+  await expect(out).toContainText("f″ = 2");
+  await tap("Original curve");
+  await touch(390);
+  await expect(out).toContainText("value 12 at x = 3");
+  await visit(16);
+  await tap("Flip step");
+  await expect(out).toContainText("change in gradient −4 · ratio 4");
+  await visit(22);
+  await touch(220);
+  await expect(out).toContainText("Second derivative −2 · squared first derivative 0");
+  await expect(lab.locator('[data-point="0"]')).toHaveCount(2);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

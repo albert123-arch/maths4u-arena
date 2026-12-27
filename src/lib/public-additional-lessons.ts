@@ -181,7 +181,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"13.4b",name:"Combining velocities and tracking motion",
     path:"/lessons/0606/combining-velocities-and-tracking-motion",id:"amVelocityComposition",anchor:"show",topic:"addmaths-0606-vectors-motion"},
   {programme:"0606",section:"14.1",name:"From chords to a derived function",
-    path:"/lessons/0606/from-chords-to-a-derived-function",id:"amDerivedFunction",anchor:"show",topic:"addmaths-0606-d1-gradient"}
+    path:"/lessons/0606/from-chords-to-a-derived-function",id:"amDerivedFunction",anchor:"show",topic:"addmaths-0606-d1-gradient"},
+  {programme:"0606",section:"14.2",name:"Reading derivative notation",
+    path:"/lessons/0606/reading-derivative-notation",id:"amDerivativeNotation",anchor:"show",topic:"addmaths-0606-d1-second-derivatives"}
 ];
 
 export const additionalBook={
