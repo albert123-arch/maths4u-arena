@@ -12,7 +12,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"p1",section:"1.3",name:"Discriminant and repeated roots",
     path:"/lessons/9709/p1/discriminant-and-repeated-roots",id:"p1Discriminant",anchor:"show",topic:"orig_quadratics_roots"},
   {programme:"9709",paper:"p1",section:"1.4",name:"Quadratic equations and inequalities",
-    path:"/lessons/9709/p1/quadratic-equations-and-inequalities",id:"p1Inequalities",anchor:"show",topic:"orig_quadratics_inequalities"}
+    path:"/lessons/9709/p1/quadratic-equations-and-inequalities",id:"p1Inequalities",anchor:"show",topic:"orig_quadratics_inequalities"},
+  {programme:"9709",paper:"p1",section:"1.5",name:"Linear and quadratic simultaneous equations",
+    path:"/lessons/9709/p1/linear-and-quadratic-simultaneous-equations",id:"p1Simultaneous",anchor:"show",topic:"orig_quadratics_simultaneous"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

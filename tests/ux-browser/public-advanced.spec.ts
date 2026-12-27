@@ -3,6 +3,7 @@ import {button,checkLesson,fits,localOnly} from "./public-lesson-checks";
 import {p1SquareDeck} from "../../src/lib/public-p1-square-deck";
 import {p1DiscriminantDeck} from "../../src/lib/public-p1-discriminant-deck";
 import {p1InequalitiesDeck} from "../../src/lib/public-p1-inequalities-deck";
+import {p1SimultaneousDeck} from "../../src/lib/public-p1-simultaneous-deck";
 
 test.beforeEach(async({context,baseURL})=>localOnly(context,baseURL));
 
@@ -53,6 +54,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1SimultaneousDeck,"Question 1 of 14",[
+  [1,[2,1,1,2],/D = 25\. Two real pairs/],
+  [6,[-1,1,0,2],/D = 9\. Two real pairs/],
+  [11,[6,5,0,2],/D = 0\. One pair\. Tangent/],
+  [17,[4,2,1,2],/D = 0\. One pair\. Tangent/],
+  [23,[5,6,0,2],/D = -20\. No real pairs/]
+]);
+
+test("9709 P1 1.5 touch follows the same pairs through substitution and moves a line past contact",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1SimultaneousDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1SimultaneousDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const dots=svg.locator("[data-meeting]"),report=lab.locator("[data-pair-report]");
+  await visit(1);
+  await expect(dots).toHaveCount(2);
+  await tap("After substitution");
+  await expect(dots).toHaveCount(2);
+  await visit(7);
+  await tap("Both equations");
+  await expect(dots).toHaveCount(2);
+  await visit(13);
+  await touch(390);
+  await expect(dots).toHaveCount(1);
+  await tap("After substitution");
+  await expect(report).toContainText("Tangent");
+  await visit(17);
+  await touch(220);
+  await expect(dots).toHaveCount(0);
+  await visit(23);
+  await touch(220-340/12);
+  await expect(dots).toHaveCount(1);
+  await touch(50);
+  await expect(dots).toHaveCount(0);
+  await touch(390);
+  await expect(dots).toHaveCount(2);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
