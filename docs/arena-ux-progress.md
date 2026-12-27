@@ -4136,3 +4136,11 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 6 row 3 and 9709 §1.4. Six examples and 30 original questions, 21 timed. Bisect a chord, reject impossible lengths, compare supplementary angles, separate the triangle and slide a cut across a disc to check areas and boundaries.
 - Independently checked 30 answers, six examples and three follow-up problems. Compared 22,440 prompts and four Circular measure files. Verified 697 activity keys, all 6,765 SVG states, 187 Night states, 75 drag positions and 101 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,513 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 66 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Circular measure · 4.5 Composite boundaries, overlaps and modelling
+
+- Linked `/lessons/9709/p1/composite-boundaries-overlaps-and-modelling` to `orig_circular_measure_composite_sectors` and checked the five public P1 starts, reader links and original pilot.
+- Pure Mathematics 1 SoW table 6 row 3 and 9709 §1.4. Six examples and 30 new problems including 21 timed. Separate internal joins, close a curved strip, compare a lens with a union, vary the two offsets of a shared chord and trace a taut loop around round posts.
+- Independently checked 30 keys, six examples and three follow-up problems. Compared 22,470 prompts and four Circular measure files. Verified 702 activity keys, all 10,218 SVG states, 187 Night states, 90 drag positions and 121 no-script KaTeX expressions.
+- Circular measure review across rows 2–3 and five readers covered 300 minutes, 31 examples, 150 unique questions, 105 timed picks and 26 interactive models. Matched ten Practice views, 331 mapping rows and 22 checksums on the isolated adapter.
+- TypeScript, ESLint, Webpack, 1,515 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 63 mappings and 22 local table checksums matched.

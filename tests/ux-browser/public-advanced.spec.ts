@@ -20,6 +20,7 @@ import {p1RadiansDeck} from "../../src/lib/public-p1-radians-deck";
 import {p1ArcsDeck} from "../../src/lib/public-p1-arcs-deck";
 import {p1SectorAreaDeck} from "../../src/lib/public-p1-sector-area-deck";
 import {p1SegmentsDeck} from "../../src/lib/public-p1-segments-deck";
+import {p1CompositesDeck} from "../../src/lib/public-p1-composites-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -75,6 +76,66 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1CompositesDeck,"Question 1 of 12",[
+  [1,[13,5,1,2],/Straight 26 m.*Area ≈ 208\.5398/],
+  [6,[24,8,4,2],/Straight 0 m.*Curved 40π/],
+  [11,[12,5,1,2],/Union ≈ 134\.7149/],
+  [16,[6,8,6,2],/Lens area ≈ 36\.8988/],
+  [21,[2,5,4,2],/Tangents total 48 m.*π\/2 rad/]
+]);
+
+test("9709 P1 4.5 touch separates joins, closes a ring and switches between the lens and union",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1CompositesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1CompositesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-composites-report]");
+  await visit(1);
+  await tap("Split track");
+  await expect(svg.locator("[data-seam]")).toHaveCount(2);
+  await tap("Join pieces");
+  await expect(svg.locator("[data-seam]")).toHaveCount(0);
+  await visit(6);
+  await expect(svg.locator("[data-end]")).toHaveCount(2);
+  await touch(390);
+  await expect(svg.locator("[data-end]")).toHaveCount(0);
+  await expect(report).toContainText("Straight 0 m");
+  await visit(11);
+  await expect(svg.locator("[data-piece]")).toHaveCount(2);
+  await tap("Show union");
+  await expect(report).toContainText("Union");
+  await touch(50);
+  await expect(svg.locator("[data-coincident]")).toHaveCount(1);
+  await touch(390);
+  await expect(report).toContainText("Separate discs");
+  await tap("Show lens");
+  await expect(report).toContainText("Overlap ≈ 0 m²");
+  await visit(16);
+  await expect(report).toContainText("13 and 15 m");
+  await tap("Move left centre");
+  await expect(report).toContainText("13.4164 and 15 m");
+  await visit(21);
+  await tap("Add post");
+  await expect(svg.locator("[data-tangent]")).toHaveCount(4);
+  await expect(svg.locator("[data-contact]")).toHaveCount(4);
+  await touch(220);
+  await expect(report).toContainText("Tangents total 44 m");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
