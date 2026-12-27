@@ -451,6 +451,7 @@ import {p1CompositeLabs} from "./public-p1-composite-tools";
 import {p1BranchesLabs} from "./public-p1-branches-tools";
 import {p1MirrorsLabs} from "./public-p1-mirrors-tools";
 import {p1TransformationsLabs} from "./public-p1-transformations-tools";
+import {p1StraightsLabs} from "./public-p1-straights-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -863,6 +864,7 @@ export const activities={
   ...p1BranchesLabs,
   ...p1MirrorsLabs,
   ...p1TransformationsLabs,
+  ...p1StraightsLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

@@ -27,6 +27,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/graphs-of-functions-and-inverses",id:"p1Mirrors",anchor:"show",topic:"orig_functions_inverse_graphs"},
   {programme:"9709",paper:"p1",section:"2.5",name:"Translations, reflections and stretches",
     path:"/lessons/9709/p1/translations-reflections-and-stretches",id:"p1Transformations",anchor:"show",topic:"orig_functions_transformations"},
+  {programme:"9709",paper:"p1",section:"3.1",name:"Straight-line equations, intercepts and intersections",
+    path:"/lessons/9709/p1/straight-line-equations-intercepts-and-intersections",id:"p1Straights",anchor:"show",topic:"orig_coordinate_geometry_straight_lines"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
@@ -55,6 +57,6 @@ function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,sectio
 }
 
 export const advancedBooks={
-  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions"}),
+  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry"}),
   s1:paperBook("s1",normalPilot,"8.1",{"8":"The normal distribution"})
 };

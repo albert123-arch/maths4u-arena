@@ -10,6 +10,7 @@ import {p1CompositeDeck} from "../../src/lib/public-p1-composite-deck";
 import {p1BranchesDeck} from "../../src/lib/public-p1-branches-deck";
 import {p1MirrorsDeck} from "../../src/lib/public-p1-mirrors-deck";
 import {p1TransformationsDeck} from "../../src/lib/public-p1-transformations-deck";
+import {p1StraightsDeck} from "../../src/lib/public-p1-straights-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -65,6 +66,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1StraightsDeck,"Question 1 of 16",[
+  [1,[-2,1,4,2],/Gradient: Vertical\. Line: x\+2=0/],
+  [6,[2,3,-1,2],/Gradient: 3\. Line: 3x-y-7=0/],
+  [12,[2,4,3,2],/At x = 2 · Every y/],
+  [17,[-6,3,-2,2],/x-intercept: 2\. y-intercept: -3/],
+  [23,[2,2,-1,2],/Coincident/]
+]);
+
+test("9709 P1 3.1 touch tests zero run, rotates a line, swaps forms and separates coincident lines",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1StraightsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1StraightsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-straights-report]");
+  await visit(1);
+  await touch(135);
+  await expect(report).toContainText("Gradient: Vertical");
+  await visit(5);
+  await expect(svg.locator("[data-equation]")).toHaveCount(0);
+  await tap("Move B up");
+  await expect(svg.locator("[data-equation]")).toHaveCount(1);
+  await visit(6);
+  await tap("Change slope");
+  await expect(report).toContainText("Gradient: -1.");
+  await visit(12);
+  await tap("Change form");
+  await expect(svg.locator("[data-equation]")).toHaveAttribute("data-equation","2,-3,6");
+  await touch(390);
+  await expect(report).toContainText("At x = 4 · y = 14/3");
+  await visit(17);
+  await touch(220);
+  await expect(report).toContainText("x-intercept: 0. y-intercept: 0");
+  await visit(26);
+  await expect(report).toContainText("Coincident");
+  await touch(390);
+  await expect(report).toContainText("Parallel and distinct");
+  await tap("Change slope");
+  await expect(report).toContainText("Intersection: (-2, 4)");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
