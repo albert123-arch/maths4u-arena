@@ -163,7 +163,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"1.7",name:"Composite functions and their domains",
     path:"/lessons/0606/composite-functions-and-their-domains",id:"amCompositeFunctions",anchor:"show",topic:"addmaths-0606-functions-composites"},
   {programme:"0606",section:"1.8",name:"Inverse graphs and fixed points",
-    path:"/lessons/0606/inverse-graphs-and-fixed-points",id:"amInverseGraphs",anchor:"show",topic:"addmaths-0606-functions-inverse-graphs"}
+    path:"/lessons/0606/inverse-graphs-and-fixed-points",id:"amInverseGraphs",anchor:"show",topic:"addmaths-0606-functions-inverse-graphs"},
+  {programme:"0606",section:"1.X",name:"Challenging functions",
+    path:"/lessons/0606/challenging-functions",id:"amChallengingFunctions",anchor:"show",topic:"addmaths-0606-functions-composites"}
 ];
 
 export const additionalBook={

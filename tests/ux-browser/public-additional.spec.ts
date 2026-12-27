@@ -80,6 +80,7 @@ import {amInverseRulesDeck} from "../../src/lib/public-am-inverse-rules-deck";
 import {amInverseBranchesDeck} from "../../src/lib/public-am-inverse-branches-deck";
 import {amCompositeFunctionsDeck} from "../../src/lib/public-am-composite-functions-deck";
 import {amInverseGraphsDeck} from "../../src/lib/public-am-inverse-graphs-deck";
+import {amChallengingFunctionsDeck} from "../../src/lib/public-am-challenging-functions-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1688,6 +1689,67 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amChallengingFunctionsDeck,"Choose the correct order of a composition",[
+  [1,[1,2,0,0,2],/Domain x ≤ −1 or x ≥ 3.+excluded/],
+  [6,[3,-1,-2,-1,-2,1,2],/Outside the domain of g.+Both identities hold/],
+  [11,[0,0,1,1,3,1,2],/2 → −1 → no value.+Outside the domain of f/],
+  [16,[2,1,0,4,0,0,2],/150° → 2 → 30°.+Fails as an inverse/],
+  [22,[0,1,3,2],/3 → −1\/2 → 2\/3 → 3.+Exclude 0 and 1/]
+]);
+
+test("0606 1.X touch checks each restriction before reversing a chain",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amChallengingFunctionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amChallengingFunctionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-challenge]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await expect(lab.locator("[data-radical]")).toHaveCount(2);
+  await expect(lab.locator("[data-on-curve]")).toHaveCount(0);
+  await tap("Reverse difference");
+  await expect(lab.locator("[data-radical]")).toHaveCount(1);
+  await touch(254,254);
+  await expect(result).toContainText("y = 2");
+  await visit(6);
+  await tap("Next final shift");
+  await expect(result).toContainText("Both identities hold");
+  await touch(277,282);
+  await expect(result).toContainText("Outside the domain of g");
+  await tap("Swap order");
+  await expect(result).toContainText("gf(2) = 2");
+  await visit(11);
+  await tap("Swap order");
+  await touch(118,282);
+  await expect(result).toContainText("Need x ≥ 1");
+  await touch(390,282);
+  await expect(result).toContainText("Outside the domain of f");
+  await tap("Other return");
+  await expect(result).toContainText("Input recovered");
+  await visit(16);
+  await expect(lab.locator("[data-angle]")).toHaveAttribute("data-angle","150");
+  await tap("Other return");
+  await tap("Radians");
+  await expect(result).toContainText("π/6 → 2 → π/6");
+  await visit(22);
+  await expect(result).toContainText("Blocked at step 1");
+  await tap("Next chain");
+  await touch(348,282);
+  await expect(lab.locator("[data-value]")).toHaveText(["3","−1/2","2/3","3"]);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
