@@ -446,6 +446,7 @@ import {p1DiscriminantLabs} from "./public-p1-discriminant-tools";
 import {p1InequalitiesLabs} from "./public-p1-inequalities-tools";
 import {p1SimultaneousLabs} from "./public-p1-simultaneous-tools";
 import {p1DisguisedLabs} from "./public-p1-disguised-tools";
+import {p1MappingsLabs} from "./public-p1-mappings-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -853,6 +854,7 @@ export const activities={
   ...p1InequalitiesLabs,
   ...p1SimultaneousLabs,
   ...p1DisguisedLabs,
+  ...p1MappingsLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

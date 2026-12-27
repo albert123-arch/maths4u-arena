@@ -17,6 +17,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/linear-and-quadratic-simultaneous-equations",id:"p1Simultaneous",anchor:"show",topic:"orig_quadratics_simultaneous"},
   {programme:"9709",paper:"p1",section:"1.6",name:"Quadratics in disguise",
     path:"/lessons/9709/p1/quadratics-in-disguise",id:"p1Disguised",anchor:"show",topic:"orig_quadratics_factorisation"},
+  {programme:"9709",paper:"p1",section:"2.1",name:"Functions, domain and range",
+    path:"/lessons/9709/p1/functions-domain-and-range",id:"p1Mappings",anchor:"show",topic:"orig_functions_inverse"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
@@ -45,6 +47,6 @@ function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,sectio
 }
 
 export const advancedBooks={
-  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics"}),
+  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions"}),
   s1:paperBook("s1",normalPilot,"8.1",{"8":"The normal distribution"})
 };

@@ -4030,3 +4030,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Checked the complete S1 normal distribution unit in both directions. Rows 2–4 are covered by the retained introduction and five new lessons. Verified 150 unique questions, 105 timed picks, 30 examples, 27 activities, five reader routes, five new shows, ten book links, ten reader links, ten Practice views and 275 mappings.
 - Confirmed all keys, examples and three independent tasks by forward probability calculations and neighbouring integer checks. Compared 21,990 earlier prompts and five S1 files. Checked 613 activity keys, 3,777 SVG states, 187 Night states, 106 drag positions and 120 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,483 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 P1 Functions · 2.1 Functions, domain and range
+
+- Added Functions as the second chapter of the P1 book. Linked `/lessons/9709/p1/functions-domain-and-range` and `orig_functions_inverse`. Verified both chapter directions and the original Quadratics pilot at both display widths.
+- Pure Mathematics 1 SoW table 4 row 2 and 9709 §1.2. Six worked examples and 30 original questions, with 21 on the timed route. Six experiments trace forward and reverse arrows, evaluate rules, combine domain checks, explore ranges with open ends and swap a pair of functions.
+- Checked all answers, examples and three follow-up tasks independently. Verified arrow multiplicities, interval inclusion and both orders of composition. Compared 22,020 earlier prompts and four Functions files. Checked 619 activity keys, 801 SVG states, 119 Night states, 54 drag positions and 129 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,485 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 66 mappings and 22 local table checksums matched.

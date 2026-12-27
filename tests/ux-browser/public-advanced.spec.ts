@@ -5,6 +5,7 @@ import {p1DiscriminantDeck} from "../../src/lib/public-p1-discriminant-deck";
 import {p1InequalitiesDeck} from "../../src/lib/public-p1-inequalities-deck";
 import {p1SimultaneousDeck} from "../../src/lib/public-p1-simultaneous-deck";
 import {p1DisguisedDeck} from "../../src/lib/public-p1-disguised-deck";
+import {p1MappingsDeck} from "../../src/lib/public-p1-mappings-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -60,6 +61,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1MappingsDeck,"Question 1 of 15",[
+  [1,[0,3,2],/Not a function\. Outputs for 0: 0, 3/],
+  [6,[-5,2,2],/f\(-5\) = 22/],
+  [11,[1,5,2],/x = 1 is excluded\. Domain: x > 1/],
+  [17,[4,3,2],/x = 2 is excluded\. Range: 0 ≤ y ≤ 4/],
+  [23,[1,1,2],/Inputs for 1: -1, 1/],
+  [26,[-1,2,2],/fg\(-1\) = -3/]
+]);
+
+test("9709 P1 2.1 touch follows a missing arrow, a forbidden input and the height of an open end",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1MappingsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1MappingsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-map-report]");
+  await visit(2);
+  await expect(svg.locator('[data-traced="true"]')).toHaveCount(2);
+  await tap("Next example");
+  await expect(svg.locator('[data-traced="true"]')).toHaveCount(0);
+  await visit(7);
+  await touch(390);
+  await expect(report).toContainText("f(5) = 22");
+  await visit(11);
+  await touch(152);
+  await expect(report).toContainText("x = -2 is allowed");
+  await visit(19);
+  await expect(svg.locator("[data-image]")).toHaveCount(0);
+  await touch(50+340/6);
+  await expect(report).toContainText("x = -2 gives 4");
+  await visit(23);
+  await expect(svg.locator('[data-traced="true"]')).toHaveCount(2);
+  await visit(26);
+  await expect(report).toContainText("gf(2) = 22");
+  await tap("Swap rules");
+  await expect(report).toContainText("fg(2) = 3");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
