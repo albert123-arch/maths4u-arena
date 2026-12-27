@@ -67,6 +67,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/arithmetic-conditions-parameters-and-linked-progressions",id:"p1ApConditions",anchor:"show",topic:"orig_series_trig_arithmetic"},
   {programme:"9709",paper:"p1",section:"6.4",name:"Geometric conditions, signs and valid domains",
     path:"/lessons/9709/p1/geometric-conditions-signs-and-valid-domains",id:"p1GpConditions",anchor:"show",topic:"orig_series_trig_geometric"},
+  {programme:"9709",paper:"p1",section:"6.5",name:"Series models, timing, accumulation and linked progressions",
+    path:"/lessons/9709/p1/series-models-timing-accumulation-and-linked-progressions",id:"p1SeriesModels",anchor:"show",topic:"orig_series_applications"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

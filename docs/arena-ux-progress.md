@@ -4208,3 +4208,11 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 8 rows 4–5 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Five experiments test the actual multiplier, filter parameter roots, explore angles, retain denominator exclusions and compare the limits for both signs.
 - Verified every answer, six examples and three further tasks independently. Compared 22,740 prompts and eight Series files. Checked 749 distinct activity keys, all 3,123 SVG states, 155 Night states, 83 drag positions and 170 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,533 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 69 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Series · 6.5 Series models, timing, accumulation and linked progressions
+
+- Linked `/lessons/9709/p1/series-models-timing-accumulation-and-linked-progressions` to `orig_series_applications`. Checked the Series book, both reader widths and the original Quadratics pilot.
+- Pure Mathematics 1 SoW table 8 rows 3–5 and 9709 §1.6. Six worked examples and 30 original problems, 21 timed. Five experiments compare forecasts and contracts, move deposits along a timeline, trace the height of a bouncing ball and adjust an AP term to obtain a GP.
+- Independently verified all 30 answers, six worked examples and three further tasks. Compared 22,770 other prompts and eight Series files. Checked 754 distinct activity keys, all 1,635 SVG states including flight endpoints, 113 Night states, 47 drag positions and 121 no-script KaTeX expressions.
+- The five progressions readers cover 300 minutes, 150 questions, 105 timed picks, 30 worked examples and 25 models. Verified all five starts, ten Practice snapshots and 325 mappings. The Series chapter continues with binomial expansions.
+- TypeScript, ESLint, Webpack, 1,535 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 63 mappings and 22 local table checksums matched.
