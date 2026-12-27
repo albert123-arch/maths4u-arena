@@ -23,6 +23,7 @@ import {p1SegmentsDeck} from "../../src/lib/public-p1-segments-deck";
 import {p1CompositesDeck} from "../../src/lib/public-p1-composites-deck";
 import {p1ExactRatiosDeck} from "../../src/lib/public-p1-exact-ratios-deck";
 import {p1TrigGraphsDeck} from "../../src/lib/public-p1-trig-graphs-deck";
+import {p1IdentitiesDeck} from "../../src/lib/public-p1-identities-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -78,6 +79,62 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1IdentitiesDeck,"Question 1 of 14",[
+  [1,[3,4,0,2],/Horizontal square ≈ 8.*Total 16/],
+  [6,[2,1,1,2],/Squared length ≈ 4/],
+  [11,[3,3,0,2],/Original has no value.*1\.414/],
+  [16,[2,0,1,2],/Denominator ≈ 0\.75.*Result ≈ −1\.333/],
+  [21,[12,3,1,2],/Counterexample.*cosine needs a square/]
+]);
+
+test("9709 P1 5.3 touch rescales a radius, restores domain holes and finds a counterexample",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1IdentitiesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1IdentitiesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-identities-report]");
+  await visit(1);
+  await tap("Unit radius");
+  await expect(report).toContainText("Total 1.");
+  await expect(svg.locator("[data-leg]")).toHaveCount(2);
+  await visit(6);
+  await expect(svg.locator("[data-meet]")).toHaveCount(0);
+  await tap("Divide by sine");
+  await expect(svg.locator("[data-meet]")).toHaveCount(1);
+  await visit(11);
+  await expect(svg.locator("[data-hole]")).toHaveCount(3);
+  await tap("Simpler graph");
+  await expect(svg.locator("[data-hole]")).toHaveCount(0);
+  await tap("Next formula");
+  await tap("Keep exclusions");
+  await expect(svg.locator("[data-hole]")).toHaveCount(1);
+  await expect(report).toContainText("Simpler formula ≈ 2");
+  await visit(16);
+  await tap("Subtract");
+  await touch(135);
+  await expect(report).toContainText("Excluded");
+  await visit(21);
+  await expect(report).toContainText("Match here");
+  await touch(220);
+  await expect(report).toContainText("Counterexample");
+  await tap("Next claim");
+  await expect(svg.locator("[data-fail]")).toHaveCount(0);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
