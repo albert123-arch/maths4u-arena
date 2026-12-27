@@ -151,7 +151,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"1.3",name:"Function notation",
     path:"/lessons/0606/function-notation",id:"amFunctionNotation",anchor:"show",topic:"addmaths-0606-functions-mappings"},
   {programme:"0606",section:"1.4a",name:"Linear and quadratic modulus graphs",
-    path:"/lessons/0606/linear-and-quadratic-modulus-graphs",id:"amModulusGraphs",anchor:"show",topic:"addmaths-0606-functions-modulus-graphs"}
+    path:"/lessons/0606/linear-and-quadratic-modulus-graphs",id:"amModulusGraphs",anchor:"show",topic:"addmaths-0606-functions-modulus-graphs"},
+  {programme:"0606",section:"1.4b",name:"Cubic and trigonometric modulus graphs",
+    path:"/lessons/0606/cubic-and-trigonometric-modulus-graphs",id:"amModulusWaves",anchor:"show",topic:"addmaths-0606-functions-modulus-graphs"}
 ];
 
 export const additionalBook={

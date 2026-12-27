@@ -3693,3 +3693,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §1.4, table 28 row 6. Fold signed heights, locate V arms and parabola peaks, distinguish simple and repeated zeros and recover equations from a marked height. Five interactive models, six worked examples and 30 original questions with 21 in the hour.
 - Independently checked all answers, examples and three further tasks. Compared 20,370 previous public prompts and two bank files. Verified 5,337 SVG states, 115 Night states and 15 drag positions.
 - Passed 1,298 native tests, TypeScript, ESLint, Webpack and 12 Edge tests at 375 and 1280 px including no-JS reading, themes, A4 and saved position. Checked board controls. Two Practice views, 61 mappings and 22 local checksums matched.
+
+### 2026-12-27 · 0606 Functions · 1.4b Cubic and trigonometric modulus graphs
+
+- SoW 2025–27 §1.4, table 28 row 6. Distinguish simple, double and triple roots, measure folded sine and cosine periods, investigate vertical shifts and match equations to marked graphs. Five models, six worked examples and 30 original questions with 21 in the hour.
+- Verified all answers, examples and three further tasks independently, then compared 20,400 earlier prompts and two bank files. Checked 16,056 diagram states and 1,230 labels. Fixed the single-turn drag scale identified on mobile. Verified all 25 angles, 155 Night states, 20 drag positions and both timed links in the shared reader.
+- Passed 1,302 native tests, TypeScript, ESLint, Webpack and 12 Edge tests at 375 and 1280 px including no-JS reading, themes, A4 and saved position. Checked the emulated board. Both Practice views, 61 mappings and 22 local checksums matched.

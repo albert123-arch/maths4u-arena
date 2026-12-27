@@ -397,6 +397,7 @@ import {amMappingFunctionsLabs} from "./public-am-mapping-functions-tools";
 import {amFunctionRangesLabs} from "./public-am-function-ranges-tools";
 import {amFunctionNotationLabs} from "./public-am-function-notation-tools";
 import {amModulusGraphsLabs} from "./public-am-modulus-graphs-tools";
+import {amModulusWavesLabs} from "./public-am-modulus-waves-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -750,6 +751,7 @@ export const activities={
   ...amFunctionRangesLabs,
   ...amFunctionNotationLabs,
   ...amModulusGraphsLabs,
+  ...amModulusWavesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

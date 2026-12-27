@@ -338,6 +338,7 @@ import {isAmMappingFunctionsModel} from "@/lib/public-am-mapping-functions-tools
 import {isAmFunctionRangesModel} from "@/lib/public-am-function-ranges-tools";
 import {isAmFunctionNotationModel} from "@/lib/public-am-function-notation-tools";
 import {isAmModulusGraphsModel} from "@/lib/public-am-modulus-graphs-tools";
+import {isAmModulusWavesModel} from "@/lib/public-am-modulus-waves-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -801,6 +802,7 @@ const AmMappingFunctionsLab=dynamic(()=>import("./am-mapping-functions-lab"));
 const AmFunctionRangesLab=dynamic(()=>import("./am-function-ranges-lab"));
 const AmFunctionNotationLab=dynamic(()=>import("./am-function-notation-lab"));
 const AmModulusGraphsLab=dynamic(()=>import("./am-modulus-graphs-lab"));
+const AmModulusWavesLab=dynamic(()=>import("./am-modulus-waves-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1204,6 +1206,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmFunctionRangesModel(model))return <AmFunctionRangesLab model={model} values={values} change={change}/>;
   if(isAmFunctionNotationModel(model))return <AmFunctionNotationLab model={model} values={values} change={change}/>;
   if(isAmModulusGraphsModel(model))return <AmModulusGraphsLab model={model} values={values} change={change}/>;
+  if(isAmModulusWavesModel(model))return <AmModulusWavesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

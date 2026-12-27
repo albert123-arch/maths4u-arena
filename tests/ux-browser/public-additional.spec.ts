@@ -74,6 +74,7 @@ import {amMappingFunctionsDeck} from "../../src/lib/public-am-mapping-functions-
 import {amFunctionRangesDeck} from "../../src/lib/public-am-function-ranges-deck";
 import {amFunctionNotationDeck} from "../../src/lib/public-am-function-notation-deck";
 import {amModulusGraphsDeck} from "../../src/lib/public-am-modulus-graphs-deck";
+import {amModulusWavesDeck} from "../../src/lib/public-am-modulus-waves-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1682,6 +1683,65 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amModulusWavesDeck,"Sketch the modulus of a graph",[
+  [1,[1,0,-2.5,1,2],/−2 · Corner.+1 · Smooth touch.+Sharp corners · 1/],
+  [6,[2,2,2,1,2],/Known point \(0, 4\).+Both graphs match/],
+  [11,[1,3,2,90,1,1,2],/Period π\/2.+range 0 to 3/],
+  [17,[0,-1,270,0,1,2],/f\(x\) = −3.+Period 360°.+30°, 150°/],
+  [22,[1,1,2,3,0,2],/Both graphs match.+Period 60°.+30°, 90°/]
+]);
+
+test("0606 1.4b touch changes cubic contacts, folded periods and trial parameters",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amModulusWavesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amModulusWavesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-wave-fold]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await expect(lab.locator("[data-contact]")).toHaveCount(3);
+  await touch(298,160);
+  await expect(lab.locator("[data-move]")).toHaveCount(1);
+  await tap("Next cubic");
+  await expect(result).toContainText("Smooth touch");
+  await tap("Modulus only");
+  await expect(lab.locator("[data-signed]")).toHaveCount(0);
+  await visit(6);
+  await touch(346,354);
+  await expect(result).toContainText("Both graphs match");
+  await tap("Reverse sign");
+  await expect(result).toContainText("Both graphs match");
+  await visit(11);
+  await tap("Next multiplier");
+  await tap("Radians");
+  await expect(result).toContainText("Period π/2");
+  await touch(181,165);
+  await expect(result).toContainText("x = 3π/4");
+  await visit(17);
+  await expect(result).toContainText("Period 360°");
+  await tap("Clear shift");
+  await expect(result).toContainText("Period 180°");
+  await visit(22);
+  await tap("Next multiplier");
+  await touch(346,354);
+  await expect(lab.locator("[data-scale]")).toHaveAttribute("data-scale","3");
+  await expect(result).toContainText("Both graphs match");
+  await tap("Use cosine");
+  await expect(result).toContainText("Compare peaks and zeros");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
