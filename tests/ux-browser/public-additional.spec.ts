@@ -93,6 +93,7 @@ import {amDerivativeNotationDeck} from "../../src/lib/public-am-derivative-notat
 import {amPowerDerivativesDeck} from "../../src/lib/public-am-power-derivatives-deck";
 import {amChainPowersDeck} from "../../src/lib/public-am-chain-powers-deck";
 import {amTrigDerivativesDeck} from "../../src/lib/public-am-trig-derivatives-deck";
+import {amExponentialDerivativesDeck} from "../../src/lib/public-am-exponential-derivatives-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1701,6 +1702,60 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amExponentialDerivativesDeck,"Differentiate an exponential model",[
+  [1,[8,4,1,2],/Height 2 · gradient 2 · chord 1.99900033/],
+  [6,[0,4,-4,2],/Height 0 · gradient 4/],
+  [11,[0,-3,-2,1,2],/Height −3 · gradient 6 · exponent 0 · inner rate −2/],
+  [18,[-8,2,2],/Height 1 · gradient 2/],
+  [24,[0,-2,3,2],/Height −2 · gradient 1/]
+]);
+
+test("0606 14.3d touch checks both chord directions, a vertical shift and changing rates",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amExponentialDerivativesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amExponentialDerivativesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-exp-rate]");
+  await visit(1);
+  await tap("Shrink step");
+  await expect(out).toContainText("chord 1.02542193");
+  await tap("Flip step");
+  await expect(out).toContainText("chord 0.97541151");
+  await tap("Swap ends");
+  await expect(out).toContainText("Height 2 · gradient 2");
+  await visit(6);
+  await expect(out).toContainText("Height 2 · gradient −3");
+  await tap("Remove lift");
+  await expect(out).toContainText("Height −3 · gradient −3");
+  await visit(11);
+  await tap("Flip rate");
+  await expect(out).toContainText("Height 1 · gradient −3");
+  await visit(18);
+  await tap("Next curve");
+  await expect(out).toContainText("Height 1 · gradient 2");
+  await touch(390);
+  await expect(out).toContainText("Height 1 · gradient −2");
+  await visit(24);
+  await tap("Centre");
+  await tap("Balance at zero");
+  await expect(out).toContainText("Height 2 · gradient 0");
+  await expect(lab.locator("[data-reading]")).toHaveCount(2);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

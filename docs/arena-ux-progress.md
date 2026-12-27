@@ -3807,3 +3807,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 5, syllabus page 19. Shrink chords from either side, follow cosine slopes, locate tangent gaps and test shifted angles and sums. Six examples and 21 of 30 questions in 60 minutes.
 - Checked 30 answers, six examples, three further tasks, 22 direct gradient readings and both excluded inputs. Compared 20,940 earlier questions and 11 bank files. Verified 435 model keys, 3,082 sampled diagrams, 242 Night states, 175 drag positions and 108 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,373 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 157 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.3d Differentiating exponential functions
+
+- SoW 2025–27 table 32 row 5, syllabus page 19. Compare two chords with the tangent to the natural exponential. Test a lift at fixed scale, linear and curved exponents, and sums. The 60-minute route uses six examples and 21 of 30 questions.
+- Verified 30 answers, six examples, three further tasks, 20 starting gradients and four recovered curves. Compared 20,970 earlier prompts and 11 bank files. Verified 440 model keys, 3,851 sampled diagrams, 260 Night states, 119 drag positions and 123 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,376 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 152 mappings and 22 local table checksums matched.

@@ -189,7 +189,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.3b",name:"The chain rule for powers",
     path:"/lessons/0606/the-chain-rule-for-powers",id:"amChainPowers",anchor:"show",topic:"addmaths-0606-d1-chain-rule"},
   {programme:"0606",section:"14.3c",name:"Differentiating trigonometric functions",
-    path:"/lessons/0606/differentiating-trigonometric-functions",id:"amTrigDerivatives",anchor:"show",topic:"addmaths-0606-d2-trigonometric"}
+    path:"/lessons/0606/differentiating-trigonometric-functions",id:"amTrigDerivatives",anchor:"show",topic:"addmaths-0606-d2-trigonometric"},
+  {programme:"0606",section:"14.3d",name:"Differentiating exponential functions",
+    path:"/lessons/0606/differentiating-exponential-functions",id:"amExponentialDerivatives",anchor:"show",topic:"addmaths-0606-d2-exponential"}
 ];
 
 export const additionalBook={
