@@ -8,6 +8,7 @@ import {p1DisguisedDeck} from "../../src/lib/public-p1-disguised-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
+import {s1BinomialNormalDeck} from "../../src/lib/public-s1-binomial-normal-deck";
 
 test.beforeEach(async({context,baseURL})=>localOnly(context,baseURL));
 
@@ -58,6 +59,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1BinomialNormalDeck,"Question 1 of 12",[
+  [1,[25,8,2],/np = 20\. nq = 5\. Use the binomial/],
+  [7,[5,4,1,2],/Y > 55\.5\. Exact ≈ 0\.1356\. Normal ≈ 0\.1357/],
+  [12,[-3,5,1,2],/Y < 16\.5\. Exact ≈ 0\.1923/],
+  [17,[-3,3,3,2],/28\.5 < Y < 35\.5\. Exact ≈ 0\.6183/],
+  [23,[0,1,0,2],/7\.5 < Y < 8\.5\. Exact ≈ 0\.1964/]
+]);
+
+test("9709 S1 8.5 touch tests equality, each end bar and the missing area at a single point",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1BinomialNormalDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1BinomialNormalDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-count-report]"),bars=svg.locator('[data-included="true"]');
+  await visit(1);
+  await tap("Swap p and q");
+  await expect(report).toContainText("nq = 5. Use the binomial");
+  await touch(50+340*16/45);
+  await expect(report).toContainText("Both exceed 5");
+  await visit(7);
+  await tap("Exclude k");
+  await expect(report).toContainText("Y > 55.5");
+  await expect(svg.locator('[data-bar="55"]')).toHaveAttribute("data-included","false");
+  await visit(12);
+  await tap("Exclude k");
+  await expect(report).toContainText("Y < 16.5");
+  await visit(17);
+  await expect(bars).toHaveCount(7);
+  await tap("Same count");
+  await expect(bars).toHaveCount(1);
+  await touch(390);
+  await expect(bars).toHaveCount(10);
+  await visit(23);
+  await expect(svg.locator("[data-strip]")).toHaveCount(0);
+  await expect(report).toContainText("Point area = 0");
+  await tap("Full bar");
+  await expect(svg.locator("[data-strip]")).toHaveCount(1);
+  await expect(svg.locator("[data-edge]")).toHaveCount(2);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
