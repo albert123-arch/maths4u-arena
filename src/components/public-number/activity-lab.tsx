@@ -361,6 +361,7 @@ import {isAmExponentialDerivativesModel} from "@/lib/public-am-exponential-deriv
 import {isAmLogDerivativesModel} from "@/lib/public-am-log-derivatives-tools";
 import {isAmProductRuleModel} from "@/lib/public-am-product-rule-tools";
 import {isAmQuotientRuleModel} from "@/lib/public-am-quotient-rule-tools";
+import {isAmTangentNormalsModel} from "@/lib/public-am-tangent-normals-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -847,6 +848,7 @@ const AmExponentialDerivativesLab=dynamic(()=>import("./am-exponential-derivativ
 const AmLogDerivativesLab=dynamic(()=>import("./am-log-derivatives-lab"));
 const AmProductRuleLab=dynamic(()=>import("./am-product-rule-lab"));
 const AmQuotientRuleLab=dynamic(()=>import("./am-quotient-rule-lab"));
+const AmTangentNormalsLab=dynamic(()=>import("./am-tangent-normals-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1273,6 +1275,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmLogDerivativesModel(model))return <AmLogDerivativesLab model={model} values={values} change={change}/>;
   if(isAmProductRuleModel(model))return <AmProductRuleLab model={model} values={values} change={change}/>;
   if(isAmQuotientRuleModel(model))return <AmQuotientRuleLab model={model} values={values} change={change}/>;
+  if(isAmTangentNormalsModel(model))return <AmTangentNormalsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

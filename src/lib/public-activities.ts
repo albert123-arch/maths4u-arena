@@ -420,6 +420,7 @@ import {amExponentialDerivativesLabs} from "./public-am-exponential-derivatives-
 import {amLogDerivativesLabs} from "./public-am-log-derivatives-tools";
 import {amProductRuleLabs} from "./public-am-product-rule-tools";
 import {amQuotientRuleLabs} from "./public-am-quotient-rule-tools";
+import {amTangentNormalsLabs} from "./public-am-tangent-normals-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -796,6 +797,7 @@ export const activities={
   ...amLogDerivativesLabs,
   ...amProductRuleLabs,
   ...amQuotientRuleLabs,
+  ...amTangentNormalsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

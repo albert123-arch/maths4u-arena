@@ -97,6 +97,7 @@ import {amExponentialDerivativesDeck} from "../../src/lib/public-am-exponential-
 import {amLogDerivativesDeck} from "../../src/lib/public-am-log-derivatives-deck";
 import {amProductRuleDeck} from "../../src/lib/public-am-product-rule-deck";
 import {amQuotientRuleDeck} from "../../src/lib/public-am-quotient-rule-deck";
+import {amTangentNormalsDeck} from "../../src/lib/public-am-tangent-normals-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1705,6 +1706,65 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amTangentNormalsDeck,"Equations of tangent and normal",[
+  [1,[2,2,0,0,2],/Tangent gradient 1 · intercept 1/],
+  [6,[-2,4,1,1,2],/normal gradient 0.5 · intercept 2.5/],
+  [11,[3,2,2,0,2],/vertical normal x = 1.5/],
+  [16,[-1,1,-3,1,0,2],/target matched/],
+  [21,[3,3,1,0,2],/vertical normal x = π\/4/],
+  [24,[-2,4,1,0,2],/normal gradient 4 · intercept 4.5/]
+]);
+
+test("0606 14.5 touch turns lines, zooms, tests vertical normals and finds both contacts",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amTangentNormalsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amTangentNormalsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-contact-check]");
+  await visit(1);
+  const trace=lab.locator("[data-curve]"),marker=lab.locator("[data-right-angle]");
+  const before=await trace.getAttribute("d");
+  await tap("Show both");
+  await expect(marker).toHaveCount(1);
+  await tap("Zoom in");
+  await expect(trace).not.toHaveAttribute("d",before!);
+  await expect(out).toContainText("Tangent gradient 2 · intercept −1");
+  await tap("Normal only");
+  await expect(lab.locator("[data-tangent]")).toHaveCount(0);
+  await visit(6);
+  await tap("Opposite input");
+  await expect(out).toContainText("normal gradient 0.5");
+  await visit(11);
+  await expect(out).toContainText("vertical normal x = 1");
+  await expect(lab.locator("[data-normal]")).toHaveAttribute("d","M220 -33L220 367");
+  await visit(17);
+  await expect(out).toContainText("different gradients");
+  await touch(50);
+  await expect(out).toContainText("target matched");
+  await touch(390);
+  await expect(out).toContainText("target matched");
+  await visit(23);
+  await expect(out).toContainText("vertical normal x = π/4");
+  await visit(26);
+  await expect(out).toContainText("vertical normal x = −1");
+  await tap("Next curve");
+  await expect(out).toContainText("normal gradient 4");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

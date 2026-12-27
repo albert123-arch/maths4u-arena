@@ -3831,3 +3831,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 6, syllabus page 19. Recover the subtraction order from a product, compare linear fractions, check cancelled factors at open circles and test ratios involving waves, exponentials and logarithms. Six examples and 21 of 30 questions in 60 minutes.
 - Verified 30 answers, six examples, three further tasks, 18 starting gradients, 6,561 sets of readings and 8,190 linear fraction settings. Compared 21,060 earlier questions and 11 bank files. Checked 455 model keys, 3,101 sampled diagrams, 222 Night states, 88 drag positions and 144 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,385 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 153 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.5 Gradients, tangents and normals
+
+- SoW 2025–27 table 32 row 7, syllabus page 19. Move and zoom on equal scales, construct perpendicular lines, test vertical normals and recover unknown contacts from slopes and intercepts. Six examples and 21 of 30 questions in 60 minutes.
+- Verified 30 answers, six examples, three further tasks, 19 contact readings, seven vertical cases and seven target matches. Compared 21,090 earlier questions and 11 bank files. Checked 461 distinct model keys, 5,076 sampled diagrams, 257 Night states, 89 drag positions and 172 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,388 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 177 mappings and 22 local table checksums matched.
