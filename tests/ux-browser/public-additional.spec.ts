@@ -70,6 +70,7 @@ import {amTrigIdentitiesDeck} from "../../src/lib/public-am-trig-identities-deck
 import {amIntervalTrigDeck} from "../../src/lib/public-am-interval-trig-deck";
 import {amMixedTrigDeck} from "../../src/lib/public-am-mixed-trig-deck";
 import {amTrigProofsDeck} from "../../src/lib/public-am-trig-proofs-deck";
+import {amMappingFunctionsDeck} from "../../src/lib/public-am-mapping-functions-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1678,6 +1679,69 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amMappingFunctionsDeck,"Read a mapping and explain its type",[
+  [1,[1,2,3,4,3,1,1,2],/Not a function.+Split at 3/],
+  [6,[1,3,4,2],/Many-one function.+Range \{0, 1, 3\}/],
+  [12,[4,1,1,2],/whole segment.+Many-one function/],
+  [17,[0,2,3,1,2],/One-one function.+Input 4 → 2/],
+  [22,[1,3,0,2,1,2],/g\(3\) = -1.+Blocked at f/]
+]);
+
+test("0606 1.1 touch edits arrows, plots the same pairs, reverses and traces both orders",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amMappingFunctionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amMappingFunctionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-mapping-result]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(2);
+  await expect(result).toContainText("Missing at 3");
+  await touch(86,221);await touch(354,221);
+  await expect(result).toContainText("One-one function");
+  await tap("Add second arrow");
+  await expect(result).toContainText("Split at 3");
+  await expect(lab.locator("[data-arrow]")).toHaveCount(5);
+  await tap("Plot pairs");
+  await expect(lab.locator("[data-pair]")).toHaveCount(5);
+  await tap("Remove second arrow");
+  await expect(result).toContainText("One-one function");
+  await visit(7);
+  await touch(86,287);
+  await expect(result).toContainText("Input 2 → 4");
+  await visit(12);
+  await expect(lab.locator("[data-match]")).toHaveCount(2);
+  await touch(166,190);
+  await expect(lab.locator("[data-match]")).toHaveCount(1);
+  await tap("Horizontal scan");
+  await touch(180,149);
+  await expect(result).toContainText("y = 2 · 1 intersection");
+  await visit(17);
+  await tap("Reverse arrows");
+  await expect(result).toContainText("Split at 4");
+  await tap("Next domain");await tap("Next domain");
+  await expect(result).toContainText("One-one function");
+  await visit(27);
+  await touch(292,272);
+  await expect(result).toContainText("Blocked at f");
+  await tap("Swap order");
+  await expect(result).toContainText("gf(3) = 3");
+  await tap("Swap order");
+  await touch(328,272);
+  await expect(result).toContainText("fg(4) = 1");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

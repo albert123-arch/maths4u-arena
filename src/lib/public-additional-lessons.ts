@@ -143,7 +143,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"10.5b",name:"Quadratic and mixed trigonometric equations",
     path:"/lessons/0606/quadratic-and-mixed-trigonometric-equations",id:"amMixedTrig",anchor:"show",topic:"addmaths-0606-trig-nonlinear-solutions"},
   {programme:"0606",section:"10.6",name:"Proving trigonometric identities",
-    path:"/lessons/0606/proving-trigonometric-identities",id:"amTrigProofs",anchor:"show",topic:"addmaths-0606-trig-identity-proofs"}
+    path:"/lessons/0606/proving-trigonometric-identities",id:"amTrigProofs",anchor:"show",topic:"addmaths-0606-trig-identity-proofs"},
+  {programme:"0606",section:"1.1",name:"Mappings and functions",
+    path:"/lessons/0606/mappings-and-functions",id:"amMappingFunctions",anchor:"show",topic:"addmaths-0606-functions-mappings"}
 ];
 
 export const additionalBook={
@@ -152,7 +154,7 @@ export const additionalBook={
   chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs",
     "4":"Equations, inequalities and graphs","3":"Factors of polynomials","5":"Simultaneous equations",
     "11":"Permutations and combinations","12":"Series","9":"Circular measure",
-    "8":"Coordinate geometry of the circle","10":"Trigonometry"} as Record<string,string>,
+    "8":"Coordinate geometry of the circle","10":"Trigonometry","1":"Functions"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 

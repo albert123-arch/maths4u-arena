@@ -393,6 +393,7 @@ import {amTrigIdentitiesLabs} from "./public-am-trig-identities-tools";
 import {amIntervalTrigLabs} from "./public-am-interval-trig-tools";
 import {amMixedTrigLabs} from "./public-am-mixed-trig-tools";
 import {amTrigProofsLabs} from "./public-am-trig-proofs-tools";
+import {amMappingFunctionsLabs} from "./public-am-mapping-functions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -742,6 +743,7 @@ export const activities={
   ...amIntervalTrigLabs,
   ...amMixedTrigLabs,
   ...amTrigProofsLabs,
+  ...amMappingFunctionsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

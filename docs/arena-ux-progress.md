@@ -3669,3 +3669,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §10.6, table 26 row 8. Compare counterexamples with proof, build a left-to-right argument, combine fractions and preserve domain restrictions. Twenty interactive examples use statement and reason columns. Six worked examples and 30 original questions with 21 in the hour. Learners write the proof and check a requested step or value.
 - Checked all answers and 34 symbolic equalities using the unit-circle equation. Compared 20,250 previous prompts and four bank files. Verified all 9,600 model renders, 439 Night states, 125 touch positions and keyboard navigation through the proof table at 375 and 1280 px.
 - Passed 1,282 native tests, TypeScript, ESLint, Webpack and 12 Edge tests including saved position, themes, A4 and solutions without JavaScript. Checked classroom controls. Both Practice views, 93 mappings and 22 local checksums matched.
+
+### 2026-12-27 · 0606 Functions · 1.1 Mappings and functions
+
+- Opened Functions twelfth in the book. SoW 2025–27 §1.1, table 28 row 3. Link an editable mapping to its plotted pairs, scan relations, reverse arrows and swap the order of function machines with input restrictions. Six worked examples and 30 original questions, 21 in 60 minutes.
+- Checked the answers, examples and home tasks. Compared 20,280 earlier prompts and two Functions bank files. Verified 32,118 SVG renders and 5,000 arrow assignments. Tested 121 Night states and 29 touch positions with an isolated page for each drag sequence.
+- Passed 1,287 native tests, TypeScript, ESLint, Webpack and 12 Edge tests at 375 and 1280 px covering the book, themes, saved position, A4 and worked solutions without JavaScript. Checked classroom controls. Both Practice views, 90 mappings and 22 local checksums matched.
