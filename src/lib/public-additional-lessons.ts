@@ -225,7 +225,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.12d",name:"Mixed integrals",
     path:"/lessons/0606/mixed-integrals",id:"amMixedIntegrals",anchor:"show",topic:"addmaths-0606-int-mixed"},
   {programme:"0606",section:"14.13a",name:"Definite integrals",
-    path:"/lessons/0606/definite-integrals",id:"amDefiniteIntegrals",anchor:"show",topic:"addmaths-0606-int-definite"}
+    path:"/lessons/0606/definite-integrals",id:"amDefiniteIntegrals",anchor:"show",topic:"addmaths-0606-int-definite"},
+  {programme:"0606",section:"14.13b",name:"Recognising antiderivatives",
+    path:"/lessons/0606/recognising-antiderivatives",id:"amSuppliedIntegrals",anchor:"show",topic:"addmaths-0606-int-reverse-chain"}
 ];
 
 export const additionalBook={

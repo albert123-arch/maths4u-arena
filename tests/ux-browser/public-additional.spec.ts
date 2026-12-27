@@ -111,6 +111,7 @@ import {amTrigIntegralsDeck} from "../../src/lib/public-am-trig-integrals-deck";
 import {amExponentialIntegralsDeck} from "../../src/lib/public-am-exponential-integrals-deck";
 import {amMixedIntegralsDeck} from "../../src/lib/public-am-mixed-integrals-deck";
 import {amDefiniteIntegralsDeck} from "../../src/lib/public-am-definite-integrals-deck";
+import {amSuppliedIntegralsDeck} from "../../src/lib/public-am-supplied-integrals-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1719,6 +1720,57 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amSuppliedIntegralsDeck,"Recognise a stated derivative in reverse",[
+  [1,[1,1,2],/A = 1\/6 · trial multiplier 1 · need 1 · match/],
+  [6,[4,3,2],/End −3 · start −5 · integral 2/],
+  [11,[4,2,2],/Product change 1.5708 · subtract 1 · integral 0.5708/],
+  [16,[4,1,0,2],/Trial 4 · target 4 · match here only/],
+  [21,[2,1,0,2],/Interior break · subtraction invalid/]
+]);
+
+test("0606 14.13b touch scales a clue, checks a root and disproves a match at one input",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amSuppliedIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amSuppliedIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const proof=lab.locator("[data-proof-result]");
+  await visit(3);
+  await tap("Reverse sign");
+  await expect(lab.locator("[data-given-scale]")).toContainText("need 4 · match");
+  await visit(9);
+  await expect(lab.locator("[data-root-result]")).toContainText("Zero denominator");
+  await touch(390);
+  await expect(lab.locator("[data-root-result]")).toHaveText("Outside the real domain");
+  await visit(11);
+  await tap("Next product");
+  await expect(lab.locator("[data-product-result]")).toContainText("integral 0.5708");
+  await visit(16);
+  await expect(proof).toContainText("match here only");
+  await touch(220);
+  await expect(proof).toContainText("mismatch");
+  await tap("Test repair");
+  await expect(proof).toContainText("identity verified");
+  await visit(21);
+  await expect(lab.locator("[data-supplied-result]")).toContainText("Interior break");
+  await tap("Equal limits");
+  await tap("Raise C");
+  await expect(lab.locator("[data-supplied-result]")).toContainText("integral 0");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
