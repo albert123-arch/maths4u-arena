@@ -4223,3 +4223,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 8 row 2 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Five experiments count bracket selections, track signs and degrees, collect every contribution after substitution and test a proposed row against its original bracket.
 - Independently checked all 30 answers, six examples and three follow-up tasks by enumeration and polynomial multiplication. Compared 22,800 prompts and eight Series files. Verified 759 distinct activity keys, 1,458 SVG states, 110 Night states, 39 drag positions and 193 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,537 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 65 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Series · 6.7 The general term, index bounds and Laurent powers
+
+- Added `/lessons/9709/p1/the-general-term-index-bounds-and-laurent-powers` in Series and linked `orig_binomial_expansion_general_term`. Verified both reader widths, the Series contents and the original Quadratics pilot.
+- Pure Mathematics 1 SoW table 8 row 2 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Five experiments connect term numbers to indices, reveal power gaps, balance a constant, track signed powers and reject excluded inputs.
+- Independently checked all 30 answers, six examples and three follow-up tasks by multiplying Laurent polynomials. Compared 22,830 prompts and eight Series files. Verified 764 distinct activity keys, 2,601 SVG states, 136 Night states, 65 drag positions and 202 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,539 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 69 mappings and 22 local table checksums matched.

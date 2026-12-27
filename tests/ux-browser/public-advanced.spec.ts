@@ -32,6 +32,7 @@ import {p1ApConditionsDeck} from "../../src/lib/public-p1-ap-conditions-deck";
 import {p1GpConditionsDeck} from "../../src/lib/public-p1-gp-conditions-deck";
 import {p1SeriesModelsDeck} from "../../src/lib/public-p1-series-models-deck";
 import {p1BinomialDeck} from "../../src/lib/public-p1-binomial-deck";
+import {p1GeneralTermDeck} from "../../src/lib/public-p1-general-term-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -87,6 +88,62 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1GeneralTermDeck,"Question 1 of 16",[
+  [1,[2,1,1,2],/Term 2.*Exponent 5.*Coefficient -12/],
+  [6,[9,3,0,2],/Fractional index.*3\/2.*No term/],
+  [11,[6,1,1,2],/Index 3.*Exponent 0.*Coefficient 160/],
+  [16,[-2,4,0,2],/Index 3.*Coefficient -40/],
+  [21,[0,3,2,2],/Excluded input.*reciprocal/]
+]);
+
+test("9709 P1 6.7 touch reverses the bracket, tests an index and guards the original domain",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1GeneralTermDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1GeneralTermDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-power-report]");
+  await visit(1);
+  await touch(88);
+  await tap("Swap entries");
+  await expect(report).toContainText("Coefficient -12.");
+  await touch(390);
+  await expect(svg.locator("[data-position]")).toHaveCount(0);
+  await expect(report).toContainText("No term.");
+  await visit(8);
+  await expect(report).toContainText("r = 3/2.");
+  await tap("Swap entries");
+  await expect(report).toContainText("r = 5/2.");
+  await visit(11);
+  await expect(svg.locator("[data-equal]")).toHaveCount(1);
+  await tap("Change sign");
+  await expect(report).toContainText("Coefficient 160.");
+  await touch(50);
+  await expect(svg.locator("[data-equal]")).toHaveCount(0);
+  await visit(17);
+  await tap("Change sign");
+  await expect(report).toContainText("Coefficient -160.");
+  await visit(23);
+  await expect(report).toContainText("Excluded input.");
+  await touch(390);
+  await expect(report).toContainText("Value 15.");
+  await tap("Next index");
+  await expect(report).toContainText("Value -20/27.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
