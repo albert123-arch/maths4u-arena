@@ -117,6 +117,7 @@ import {amBetweenCurvesDeck} from "../../src/lib/public-am-between-curves-deck";
 import {amMotionDerivativesDeck} from "../../src/lib/public-am-motion-derivatives-deck";
 import {amMotionIntegralsDeck} from "../../src/lib/public-am-motion-integrals-deck";
 import {amMotionDistanceDeck} from "../../src/lib/public-am-motion-distance-deck";
+import {amMotionGraphsDeck} from "../../src/lib/public-am-motion-graphs-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1725,6 +1726,72 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amMotionGraphsDeck,"Link scale sketches of the motion",[
+  [1,[6,2,0,2],/Displacement 13 m at 3 s/],
+  [6,[6,3,1,2],/Velocity −3 m\/s at 2 s/],
+  [11,[6,3,2,2],/Speed 1 m\/s at 3 s/],
+  [16,[12,6,3,2],/Distance 12 m at 4 s/],
+  [22,[7,7,4,2],/Acceleration 0 m\/s² at 7\/2 s/]
+]);
+
+test("0606 14.15 touch draws a sketch, compares it with the exact curve and reads the five graphs",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amMotionGraphsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amMotionGraphsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-motion-report]"),ink=svg.locator("[data-motion-ink]");
+  await visit(2);
+  await tap("Sketch");
+  await expect(svg.locator("[data-motion-exact]")).toHaveCount(0);
+  await svg.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+  const box=await svg.boundingBox(),cdp=await ctx.newCDPSession(page);
+  const stroke=[[67,215],[145,144],[220,93],[295,144],[380,215]];
+  for(const [j,[x,y]] of stroke.entries()){
+    await cdp.send("Input.dispatchTouchEvent",{type:j?"touchMove":"touchStart",
+      touchPoints:[{x:box!.x+x*box!.width/440,y:box!.y+y*box!.height/402}]});
+  }
+  await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await cdp.detach();
+  await expect(svg.locator("polyline[data-motion-ink]")).toHaveCount(1);
+  await tap("Compare");
+  await expect(svg.locator("[data-motion-exact]")).toHaveCount(1);
+  await expect(ink).toHaveCount(1);
+  await tap("Sketch");
+  await touch(220);
+  await lab.getByRole("spinbutton",{name:"Height (m)"}).fill("13");
+  await tap("Mark point");
+  await expect(ink).toHaveCount(2);
+  await tap("Undo stroke");
+  await expect(ink).toHaveCount(1);
+  await tap("Clear sketch");
+  await expect(ink).toHaveCount(0);
+  await visit(30);
+  await tap("Speed");
+  await expect(report).toHaveText("Speed 27/2 m/s at 7/2 s");
+  await tap("Velocity");
+  await expect(report).toHaveText("Velocity −27/2 m/s at 7/2 s");
+  await tap("Displacement");
+  await touch(390);
+  await expect(report).toHaveText("Displacement 38 m at 6 s");
+  await tap("Distance");
+  await expect(report).toHaveText("Distance 90 m at 6 s");
+  await tap("Acceleration");
+  await expect(report).toHaveText("Acceleration 30 m/s² at 6 s");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
