@@ -96,6 +96,7 @@ import {amTrigDerivativesDeck} from "../../src/lib/public-am-trig-derivatives-de
 import {amExponentialDerivativesDeck} from "../../src/lib/public-am-exponential-derivatives-deck";
 import {amLogDerivativesDeck} from "../../src/lib/public-am-log-derivatives-deck";
 import {amProductRuleDeck} from "../../src/lib/public-am-product-rule-deck";
+import {amQuotientRuleDeck} from "../../src/lib/public-am-quotient-rule-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1704,6 +1705,66 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amQuotientRuleDeck,"Use the quotient rule and keep its domain",[
+  [1,[-2,2,-1,3,2],/Numerator −4 · denominator squared 4 · gradient −1/],
+  [6,[4,3,1,1,1,2],/Numerator 4 · denominator squared 1 · gradient 4/],
+  [11,[2,1,2],/Zero denominator/],
+  [18,[6,3,2],/gradient 0.25/],
+  [23,[2,5,2],/Zero denominator/]
+]);
+
+test("0606 14.4b touch checks signed rates, holes, vertical gaps and logarithm restrictions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amQuotientRuleDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amQuotientRuleDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-quotient-rate]");
+  await visit(1);
+  await tap("Reverse bottom rate");
+  await expect(out).toContainText("gradient 2.5");
+  await tap("Zero denominator");
+  await expect(lab.locator("[data-contribution]")).toHaveCount(0);
+  await touch(305);
+  await expect(lab.locator("[data-contribution]")).toHaveCount(3);
+  await visit(6);
+  await tap("Find gap");
+  await expect(out).toContainText("Zero denominator");
+  await tap("Reverse bottom slope");
+  await expect(out).toContainText("gradient 1");
+  await visit(11);
+  await expect(lab.locator("[data-hole]")).toHaveCount(1);
+  await tap("Test open circle");
+  await expect(lab.locator("[data-tangent]")).toHaveCount(0);
+  await tap("Next quotient");
+  await tap("Test open circle");
+  await expect(out).toContainText("Zero denominator");
+  await visit(15);
+  await expect(lab.locator("[data-gap]")).toHaveCount(2);
+  await expect(lab.locator("[data-hole]")).toHaveCount(1);
+  await visit(18);
+  await touch(390);
+  await expect(out).toContainText("Zero denominator");
+  await visit(27);
+  await tap("Try zero");
+  await expect(out).toContainText("Outside the domain");
+  await touch(390);
+  await expect(lab.locator("[data-tangent]")).toHaveCount(1);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

@@ -195,7 +195,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.3e",name:"Differentiating logarithmic functions",
     path:"/lessons/0606/differentiating-logarithmic-functions",id:"amLogDerivatives",anchor:"show",topic:"addmaths-0606-d2-logarithmic"},
   {programme:"0606",section:"14.4a",name:"The product rule",
-    path:"/lessons/0606/the-product-rule",id:"amProductRule",anchor:"show",topic:"addmaths-0606-d1-product-rule"}
+    path:"/lessons/0606/the-product-rule",id:"amProductRule",anchor:"show",topic:"addmaths-0606-d1-product-rule"},
+  {programme:"0606",section:"14.4b",name:"The quotient rule",
+    path:"/lessons/0606/the-quotient-rule",id:"amQuotientRule",anchor:"show",topic:"addmaths-0606-d1-quotient-rule"}
 ];
 
 export const additionalBook={
