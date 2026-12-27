@@ -439,6 +439,7 @@ import {amAxisAreasLabs} from "./public-am-axis-areas-tools";
 import {amBetweenCurvesLabs} from "./public-am-between-curves-tools";
 import {amMotionDerivativesLabs} from "./public-am-motion-derivatives-tools";
 import {amMotionIntegralsLabs} from "./public-am-motion-integrals-tools";
+import {amMotionDistanceLabs} from "./public-am-motion-distance-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -834,6 +835,7 @@ export const activities={
   ...amBetweenCurvesLabs,
   ...amMotionDerivativesLabs,
   ...amMotionIntegralsLabs,
+  ...amMotionDistanceLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

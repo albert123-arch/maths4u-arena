@@ -235,7 +235,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.14a",name:"Displacement, velocity and acceleration",
     path:"/lessons/0606/displacement-velocity-and-acceleration",id:"amMotionDerivatives",anchor:"show",topic:"addmaths-0606-kinematic-derivatives"},
   {programme:"0606",section:"14.14b",name:"Recovering motion by integration",
-    path:"/lessons/0606/recovering-motion-by-integration",id:"amMotionIntegrals",anchor:"show",topic:"addmaths-0606-kinematic-integration"}
+    path:"/lessons/0606/recovering-motion-by-integration",id:"amMotionIntegrals",anchor:"show",topic:"addmaths-0606-kinematic-integration"},
+  {programme:"0606",section:"14.14c",name:"Total distance and reversals",
+    path:"/lessons/0606/total-distance-and-reversals",id:"amMotionDistance",anchor:"show",topic:"addmaths-0606-kinematic-distance"}
 ];
 
 export const additionalBook={

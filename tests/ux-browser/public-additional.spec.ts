@@ -116,6 +116,7 @@ import {amAxisAreasDeck} from "../../src/lib/public-am-axis-areas-deck";
 import {amBetweenCurvesDeck} from "../../src/lib/public-am-between-curves-deck";
 import {amMotionDerivativesDeck} from "../../src/lib/public-am-motion-derivatives-deck";
 import {amMotionIntegralsDeck} from "../../src/lib/public-am-motion-integrals-deck";
+import {amMotionDistanceDeck} from "../../src/lib/public-am-motion-distance-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1724,6 +1725,61 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amMotionDistanceDeck,"Separate total distance and signed displacement",[
+  [1,[12,2,1,2],/Change −10 m · distance 10 m · position −2 m/],
+  [6,[12,2,0,2],/Change 16\/3 m · distance 16\/3 m/],
+  [11,[12,3,1,2],/Change 12 m · distance 37 m/],
+  [16,[12,4,2,2],/Change −18 m · distance 45 m/],
+  [22,[12,7,0,2],/Change 54 m · distance 162 m · position 56 m/]
+]);
+
+test("0606 14.14c touch follows the track, tests a pause, reflects a return and compares both averages",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amMotionDistanceDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amMotionDistanceDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-trip-report]");
+  await visit(4);
+  await tap("Turn 1");
+  await expect(report).toContainText("position −4 m");
+  await tap("End time");
+  await expect(svg.locator("[data-trip-leg]")).toHaveCount(2);
+  await visit(7);
+  await expect(svg.locator("[data-trip-zero]")).toHaveCount(1);
+  await expect(button(lab,"Turn 1")).toHaveCount(0);
+  await visit(13);
+  const before=await report.textContent();
+  await tap("Speed");
+  await expect(report).toHaveText(before!);
+  await expect(svg.locator("[data-trip-shade]")).toHaveCount(2);
+  await visit(16);
+  await tap("Turn 2");
+  await expect(report).toContainText("Change 0 m · distance 8 m");
+  await tap("End time");
+  await expect(svg.locator("[data-trip-leg]")).toHaveCount(3);
+  await visit(22);
+  await touch(50);
+  await expect(lab.locator("[data-trip-mean]")).toContainText("Move the clock");
+  await touch(220);
+  await expect(report).toContainText("Change 8 m · distance 8 m");
+  await tap("End time");
+  await expect(lab.locator("[data-trip-mean]")).toHaveText("Mean velocity 0 m/s · mean speed 4 m/s");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
