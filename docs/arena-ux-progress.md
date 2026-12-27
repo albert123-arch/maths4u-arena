@@ -3837,3 +3837,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 7, syllabus page 19. Move and zoom on equal scales, construct perpendicular lines, test vertical normals and recover unknown contacts from slopes and intercepts. Six examples and 21 of 30 questions in 60 minutes.
 - Verified 30 answers, six examples, three further tasks, 19 contact readings, seven vertical cases and seven target matches. Compared 21,090 earlier questions and 11 bank files. Checked 461 distinct model keys, 5,076 sampled diagrams, 257 Night states, 89 drag positions and 172 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,388 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 177 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.6 Finding stationary points
+
+- SoW 2025–27 table 32 row 8, syllabus page 19. Follow a zero gradient to the corresponding point on a second plot. Cycle through every valid root, test a cancelled factor and enforce the open radian interval. Six examples and 21 of 30 questions in 60 minutes.
+- Verified 30 answers, six examples and three further tasks. Cross-checked 25 answers against the interactive roots and heights. Compared 21,120 earlier questions and 11 bank files. Checked 466 model keys, 2,207 sampled diagrams, 239 Night states, 127 drag positions and 141 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,391 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 154 mappings and 22 local table checksums matched.

@@ -199,7 +199,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.4b",name:"The quotient rule",
     path:"/lessons/0606/the-quotient-rule",id:"amQuotientRule",anchor:"show",topic:"addmaths-0606-d1-quotient-rule"},
   {programme:"0606",section:"14.5",name:"Gradients, tangents and normals",
-    path:"/lessons/0606/gradients-tangents-and-normals",id:"amTangentNormals",anchor:"show",topic:"addmaths-0606-d1-tangents-normals"}
+    path:"/lessons/0606/gradients-tangents-and-normals",id:"amTangentNormals",anchor:"show",topic:"addmaths-0606-d1-tangents-normals"},
+  {programme:"0606",section:"14.6",name:"Finding stationary points",
+    path:"/lessons/0606/finding-stationary-points",id:"amStationaryPoints",anchor:"show",topic:"addmaths-0606-d1-stationary-points"}
 ];
 
 export const additionalBook={

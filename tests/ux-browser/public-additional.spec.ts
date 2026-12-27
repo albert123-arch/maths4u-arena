@@ -98,6 +98,7 @@ import {amLogDerivativesDeck} from "../../src/lib/public-am-log-derivatives-deck
 import {amProductRuleDeck} from "../../src/lib/public-am-product-rule-deck";
 import {amQuotientRuleDeck} from "../../src/lib/public-am-quotient-rule-deck";
 import {amTangentNormalsDeck} from "../../src/lib/public-am-tangent-normals-deck";
+import {amStationaryPointsDeck} from "../../src/lib/public-am-stationary-points-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1706,6 +1707,64 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amStationaryPointsDeck,"Locate and justify the nature of stationary points",[
+  [1,[4,-4,3,2],/Height −1 · gradient 0 · stationary/],
+  [6,[-2,2,2],/Height 12 · gradient 0 · stationary/],
+  [15,[2,3,2],/Excluded input/],
+  [24,[6,2,2],/Height −1 · gradient 0 · stationary/],
+  [20,[0,5,2],/Height 1 · gradient 0 · stationary/]
+]);
+
+test("0606 14.6 touch visits every zero, rejects a hole and tracks the open radian interval",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amStationaryPointsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amStationaryPointsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-stationary-check]");
+  await visit(1);
+  await tap("Go to point");
+  await expect(out).toContainText("Height −1 · gradient 0");
+  await tap("Change constant");
+  await expect(out).toContainText("Height 0 · gradient 0");
+  await visit(6);
+  await tap("Next point");
+  await expect(out).toContainText("Height −1 · gradient 0");
+  await tap("Next point");
+  await expect(out).toContainText("Height 3 · gradient 0");
+  await visit(12);
+  await expect(lab.locator("[data-stationary]")).toHaveCount(3);
+  await tap("Next curve");
+  await expect(lab.locator("[data-stationary]")).toHaveCount(0);
+  await visit(17);
+  await expect(lab.locator("[data-open]")).toHaveCount(2);
+  await expect(lab.locator("[data-tangent]")).toHaveCount(0);
+  await tap("Try zero");
+  await expect(out).toContainText("gradient −2");
+  await visit(21);
+  await tap("Go to point");
+  await expect(out).toContainText("gradient 0 · stationary");
+  await visit(25);
+  await touch(390);
+  await expect(out).toContainText("Excluded input");
+  await tap("Next point");
+  await expect(out).toContainText("Height −1 · gradient 0");
+  await expect(lab.locator("[data-stationary]")).toHaveCount(3);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
