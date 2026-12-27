@@ -4194,3 +4194,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 8 rows 3–5 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Five experiments switch between terms and totals, compare possible ratio signs, cancel matching powers, test convergence and measure a signed remainder.
 - Independently verified all 30 answers, six worked examples and three further tasks. Compared 22,680 prompts and eight Series files. Verified 739 distinct activity keys, all 3,840 SVG states, 132 Night states, 50 drag positions and 185 no-script KaTeX expressions. Tested all 78 convergence settings at n = 10 on mobile.
 - TypeScript, ESLint, Webpack, 1,529 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 64 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Series · 6.3 Arithmetic conditions, parameters and linked progressions
+
+- Linked `/lessons/9709/p1/arithmetic-conditions-parameters-and-linked-progressions` to `orig_series_trig_arithmetic`. Verified the Series book, both reader widths and the original Quadratics pilot.
+- Pure Mathematics 1 SoW table 8 row 4 and 9709 §1.6. Six worked examples and 30 new questions, 21 timed. Five experiments check every gap, filter parameter roots, compare exact angle conditions and link two APs by term position or sum length.
+- Independently verified 30 keys, six examples and three further tasks. Compared 22,710 other prompts and eight Series files. Checked 744 distinct activity keys, all 3,375 SVG states, 150 Night states, 78 drag positions and 155 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,531 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 62 mappings and 22 local table checksums matched.

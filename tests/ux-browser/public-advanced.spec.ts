@@ -28,6 +28,7 @@ import {p1IntervalsDeck} from "../../src/lib/public-p1-intervals-deck";
 import {p1TrigQuadraticsDeck} from "../../src/lib/public-p1-trig-quadratics-deck";
 import {p1ArithmeticDeck} from "../../src/lib/public-p1-arithmetic-deck";
 import {p1GeometricDeck} from "../../src/lib/public-p1-geometric-deck";
+import {p1ApConditionsDeck} from "../../src/lib/public-p1-ap-conditions-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -83,6 +84,61 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1ApConditionsDeck,"Question 1 of 11",[
+  [1,[3,1,1,2],/Accepted AP.*Gaps 7, 7, 7/],
+  [6,[0,1,1,2],/AP excluded by filter.*trials · 3/],
+  [11,[2,1,1,2],/Matching samples · π\/6, 5π\/6/],
+  [16,[8,1,0,2],/A gives 38 and B gives 38.*Equal/],
+  [21,[9,1,0,2],/A gives 180 and B gives 180.*Equal/]
+]);
+
+test("9709 P1 6.3 touch checks the fourth gap, filters a quadratic root and links distinct indices",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1ApConditionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1ApConditionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-ap-conditions-report]");
+  await visit(3);
+  await expect(report).toContainText("Accepted AP.");
+  await tap("Include fourth");
+  await expect(report).toContainText("Unequal gaps. Gaps 4, 4, 5.");
+  await expect(svg.locator("[data-value]")).toHaveCount(4);
+  await visit(7);
+  await expect(svg.locator("[data-allowed]")).toHaveCount(2);
+  await tap("Next filter");
+  await tap("Next filter");
+  await expect(svg.locator("[data-filtered]")).toHaveCount(1);
+  await expect(report).toContainText("AP excluded by filter");
+  await visit(11);
+  await tap("Radians");
+  await expect(report).toContainText("π/6, 5π/6");
+  await tap("Next case");
+  await expect(svg.locator("[data-allowed]")).toHaveCount(24);
+  await visit(16);
+  await expect(svg.locator("[data-match]")).toHaveCount(1);
+  await tap("Switch index");
+  await expect(svg.locator("[data-match]")).toHaveCount(0);
+  await visit(21);
+  await expect(svg.locator("[data-match]")).toHaveCount(1);
+  await tap("Switch length");
+  await touch(390);
+  await expect(report).toContainText("At n = 12, m = 13.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
