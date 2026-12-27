@@ -13,9 +13,19 @@ function checkText(text:string){
 
 // Expected answers come from the lesson's own independent mathematical checks.
 export function checkAdditionalHour(deck:Deck,topic:string,hourCount:number,targets:(number|string|number[])[]){
-  const book=lessonBook(deck),qs=deck.fullLesson;
-  assert.equal(book.code,"0606");
+  assert.equal(lessonBook(deck).code,"0606");
   assert.equal(deck.reader,"/courses/maths4u-0606/topics/addmaths-0606-"+topic);
+  checkPublicHour(deck,hourCount,targets);
+}
+
+export function checkAdvancedHour(deck:Deck,paper:string,topic:string,hourCount:number,targets:(number|string|number[])[]){
+  assert.equal(lessonBook(deck).store,"9709."+paper);
+  assert.equal(deck.reader,"/courses/maths4u-9709-"+paper+"/topics/"+topic);
+  checkPublicHour(deck,hourCount,targets);
+}
+
+function checkPublicHour(deck:Deck,hourCount:number,targets:(number|string|number[])[]){
+  const book=lessonBook(deck),qs=deck.fullLesson;
   assert.equal(book.course.find(x=>x.path===deck.path)?.section,deck.section);
   assert.equal(deck.groups.reduce((n,g)=>n+g.min,0),60);
   assert.equal(deck.examples.length,deck.groups.length);

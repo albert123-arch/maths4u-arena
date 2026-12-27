@@ -1,5 +1,6 @@
 import {lowerBook,lowerReaderPath,type LowerLesson,type LowerReader} from "./public-lower-lessons";
 import {additionalBook,additionalReaderPath,type AdditionalLesson} from "./public-additional-lessons";
+import {advancedBooks,advancedReaderPath,type AdvancedLesson} from "./public-advanced-lessons";
 import type {ActivityModel} from "./public-activities";
 
 export const lessonPath="/lessons/0580";
@@ -302,14 +303,14 @@ export function publicLessonsFor(topicId:string){
 }
 type NumberReviewReader="number-classify"|"number-factors"|"number-prime-products"|"powers-mixed";
 export type Section={reading?:typeof powerReaders[number]|keyof typeof pathLessons|NumberReviewReader|LowerReader;title:string;min:number;start:number;picks:number[];aim:string};
-type LessonEntry=typeof course[number]|LowerLesson|AdditionalLesson;
+type LessonEntry=typeof course[number]|LowerLesson|AdditionalLesson|AdvancedLesson;
 export type Deck=LessonEntry & {
   reader:string; groups:Section[]; fullLesson:readonly Card[]; hour:number[]; allNumbers:number[];
   intro:Card; hook:string; objective:string; success:string; codes:string; homework:string;
   examples:string[][]; notes?:[string,string][];
 };
 export function lessonBook(deck:Deck){
-  if("programme" in deck)return additionalBook;
+  if("programme" in deck)return deck.programme==="9709"?advancedBooks[deck.paper]:additionalBook;
   return "stage" in deck?lowerBook(deck.stage):{
     course,chapters,chapterStarts,code:"0580",title:"IGCSE Mathematics",level:"Core & Extended",store:"0580"
   };
@@ -330,7 +331,8 @@ export function assemble(lesson:LessonEntry,groups:Section[],cards:readonly Card
   intro:Pick<Card,"model"|"seed">,words:Pick<Deck,"hook"|"objective"|"success"|"codes"|"homework"|"examples"|"notes">):Deck{
   return {...lesson, ...words, groups, fullLesson:cards, allNumbers:cards.map(q=>q.n),
     hour:groups.flatMap(g=>g.picks),intro:{...cards[0],n:0,...intro},
-    reader:"programme" in lesson?additionalReaderPath(lesson.topic):
+    reader:"paper" in lesson?advancedReaderPath(lesson.paper,lesson.topic):
+      "programme" in lesson?additionalReaderPath(lesson.topic):
       "stage" in lesson?lowerReaderPath(lesson.topic):topicBase+(lesson.id==="roots"||Object.hasOwn(pathLessons,lesson.topic)?"":"number-")+lesson.topic};
 }
 export const sectionIndex=(groups:Section[],n:number)=>Math.max(0,groups.filter(g=>g.start<=n).length-1);

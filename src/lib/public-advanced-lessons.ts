@@ -1,0 +1,32 @@
+import {normalPilot,rootsPilot} from "./lesson-pilots";
+
+type Paper="p1"|"s1";
+export type AdvancedLesson={
+  programme:"9709";paper:Paper;section:string;name:string;
+  path:string;id:string;anchor:"show";topic:string;
+};
+
+export const advancedLessons:AdvancedLesson[]=[
+  {programme:"9709",paper:"p1",section:"1.2",name:"Completing the square and sketching",
+    path:"/lessons/9709/p1/completing-the-square-and-sketching",id:"p1Square",anchor:"show",topic:"orig_quadratics_completing_square"}
+];
+
+export function advancedReaderPath(paper:Paper,topic:string){
+  return "/courses/maths4u-9709-"+paper+"/topics/"+topic;
+}
+
+function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,section:string,chapters:Record<string,string>){
+  const topic=advancedReaderPath(paper,pilot.id);
+  const introduction={section,id:pilot.id,name:pilot.title,path:topic+"#"+pilot.prefix+"-lesson",
+    anchor:"present-"+pilot.prefix+"-"+pilot.steps[0][0],pilot:true};
+  const lessons=advancedLessons.filter(lesson=>lesson.paper===paper);
+  const course=[introduction,...lessons].sort((a,b)=>a.section.localeCompare(b.section,"en",{numeric:true}));
+  const chapterStarts=lessons.filter((item,i)=>!i||item.section.split(".")[0]!==lessons[i-1].section.split(".")[0]);
+  return {code:"9709",store:"9709."+paper,title:pilot.subject.split(" · ")[1],level:paper.toUpperCase(),
+    course,chapters,chapterStarts};
+}
+
+export const advancedBooks={
+  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics"}),
+  s1:paperBook("s1",normalPilot,"8.1",{"8":"The normal distribution"})
+};

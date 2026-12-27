@@ -1,4 +1,4 @@
-import {normalPilot,rootsPilot} from "./lesson-pilots";
+import {advancedBooks} from "./public-advanced-lessons";
 import {chapterOf,chapters,course} from "./public-lesson";
 import {lowerBook} from "./public-lower-lessons";
 import {additionalBook as additional} from "./public-additional-lessons";
@@ -9,22 +9,20 @@ type Chapter = {number:string; title:string; lessons:LessonLink[]};
 export type LibraryBook = {store:string; code:string; title:string; label:string; chapters:Chapter[]};
 
 function book(store:string,code:string,title:string,label:string,names:Record<string,string>,
-  entries:readonly {section:string;name:string;path:string;anchor:string}[]):LibraryBook {
+  entries:readonly {section:string;name:string;path:string;anchor:string;pilot?:boolean}[]):LibraryBook {
   const chapters:Chapter[]=[];
-  for(const {section,name,path,anchor} of entries){
+  for(const {section,name,path,anchor,pilot} of entries){
     const number=chapterOf(section);
     if(chapters.at(-1)?.number!==number)chapters.push({number,title:names[number],lessons:[]});
-    chapters.at(-1)!.lessons.push({section,name,contents:path+"#contents",start:path+"#"+anchor+"/60"});
+    chapters.at(-1)!.lessons.push(pilot
+      ?{section,name,contents:path,start:path.split("#")[0]+"#"+anchor}
+      :{section,name,contents:path+"#contents",start:path+"#"+anchor+"/60"});
   }
   return {store,code,title,label,chapters};
 }
 
-function pilot(p:typeof rootsPilot|typeof normalPilot,paper:string,section:string,chapter:string):LibraryBook {
-  const path="/courses/maths4u-9709-"+paper+"/topics/"+p.id;
-  const title=p.subject.split(" · ")[1];
-  const lesson={section,name:p.title,contents:path+"#"+p.prefix+"-lesson",start:path+"#present-"+p.prefix+"-"+p.steps[0][0]};
-  return {store:"9709."+paper,code:"9709",title,label:paper.toUpperCase(),
-    chapters:[{number:chapterOf(section),title:chapter,lessons:[lesson]}]};
+function advancedBook(b:typeof advancedBooks.p1){
+  return book(b.store,b.code,b.title,b.level,b.chapters,b.course);
 }
 
 export const books:LibraryBook[]=[
@@ -34,8 +32,8 @@ export const books:LibraryBook[]=[
   }),
   book("0580","0580","IGCSE Mathematics","Core & Extended",chapters,course),
   book(additional.store,additional.code,additional.title,additional.level,additional.chapters,additional.course),
-  pilot(rootsPilot,"p1","1.1","Quadratics"),
-  pilot(normalPilot,"s1","8.1","The normal distribution")
+  advancedBook(advancedBooks.p1),
+  advancedBook(advancedBooks.s1)
 ];
 
 export const libraryChapters=books.flatMap(book=>book.chapters.map(chapter=>({
