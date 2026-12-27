@@ -354,6 +354,7 @@ import {isAmVelocityBearingsModel} from "@/lib/public-am-velocity-bearings-tools
 import {isAmVelocityCompositionModel} from "@/lib/public-am-velocity-composition-tools";
 import {isAmDerivedFunctionModel} from "@/lib/public-am-derived-function-tools";
 import {isAmDerivativeNotationModel} from "@/lib/public-am-derivative-notation-tools";
+import {isAmPowerDerivativesModel} from "@/lib/public-am-power-derivatives-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -833,6 +834,7 @@ const AmVelocityBearingsLab=dynamic(()=>import("./am-velocity-bearings-lab"));
 const AmVelocityCompositionLab=dynamic(()=>import("./am-velocity-composition-lab"));
 const AmDerivedFunctionLab=dynamic(()=>import("./am-derived-function-lab"));
 const AmDerivativeNotationLab=dynamic(()=>import("./am-derivative-notation-lab"));
+const AmPowerDerivativesLab=dynamic(()=>import("./am-power-derivatives-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1252,6 +1254,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmVelocityCompositionModel(model))return <AmVelocityCompositionLab model={model} values={values} change={change}/>;
   if(isAmDerivedFunctionModel(model))return <AmDerivedFunctionLab model={model} values={values} change={change}/>;
   if(isAmDerivativeNotationModel(model))return <AmDerivativeNotationLab model={model} values={values} change={change}/>;
+  if(isAmPowerDerivativesModel(model))return <AmPowerDerivativesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

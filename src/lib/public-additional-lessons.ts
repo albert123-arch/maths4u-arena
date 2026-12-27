@@ -183,7 +183,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.1",name:"From chords to a derived function",
     path:"/lessons/0606/from-chords-to-a-derived-function",id:"amDerivedFunction",anchor:"show",topic:"addmaths-0606-d1-gradient"},
   {programme:"0606",section:"14.2",name:"Reading derivative notation",
-    path:"/lessons/0606/reading-derivative-notation",id:"amDerivativeNotation",anchor:"show",topic:"addmaths-0606-d1-second-derivatives"}
+    path:"/lessons/0606/reading-derivative-notation",id:"amDerivativeNotation",anchor:"show",topic:"addmaths-0606-d1-second-derivatives"},
+  {programme:"0606",section:"14.3a",name:"Powers, roots and reciprocals",
+    path:"/lessons/0606/powers-roots-and-reciprocals",id:"amPowerDerivatives",anchor:"show",topic:"addmaths-0606-d1-gradient"}
 ];
 
 export const additionalBook={

@@ -90,6 +90,7 @@ import {amVelocityBearingsDeck} from "../../src/lib/public-am-velocity-bearings-
 import {amVelocityCompositionDeck} from "../../src/lib/public-am-velocity-composition-deck";
 import {amDerivedFunctionDeck} from "../../src/lib/public-am-derived-function-deck";
 import {amDerivativeNotationDeck} from "../../src/lib/public-am-derivative-notation-deck";
+import {amPowerDerivativesDeck} from "../../src/lib/public-am-power-derivatives-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1698,6 +1699,67 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amPowerDerivativesDeck,"Find and interpret a gradient function",[
+  [1,[-2,3,4,2],/Gradient −96 at x = −2/],
+  [6,[2,1,-2,3,6,2],/Contributions 12, −8, 3, 0 · total gradient 7/],
+  [11,[0,4,2,2],/Outside the domain at x = 0/],
+  [16,[-8,3,5,2],/Gradient 0.25 at x = −8/],
+  [23,[-1,-5,4,20,2],/target 20 · Matched/]
+]);
+
+test("0606 14.3a touch checks gradients across branches, endpoints and a missing coefficient",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amPowerDerivativesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amPowerDerivativesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-power-rule]");
+  await visit(1);
+  await touch(50);
+  await expect(out).toContainText("Gradient 5 at x = 1");
+  await tap("Next power");
+  await expect(out).toContainText("Gradient 10 at x = 1");
+  await visit(6);
+  await tap("Change constant");
+  await expect(out).toContainText("total gradient 7");
+  await visit(11);
+  await expect(lab.locator("[data-branch]")).toHaveCount(2);
+  await touch(220);
+  await expect(out).toContainText("Outside the domain");
+  await expect(lab.locator("[data-input]")).toHaveCount(0);
+  await expect(lab.locator("[data-tangent]")).toHaveCount(0);
+  await visit(16);
+  await expect(lab.locator("[data-branch]")).toHaveCount(1);
+  await tap("Reflect input");
+  await expect(out).toContainText("Outside the domain");
+  await touch(220);
+  await expect(out).toContainText("Endpoint");
+  await visit(19);
+  await expect(lab.locator("[data-branch]")).toHaveCount(2);
+  await expect(out).toContainText("Gradient 0.25");
+  await touch(220);
+  await expect(out).toContainText("No finite gradient");
+  await visit(23);
+  await touch(305);
+  await expect(out).toContainText("Matched");
+  expect(await lab.locator("[data-target]").getAttribute("cx")).toEqual(await lab.locator("[data-gradient]").getAttribute("cx"));
+  await visit(27);
+  await expect(out).toContainText("No solution");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
