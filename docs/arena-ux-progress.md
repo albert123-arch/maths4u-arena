@@ -3861,3 +3861,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 10, syllabus page 19. Optimise fencing, trim and production under constraints. Fold a net, rotate the open tray and change the dimensions of a sealed can with constant volume. Six examples and 21 of 30 questions in 60 minutes.
 - Verified 30 answers and model settings, six examples, three further tasks and all 9,816 SVG states including 3D rotations and flat nets. Compared 21,210 earlier prompts and 11 bank files. Checked 481 model keys, 231 Night states, 66 drag positions and 130 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,400 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 165 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.9 First and second derivative tests
+
+- SoW 2025–27 table 32 row 11, syllabus page 19. Compare gradient sign tables with second derivative tests, including flat extrema, exponential products, logarithms and waves. Six examples and 21 of 30 questions in 60 minutes.
+- Verified 30 answers and model settings, six examples and three further tasks. Checked 27 stationary points, 1,374 plot states, 486 model keys, 154 Night states, 59 drag positions and 133 KaTeX expressions at 390 px. Compared 21,240 earlier prompts and 11 bank files.
+- TypeScript, ESLint, Webpack, 1,403 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 175 mappings and 22 local table checksums matched.

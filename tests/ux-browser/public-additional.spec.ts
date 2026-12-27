@@ -102,6 +102,7 @@ import {amStationaryPointsDeck} from "../../src/lib/public-am-stationary-points-
 import {amConnectedRatesDeck} from "../../src/lib/public-am-connected-rates-deck";
 import {amSmallIncrementsDeck} from "../../src/lib/public-am-small-increments-deck";
 import {amPracticalOptimisationDeck} from "../../src/lib/public-am-practical-optimisation-deck";
+import {amDerivativeTestsDeck} from "../../src/lib/public-am-derivative-tests-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1710,6 +1711,61 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amDerivativeTestsDeck,"Find a stationary point in an exponential product",[
+  [1,[0,2,1,2],/f′ changes − to \+ · local minimum/],
+  [9,[-1,3,2,2],/f″\(c\) = 32 · second test minimum/],
+  [12,[1,1,1,2],/local minimum · f″\(c\) = 0 · second test inconclusive/],
+  [19,[0,4,2,2],/f″\(c\) = −1 · second test maximum/],
+  [22,[0,7,1,2],/f″\(c\) = 4 · second test minimum/]
+]);
+
+test("0606 14.9 touch compares labelled sign rows and switches tests at a flat turn",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amDerivativeTestsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amDerivativeTestsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-turn-check]"),table=lab.locator("table[data-signs]");
+  const signs=table.locator("tbody tr").first().locator("td");
+  await visit(1);
+  await expect(table.locator("tbody th")).toHaveText(["Sign of f′","Function f"]);
+  await expect(signs).toHaveText(["+","0","−"]);
+  await tap("Next point");
+  await expect(signs).toHaveText(["−","0","+"]);
+  await touch(220);
+  await expect(out).toContainText("At c = 1 · f(c) = 0");
+  await visit(11);
+  const probe=lab.locator("[data-probe-values]");
+  await expect(probe).toContainText("f′ = 0 · f″ = 0");
+  await tap("Show gradient");
+  await tap("Test left");
+  await expect(probe).toContainText("f′ = −0.0625");
+  await tap("Test right");
+  await expect(probe).toContainText("f′ = 0.0625");
+  await tap("At c");
+  await tap("Next point");
+  await expect(out).toContainText("local maximum · f″(c) = 0 · second test inconclusive");
+  await expect(signs).toHaveText(["+","0","−"]);
+  await visit(25);
+  await tap("Next point");
+  await expect(out).toContainText("f(c) = −1 · f′ changes − to +");
+  await tap("Show gradient");
+  await expect(lab.locator("[data-panel='Gradient f′']")).toHaveCount(1);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

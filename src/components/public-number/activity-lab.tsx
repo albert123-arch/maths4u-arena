@@ -366,6 +366,7 @@ import {isAmStationaryPointsModel} from "@/lib/public-am-stationary-points-tools
 import {isAmConnectedRatesModel} from "@/lib/public-am-connected-rates-tools";
 import {isAmSmallIncrementsModel} from "@/lib/public-am-small-increments-tools";
 import {isAmPracticalOptimisationModel} from "@/lib/public-am-practical-optimisation-tools";
+import {isAmDerivativeTestsModel} from "@/lib/public-am-derivative-tests-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -857,6 +858,7 @@ const AmStationaryPointsLab=dynamic(()=>import("./am-stationary-points-lab"));
 const AmConnectedRatesLab=dynamic(()=>import("./am-connected-rates-lab"));
 const AmSmallIncrementsLab=dynamic(()=>import("./am-small-increments-lab"));
 const AmPracticalOptimisationLab=dynamic(()=>import("./am-practical-optimisation-lab"));
+const AmDerivativeTestsLab=dynamic(()=>import("./am-derivative-tests-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1288,6 +1290,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmConnectedRatesModel(model))return <AmConnectedRatesLab model={model} values={values} change={change}/>;
   if(isAmSmallIncrementsModel(model))return <AmSmallIncrementsLab model={model} values={values} change={change}/>;
   if(isAmPracticalOptimisationModel(model))return <AmPracticalOptimisationLab model={model} values={values} change={change}/>;
+  if(isAmDerivativeTestsModel(model))return <AmDerivativeTestsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

@@ -207,7 +207,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.7b",name:"Small increments and approximations",
     path:"/lessons/0606/small-increments-and-approximations",id:"amSmallIncrements",anchor:"show",topic:"addmaths-0606-d1-increments"},
   {programme:"0606",section:"14.8",name:"Practical optimisation",
-    path:"/lessons/0606/practical-optimisation",id:"amPracticalOptimisation",anchor:"show",topic:"addmaths-0606-d1-optimisation"}
+    path:"/lessons/0606/practical-optimisation",id:"amPracticalOptimisation",anchor:"show",topic:"addmaths-0606-d1-optimisation"},
+  {programme:"0606",section:"14.9",name:"First and second derivative tests",
+    path:"/lessons/0606/first-and-second-derivative-tests",id:"amDerivativeTests",anchor:"show",topic:"addmaths-0606-d2-applications"}
 ];
 
 export const additionalBook={
