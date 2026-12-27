@@ -3801,3 +3801,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 5, syllabus page 19. Combine two local rates, follow a curved inner function and test domains for roots and reciprocals. The comparison experiment exposes a missing chain factor even when a single test input conceals the error. Six examples and 21 of 30 questions in 60 minutes.
 - Checked 30 answers, six examples, three further tasks, exact polynomial products, approximate slopes and boundary cases. Compared 20,910 earlier prompts and 11 bank files. Verified 430 model keys, 4,965 sampled diagrams, 215 Night states, 91 drag positions and 139 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,370 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 153 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.3c Differentiating trigonometric functions
+
+- SoW 2025–27 table 32 row 5, syllabus page 19. Shrink chords from either side, follow cosine slopes, locate tangent gaps and test shifted angles and sums. Six examples and 21 of 30 questions in 60 minutes.
+- Checked 30 answers, six examples, three further tasks, 22 direct gradient readings and both excluded inputs. Compared 20,940 earlier questions and 11 bank files. Verified 435 model keys, 3,082 sampled diagrams, 242 Night states, 175 drag positions and 108 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,373 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 157 mappings and 22 local table checksums matched.

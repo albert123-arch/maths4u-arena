@@ -92,6 +92,7 @@ import {amDerivedFunctionDeck} from "../../src/lib/public-am-derived-function-de
 import {amDerivativeNotationDeck} from "../../src/lib/public-am-derivative-notation-deck";
 import {amPowerDerivativesDeck} from "../../src/lib/public-am-power-derivatives-deck";
 import {amChainPowersDeck} from "../../src/lib/public-am-chain-powers-deck";
+import {amTrigDerivativesDeck} from "../../src/lib/public-am-trig-derivatives-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1700,6 +1701,63 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amTrigDerivativesDeck,"Differentiate a trigonometric function in radians",[
+  [1,[0,4,0,2],/Chord 0.99998333 .* gradient 1 at x = 0/],
+  [6,[6,-3,2],/Height 0 · gradient 3/],
+  [11,[6,2],/Undefined at x = π\/2/],
+  [16,[0,8,2],/Height 1 · gradient −2/],
+  [23,[0,2,-5,2],/Height −5 · gradient 2/]
+]);
+
+test("0606 14.3c touch follows the sine chord, mirrored cosine and tangent gaps in both panels",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amTrigDerivativesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amTrigDerivativesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-trig-rate]");
+  await visit(1);
+  await tap("Shrink step");
+  await expect(out).toContainText("Chord 0.99958339");
+  await tap("Quarter turn");
+  await expect(out).toContainText("Height 1 · gradient 0");
+  await tap("Flip step");
+  await expect(out).toContainText("Chord 0.02499479");
+  await visit(6);
+  await tap("Reverse multiplier");
+  await expect(out).toContainText("gradient 1");
+  await visit(11);
+  await expect(lab.locator("[data-gap]")).toHaveCount(4);
+  await touch(305);
+  await expect(out).toContainText("Undefined");
+  await expect(lab.locator("[data-reading]")).toHaveCount(0);
+  await expect(lab.locator("[data-tangent]")).toHaveCount(0);
+  await touch(220);
+  await expect(lab.locator("[data-reading]")).toHaveCount(2);
+  await visit(20);
+  await expect(lab.locator("[data-gap]")).toHaveCount(8);
+  await tap("Next curve");
+  await expect(lab.locator("[data-gap]")).toHaveCount(0);
+  await visit(23);
+  await tap("Quarter turn");
+  await expect(out).toContainText("gradient 5");
+  await tap("Reverse cosine");
+  await expect(out).toContainText("gradient −5");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
