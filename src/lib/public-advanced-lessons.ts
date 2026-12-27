@@ -61,6 +61,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/trigonometric-quadratics-and-complete-angle-sets",id:"p1TrigQuadratics",anchor:"show",topic:"orig_trigonometry_quadratic_equations"},
   {programme:"9709",paper:"p1",section:"6.1",name:"Arithmetic progressions, terms, sums and integer indices",
     path:"/lessons/9709/p1/arithmetic-progressions-terms-sums-and-integer-indices",id:"p1Arithmetic",anchor:"show",topic:"orig_series_arithmetic"},
+  {programme:"9709",paper:"p1",section:"6.2",name:"Geometric progressions, finite sums and convergence",
+    path:"/lessons/9709/p1/geometric-progressions-finite-sums-and-convergence",id:"p1Geometric",anchor:"show",topic:"orig_series_geometric"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

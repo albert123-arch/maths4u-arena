@@ -4187,3 +4187,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 8 rows 3–4 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Learners move through terms, pivot a line through two observations, reverse a second set of bars, subtract running totals and compare strict and inclusive thresholds.
 - Checked every answer, six examples and three follow-up tasks by independent summation. Compared 22,650 prompts and eight Series files. Verified 734 distinct activity keys, all 7,152 SVG states, 166 Night states, 80 drag positions and 159 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,527 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Series · 6.2 Geometric progressions, finite sums and convergence
+
+- Connected `/lessons/9709/p1/geometric-progressions-finite-sums-and-convergence` to `orig_series_geometric`. Checked both widths of the Series book and reader and retained navigation to the Quadratics pilot.
+- Pure Mathematics 1 SoW table 8 rows 3–5 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Five experiments switch between terms and totals, compare possible ratio signs, cancel matching powers, test convergence and measure a signed remainder.
+- Independently verified all 30 answers, six worked examples and three further tasks. Compared 22,680 prompts and eight Series files. Verified 739 distinct activity keys, all 3,840 SVG states, 132 Night states, 50 drag positions and 185 no-script KaTeX expressions. Tested all 78 convergence settings at n = 10 on mobile.
+- TypeScript, ESLint, Webpack, 1,529 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 64 mappings and 22 local table checksums matched.

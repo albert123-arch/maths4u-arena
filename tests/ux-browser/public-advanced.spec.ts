@@ -27,6 +27,7 @@ import {p1IdentitiesDeck} from "../../src/lib/public-p1-identities-deck";
 import {p1IntervalsDeck} from "../../src/lib/public-p1-intervals-deck";
 import {p1TrigQuadraticsDeck} from "../../src/lib/public-p1-trig-quadratics-deck";
 import {p1ArithmeticDeck} from "../../src/lib/public-p1-arithmetic-deck";
+import {p1GeometricDeck} from "../../src/lib/public-p1-geometric-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -82,6 +83,64 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1GeometricDeck,"Question 1 of 13",[
+  [1,[7,1,1,2],/Term 7 is 320.*sum 215/],
+  [6,[6,1,1,2],/First -3.*Both observations fit/],
+  [11,[8,1,1,2],/Extra term 768.*Sum 765/],
+  [16,[4,1,-4,2],/sum is 0.*No finite limit/],
+  [21,[3,1,1,2],/Signed remainder -1.*Absolute error 1/]
+]);
+
+test("9709 P1 6.2 touch tests both signs, cancels overlaps and distinguishes an error from a correction",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1GeometricDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1GeometricDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-geometric-report]");
+  await visit(1);
+  await touch(390);
+  await expect(report).toContainText("Term 10 is -2560.");
+  await tap("Show totals");
+  await expect(svg).toContainText("S(10) = -1705");
+  await visit(6);
+  await expect(svg.locator("[data-clue]")).toHaveCount(2);
+  await tap("Switch sign");
+  await expect(report).toContainText("First -3.");
+  await tap("Next case");
+  await expect(report).toContainText("Both observations fit.");
+  await tap("Switch sign");
+  await expect(report).toContainText("Second observation fails.");
+  await visit(11);
+  await tap("Cancel pairs");
+  await expect(svg.locator("[data-cancelled]")).toHaveCount(7);
+  await touch(50);
+  await expect(svg.locator("[data-cancelled]")).toHaveCount(0);
+  await visit(16);
+  await expect(svg.locator("[data-limit]")).toHaveCount(1);
+  await tap("Change ratio");
+  await expect(report).toContainText("Converges to 36/5");
+  await visit(21);
+  await expect(svg).toContainText("Signed remainder = -1");
+  await tap("Absolute error");
+  await expect(svg).toContainText("Absolute error = 1");
+  await touch(390);
+  await expect(svg.locator("[data-gap]")).toHaveAttribute("data-gap","1/128");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
