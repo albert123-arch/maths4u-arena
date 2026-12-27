@@ -402,6 +402,7 @@ import {amInverseExistenceLabs} from "./public-am-inverse-existence-tools";
 import {amInverseRulesLabs} from "./public-am-inverse-rules-tools";
 import {amInverseBranchesLabs} from "./public-am-inverse-branches-tools";
 import {amCompositeFunctionsLabs} from "./public-am-composite-functions-tools";
+import {amInverseGraphsLabs} from "./public-am-inverse-graphs-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -760,6 +761,7 @@ export const activities={
   ...amInverseRulesLabs,
   ...amInverseBranchesLabs,
   ...amCompositeFunctionsLabs,
+  ...amInverseGraphsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

@@ -161,7 +161,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"1.6b",name:"Inverses on restricted domains",
     path:"/lessons/0606/inverses-on-restricted-domains",id:"amInverseBranches",anchor:"show",topic:"addmaths-0606-functions-restricted-inverses"},
   {programme:"0606",section:"1.7",name:"Composite functions and their domains",
-    path:"/lessons/0606/composite-functions-and-their-domains",id:"amCompositeFunctions",anchor:"show",topic:"addmaths-0606-functions-composites"}
+    path:"/lessons/0606/composite-functions-and-their-domains",id:"amCompositeFunctions",anchor:"show",topic:"addmaths-0606-functions-composites"},
+  {programme:"0606",section:"1.8",name:"Inverse graphs and fixed points",
+    path:"/lessons/0606/inverse-graphs-and-fixed-points",id:"amInverseGraphs",anchor:"show",topic:"addmaths-0606-functions-inverse-graphs"}
 ];
 
 export const additionalBook={

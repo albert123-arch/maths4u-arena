@@ -79,6 +79,7 @@ import {amInverseExistenceDeck} from "../../src/lib/public-am-inverse-existence-
 import {amInverseRulesDeck} from "../../src/lib/public-am-inverse-rules-deck";
 import {amInverseBranchesDeck} from "../../src/lib/public-am-inverse-branches-deck";
 import {amCompositeFunctionsDeck} from "../../src/lib/public-am-composite-functions-deck";
+import {amInverseGraphsDeck} from "../../src/lib/public-am-inverse-graphs-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1687,6 +1688,63 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amInverseGraphsDeck,"Use the diagonal reflection of an inverse",[
+  [1,[3,-2,65,2],/Reflection matched.+Midpoint \(0.5, 0.5\)/],
+  [6,[1,1,0,1,2],/Open .+Inverse inputs \[0, 4\)/],
+  [11,[1,-1,0,0,1,1,2],/Vertex image \(−1, 1\)/],
+  [17,[1,4,1,2],/2π\/3, −1\/2.+−1\/2, 2π\/3/],
+  [23,[1,1,0,1,2],/Fixed input 1\/3/]
+]);
+
+test("0606 1.8 touch reflects a pair, transfers open endpoints and isolates a fixed point",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amInverseGraphsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amInverseGraphsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-mirror]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await touch(167,105);
+  await expect(lab.locator("[data-trial]")).toHaveAttribute("data-trial","hit");
+  await tap("Left");
+  await expect(result).toContainText("Move the trial point");
+  await tap("Right");
+  await expect(result).toContainText("Reflection matched");
+  await visit(6);
+  await tap("Next endpoints");
+  await expect(lab.locator("[data-end=open]")).toHaveCount(2);
+  await visit(11);
+  await touch(299,160);
+  await expect(result).toContainText("(3, 3) → (3, 3)");
+  await tap("Other branch");
+  await expect(result).toContainText("(−1, 3) → (3, −1)");
+  await visit(17);
+  await tap("Inverse");
+  await expect(lab.locator("[data-curve]")).toHaveCount(1);
+  await touch(184,184);
+  await expect(result).toContainText("(0, 0) → (0, 0)");
+  await tap("Next interval");
+  await expect(result).toContainText("(π/2, 0) → (0, π/2)");
+  await visit(23);
+  await expect(lab.locator("[data-fixed]")).toHaveCount(1);
+  await tap("Next slope");
+  await tap("Next slope");
+  await expect(result).toContainText("No fixed point");
+  await expect(lab.locator("[data-fixed]")).toHaveCount(0);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

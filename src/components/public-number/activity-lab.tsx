@@ -343,6 +343,7 @@ import {isAmInverseExistenceModel} from "@/lib/public-am-inverse-existence-tools
 import {isAmInverseRulesModel} from "@/lib/public-am-inverse-rules-tools";
 import {isAmInverseBranchesModel} from "@/lib/public-am-inverse-branches-tools";
 import {isAmCompositeFunctionsModel} from "@/lib/public-am-composite-functions-tools";
+import {isAmInverseGraphsModel} from "@/lib/public-am-inverse-graphs-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -811,6 +812,7 @@ const AmInverseExistenceLab=dynamic(()=>import("./am-inverse-existence-lab"));
 const AmInverseRulesLab=dynamic(()=>import("./am-inverse-rules-lab"));
 const AmInverseBranchesLab=dynamic(()=>import("./am-inverse-branches-lab"));
 const AmCompositeFunctionsLab=dynamic(()=>import("./am-composite-functions-lab"));
+const AmInverseGraphsLab=dynamic(()=>import("./am-inverse-graphs-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1219,6 +1221,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmInverseRulesModel(model))return <AmInverseRulesLab model={model} values={values} change={change}/>;
   if(isAmInverseBranchesModel(model))return <AmInverseBranchesLab model={model} values={values} change={change}/>;
   if(isAmCompositeFunctionsModel(model))return <AmCompositeFunctionsLab model={model} values={values} change={change}/>;
+  if(isAmInverseGraphsModel(model))return <AmInverseGraphsLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

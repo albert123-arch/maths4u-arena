@@ -3723,3 +3723,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §1.7, table 28 row 9. Compare orders, substitute a complete bracket, keep both domain conditions and determine when two linear rules commute. Five models, six worked examples and 30 original questions with 21 in the hour.
 - Checked 30 answers, six examples and three further tasks independently. Compared 20,520 earlier prompts and two bank files. Verified all 61,236 diagram states, 152 Night states and 25 drag positions.
 - Passed 1,317 native tests, TypeScript, ESLint, Webpack and 12 Edge tests including 375 and 1280 px, A4, no-JS reading, themes and saved position. Verified board controls. Two Practice views, 62 mappings and 22 local checksums matched.
+
+### 2026-12-27 · 0606 Functions · 1.8 Inverse graphs and fixed points
+
+- SoW 2025–27 §1.8, table 28 row 10. Place reflected points, swap segment endpoints and sketch restricted quadratic and trigonometric graphs on equal scales. Distinguish fixed points from shared points. Five models, six worked examples and 30 questions with 21 in the hour.
+- Checked all answers, examples and further tasks independently. Compared 20,550 earlier prompts and two bank files. Verified all 23,751 diagram states, 198 Night states and 17 touch drag positions.
+- Passed 1,322 native tests, TypeScript, ESLint, Webpack and 12 Edge tests including A4, themes, saved position and no-JS reading at 375 and 1280 px. Board controls passed. Both Practice views, 46 mappings and 22 local checksums matched.
