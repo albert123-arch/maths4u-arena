@@ -39,6 +39,7 @@ import {p1BinomialApproximationsDeck} from "../../src/lib/public-p1-binomial-app
 import {p1DerivativesDeck} from "../../src/lib/public-p1-derivatives-deck";
 import {p1TangentLinesDeck} from "../../src/lib/public-p1-tangent-lines-deck";
 import {p1StationaryDeck} from "../../src/lib/public-p1-stationary-deck";
+import {p1TimeRatesDeck} from "../../src/lib/public-p1-connected-rates-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -94,6 +95,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1TimeRatesDeck,"Question 1 of 18",[
+  [1,[4,1,5,2],/Net area rate −3.*Length rate −1/],
+  [6,[8,2,-3,2],/Input rate −1.5.*Area rate −6π/],
+  [11,[1,3,0,2],/Input rate is not determined/],
+  [16,[8,2,3,2],/Vertical −2.*Speed 2.5/],
+  [21,[2,1,12,2],/Estimate 0.*True change 0.04/]
+]);
+
+test("9709 P1 7.4 touch reverses a rate, probes a flat tangent and compares finite changes",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1TimeRatesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1TimeRatesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-time-report]");
+  await visit(1);
+  await touch(220);
+  await expect(report).toContainText("Length rate 0.25 cm/s");
+  await tap("Change loss");
+  await expect(report).toContainText("Length rate 0 cm/s");
+  await visit(6);
+  await tap("Reverse");
+  await expect(report).toContainText("Area rate −15π");
+  await expect(svg.locator("[data-future] circle")).toHaveAttribute("r","46.25");
+  await visit(14);
+  await expect(report).toContainText("not determined");
+  await tap("Change output");
+  await expect(report).toContainText("No finite input rate works");
+  await visit(16);
+  await tap("Reverse");
+  await expect(report).toContainText("Vertical 1.5 m/s. Speed 2.5 m/s");
+  await expect(svg.locator("[data-velocity] path")).toHaveCount(1);
+  await visit(21);
+  await tap("Reverse");
+  await expect(report).toContainText("Estimate −0.4. True change −0.3975.");
+  await tap("Change step");
+  await expect(report).toContainText("True minus estimate 0.0004.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
