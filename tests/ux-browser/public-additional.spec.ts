@@ -75,6 +75,7 @@ import {amFunctionRangesDeck} from "../../src/lib/public-am-function-ranges-deck
 import {amFunctionNotationDeck} from "../../src/lib/public-am-function-notation-deck";
 import {amModulusGraphsDeck} from "../../src/lib/public-am-modulus-graphs-deck";
 import {amModulusWavesDeck} from "../../src/lib/public-am-modulus-waves-deck";
+import {amInverseExistenceDeck} from "../../src/lib/public-am-inverse-existence-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1683,6 +1684,63 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amInverseExistenceDeck,"Invert a quadratic on a single branch",[
+  [1,[0,1,3,1,2],/Output 3 from 3.+Inverse exists/],
+  [6,[5,1,2],/all inputs.+No inverse/],
+  [11,[1,-1,1,2,2],/y = 3.+−3, 1.+No inverse/],
+  [16,[1,2,0,4,2],/x values −1.+Inverse exists/],
+  [22,[1,2,1,1,2],/π\/3.+Inverse exists.+decreasing/]
+]);
+
+test("0606 1.5 touch reverses arrows, sweeps a level and restricts each side",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amInverseExistenceDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amInverseExistenceDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-existence]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await expect(lab.locator("[data-return=true]")).toHaveCount(2);
+  await tap("Omit input 1");
+  await expect(result).toContainText("Inverse exists");
+  await touch(356,287);
+  await expect(result).toContainText("outside the range");
+  await visit(6);
+  await touch(226,215);
+  await expect(lab.locator("[data-meeting]")).toHaveCount(1);
+  await expect(result).toContainText("No inverse");
+  await visit(11);
+  await touch(310,130);
+  await expect(result).toContainText("x values 0, 2");
+  await tap("Use modulus");
+  await touch(58,130);
+  await expect(result).toContainText("y = 3");
+  await visit(16);
+  await tap("Remove left");
+  await expect(result).toContainText("Inverse exists");
+  await tap("Remove right");
+  await expect(result).toContainText("one allowed input");
+  await visit(22);
+  await expect(lab.locator("[data-meeting]")).toHaveCount(3);
+  await tap("Next interval");
+  await tap("Radians");
+  await expect(result).toContainText("Inverse exists");
+  await tap("Use cosine");
+  await expect(result).toContainText("No inverse");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

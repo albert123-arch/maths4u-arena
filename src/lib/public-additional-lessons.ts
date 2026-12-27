@@ -153,7 +153,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"1.4a",name:"Linear and quadratic modulus graphs",
     path:"/lessons/0606/linear-and-quadratic-modulus-graphs",id:"amModulusGraphs",anchor:"show",topic:"addmaths-0606-functions-modulus-graphs"},
   {programme:"0606",section:"1.4b",name:"Cubic and trigonometric modulus graphs",
-    path:"/lessons/0606/cubic-and-trigonometric-modulus-graphs",id:"amModulusWaves",anchor:"show",topic:"addmaths-0606-functions-modulus-graphs"}
+    path:"/lessons/0606/cubic-and-trigonometric-modulus-graphs",id:"amModulusWaves",anchor:"show",topic:"addmaths-0606-functions-modulus-graphs"},
+  {programme:"0606",section:"1.5",name:"When an inverse exists",
+    path:"/lessons/0606/when-an-inverse-exists",id:"amInverseExistence",anchor:"show",topic:"addmaths-0606-functions-restricted-inverses"}
 ];
 
 export const additionalBook={
