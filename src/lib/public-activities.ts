@@ -472,6 +472,7 @@ import {p1GeometricLabs} from "./public-p1-geometric-tools";
 import {p1ApConditionsLabs} from "./public-p1-ap-conditions-tools";
 import {p1GpConditionsLabs} from "./public-p1-gp-conditions-tools";
 import {p1SeriesModelsLabs} from "./public-p1-series-models-tools";
+import {p1BinomialLabs} from "./public-p1-binomial-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -905,6 +906,7 @@ export const activities={
   ...p1ApConditionsLabs,
   ...p1GpConditionsLabs,
   ...p1SeriesModelsLabs,
+  ...p1BinomialLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

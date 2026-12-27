@@ -31,6 +31,7 @@ import {p1GeometricDeck} from "../../src/lib/public-p1-geometric-deck";
 import {p1ApConditionsDeck} from "../../src/lib/public-p1-ap-conditions-deck";
 import {p1GpConditionsDeck} from "../../src/lib/public-p1-gp-conditions-deck";
 import {p1SeriesModelsDeck} from "../../src/lib/public-p1-series-models-deck";
+import {p1BinomialDeck} from "../../src/lib/public-p1-binomial-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -86,6 +87,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1BinomialDeck,"Question 1 of 14",[
+  [1,[2,6,1,2],/Ways 15.*Selection bbaaaa/],
+  [6,[1,1,1,2],/Coefficient 32.*Term 32x/],
+  [11,[3,1,1,2],/Term 32x⁶/],
+  [16,[3,1,1,2],/Used 12.*Exact 16/],
+  [21,[2,1,1,2],/bracket gives 1.*Row gives 65.*Difference 64/]
+]);
+
+test("9709 P1 6.6 touch changes selections, signed powers and the cut used in a substitution",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1BinomialDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1BinomialDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-binomial-report]");
+  await visit(1);
+  await expect(svg.locator("[data-letter=b]")).toHaveCount(2);
+  await tap("Last selection");
+  await expect(report).toContainText("Selection bbaaaa");
+  await touch(390);
+  await expect(svg.locator("[data-cell]")).toHaveCount(0);
+  await expect(report).toContainText("No term.");
+  await visit(6);
+  await expect(report).toContainText("Coefficient -32");
+  await tap("Reverse sign");
+  await expect(report).toContainText("Coefficient 32");
+  await visit(11);
+  await tap("Show choices");
+  await expect(report).toContainText("Term 24x⁴.");
+  await visit(18);
+  await expect(svg.locator("[data-included=false]")).toHaveCount(1);
+  await tap("Use all terms");
+  await expect(report).toContainText("Used 11. Exact 11.");
+  await visit(26);
+  await expect(report).toContainText("Difference 1/8.");
+  await tap("Correct row");
+  await expect(report).toContainText("Difference 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
