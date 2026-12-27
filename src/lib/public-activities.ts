@@ -450,6 +450,7 @@ import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
 import {s1BinomialNormalLabs} from "./public-s1-binomial-normal-tools";
+import {s1NormalDecisionsLabs} from "./public-s1-normal-decisions-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -856,6 +857,7 @@ export const activities={
   ...s1InverseLabs,
   ...s1NormalModelsLabs,
   ...s1BinomialNormalLabs,
+  ...s1NormalDecisionsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

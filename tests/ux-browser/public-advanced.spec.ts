@@ -9,6 +9,7 @@ import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
 import {s1BinomialNormalDeck} from "../../src/lib/public-s1-binomial-normal-deck";
+import {s1NormalDecisionsDeck} from "../../src/lib/public-s1-normal-decisions-deck";
 
 test.beforeEach(async({context,baseURL})=>localOnly(context,baseURL));
 
@@ -59,6 +60,62 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1NormalDecisionsDeck,"Question 1 of 12",[
+  [1,[2,2,1,1,2],/Single left area ≈ 0\.9000\. z ≈ 1\.282\. Cut ≈ 68\.82/],
+  [6,[10,2,2],/Single left area ≈ 0\.92065/],
+  [8,[10,2,2],/Too high\. Least k = 67/],
+  [11,[15,1,2,2],/Fresh ≈ 0\.5100\. Shared ≈ 0\.4800/],
+  [17,[11,1,2],/Target met\. First qualifying n = 11/],
+  [22,[7,2,1,2],/Edge 25\.5\. Approximate risk ≈ 0\.0521/ ]
+]);
+
+test("9709 S1 8.6 touch checks inverse areas, shared sources and both neighbouring integer decisions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1NormalDecisionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1NormalDecisionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-decision-report]");
+  await visit(1);
+  await expect(report).toContainText("0.9000");
+  await tap("Change scale");
+  await expect(report).toContainText("68.82");
+  await visit(6);
+  await expect(svg.locator("[data-cut]")).toHaveCount(2);
+  await tap("Change given limit");
+  await expect(report).toContainText("0.9383");
+  await visit(8);
+  await expect(report).toContainText("Too high");
+  await tap("One step right");
+  await expect(report).toContainText("Within limit");
+  await visit(14);
+  await expect(report).toContainText("Fresh ≈ 0.6570. Shared ≈ 0.6000");
+  await touch(390);
+  await expect(report).toContainText("Fresh ≈ 0.4880. Shared ≈ 0.4880");
+  await visit(18);
+  await tap("One step right");
+  await expect(report).toContainText("Target met");
+  await expect(lab.getByRole("table")).toContainText("Yes");
+  await visit(23);
+  await tap("Switch tail");
+  await expect(report).toContainText("Too high. Greatest k = 24");
+  await tap("One step right");
+  await expect(report).toContainText("Within limit. Greatest k = 24");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
