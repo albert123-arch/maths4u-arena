@@ -6,6 +6,7 @@ import {p1InequalitiesDeck} from "../../src/lib/public-p1-inequalities-deck";
 import {p1SimultaneousDeck} from "../../src/lib/public-p1-simultaneous-deck";
 import {p1DisguisedDeck} from "../../src/lib/public-p1-disguised-deck";
 import {p1MappingsDeck} from "../../src/lib/public-p1-mappings-deck";
+import {p1CompositeDeck} from "../../src/lib/public-p1-composite-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -61,6 +62,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1CompositeDeck,"Question 1 of 16",[
+  [1,[2,1,1,2],/g\(2\) = 6\. fg\(2\) = 11/],
+  [7,[3,2,1,2],/Range: -1 ≤ u < 5\. All inputs work/],
+  [12,[2,4,3,2],/Blocked\. Restriction: x ≠ -2 and x ≠ 2/],
+  [18,[4,2,2,2],/Input excluded\. Range: 0 < y ≤ 16/],
+  [23,[1,1,-2,2],/Undefined\. Exclude x = 1 and y = -2/]
+]);
+
+test("9709 P1 2.2 touch swaps composites, opens an endpoint and checks a cancelled hole",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1CompositeDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1CompositeDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-composite-report]");
+  await visit(1);
+  await tap("fg");
+  await expect(report).toContainText("fg(3) = 21");
+  await visit(11);
+  await expect(report).toContainText("Restrict the domain");
+  await tap("Open endpoint");
+  await expect(report).toContainText("All inputs work");
+  await tap("Change g");
+  await touch(390);
+  await expect(report).toContainText("Restrict the domain");
+  await visit(15);
+  await expect(svg.locator("[data-segment]")).toHaveCount(3);
+  await touch(220);
+  await expect(report).toContainText("Accepted");
+  await visit(21);
+  await expect(svg.locator("[data-cursor]")).toHaveCount(1);
+  await touch(220);
+  await expect(svg.locator("[data-cursor]")).toHaveCount(3);
+  await visit(23);
+  await expect(report).toContainText("Undefined");
+  await tap("Move hole");
+  await expect(report).toContainText("gf(-1) = -2");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

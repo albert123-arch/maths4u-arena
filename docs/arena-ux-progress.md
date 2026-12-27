@@ -4037,3 +4037,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 4 row 2 and 9709 §1.2. Six worked examples and 30 original questions, with 21 on the timed route. Six experiments trace forward and reverse arrows, evaluate rules, combine domain checks, explore ranges with open ends and swap a pair of functions.
 - Checked all answers, examples and three follow-up tasks independently. Verified arrow multiplicities, interval inclusion and both orders of composition. Compared 22,020 earlier prompts and four Functions files. Checked 619 activity keys, 801 SVG states, 119 Night states, 54 drag positions and 129 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,485 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 66 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 P1 Functions · 2.2 Composite functions and their domains
+
+- Linked `/lessons/9709/p1/composite-functions-and-their-domains` and `orig_functions_composite` through both P1 chapters. Checked the original Quadratics pilot at both widths.
+- Pure Mathematics 1 SoW table 4 row 3 and 9709 §1.2. Six worked examples and 30 original questions, 21 timed. Five models trace substitution order, test whether all outputs fit, restrict the input set, follow ranges through a square and retain a missing input after cancellation.
+- Independently checked all answers, six examples and three follow-up tasks. Compared 22,050 earlier prompts and four Functions files. Checked 624 activity keys, 2,448 SVG states, 115 Night states, 43 drag positions and 195 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,487 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 69 mappings and 22 local table checksums matched.
