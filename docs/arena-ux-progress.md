@@ -3921,3 +3921,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 15, syllabus p. 20. Verify supplied functions, match a scalar, isolate a product term, test pointwise agreement and evaluate exact bounds on continuous intervals. Six examples and 21 of 30 questions in 60 minutes.
 - Independently checked 30 answers and seeds, six examples and three further tasks. Compared 21,510 earlier prompts and 11 bank files. Checked all 1,881 SVG states, 531 activity keys, 165 Night states, 49 drag positions and 159 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,438 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 112 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.13c Area between a curve and the axis
+
+- SoW 2025–27 table 32 row 15, syllabus p. 20. Move a boundary, classify axis contacts, reflect negative parts of polynomial and radian curves and compare running signed and geometric totals. Six examples and 21 of 30 questions in 60 minutes.
+- Verified 30 answers and starting positions, six examples and three further tasks independently. Compared 21,540 earlier prompts and 11 bank files. Checked all 1,620 SVG states, 536 model keys, 138 Night states, 45 drag positions and 149 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,441 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 156 mappings and 22 local table checksums matched.

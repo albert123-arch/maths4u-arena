@@ -435,6 +435,7 @@ import {amExponentialIntegralsLabs} from "./public-am-exponential-integrals-tool
 import {amMixedIntegralsLabs} from "./public-am-mixed-integrals-tools";
 import {amDefiniteIntegralsLabs} from "./public-am-definite-integrals-tools";
 import {amSuppliedIntegralsLabs} from "./public-am-supplied-integrals-tools";
+import {amAxisAreasLabs} from "./public-am-axis-areas-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -826,6 +827,7 @@ export const activities={
   ...amMixedIntegralsLabs,
   ...amDefiniteIntegralsLabs,
   ...amSuppliedIntegralsLabs,
+  ...amAxisAreasLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

@@ -376,6 +376,7 @@ import {isAmExponentialIntegralsModel} from "@/lib/public-am-exponential-integra
 import {isAmMixedIntegralsModel} from "@/lib/public-am-mixed-integrals-tools";
 import {isAmDefiniteIntegralsModel} from "@/lib/public-am-definite-integrals-tools";
 import {isAmSuppliedIntegralsModel} from "@/lib/public-am-supplied-integrals-tools";
+import {isAmAxisAreasModel} from "@/lib/public-am-axis-areas-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -877,6 +878,7 @@ const AmExponentialIntegralsLab=dynamic(()=>import("./am-exponential-integrals-l
 const AmMixedIntegralsLab=dynamic(()=>import("./am-mixed-integrals-lab"));
 const AmDefiniteIntegralsLab=dynamic(()=>import("./am-definite-integrals-lab"));
 const AmSuppliedIntegralsLab=dynamic(()=>import("./am-supplied-integrals-lab"));
+const AmAxisAreasLab=dynamic(()=>import("./am-axis-areas-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1318,6 +1320,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmMixedIntegralsModel(model))return <AmMixedIntegralsLab model={model} values={values} change={change}/>;
   if(isAmDefiniteIntegralsModel(model))return <AmDefiniteIntegralsLab model={model} values={values} change={change}/>;
   if(isAmSuppliedIntegralsModel(model))return <AmSuppliedIntegralsLab model={model} values={values} change={change}/>;
+  if(isAmAxisAreasModel(model))return <AmAxisAreasLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

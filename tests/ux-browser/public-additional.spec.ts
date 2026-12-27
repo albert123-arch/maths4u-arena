@@ -112,6 +112,7 @@ import {amExponentialIntegralsDeck} from "../../src/lib/public-am-exponential-in
 import {amMixedIntegralsDeck} from "../../src/lib/public-am-mixed-integrals-deck";
 import {amDefiniteIntegralsDeck} from "../../src/lib/public-am-definite-integrals-deck";
 import {amSuppliedIntegralsDeck} from "../../src/lib/public-am-supplied-integrals-deck";
+import {amAxisAreasDeck} from "../../src/lib/public-am-axis-areas-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1720,6 +1721,59 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amAxisAreasDeck,"Use a signed integral to find geometric area",[
+  [1,[4,2,0,2],/x = −1 · touch · internal sign changes 0/],
+  [6,[8,2,1,2],/Above 0 · below 32\/3 · signed −32\/3 · area 32\/3/],
+  [11,[8,3,0,2],/Above 4\/3 · below 2\/3 · signed 2\/3 · area 2/],
+  [16,[8,2,0,2],/Above 14\/3 · below 32\/3 · signed −6 · area 46\/3/],
+  [22,[8,1,1,2],/Above 2 · below 2 · signed 0 · area 4/]
+]);
+
+test("0606 14.13c touch identifies roots, reflects a lobe and tracks both accumulating totals",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amAxisAreasDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amAxisAreasDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-axis-report]");
+  await visit(3);
+  await expect(report).toContainText("touch");
+  await touch(135);
+  await expect(report).toContainText("x = 0 · crossing");
+  await visit(7);
+  const text=await report.textContent();
+  await tap("Reflect below");
+  await expect(lab.locator("[data-axis-original]")).toHaveCount(1);
+  await expect(report).toHaveText(text!);
+  await visit(13);
+  await touch(220);
+  await expect(report).toContainText("signed −2/3 · area 2/3");
+  await tap("Full interval");
+  await expect(report).toContainText("signed 2/3 · area 2");
+  await visit(16);
+  await expect(lab.locator("[data-axis-totals]")).toHaveCount(1);
+  await touch(220);
+  await expect(report).toContainText("signed 1/4 · area 1/4");
+  await tap("Full interval");
+  await expect(report).toContainText("signed 0 · area 1/2");
+  await visit(22);
+  await touch(220);
+  await expect(report).toContainText("signed 2 · area 2");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

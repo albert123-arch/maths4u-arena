@@ -227,7 +227,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.13a",name:"Definite integrals",
     path:"/lessons/0606/definite-integrals",id:"amDefiniteIntegrals",anchor:"show",topic:"addmaths-0606-int-definite"},
   {programme:"0606",section:"14.13b",name:"Recognising antiderivatives",
-    path:"/lessons/0606/recognising-antiderivatives",id:"amSuppliedIntegrals",anchor:"show",topic:"addmaths-0606-int-reverse-chain"}
+    path:"/lessons/0606/recognising-antiderivatives",id:"amSuppliedIntegrals",anchor:"show",topic:"addmaths-0606-int-reverse-chain"},
+  {programme:"0606",section:"14.13c",name:"Area between a curve and the axis",
+    path:"/lessons/0606/area-between-a-curve-and-the-axis",id:"amAxisAreas",anchor:"show",topic:"addmaths-0606-int-area-axis"}
 ];
 
 export const additionalBook={
