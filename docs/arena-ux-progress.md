@@ -3819,3 +3819,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 5, syllabus page 19. Compare chords, test inside and outside factors, shade excluded intervals for linear and curved arguments, and balance logarithmic and linear rates. Six examples and 21 of 30 questions in 60 minutes.
 - Verified 30 answers, six examples, three further tasks, 17 starting gradients and four invalid inputs. Compared 21,000 earlier questions and 11 bank files. Checked 445 model keys including distinct 6.1b and 14.3e graphs in Edge, 3,231 sampled diagrams, 220 Night states, 98 drag positions and 134 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,379 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 136 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.4a The product rule
+
+- SoW 2025–27 table 32 row 6, syllabus page 19. Shrink the extra corner of a growing rectangle, match values with rates and compare signed contributions on algebraic, trigonometric, exponential and logarithmic curves. The 60 minutes include six examples and 21 of 30 questions.
+- Verified 30 answers, six examples, three further tasks, 17 starting gradients, 1,350 area states and 8,019 sets of factor readings. Compared 21,030 earlier questions and 11 bank files. Checked 450 distinct keys, 2,822 sampled diagrams, 183 Night states, 64 drag positions and 134 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,382 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 137 mappings and 22 local table checksums matched.

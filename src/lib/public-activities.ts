@@ -418,6 +418,7 @@ import {amChainPowersLabs} from "./public-am-chain-powers-tools";
 import {amTrigDerivativesLabs} from "./public-am-trig-derivatives-tools";
 import {amExponentialDerivativesLabs} from "./public-am-exponential-derivatives-tools";
 import {amLogDerivativesLabs} from "./public-am-log-derivatives-tools";
+import {amProductRuleLabs} from "./public-am-product-rule-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -792,6 +793,7 @@ export const activities={
   ...amTrigDerivativesLabs,
   ...amExponentialDerivativesLabs,
   ...amLogDerivativesLabs,
+  ...amProductRuleLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

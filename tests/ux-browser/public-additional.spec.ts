@@ -95,6 +95,7 @@ import {amChainPowersDeck} from "../../src/lib/public-am-chain-powers-deck";
 import {amTrigDerivativesDeck} from "../../src/lib/public-am-trig-derivatives-deck";
 import {amExponentialDerivativesDeck} from "../../src/lib/public-am-exponential-derivatives-deck";
 import {amLogDerivativesDeck} from "../../src/lib/public-am-log-derivatives-deck";
+import {amProductRuleDeck} from "../../src/lib/public-am-product-rule-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1703,6 +1704,66 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amProductRuleDeck,"Differentiate two changing factors",[
+  [1,[5,3,4,1,2,2],/total 10 · average 10.02 · corner per step 0.02/],
+  [6,[3,3,2,-2,2],/Contributions 6 and −6 · total 0/],
+  [11,[2,6,2],/Contributions 2 and 0.5 · total 2.5/],
+  [17,[6,5,2],/Outside the domain/],
+  [22,[2,4,2],/Contributions 0 and 1 · total 1/]
+]);
+
+test("0606 14.4a touch shrinks the corner, cancels rates and handles excluded inputs",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amProductRuleDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amProductRuleDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-product-rate]");
+  await visit(1);
+  const corner=lab.locator("[data-corner]");
+  await expect(corner).toHaveAttribute("width","36");
+  await tap("Shrink step");
+  await expect(corner).toHaveAttribute("width","18");
+  await expect(out).toContainText("total 11 · average 12");
+  await tap("Fix height");
+  await expect(corner).toHaveAttribute("height","0");
+  await expect(out).toContainText("total 6 · average 6");
+  await visit(6);
+  await tap("Reverse first rate");
+  await expect(out).toContainText("total 22");
+  await tap("Zero first value");
+  await expect(out).toContainText("total 12");
+  await expect(lab.locator("table tbody td")).toHaveCount(4);
+  await visit(11);
+  await tap("Next product");
+  await expect(out).toContainText("total 6");
+  await visit(17);
+  await expect(out).toContainText("total 0");
+  await touch(220);
+  await expect(out).toContainText("total 1");
+  await visit(21);
+  await expect(lab.locator("[data-rates]")).toHaveCount(0);
+  await tap("Try zero");
+  await expect(lab.locator("[data-contribution]")).toHaveCount(3);
+  await visit(25);
+  await tap("Try zero");
+  await expect(out).toContainText("Outside the domain");
+  await expect(lab.locator("[data-tangent]")).toHaveCount(0);
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
