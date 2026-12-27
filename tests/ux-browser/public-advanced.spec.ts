@@ -9,6 +9,7 @@ import {p1MappingsDeck} from "../../src/lib/public-p1-mappings-deck";
 import {p1CompositeDeck} from "../../src/lib/public-p1-composite-deck";
 import {p1BranchesDeck} from "../../src/lib/public-p1-branches-deck";
 import {p1MirrorsDeck} from "../../src/lib/public-p1-mirrors-deck";
+import {p1TransformationsDeck} from "../../src/lib/public-p1-transformations-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -64,6 +65,63 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1TransformationsDeck,"Question 1 of 18",[
+  [1,[1,-3,2,2],/Vertex: \(-2, 0\)/],
+  [7,[-1,1,1,2],/\(-1, 2\) → \(1, -2\)/],
+  [11,[-2,1,0,2],/Open endpoint\. Domain: -1 ≤ x < 2/],
+  [12,[2,4,3,2],/\(2, 1\) → \(6, 2\)/],
+  [17,[-1,1,1,2],/\(-1, 2\) → \(2, 2\)/],
+  [20,[-1,1,1,2],/\(-1, 2\) → \(0\.5, -3\)/],
+  [23,[0,3,4,2],/\(0, 1\) → \(30, -1\).*Period 180°/]
+]);
+
+test("9709 P1 2.5 touch tracks signs, a hollow endpoint, transform order and one period",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1TransformationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1TransformationsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-transformations-report]");
+  await visit(1);
+  await tap("Shift right");
+  await expect(report).toContainText("Vertex: (2, 1)");
+  await visit(7);
+  await tap("Reflect in y-axis");
+  await expect(report).toContainText("(-2, -1) → (2, 1)");
+  await visit(11);
+  await expect(svg.locator('[data-end="open"]')).toHaveCount(2);
+  await touch(390);
+  await expect(report).toContainText("(1, 0) → (-1, 0)");
+  await visit(12);
+  await tap("Horizontal × 1");
+  await expect(report).toContainText("(-1, 2) → (-2, 6)");
+  await visit(17);
+  await tap("Swap order");
+  await expect(report).toContainText("(-1, 2) → (2, 2)");
+  await visit(20);
+  await tap("Remove shift");
+  await expect(svg.locator("[data-target]")).toHaveAttribute("data-target","-0.5,-4");
+  await visit(23);
+  await expect(svg.locator("[data-period]")).toHaveAttribute("data-period","120");
+  await tap("Frequency × 3");
+  await expect(svg.locator("[data-period]")).toHaveAttribute("data-period","720");
+  await touch(390);
+  await expect(report).toContainText("(180, 0) → (360, 1)");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
