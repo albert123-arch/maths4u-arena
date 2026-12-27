@@ -3972,3 +3972,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 3 row 3 and 9709 §1.1. Six examples and 30 questions with two-step solutions, 21 on the 60-minute route. Learners connect the radical to root counts, test must/may/cannot claims, justify parameter intervals and recover tangent points. Open rings mark where the equation stops being quadratic.
 - Checked 30 answers, six examples and three further tasks independently. Tested 29 families, including ten tangencies, three linear cases, one contradiction and one identity. Compared 21,750 prior prompts and four P1 files. Checked all 2,958 SVG states, 571 activity keys, 154 Night states, 85 drag stops and 185 KaTeX expressions in touch reading.
 - TypeScript, ESLint, Webpack, 1,460 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 90 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 P1 Quadratics · 1.4 Quadratic equations and inequalities
+
+- Added `/lessons/9709/p1/quadratic-equations-and-inequalities` to `#9709.p1/1` and `orig_quadratics_inequalities`. The original pilot and reader Practice remain in place.
+- Pure Mathematics 1 SoW table 3 row 4 and 9709 §1.1. Six worked examples, 30 original questions and a 21-question hour. Learners compare factors, squares and the formula, test signs on a linked graph and number line, keep exact surd bounds, inspect double roots and filter an integer window.
+- Independently verified all answers, examples and three follow-up tasks. Direct substitution tested 32 curves across five relations and all boundaries. Compared 21,780 prior prompts and four P1 files. Checked 576 activity keys, 12,480 SVG states, 162 mobile Night states, 65 drag stops and 168 no-script KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,463 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 96 mappings and 22 local table checksums matched.

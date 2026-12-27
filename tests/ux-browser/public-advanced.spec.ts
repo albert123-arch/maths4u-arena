@@ -2,6 +2,7 @@ import {expect,test} from "@playwright/test";
 import {button,checkLesson,fits,localOnly} from "./public-lesson-checks";
 import {p1SquareDeck} from "../../src/lib/public-p1-square-deck";
 import {p1DiscriminantDeck} from "../../src/lib/public-p1-discriminant-deck";
+import {p1InequalitiesDeck} from "../../src/lib/public-p1-inequalities-deck";
 
 test.beforeEach(async({context,baseURL})=>localOnly(context,baseURL));
 
@@ -52,6 +53,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1InequalitiesDeck,"Question 1 of 15",[
+  [1,[2,1,0,0,2],/x = −4 or x = 3\/2/],
+  [6,[-4,1,2,0,2],/−4 ≤ x ≤ 3\. At x = -4, f\(x\) = 0\. Included/],
+  [12,[0,1,2,0,2],/2 − √3 ≤ x ≤ 2 \+ √3/],
+  [17,[1,1,2,0,2],/x = 3\/2\. At x = 1/],
+  [22,[-3,2,4,1,2],/−4, −3, 1, 2, 3, 4\./]
+]);
+
+test("9709 P1 1.4 touch changes endpoint inclusion and tests integers against exact zeros",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1InequalitiesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1InequalitiesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-sign-report]");
+  await visit(1);
+  await touch(50+340/6);
+  await expect(report).toContainText("f(x) = 0. Included.");
+  await visit(6);
+  await touch(305);
+  await expect(report).toContainText("f(x) = 0. Excluded.");
+  await tap("Choose ≤");
+  await expect(report).toContainText("f(x) = 0. Included.");
+  await visit(12);
+  await tap("Integers");
+  await expect(report).toContainText("1, 2, 3.");
+  await visit(17);
+  await tap("Choose <");
+  await expect(report).toContainText("No real solution.");
+  await tap("Choose ≥");
+  await expect(report).toContainText("All real x.");
+  await visit(23);
+  await tap("Integers");
+  await touch(390);
+  await expect(report).toContainText("f(x) = 85. Excluded.");
+  await tap("Real line");
+  await expect(report).toContainText("f(x) = 85. Included.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

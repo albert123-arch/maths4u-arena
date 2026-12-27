@@ -443,6 +443,7 @@ import {amMotionDistanceLabs} from "./public-am-motion-distance-tools";
 import {amMotionGraphsLabs} from "./public-am-motion-graphs-tools";
 import {p1SquareLabs} from "./public-p1-square-tools";
 import {p1DiscriminantLabs} from "./public-p1-discriminant-tools";
+import {p1InequalitiesLabs} from "./public-p1-inequalities-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -842,6 +843,7 @@ export const activities={
   ...amMotionGraphsLabs,
   ...p1SquareLabs,
   ...p1DiscriminantLabs,
+  ...p1InequalitiesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
