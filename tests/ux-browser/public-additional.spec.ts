@@ -109,6 +109,7 @@ import {amLogIntegralsDeck} from "../../src/lib/public-am-log-integrals-deck";
 import {amLinearPowerIntegralsDeck} from "../../src/lib/public-am-linear-power-integrals-deck";
 import {amTrigIntegralsDeck} from "../../src/lib/public-am-trig-integrals-deck";
 import {amExponentialIntegralsDeck} from "../../src/lib/public-am-exponential-integrals-deck";
+import {amMixedIntegralsDeck} from "../../src/lib/public-am-mixed-integrals-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1717,6 +1718,59 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amMixedIntegralsDeck,"Combine two reverse derivative rules",[
+  [1,[0,4,0,2],/First −6 · second 4 · gradient −2/],
+  [6,[0,2,0,2],/Zero denominator/],
+  [11,[-4,2,2],/K = −4 · all gradients match/],
+  [16,[1,2,3,2],/A \+ B = 3 · F\(0\) = 5 · gradient at 0 = 7/],
+  [22,[-1,6,2],/point reached · new height 4.75/]
+]);
+
+test("0606 14.12d touch isolates contributions, repairs a misleading match and transfers a constant",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amMixedIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amMixedIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const combined=lab.locator("[data-mixed-constants]");
+  await visit(4);
+  await tap("First only");
+  await expect(lab.locator("[data-mixed-split]")).toContainText("gradient −6");
+  await tap("Both terms");
+  await expect(lab.locator("[data-mixed-split]")).toContainText("gradient −2");
+  await visit(9);
+  await tap("Other side");
+  await expect(lab.locator("[data-mixed-domain]")).toHaveText("Outside the real domain");
+  await tap("Test marker");
+  await expect(lab.locator("[data-mixed-domain]")).toContainText("Boundary");
+  await visit(12);
+  await expect(lab.locator("[data-mixed-repair]")).toContainText("only at some inputs");
+  await touch(84);
+  await expect(lab.locator("[data-mixed-repair]")).toContainText("all gradients match");
+  await visit(16);
+  const before=await combined.textContent();
+  await tap("Increase A");
+  await expect(combined).toContainText("A + B = 2");
+  await tap("Decrease B");
+  await expect(combined).toHaveText(before!);
+  await visit(27);
+  await tap("Fit point");
+  await expect(lab.locator("[data-mixed-fit]")).toContainText("point reached · new height 4.75");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

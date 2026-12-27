@@ -3903,3 +3903,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 14, syllabus p. 20. Integrate linear exponentials, overlay derivatives, fit points with logarithmic inputs, compare successive signed changes and combine a polynomial with an exponential. Six examples and 21 of 30 questions in 60 minutes.
 - Verified 30 answers, initial models, six examples and three further tasks independently. Compared 21,420 earlier prompts and 11 bank files. Checked 2,874 SVG states, 516 model keys, 155 Night states, 61 drag positions and 207 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,424 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 128 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.12d Mixed integrals
+
+- SoW 2025–27 table 32 row 14, syllabus p. 20. Combine power, reciprocal, exponential and radian rules on common intervals. Test a false match at zero, transfer an arbitrary constant and fit exact heights. Six examples and 21 of 30 questions in 60 minutes.
+- Checked all 30 keys and seeds, six examples and three independent tasks. Compared 21,450 earlier prompts and 11 bank files. Verified 3,102 SVG states, 521 activity keys, 152 Night states, 49 rail positions and 193 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,428 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 140 mappings and 22 local table checksums matched.
