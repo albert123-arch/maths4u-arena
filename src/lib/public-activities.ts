@@ -426,6 +426,7 @@ import {amConnectedRatesLabs} from "./public-am-connected-rates-tools";
 import {amSmallIncrementsLabs} from "./public-am-small-increments-tools";
 import {amPracticalOptimisationLabs} from "./public-am-practical-optimisation-tools";
 import {amDerivativeTestsLabs} from "./public-am-derivative-tests-tools";
+import {amReverseDifferentiationLabs} from "./public-am-reverse-differentiation-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -808,6 +809,7 @@ export const activities={
   ...amSmallIncrementsLabs,
   ...amPracticalOptimisationLabs,
   ...amDerivativeTestsLabs,
+  ...amReverseDifferentiationLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

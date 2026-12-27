@@ -103,6 +103,7 @@ import {amConnectedRatesDeck} from "../../src/lib/public-am-connected-rates-deck
 import {amSmallIncrementsDeck} from "../../src/lib/public-am-small-increments-deck";
 import {amPracticalOptimisationDeck} from "../../src/lib/public-am-practical-optimisation-deck";
 import {amDerivativeTestsDeck} from "../../src/lib/public-am-derivative-tests-deck";
+import {amReverseDifferentiationDeck} from "../../src/lib/public-am-reverse-differentiation-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1711,6 +1712,61 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amReverseDifferentiationDeck,"Recover a curve from its gradient",[
+  [1,[-3,7,2],/derivative coefficient −6 · target −6 · match/],
+  [6,[2,1,5,2],/Height 3 · gradient −1 · constant 5/],
+  [11,[7,1,2],/Height 5 · target 5 · point reached/],
+  [17,[4,1,0,2],/Start 4 · end −2 · change −6/],
+  [23,[3,2,-6,2],/Gradient −1 · height −1 · both conditions met/]
+]);
+
+test("0606 14.10 touch matches the reverse factor, preserves changes and meets both conditions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amReverseDifferentiationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amReverseDifferentiationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-recovery-check]");
+  await visit(2);
+  await tap("Flip sign");
+  await expect(lab.locator("[data-undo-check]")).toContainText("target −6 · match");
+  await visit(7);
+  await expect(out).toContainText("Height 0 · gradient 6");
+  const graph=lab.locator("[data-panel='Gradient F′'] [data-trace]");
+  const path=await graph.getAttribute("d");
+  await tap("Raise curve");
+  await expect(out).toContainText("Height 1 · gradient 6");
+  expect(await graph.getAttribute("d")).toBe(path);
+  await visit(11);
+  await tap("Fit point");
+  await expect(out).toContainText("Height 5 · target 5 · point reached");
+  await visit(17);
+  await tap("Lower curve");
+  await expect(out).toContainText("Start 6 · end 0 · change −6");
+  await visit(23);
+  await touch(152);
+  await expect(out).toContainText("Gradient 1 · height 0");
+  for(let i=0;i<4;i++)await tap("Raise curve");
+  await expect(out).toContainText("Gradient 1 · height 4 · both conditions met");
+  for(const [selector,attribute] of [["Curve F","data-height-target"],["Gradient F′","data-rate-target"]]){
+    const target=lab.locator("["+attribute+"]"),dot=lab.locator("[data-panel='"+selector+"'] [data-reading]");
+    for(const key of ["cx","cy"])expect(Number(await target.getAttribute(key))).toBeCloseTo(Number(await dot.getAttribute(key)),5);
+  }
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

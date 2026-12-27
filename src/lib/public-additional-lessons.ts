@@ -209,7 +209,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.8",name:"Practical optimisation",
     path:"/lessons/0606/practical-optimisation",id:"amPracticalOptimisation",anchor:"show",topic:"addmaths-0606-d1-optimisation"},
   {programme:"0606",section:"14.9",name:"First and second derivative tests",
-    path:"/lessons/0606/first-and-second-derivative-tests",id:"amDerivativeTests",anchor:"show",topic:"addmaths-0606-d2-applications"}
+    path:"/lessons/0606/first-and-second-derivative-tests",id:"amDerivativeTests",anchor:"show",topic:"addmaths-0606-d2-applications"},
+  {programme:"0606",section:"14.10",name:"Integration as reverse differentiation",
+    path:"/lessons/0606/integration-as-reverse-differentiation",id:"amReverseDifferentiation",anchor:"show",topic:"addmaths-0606-int-reverse"}
 ];
 
 export const additionalBook={

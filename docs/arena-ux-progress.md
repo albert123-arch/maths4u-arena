@@ -3867,3 +3867,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 11, syllabus page 19. Compare gradient sign tables with second derivative tests, including flat extrema, exponential products, logarithms and waves. Six examples and 21 of 30 questions in 60 minutes.
 - Verified 30 answers and model settings, six examples and three further tasks. Checked 27 stationary points, 1,374 plot states, 486 model keys, 154 Night states, 59 drag positions and 133 KaTeX expressions at 390 px. Compared 21,240 earlier prompts and 11 bank files.
 - TypeScript, ESLint, Webpack, 1,403 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 175 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.10 Integration as reverse differentiation
+
+- SoW 2025–27 table 32 row 12, syllabus page 19. Undo a power multiplier, move through a family, fit a point, compare heights and recover two constants from a gradient and a height. Six examples and 21 of 30 questions in 60 minutes.
+- Verified 30 answers and starting positions, six examples and three further tasks with independent symbolic checks. Compared 21,270 earlier prompts and 11 bank files. Checked all 8,790 SVG states, 491 model keys, 180 Night states, 75 drag positions and 193 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,406 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 164 mappings and 22 local table checksums matched.
