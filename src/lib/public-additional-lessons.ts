@@ -157,7 +157,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"1.5",name:"When an inverse exists",
     path:"/lessons/0606/when-an-inverse-exists",id:"amInverseExistence",anchor:"show",topic:"addmaths-0606-functions-restricted-inverses"},
   {programme:"0606",section:"1.6a",name:"Linear and reciprocal inverses",
-    path:"/lessons/0606/linear-and-reciprocal-inverses",id:"amInverseRules",anchor:"show",topic:"addmaths-0606-functions-inverse-rules"}
+    path:"/lessons/0606/linear-and-reciprocal-inverses",id:"amInverseRules",anchor:"show",topic:"addmaths-0606-functions-inverse-rules"},
+  {programme:"0606",section:"1.6b",name:"Inverses on restricted domains",
+    path:"/lessons/0606/inverses-on-restricted-domains",id:"amInverseBranches",anchor:"show",topic:"addmaths-0606-functions-restricted-inverses"}
 ];
 
 export const additionalBook={

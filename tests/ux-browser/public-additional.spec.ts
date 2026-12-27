@@ -77,6 +77,7 @@ import {amModulusGraphsDeck} from "../../src/lib/public-am-modulus-graphs-deck";
 import {amModulusWavesDeck} from "../../src/lib/public-am-modulus-waves-deck";
 import {amInverseExistenceDeck} from "../../src/lib/public-am-inverse-existence-deck";
 import {amInverseRulesDeck} from "../../src/lib/public-am-inverse-rules-deck";
+import {amInverseBranchesDeck} from "../../src/lib/public-am-inverse-branches-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1685,6 +1686,63 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amInverseBranchesDeck,"Invert a quadratic on a single branch",[
+  [1,[2,1,3,1,2],/f⁻¹\(3\) = 2 − √\(3\)/],
+  [6,[-1,1,1,1,-3,1,2],/x ≤ −1.+f⁻¹\(−3\) = −3/],
+  [12,[0,1,0,1,0,2,-3,1,2],/−3 < x ≤ 1.+excluded/],
+  [17,[2,1,1,1,-2,1,2],/f⁻¹\(0\) = −3/],
+  [23,[1,0,1,0,1,2,1,2],/g\(f\(−1\)\) = 3.+Wrong branch/]
+]);
+
+test("0606 1.6b touch selects a branch, follows open endpoints and tests a false inverse",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amInverseBranchesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amInverseBranchesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-branch-result]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await expect(result).toContainText("f⁻¹(4) = 0");
+  await tap("Other branch");
+  await expect(result).toContainText("f⁻¹(4) = −4");
+  await tap("Inverse");
+  await expect(lab.locator("[data-trace]")).toHaveCount(1);
+  await visit(6);
+  await tap("Reverse opening");
+  await expect(result).toContainText("excluded");
+  await touch(242,170);
+  await expect(result).toContainText("f⁻¹(1) = 2");
+  await visit(12);
+  await expect(lab.locator("[data-branch-cap=closed]")).toHaveCount(4);
+  await tap("Next endpoints");
+  await expect(lab.locator("[data-branch-cap=open]")).toHaveCount(2);
+  await touch(242,170);
+  await expect(lab.locator("[data-returned]")).toHaveCount(0);
+  await visit(17);
+  await expect(result).toContainText("f⁻¹(3) = 6");
+  await tap("Change root sign");
+  await expect(result).toContainText("excluded");
+  await visit(23);
+  await touch(220,170);
+  await expect(result).toContainText("Only the vertex agrees");
+  await touch(308,170);
+  await expect(result).toContainText("Wrong branch");
+  await tap("Switch candidate");
+  await expect(result).toContainText("Branch confirmed");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
