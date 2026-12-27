@@ -24,6 +24,7 @@ import {p1CompositesDeck} from "../../src/lib/public-p1-composites-deck";
 import {p1ExactRatiosDeck} from "../../src/lib/public-p1-exact-ratios-deck";
 import {p1TrigGraphsDeck} from "../../src/lib/public-p1-trig-graphs-deck";
 import {p1IdentitiesDeck} from "../../src/lib/public-p1-identities-deck";
+import {p1IntervalsDeck} from "../../src/lib/public-p1-intervals-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -79,6 +80,63 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1IntervalsDeck,"Question 1 of 16",[
+  [1,[7,0,2,2],/4 solutions.*44\.43°/],
+  [5,[0,0,3,2],/1 solution.*180°.*Dropped endpoints/],
+  [9,[-2,1,1,2],/2 solutions.*−5π\/12.*7π\/12/],
+  [13,[1,2,3,2],/4 solutions.*−5π\/6.*5π\/6/],
+  [17,[2,1,1,2],/−330°, 210°\].*−15°, 45°, 165°/],
+  [22,[1,0,1,2],/Full set is 0°, 60°, 180°, 300°/]
+]);
+
+test("9709 P1 5.4 touch toggles endpoints, reverses bounds and recovers missing solutions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1IntervalsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1IntervalsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-intervals-report]");
+  await visit(1);
+  await touch(390);
+  await expect(report).toContainText("0 solutions");
+  await visit(5);
+  await expect(svg.locator("[data-root]")).toHaveCount(3);
+  await tap("Change endpoints");
+  await expect(svg.locator("[data-rejected]")).toHaveCount(1);
+  await expect(svg.locator("[data-root]")).toHaveCount(2);
+  await visit(9);
+  await tap("Radians");
+  await expect(report).toContainText("−2π/3");
+  await expect(svg.locator("[data-asymptote]")).toHaveCount(2);
+  await visit(13);
+  await tap("Change multiplier");
+  await expect(svg.locator("[data-x]")).toHaveCount(4);
+  await expect(report).toContainText("10°, 50°, 130°, 170°");
+  await visit(17);
+  await expect(report).toContainText("(−330°, 210°]");
+  await tap("Change multiplier");
+  await expect(report).toContainText("(−150°, 120°]");
+  await visit(22);
+  await expect(svg.locator("[data-extra]")).toHaveCount(2);
+  await tap("Second only");
+  await expect(svg.locator("[data-extra]")).toHaveCount(0);
+  await tap("Both factors");
+  await expect(svg.locator("[data-extra]")).toHaveCount(2);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

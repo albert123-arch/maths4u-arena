@@ -55,6 +55,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/trigonometric-graphs-periods-and-transformations",id:"p1TrigGraphs",anchor:"show",topic:"orig_trigonometry_graphs"},
   {programme:"9709",paper:"p1",section:"5.3",name:"Identities, algebra and valid domains",
     path:"/lessons/9709/p1/identities-algebra-and-valid-domains",id:"p1Identities",anchor:"show",topic:"orig_trigonometry_identities"},
+  {programme:"9709",paper:"p1",section:"5.4",name:"All solutions on a stated interval",
+    path:"/lessons/9709/p1/all-solutions-on-a-stated-interval",id:"p1Intervals",anchor:"show",topic:"orig_trigonometry_equations"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

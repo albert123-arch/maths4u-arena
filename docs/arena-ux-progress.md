@@ -4165,3 +4165,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 7 row 5 and 9709 §1.5. Six worked examples and 30 original questions, 21 timed. Five experiments compare squares, explain division by a projection, restore seven sets of excluded inputs, combine fractions and challenge numerical claims.
 - Independently checked 30 answers, six examples and three follow-up tasks. Compared 22,560 prompts and four Trigonometry files. Verified 718 unique activity keys, all 3,450 SVG states, 188 Night states, 125 drag positions and 145 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,521 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 65 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Trigonometry · 5.4 All solutions on a stated interval
+
+- Linked `/lessons/9709/p1/all-solutions-on-a-stated-interval` to `orig_trigonometry_equations`. Checked the book, both widths of the reader and navigation to the original Quadratics pilot.
+- Pure Mathematics 1 SoW table 7 row 6 and 9709 §1.5. Seven worked examples and 30 new questions, 21 timed. Six experiments count level crossings, change endpoint conditions, separate tangent branches, stretch and reverse intervals and recover missing zero factors.
+- Independently checked 30 answers, seven examples and three follow-up tasks. Compared 22,590 prompts and four Trigonometry files. Verified 724 unique activity keys, all 2,448 SVG states, 148 Night states, 72 drag positions and 129 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,523 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 71 mappings and 22 local table checksums matched.
