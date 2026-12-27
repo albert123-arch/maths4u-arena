@@ -51,6 +51,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/composite-boundaries-overlaps-and-modelling",id:"p1Composites",anchor:"show",topic:"orig_circular_measure_composite_sectors"},
   {programme:"9709",paper:"p1",section:"5.1",name:"Exact ratios, quadrants and principal inverse values",
     path:"/lessons/9709/p1/exact-ratios-quadrants-and-principal-inverse-values",id:"p1ExactRatios",anchor:"show",topic:"orig_trigonometry_ratios"},
+  {programme:"9709",paper:"p1",section:"5.2",name:"Trigonometric graphs, periods and transformations",
+    path:"/lessons/9709/p1/trigonometric-graphs-periods-and-transformations",id:"p1TrigGraphs",anchor:"show",topic:"orig_trigonometry_graphs"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

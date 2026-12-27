@@ -4151,3 +4151,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 7 rows 3–4 and 9709 §1.5. Six worked examples and 30 new questions, 21 timed. Five experiments derive ratios from two triangles, project marked turns, normalise signed points, compare inverse ranges and trace the angle returned by a composition.
 - Independently checked 30 answers, six examples and three follow-up problems. Compared 22,500 prompts and four Trigonometry files. Verified 707 activity keys, all 3,822 SVG states, 156 Night states, 85 drag positions and 149 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,517 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 69 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Trigonometry · 5.2 Trigonometric graphs, periods and transformations
+
+- Linked `/lessons/9709/p1/trigonometric-graphs-periods-and-transformations` to `orig_trigonometry_graphs`. Verified the two Trigonometry entries and navigation back to the original Quadratics pilot.
+- Pure Mathematics 1 SoW table 7 row 2 and 9709 §1.5. Seven examples and 30 original questions, 21 timed. Six experiments turn signed projections into a curve, alter the midline, measure periods, track shifts, test discontinuities and model a daily water level.
+- Independently checked 30 answers, seven examples and three follow-up tasks. Compared 22,530 prompts and four Trigonometry files. Verified 713 unique activity keys including the earlier graph translation, all 3,195 SVG states, 177 Night states, 103 drag positions and 143 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,519 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 73 mappings and 22 local table checksums matched.
