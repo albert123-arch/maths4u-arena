@@ -3879,3 +3879,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 13, syllabus page 19. Explore the new exponent, separate terms, negative and fractional powers and simplification with excluded inputs. Open circles mark the missing values after cancellation. Six examples and 21 of 30 questions in 60 minutes.
 - Verified 30 answers and starting positions, six examples and three further tasks with independent symbolic checks. Compared 21,300 earlier prompts and 11 bank files. Checked all 8,118 SVG states, 496 model keys, 264 Night states, 47 drag positions and 183 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,409 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 120 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.11b Logarithmic integrals
+
+- SoW 2025–27 table 32 rows 13–14, syllabus pages 19–20. Integrate reciprocals of linear expressions, compare independent branches, test interval boundaries, fit points and combine rules. Six examples and 21 of 30 questions in 60 minutes.
+- Verified 30 answers and starting positions, six examples and three further tasks independently. Compared 21,330 earlier prompts and 11 bank files. Checked all 13,713 SVG states, 501 distinct model keys, 304 Night states, 91 drag positions and 182 KaTeX expressions at 390 px. Retested both the 14.3e and 14.11b logarithm models at both widths.
+- TypeScript, ESLint, Webpack, 1,412 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 136 mappings and 22 local table checksums matched.

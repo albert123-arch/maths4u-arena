@@ -213,7 +213,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.10",name:"Integration as reverse differentiation",
     path:"/lessons/0606/integration-as-reverse-differentiation",id:"amReverseDifferentiation",anchor:"show",topic:"addmaths-0606-int-reverse"},
   {programme:"0606",section:"14.11a",name:"Integrating sums of powers",
-    path:"/lessons/0606/integrating-sums-of-powers",id:"amIntegratingPowers",anchor:"show",topic:"addmaths-0606-int-indefinite"}
+    path:"/lessons/0606/integrating-sums-of-powers",id:"amIntegratingPowers",anchor:"show",topic:"addmaths-0606-int-indefinite"},
+  {programme:"0606",section:"14.11b",name:"Logarithmic integrals",
+    path:"/lessons/0606/logarithmic-integrals",id:"amLogIntegrals",anchor:"show",topic:"addmaths-0606-int-logarithmic"}
 ];
 
 export const additionalBook={

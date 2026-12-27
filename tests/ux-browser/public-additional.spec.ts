@@ -105,6 +105,7 @@ import {amPracticalOptimisationDeck} from "../../src/lib/public-am-practical-opt
 import {amDerivativeTestsDeck} from "../../src/lib/public-am-derivative-tests-deck";
 import {amReverseDifferentiationDeck} from "../../src/lib/public-am-reverse-differentiation-deck";
 import {amIntegratingPowersDeck} from "../../src/lib/public-am-integrating-powers-deck";
+import {amLogIntegralsDeck} from "../../src/lib/public-am-log-integrals-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1713,6 +1714,60 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLogIntegralsDeck,"Integrate a reciprocal on a continuous branch",[
+  [1,[-2,4,1,2],/F = 4 · gradient −1 · C = 4/],
+  [6,[-8,3,2],/Coefficient −4 · derivative numerator 8 · target 8 · match/],
+  [12,[4,2,0,2],/An endpoint is excluded/],
+  [17,[5,4,2],/Trial height 5 · target 5 · point reached/],
+  [22,[2,4,0,2],/F = 1 · gradient −1/]
+]);
+
+test("0606 14.11b touch moves independent branches and rejects a gap inside an interval",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amLogIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLogIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const graph=lab.locator("[data-log-graph]"),interval=lab.locator("[data-log-interval]");
+  await visit(1);
+  await tap("Raise right");
+  await expect(graph).toContainText("F = 0 · gradient −1 · C = 0");
+  await tap("Raise left");
+  await expect(graph).toContainText("F = 1 · gradient −1 · C = 1");
+  await tap("Test the gap");
+  await expect(graph).toContainText("Excluded input");
+  await visit(8);
+  await tap("Reverse sign");
+  await expect(lab.locator("[data-log-factor]")).toContainText("target 8 · match");
+  await visit(13);
+  await expect(interval).toContainText("Different intervals");
+  await tap("Test the gap");
+  await expect(interval).toHaveText("An endpoint is excluded");
+  await touch(254);
+  await expect(interval).toContainText("Same interval · change −1.38629");
+  await tap("Start here");
+  await expect(interval).toHaveText("Same interval · change 0");
+  await visit(17);
+  await touch(220+4*340/12);
+  await expect(lab.locator("[data-log-fit]")).toContainText("point reached");
+  await visit(24);
+  await tap("Test the gap");
+  await expect(graph).toHaveText("Excluded input · denominator zero");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

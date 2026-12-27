@@ -428,6 +428,7 @@ import {amPracticalOptimisationLabs} from "./public-am-practical-optimisation-to
 import {amDerivativeTestsLabs} from "./public-am-derivative-tests-tools";
 import {amReverseDifferentiationLabs} from "./public-am-reverse-differentiation-tools";
 import {amIntegratingPowersLabs} from "./public-am-integrating-powers-tools";
+import {amLogIntegralsLabs} from "./public-am-log-integrals-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -812,6 +813,7 @@ export const activities={
   ...amDerivativeTestsLabs,
   ...amReverseDifferentiationLabs,
   ...amIntegratingPowersLabs,
+  ...amLogIntegralsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
