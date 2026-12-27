@@ -3753,3 +3753,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 30 row 5. Compare distance with displacement. Move arrows head to tail, join tips for subtraction, apply a signed scalar and tune two multipliers to reach a target. Six examples and 21 of 30 questions in 60 minutes.
 - Independent checks covered all keys, examples and three further tasks. Compared 20,670 earlier questions and three bank files. Checked 390 model keys, 5,525 sampled diagrams, 193 Night states and 66 touch drag positions. Confirmed both timed links from the shared reader.
 - TypeScript, ESLint, Webpack, 1,341 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 58 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Vectors in two dimensions · 13.3b Dividing a line segment
+
+- SoW 2025–27 table 30 row 5. Apply scalar multiples to midpoint motion, ratios, missing endpoints, extensions and a proof with two sides of a triangle. Six examples and 21 of 30 questions in 60 minutes.
+- Independently checked all keys, examples and three further tasks. Compared 20,700 earlier prompts and three bank files. Checked 395 model keys, 6,500 sampled diagrams, 261 Night states and 61 touch drag positions.
+- TypeScript, ESLint, Webpack, 1,345 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 66 mappings and 22 local table checksums matched.

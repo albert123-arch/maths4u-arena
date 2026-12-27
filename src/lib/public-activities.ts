@@ -407,6 +407,7 @@ import {amChallengingFunctionsLabs} from "./public-am-challenging-functions-tool
 import {amVectorNotationLabs} from "./public-am-vector-notation-tools";
 import {amUnitVectorsLabs} from "./public-am-unit-vectors-tools";
 import {amVectorOperationsLabs} from "./public-am-vector-operations-tools";
+import {amSegmentRatiosLabs} from "./public-am-segment-ratios-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -770,6 +771,7 @@ export const activities={
   ...amVectorNotationLabs,
   ...amUnitVectorsLabs,
   ...amVectorOperationsLabs,
+  ...amSegmentRatiosLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

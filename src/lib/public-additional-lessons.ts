@@ -171,7 +171,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"13.2",name:"Position and unit vectors",
     path:"/lessons/0606/position-and-unit-vectors",id:"amUnitVectors",anchor:"show",topic:"addmaths-0606-vectors-length"},
   {programme:"0606",section:"13.3a",name:"Adding and scaling vectors",
-    path:"/lessons/0606/adding-and-scaling-vectors",id:"amVectorOperations",anchor:"show",topic:"addmaths-0606-vectors-components"}
+    path:"/lessons/0606/adding-and-scaling-vectors",id:"amVectorOperations",anchor:"show",topic:"addmaths-0606-vectors-components"},
+  {programme:"0606",section:"13.3b",name:"Dividing a line segment",
+    path:"/lessons/0606/dividing-a-line-segment",id:"amSegmentRatios",anchor:"show",topic:"addmaths-0606-vectors-ratios"}
 ];
 
 export const additionalBook={

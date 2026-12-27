@@ -84,6 +84,7 @@ import {amChallengingFunctionsDeck} from "../../src/lib/public-am-challenging-fu
 import {amVectorNotationDeck} from "../../src/lib/public-am-vector-notation-deck";
 import {amUnitVectorsDeck} from "../../src/lib/public-am-unit-vectors-deck";
 import {amVectorOperationsDeck} from "../../src/lib/public-am-vector-operations-deck";
+import {amSegmentRatiosDeck} from "../../src/lib/public-am-segment-ratios-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1692,6 +1693,59 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amSegmentRatiosDeck,"Locate a point at a given ratio",[
+  [1,[-2,1,4,-4,0,2],/P \(1, −3\/2\)/],
+  [6,[-2,3,3,-2,2,3,0,2],/P \(0, 1\)/],
+  [12,[-1,1,2,-1,2,3,1,2],/B \(13\/2, −4\)/],
+  [17,[0,-2,4,0,-2,2],/P \(−2, −3\) · Before A/],
+  [22,[2,4,1,-1,3,3,0,2],/ST parallel to AB · factor 3\/4/]
+]);
+
+test("0606 13.3b touch checks internal division and a joining segment",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amSegmentRatiosDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amSegmentRatiosDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const result=lab.locator("[data-division-result]");
+  await visit(1);
+  await touch(390);
+  await expect(result).toContainText("P (0, −1)");
+  await visit(6);
+  await expect(lab.locator("[data-division]")).toHaveCount(7);
+  await tap("Drag PB");
+  await touch(220);
+  await expect(result).toContainText("P (0, 0)");
+  await visit(12);
+  await touch(50);
+  await expect(result).toContainText("B (2, −1)");
+  await visit(17);
+  await tap("Next quarter");
+  await expect(result).toContainText("At A");
+  await touch(390);
+  await expect(result).toContainText("Beyond B");
+  await visit(22);
+  await tap("Drag OT");
+  await touch(305);
+  await expect(result).toContainText("ST is not parallel");
+  await tap("Drag OS");
+  await touch(305);
+  await expect(result).toContainText("factor 3/4");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

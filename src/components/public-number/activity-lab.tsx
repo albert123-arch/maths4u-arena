@@ -348,6 +348,7 @@ import {isAmChallengingFunctionsModel} from "@/lib/public-am-challenging-functio
 import {isAmVectorNotationModel} from "@/lib/public-am-vector-notation-tools";
 import {isAmUnitVectorsModel} from "@/lib/public-am-unit-vectors-tools";
 import {isAmVectorOperationsModel} from "@/lib/public-am-vector-operations-tools";
+import {isAmSegmentRatiosModel} from "@/lib/public-am-segment-ratios-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -821,6 +822,7 @@ const AmChallengingFunctionsLab=dynamic(()=>import("./am-challenging-functions-l
 const AmVectorNotationLab=dynamic(()=>import("./am-vector-notation-lab"));
 const AmUnitVectorsLab=dynamic(()=>import("./am-unit-vectors-lab"));
 const AmVectorOperationsLab=dynamic(()=>import("./am-vector-operations-lab"));
+const AmSegmentRatiosLab=dynamic(()=>import("./am-segment-ratios-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1234,6 +1236,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmVectorNotationModel(model))return <AmVectorNotationLab model={model} values={values} change={change}/>;
   if(isAmUnitVectorsModel(model))return <AmUnitVectorsLab model={model} values={values} change={change}/>;
   if(isAmVectorOperationsModel(model))return <AmVectorOperationsLab model={model} values={values} change={change}/>;
+  if(isAmSegmentRatiosModel(model))return <AmSegmentRatiosLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
