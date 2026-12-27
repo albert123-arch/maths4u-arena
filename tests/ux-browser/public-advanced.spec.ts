@@ -7,6 +7,7 @@ import {p1SimultaneousDeck} from "../../src/lib/public-p1-simultaneous-deck";
 import {p1DisguisedDeck} from "../../src/lib/public-p1-disguised-deck";
 import {p1MappingsDeck} from "../../src/lib/public-p1-mappings-deck";
 import {p1CompositeDeck} from "../../src/lib/public-p1-composite-deck";
+import {p1BranchesDeck} from "../../src/lib/public-p1-branches-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -62,6 +63,67 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1BranchesDeck,"Question 1 of 15",[
+  [1,[3,2,1,2],/Inputs: 2\. One-one/],
+  [6,[-8,3,1,2],/Inverse path: -8 → -2 → -5/],
+  [11,[6,-2,-1,2],/Inputs: -4\. One-one/],
+  [16,[11,1,-1,2],/Inputs: none\. One-one/],
+  [17,[8,2,1,2],/Inverse domain: -1 ≤ t < 8.*Input excluded/],
+  [23,[-3,2,-1,2],/Recovered input: -1/],
+  [27,[1,2,0,2],/Valid round trip: 1 → 3 → 1/]
+]);
+
+test("9709 P1 2.3 touch restricts a parabola, reverses endpoints and checks each recovered source",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1BranchesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1BranchesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-branches-report]");
+  await visit(1);
+  await expect(svg.locator("[data-hit]")).toHaveCount(2);
+  await tap("Left");
+  await expect(report).toContainText("Inputs: -2. One-one");
+  await tap("Right");
+  await expect(report).toContainText("Inputs: 2. One-one");
+  await visit(6);
+  await tap("Reverse path");
+  await touch(220);
+  await expect(report).toContainText("0 → 0 → 2");
+  await visit(11);
+  await tap("Left");
+  await expect(report).toContainText("Inputs: -1.");
+  await visit(16);
+  await touch(390);
+  await expect(svg.locator("[data-hit]")).toHaveCount(0);
+  await visit(18);
+  await expect(report).toContainText("Input excluded");
+  await tap("Change endpoints");
+  await tap("Change endpoints");
+  await expect(report).toContainText("Recovered input: 1");
+  await visit(23);
+  await expect(report).toContainText("No input produces this output");
+  await tap("Move output gap");
+  await expect(report).toContainText("Recovered input: 0.5");
+  await visit(27);
+  await expect(report).toContainText("Outside the domain");
+  await tap("Switch branch");
+  await expect(report).toContainText("Valid round trip: 4 → 11 → 4");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
