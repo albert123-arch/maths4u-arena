@@ -191,7 +191,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.3c",name:"Differentiating trigonometric functions",
     path:"/lessons/0606/differentiating-trigonometric-functions",id:"amTrigDerivatives",anchor:"show",topic:"addmaths-0606-d2-trigonometric"},
   {programme:"0606",section:"14.3d",name:"Differentiating exponential functions",
-    path:"/lessons/0606/differentiating-exponential-functions",id:"amExponentialDerivatives",anchor:"show",topic:"addmaths-0606-d2-exponential"}
+    path:"/lessons/0606/differentiating-exponential-functions",id:"amExponentialDerivatives",anchor:"show",topic:"addmaths-0606-d2-exponential"},
+  {programme:"0606",section:"14.3e",name:"Differentiating logarithmic functions",
+    path:"/lessons/0606/differentiating-logarithmic-functions",id:"amLogDerivatives",anchor:"show",topic:"addmaths-0606-d2-logarithmic"}
 ];
 
 export const additionalBook={

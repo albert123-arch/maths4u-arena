@@ -358,6 +358,7 @@ import {isAmPowerDerivativesModel} from "@/lib/public-am-power-derivatives-tools
 import {isAmChainPowersModel} from "@/lib/public-am-chain-powers-tools";
 import {isAmTrigDerivativesModel} from "@/lib/public-am-trig-derivatives-tools";
 import {isAmExponentialDerivativesModel} from "@/lib/public-am-exponential-derivatives-tools";
+import {isAmLogDerivativesModel} from "@/lib/public-am-log-derivatives-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -841,6 +842,7 @@ const AmPowerDerivativesLab=dynamic(()=>import("./am-power-derivatives-lab"));
 const AmChainPowersLab=dynamic(()=>import("./am-chain-powers-lab"));
 const AmTrigDerivativesLab=dynamic(()=>import("./am-trig-derivatives-lab"));
 const AmExponentialDerivativesLab=dynamic(()=>import("./am-exponential-derivatives-lab"));
+const AmLogDerivativesLab=dynamic(()=>import("./am-log-derivatives-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1264,6 +1266,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmChainPowersModel(model))return <AmChainPowersLab model={model} values={values} change={change}/>;
   if(isAmTrigDerivativesModel(model))return <AmTrigDerivativesLab model={model} values={values} change={change}/>;
   if(isAmExponentialDerivativesModel(model))return <AmExponentialDerivativesLab model={model} values={values} change={change}/>;
+  if(isAmLogDerivativesModel(model))return <AmLogDerivativesLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;

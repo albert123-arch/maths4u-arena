@@ -94,6 +94,7 @@ import {amPowerDerivativesDeck} from "../../src/lib/public-am-power-derivatives-
 import {amChainPowersDeck} from "../../src/lib/public-am-chain-powers-deck";
 import {amTrigDerivativesDeck} from "../../src/lib/public-am-trig-derivatives-deck";
 import {amExponentialDerivativesDeck} from "../../src/lib/public-am-exponential-derivatives-deck";
+import {amLogDerivativesDeck} from "../../src/lib/public-am-log-derivatives-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1702,6 +1703,69 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLogDerivativesDeck,"Differentiate a logarithm on its correct domain",[
+  [1,[2,4,0,2],/Height 0 · gradient 1 · chord 0.99503309/],
+  [6,[2,2,1,1,2],/Height 0 · gradient −2/],
+  [11,[0,3,2,1,2],/Argument 0 · no real logarithm or tangent/],
+  [18,[-4,2,2],/gradient −1 · argument 4 · inner rate −4/],
+  [24,[4,2,-1,2],/gradient 0/]
+]);
+
+test("0606 14.3e touch tests a boundary, disjoint intervals and an unchanged gradient",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amLogDerivativesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLogDerivativesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-log-rate]");
+  await visit(1);
+  await tap("Shrink step");
+  await expect(out).toContainText("chord 0.97580328");
+  await tap("Flip step");
+  await expect(out).toContainText("chord 1.02586589");
+  await tap("Try two");
+  await expect(out).toContainText("gradient 0.5");
+  await visit(6);
+  await tap("Next inside scale");
+  await expect(out).toContainText("Height 4.15888308 · gradient 1.5");
+  await visit(13);
+  await expect(out).toContainText("gradient −1");
+  await tap("Reverse inside");
+  await expect(out).toContainText("Argument −2 · no real logarithm");
+  await expect(lab.locator("[data-reading]")).toHaveCount(0);
+  await tap("Other side");
+  await expect(out).toContainText("gradient 1");
+  await tap("On boundary");
+  await expect(lab.locator("[data-tangent]")).toHaveCount(0);
+  await visit(21);
+  await expect(lab.locator("[data-gap]")).toHaveCount(4);
+  await expect(lab.locator("[data-excluded]")).toHaveCount(1);
+  await touch(50);
+  await expect(out).toContainText("gradient −0.75");
+  await touch(390);
+  await expect(out).toContainText("gradient 0.75");
+  await tap("Next argument");
+  await expect(lab.locator("[data-excluded]")).toHaveCount(0);
+  await expect(lab.locator("[data-gap]")).toHaveCount(2);
+  await visit(24);
+  await tap("Try one");
+  await tap("Balance at one");
+  await expect(out).toContainText("gradient 0");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
