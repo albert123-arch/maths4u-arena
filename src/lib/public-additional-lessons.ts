@@ -165,7 +165,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"1.8",name:"Inverse graphs and fixed points",
     path:"/lessons/0606/inverse-graphs-and-fixed-points",id:"amInverseGraphs",anchor:"show",topic:"addmaths-0606-functions-inverse-graphs"},
   {programme:"0606",section:"1.X",name:"Challenging functions",
-    path:"/lessons/0606/challenging-functions",id:"amChallengingFunctions",anchor:"show",topic:"addmaths-0606-functions-composites"}
+    path:"/lessons/0606/challenging-functions",id:"amChallengingFunctions",anchor:"show",topic:"addmaths-0606-functions-composites"},
+  {programme:"0606",section:"13.1",name:"Vector notation and journeys",
+    path:"/lessons/0606/vector-notation-and-journeys",id:"amVectorNotation",anchor:"show",topic:"addmaths-0606-vectors-components"}
 ];
 
 export const additionalBook={
@@ -174,7 +176,8 @@ export const additionalBook={
   chapters:{"2":"Quadratic functions","6":"Logarithmic and exponential functions","7":"Straight-line graphs",
     "4":"Equations, inequalities and graphs","3":"Factors of polynomials","5":"Simultaneous equations",
     "11":"Permutations and combinations","12":"Series","9":"Circular measure",
-    "8":"Coordinate geometry of the circle","10":"Trigonometry","1":"Functions"} as Record<string,string>,
+    "8":"Coordinate geometry of the circle","10":"Trigonometry","1":"Functions",
+    "13":"Vectors in two dimensions"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 

@@ -81,6 +81,7 @@ import {amInverseBranchesDeck} from "../../src/lib/public-am-inverse-branches-de
 import {amCompositeFunctionsDeck} from "../../src/lib/public-am-composite-functions-deck";
 import {amInverseGraphsDeck} from "../../src/lib/public-am-inverse-graphs-deck";
 import {amChallengingFunctionsDeck} from "../../src/lib/public-am-challenging-functions-deck";
+import {amVectorNotationDeck} from "../../src/lib/public-am-vector-notation-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1689,6 +1690,57 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amVectorNotationDeck,"End position minus start position",[
+  [1,[-3,0,0,2],/−3i · Horizontal/],
+  [6,[5,-4,0,2,1,0,2],/5i − 6j/],
+  [11,[2,0,-3,2,1,2],/−3i \+ 2j/],
+  [16,[4,-1,4,-1,0,2],/Both components match/],
+  [21,[3,5,-3,2],/Different displacements/]
+]);
+
+test("0606 13.1 touch reverses, slides and matches two arrows",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amVectorNotationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amVectorNotationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const result=lab.locator("[data-trip]");
+  await visit(1);
+  await expect(lab.locator("[data-column] text")).toHaveText(["3","−2"]);
+  await tap("Drag y");
+  await touch(254);
+  await expect(result).toContainText("3i + j");
+  await visit(6);
+  await tap("Reverse arrow");
+  await expect(result).toContainText("−6i − 2j");
+  await visit(9);
+  await expect(lab.locator("[data-null-arrow]")).toHaveCount(1);
+  await visit(11);
+  await touch(390);
+  await expect(result).toContainText("(2, 2) → (5, 1) · 3i − j");
+  await visit(16);
+  await touch(118);
+  await expect(result).toContainText("Both components match");
+  await visit(21);
+  await tap("Next t");
+  await expect(result).toContainText("Different displacements");
+  await touch(305);
+  await expect(result).toContainText("Both components match");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

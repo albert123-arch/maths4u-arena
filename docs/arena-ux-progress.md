@@ -3735,3 +3735,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Extra 60-minute lesson after SoW 2025–27 §§1.1–1.8, table 28. Combine disconnected domains, powers of squares, logarithms, trigonometric branches and cycles of rational functions. Five models, six worked examples and 30 original questions. The hour selects 15 to allow time for proofs and both identity checks.
 - Independently checked all keys, examples and three further tasks. Compared 20,580 earlier prompts and two banks. Checked 375 activity keys, 6,828 diagrams, mobile Night mode, 43 touch drag positions and both timed links in the shared reader.
 - Passed 1,328 native tests, TypeScript, ESLint, Webpack and 12 Edge checks including 375 and 1280 px, themes, touch, board, A4 and reading without JavaScript. Both Practice views, 62 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Vectors in two dimensions · 13.1 Vector notation and journeys
+
+- SoW 2025–27 table 30 row 3. Practise printed and handwritten vector notation through real journeys, Cartesian components, translations and a target with two simultaneous conditions. Added shared SVG arrows, a plane and touch controls. Six examples and 21 of 30 questions in 60 minutes.
+- Checked 30 answers and three further tasks independently, compared 20,610 prior questions and three Vectors files. Rendered 5,271 sampled states. Checked 201 Night states and 74 touch drag positions.
+- TypeScript, ESLint, Webpack, 1,332 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 58 mappings and 22 local table checksums matched.
