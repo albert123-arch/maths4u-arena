@@ -201,7 +201,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.5",name:"Gradients, tangents and normals",
     path:"/lessons/0606/gradients-tangents-and-normals",id:"amTangentNormals",anchor:"show",topic:"addmaths-0606-d1-tangents-normals"},
   {programme:"0606",section:"14.6",name:"Finding stationary points",
-    path:"/lessons/0606/finding-stationary-points",id:"amStationaryPoints",anchor:"show",topic:"addmaths-0606-d1-stationary-points"}
+    path:"/lessons/0606/finding-stationary-points",id:"amStationaryPoints",anchor:"show",topic:"addmaths-0606-d1-stationary-points"},
+  {programme:"0606",section:"14.7a",name:"Connected rates of change",
+    path:"/lessons/0606/connected-rates-of-change",id:"amConnectedRates",anchor:"show",topic:"addmaths-0606-d1-connected-rates"}
 ];
 
 export const additionalBook={

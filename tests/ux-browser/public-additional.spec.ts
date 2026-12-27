@@ -99,6 +99,7 @@ import {amProductRuleDeck} from "../../src/lib/public-am-product-rule-deck";
 import {amQuotientRuleDeck} from "../../src/lib/public-am-quotient-rule-deck";
 import {amTangentNormalsDeck} from "../../src/lib/public-am-tangent-normals-deck";
 import {amStationaryPointsDeck} from "../../src/lib/public-am-stationary-points-deck";
+import {amConnectedRatesDeck} from "../../src/lib/public-am-connected-rates-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1707,6 +1708,67 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amConnectedRatesDeck,"Connect a geometric measurement to time",[
+  [1,[6,2,-8,2],/Factor −3 · output rate 6/],
+  [6,[3,2,4,2],/No finite input rate works/],
+  [11,[6,3,-2,2],/output rate −6π cm²\/s/],
+  [16,[4,4,4,6,2],/output rate 4π cm³\/s/],
+  [23,[8,3,2],/output rate −1 m\/s/]
+]);
+
+test("0606 14.7a touch changes a rate sign, turns four solids and slides the ladder",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amConnectedRatesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amConnectedRatesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-connected-check]");
+  await visit(1);
+  await tap("Reverse rate");
+  await expect(out).toContainText("output rate −10.5");
+  await visit(10);
+  await expect(out).toContainText("cannot be determined");
+  await tap("Set positive rate");
+  await expect(out).toContainText("No finite input rate");
+  await visit(13);
+  await tap("Next measure");
+  await expect(out).toContainText("output rate −π cm/s");
+  await visit(16);
+  for(let i=1;i<=4;i++){
+    const solid=lab.locator("[data-solid]"),mark=solid.locator("polyline");
+    await expect(solid).toHaveAttribute("data-solid",String(i));
+    const prior=await solid.innerHTML(),rate=await out.innerText();
+    await tap("Turn right");
+    await expect(solid).toHaveAttribute("data-turn","60");
+    expect(await solid.innerHTML()).not.toBe(prior);
+    expect(await out.innerText()).toBe(rate);
+    await expect(mark).toHaveCount(1);
+    await tap("Turn left");
+    await expect(solid).toHaveAttribute("data-turn","30");
+    if(i<4)await tap("Next solid");
+  }
+  await visit(23);
+  await tap("Try 4 m");
+  await expect(out).toContainText("output rate −1.33333333 m/s");
+  await touch(262.5);
+  await expect(out).toContainText("output rate −0.75 m/s");
+  await tap("Reverse rate");
+  await expect(out).toContainText("output rate 0.75 m/s");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
