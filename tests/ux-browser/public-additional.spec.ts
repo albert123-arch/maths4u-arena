@@ -78,6 +78,7 @@ import {amModulusWavesDeck} from "../../src/lib/public-am-modulus-waves-deck";
 import {amInverseExistenceDeck} from "../../src/lib/public-am-inverse-existence-deck";
 import {amInverseRulesDeck} from "../../src/lib/public-am-inverse-rules-deck";
 import {amInverseBranchesDeck} from "../../src/lib/public-am-inverse-branches-deck";
+import {amCompositeFunctionsDeck} from "../../src/lib/public-am-composite-functions-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1686,6 +1687,61 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amCompositeFunctionsDeck,"Choose the correct order of a composition",[
+  [1,[2,-3,0,2],/gf\(−3\) = 0.+fg\(−3\) = 10/],
+  [6,[3,1,-3,1,1,2],/gf\(1\) = 6.+fg\(1\) = −3/],
+  [12,[0,1,-2,2,0,2],/domain x ≤ 3\/2.+Second rule blocked/],
+  [17,[-1,1,-1,0,2],/x ≠ −1, x ≠ 0.+First rule blocked/],
+  [23,[3,1,1,-2,1,1,2],/Same rule for all x.+Equal functions/]
+]);
+
+test("0606 1.7 touch compares both orders, domain gates and matching lines",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amCompositeFunctionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amCompositeFunctionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-composite]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await expect(lab.locator("[data-chain=fg] [data-step]")).toHaveText(["2","3","12"]);
+  await tap("Swap order");
+  await expect(result).toContainText("fg(x)");
+  await visit(6);
+  await expect(lab.locator("[data-solid]")).toHaveAttribute("data-solid","gf");
+  await tap("Swap order");
+  await expect(lab.locator("[data-solid]")).toHaveAttribute("data-solid","fg");
+  await expect(lab.locator("[data-orders] tbody tr")).toHaveCount(2);
+  await visit(12);
+  await touch(261,254);
+  await expect(result).toContainText("Second rule blocked");
+  await tap("Swap order");
+  await expect(result).toContainText("Both rules accept");
+  await visit(17);
+  await expect(lab.locator("[data-hole]")).toHaveCount(2);
+  await expect(result).toContainText("Second rule blocked");
+  await touch(261,255);
+  await expect(result).toContainText("First rule blocked");
+  await tap("Change gap in g");
+  await tap("Change gap in g");
+  await expect(lab.locator("[data-hole]")).toHaveCount(1);
+  await visit(25);
+  await expect(result).toContainText("Same rule for all x");
+  await tap("Reverse first slope");
+  await expect(result).toContainText("Different values");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

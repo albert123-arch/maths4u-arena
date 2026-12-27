@@ -159,7 +159,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"1.6a",name:"Linear and reciprocal inverses",
     path:"/lessons/0606/linear-and-reciprocal-inverses",id:"amInverseRules",anchor:"show",topic:"addmaths-0606-functions-inverse-rules"},
   {programme:"0606",section:"1.6b",name:"Inverses on restricted domains",
-    path:"/lessons/0606/inverses-on-restricted-domains",id:"amInverseBranches",anchor:"show",topic:"addmaths-0606-functions-restricted-inverses"}
+    path:"/lessons/0606/inverses-on-restricted-domains",id:"amInverseBranches",anchor:"show",topic:"addmaths-0606-functions-restricted-inverses"},
+  {programme:"0606",section:"1.7",name:"Composite functions and their domains",
+    path:"/lessons/0606/composite-functions-and-their-domains",id:"amCompositeFunctions",anchor:"show",topic:"addmaths-0606-functions-composites"}
 ];
 
 export const additionalBook={
