@@ -215,7 +215,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.11a",name:"Integrating sums of powers",
     path:"/lessons/0606/integrating-sums-of-powers",id:"amIntegratingPowers",anchor:"show",topic:"addmaths-0606-int-indefinite"},
   {programme:"0606",section:"14.11b",name:"Logarithmic integrals",
-    path:"/lessons/0606/logarithmic-integrals",id:"amLogIntegrals",anchor:"show",topic:"addmaths-0606-int-logarithmic"}
+    path:"/lessons/0606/logarithmic-integrals",id:"amLogIntegrals",anchor:"show",topic:"addmaths-0606-int-logarithmic"},
+  {programme:"0606",section:"14.12a",name:"Powers of a linear expression",
+    path:"/lessons/0606/powers-of-a-linear-expression",id:"amLinearPowerIntegrals",anchor:"show",topic:"addmaths-0606-int-linear-power"}
 ];
 
 export const additionalBook={

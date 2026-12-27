@@ -106,6 +106,7 @@ import {amDerivativeTestsDeck} from "../../src/lib/public-am-derivative-tests-de
 import {amReverseDifferentiationDeck} from "../../src/lib/public-am-reverse-differentiation-deck";
 import {amIntegratingPowersDeck} from "../../src/lib/public-am-integrating-powers-deck";
 import {amLogIntegralsDeck} from "../../src/lib/public-am-log-integrals-deck";
+import {amLinearPowerIntegralsDeck} from "../../src/lib/public-am-linear-power-integrals-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1714,6 +1715,61 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amLinearPowerIntegralsDeck,"Reverse the chain factor in a bracket power",[
+  [1,[1,1,2],/Trial 1\/8 · derivative multiplier 1 · target 1 · match/],
+  [6,[-3,1,2],/Inner derivative −3 · new exponent 3 · coefficient −1/],
+  [11,[2,1,1,2],/F = −2 · gradient 6 · C = 1/],
+  [16,[-2,1,0,2],/Outside the real domain/],
+  [22,[3,1,2],/Trial height 4 · target 4 · point reached · new height 30/]
+]);
+
+test("0606 14.12a touch changes both factors, tests the domain and fixes a curve",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amLinearPowerIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amLinearPowerIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const graph=lab.locator("[data-bracket-graph]");
+  await visit(3);
+  await tap("Reverse sign");
+  await expect(lab.locator("[data-bracket-match]")).toContainText("target −9 · match");
+  await visit(6);
+  await tap("Flip slope");
+  await expect(lab.locator("[data-slope-change]")).toContainText("Inner derivative 3 · new exponent 3 · coefficient 1");
+  await tap("Zero slope");
+  await expect(lab.locator("[data-slope-change]")).toContainText("Constant integrand 144");
+  await visit(11);
+  await tap("Test bracket zero");
+  await expect(graph).toHaveText("Zero denominator");
+  await visit(16);
+  await tap("Other side");
+  await expect(graph).toHaveText("Outside the real domain");
+  await touch(220);
+  await expect(graph).toContainText("Endpoint");
+  await visit(20);
+  await tap("Other side");
+  await expect(graph).toContainText("F = 3 · gradient 8");
+  await visit(22);
+  await touch(305);
+  await expect(lab.locator("[data-bracket-fit]")).toContainText("point reached · new height 30");
+  await tap("Next condition");
+  await tap("Fit point");
+  await expect(lab.locator("[data-bracket-fit]")).toContainText("point reached · new height −29");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
