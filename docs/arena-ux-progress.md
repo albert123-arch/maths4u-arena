@@ -3681,3 +3681,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 §1.2, table 28 row 4. Project graphs onto input and output strips, move a square root, test unreachable heights, check a vertex and compare a semicircle with a square-root divisor. Six examples and 30 original questions with 21 in the hour.
 - Verified all answers, examples and home tasks symbolically. The interval solver dropped a shared endpoint on a symmetric parabola. Checking each branch and substituting the included endpoint confirmed the correct closed upper bound in Q19. Compared 20,310 prompts and two bank files. Verified 18,258 SVG renders.
 - Passed 1,291 native tests, TypeScript, ESLint, Webpack and 12 Edge tests covering 375 and 1280 px, themes, A4 and all solutions without JavaScript. Checked 148 Night states, 47 drag positions and classroom controls. Both Practice views, 50 mappings and 22 local checksums matched.
+
+### 2026-12-27 · 0606 Functions · 1.3 Function notation
+
+- SoW 2025–27 §1.3, table 28 row 5. Substitute numbers and expressions, trace a table, find input values and distinguish an iterate, a squared output, an inverse and a reciprocal. A signed coefficient plot accompanies a semantic expansion table. Six examples and 30 original questions with 21 in the hour.
+- Independently verified all answers, examples and home tasks. Compared 20,340 earlier prompts and two bank files. Checked 3,312 renders, 112 Night states, 38 drag positions, keyboard operation and column totals. Both lessons linked from the same reader open on their own timed routes.
+- Passed 1,295 native tests, TypeScript, ESLint, Webpack and 12 Edge tests including themes, A4, saved position and reading without JavaScript at 375 and 1280 px. Checked classroom controls. Both Practice views, 90 mappings and 22 local checksums matched.

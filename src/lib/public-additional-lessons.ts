@@ -147,7 +147,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"1.1",name:"Mappings and functions",
     path:"/lessons/0606/mappings-and-functions",id:"amMappingFunctions",anchor:"show",topic:"addmaths-0606-functions-mappings"},
   {programme:"0606",section:"1.2",name:"Domain and range",
-    path:"/lessons/0606/domain-and-range",id:"amFunctionRanges",anchor:"show",topic:"addmaths-0606-functions-domain-range"}
+    path:"/lessons/0606/domain-and-range",id:"amFunctionRanges",anchor:"show",topic:"addmaths-0606-functions-domain-range"},
+  {programme:"0606",section:"1.3",name:"Function notation",
+    path:"/lessons/0606/function-notation",id:"amFunctionNotation",anchor:"show",topic:"addmaths-0606-functions-mappings"}
 ];
 
 export const additionalBook={

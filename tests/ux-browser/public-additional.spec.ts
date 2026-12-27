@@ -72,6 +72,7 @@ import {amMixedTrigDeck} from "../../src/lib/public-am-mixed-trig-deck";
 import {amTrigProofsDeck} from "../../src/lib/public-am-trig-proofs-deck";
 import {amMappingFunctionsDeck} from "../../src/lib/public-am-mapping-functions-deck";
 import {amFunctionRangesDeck} from "../../src/lib/public-am-function-ranges-deck";
+import {amFunctionNotationDeck} from "../../src/lib/public-am-function-notation-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1680,6 +1681,66 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amFunctionNotationDeck,"Read a mapping and explain its type",[
+  [1,[3,-1,2],/f\(−1\).+−1\/2/],
+  [7,[2,3,2],/f\(2\) = 0.+g\(0\) = 2.+gf\(2\) = 2/],
+  [12,[-1,1,2,1,2],/Coefficient of x is −3.+Constant 3/],
+  [17,[1,2,1,1,2],/No real inputs/],
+  [22,[3,1,3,2],/1\/f\(1\).+no value/]
+]);
+
+test("0606 1.3 touch follows two table rows, a negated bracket and an inverse",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amFunctionNotationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amFunctionNotationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-notation-result]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(4);
+  await touch(262,280);
+  await expect(result).toContainText("no value");
+  await tap("Next rule");
+  await expect(result).toContainText("√(4) · 2");
+  await visit(9);
+  await expect(lab.locator("[data-lookup] tbody td")).toHaveCount(10);
+  await touch(380,280);
+  await expect(result).toContainText("fg(2) = 1");
+  await tap("Next operation");
+  await expect(result).toContainText("gf(2) = 2");
+  await visit(12);
+  await expect(lab.locator("[data-expansion] tbody tr")).toHaveCount(3);
+  await expect(lab.locator("[data-expansion] tbody tr").first().locator("td")).toHaveText(["1","4","4"]);
+  await tap("Negate x");
+  await expect(result).toContainText("Coefficient of x is −2. Constant 3");
+  await touch(220,280);
+  await expect(result).toContainText("Coefficient of x is 2. Constant 3");
+  await visit(17);
+  await touch(220,184);
+  await expect(lab.locator("[data-input-point]")).toHaveCount(1);
+  await touch(220,211);
+  await expect(lab.locator("[data-input-point]")).toHaveCount(0);
+  await visit(22);
+  await expect(result).toContainText("f(7) · 15");
+  await tap("Next notation");
+  await expect(result).toContainText("(7)² · 49");
+  await tap("Next notation");
+  await expect(result).toContainText("2t = 2 · 1");
+  await tap("Next notation");
+  await expect(result).toContainText("1/(7) · 1/7");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
