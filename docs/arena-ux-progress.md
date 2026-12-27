@@ -4001,3 +4001,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 6 rows 2–3 and 9709 §5.5. Six examples and 30 original questions, with 21 in the hour. Five experiments connect a working cumulative table to reflections, measurements, moving strips and unequal tails. Calculations use the four-place values supplied.
 - Checked all keys, examples and three further tasks independently. Confirmed the table by numerical integration. Compared 21,870 earlier prompts and five S1 files. Checked 591 activity keys, 12,138 SVG states, 292 Night states, 165 drag positions and 136 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,471 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 S1 The normal distribution · 8.3 Inverse normal and unknown parameters
+
+- Added `/lessons/9709/s1/inverse-normal-and-unknown-parameters` to the S1 book and `orig_9709_s1_norm_inverse_normal`. Verified the new reader link, all three S1 entries and the original presentation at both widths.
+- Probability & Statistics 1 SoW table 6 row 3 and 9709 §5.5. Six worked examples and 30 original questions, with 21 in the hour. Six experiments connect inverse areas and original units to fitting a mean, a positive spread and two simultaneous percentile constraints. Included a median with non-unique spread and a reversed pair with no valid fit.
+- Verified all answers, examples and three follow-up tasks independently with normal quantiles and exact arithmetic. Checked the inverse in both tails by direct integration. Compared 21,900 earlier prompts and five S1 files. Checked 597 activity keys, 1,788 SVG states, 184 Night states, 122 drag positions and 150 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,474 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.

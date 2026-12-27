@@ -6,6 +6,7 @@ import {p1InequalitiesDeck} from "../../src/lib/public-p1-inequalities-deck";
 import {p1SimultaneousDeck} from "../../src/lib/public-p1-simultaneous-deck";
 import {p1DisguisedDeck} from "../../src/lib/public-p1-disguised-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
+import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 
 test.beforeEach(async({context,baseURL})=>localOnly(context,baseURL));
 
@@ -56,6 +57,63 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1InverseDeck,"Question 1 of 12",[
+  [1,[2,1,2],/Left area = 0\.900\. z ≈ 1\.282/],
+  [5,[19,2],/Cuts at ±1\.960\. Each tail = 0\.025/],
+  [6,[10,4,0,2],/Cut ≈ 36\.00/],
+  [11,[50,1,2],/μ = 50 · σ = 8\. All marks fit/],
+  [16,[8,1,2],/μ = 46 · σ = 8\. All marks fit/],
+  [21,[6,2,2],/μ = 49 · σ = 6\. All marks fit/]
+]);
+
+test("9709 S1 8.3 touch flips a percentile, widens the centre and fits two measurements",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1InverseDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1InverseDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-inverse-report]");
+  await visit(1);
+  await expect(report).toContainText("z ≈ 0.842");
+  await tap("Opposite tail");
+  await expect(report).toContainText("z ≈ -0.842");
+  await visit(5);
+  await touch(390);
+  await expect(report).toContainText("Each tail = 0.025");
+  await expect(svg.locator("[data-cut]")).toHaveCount(2);
+  await visit(6);
+  await tap("Change units");
+  await expect(report).toContainText("Cut ≈ 48.41");
+  await visit(11);
+  await touch(220);
+  await expect(report).toContainText("All marks fit");
+  await visit(20);
+  await touch(390);
+  await expect(report).toContainText("All marks fit");
+  await expect(lab).toContainText("Every positive spread fits");
+  await visit(21);
+  await touch(50+340*7/11);
+  await expect(report).toContainText("μ = 40 · σ = 8. All marks fit");
+  await tap("Next case");
+  await expect(report).toContainText("Predicted 60, target 55");
+  await tap("Decrease by 1");
+  await tap("Decrease by 1");
+  await expect(report).toContainText("All marks fit");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

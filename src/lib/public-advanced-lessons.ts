@@ -18,7 +18,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"p1",section:"1.6",name:"Quadratics in disguise",
     path:"/lessons/9709/p1/quadratics-in-disguise",id:"p1Disguised",anchor:"show",topic:"orig_quadratics_factorisation"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
-    path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"}
+    path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
+  {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
+    path:"/lessons/9709/s1/inverse-normal-and-unknown-parameters",id:"s1Inverse",anchor:"show",topic:"orig_9709_s1_norm_inverse_normal"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
