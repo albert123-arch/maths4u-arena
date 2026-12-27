@@ -4251,3 +4251,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 8 row 2 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Five experiments match the input, move a polynomial cut, bound a signed remainder, test rounding and trace attainable ranges with open and closed endpoints.
 - Verified 30 keys, six examples and three follow-up tasks with exact fractions, decimal rounding and symbolic ranges. Compared 22,920 prompts and eight Series files. Verified 779 distinct activity keys, 14,292 SVG states, 200 Night states, 89 drag positions and 183 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,545 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 64 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Differentiation · 7.1 Derivatives, rational powers and the chain rule
+
+- Opened Differentiation in the P1 contents. Added `/lessons/9709/p1/derivatives-rational-powers-and-the-chain-rule` linked to `orig_differentiation_derivatives` and checked the Quadratics pilot.
+- Pure Mathematics 1 SoW table 9 rows 2–3 and 9709 §1.7. Six worked examples and 30 original questions, 21 timed. Five experiments move chords towards a tangent, trace the gradient of a derivative graph, test rational powers, restore a missing inner factor and compare the domains of functions and derivatives.
+- Independently checked 30 answers, six examples and three follow-up tasks with exact differences, limits and symbolic derivatives. Compared 22,950 prompts and four Differentiation files. Verified 784 activity keys, 1,980 SVG states, 121 Night states, 49 drag positions and 208 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,547 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 84 mappings and 22 local table checksums matched.

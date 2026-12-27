@@ -79,6 +79,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/unknown-constants-exponents-and-complete-cases",id:"p1BinomialParameters",anchor:"show",topic:"orig_binomial_expansion_parameters"},
   {programme:"9709",paper:"p1",section:"6.10",name:"Approximations, remainders and coupled coefficient models",
     path:"/lessons/9709/p1/approximations-remainders-and-coupled-coefficient-models",id:"p1BinomialApproximations",anchor:"show",topic:"orig_binomial_expansion_approximations"},
+  {programme:"9709",paper:"p1",section:"7.1",name:"Derivatives, rational powers and the chain rule",
+    path:"/lessons/9709/p1/derivatives-rational-powers-and-the-chain-rule",id:"p1Derivatives",anchor:"show",topic:"orig_differentiation_derivatives"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
@@ -107,6 +109,6 @@ function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,sectio
 }
 
 export const advancedBooks={
-  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series"}),
+  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation"}),
   s1:paperBook("s1",normalPilot,"8.1",{"8":"The normal distribution"})
 };
