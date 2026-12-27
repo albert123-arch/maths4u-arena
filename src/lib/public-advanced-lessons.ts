@@ -81,6 +81,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/approximations-remainders-and-coupled-coefficient-models",id:"p1BinomialApproximations",anchor:"show",topic:"orig_binomial_expansion_approximations"},
   {programme:"9709",paper:"p1",section:"7.1",name:"Derivatives, rational powers and the chain rule",
     path:"/lessons/9709/p1/derivatives-rational-powers-and-the-chain-rule",id:"p1Derivatives",anchor:"show",topic:"orig_differentiation_derivatives"},
+  {programme:"9709",paper:"p1",section:"7.2",name:"Tangents, normals and prescribed gradients",
+    path:"/lessons/9709/p1/tangents-normals-and-prescribed-gradients",id:"p1TangentLines",anchor:"show",topic:"orig_differentiation_tangents_normals"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

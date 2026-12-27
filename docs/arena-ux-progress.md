@@ -4258,3 +4258,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 9 rows 2–3 and 9709 §1.7. Six worked examples and 30 original questions, 21 timed. Five experiments move chords towards a tangent, trace the gradient of a derivative graph, test rational powers, restore a missing inner factor and compare the domains of functions and derivatives.
 - Independently checked 30 answers, six examples and three follow-up tasks with exact differences, limits and symbolic derivatives. Compared 22,950 prompts and four Differentiation files. Verified 784 activity keys, 1,980 SVG states, 121 Night states, 49 drag positions and 208 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,547 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 84 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Differentiation · 7.2 Tangents, normals and prescribed gradients
+
+- Added `/lessons/9709/p1/tangents-normals-and-prescribed-gradients` and linked `orig_differentiation_tangents_normals`. Checked both book widths, reader entry and the original pilot.
+- Pure Mathematics 1 SoW table 9 row 4 and 9709 §1.7. Six worked examples and 30 original questions, 21 timed. Five experiments check contact and offset, rotate a normal on equal scales, solve for prescribed gradients, pass a tangent through a fixed point and recover a curve from two simultaneous conditions.
+- Verified all 30 keys, six examples and three follow-up tasks independently with symbolic contact equations. Compared 22,980 prompts and four Differentiation files. Verified 789 activity keys, 6,894 SVG states, 148 Night states, 47 drag positions and 227 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,549 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
