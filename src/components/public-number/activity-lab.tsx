@@ -420,6 +420,7 @@ import {isP1BinomialParametersModel} from "@/lib/public-p1-binomial-parameters-t
 import {isP1BinomialApproximationsModel} from "@/lib/public-p1-binomial-approximations-tools";
 import {isP1DerivativesModel} from "@/lib/public-p1-derivatives-tools";
 import {isP1TangentLinesModel} from "@/lib/public-p1-tangent-lines-tools";
+import {isP1StationaryModel} from "@/lib/public-p1-stationary-tools";
 import {isS1NormalTablesModel} from "@/lib/public-s1-normal-tables-tools";
 import {isS1InverseModel} from "@/lib/public-s1-inverse-tools";
 import {isS1NormalModelsModel} from "@/lib/public-s1-normal-models-tools";
@@ -970,6 +971,7 @@ const P1BinomialParametersLab=dynamic(()=>import("./p1-binomial-parameters-lab")
 const P1BinomialApproximationsLab=dynamic(()=>import("./p1-binomial-approximations-lab"));
 const P1DerivativesLab=dynamic(()=>import("./p1-derivatives-lab"));
 const P1TangentLinesLab=dynamic(()=>import("./p1-tangent-lines-lab"));
+const P1StationaryLab=dynamic(()=>import("./p1-stationary-lab"));
 const S1NormalTablesLab=dynamic(()=>import("./s1-normal-tables-lab"));
 const S1InverseLab=dynamic(()=>import("./s1-inverse-lab"));
 const S1NormalModelsLab=dynamic(()=>import("./s1-normal-models-lab"));
@@ -1460,6 +1462,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isP1BinomialApproximationsModel(model))return <P1BinomialApproximationsLab model={model} values={values} change={change}/>;
   if(isP1DerivativesModel(model))return <P1DerivativesLab model={model} values={values} change={change}/>;
   if(isP1TangentLinesModel(model))return <P1TangentLinesLab model={model} values={values} change={change}/>;
+  if(isP1StationaryModel(model))return <P1StationaryLab model={model} values={values} change={change}/>;
   if(isS1NormalTablesModel(model))return <S1NormalTablesLab model={model} values={values} change={change}/>;
   if(isS1InverseModel(model))return <S1InverseLab model={model} values={values} change={change}/>;
   if(isS1NormalModelsModel(model))return <S1NormalModelsLab model={model} values={values} change={change}/>;

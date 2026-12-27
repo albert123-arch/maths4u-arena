@@ -4265,3 +4265,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 9 row 4 and 9709 §1.7. Six worked examples and 30 original questions, 21 timed. Five experiments check contact and offset, rotate a normal on equal scales, solve for prescribed gradients, pass a tangent through a fixed point and recover a curve from two simultaneous conditions.
 - Verified all 30 keys, six examples and three follow-up tasks independently with symbolic contact equations. Compared 22,980 prompts and four Differentiation files. Verified 789 activity keys, 6,894 SVG states, 148 Night states, 47 drag positions and 227 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,549 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Differentiation · 7.3 Derivative signs, stationary points and ranges
+
+- Added `/lessons/9709/p1/derivative-signs-stationary-points-and-ranges` and linked `orig_differentiation_curve_behaviour`. Checked book navigation at both widths, reader and the roots pilot.
+- Pure Mathematics 1 SoW table 9 rows 4–5 and §1.7. Six worked examples and 30 original questions, 21 timed. Five experiments compare graphs with their derivatives, locate stationary points, test signs either side of flat points, split a domain at a gap and trace attainable heights through open and closed endpoints.
+- Verified 30 keys, six examples and three independent tasks, including symbolic factorisation and interval checks where different inputs give the same endpoint value. Compared 23,010 prompts and four bank files. Verified 794 activity keys, 8,568 SVG states, 176 Night states, 85 drag positions and 191 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,551 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 69 mappings and 22 local table checksums matched.

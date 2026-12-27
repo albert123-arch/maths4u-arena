@@ -38,6 +38,7 @@ import {p1BinomialParametersDeck} from "../../src/lib/public-p1-binomial-paramet
 import {p1BinomialApproximationsDeck} from "../../src/lib/public-p1-binomial-approximations-deck";
 import {p1DerivativesDeck} from "../../src/lib/public-p1-derivatives-deck";
 import {p1TangentLinesDeck} from "../../src/lib/public-p1-tangent-lines-deck";
+import {p1StationaryDeck} from "../../src/lib/public-p1-stationary-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -93,6 +94,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1StationaryDeck,"Question 1 of 18",[
+  [1,[-4,1,1,2],/Slope 9.*Positive/],
+  [6,[-2,1,1,2],/Height 4.*Stationary inputs −1, 1/],
+  [11,[2,4,2,2],/Second 0.*Neither/],
+  [16,[4,1,1,2],/Height 4.*Stationary inputs 2/],
+  [21,[2,9,2,2],/Range \[3, 12\)/]
+]);
+
+test("9709 P1 7.3 touch checks derivative signs, flat points, excluded inputs and attainable heights",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1StationaryDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1StationaryDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stationary-report]");
+  await visit(1);
+  await expect(svg.locator("[data-sign]")).toHaveCount(3);
+  await touch(220);
+  await expect(report).toContainText("Slope −3. Negative.");
+  await tap("Show curve");
+  await expect(svg.locator("[data-root]")).toHaveCount(2);
+  await visit(6);
+  await tap("Raise curve");
+  await expect(report).toContainText("Height 4. Slope 0.");
+  await visit(14);
+  await tap("Shrink gap");
+  await expect(report).toContainText("Signs + to +. Neither.");
+  await visit(16);
+  await expect(report).toContainText("Excluded input.");
+  await tap("Change branch");
+  await expect(svg.locator("[data-root]")).toHaveCount(1);
+  await visit(21);
+  await tap("Change ends");
+  await tap("Change ends");
+  await expect(svg.locator("[data-open=true]")).toHaveCount(1);
+  await expect(report).toContainText("Range [3, 12).");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
