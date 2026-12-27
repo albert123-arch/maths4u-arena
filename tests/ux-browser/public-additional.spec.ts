@@ -87,6 +87,7 @@ import {amVectorOperationsDeck} from "../../src/lib/public-am-vector-operations-
 import {amSegmentRatiosDeck} from "../../src/lib/public-am-segment-ratios-deck";
 import {amVectorLinesDeck} from "../../src/lib/public-am-vector-lines-deck";
 import {amVelocityBearingsDeck} from "../../src/lib/public-am-velocity-bearings-deck";
+import {amVelocityCompositionDeck} from "../../src/lib/public-am-velocity-composition-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1695,6 +1696,62 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amVelocityCompositionDeck,"Combine engine and current velocities",[
+  [1,[0,4,3,0,0,2],/Ground 3i \+ 4j · ground speed 5 · Bearing 037°/],
+  [6,[0,4,-3,0,0,2],/Boat 3i \+ 4j/],
+  [11,[5,3,1,2],/Boat \(−3, 4\) · north speed 4/],
+  [17,[8,3,4,2,2],/first arrival 0.5 h · east shift 1.5 km · At the bank/],
+  [22,[6,3,2],/Meet at 1.5 h · \(2, 1.5\)/]
+]);
+
+test("0606 13.4b touch switches frames and compares arrival times",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amVelocityCompositionDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amVelocityCompositionDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const result=lab.locator("[data-drift]");
+  await visit(1);
+  await touch(220);
+  await expect(result).toContainText("Ground 3i + 5j");
+  await visit(6);
+  await tap("Drag north");
+  await touch(390);
+  await expect(result).toContainText("Boat 4i − 3j");
+  await visit(11);
+  await tap("Point north");
+  await expect(result).toContainText("Ground (3, 5)");
+  await tap("Cancel drift");
+  await touch(291);
+  await expect(result).toContainText("No northward progress");
+  await touch(390);
+  await expect(result).toContainText("Flow too fast to cancel");
+  await expect(lab.locator("[data-ground]")).toHaveCount(0);
+  await visit(17);
+  await tap("Advance 15 min");
+  await expect(result).toContainText("At the bank");
+  await visit(22);
+  await touch(220);
+  await expect(result).toContainText("Meet at 2 h");
+  const markers=lab.locator("[data-traveller]");
+  for(const field of ["cx","cy"])expect(await markers.first().getAttribute(field)).toEqual(await markers.last().getAttribute(field));
+  await tap("Next pair");
+  await expect(result).toContainText("No common time");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

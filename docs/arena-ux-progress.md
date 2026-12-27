@@ -3771,3 +3771,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 30 row 6. Turn a compass, compare reference axes, resolve velocities and recover speed, bearing and position. Six examples and 21 of 30 questions in 60 minutes. The test helper checks leading zeros and trailing decimal places in their respective formats.
 - Verified all keys, examples and three further tasks independently. Compared 20,760 earlier questions and three bank files. Checked 405 model keys, 3,748 SVG states, 253 Night states and 131 touch drag positions.
 - TypeScript, ESLint, Webpack, 1,353 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 110 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Vectors in two dimensions · 13.4b Combining velocities and tracking motion
+
+- SoW 2025–27 table 30 row 6. Combine velocities, recover a missing contribution and investigate drift and crossing time. Seven pairs of tracks share a clock to test the difference between a crossing and a meeting. Six examples and 21 of 30 questions in 60 minutes.
+- Checked all keys, examples, three further tasks and seven motion scenarios. Compared 20,790 earlier questions and three bank files. Verified 410 model keys, 5,798 sampled diagrams, 220 Night states, 83 touch drag positions and both timed links from the shared reader.
+- TypeScript, ESLint, Webpack, 1,358 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 110 mappings and 22 local table checksums matched.

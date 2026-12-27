@@ -177,7 +177,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"13.3c",name:"Parallel lines and intersections",
     path:"/lessons/0606/parallel-lines-and-intersections",id:"amVectorLines",anchor:"show",topic:"addmaths-0606-vectors-lines"},
   {programme:"0606",section:"13.4a",name:"Resolving velocity and bearings",
-    path:"/lessons/0606/resolving-velocity-and-bearings",id:"amVelocityBearings",anchor:"show",topic:"addmaths-0606-vectors-motion"}
+    path:"/lessons/0606/resolving-velocity-and-bearings",id:"amVelocityBearings",anchor:"show",topic:"addmaths-0606-vectors-motion"},
+  {programme:"0606",section:"13.4b",name:"Combining velocities and tracking motion",
+    path:"/lessons/0606/combining-velocities-and-tracking-motion",id:"amVelocityComposition",anchor:"show",topic:"addmaths-0606-vectors-motion"}
 ];
 
 export const additionalBook={

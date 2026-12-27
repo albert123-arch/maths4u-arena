@@ -351,6 +351,7 @@ import {isAmVectorOperationsModel} from "@/lib/public-am-vector-operations-tools
 import {isAmSegmentRatiosModel} from "@/lib/public-am-segment-ratios-tools";
 import {isAmVectorLinesModel} from "@/lib/public-am-vector-lines-tools";
 import {isAmVelocityBearingsModel} from "@/lib/public-am-velocity-bearings-tools";
+import {isAmVelocityCompositionModel} from "@/lib/public-am-velocity-composition-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -827,6 +828,7 @@ const AmVectorOperationsLab=dynamic(()=>import("./am-vector-operations-lab"));
 const AmSegmentRatiosLab=dynamic(()=>import("./am-segment-ratios-lab"));
 const AmVectorLinesLab=dynamic(()=>import("./am-vector-lines-lab"));
 const AmVelocityBearingsLab=dynamic(()=>import("./am-velocity-bearings-lab"));
+const AmVelocityCompositionLab=dynamic(()=>import("./am-velocity-composition-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1243,6 +1245,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmSegmentRatiosModel(model))return <AmSegmentRatiosLab model={model} values={values} change={change}/>;
   if(isAmVectorLinesModel(model))return <AmVectorLinesLab model={model} values={values} change={change}/>;
   if(isAmVelocityBearingsModel(model))return <AmVelocityBearingsLab model={model} values={values} change={change}/>;
+  if(isAmVelocityCompositionModel(model))return <AmVelocityCompositionLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
