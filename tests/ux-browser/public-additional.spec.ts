@@ -91,6 +91,7 @@ import {amVelocityCompositionDeck} from "../../src/lib/public-am-velocity-compos
 import {amDerivedFunctionDeck} from "../../src/lib/public-am-derived-function-deck";
 import {amDerivativeNotationDeck} from "../../src/lib/public-am-derivative-notation-deck";
 import {amPowerDerivativesDeck} from "../../src/lib/public-am-power-derivatives-deck";
+import {amChainPowersDeck} from "../../src/lib/public-am-chain-powers-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1699,6 +1700,62 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amChainPowersDeck,"Differentiate an outer power with an inner function",[
+  [1,[1,3,2,2,2],/Inner rate 3 · outer rate 10 · gradient 30/],
+  [6,[-1,3,2,2],/Inner rate −2 · outer rate 8 · gradient −16/],
+  [11,[0,6,1,2],/Corner of the absolute value graph/],
+  [17,[1,2,2,2],/Inner rate −2 .* gradient 0.14814815/],
+  [22,[1,4,-4,3,2],/Same value here/]
+]);
+
+test("0606 14.3b touch compares inner rates, an absolute value boundary and accidental agreement",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amChainPowersDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amChainPowersDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-chain-report]");
+  await visit(1);
+  await tap("Reverse slope");
+  await expect(out).toContainText("u = 1 · Inner rate −2 · outer rate 3 · gradient −6");
+  await touch(220);
+  await expect(out).toContainText("gradient −54");
+  await visit(6);
+  await touch(220);
+  await expect(lab.locator("[data-inner]")).toContainText("Height 2 · slope −2");
+  await expect(out).toContainText("gradient −8");
+  await visit(16);
+  await expect(out).toContainText("Corner");
+  await tap("Next outer rule");
+  await expect(out).toContainText("Gradient 0 from the two sides");
+  await tap("Next outer rule");
+  await expect(out).toContainText("Zero denominator");
+  await visit(20);
+  await expect(out).toContainText("Zero denominator");
+  await tap("Next inner rule");
+  await expect(out).toContainText("u = 28");
+  await visit(23);
+  const marks=lab.locator("[data-rate]");
+  await expect(out).toContainText("Same value here");
+  expect(await marks.first().getAttribute("cx")).toEqual(await marks.last().getAttribute("cx"));
+  await tap("Next input");
+  await expect(out).toContainText("gradient 192 · Different values");
+  expect(await marks.first().getAttribute("cx")).not.toEqual(await marks.last().getAttribute("cx"));
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

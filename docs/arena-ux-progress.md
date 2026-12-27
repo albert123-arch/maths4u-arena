@@ -3795,3 +3795,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 32 row 5, syllabus page 19. Move coefficients and powers, inspect signed gradient contributions, explore real roots and reciprocal branches, and recover unknown multipliers. Six examples and 21 of 30 questions in 60 minutes. Both timed links remain available in the shared gradient reader.
 - Checked all answers, examples and three independent tasks including singular inputs, signs of odd roots and zero multipliers. Compared 20,880 earlier prompts and 11 bank files. Verified 425 model keys, 5,205 sampled diagrams, 271 Night states, 105 drag positions and 143 KaTeX expressions at 390 px.
 - TypeScript, ESLint, Webpack, 1,367 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 161 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.3b The chain rule for powers
+
+- SoW 2025–27 table 32 row 5, syllabus page 19. Combine two local rates, follow a curved inner function and test domains for roots and reciprocals. The comparison experiment exposes a missing chain factor even when a single test input conceals the error. Six examples and 21 of 30 questions in 60 minutes.
+- Checked 30 answers, six examples, three further tasks, exact polynomial products, approximate slopes and boundary cases. Compared 20,910 earlier prompts and 11 bank files. Verified 430 model keys, 4,965 sampled diagrams, 215 Night states, 91 drag positions and 139 KaTeX expressions at 390 px.
+- TypeScript, ESLint, Webpack, 1,370 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 153 mappings and 22 local table checksums matched.

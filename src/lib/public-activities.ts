@@ -414,6 +414,7 @@ import {amVelocityCompositionLabs} from "./public-am-velocity-composition-tools"
 import {amDerivedFunctionLabs} from "./public-am-derived-function-tools";
 import {amDerivativeNotationLabs} from "./public-am-derivative-notation-tools";
 import {amPowerDerivativesLabs} from "./public-am-power-derivatives-tools";
+import {amChainPowersLabs} from "./public-am-chain-powers-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -784,6 +785,7 @@ export const activities={
   ...amDerivedFunctionLabs,
   ...amDerivativeNotationLabs,
   ...amPowerDerivativesLabs,
+  ...amChainPowersLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

@@ -355,6 +355,7 @@ import {isAmVelocityCompositionModel} from "@/lib/public-am-velocity-composition
 import {isAmDerivedFunctionModel} from "@/lib/public-am-derived-function-tools";
 import {isAmDerivativeNotationModel} from "@/lib/public-am-derivative-notation-tools";
 import {isAmPowerDerivativesModel} from "@/lib/public-am-power-derivatives-tools";
+import {isAmChainPowersModel} from "@/lib/public-am-chain-powers-tools";
 import {isProgrammingModel} from "@/lib/public-programming-tools";
 import {isRegionsModel} from "@/lib/public-regions-tools";
 import {isInequalitiesModel} from "@/lib/public-inequalities-tools";
@@ -835,6 +836,7 @@ const AmVelocityCompositionLab=dynamic(()=>import("./am-velocity-composition-lab
 const AmDerivedFunctionLab=dynamic(()=>import("./am-derived-function-lab"));
 const AmDerivativeNotationLab=dynamic(()=>import("./am-derivative-notation-lab"));
 const AmPowerDerivativesLab=dynamic(()=>import("./am-power-derivatives-lab"));
+const AmChainPowersLab=dynamic(()=>import("./am-chain-powers-lab"));
 const ProgrammingLab=dynamic(()=>import("./programming-lab"));
 const OrderLab=dynamic(()=>import("./order-lab"));
 const DirectedLab=dynamic(()=>import("./directed-lab"));
@@ -1255,6 +1257,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isAmDerivedFunctionModel(model))return <AmDerivedFunctionLab model={model} values={values} change={change}/>;
   if(isAmDerivativeNotationModel(model))return <AmDerivativeNotationLab model={model} values={values} change={change}/>;
   if(isAmPowerDerivativesModel(model))return <AmPowerDerivativesLab model={model} values={values} change={change}/>;
+  if(isAmChainPowersModel(model))return <AmChainPowersLab model={model} values={values} change={change}/>;
   if(isProgrammingModel(model))return <ProgrammingLab model={model} values={values} change={change}/>;
   if(isOrderModel(model))return <OrderLab model={model} values={values} change={change}/>;
   return <DirectedLab model={model} values={values} change={change}/>;
