@@ -458,6 +458,7 @@ import {p1CirclesLabs} from "./public-p1-circles-tools";
 import {p1ChordsLabs} from "./public-p1-chords-tools";
 import {p1CrossingsLabs} from "./public-p1-crossings-tools";
 import {p1RadiansLabs} from "./public-p1-radians-tools";
+import {p1ArcsLabs} from "./public-p1-arcs-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -877,6 +878,7 @@ export const activities={
   ...p1ChordsLabs,
   ...p1CrossingsLabs,
   ...p1RadiansLabs,
+  ...p1ArcsLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

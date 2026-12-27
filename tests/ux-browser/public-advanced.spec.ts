@@ -17,6 +17,7 @@ import {p1CirclesDeck} from "../../src/lib/public-p1-circles-deck";
 import {p1ChordsDeck} from "../../src/lib/public-p1-chords-deck";
 import {p1CrossingsDeck} from "../../src/lib/public-p1-crossings-deck";
 import {p1RadiansDeck} from "../../src/lib/public-p1-radians-deck";
+import {p1ArcsDeck} from "../../src/lib/public-p1-arcs-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -72,6 +73,64 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1ArcsDeck,"Question 1 of 17",[
+  [1,[5,8,2,2],/Straight 5 cm, still curved 5 cm/],
+  [5,[15,8,1,2],/Turn fraction 5\/8.*Arc 10π/],
+  [10,[6,12,12,2],/Angles 2 rad and 1 rad/],
+  [15,[7,12,2,2],/Whole perimeter 45 cm/],
+  [20,[8,9,1,2],/Arc 12π.*18 \+ 12π/],
+  [24,[16,9,0,2],/Distance 24π.*revolutions: 1/]
+]);
+
+test("9709 P1 4.2 touch straightens a tape, completes a boundary and rolls two full turns",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1ArcsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1ArcsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-arcs-report]");
+  await visit(3);
+  await tap("Pull tape");
+  await tap("Pull tape");
+  await expect(report).toContainText("Straight 10 cm, still curved 0 cm");
+  await expect(svg.locator("[data-curved]")).toHaveCount(0);
+  await visit(5);
+  await tap("Swap units");
+  await expect(report).toContainText("Arc 7π cm");
+  await visit(10);
+  await touch(50);
+  await expect(report).toContainText("First angle larger");
+  await expect(svg.locator("[data-arc]")).toHaveCount(2);
+  await visit(15);
+  await tap("Arc only");
+  await expect(report).toContainText("Walked 15 cm");
+  await tap("Add radius");
+  await tap("Add radius");
+  await expect(svg.locator("[data-side]")).toHaveCount(2);
+  await visit(20);
+  await tap("Minor arc");
+  await expect(report).toContainText("Arc 5π cm");
+  await visit(27);
+  await touch(390);
+  await expect(report).toContainText("Distance 28π cm");
+  await expect(svg.locator("[data-revolution=true]")).toHaveCount(3);
+  await touch(50);
+  await expect(report).toContainText("Distance 0 cm");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
