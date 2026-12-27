@@ -35,6 +35,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/parallel-perpendicular-and-exceptional-lines",id:"p1Directions",anchor:"show",topic:"orig_coordinate_geometry_parallel_perpendicular"},
   {programme:"9709",paper:"p1",section:"3.4",name:"Circle equations, centres and tangents",
     path:"/lessons/9709/p1/circle-equations-centres-and-tangents",id:"p1Circles",anchor:"show",topic:"orig_coordinate_geometry_circles"},
+  {programme:"9709",paper:"p1",section:"3.5",name:"Line–circle intersections, chords and tangency",
+    path:"/lessons/9709/p1/line-circle-intersections-chords-and-tangency",id:"p1Chords",anchor:"show",topic:"orig_coordinate_geometry_line_circle"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

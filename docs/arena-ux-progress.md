@@ -4093,3 +4093,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 5 rows 4–5 and 9709 §1.3. Seven worked examples and 30 original questions, 21 timed. Six experiments on translations, diameter symmetry, expansion, completing squares, the perpendicular bisector of a chord and the tangent at a point. Includes a single point and an empty real set.
 - Independently checked the 30 answers, seven examples and three follow-up tasks. Compared 22,260 existing prompts and four Coordinate geometry files. Verified 665 activity keys, all 8,973 SVG states, 187 Night states, 78 drag positions and 185 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,501 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 71 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 P1 Coordinate geometry · 3.5 Line–circle intersections, chords and tangency
+
+- Linked `/lessons/9709/p1/line-circle-intersections-chords-and-tangency` to `orig_coordinate_geometry_line_circle`. Checked the P1 book, direct starts and the original Quadratics pilot at both widths.
+- Pure Mathematics 1 SoW table 5 row 5 and 9709 §1.3. Seven worked examples and 30 original questions, 21 timed. Six experiments compare horizontal and vertical slices, substitution, the discriminant, chord symmetry, a sliding tangent and right angles on a diameter. Exact intersections include surds.
+- Independently verified 30 answers, seven examples and three follow-up tasks. Compared 22,290 prompts and four Coordinate geometry files. Checked 671 activity keys, all 5,544 SVG states, 183 Night states, 96 drag positions and 199 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,503 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 68 mappings and 22 local table checksums matched.

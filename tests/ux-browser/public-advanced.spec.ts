@@ -14,6 +14,7 @@ import {p1StraightsDeck} from "../../src/lib/public-p1-straights-deck";
 import {p1DistancesDeck} from "../../src/lib/public-p1-distances-deck";
 import {p1DirectionsDeck} from "../../src/lib/public-p1-directions-deck";
 import {p1CirclesDeck} from "../../src/lib/public-p1-circles-deck";
+import {p1ChordsDeck} from "../../src/lib/public-p1-chords-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -69,6 +70,65 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1ChordsDeck,"Question 1 of 17",[
+  [1,[-6,2,0,2],/Tangent/],
+  [5,[8,4,2,2],/No intersection/],
+  [10,[-10,5,2,2],/Tangent.*Discriminant 0/],
+  [15,[3,3,3,2],/Midpoint \(-1\/2, 9\/2\).*Chord length squared 34/],
+  [20,[4,1,0,2],/Midpoint \(12\/5, 16\/5\)/],
+  [24,[0,2,1,2],/Only the chosen endpoint/]
+]);
+
+test("9709 P1 3.5 touch follows a secant to contact and checks when a triangle disappears",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1ChordsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1ChordsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-chords-report]");
+  const intersections=svg.locator("[data-intersection]");
+  await visit(1);
+  await expect(intersections).toHaveCount(2);
+  await touch(390);
+  await expect(intersections).toHaveCount(0);
+  await visit(5);
+  await tap("Change gradient");
+  await expect(report).toContainText("Two intersections");
+  await visit(12);
+  await expect(intersections).toHaveCount(1);
+  await touch(220);
+  await expect(report).toContainText("Discriminant 400");
+  await visit(15);
+  await expect(svg.locator("[data-corner]")).toHaveCount(1);
+  await touch(220);
+  await expect(report).toContainText("Chord length squared 100");
+  await expect(svg.locator("[data-corner]")).toHaveCount(0);
+  await visit(20);
+  await expect(report).toContainText("Contact (3, 4)");
+  await tap("Next direction");
+  await expect(report).toContainText("Contact (4, -3)");
+  await visit(24);
+  await expect(svg.locator("[data-triangle]")).toHaveCount(1);
+  await touch(220);
+  await expect(report).toContainText("No third point");
+  await tap("Next diameter");
+  await expect(report).toContainText("Tangent");
+  await expect(svg.locator("[data-triangle]")).toHaveCount(0);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
