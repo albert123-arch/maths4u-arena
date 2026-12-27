@@ -68,6 +68,7 @@ import {amScaledWavesDeck} from "../../src/lib/public-am-scaled-waves-deck";
 import {amTangentGraphsDeck} from "../../src/lib/public-am-tangent-graphs-deck";
 import {amTrigIdentitiesDeck} from "../../src/lib/public-am-trig-identities-deck";
 import {amIntervalTrigDeck} from "../../src/lib/public-am-interval-trig-deck";
+import {amMixedTrigDeck} from "../../src/lib/public-am-mixed-trig-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1676,6 +1677,61 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amMixedTrigDeck,"A squared equation has two signs",[
+  [1,[0,2,0,2,0,2],/Reject 2.+2 solutions · x values 30°, 150°/],
+  [7,[1,5,1,0,0,2],/4 solutions · x values 0°, 120°, 240°, 360°/],
+  [12,[1,5,0,6,0,2],/2 solutions · x values 90°, 270°/],
+  [17,[2,3,0,0,0,2],/t values none.+0 solutions/],
+  [23,[4,3,1,0,0,0,2],/u values 60°, 240°, 420°.+3 solutions · x values 10°, 70°, 130°/]
+]);
+
+test("0606 10.5b touch separates ratio roots, legal angles and a shifted boundary",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amMixedTrigDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amMixedTrigDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-mixed-result]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(3);
+  await touch(380,150);
+  await expect(svg).toContainText("t = 2 · P(t) = 0");
+  await expect(result).toContainText("Reject 2");
+  await tap("Next equation");
+  await expect(lab.locator("[data-mixed-root]")).toHaveCount(1);
+  await expect(result).toContainText("2 solutions");
+  await visit(8);
+  await tap("Exclude right end");
+  await expect(lab.locator("[data-open]")).toHaveCount(1);
+  await expect(result).toContainText("3 solutions · x values 0°, 120°, 240°");
+  await visit(12);
+  await touch(220,87);
+  await expect(svg).toContainText("90° · outside domain");
+  await tap("Switch ratio");
+  await expect(svg).toContainText("90° · allowed, misses target");
+  await visit(17);
+  await expect(lab.locator("[data-candidate]")).toHaveCount(4);
+  await expect(lab.locator("[data-blocked]")).toHaveCount(2);
+  await touch(220,255);
+  await expect(svg).toContainText("180° · outside domain");
+  await visit(26);
+  await tap("Include right end");
+  await expect(result).toContainText("4 solutions · x values 0, π/3, 2π/3, π");
+  await tap("Next multiplier");
+  await expect(result).toContainText("2 solutions · x values 0, π");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
