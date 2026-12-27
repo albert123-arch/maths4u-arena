@@ -4086,3 +4086,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 5 row 3 and 9709 §1.3. Six worked examples and 30 original questions, 21 timed. Five experiments on intercepts and coincidence, quarter turns, lines through a point, the exceptional axes and perpendicular bisectors. Includes a proof by rotation and a Pythagoras check.
 - Checked 30 keys, six worked examples and three follow-up tasks independently. Compared 22,230 existing prompts and four Coordinate geometry files. Verified 659 activity keys, all 5,124 SVG states, 129 Night states, 45 drag positions and 201 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,499 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 65 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 P1 Coordinate geometry · 3.4 Circle equations, centres and tangents
+
+- Linked `/lessons/9709/p1/circle-equations-centres-and-tangents` to `orig_coordinate_geometry_circles`. Checked the P1 book, direct starts and the existing Quadratics pilot at both widths.
+- Pure Mathematics 1 SoW table 5 rows 4–5 and 9709 §1.3. Seven worked examples and 30 original questions, 21 timed. Six experiments on translations, diameter symmetry, expansion, completing squares, the perpendicular bisector of a chord and the tangent at a point. Includes a single point and an empty real set.
+- Independently checked the 30 answers, seven examples and three follow-up tasks. Compared 22,260 existing prompts and four Coordinate geometry files. Verified 665 activity keys, all 8,973 SVG states, 187 Night states, 78 drag positions and 185 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,501 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 71 mappings and 22 local table checksums matched.

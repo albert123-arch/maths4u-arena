@@ -13,6 +13,7 @@ import {p1TransformationsDeck} from "../../src/lib/public-p1-transformations-dec
 import {p1StraightsDeck} from "../../src/lib/public-p1-straights-deck";
 import {p1DistancesDeck} from "../../src/lib/public-p1-distances-deck";
 import {p1DirectionsDeck} from "../../src/lib/public-p1-directions-deck";
+import {p1CirclesDeck} from "../../src/lib/public-p1-circles-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -68,6 +69,69 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1CirclesDeck,"Question 1 of 18",[
+  [1,[-2,3,4,2],/Squared radius 16.*Horizontal range -6 to 2/],
+  [5,[1,2,4,2],/Opposite point \(-5, 0\)/],
+  [10,[-3,4,5,2],/Constant 0.*On the circle/],
+  [15,[7,2,1,2],/No real points.*Minimum of left side: 2/],
+  [20,[-2,1,1,2],/CA² = 34.*CB² = 18.*inside/],
+  [24,[6,4,1,2],/Tangent: x\+4=0/]
+]);
+
+test("9709 P1 3.4 touch tests a diameter, a collapsing circle, a chord and two tangents",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1CirclesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1CirclesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-circles-report]");
+  await visit(1);
+  await touch(220);
+  await expect(report).toContainText("Centre (0, -2)");
+  await tap("Change radius");
+  await expect(svg.locator("[data-circle]")).toHaveAttribute("data-circle","1");
+  await visit(7);
+  await expect(svg.locator("[data-point=opposite]")).toHaveCount(1);
+  await touch(220);
+  await expect(svg.locator("[data-point=opposite]")).toHaveCount(0);
+  await expect(report).toContainText("Inside");
+  await visit(12);
+  await expect(report).toContainText("Constant 0");
+  await tap("Change radius");
+  await expect(report).toContainText("Outside");
+  await visit(17);
+  await expect(report).toContainText("One point");
+  await expect(svg.locator("[data-circle]")).toHaveCount(0);
+  await touch(50);
+  await expect(svg.locator("[data-circle]")).toHaveAttribute("data-circle","15");
+  await touch(390);
+  await expect(report).toContainText("No real points");
+  await visit(20);
+  await touch(390);
+  await expect(report).toContainText("Both points");
+  await tap("Change offset");
+  await expect(report).toContainText("B lies inside");
+  await visit(24);
+  await touch(50);
+  await expect(svg.locator("[data-tangent]")).toHaveAttribute("data-tangent","x-3=0");
+  await expect(svg.locator("[data-corner]")).toHaveCount(1);
+  await touch(390);
+  await expect(report).toContainText("Tangent: 4x-3y-14=0");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
