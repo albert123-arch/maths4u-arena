@@ -20,7 +20,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
-    path:"/lessons/9709/s1/inverse-normal-and-unknown-parameters",id:"s1Inverse",anchor:"show",topic:"orig_9709_s1_norm_inverse_normal"}
+    path:"/lessons/9709/s1/inverse-normal-and-unknown-parameters",id:"s1Inverse",anchor:"show",topic:"orig_9709_s1_norm_inverse_normal"},
+  {programme:"9709",paper:"s1",section:"8.4",name:"Normal areas in probability models",
+    path:"/lessons/9709/s1/normal-areas-in-probability-models",id:"s1NormalModels",anchor:"show",topic:"orig_9709_s1_norm_normal_models"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

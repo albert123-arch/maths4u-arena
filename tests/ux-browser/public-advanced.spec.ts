@@ -7,6 +7,7 @@ import {p1SimultaneousDeck} from "../../src/lib/public-p1-simultaneous-deck";
 import {p1DisguisedDeck} from "../../src/lib/public-p1-disguised-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
+import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
 
 test.beforeEach(async({context,baseURL})=>localOnly(context,baseURL));
 
@@ -57,6 +58,62 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1NormalModelsDeck,"Question 1 of 12",[
+  [1,[15,2,1,2],/Conditional probability ≈ 0\.4209/],
+  [6,[0,2,1,2],/Both 0\.1915\. Given 0\.6247/],
+  [11,[12,1,1,2],/P\(A given a hit\) ≈ 0\.3225/],
+  [17,[10,2,2,2],/At least one ≈ 0\.2922/],
+  [22,[10,6,4,2],/At least two ≈ 0\.2441/]
+]);
+
+test("9709 S1 8.4 touch clips a condition, changes the source and selects independent count events",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1NormalModelsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1NormalModelsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]"),selected=svg.locator('[data-selected="true"]');
+  await visit(1);
+  await tap("Overlap");
+  await touch(50);
+  await expect(report).toContainText("Conditional probability ≈ 1.0000");
+  await visit(6);
+  await touch(50);
+  await tap("Overlap");
+  await expect(svg.locator("[data-area]")).toHaveCount(0);
+  await touch(390);
+  await expect(report).toContainText("Conditional probability ≈ 1.0000");
+  await visit(12);
+  await tap("Highlight A");
+  await expect(report).toContainText("A and hit ≈ 0.0952");
+  await touch(50);
+  await expect(report).toContainText("P(hit) ≈ 0.5000");
+  await visit(17);
+  await tap("Exactly one");
+  await expect(selected).toHaveCount(2);
+  await tap("At least one");
+  await expect(selected).toHaveCount(3);
+  await visit(23);
+  await tap("At least two");
+  await expect(selected).toHaveCount(3);
+  await tap("Change trial count");
+  await expect(selected).toHaveCount(4);
+  await expect(lab.getByRole("table").getByRole("row")).toHaveCount(7);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
