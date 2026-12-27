@@ -45,6 +45,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/arc-length-sector-perimeter-and-rolling-distance",id:"p1Arcs",anchor:"show",topic:"orig_circular_measure_arc_length"},
   {programme:"9709",paper:"p1",section:"4.3",name:"Sector area and reconstruction",
     path:"/lessons/9709/p1/sector-area-and-reconstruction",id:"p1SectorArea",anchor:"show",topic:"orig_circular_measure_sector_area"},
+  {programme:"9709",paper:"p1",section:"4.4",name:"Chords, triangles and circular segments",
+    path:"/lessons/9709/p1/chords-triangles-and-circular-segments",id:"p1Segments",anchor:"show",topic:"orig_circular_measure_segments"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

@@ -4129,3 +4129,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 6 row 3 and 9709 §1.4. Six worked examples and 30 original questions, 21 timed. Five experiments show disc fractions, similar sectors, inscribed triangles, a target area and equal-perimeter designs. The area graph excludes impossible sector angles.
 - Independently checked all 30 answers, six examples and three follow-up tasks. Compared 22,410 prompts and four Circular measure files. Verified 692 activity keys, all 8,904 SVG states, 194 Night states, 90 drag positions and 106 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,511 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Circular measure · 4.4 Chords, triangles and circular segments
+
+- Linked `/lessons/9709/p1/chords-triangles-and-circular-segments` to `orig_circular_measure_segments` in the public P1 book. Checked direct starts and navigation to the original Quadratics pilot.
+- Pure Mathematics 1 SoW table 6 row 3 and 9709 §1.4. Six examples and 30 original questions, 21 timed. Bisect a chord, reject impossible lengths, compare supplementary angles, separate the triangle and slide a cut across a disc to check areas and boundaries.
+- Independently checked 30 answers, six examples and three follow-up problems. Compared 22,440 prompts and four Circular measure files. Verified 697 activity keys, all 6,765 SVG states, 187 Night states, 75 drag positions and 101 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,513 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 66 mappings and 22 local table checksums matched.

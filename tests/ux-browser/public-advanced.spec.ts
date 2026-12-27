@@ -19,6 +19,7 @@ import {p1CrossingsDeck} from "../../src/lib/public-p1-crossings-deck";
 import {p1RadiansDeck} from "../../src/lib/public-p1-radians-deck";
 import {p1ArcsDeck} from "../../src/lib/public-p1-arcs-deck";
 import {p1SectorAreaDeck} from "../../src/lib/public-p1-sector-area-deck";
+import {p1SegmentsDeck} from "../../src/lib/public-p1-segments-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -74,6 +75,62 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1SegmentsDeck,"Question 1 of 15",[
+  [1,[8,10,1,2],/AB ≈ 17\.3205 cm.*OM ≈ 5 cm/],
+  [6,[20,9,1,2],/Impossible chord.*18 cm/],
+  [11,[2,12,1,2],/Triangle ≈ 36 cm².*150°/],
+  [16,[1,12,2,2],/Segment ≈ 0\.2146 cm²/],
+  [21,[-6,5,1,2],/Area ≈ 67\.3574 cm².*30\.143 cm/]
+]);
+
+test("9709 P1 4.4 touch bisects a chord, switches arcs and traces both pieces",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1SegmentsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1SegmentsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-segments-report]");
+  await visit(1);
+  await tap("Show midpoint");
+  await expect(svg.getByText("M",{exact:true})).toBeVisible();
+  await expect(report).toContainText("Half chord 7 cm");
+  await visit(6);
+  await tap("Long arc");
+  await expect(report).toContainText("49.9618 cm");
+  await touch(390);
+  await expect(svg.locator("[data-too-long]")).toHaveCount(1);
+  await visit(11);
+  await tap("Compare angles");
+  await expect(svg.locator("[data-compare]")).toHaveCount(2);
+  await expect(report).toContainText("Maximum area");
+  await visit(16);
+  await tap("Lift triangle");
+  await expect(svg.locator("[data-remove]")).toHaveCount(1);
+  await tap("Keep segment");
+  await expect(svg.locator("[data-segment]")).toHaveCount(1);
+  await visit(21);
+  await tap("Trace boundary");
+  await touch(50);
+  await expect(svg).toHaveAccessibleName(/Major segment/);
+  await touch(220);
+  await expect(svg).toHaveAccessibleName(/Semicircle/);
+  await touch(390);
+  await expect(svg).toHaveAccessibleName(/Minor segment/);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
