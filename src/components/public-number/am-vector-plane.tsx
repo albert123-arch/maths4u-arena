@@ -32,8 +32,8 @@ export function railValue(x:number,lo:number,hi:number){
   return Math.max(lo,Math.min(hi,Math.round(lo+(hi-lo)*(x-50)/340)));
 }
 
-export function RailPlot({title,desc,children,lo,hi,probe,move,caption}:{
-  title:string;desc:string;children:ReactNode;lo:number;hi:number;probe:number;move:(n:number)=>void;caption:string;
+export function RailPlot({title,desc,children,lo,hi,probe,move,caption,formatTick}:{
+  title:string;desc:string;children:ReactNode;lo:number;hi:number;probe:number;move:(n:number)=>void;caption:string;formatTick?:(n:number)=>string|number;
 }){
   const place=(n:number)=>50+340*(n-lo)/(hi-lo);
   function drag(e:PointerEvent<SVGSVGElement>){
@@ -52,7 +52,7 @@ export function RailPlot({title,desc,children,lo,hi,probe,move,caption}:{
     <path className={s.axis} d="M50 368H390"/>
     {Array.from({length:hi-lo+1},(_,k)=>k+lo).map(t=><path className={s.axis} key={t} d={"M"+place(t)+" 363v10"}/>)}
     <circle className={s.partner} r="9" data-probe={probe} cx={place(probe)} cy="368"/>
-    {[lo,hi].map(t=><text key={t} x={place(t)} y="396">{t}</text>)}
+    {[lo,hi].map(t=><text key={t} x={place(t)} y="396">{formatTick?formatTick(t):t}</text>)}
   </svg>;
 }
 

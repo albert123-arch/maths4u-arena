@@ -4,6 +4,7 @@ import {p1SquareDeck} from "../../src/lib/public-p1-square-deck";
 import {p1DiscriminantDeck} from "../../src/lib/public-p1-discriminant-deck";
 import {p1InequalitiesDeck} from "../../src/lib/public-p1-inequalities-deck";
 import {p1SimultaneousDeck} from "../../src/lib/public-p1-simultaneous-deck";
+import {p1DisguisedDeck} from "../../src/lib/public-p1-disguised-deck";
 
 test.beforeEach(async({context,baseURL})=>localOnly(context,baseURL));
 
@@ -54,6 +55,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1DisguisedDeck,"Question 1 of 16",[
+  [1,[0,1,2],/Trial only\. 1 matching input\. 4 distinct solutions/],
+  [6,[-3,2,2],/Impossible level\. 0 matching inputs/],
+  [12,[-8,2,2],/Valid level\. 1 matching input\. 3 distinct solutions/],
+  [17,[1,1,2],/Valid level\. 2 matching inputs\. 4 distinct solutions/],
+  [23,[0,3,2],/Trial only\. 0 matching inputs\. 4 distinct solutions/]
+]);
+
+test("9709 P1 1.6 touch scans a level and checks impossible, repeated and endpoint cases",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1DisguisedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1DisguisedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const points=svg.locator("[data-input]"),report=lab.locator("[data-input-report]");
+  await visit(1);
+  await touch(50);
+  await expect(points).toHaveCount(0);
+  await tap("Root 2");
+  await expect(points).toHaveCount(2);
+  await visit(7);
+  await expect(report).toContainText("Impossible level");
+  await expect(report).toContainText("1 distinct solution in total");
+  await expect(svg.locator('text[y="396"]')).toHaveText(["-3","4"]);
+  await tap("Root 2");
+  await expect(points).toHaveCount(1);
+  await visit(13);
+  await expect(points).toHaveCount(1);
+  await tap("Root 2");
+  await expect(points).toHaveCount(2);
+  await visit(30);
+  await tap("Root 2");
+  await expect(points).toHaveCount(1);
+  await expect(lab.getByRole("table")).toContainText("60°, 300°");
+  await visit(23);
+  await touch(220);
+  await expect(points).toHaveCount(0);
+  await touch(390);
+  await expect(points).toHaveCount(2);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
