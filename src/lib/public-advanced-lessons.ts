@@ -29,6 +29,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/translations-reflections-and-stretches",id:"p1Transformations",anchor:"show",topic:"orig_functions_transformations"},
   {programme:"9709",paper:"p1",section:"3.1",name:"Straight-line equations, intercepts and intersections",
     path:"/lessons/9709/p1/straight-line-equations-intercepts-and-intersections",id:"p1Straights",anchor:"show",topic:"orig_coordinate_geometry_straight_lines"},
+  {programme:"9709",paper:"p1",section:"3.2",name:"Distances, midpoints and diameter geometry",
+    path:"/lessons/9709/p1/distances-midpoints-and-diameter-geometry",id:"p1Distances",anchor:"show",topic:"orig_coordinate_geometry_distance_midpoint"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

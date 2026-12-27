@@ -4072,3 +4072,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 5 rows 2–3 and 9709 §1.3. Six worked examples and 30 original questions, 21 timed. Five experiments join points, rotate a line, compare equation forms, locate axis intercepts and distinguish zero, one and infinitely many common points.
 - Independently verified all answers, examples and three follow-up tasks, including exact fractions and vertical lines. Compared 22,170 prompts and four Coordinate geometry files. Checked 648 activity keys, 5,421 SVG states, 139 Night states, 49 drag positions and 167 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,495 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 P1 Coordinate geometry · 3.2 Distances, midpoints and diameter geometry
+
+- Linked `/lessons/9709/p1/distances-midpoints-and-diameter-geometry` to `orig_coordinate_geometry_distance_midpoint` in the P1 book. Checked the new lesson link and the existing Quadratics pilot at both widths.
+- Pure Mathematics 1 SoW table 5 row 3 and 9709 §1.3. Six worked examples and 30 original questions, 21 timed. Six experiments compare signed changes with lengths, locate and reverse a midpoint, vary a fixed distance, test equidistance and draw the right angle on a diameter.
+- Independently verified all answers, examples and three follow-up tasks, including surds and both roots. Compared 22,200 prompts and four Coordinate geometry files. Checked 654 activity keys, 8,343 SVG states, 186 Night states, 63 drag positions and 185 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,497 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
