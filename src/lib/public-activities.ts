@@ -399,6 +399,7 @@ import {amFunctionNotationLabs} from "./public-am-function-notation-tools";
 import {amModulusGraphsLabs} from "./public-am-modulus-graphs-tools";
 import {amModulusWavesLabs} from "./public-am-modulus-waves-tools";
 import {amInverseExistenceLabs} from "./public-am-inverse-existence-tools";
+import {amInverseRulesLabs} from "./public-am-inverse-rules-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -754,6 +755,7 @@ export const activities={
   ...amModulusGraphsLabs,
   ...amModulusWavesLabs,
   ...amInverseExistenceLabs,
+  ...amInverseRulesLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

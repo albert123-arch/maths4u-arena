@@ -76,6 +76,7 @@ import {amFunctionNotationDeck} from "../../src/lib/public-am-function-notation-
 import {amModulusGraphsDeck} from "../../src/lib/public-am-modulus-graphs-deck";
 import {amModulusWavesDeck} from "../../src/lib/public-am-modulus-waves-deck";
 import {amInverseExistenceDeck} from "../../src/lib/public-am-inverse-existence-deck";
+import {amInverseRulesDeck} from "../../src/lib/public-am-inverse-rules-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1684,6 +1685,64 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amInverseRulesDeck,"Find and use an inverse function",[
+  [1,[2,3,-2,1,2],/f⁻¹\(−2\) = −5\/4/],
+  [6,[3,4,3,3,2],/f⁻¹\(3\) = −5\/2/],
+  [12,[2,-1,2,2,1,2],/x ≠ 2 · y ≠ −1.+excluded input/],
+  [17,[3,2,1,-2,1,2],/x ≠ 1 · y ≠ 2.+y = 8\/3/],
+  [23,[1,1,0,0,1,2],/This input alone works.+Wrong candidate/]
+]);
+
+test("0606 1.6a touch undoes a rule, tests both gaps and rejects a single matching input",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amInverseRulesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amInverseRulesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const result=lab.locator("[data-rule-result]"),svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number,y:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:y*box!.height/402}});
+  };
+  await visit(1);
+  await expect(result).toContainText("f⁻¹(4) = 2");
+  await tap("Forward machine");
+  await touch(304,273);
+  await expect(result).toContainText("f(2) = 4");
+  await visit(6);
+  await expect(lab.locator("[data-algebra] tr")).toHaveCount(4);
+  await tap("Next denominator");
+  await expect(lab.locator("[data-stage]")).toHaveText(["2","4","2","2/3"]);
+  await visit(13);
+  await expect(lab.locator("[data-branch]")).toHaveCount(2);
+  await expect(lab.locator("[data-probe]")).toHaveCount(0);
+  await tap("Show inverse");
+  await expect(lab.locator("[data-gap]")).toHaveAttribute("data-gap","-2");
+  await expect(lab.locator("[data-probe]")).toHaveCount(1);
+  await tap("Test the gap");
+  await expect(result).toContainText("excluded input");
+  await visit(17);
+  await tap("Show inverse");
+  await expect(result).toContainText("y = 4");
+  await touch(286,160);
+  await expect(lab.locator("[data-probe]")).toHaveCount(0);
+  await visit(23);
+  await expect(result).toContainText("This input alone works");
+  await tap("Swap order");
+  await expect(result).toContainText("Fails at this input");
+  await tap("Next candidate");
+  await tap("Next candidate");
+  await expect(result).toContainText("Inverse confirmed");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

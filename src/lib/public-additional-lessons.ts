@@ -155,7 +155,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"1.4b",name:"Cubic and trigonometric modulus graphs",
     path:"/lessons/0606/cubic-and-trigonometric-modulus-graphs",id:"amModulusWaves",anchor:"show",topic:"addmaths-0606-functions-modulus-graphs"},
   {programme:"0606",section:"1.5",name:"When an inverse exists",
-    path:"/lessons/0606/when-an-inverse-exists",id:"amInverseExistence",anchor:"show",topic:"addmaths-0606-functions-restricted-inverses"}
+    path:"/lessons/0606/when-an-inverse-exists",id:"amInverseExistence",anchor:"show",topic:"addmaths-0606-functions-restricted-inverses"},
+  {programme:"0606",section:"1.6a",name:"Linear and reciprocal inverses",
+    path:"/lessons/0606/linear-and-reciprocal-inverses",id:"amInverseRules",anchor:"show",topic:"addmaths-0606-functions-inverse-rules"}
 ];
 
 export const additionalBook={
