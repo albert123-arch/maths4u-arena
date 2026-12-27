@@ -231,7 +231,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.13c",name:"Area between a curve and the axis",
     path:"/lessons/0606/area-between-a-curve-and-the-axis",id:"amAxisAreas",anchor:"show",topic:"addmaths-0606-int-area-axis"},
   {programme:"0606",section:"14.13d",name:"Area between curves",
-    path:"/lessons/0606/area-between-curves",id:"amBetweenCurves",anchor:"show",topic:"addmaths-0606-int-between-curves"}
+    path:"/lessons/0606/area-between-curves",id:"amBetweenCurves",anchor:"show",topic:"addmaths-0606-int-between-curves"},
+  {programme:"0606",section:"14.14a",name:"Displacement, velocity and acceleration",
+    path:"/lessons/0606/displacement-velocity-and-acceleration",id:"amMotionDerivatives",anchor:"show",topic:"addmaths-0606-kinematic-derivatives"}
 ];
 
 export const additionalBook={

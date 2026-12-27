@@ -114,6 +114,7 @@ import {amDefiniteIntegralsDeck} from "../../src/lib/public-am-definite-integral
 import {amSuppliedIntegralsDeck} from "../../src/lib/public-am-supplied-integrals-deck";
 import {amAxisAreasDeck} from "../../src/lib/public-am-axis-areas-deck";
 import {amBetweenCurvesDeck} from "../../src/lib/public-am-between-curves-deck";
+import {amMotionDerivativesDeck} from "../../src/lib/public-am-motion-derivatives-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1722,6 +1723,62 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amMotionDerivativesDeck,"Find motion from a position function",[
+  [1,[6,2,0,2],/s = −3 m · v = 2 m\/s · a = 0 m\/s²/],
+  [6,[3,3,1,2],/v = −27\/2 m\/s · a = 0 m\/s²/],
+  [11,[4,2,2,2],/v = −11 m\/s · a = −2 m\/s²/],
+  [16,[3,7,1,2],/s = 9\/2 m · v = 0 m\/s · a = 0 m\/s²/],
+  [22,[6,6,1,2],/v = −9 m\/s · a = −6 m\/s²/]
+]);
+
+test("0606 14.14a touch compares tangent and chord then distinguishes a reversal from a pause",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amMotionDerivativesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amMotionDerivativesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-travel-report]"),arrow=lab.locator("[data-travel-arrow]");
+  await visit(4);
+  await expect(lab.locator("[data-travel-rates]")).toContainText("gradient is −2 m/s");
+  await expect(lab.locator("[data-travel-rates]")).toContainText("average rate −1 m/s");
+  await tap("Velocity");
+  await expect(lab.locator("[data-travel-rates]")).toContainText("gradient is 2 m/s²");
+  await tap("Acceleration");
+  await expect(svg.locator("[data-travel-tangent]")).toHaveCount(0);
+  await visit(17);
+  await expect(arrow).toHaveCount(0);
+  await tap("Back 0.5 s");
+  await expect(arrow).toHaveAttribute("data-travel-arrow","1");
+  await tap("Ahead 0.5 s");
+  await tap("Ahead 0.5 s");
+  await expect(arrow).toHaveAttribute("data-travel-arrow","-1");
+  await visit(18);
+  await expect(arrow).toHaveCount(0);
+  await tap("Back 0.5 s");
+  await expect(arrow).toHaveAttribute("data-travel-arrow","1");
+  await touch(220);
+  await expect(report).toContainText("v = 0 m/s");
+  await tap("Ahead 0.5 s");
+  await expect(arrow).toHaveAttribute("data-travel-arrow","1");
+  await visit(24);
+  await expect(lab.locator("[data-travel-speed]")).toHaveText("Speed 3 m/s · speed decreasing");
+  await touch(220);
+  await expect(report).toContainText("v = 4 m/s · a = 0 m/s²");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
