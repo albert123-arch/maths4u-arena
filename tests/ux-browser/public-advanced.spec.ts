@@ -18,6 +18,7 @@ import {p1ChordsDeck} from "../../src/lib/public-p1-chords-deck";
 import {p1CrossingsDeck} from "../../src/lib/public-p1-crossings-deck";
 import {p1RadiansDeck} from "../../src/lib/public-p1-radians-deck";
 import {p1ArcsDeck} from "../../src/lib/public-p1-arcs-deck";
+import {p1SectorAreaDeck} from "../../src/lib/public-p1-sector-area-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -73,6 +74,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1SectorAreaDeck,"Question 1 of 16",[
+  [1,[7,12,1,2],/Disc fraction 7\/24.*Area 42π/],
+  [6,[6,6,2,2],/Areas 27 cm² and 108 cm²/],
+  [11,[15,8,2,2],/Sector 60 cm².*Angle 15\/8/],
+  [16,[5,5,1,2],/Area 18\.75 cm².*Too large/],
+  [21,[3,20,0,2],/Angle exceeds a full turn.*17 cm is valid/]
+]);
+
+test("9709 P1 4.3 touch doubles a fan, matches a target and tests both perimeter roots",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1SectorAreaDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1SectorAreaDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-sector-area-report]");
+  await visit(1);
+  await tap("Swap units");
+  await expect(report).toContainText("Area 9π cm²");
+  await visit(6);
+  await tap("Change factor");
+  await expect(report).toContainText("Area factor 4");
+  await visit(15);
+  await expect(svg.locator("[data-piece]")).toHaveCount(4);
+  await tap("Double pieces");
+  await expect(svg.locator("[data-piece]")).toHaveCount(8);
+  await visit(16);
+  await expect(report).toContainText("Exact fit");
+  await tap("Hide target");
+  await touch(50);
+  await expect(report).toContainText("Too small");
+  await visit(21);
+  await expect(svg.locator("[data-sector]")).toHaveCount(2);
+  await tap("Area graph");
+  await expect(svg.locator("[data-partner]")).toHaveCount(1);
+  await touch(220);
+  await expect(report).toContainText("Maximum area");
+  await touch(50);
+  await expect(svg.locator("[data-excluded]")).toHaveCount(1);
+  await expect(report).toContainText("Angle exceeds a full turn");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
