@@ -430,6 +430,7 @@ import {amReverseDifferentiationLabs} from "./public-am-reverse-differentiation-
 import {amIntegratingPowersLabs} from "./public-am-integrating-powers-tools";
 import {amLogIntegralsLabs} from "./public-am-log-integrals-tools";
 import {amLinearPowerIntegralsLabs} from "./public-am-linear-power-integrals-tools";
+import {amTrigIntegralsLabs} from "./public-am-trig-integrals-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -816,6 +817,7 @@ export const activities={
   ...amIntegratingPowersLabs,
   ...amLogIntegralsLabs,
   ...amLinearPowerIntegralsLabs,
+  ...amTrigIntegralsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

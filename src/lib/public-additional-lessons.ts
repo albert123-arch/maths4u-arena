@@ -217,7 +217,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.11b",name:"Logarithmic integrals",
     path:"/lessons/0606/logarithmic-integrals",id:"amLogIntegrals",anchor:"show",topic:"addmaths-0606-int-logarithmic"},
   {programme:"0606",section:"14.12a",name:"Powers of a linear expression",
-    path:"/lessons/0606/powers-of-a-linear-expression",id:"amLinearPowerIntegrals",anchor:"show",topic:"addmaths-0606-int-linear-power"}
+    path:"/lessons/0606/powers-of-a-linear-expression",id:"amLinearPowerIntegrals",anchor:"show",topic:"addmaths-0606-int-linear-power"},
+  {programme:"0606",section:"14.12b",name:"Trigonometric integrals",
+    path:"/lessons/0606/trigonometric-integrals",id:"amTrigIntegrals",anchor:"show",topic:"addmaths-0606-int-trigonometric"}
 ];
 
 export const additionalBook={

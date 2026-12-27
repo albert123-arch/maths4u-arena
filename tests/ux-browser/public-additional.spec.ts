@@ -107,6 +107,7 @@ import {amReverseDifferentiationDeck} from "../../src/lib/public-am-reverse-diff
 import {amIntegratingPowersDeck} from "../../src/lib/public-am-integrating-powers-deck";
 import {amLogIntegralsDeck} from "../../src/lib/public-am-log-integrals-deck";
 import {amLinearPowerIntegralsDeck} from "../../src/lib/public-am-linear-power-integrals-deck";
+import {amTrigIntegralsDeck} from "../../src/lib/public-am-trig-integrals-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1715,6 +1716,55 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amTrigIntegralsDeck,"Integrate a trigonometric expression in radians",[
+  [1,[6,1,2,2],/F = 2 · gradient 1 · C = 2/],
+  [6,[3,2,0,2],/F = 0 · gradient −8 · C = 0/],
+  [11,[3,2,1,2],/Excluded x = π\/4 · cosine is zero/],
+  [16,[-3,2,1,2],/target \(2, 3\) · match/],
+  [22,[3,1,2],/point reached · F\(π\/2\) = 5/]
+]);
+
+test("0606 14.12b touch separates height and slope, detects missing angles and matches coefficients",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amTrigIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amTrigIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const integral=lab.locator("[data-wave-integral]");
+  await visit(1);
+  await tap("Raise curve");
+  await expect(integral).toHaveText("F = 1 · gradient 1 · C = 1");
+  await tap("Test zero");
+  await expect(integral).toContainText("F = 0 · gradient 0");
+  await visit(7);
+  await expect(integral).toContainText("gradient −8");
+  await visit(12);
+  await expect(integral).toContainText("Excluded x = π/4");
+  await touch(220);
+  await expect(integral).toContainText("F = 0 · gradient 6");
+  await visit(16);
+  await touch(118);
+  await tap("More sine");
+  await tap("More sine");
+  await expect(lab.locator("[data-wave-pair]")).toContainText("target (2, 3) · match");
+  await visit(22);
+  await touch(322);
+  await expect(lab.locator("[data-wave-height]")).toContainText("point reached · F(π/2) = 5");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
