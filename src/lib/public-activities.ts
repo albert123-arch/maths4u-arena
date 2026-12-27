@@ -466,6 +466,7 @@ import {p1ExactRatiosLabs} from "./public-p1-exact-ratios-tools";
 import {p1TrigGraphsLabs} from "./public-p1-trig-graphs-tools";
 import {p1IdentitiesLabs} from "./public-p1-identities-tools";
 import {p1IntervalsLabs} from "./public-p1-intervals-tools";
+import {p1TrigQuadraticsLabs} from "./public-p1-trig-quadratics-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -893,6 +894,7 @@ export const activities={
   ...p1TrigGraphsLabs,
   ...p1IdentitiesLabs,
   ...p1IntervalsLabs,
+  ...p1TrigQuadraticsLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

@@ -4172,3 +4172,11 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 7 row 6 and 9709 §1.5. Seven worked examples and 30 new questions, 21 timed. Six experiments count level crossings, change endpoint conditions, separate tangent branches, stretch and reverse intervals and recover missing zero factors.
 - Independently checked 30 answers, seven examples and three follow-up tasks. Compared 22,590 prompts and four Trigonometry files. Verified 724 unique activity keys, all 2,448 SVG states, 148 Night states, 72 drag positions and 129 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,523 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 71 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Trigonometry · 5.5 Trigonometric quadratics and complete angle sets
+
+- Linked `/lessons/9709/p1/trigonometric-quadratics-and-complete-angle-sets` to `orig_trigonometry_quadratic_equations`. Checked both widths of the book, reader and original Quadratics pilot.
+- Pure Mathematics 1 SoW table 7 rows 5–6 and 9709 §1.5. Six worked examples and 30 original questions, 21 timed. Five experiments test admissible roots, both signs, substitution by an identity, scaled angles and exclusions from the original equation.
+- Independently checked 30 keys, six examples and three follow-up tasks. Compared 22,620 prompts and four Trigonometry files. Verified 729 unique activity keys, all 1,635 SVG states, 112 Night states, 49 drag positions and 178 no-script KaTeX expressions.
+- Trigonometry review covered table 7 rows 2–6, five 60-minute lessons, 150 questions, 105 timed picks, 32 worked examples and 27 experiments. Checked all five starts, ten book and reader links at both widths, ten Practice snapshots and 349 mappings.
+- TypeScript, ESLint, Webpack, 1,525 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 71 mappings and 22 local table checksums matched.
