@@ -4201,3 +4201,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 8 row 4 and 9709 §1.6. Six worked examples and 30 new questions, 21 timed. Five experiments check every gap, filter parameter roots, compare exact angle conditions and link two APs by term position or sum length.
 - Independently verified 30 keys, six examples and three further tasks. Compared 22,710 other prompts and eight Series files. Checked 744 distinct activity keys, all 3,375 SVG states, 150 Night states, 78 drag positions and 155 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,531 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 62 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Series · 6.4 Geometric conditions, signs and valid domains
+
+- Linked `/lessons/9709/p1/geometric-conditions-signs-and-valid-domains` to `orig_series_trig_geometric`. Checked both widths of the Series book and reader and the original Quadratics pilot.
+- Pure Mathematics 1 SoW table 8 rows 4–5 and 9709 §1.6. Six worked examples and 30 original questions, 21 timed. Five experiments test the actual multiplier, filter parameter roots, explore angles, retain denominator exclusions and compare the limits for both signs.
+- Verified every answer, six examples and three further tasks independently. Compared 22,740 prompts and eight Series files. Checked 749 distinct activity keys, all 3,123 SVG states, 155 Night states, 83 drag positions and 170 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,533 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 69 mappings and 22 local table checksums matched.

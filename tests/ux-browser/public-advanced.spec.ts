@@ -29,6 +29,7 @@ import {p1TrigQuadraticsDeck} from "../../src/lib/public-p1-trig-quadratics-deck
 import {p1ArithmeticDeck} from "../../src/lib/public-p1-arithmetic-deck";
 import {p1GeometricDeck} from "../../src/lib/public-p1-geometric-deck";
 import {p1ApConditionsDeck} from "../../src/lib/public-p1-ap-conditions-deck";
+import {p1GpConditionsDeck} from "../../src/lib/public-p1-gp-conditions-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -84,6 +85,64 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1GpConditionsDeck,"Question 1 of 18",[
+  [1,[-3,1,1,2],/Valid GP.*First product -6.*Second product 9/],
+  [6,[4,1,1,2],/Valid GP.*Ratio 2.*trials · 4/],
+  [11,[2,1,1,2],/Matching trials · π\/6, 5π\/6, 7π\/6, 11π\/6/],
+  [16,[3,1,0,2],/Valid GP.*45°, 135°, 225°, 315°/],
+  [21,[4,1,1,2],/Middle -4.*Sum at 4 is 5.*Limit 16\/3/]
+]);
+
+test("9709 P1 6.4 touch distinguishes a square match from a GP and compares the two limiting totals",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1GpConditionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1GpConditionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-gp-conditions-report]");
+  await visit(3);
+  await expect(svg.locator("[data-product=false]")).toHaveCount(1);
+  await tap("Next case");
+  await touch(390);
+  await expect(report).toContainText("Any real ratio");
+  await visit(7);
+  await expect(report).toContainText("Square test only");
+  await expect(svg.locator("[data-accept=false]")).toHaveCount(1);
+  await tap("Next case");
+  await tap("Next filter");
+  await tap("Next filter");
+  await expect(report).toContainText("Matching trials · 2.");
+  await visit(11);
+  await tap("Radians");
+  await expect(report).toContainText("π/6, 5π/6, 7π/6, 11π/6");
+  await visit(16);
+  await expect(report).toContainText("Original denominator is zero.");
+  await expect(svg.locator("[data-hole]")).toHaveCount(2);
+  await tap("Next case");
+  await expect(svg.locator("[data-accept=true]")).toHaveCount(22);
+  await tap("Require convergence");
+  await expect(svg.locator("[data-accept=true]")).toHaveCount(10);
+  await visit(21);
+  await expect(report).toContainText("Limit 16.");
+  await tap("Switch sign");
+  await expect(report).toContainText("Limit 16/3.");
+  await tap("Next case");
+  await expect(svg.locator("[data-limit]")).toHaveCount(0);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

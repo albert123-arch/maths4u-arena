@@ -470,6 +470,7 @@ import {p1TrigQuadraticsLabs} from "./public-p1-trig-quadratics-tools";
 import {p1ArithmeticLabs} from "./public-p1-arithmetic-tools";
 import {p1GeometricLabs} from "./public-p1-geometric-tools";
 import {p1ApConditionsLabs} from "./public-p1-ap-conditions-tools";
+import {p1GpConditionsLabs} from "./public-p1-gp-conditions-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -901,6 +902,7 @@ export const activities={
   ...p1ArithmeticLabs,
   ...p1GeometricLabs,
   ...p1ApConditionsLabs,
+  ...p1GpConditionsLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,
