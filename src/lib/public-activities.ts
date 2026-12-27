@@ -411,6 +411,7 @@ import {amSegmentRatiosLabs} from "./public-am-segment-ratios-tools";
 import {amVectorLinesLabs} from "./public-am-vector-lines-tools";
 import {amVelocityBearingsLabs} from "./public-am-velocity-bearings-tools";
 import {amVelocityCompositionLabs} from "./public-am-velocity-composition-tools";
+import {amDerivedFunctionLabs} from "./public-am-derived-function-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -778,6 +779,7 @@ export const activities={
   ...amVectorLinesLabs,
   ...amVelocityBearingsLabs,
   ...amVelocityCompositionLabs,
+  ...amDerivedFunctionLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

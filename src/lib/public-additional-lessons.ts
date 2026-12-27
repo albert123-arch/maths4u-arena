@@ -179,7 +179,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"13.4a",name:"Resolving velocity and bearings",
     path:"/lessons/0606/resolving-velocity-and-bearings",id:"amVelocityBearings",anchor:"show",topic:"addmaths-0606-vectors-motion"},
   {programme:"0606",section:"13.4b",name:"Combining velocities and tracking motion",
-    path:"/lessons/0606/combining-velocities-and-tracking-motion",id:"amVelocityComposition",anchor:"show",topic:"addmaths-0606-vectors-motion"}
+    path:"/lessons/0606/combining-velocities-and-tracking-motion",id:"amVelocityComposition",anchor:"show",topic:"addmaths-0606-vectors-motion"},
+  {programme:"0606",section:"14.1",name:"From chords to a derived function",
+    path:"/lessons/0606/from-chords-to-a-derived-function",id:"amDerivedFunction",anchor:"show",topic:"addmaths-0606-d1-gradient"}
 ];
 
 export const additionalBook={
@@ -189,7 +191,7 @@ export const additionalBook={
     "4":"Equations, inequalities and graphs","3":"Factors of polynomials","5":"Simultaneous equations",
     "11":"Permutations and combinations","12":"Series","9":"Circular measure",
     "8":"Coordinate geometry of the circle","10":"Trigonometry","1":"Functions",
-    "13":"Vectors in two dimensions"} as Record<string,string>,
+    "13":"Vectors in two dimensions","14":"Calculus"} as Record<string,string>,
   chapterStarts:additionalLessons.filter(item=>/\.1a?$/.test(item.section))
 };
 

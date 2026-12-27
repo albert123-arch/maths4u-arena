@@ -3777,3 +3777,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - SoW 2025–27 table 30 row 6. Combine velocities, recover a missing contribution and investigate drift and crossing time. Seven pairs of tracks share a clock to test the difference between a crossing and a meeting. Six examples and 21 of 30 questions in 60 minutes.
 - Checked all keys, examples, three further tasks and seven motion scenarios. Compared 20,790 earlier questions and three bank files. Verified 410 model keys, 5,798 sampled diagrams, 220 Night states, 83 touch drag positions and both timed links from the shared reader.
 - TypeScript, ESLint, Webpack, 1,358 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 110 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 0606 Calculus · 14.1 From chords to a derived function
+
+- SoW 2025–27 table 32 row 3 and [0606 syllabus, page 19](https://www.cambridgeinternational.org/Images/662470-2025-2027-syllabus.pdf#page=19). Move the second point on a chord from either side, plot local gradients, change polynomial coefficients and test a cubic. The 60-minute route uses 21 of 30 questions and six examples.
+- Independently checked all answers, examples and three further tasks. Compared 20,820 earlier questions and 11 bank files. Checked 415 model keys, 3,442 sampled diagrams, 133 Night states and 63 drag positions. Separated the lower axis labels and repeated the browser checks after rebuilding.
+- TypeScript, ESLint, Webpack, 1,361 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 161 mappings and 22 local table checksums matched.

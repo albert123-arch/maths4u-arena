@@ -88,6 +88,7 @@ import {amSegmentRatiosDeck} from "../../src/lib/public-am-segment-ratios-deck";
 import {amVectorLinesDeck} from "../../src/lib/public-am-vector-lines-deck";
 import {amVelocityBearingsDeck} from "../../src/lib/public-am-velocity-bearings-deck";
 import {amVelocityCompositionDeck} from "../../src/lib/public-am-velocity-composition-deck";
+import {amDerivedFunctionDeck} from "../../src/lib/public-am-derived-function-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1696,6 +1697,62 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amDerivedFunctionDeck,"Find and interpret a gradient function",[
+  [1,[2,2,1,2],/Step −0.5 · rise −1.75 · chord 3.5/],
+  [6,[-1,4,2],/Left −2.1 · right −1.9/],
+  [11,[3,5,2],/tangent gradient 20 · gradient function 8x−4/],
+  [17,[1,-1,3,-2,2],/tangent gradient 1 · gradient function −2x\+3/],
+  [23,[0,3,0,0,2],/chord 0.0625 .*tangent gradient 0/]
+]);
+
+test("0606 14.1 touch approaches from either side and follows a gradient between two panels",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amDerivedFunctionDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amDerivedFunctionDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-chords]");
+  await visit(1);
+  await tap("Move closer");
+  await expect(out).toContainText("chord 5");
+  await tap("Switch side");
+  await expect(out).toContainText("chord 3");
+  await touch(390);
+  await expect(out).toContainText("chord 3.99");
+  await visit(6);
+  await touch(50);
+  await expect(out).toContainText("Left 2 · right 6");
+  await visit(11);
+  await touch(50);
+  await expect(out).toContainText("tangent gradient −6");
+  const pair=lab.locator('[data-point="0"]');
+  await expect(pair).toHaveCount(2);
+  expect(await pair.first().getAttribute("cx")).toEqual(await pair.last().getAttribute("cx"));
+  await tap("Next curve");
+  await expect(out).toContainText("tangent gradient −8");
+  await visit(17);
+  await tap("Lowest shift");
+  await expect(out).toContainText("P (−2, 0) · tangent gradient −4");
+  await visit(25);
+  await tap("Switch side");
+  await expect(out).toContainText("chord 0.0625");
+  await touch(390);
+  await expect(out).toContainText("chord 0.0001");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 
