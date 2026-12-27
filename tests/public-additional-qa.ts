@@ -59,7 +59,14 @@ export function checkAdditionalHour(deck:Deck,topic:string,hourCount:number,targ
       }
       assert(!assess(q,[...expected,expected[0]]).correct);
     }else{
-      if(expected.every(v=>Number.isInteger(2*Number(v))))assert(assess(q,expected.map(v=>String(2*Number(v))+"/2")).correct);
+      if(q.format==="bearing"){
+        assert(assess(q,expected.map(v=>v+"°")).correct);
+        assert(!assess(q,expected.map(v=>v+"/1")).correct);
+        assert(!assess(q,expected.map(v=>v.padStart(4,"0"))).correct);
+      }else if(q.format==="precision"){
+        assert(!assess(q,expected.map(v=>v+(v.includes(".")?"0":".0"))).correct);
+        assert(!assess(q,expected.map(v=>v+"/1")).correct);
+      }else if(expected.every(v=>Number.isInteger(2*Number(v))))assert(assess(q,expected.map(v=>String(2*Number(v))+"/2")).correct);
       if(expected.length>1&&new Set(expected).size>1){
         if(String(expected)!==String(expected.toReversed()))assert.equal(assess(q,expected.toReversed()).correct,q.format==="set");
         assert(!assess(q,expected.map(()=>expected[0])).correct);
