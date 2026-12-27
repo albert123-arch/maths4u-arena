@@ -101,6 +101,7 @@ import {amTangentNormalsDeck} from "../../src/lib/public-am-tangent-normals-deck
 import {amStationaryPointsDeck} from "../../src/lib/public-am-stationary-points-deck";
 import {amConnectedRatesDeck} from "../../src/lib/public-am-connected-rates-deck";
 import {amSmallIncrementsDeck} from "../../src/lib/public-am-small-increments-deck";
+import {amPracticalOptimisationDeck} from "../../src/lib/public-am-practical-optimisation-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1709,6 +1710,69 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amPracticalOptimisationDeck,"Optimise a geometric model within its physical domain",[
+  [1,[6,5,2],/Maximum 50 m² at x = 5 m/],
+  [8,[3,6,2,2],/Minimum 48 credits at x = 3 m/],
+  [11,[4,4,1,1,2],/Maximum 1024 cm³ at x = 4 cm/],
+  [17,[4,2,2,2],/Minimum 24π cm² at x = 2 cm/],
+  [22,[6,6,4,2],/Maximum 23 × £100 at x = 4 t/]
+]);
+
+test("0606 14.8 touch folds and turns a tray, rotates a can and enforces a cap",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amPracticalOptimisationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amPracticalOptimisationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const out=lab.locator("[data-design-check]");
+  await visit(8);
+  await tap("Restore price");
+  await expect(out).toContainText("Minimum 32 credits at x = 8 m");
+  await tap("Raise price");
+  await tap("Go to optimum");
+  await expect(out).toContainText("Current 64 credits · gradient 0");
+  await visit(11);
+  await expect(lab.locator("[data-cuts] rect")).toHaveCount(6);
+  await tap("Fold tray");
+  const box=lab.locator("[data-container]");
+  await expect(box).toHaveAttribute("data-container","tray");
+  await expect(box.locator("polygon")).toHaveCount(5);
+  for(const n of [11,17]){
+    if(n===17)await visit(17);
+    const prior=await box.innerHTML(),report=await out.innerText();
+    await tap("Turn right");
+    await expect(box).toHaveAttribute("data-turn","60");
+    expect(await box.innerHTML()).not.toBe(prior);
+    expect(await out.innerText()).toBe(report);
+    await tap("Turn left");
+    await expect(box).toHaveAttribute("data-turn","30");
+  }
+  await touch(135);
+  await expect(out).toContainText("Current 54π cm² · gradient 0");
+  await visit(23);
+  await expect(out).toContainText("Outside range");
+  await tap("Upper endpoint");
+  await expect(out).toContainText("Current 51 × £100");
+  await tap("Cap at 4");
+  await expect(out).toContainText("Maximum 39 × £100 at x = 4 t");
+  await tap("Lift cap");
+  await tap("Go to maximum");
+  await expect(out).toContainText("Current 55 × £100 · gradient 0");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

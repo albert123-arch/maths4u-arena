@@ -205,7 +205,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"14.7a",name:"Connected rates of change",
     path:"/lessons/0606/connected-rates-of-change",id:"amConnectedRates",anchor:"show",topic:"addmaths-0606-d1-connected-rates"},
   {programme:"0606",section:"14.7b",name:"Small increments and approximations",
-    path:"/lessons/0606/small-increments-and-approximations",id:"amSmallIncrements",anchor:"show",topic:"addmaths-0606-d1-increments"}
+    path:"/lessons/0606/small-increments-and-approximations",id:"amSmallIncrements",anchor:"show",topic:"addmaths-0606-d1-increments"},
+  {programme:"0606",section:"14.8",name:"Practical optimisation",
+    path:"/lessons/0606/practical-optimisation",id:"amPracticalOptimisation",anchor:"show",topic:"addmaths-0606-d1-optimisation"}
 ];
 
 export const additionalBook={

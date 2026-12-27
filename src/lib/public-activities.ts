@@ -424,6 +424,7 @@ import {amTangentNormalsLabs} from "./public-am-tangent-normals-tools";
 import {amStationaryPointsLabs} from "./public-am-stationary-points-tools";
 import {amConnectedRatesLabs} from "./public-am-connected-rates-tools";
 import {amSmallIncrementsLabs} from "./public-am-small-increments-tools";
+import {amPracticalOptimisationLabs} from "./public-am-practical-optimisation-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -804,6 +805,7 @@ export const activities={
   ...amStationaryPointsLabs,
   ...amConnectedRatesLabs,
   ...amSmallIncrementsLabs,
+  ...amPracticalOptimisationLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,
