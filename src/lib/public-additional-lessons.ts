@@ -149,7 +149,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"1.2",name:"Domain and range",
     path:"/lessons/0606/domain-and-range",id:"amFunctionRanges",anchor:"show",topic:"addmaths-0606-functions-domain-range"},
   {programme:"0606",section:"1.3",name:"Function notation",
-    path:"/lessons/0606/function-notation",id:"amFunctionNotation",anchor:"show",topic:"addmaths-0606-functions-mappings"}
+    path:"/lessons/0606/function-notation",id:"amFunctionNotation",anchor:"show",topic:"addmaths-0606-functions-mappings"},
+  {programme:"0606",section:"1.4a",name:"Linear and quadratic modulus graphs",
+    path:"/lessons/0606/linear-and-quadratic-modulus-graphs",id:"amModulusGraphs",anchor:"show",topic:"addmaths-0606-functions-modulus-graphs"}
 ];
 
 export const additionalBook={
