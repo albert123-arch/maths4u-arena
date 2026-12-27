@@ -83,6 +83,7 @@ import {amInverseGraphsDeck} from "../../src/lib/public-am-inverse-graphs-deck";
 import {amChallengingFunctionsDeck} from "../../src/lib/public-am-challenging-functions-deck";
 import {amVectorNotationDeck} from "../../src/lib/public-am-vector-notation-deck";
 import {amUnitVectorsDeck} from "../../src/lib/public-am-unit-vectors-deck";
+import {amVectorOperationsDeck} from "../../src/lib/public-am-vector-operations-deck";
 
 async function localOnly(context:BrowserContext,baseURL:string|undefined){
   if(!baseURL)throw new Error("Set the Arena preview URL");
@@ -1691,6 +1692,57 @@ test("0606 3.1b touch checks the input, solves for k, identifies missing constra
   await expect(lab.locator("[data-pair]")).toHaveCount(0);
   await expect(lab).toContainText("Infinitely many pairs");
   await fits(page);
+  await ctx.close();
+});
+
+checkAdditional(amVectorOperationsDeck,"End position minus start position",[
+  [1,[-5,3,0,2],/Distance 8 · displacement −2i · length 2/],
+  [6,[2,1,-2,3,1,0,2],/a \+ b = 4j · length 4/],
+  [11,[3,-2,-1,1,1,1,2],/a − b = 4i − 3j · length 5/],
+  [16,[4,3,-3,2],/ka = −6i − 4.5j · length 15\/2/],
+  [21,[2,1,1,-1,3,1,0,2],/3a \+ b = 7i \+ 2j · length √53/]
+]);
+
+test("0606 13.3a touch compares routes and checks weighted arrows",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(amVectorOperationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(amVectorOperationsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const result=lab.locator("[data-resultant]");
+  await visit(1);
+  await tap("Use one line");
+  await expect(result).toContainText("length 7");
+  await touch(118);
+  await expect(result).toContainText("displacement 0");
+  await visit(6);
+  await tap("Swap order");
+  await expect(result).toContainText("2i + j");
+  await visit(11);
+  await tap("Join heads");
+  await expect(result).toContainText("3i − j");
+  await tap("Drag y");
+  await touch(50);
+  await expect(result).toContainText("a − b = 3i ·");
+  await visit(16);
+  await tap("Negate multiplier");
+  await expect(result).toContainText("−6i + 4j");
+  await visit(21);
+  await tap("Drag b multiplier");
+  await touch(220);
+  await expect(result).toContainText("3i − 6j");
+  await fits(page);
+  expect(errors).toEqual([]);
   await ctx.close();
 });
 

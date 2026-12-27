@@ -406,6 +406,7 @@ import {amInverseGraphsLabs} from "./public-am-inverse-graphs-tools";
 import {amChallengingFunctionsLabs} from "./public-am-challenging-functions-tools";
 import {amVectorNotationLabs} from "./public-am-vector-notation-tools";
 import {amUnitVectorsLabs} from "./public-am-unit-vectors-tools";
+import {amVectorOperationsLabs} from "./public-am-vector-operations-tools";
 import {programmingLabs} from "./public-programming-tools";
 import {orderLabs} from "./public-order-tools";
 import {directedLabs} from "./public-directed-tools";
@@ -768,6 +769,7 @@ export const activities={
   ...amChallengingFunctionsLabs,
   ...amVectorNotationLabs,
   ...amUnitVectorsLabs,
+  ...amVectorOperationsLabs,
   ...programmingLabs,
   ...regionsLabs,
   ...inequalitiesLabs,

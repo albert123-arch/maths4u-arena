@@ -169,7 +169,9 @@ export const additionalLessons:AdditionalLesson[]=[
   {programme:"0606",section:"13.1",name:"Vector notation and journeys",
     path:"/lessons/0606/vector-notation-and-journeys",id:"amVectorNotation",anchor:"show",topic:"addmaths-0606-vectors-components"},
   {programme:"0606",section:"13.2",name:"Position and unit vectors",
-    path:"/lessons/0606/position-and-unit-vectors",id:"amUnitVectors",anchor:"show",topic:"addmaths-0606-vectors-length"}
+    path:"/lessons/0606/position-and-unit-vectors",id:"amUnitVectors",anchor:"show",topic:"addmaths-0606-vectors-length"},
+  {programme:"0606",section:"13.3a",name:"Adding and scaling vectors",
+    path:"/lessons/0606/adding-and-scaling-vectors",id:"amVectorOperations",anchor:"show",topic:"addmaths-0606-vectors-components"}
 ];
 
 export const additionalBook={
