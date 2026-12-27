@@ -8,6 +8,7 @@ import {p1DisguisedDeck} from "../../src/lib/public-p1-disguised-deck";
 import {p1MappingsDeck} from "../../src/lib/public-p1-mappings-deck";
 import {p1CompositeDeck} from "../../src/lib/public-p1-composite-deck";
 import {p1BranchesDeck} from "../../src/lib/public-p1-branches-deck";
+import {p1MirrorsDeck} from "../../src/lib/public-p1-mirrors-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -63,6 +64,64 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1MirrorsDeck,"Question 1 of 12",[
+  [1,[-2,4,2,2],/Midpoint: \(1, 1\)/],
+  [6,[-1,1,2,2],/Fixed point\. Inverse gradient: 0\.5/],
+  [12,[-4,3,1,2],/Inverse endpoint: \(-2, -1\)/],
+  [18,[4,2,2,2],/Open endpoint\. Inverse domain: 0 < t ≤ 4/],
+  [23,[0,1,1,2],/Input excluded\. Inverse asymptotes: x = -2 and y = 1/]
+]);
+
+test("9709 P1 2.4 touch reflects on identical scales and transfers the open endpoint",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1MirrorsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1MirrorsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-mirrors-report]");
+  await visit(1);
+  await expect(svg.getByText("y = x",{exact:true})).toBeVisible();
+  await expect(svg.locator("[data-image]")).toHaveCount(0);
+  await tap("Join");
+  await expect(svg.locator("[data-midpoint]")).toHaveAttribute("cx","150");
+  await expect(svg.locator("[data-image]")).toHaveAttribute("cy","190");
+  const box=await svg.locator("svg").boundingBox();
+  expect(Math.abs(box!.width-box!.height)).toBeLessThan(1);
+  await touch(390);
+  await expect(report).toContainText("Fixed point");
+  await expect(svg.locator("[data-join]")).toHaveCount(0);
+  await visit(11);
+  await tap("Next rule");
+  await expect(report).toContainText("Inverse gradient: 2");
+  await visit(12);
+  await expect(report).toContainText("fails the vertical line test");
+  await tap("Next rule");
+  await expect(report).toContainText("Inverse endpoint: (0, 0)");
+  await visit(18);
+  await expect(svg.locator('[data-boundary="open"]')).toHaveCount(2);
+  await expect(report).toContainText("Open endpoint");
+  await touch(390);
+  await expect(report).toContainText("(2, 5) → (5, 2)");
+  await visit(23);
+  await expect(svg.locator("[data-poles]")).toHaveCount(2);
+  await expect(svg.locator("[data-image]")).toHaveCount(0);
+  await touch(390);
+  await expect(report).toContainText("(4, -1) → (-1, 4)");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

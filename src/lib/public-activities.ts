@@ -449,6 +449,7 @@ import {p1DisguisedLabs} from "./public-p1-disguised-tools";
 import {p1MappingsLabs} from "./public-p1-mappings-tools";
 import {p1CompositeLabs} from "./public-p1-composite-tools";
 import {p1BranchesLabs} from "./public-p1-branches-tools";
+import {p1MirrorsLabs} from "./public-p1-mirrors-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -859,6 +860,7 @@ export const activities={
   ...p1MappingsLabs,
   ...p1CompositeLabs,
   ...p1BranchesLabs,
+  ...p1MirrorsLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

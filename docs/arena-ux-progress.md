@@ -4051,3 +4051,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 4 row 4 and 9709 §1.2. Six worked examples and 30 original questions, 21 timed. Seven experiments test horizontal cuts, undo operations, restrict upward and downward parabolas, transfer interval ends, reverse a reciprocal and check the round trip.
 - Verified all answers, six examples and three follow-up tasks independently. Fixed the Q28 exit boundary and exact decimal display, with regression tests. Compared 22,080 prompts and four Functions files. Checked 631 activity keys, 3,573 SVG states, 180 Night states, 84 drag positions and 194 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,489 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 66 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 P1 Functions · 2.4 Graphs of functions and inverses
+
+- Linked `/lessons/9709/p1/graphs-of-functions-and-inverses` and `orig_functions_inverse_graphs` through the P1 book. Both chapters and the original Quadratics pilot remain reachable.
+- Pure Mathematics 1 SoW table 4 row 5 and 9709 §1.2. Six worked examples and 30 original questions, 21 timed. Five equal-scale experiments label y = x and reflect points, lines, selected branches, open ends and reciprocal asymptotes. Includes a shared point that moves under reflection.
+- Verified all answers, examples and three follow-up tasks independently. Compared 22,110 prompts and four Functions files. Checked 636 activity keys, 2,151 SVG states, 111 Night states, 37 drag positions and 183 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,491 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 63 mappings and 22 local table checksums matched.

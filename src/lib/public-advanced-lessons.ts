@@ -23,6 +23,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/composite-functions-and-their-domains",id:"p1Composite",anchor:"show",topic:"orig_functions_composite"},
   {programme:"9709",paper:"p1",section:"2.3",name:"Restricted domains and inverse branches",
     path:"/lessons/9709/p1/restricted-domains-and-inverse-branches",id:"p1Branches",anchor:"show",topic:"orig_functions_restricted_inverse"},
+  {programme:"9709",paper:"p1",section:"2.4",name:"Graphs of functions and inverses",
+    path:"/lessons/9709/p1/graphs-of-functions-and-inverses",id:"p1Mirrors",anchor:"show",topic:"orig_functions_inverse_graphs"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
