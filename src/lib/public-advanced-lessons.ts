@@ -39,6 +39,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/line-circle-intersections-chords-and-tangency",id:"p1Chords",anchor:"show",topic:"orig_coordinate_geometry_line_circle"},
   {programme:"9709",paper:"p1",section:"3.6",name:"Graph intersections and parameters",
     path:"/lessons/9709/p1/graph-intersections-and-parameters",id:"p1Crossings",anchor:"show",topic:"orig_coordinate_geometry_straight_lines"},
+  {programme:"9709",paper:"p1",section:"4.1",name:"Radians, degrees and complete rotations",
+    path:"/lessons/9709/p1/radians-degrees-and-complete-rotations",id:"p1Radians",anchor:"show",topic:"orig_circular_measure_radians"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
@@ -67,6 +69,6 @@ function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,sectio
 }
 
 export const advancedBooks={
-  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry"}),
+  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure"}),
   s1:paperBook("s1",normalPilot,"8.1",{"8":"The normal distribution"})
 };

@@ -16,6 +16,7 @@ import {p1DirectionsDeck} from "../../src/lib/public-p1-directions-deck";
 import {p1CirclesDeck} from "../../src/lib/public-p1-circles-deck";
 import {p1ChordsDeck} from "../../src/lib/public-p1-chords-deck";
 import {p1CrossingsDeck} from "../../src/lib/public-p1-crossings-deck";
+import {p1RadiansDeck} from "../../src/lib/public-p1-radians-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -71,6 +72,61 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1RadiansDeck,"Question 1 of 16",[
+  [1,[7,3,3,2],/Angle 7\/3 rad.*3 cm left/],
+  [6,[5,6,1,2],/Signed turns -5\/6.*-300°/],
+  [11,[5,3,1,2],/Degrees 75°.*Radians 5π\/12/],
+  [17,[12,1,1,2],/12° is about 0\.20944 rad/],
+  [22,[-6,2,1,2],/Representative π rad.*= -2/]
+]);
+
+test("9709 P1 4.1 touch unrolls an arc, switches units and keeps signed boundary rays",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1RadiansDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1RadiansDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-radians-report]");
+  await visit(1);
+  await expect(report).toContainText("Angle 1 rad");
+  await tap("Scale both");
+  await expect(report).toContainText("Angle 1 rad");
+  await touch(390);
+  await expect(svg.locator("[data-straight]")).toHaveCount(3);
+  await expect(svg.locator("[data-bent]")).toHaveCount(3);
+  await visit(6);
+  await tap("Reverse direction");
+  await expect(report).toContainText("-45°");
+  await visit(11);
+  const before=await svg.locator("[data-ray]").getAttribute("cx");
+  await tap("Swap units");
+  await expect(svg.locator("[data-ray]")).toHaveAttribute("cx",before!);
+  await visit(17);
+  await tap("Swap settings");
+  await expect(report).toContainText("0.01745 rad");
+  await visit(26);
+  await expect(svg.locator("[data-lap]")).toHaveCount(2);
+  await touch(220);
+  await expect(report).toContainText("Representative 0 rad");
+  await visit(24);
+  await expect(report).toContainText("Representative -π/3 rad");
+  await tap("Change interval");
+  await expect(report).toContainText("Representative 5π/3 rad");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

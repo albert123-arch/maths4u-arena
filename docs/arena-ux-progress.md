@@ -4108,3 +4108,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Chapter check across 3.1–3.6 covers all five SoW rows, 360 minutes, 180 questions, 126 timed picks, 38 examples and 33 models. Tested both entry points for each lesson at 375 and 1280 px, six shows and ten Practice views. The five readers retained all 338 mapping rows.
 - Independently verified all answers, examples and three follow-up tasks. Compared 22,320 existing prompts and four Coordinate geometry files. Checked 676 activity keys, all 2,046 SVG states, [Night] Night states, [drag] drag positions and [formula] no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,505 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 P1 Circular measure · 4.1 Radians, degrees and complete rotations
+
+- Opened Circular measure in the P1 book and linked `/lessons/9709/p1/radians-degrees-and-complete-rotations` to `orig_circular_measure_radians`. Checked the directory, direct starts and the original Quadratics pilot at both widths.
+- Pure Mathematics 1 SoW table 6 row 2 and 9709 §1.4. Six worked examples and 30 original questions, 21 timed. Five experiments bend and unroll radius lengths, divide a turn into equal steps, convert exact angles, compare units and trace signed rotations through several turns.
+- Independently verified all answers, examples and three follow-up tasks. Compared 22,350 prompts and four Circular measure files. Checked 681 activity keys, all 4,767 SVG states, 193 Night states, 117 drag positions and 138 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,507 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
