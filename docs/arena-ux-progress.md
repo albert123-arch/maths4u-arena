@@ -3965,3 +3965,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 3 row 2 and 9709 (2026–27) §1.1. The pilot handles the opening review. This 60-minute route selects 21 of 30 new questions across six examples. Learners locate a line of symmetry, correct a non-monic square, connect three forms to a sketch, cut it at a chosen level and restrict its domain.
 - Independently checked 30 answers, six examples and three follow-up tasks. Compared 21,720 earlier prompts and four P1 files. Tested 566 activity keys, all 1,209 SVG states, 128 mobile Night states, 67 drag stops and 180 no-script formulae at 390 px. Verified the original pilot from both widths and ran two 0606 regression checks with the shared browser helper.
 - TypeScript, ESLint, Webpack, 1,458 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 105 mappings and 22 local table checksums matched.
+
+### 2026-12-27 · 9709 P1 Quadratics · 1.3 Discriminant and repeated roots
+
+- Extended `#9709.p1/1` and the `orig_quadratics_roots` reader with `/lessons/9709/p1/discriminant-and-repeated-roots`. The earlier pilot and Practice remain available at their existing anchors.
+- Pure Mathematics 1 SoW table 3 row 3 and 9709 §1.1. Six examples and 30 questions with two-step solutions, 21 on the 60-minute route. Learners connect the radical to root counts, test must/may/cannot claims, justify parameter intervals and recover tangent points. Open rings mark where the equation stops being quadratic.
+- Checked 30 answers, six examples and three further tasks independently. Tested 29 families, including ten tangencies, three linear cases, one contradiction and one identity. Compared 21,750 prior prompts and four P1 files. Checked all 2,958 SVG states, 571 activity keys, 154 Night states, 85 drag stops and 185 KaTeX expressions in touch reading.
+- TypeScript, ESLint, Webpack, 1,460 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 90 mappings and 22 local table checksums matched.

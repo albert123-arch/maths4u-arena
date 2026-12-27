@@ -1,6 +1,7 @@
 import {expect,test} from "@playwright/test";
 import {button,checkLesson,fits,localOnly} from "./public-lesson-checks";
 import {p1SquareDeck} from "../../src/lib/public-p1-square-deck";
+import {p1DiscriminantDeck} from "../../src/lib/public-p1-discriminant-deck";
 
 test.beforeEach(async({context,baseURL})=>localOnly(context,baseURL));
 
@@ -51,6 +52,63 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1DiscriminantDeck,"Question 1 of 15",[
+  [1,[2,1,0,2],/D = 0\. One repeated root at x = 1/],
+  [6,[0,1,1,2],/D = 16\. Two distinct real roots/],
+  [11,[-2,1,1,2],/D = -20\. No real roots/],
+  [17,[4,1,0,2],/D = 0\. One repeated root at x = 1/],
+  [23,[0,1,1,2],/Linear equation\. One solution/]
+]);
+
+test("9709 P1 1.3 touch tests a claim, finds a tangent and inspects holes in the D graph",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1DiscriminantDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1DiscriminantDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-disc-report]");
+  await visit(1);
+  await tap("D against t");
+  await touch(262.5);
+  await expect(report).toContainText("One repeated root at x = 1");
+  await visit(7);
+  await touch(50);
+  await expect(report).toContainText("Two distinct real roots");
+  await touch(220);
+  await expect(report).toContainText("No real roots");
+  await visit(11);
+  await touch(156.25);
+  await expect(report).toContainText("One repeated root at x = 3");
+  await visit(17);
+  await touch(305);
+  await expect(report).toContainText("One repeated root at x = 1");
+  await tap("D against t");
+  await tap("Curve and line");
+  await expect(report).toContainText("D = 0.");
+  await visit(25);
+  await expect(lab).toContainText("The squared term vanishes");
+  await tap("Next family");
+  await touch(198.75);
+  await expect(report).toContainText("Non-zero constant");
+  await tap("Next family");
+  await touch(241.25);
+  await tap("Equation");
+  await expect(report).toContainText("Every real input is a solution");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

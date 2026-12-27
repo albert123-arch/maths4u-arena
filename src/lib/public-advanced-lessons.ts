@@ -8,7 +8,9 @@ export type AdvancedLesson={
 
 export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"p1",section:"1.2",name:"Completing the square and sketching",
-    path:"/lessons/9709/p1/completing-the-square-and-sketching",id:"p1Square",anchor:"show",topic:"orig_quadratics_completing_square"}
+    path:"/lessons/9709/p1/completing-the-square-and-sketching",id:"p1Square",anchor:"show",topic:"orig_quadratics_completing_square"},
+  {programme:"9709",paper:"p1",section:"1.3",name:"Discriminant and repeated roots",
+    path:"/lessons/9709/p1/discriminant-and-repeated-roots",id:"p1Discriminant",anchor:"show",topic:"orig_quadratics_roots"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
