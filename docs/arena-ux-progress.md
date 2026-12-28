@@ -4433,3 +4433,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 3 rows 2 and 3 and §5.2. Six examples, 30 original questions and 21 timed picks. Five experiments explore two routes, ordered places, end-digit pairs, separation and relative order with or without a block.
 - Verified 30 keys, six examples and three independent tasks by enumerating tickets, digits, rows and all orders of the named people. Compared 23,700 earlier prompts and 20 S1 files. Verified 909 activity keys, 1,722 SVG states, 104 Night states, 33 drag positions and 58 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,597 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Permutations and combinations · 4.2 Repeated symbols, blocks and gap methods
+
+- Added `/lessons/9709/s1/repeated-symbols-blocks-and-gap-methods` and linked `orig_9709_s1_count_repeated_objects`. Count visible arrangements of repeated symbols. Distinguish a pair from a triple, then check overlapping conditions that share a person.
+- Probability & Statistics 1 SoW table 3 rows 2 and 3 and §5.2. Six examples, 30 original questions and 21 timed picks. Five experiments show fixed ends, a four-cell event table, permitted gaps, runs of identical counters and directed neighbours.
+- Verified 30 keys, six examples and three independent tasks by direct generation of visible rows, positions of counters and overlapping pair events. Compared 23,730 earlier prompts and 20 S1 files. Verified 914 activity keys, 1,188 SVG states, 95 Night states, 26 drag positions and 66 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,599 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.

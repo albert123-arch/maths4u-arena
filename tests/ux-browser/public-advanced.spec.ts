@@ -62,6 +62,7 @@ import {s1ReconstructionDeck} from "../../src/lib/public-s1-reconstruction-deck"
 import {s1PooledVariationDeck} from "../../src/lib/public-s1-pooled-variation-deck";
 import {s1FrequencySynthesisDeck} from "../../src/lib/public-s1-frequency-synthesis-deck";
 import {s1DistinctArrangementsDeck} from "../../src/lib/public-s1-distinct-arrangements-deck";
+import {s1RepeatedObjectsDeck} from "../../src/lib/public-s1-repeated-objects-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -117,6 +118,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1RepeatedObjectsDeck,"Question 1 of 12",[
+  [1,[1,2,2,2],/Too few A tiles. Count 0/],
+  [6,[5,2,0,2],/Exactly one pair. Count 72/],
+  [11,[2,4,1,2],/Gaps 3. Gap sets 3. Total 72/],
+  [16,[3,4,2,2],/Gaps 5. Run patterns 3. Total 720/],
+  [21,[3,6,2,2],/Each event 120. Both 0. At least one 240/]
+]);
+
+test("9709 S1 4.2 touch fixes repeated ends, separates runs and tests overlapping pair conditions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1RepeatedObjectsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1RepeatedObjectsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-repeated-report]");
+  await visit(1);
+  await expect(svg.locator("[data-tile]")).toHaveCount(7);
+  await tap("Fix ends");
+  await expect(report).toContainText("Visible 180.");
+  await tap("Fix ends");
+  await touch(50);
+  await expect(report).toContainText("Too few A tiles.");
+  await visit(6);
+  await expect(svg.locator("[data-chosen=true]")).toHaveCount(2);
+  await touch(50);
+  await expect(report).toContainText("Count 84.");
+  await visit(11);
+  await expect(svg.locator("[data-counter]")).toHaveCount(2);
+  await tap("Next rule");
+  await expect(report).toContainText("Total 72.");
+  await visit(16);
+  await touch(390);
+  await expect(report).toContainText("Total 0.");
+  await visit(21);
+  await tap("Change direction");
+  await expect(report).toContainText("Both 24.");
+  await tap("Change direction");
+  await expect(report).toContainText("Both 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

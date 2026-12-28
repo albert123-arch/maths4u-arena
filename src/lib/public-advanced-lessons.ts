@@ -131,6 +131,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/frequency-models-percentiles-and-multi-step-spread-problems",id:"s1FrequencySynthesis",anchor:"show",topic:"orig_9709_s1_var_frequency_synthesis"},
   {programme:"9709",paper:"s1",section:"4.1",name:"Distinct objects, factorials and position restrictions",
     path:"/lessons/9709/s1/distinct-objects-factorials-and-position-restrictions",id:"s1DistinctArrangements",anchor:"show",topic:"orig_9709_s1_count_distinct_arrangements"},
+  {programme:"9709",paper:"s1",section:"4.2",name:"Repeated symbols, blocks and gap methods",
+    path:"/lessons/9709/s1/repeated-symbols-blocks-and-gap-methods",id:"s1RepeatedObjects",anchor:"show",topic:"orig_9709_s1_count_repeated_objects"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
