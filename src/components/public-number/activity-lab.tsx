@@ -446,6 +446,7 @@ import {isS1FrequencySynthesisModel} from "@/lib/public-s1-frequency-synthesis-t
 import {isS1DistinctArrangementsModel} from "@/lib/public-s1-distinct-arrangements-tools";
 import {isS1RepeatedObjectsModel} from "@/lib/public-s1-repeated-objects-tools";
 import {isS1SelectionsModel} from "@/lib/public-s1-selections-tools";
+import {isS1AllocationsModel} from "@/lib/public-s1-allocations-tools";
 import {isS1NormalTablesModel} from "@/lib/public-s1-normal-tables-tools";
 import {isS1InverseModel} from "@/lib/public-s1-inverse-tools";
 import {isS1NormalModelsModel} from "@/lib/public-s1-normal-models-tools";
@@ -1022,6 +1023,7 @@ const S1FrequencySynthesisLab=dynamic(()=>import("./s1-frequency-synthesis-lab")
 const S1DistinctArrangementsLab=dynamic(()=>import("./s1-distinct-arrangements-lab"));
 const S1RepeatedObjectsLab=dynamic(()=>import("./s1-repeated-objects-lab"));
 const S1SelectionsLab=dynamic(()=>import("./s1-selections-lab"));
+const S1AllocationsLab=dynamic(()=>import("./s1-allocations-lab"));
 const S1NormalTablesLab=dynamic(()=>import("./s1-normal-tables-lab"));
 const S1InverseLab=dynamic(()=>import("./s1-inverse-lab"));
 const S1NormalModelsLab=dynamic(()=>import("./s1-normal-models-lab"));
@@ -1538,6 +1540,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isS1DistinctArrangementsModel(model))return <S1DistinctArrangementsLab model={model} values={values} change={change}/>;
   if(isS1RepeatedObjectsModel(model))return <S1RepeatedObjectsLab model={model} values={values} change={change}/>;
   if(isS1SelectionsModel(model))return <S1SelectionsLab model={model} values={values} change={change}/>;
+  if(isS1AllocationsModel(model))return <S1AllocationsLab model={model} values={values} change={change}/>;
   if(isS1NormalTablesModel(model))return <S1NormalTablesLab model={model} values={values} change={change}/>;
   if(isS1InverseModel(model))return <S1InverseLab model={model} values={values} change={change}/>;
   if(isS1NormalModelsModel(model))return <S1NormalModelsLab model={model} values={values} change={change}/>;

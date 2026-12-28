@@ -4447,3 +4447,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 3 rows 2 and 3 and §5.2. Six examples, 30 original questions and 21 timed picks. Five experiments assign posts, choose a fixed composition, shade a range of cases, isolate named members and display possible marked starting pairs.
 - Verified 30 keys, six examples and three independent tasks by enumerating teams, office holders, compositions, named subsets and marked pairs. Compared 23,760 earlier prompts and 20 S1 files. Verified 919 activity keys, 1,332 SVG states, 100 Night states, 32 drag positions and 67 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,601 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Permutations and combinations · 4.4 Labelled groups, unnamed divisions and rows of seats
+
+- Added `/lessons/9709/s1/labelled-groups-unnamed-divisions-and-rows-of-seats` and linked `orig_9709_s1_count_allocations`. Allocate labelled and unlabelled groups, remove only genuine symmetry and compare seat restrictions across separate rows.
+- Probability & Statistics 1 SoW table 3 rows 2 and 3 and §5.2. Six examples, 30 original questions and 21 timed picks. Five experiments show reserves, interchangeable groups, a fixed member, numbered seats and vacancy patterns including row boundaries.
+- Verified 30 keys, six examples and three independent tasks by enumerating labelled assignments, partitions, memberships, seat pairs and vacancy sets. Compared 23,790 earlier prompts and 20 S1 files. Verified 924 activity keys, 630 SVG states, 85 Night states, 23 drag positions and 65 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,603 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
