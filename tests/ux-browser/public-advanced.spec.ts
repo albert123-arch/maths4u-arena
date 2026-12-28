@@ -56,6 +56,7 @@ import {p3FractionalBinomialDeck} from "../../src/lib/public-p3-fractional-binom
 import {p3LogarithmLawsDeck} from "../../src/lib/public-p3-logarithm-laws-deck";
 import {p3LogarithmicEquationsDeck} from "../../src/lib/public-p3-logarithmic-equations-deck";
 import {p3ExponentialEquationsDeck} from "../../src/lib/public-p3-exponential-equations-deck";
+import {p3NaturalLogsDeck} from "../../src/lib/public-p3-natural-logs-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -146,6 +147,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3NaturalLogsDeck,"Question 1 of 12",[
+  [1,[0,1,2],/Exponential point \(0, 1\). Log point \(1, 0\)/],
+  [6,[2,-2,2],/k = -1. Decreasing. Height 0.6065/],
+  [11,[-2,0,1,2],/Outside domain/],
+  [16,[2,2,0,2],/Comparison · x = 1. True/],
+  [21,[7,0,80,2],/Double at t ≈ 6.9315/]
+]);
+
+test("9709 P3 2.4 touch reflects points, changes a rate and checks the strict log domain",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3NaturalLogsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3NaturalLogsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-natural-report]");
+  await visit(1);
+  await tap("Swap start");
+  await expect(svg.locator("[data-mirror='1']")).toHaveCount(1);
+  await touch(220);
+  await expect(report).toContainText("Log point (1, 0).");
+  await visit(6);
+  await tap("Next rate");
+  await expect(report).toContainText("k = -1.5. Decreasing.");
+  await visit(11);
+  await expect(svg.locator("[data-probe-height]")).toHaveCount(0);
+  await tap("Change rule");
+  await touch(220-340/12);
+  await expect(report).toContainText("Domain · x > -1. Comparison · x < 0. True.");
+  await visit(16);
+  await touch(220+340/6);
+  await expect(report).toContainText("Comparison · x = 1. True.");
+  await visit(21);
+  await tap("Next amount");
+  await expect(report).toContainText("Double at t ≈ 6.9315.");
+  await tap("Next rate");
+  await expect(report).toContainText("Double at t ≈ 5.7762.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -4637,3 +4637,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 3, row 4 and §3.2. Six examples, 30 original questions and 21 timed picks. Five models compare common-base indices and log heights, including growth, decay and negative coefficients.
 - Verified 30 keys, six examples and three independent tasks by numerical bisection, direct power comparisons, precision checks and neighbouring integers. Compared 24,570 earlier prompts and four P3 Logarithms files. Verified 1054 activity keys, 5,850 SVG states, 150 Night states, 65 drag positions and 132 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,655 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Logarithms · 2.4 Natural logarithms and exponentials
+
+- Added `/lessons/9709/p3/natural-logs` and linked `orig_9709_p3_log_natural_logs`. Reflect the exponential and natural logarithm, vary the sign of k and interpret continuous rates and threshold times.
+- Pure Mathematics 3 SoW table 3, rows 3–4 and §3.2. Six examples, 30 original questions and 21 timed picks. Five graphs track inverse points, growth and decay, original log domains, exponential inequalities and doubling or halving.
+- Verified 30 keys, six examples and three independent tasks through direct inverse checks, bisection and comparisons on both sides of each boundary. Compared 24,600 earlier prompts and four P3 Logarithms files. Verified 1059 activity keys, 3,573 SVG states, 127 Night states, 55 drag positions and 122 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,657 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.

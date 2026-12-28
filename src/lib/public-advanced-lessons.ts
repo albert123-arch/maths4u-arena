@@ -119,6 +119,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/logarithmic-equations",id:"p3LogarithmicEquations",anchor:"show",topic:"orig_9709_p3_log_logarithmic_equations"},
   {programme:"9709",paper:"p3",section:"2.3",name:"Exponential equations and inequalities",
     path:"/lessons/9709/p3/exponential-equations",id:"p3ExponentialEquations",anchor:"show",topic:"orig_9709_p3_log_exponential_equations"},
+  {programme:"9709",paper:"p3",section:"2.4",name:"Natural logarithms and exponentials",
+    path:"/lessons/9709/p3/natural-logs",id:"p3NaturalLogs",anchor:"show",topic:"orig_9709_p3_log_natural_logs"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
