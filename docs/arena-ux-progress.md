@@ -4742,3 +4742,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 6, row 4 and §3.5. Six examples, 30 original questions and 21 timed picks. Five models explore pairs of logarithms, scaled factors, repeated powers, quadratic numerators and equal-degree division.
 - Verified 30 keys, six examples and three independent tasks by solving polynomial identities, differentiating primitives and comparing exact bounds and numerical strip sums. Compared 25,020 earlier prompts and six P3 Integration files. Verified 1129 activity keys, 1,020 SVG states, 135 Night states, 85 drag positions and 177 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,685 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 24 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Integration · 5.4 Integration by substitution
+
+- Added `/lessons/9709/p3/substitution` and linked `orig_9709_p3_int_substitution`. Students replace the full differential, remove leftover variables and test decreasing bounds by switching between two graphs of the signed integral.
+- P3 SoW table 6, row 7 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic differentiation, transformed polynomial coefficients, exact bounds and numerical quadrature. Compared 25,050 earlier prompts and 6 P3 bank files. Checked 1,134 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 179 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,687 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 23 mappings and 22 local table checksums matched.
