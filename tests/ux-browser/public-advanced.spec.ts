@@ -48,6 +48,7 @@ import {p1RevolutionDeck} from "../../src/lib/public-p1-revolution-deck";
 import {p1AccumulationDeck} from "../../src/lib/public-p1-accumulation-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
+import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -103,6 +104,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1HistogramsDeck,"Question 1 of 12",[
+  [1,[9,3,4,2],/9\.75 ≤ x < 11\.75.*Outside/],
+  [6,[10,2,12,2],/Width 10 s.*Density ≈ 2 per second/],
+  [11,[4,3,5,2],/Density 12 per second. Frequency 120/],
+  [16,[13,2,1,2],/Estimated count 31 of 66/],
+  [21,[5,1,0,2],/Midpoints ≈ 9\.071. Actual ≈ 9\.071/]
+]);
+
+test("9709 S1 1.3 touch changes the density scale and preserves the area of a moving bar",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1HistogramsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1HistogramsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-hist-report]");
+  await visit(1);
+  await touch(390);
+  await expect(report).toContainText("Outside.");
+  await visit(6);
+  const bar=svg.locator("[data-bar]").nth(1);
+  const area=()=>bar.evaluate(el=>Number(el.getAttribute("width"))*Number(el.getAttribute("height")));
+  const before=await area();
+  await touch(390);
+  await expect(report).toContainText("Frequency 18.");
+  expect(await area()).toBeCloseTo(before,5);
+  await visit(11);
+  await tap("Change scale");
+  await expect(report).toContainText("Frequency 24.");
+  await visit(17);
+  await tap("Swap sides");
+  await expect(report).toContainText("Estimated count 32 of 56.");
+  await visit(21);
+  await touch(50);
+  await expect(report).not.toContainText("Actual ≈ 9.071");
+  await tap("Use SD");
+  await expect(report).toContainText("SD in seconds.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

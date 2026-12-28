@@ -489,6 +489,7 @@ import {p1RevolutionLabs} from "./public-p1-revolution-tools";
 import {p1AccumulationLabs} from "./public-p1-accumulation-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
+import {s1HistogramsLabs} from "./public-s1-histograms-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -939,6 +940,7 @@ export const activities={
   ...p1AccumulationLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
+  ...s1HistogramsLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,
