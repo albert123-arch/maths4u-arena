@@ -1,6 +1,6 @@
 import {normalPilot,rootsPilot} from "./lesson-pilots";
 
-type Paper="p1"|"s1";
+type Paper="p1"|"p3"|"s1";
 export type AdvancedLesson={
   programme:"9709";paper:Paper;section:string;name:string;
   path:string;id:string;anchor:"show";topic:string;
@@ -99,6 +99,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/volumes-of-revolution-about-either-coordinate-axis",id:"p1Revolution",anchor:"show",topic:"orig_integration_volumes"},
   {programme:"9709",paper:"p1",section:"8.5",name:"Constants, parameters and repeated integration",
     path:"/lessons/9709/p1/constants-parameters-and-repeated-integration",id:"p1Accumulation",anchor:"show",topic:"orig_integration_accumulation"},
+  {programme:"9709",paper:"p3",section:"1.1",name:"Modulus and its graph",
+    path:"/lessons/9709/p3/modulus-and-its-graph",id:"p3ModulusGraphs",anchor:"show",topic:"orig_9709_p3_alg_modulus_graphs"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
@@ -185,18 +187,22 @@ export function advancedReaderPath(paper:Paper,topic:string){
   return "/courses/maths4u-9709-"+paper+"/topics/"+topic;
 }
 
-function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,section:string,chapters:Record<string,string>){
+function pilotEntry(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,section:string){
   const topic=advancedReaderPath(paper,pilot.id);
-  const introduction={section,id:pilot.id,name:pilot.title,path:topic+"#"+pilot.prefix+"-lesson",
+  return {section,id:pilot.id,name:pilot.title,path:topic+"#"+pilot.prefix+"-lesson",
     anchor:"present-"+pilot.prefix+"-"+pilot.steps[0][0],pilot:true};
+}
+
+function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot?:ReturnType<typeof pilotEntry>){
   const lessons=advancedLessons.filter(lesson=>lesson.paper===paper);
-  const course=[introduction,...lessons].sort((a,b)=>a.section.localeCompare(b.section,"en",{numeric:true}));
+  const course=(pilot?[pilot,...lessons]:[...lessons]).sort((a,b)=>a.section.localeCompare(b.section,"en",{numeric:true}));
   const chapterStarts=lessons.filter((item,i)=>!i||item.section.split(".")[0]!==lessons[i-1].section.split(".")[0]);
-  return {code:"9709",store:"9709."+paper,title:pilot.subject.split(" · ")[1],level:paper.toUpperCase(),
+  return {code:"9709",store:"9709."+paper,title,level:paper.toUpperCase(),
     course,chapters,chapterStarts};
 }
 
 export const advancedBooks={
-  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation","8":"Integration"}),
-  s1:paperBook("s1",normalPilot,"8.1",{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"})
+  p1:paperBook("p1",rootsPilot.subject.split(" · ")[1],{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation","8":"Integration"},pilotEntry("p1",rootsPilot,"1.1")),
+  p3:paperBook("p3","Pure Mathematics 3",{"1":"Algebra"}),
+  s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1"))
 };

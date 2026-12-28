@@ -17,7 +17,7 @@ test("every published book entry has a unique contents link and its own 60-minut
   for(const [paper,catalogue] of Object.entries(advancedBooks)){
     const entries=books.find(b=>b.store===catalogue.store)!.chapters.flatMap(c=>c.lessons);
     const units=advancedLessons.filter(l=>l.paper===paper);
-    assert.equal(entries.length,units.length+1);
+    assert.equal(entries.length,units.length+(paper==="p1"||paper==="s1"?1:0));
     assert.equal(new Set(entries.map(l=>l.section)).size,entries.length);
     for(const u of units)assert.deepEqual(entries.find(e=>e.section===u.section),{
       section:u.section,name:u.name,contents:u.path+"#contents",start:u.path+"#show/60"
@@ -36,6 +36,8 @@ test("the index keeps introductions, reviews, projects and the two public 9709 f
   assert.equal(first("#0580/1").start,"/lessons/0580#different-types-of-numbers/60");
   assert.equal(first("#0606/2").start,"/lessons/0606#show/60");
   assert.equal(first("#9709.p1/1").start,"/courses/maths4u-9709-p1/topics/orig_quadratics_factorisation#present-roots-product");
+  assert.equal(first("#9709.p3/1").start,"/lessons/9709/p3/modulus-and-its-graph#show/60");
+  assert.equal(findLessons("9709 P3 1.1")[0].lessons[0].name,"Modulus and its graph");
   assert.equal(first("#9709.s1/8").start,"/courses/maths4u-9709-s1/topics/orig_9709_s1_norm_normal_areas#present-area-notation");
   assert.equal(books.filter(b=>b.code==="0862").length,3);
   assert.equal(findLessons("stage 7 1.P")[0].lessons[0].section,"1.P");

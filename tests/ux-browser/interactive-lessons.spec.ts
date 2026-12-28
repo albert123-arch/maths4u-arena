@@ -59,7 +59,7 @@ for(const width of [375,1280]){
       await page.getByRole("link",{name:"Start Different types of numbers · 60 min"}).click();
       await expect(page).toHaveURL(/0580#different-types-of-numbers\/60$/);
       await expect(page.getByRole("article")).toContainText("Different types of numbers");
-      for(const pilot of books.filter(b=>b.code==="9709")){
+      for(const pilot of books.filter(b=>b.store==="9709.p1"||b.store==="9709.s1")){
         await page.goto("/lessons");
         await search.fill("9709 "+pilot.label);
         const item=pilot.chapters.flatMap(chapter=>chapter.lessons).find(lesson=>lesson.start.includes("#present-"))!;
@@ -68,6 +68,11 @@ for(const width of [375,1280]){
         await expect(page.getByRole("dialog").getByRole("button",{name:"Next",exact:true})).toBeVisible();
         await page.keyboard.press("Escape");
       }
+      await page.goto("/lessons");
+      await search.fill("9709 P3 1.1");
+      await page.getByRole("link",{name:"Start Modulus and its graph · 60 min",exact:true}).click();
+      await expect(page).toHaveURL(/9709\/p3\/modulus-and-its-graph#show\/60$/);
+      await expect(page.getByRole("article")).toContainText("Modulus and its graph");
     });
   });
 }

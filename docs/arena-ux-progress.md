@@ -4566,3 +4566,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 5 rows 3–4 and §5.4. Six examples, 30 original questions and 21 timed picks. Five models locate a repeated success, pin two positions, compare finish times, remove or return marks and filter a race.
 - Verified 30 keys, six examples and three independent tasks by enumerating success positions, joint clock weights, finite subsets and complete race histories. Compared 24,270 earlier prompts and 35 S1 files. Verified 1004 activity keys, 855 SVG states, 91 Night states, 29 drag positions and 93 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,635 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Algebra · 1.1 Modulus and its graph
+
+- Added `/lessons/9709/p3/modulus-and-its-graph` and linked `orig_9709_p3_alg_modulus_graphs`. Added the P3 volume and search with a direct 60-minute start, retaining both P1 and S1 pilots. Sketch a folded line, determine each ray and reconstruct the graph from a level.
+- Pure Mathematics 3 SoW table 2, row 2 and §3.1. Six examples, 30 original questions and 21 timed picks. Five models measure distances, fold negative heights, switch branches, move the range boundary and sweep a level line.
+- Verified 30 keys, six examples and three independent tasks by sampling linear pieces, recovering intercepts, checking symmetric pairs and calculating exact areas. Compared 24,300 earlier prompts and eight P3 Algebra files. Verified 1009 activity keys, 3,441 SVG states, 128 Night states, 46 drag positions and 149 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,637 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 17 mappings and 22 local table checksums matched.
