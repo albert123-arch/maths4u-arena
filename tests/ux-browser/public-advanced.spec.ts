@@ -42,6 +42,7 @@ import {p1StationaryDeck} from "../../src/lib/public-p1-stationary-deck";
 import {p1TimeRatesDeck} from "../../src/lib/public-p1-connected-rates-deck";
 import {p1OptimisationDeck} from "../../src/lib/public-p1-optimisation-deck";
 import {p1PowerIntegralsDeck} from "../../src/lib/public-p1-power-integrals-deck";
+import {p1CurveRecoveryDeck} from "../../src/lib/public-p1-curve-recovery-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -97,6 +98,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1CurveRecoveryDeck,"Question 1 of 16",[
+  [1,[3,1,7,2],/Trial height 7.*Exact fit/],
+  [6,[-2,2,3,2],/Other branch.*separate constant/],
+  [11,[4,2,5,2],/Height 2.*Change −3/],
+  [16,[4,3,2,2],/Contact \(2, 2\).*Vertical normal/],
+  [21,[-2,3,-2,2],/a = −14.*C = 17.*Height 30/]
+]);
+
+test("9709 P1 8.2 touch fits a point, respects disconnected branches and recovers a normal",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1CurveRecoveryDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1CurveRecoveryDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-recovery-report]");
+  await visit(1);
+  await tap("Fit point");
+  await expect(report).toContainText("Exact fit.");
+  await tap("Change height");
+  await expect(report).toContainText("Lower C by 11.");
+  await visit(6);
+  await touch(50);
+  await expect(report).toContainText("Excluded input.");
+  await expect(svg.locator("[data-height]")).toHaveCount(0);
+  await tap("Next case");
+  await expect(report).toContainText("Other branch.");
+  await visit(11);
+  await tap("Change height");
+  await expect(report).toContainText("Height 17. Slope 9. Change 14.");
+  await visit(18);
+  await tap("Change intercept");
+  await expect(report).toContainText("C = −1. Vertical normal.");
+  await visit(21);
+  await tap("Change slope");
+  await expect(report).toContainText("a = 3. C = 0. Height 4.");
+  await expect(svg.locator("[data-gradient]")).toHaveCount(1);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

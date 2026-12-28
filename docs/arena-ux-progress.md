@@ -4293,3 +4293,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure 1 SoW table 10 rows 2 and 4 and syllabus §1.8. Six worked examples, 30 original questions and 21 timed picks. Five experiments translate an antiderivative, reverse powers and inner factors, move directed bounds and compare partial integrals at finite cutoffs.
 - Independently verified all 30 keys, six examples and three follow-up tasks by differentiation, exact integrals and limits. Compared 23,100 prompts and four bank files. Verified 809 activity keys, 7,746 SVG states, 158 Night states, 58 drag positions and 172 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,557 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 76 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Integration · 8.2 Recovering a curve from its gradient
+
+- Added `/lessons/9709/p1/recovering-a-curve-from-its-gradient` for `orig_integration_curve_equations`. Checked both book widths, reader entry and the roots pilot.
+- Pure 1 SoW table 10 rows 2–3 and §1.8. Six worked examples, 30 original questions and 21 timed picks. Five experiments fit a vertical shift, respect disconnected domains, transfer a height, recover tangent and normal conditions and fit a gradient parameter.
+- Checked all 30 keys, six examples and three independent tasks using exact curves and line equations. Compared 23,130 prompts and four Integration files. Verified 814 activity keys, 14,445 SVG states, 195 Night states, 81 drag positions and 244 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,559 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
