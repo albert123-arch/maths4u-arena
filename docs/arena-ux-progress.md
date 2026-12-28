@@ -4314,3 +4314,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure 1 SoW table 10 row 5 and §1.8. Six worked examples, 30 original questions and 21 timed picks. Five experiments with 26 profiles, rotatable 3D solids and perpendicular section views cover both axes, crossing strips, hollow cores and moving end planes.
 - Verified 30 keys, six examples and three follow-ups with exact disc and washer integrals. Checked 12 camera orientations and section areas by independent quadrature. Compared 23,190 prompts and four bank files. Verified 824 activity keys, 36,504 SVG states, 196 Night states, 95 touch positions including 30 rotations and 199 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,563 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 65 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Integration · 8.5 Constants, parameters and repeated integration
+
+- Added `/lessons/9709/p1/constants-parameters-and-repeated-integration` and linked `orig_integration_accumulation`. Checked all five Integration starts, reader and book links at both widths, ten Practice snapshots, 341 mappings and 22 checksums. All eight P1 chapters now link 46 hour lessons with 1,380 distinct prompts and the retained roots pilot.
+- Pure 1 SoW table 10 rows 2–4 and §1.8. Six examples, 30 original questions and 21 timed picks. Five experiments separate two constants, fit a stationary point or two levels, test a parameter that can cancel and track gains and losses.
+- Verified 30 keys, six examples and three independent tasks using symbolic integration, simultaneous conditions and sign intervals. Compared 23,220 prompts and four bank files. Verified 829 activity keys, 18,486 SVG states, 210 Night states, 65 drag positions and 195 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,565 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 63 mappings and 22 local table checksums matched.
