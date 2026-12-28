@@ -512,6 +512,7 @@ import {s1RepeatedObjectsLabs} from "./public-s1-repeated-objects-tools";
 import {s1SelectionsLabs} from "./public-s1-selections-tools";
 import {s1AllocationsLabs} from "./public-s1-allocations-tools";
 import {s1MixedCountingLabs} from "./public-s1-mixed-counting-tools";
+import {s1DistributionTablesLabs} from "./public-s1-distribution-tables-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -985,6 +986,7 @@ export const activities={
   ...s1SelectionsLabs,
   ...s1AllocationsLabs,
   ...s1MixedCountingLabs,
+  ...s1DistributionTablesLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

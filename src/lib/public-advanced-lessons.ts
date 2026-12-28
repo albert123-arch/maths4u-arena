@@ -149,6 +149,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/labelled-groups-unnamed-divisions-and-rows-of-seats",id:"s1Allocations",anchor:"show",topic:"orig_9709_s1_count_allocations"},
   {programme:"9709",paper:"s1",section:"5.5",name:"Mixed constructions and conditional counting probabilities",
     path:"/lessons/9709/s1/mixed-constructions-and-conditional-counting-probabilities",id:"s1MixedCounting",anchor:"show",topic:"orig_9709_s1_count_mixed_counting"},
+  {programme:"9709",paper:"s1",section:"6.1",name:"Discrete variables, tables and unknown probabilities",
+    path:"/lessons/9709/s1/discrete-variables-tables-and-unknown-probabilities",id:"s1DistributionTables",anchor:"show",topic:"orig_9709_s1_dist_tables_parameters"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
@@ -178,5 +180,5 @@ function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,sectio
 
 export const advancedBooks={
   p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation","8":"Integration"}),
-  s1:paperBook("s1",normalPilot,"8.1",{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","8":"The normal distribution"})
+  s1:paperBook("s1",normalPilot,"8.1",{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","8":"The normal distribution"})
 };
