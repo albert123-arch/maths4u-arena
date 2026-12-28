@@ -494,6 +494,7 @@ import {s1CumulativeLabs} from "./public-s1-cumulative-tools";
 import {s1BoxPlotsLabs} from "./public-s1-box-plots-tools";
 import {s1CentresLabs} from "./public-s1-centres-tools";
 import {s1CodingLabs} from "./public-s1-coding-tools";
+import {s1FrequencyLabs} from "./public-s1-frequency-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -949,6 +950,7 @@ export const activities={
   ...s1BoxPlotsLabs,
   ...s1CentresLabs,
   ...s1CodingLabs,
+  ...s1FrequencyLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

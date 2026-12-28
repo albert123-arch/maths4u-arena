@@ -113,6 +113,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/mean-median-mode-and-choosing-a-centre",id:"s1Centres",anchor:"show",topic:"orig_9709_s1_ct_centre_raw"},
   {programme:"9709",paper:"s1",section:"2.2",name:"Coded data, scale changes and unknown observations",
     path:"/lessons/9709/s1/coded-data-scale-changes-and-unknown-observations",id:"s1Coding",anchor:"show",topic:"orig_9709_s1_ct_coding"},
+  {programme:"9709",paper:"s1",section:"2.3",name:"Frequency tables, grouped estimates and median interpolation",
+    path:"/lessons/9709/s1/frequency-tables-grouped-estimates-and-median-interpolation",id:"s1Frequency",anchor:"show",topic:"orig_9709_s1_ct_frequency"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
