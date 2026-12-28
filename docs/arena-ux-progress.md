@@ -4363,3 +4363,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments balance distances about a mean, order values, handle ties, compare modal densities and change one extreme.
 - Verified 30 keys, six examples and three independent tasks using exact totals, ordered positions, frequency counts and class widths. Compared 23,400 earlier prompts and 15 S1 files. Verified 859 activity keys, 4,086 SVG states, 170 Night states, 100 drag positions and 39 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,577 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 53 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Measures of central tendency · 2.2 Coded data, scale changes and unknown observations
+
+- Added `/lessons/9709/s1/coded-data-scale-changes-and-unknown-observations` and linked `orig_9709_s1_ct_coding`. Learners decode each transformation and test whether the observations satisfy both conditions.
+- Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments restore an origin and positive scale, reverse rank order, compare two coded totals and reconstruct a pair.
+- Verified 30 keys, six examples and three independent tasks using exact arithmetic, scale factors and independent enumeration of ordered pairs. Compared 23,430 earlier prompts and 15 S1 files. Verified 864 activity keys, 2,916 SVG states, 134 Night states, 51 drag positions and 109 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,579 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.

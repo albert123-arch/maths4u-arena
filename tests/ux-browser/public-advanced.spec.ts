@@ -52,6 +52,7 @@ import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
 import {s1CumulativeDeck} from "../../src/lib/public-s1-cumulative-deck";
 import {s1BoxPlotsDeck} from "../../src/lib/public-s1-box-plots-deck";
 import {s1CentresDeck} from "../../src/lib/public-s1-centres-deck";
+import {s1CodingDeck} from "../../src/lib/public-s1-coding-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -107,6 +108,52 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1CodingDeck,"Question 1 of 12",[
+  [1,[15,2,0,2],/Total 80. Mean 16. SD ≈ 2/],
+  [6,[3,3,15,2],/Mean 18.*Variance 18/],
+  [11,[3,2,18,2],/Mean 15. SD ≈ 6/],
+  [16,[5,2,3,2],/Difference 15. Count 5/],
+  [21,[3,2,3,2],/Pair 3, 9. Squares 90. Both totals match/]
+]);
+
+test("9709 S1 2.2 touch changes origins and checks the order of a recovered pair",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1CodingDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1CodingDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-code-report]");
+  await visit(1);
+  await touch(390);
+  await expect(report).toContainText("Total 130. Mean 26.");
+  await visit(6);
+  await expect(svg.locator("[data-decoded]")).toHaveCount(5);
+  await tap("Change origin");
+  await expect(report).toContainText("Mean 16.");
+  await visit(11);
+  await touch(390);
+  await expect(report).toContainText("Mean 13. SD ≈ 10.");
+  await visit(16);
+  await tap("Change gap");
+  await expect(report).toContainText("Difference 20. Count 5.");
+  await visit(21);
+  await touch(288);
+  await expect(report).toContainText("Reverse the pair.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
