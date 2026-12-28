@@ -72,6 +72,7 @@ import {p3StandardIntegralsDeck} from "../../src/lib/public-p3-standard-integral
 import {p3TrigLogIntegralsDeck} from "../../src/lib/public-p3-trig-log-integrals-deck";
 import {p3IntegrateFractionsDeck} from "../../src/lib/public-p3-integrate-fractions-deck";
 import {p3SubstitutionDeck} from "../../src/lib/public-p3-substitution-deck";
+import {p3PartsDeck} from "../../src/lib/public-p3-integration-by-parts-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -162,6 +163,54 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3PartsDeck,"Question 1 of 15",[
+  [1,[8,1,1,2],/1.7293.*1.1353.*0.594/],
+  [6,[8,1,1,2],/1.2432.*2.4134.*-1.1702/],
+  [11,[8,1,1,2],/3.4587.*2.812.*0.6466/],
+  [16,[8,1,1,2],/6.0424.*3.0986.*2.9438/],
+  [21,[8,1,1,2],/3.9775.*1.6601.*2.3174/]
+]);
+
+test("9709 P3 5.5 touch balances both terms after shifting a primitive",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3PartsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3PartsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-parts-report]");
+  await visit(1);
+  await tap("Add 1 to v");
+  await expect(report).toContainText("3.7183. Remainder = 2.7183. Integral = 1.");
+  await tap("Remove extra 1");
+  await expect(report).toContainText("2.7183. Remainder = 1.7183. Integral = 1.");
+  await visit(6);
+  await touch(390);
+  await expect(report).toContainText("Integral = -1.1702.");
+  await visit(11);
+  await tap("Add 1 to v");
+  await expect(report).toContainText("Integral = 0.6466.");
+  await visit(16);
+  await touch(50);
+  await expect(report).toContainText("Bounds 1 → 1.");
+  await visit(21);
+  await tap("Switch factor");
+  await touch(390);
+  await expect(report).toContainText("Integral = 2.3174.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

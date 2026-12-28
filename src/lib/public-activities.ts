@@ -513,6 +513,7 @@ import {p3StandardIntegralsLabs} from "./public-p3-standard-integrals-tools";
 import {p3TrigLogIntegralsLabs} from "./public-p3-trig-log-integrals-tools";
 import {p3IntegrateFractionsLabs} from "./public-p3-integrate-fractions-tools";
 import {p3SubstitutionLabs} from "./public-p3-substitution-tools";
+import {p3PartsLabs} from "./public-p3-integration-by-parts-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1022,6 +1023,7 @@ export const activities={
   ...p3TrigLogIntegralsLabs,
   ...p3IntegrateFractionsLabs,
   ...p3SubstitutionLabs,
+  ...p3PartsLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

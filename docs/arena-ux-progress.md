@@ -4749,3 +4749,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 6, row 7 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by symbolic differentiation, transformed polynomial coefficients, exact bounds and numerical quadrature. Compared 25,050 earlier prompts and 6 P3 bank files. Checked 1,134 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 179 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,687 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 23 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Integration · 5.5 Integration by parts and choosing a method
+
+- Added `/lessons/9709/p3/integration-by-parts` and linked `orig_9709_p3_int_parts`. Students shift the primitive in five signed bar experiments, match changes in both parts and compare repeated reduction with simpler methods.
+- P3 SoW table 6, row 6 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by differentiating primitives, evaluating symbolic integrals and independently sampling both signed terms. Compared 25,080 earlier prompts and 6 P3 bank files. Checked 1,139 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 176 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,689 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.
