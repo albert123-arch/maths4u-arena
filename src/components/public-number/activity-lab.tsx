@@ -449,6 +449,7 @@ import {isP3ElementaryDerivativesModel} from "@/lib/public-p3-elementary-derivat
 import {isP3ProductQuotientModel} from "@/lib/public-p3-product-quotient-tools";
 import {isP3ImplicitModel} from "@/lib/public-p3-implicit-tools";
 import {isP3ParametricModel} from "@/lib/public-p3-parametric-tools";
+import {isP3TangentsNormalsModel} from "@/lib/public-p3-tangents-normals-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1063,6 +1064,7 @@ const P3ElementaryDerivativesLab=dynamic(()=>import("./p3-elementary-derivatives
 const P3ProductQuotientLab=dynamic(()=>import("./p3-product-quotient-lab"));
 const P3ImplicitLab=dynamic(()=>import("./p3-implicit-lab"));
 const P3ParametricLab=dynamic(()=>import("./p3-parametric-lab"));
+const P3TangentsNormalsLab=dynamic(()=>import("./p3-tangents-normals-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1617,6 +1619,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isP3ProductQuotientModel(model))return <P3ProductQuotientLab model={model} values={values} change={change}/>;
   if(isP3ImplicitModel(model))return <P3ImplicitLab model={model} values={values} change={change}/>;
   if(isP3ParametricModel(model))return <P3ParametricLab model={model} values={values} change={change}/>;
+  if(isP3TangentsNormalsModel(model))return <P3TangentsNormalsLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

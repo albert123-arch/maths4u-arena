@@ -4714,3 +4714,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 5, row 4 and §3.4. Six examples, 30 original questions and 21 timed picks. Five models show two timed paths, reversed motion, exponential coordinates, an ellipse and separate visits to a loop crossing.
 - Verified 30 keys, six examples and three independent tasks with exact symbolic rates, simultaneous coordinate tests, interval checks and numerical velocity checks. Compared 24,900 earlier prompts and six P3 Differentiation files. Verified 1109 activity keys, 852 SVG states, 121 Night states, 71 drag positions and 174 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,677 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Differentiation · 4.5 Tangents, normals and curve problems
+
+- Added `/lessons/9709/p3/tangents-normals` and linked `orig_9709_p3_diff_applications`. Students fit a line to a curve, test its direction and interpret stationary points.
+- Pure Mathematics 3 SoW table 5, row 4 and §3.4. Six examples, 30 original questions and 21 timed picks. Five models explore explicit tangents, implicit normals, matching a line, derivative signs and parameter direction.
+- Verified 30 keys, six examples and three independent tasks by symbolic differentiation, slope constraints, independent contact equations and two-sided sign tests. Compared 24,930 earlier prompts and six P3 Differentiation files. Verified 1114 activity keys, 2,079 SVG states, 141 Night states, 77 drag positions and 179 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,679 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.
