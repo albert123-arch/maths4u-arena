@@ -437,6 +437,7 @@ import {isP3PartialFractionsModel} from "@/lib/public-p3-partial-fractions-tools
 import {isP3FractionalBinomialModel} from "@/lib/public-p3-fractional-binomial-tools";
 import {isP3LogarithmLawsModel} from "@/lib/public-p3-logarithm-laws-tools";
 import {isP3LogarithmicEquationsModel} from "@/lib/public-p3-logarithmic-equations-tools";
+import {isP3ExponentialEquationsModel} from "@/lib/public-p3-exponential-equations-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1039,6 +1040,7 @@ const P3PartialFractionsLab=dynamic(()=>import("./p3-partial-fractions-lab"));
 const P3FractionalBinomialLab=dynamic(()=>import("./p3-fractional-binomial-lab"));
 const P3LogarithmLawsLab=dynamic(()=>import("./p3-logarithm-laws-lab"));
 const P3LogarithmicEquationsLab=dynamic(()=>import("./p3-logarithmic-equations-lab"));
+const P3ExponentialEquationsLab=dynamic(()=>import("./p3-exponential-equations-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1581,6 +1583,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isP3FractionalBinomialModel(model))return <P3FractionalBinomialLab model={model} values={values} change={change}/>;
   if(isP3LogarithmLawsModel(model))return <P3LogarithmLawsLab model={model} values={values} change={change}/>;
   if(isP3LogarithmicEquationsModel(model))return <P3LogarithmicEquationsLab model={model} values={values} change={change}/>;
+  if(isP3ExponentialEquationsModel(model))return <P3ExponentialEquationsLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;
