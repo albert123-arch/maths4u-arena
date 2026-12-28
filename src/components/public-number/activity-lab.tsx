@@ -455,6 +455,7 @@ import {isP3TrigLogIntegralsModel} from "@/lib/public-p3-trig-log-integrals-tool
 import {isP3IntegrateFractionsModel} from "@/lib/public-p3-integrate-fractions-tools";
 import {isP3SubstitutionModel} from "@/lib/public-p3-substitution-tools";
 import {isP3PartsModel} from "@/lib/public-p3-integration-by-parts-tools";
+import {isP3BracketsModel} from "@/lib/public-p3-sign-change-brackets-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1075,6 +1076,7 @@ const P3TrigLogIntegralsLab=dynamic(()=>import("./p3-trig-log-integrals-lab"));
 const P3IntegrateFractionsLab=dynamic(()=>import("./p3-integrate-fractions-lab"));
 const P3SubstitutionLab=dynamic(()=>import("./p3-substitution-lab"));
 const P3PartsLab=dynamic(()=>import("./p3-integration-by-parts-lab"));
+const P3BracketsLab=dynamic(()=>import("./p3-sign-change-brackets-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1635,6 +1637,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isP3IntegrateFractionsModel(model))return <P3IntegrateFractionsLab model={model} values={values} change={change}/>;
   if(isP3SubstitutionModel(model))return <P3SubstitutionLab model={model} values={values} change={change}/>;
   if(isP3PartsModel(model))return <P3PartsLab model={model} values={values} change={change}/>;
+  if(isP3BracketsModel(model))return <P3BracketsLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

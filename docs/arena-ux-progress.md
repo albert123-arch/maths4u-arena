@@ -4756,3 +4756,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 6, row 6 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by differentiating primitives, evaluating symbolic integrals and independently sampling both signed terms. Compared 25,080 earlier prompts and 6 P3 bank files. Checked 1,139 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 176 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,689 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Numerical solution of equations · 6.1 Graphs and sign-change brackets
+
+- Added `/lessons/9709/p3/sign-change-brackets` and linked `orig_9709_p3_num_bracketing`. Sliding intervals reveal the signs on either side of a zero. Students compare two graphs, test neighbouring tenths, distinguish endpoint roots and use a derivative to justify uniqueness.
+- P3 SoW table 7, row 2 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact sign tables, root counts and interval minima of derivatives. Compared 25,110 earlier prompts and 4 P3 bank files. Checked 1,144 activity keys, 444 SVG states, 87 Night settings, 37 touch positions and 133 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,691 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 17 mappings and 22 local table checksums matched.
