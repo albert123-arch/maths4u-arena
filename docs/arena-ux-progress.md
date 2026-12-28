@@ -4531,3 +4531,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 5 rows 2 and §5.4. Six examples, 30 original questions and 21 timed picks. Five models solve a score equation, transform a table, price a fair game, compare rewards and move a mean threshold.
 - Verified 30 keys, six examples and three independent tasks by rebuilding transformed tables and checking weighted gains, losses, exact threshold events and squared deviations. Compared 24,120 earlier prompts and 35 S1 files. Verified 979 activity keys, 2,076 SVG states, 117 Night states, 46 drag positions and 108 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,625 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Discrete random variables · 7.1 Binomial models and event probabilities
+
+- Added `/lessons/9709/s1/binomial-models-and-event-probabilities` and linked `orig_9709_s1_bg_binomial_models`. Choose a fixed-trial model, count paths and compute exact point, tail and interval probabilities.
+- Probability & Statistics 1 SoW table 5 rows 3 and §5.4. Six examples, 30 original questions and 21 timed picks. Five models compare redraws, rotate successful positions, simulate a six-row Binostat and select tails or intervals.
+- Verified 30 keys, six examples and three independent tasks by generating distributions one trial at a time and independently enumerating paths and endpoint sets. Compared 24,150 earlier prompts and 35 S1 files. Verified 984 activity keys, 1,176 SVG states, 95 Night states, 27 drag positions and 97 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,627 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.

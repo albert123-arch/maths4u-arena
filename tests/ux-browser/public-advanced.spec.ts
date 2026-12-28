@@ -76,6 +76,7 @@ import {s1FiniteExperimentsDeck} from "../../src/lib/public-s1-finite-experiment
 import {s1SamplingPositionsDeck} from "../../src/lib/public-s1-sampling-positions-deck";
 import {s1ConditionalProcessesDeck} from "../../src/lib/public-s1-conditional-processes-deck";
 import {s1InverseApplicationsDeck} from "../../src/lib/public-s1-inverse-applications-deck";
+import {s1BinomialModelsDeck} from "../../src/lib/public-s1-binomial-models-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -131,6 +132,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1BinomialModelsDeck,"Question 1 of 12",[
+  [1,[2,1,1,2],/Next 1\/5. Dependent draws/],
+  [6,[2,1,0,2],/One pattern 27\/1024. Orders 10. Count 135\/512/],
+  [11,[2,2,1,2],/Last count 5. Observed 25\/256. Exact 3\/32/],
+  [16,[2,1,0,2],/Selected 459\/512. Outside 53\/512/],
+  [21,[1,5,3,2],/Selected 25\/32. Outside 7\/32/ ]
+]);
+
+test("9709 S1 7.1 touch changes sampling, rotates positions, reruns the Binostat and moves endpoints",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1BinomialModelsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1BinomialModelsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-binomial-report]");
+  await visit(1);
+  await tap("Change rule");
+  await expect(svg.locator("[data-chance='1']")).toHaveText("1/3");
+  await visit(6);
+  await expect(svg.locator("[data-hit=true]")).toHaveCount(2);
+  await tap("Rotate");
+  await expect(svg.locator("[data-hit]").first()).toHaveText("F");
+  await visit(11);
+  await expect(svg.locator("[data-last-ball]")).toHaveAttribute("data-last-ball","5");
+  await tap("Drop again");
+  await expect(svg).toContainText("run 2");
+  await tap("Next batch");
+  await expect(svg).toContainText("2048 balls");
+  await visit(16);
+  await tap("Next comparison");
+  await expect(report).toContainText("Selected 81/128.");
+  await visit(21);
+  await expect(svg.locator("[data-selected=true]")).toHaveCount(3);
+  await touch(390);
+  await expect(report).toContainText("Selected 0.");
+  await tap("Change ends");
+  await touch(50);
+  await expect(report).toContainText("Selected 63/64.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
