@@ -4651,3 +4651,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 3, row 5 and §3.2. Six examples, 30 original questions and 21 timed picks. Five models compare a curve with its chord, reconstruct powers, measure growth factors and continuous rates and relabel the same data pair.
 - Verified 30 keys, six examples and three independent tasks by recovering fitted relationships on the original scales, comparing ratios and solving for thresholds. Compared 24,630 earlier prompts and four P3 Logarithms files. Verified 1064 activity keys, 2,988 SVG states, 129 Night states, 47 drag positions and 198 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,659 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Trigonometry · 3.1 Reciprocal trigonometric functions
+
+- Added `/lessons/9709/p3/reciprocal-functions` and linked `orig_9709_p3_trig_reciprocal_functions`. Compare all six trigonometric graphs, distinguish zero from an excluded input and use both reciprocal square identities.
+- Pure Mathematics 3 SoW table 4, rows 2–3 and §3.3. Six examples, 30 original questions and 21 timed picks. Five models link the unit circle to three pairs of curves from −360° to 720° and compare the squared identities.
+- Verified 30 keys, six examples and three independent tasks using signed ratios, direct period tests, interval enumeration and numerical checks on each side of poles. Compared 24,660 earlier prompts and four P3 Trigonometry files. Verified 1069 activity keys, 2,475 SVG states, 181 Night states, 125 drag positions and 129 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,661 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 29 mappings and 22 local table checksums matched.

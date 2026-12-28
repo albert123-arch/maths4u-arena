@@ -440,6 +440,7 @@ import {isP3LogarithmicEquationsModel} from "@/lib/public-p3-logarithmic-equatio
 import {isP3ExponentialEquationsModel} from "@/lib/public-p3-exponential-equations-tools";
 import {isP3NaturalLogsModel} from "@/lib/public-p3-natural-logs-tools";
 import {isP3LinearisationModel} from "@/lib/public-p3-linearisation-tools";
+import {isP3ReciprocalFunctionsModel} from "@/lib/public-p3-reciprocal-functions-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1045,6 +1046,7 @@ const P3LogarithmicEquationsLab=dynamic(()=>import("./p3-logarithmic-equations-l
 const P3ExponentialEquationsLab=dynamic(()=>import("./p3-exponential-equations-lab"));
 const P3NaturalLogsLab=dynamic(()=>import("./p3-natural-logs-lab"));
 const P3LinearisationLab=dynamic(()=>import("./p3-linearisation-lab"));
+const P3ReciprocalFunctionsLab=dynamic(()=>import("./p3-reciprocal-functions-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1590,6 +1592,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isP3ExponentialEquationsModel(model))return <P3ExponentialEquationsLab model={model} values={values} change={change}/>;
   if(isP3NaturalLogsModel(model))return <P3NaturalLogsLab model={model} values={values} change={change}/>;
   if(isP3LinearisationModel(model))return <P3LinearisationLab model={model} values={values} change={change}/>;
+  if(isP3ReciprocalFunctionsModel(model))return <P3ReciprocalFunctionsLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

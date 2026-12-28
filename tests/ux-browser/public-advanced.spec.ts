@@ -58,6 +58,7 @@ import {p3LogarithmicEquationsDeck} from "../../src/lib/public-p3-logarithmic-eq
 import {p3ExponentialEquationsDeck} from "../../src/lib/public-p3-exponential-equations-deck";
 import {p3NaturalLogsDeck} from "../../src/lib/public-p3-natural-logs-deck";
 import {p3LinearisationDeck} from "../../src/lib/public-p3-linearisation-deck";
+import {p3ReciprocalFunctionsDeck} from "../../src/lib/public-p3-reciprocal-functions-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -148,6 +149,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3ReciprocalFunctionsDeck,"Question 1 of 12",[
+  [1,[14,1,0,2],/At 210°, cosec = -2/],
+  [6,[6,0,1,2],/At 450°, sec = no value/],
+  [11,[2,1,-1,2],/At -330°, cosec = 2/],
+  [16,[18,1,-1,2],/At -90°, cot = 0.*tan = no value/],
+  [21,[0,1,1,2],/Division by zero/]
+]);
+
+test("9709 P3 3.1 touch compares all six graphs and separates poles from valid zeros",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3ReciprocalFunctionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3ReciprocalFunctionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-ratio-report]");
+  await visit(1);
+  await tap("Next ratio");
+  await touch(50+340/4);
+  await expect(report).toContainText("At 90°, cosec = 1.");
+  await visit(6);
+  await tap("Toggle comparison");
+  await expect(svg.locator("[data-comparison]")).toHaveCount(0);
+  await touch(50+340/4);
+  await expect(svg.locator("[data-ratio-point]")).toHaveCount(0);
+  await expect(report).toContainText("sec = no value.");
+  await visit(11);
+  await tap("Change turn");
+  await expect(report).toContainText("At 330°, cosec = -2.");
+  await visit(16);
+  await expect(report).toContainText("At 450°, cot = 0.");
+  await expect(svg.locator("[data-ratio-point]")).toHaveCount(1);
+  await visit(21);
+  await tap("Swap divisor");
+  await touch(220);
+  await expect(report).toContainText("Division by zero.");
+  await touch(50+340/4);
+  await expect(report).toContainText("cosec² = 1");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
