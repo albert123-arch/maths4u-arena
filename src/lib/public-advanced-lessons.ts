@@ -137,6 +137,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/two-way-tables-conditioning-and-independence",id:"s1TablesConditioning",anchor:"show",topic:"orig_9709_s1_prob_tables_conditioning"},
   {programme:"9709",paper:"s1",section:"4.4",name:"Trees, total probability and reverse conditioning",
     path:"/lessons/9709/s1/trees-total-probability-and-reverse-conditioning",id:"s1TreeMixtures",anchor:"show",topic:"orig_9709_s1_prob_tree_mixtures"},
+  {programme:"9709",paper:"s1",section:"4.5",name:"Without replacement, transfers and changing contents",
+    path:"/lessons/9709/s1/without-replacement-transfers-and-changing-contents",id:"s1ChangingSamples",anchor:"show",topic:"orig_9709_s1_prob_changing_samples"},
   {programme:"9709",paper:"s1",section:"5.1",name:"Distinct objects, factorials and position restrictions",
     path:"/lessons/9709/s1/distinct-objects-factorials-and-position-restrictions",id:"s1DistinctArrangements",anchor:"show",topic:"orig_9709_s1_count_distinct_arrangements"},
   {programme:"9709",paper:"s1",section:"5.2",name:"Repeated symbols, blocks and gap methods",

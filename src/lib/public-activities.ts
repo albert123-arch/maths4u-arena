@@ -506,6 +506,7 @@ import {s1SampleSpacesLabs} from "./public-s1-sample-spaces-tools";
 import {s1FiniteSequencesLabs} from "./public-s1-finite-sequences-tools";
 import {s1TablesConditioningLabs} from "./public-s1-tables-conditioning-tools";
 import {s1TreeMixturesLabs} from "./public-s1-tree-mixtures-tools";
+import {s1ChangingSamplesLabs} from "./public-s1-changing-samples-tools";
 import {s1DistinctArrangementsLabs} from "./public-s1-distinct-arrangements-tools";
 import {s1RepeatedObjectsLabs} from "./public-s1-repeated-objects-tools";
 import {s1SelectionsLabs} from "./public-s1-selections-tools";
@@ -978,6 +979,7 @@ export const activities={
   ...s1FiniteSequencesLabs,
   ...s1TablesConditioningLabs,
   ...s1TreeMixturesLabs,
+  ...s1ChangingSamplesLabs,
   ...s1DistinctArrangementsLabs,
   ...s1RepeatedObjectsLabs,
   ...s1SelectionsLabs,

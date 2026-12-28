@@ -65,6 +65,7 @@ import {s1SampleSpacesDeck} from "../../src/lib/public-s1-sample-spaces-deck";
 import {s1FiniteSequencesDeck} from "../../src/lib/public-s1-finite-sequences-deck";
 import {s1TablesConditioningDeck} from "../../src/lib/public-s1-tables-conditioning-deck";
 import {s1TreeMixturesDeck} from "../../src/lib/public-s1-tree-mixtures-deck";
+import {s1ChangingSamplesDeck} from "../../src/lib/public-s1-changing-samples-deck";
 import {s1DistinctArrangementsDeck} from "../../src/lib/public-s1-distinct-arrangements-deck";
 import {s1RepeatedObjectsDeck} from "../../src/lib/public-s1-repeated-objects-deck";
 import {s1SelectionsDeck} from "../../src/lib/public-s1-selections-deck";
@@ -125,6 +126,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1ChangingSamplesDeck,"Question 1 of 12",[
+  [1,[4,3,4,2],/Different. Count 24 of 42. Probability 4\/7/],
+  [6,[4,5,1,2],/Exactly 1 red. Sets 40 of 84. Probability 10\/21/],
+  [11,[3,1,1,2],/Return red 8\/25. Restore counts 14\/25. Return same token 1\/5/],
+  [16,[3,2,2,2],/Return blue only. Red second 27\/50. Different 27\/50/],
+  [21,[3,4,5,2],/Stop at 5 · 8\/35. By then 6\/7/ ]
+]);
+
+test("9709 S1 4.5 touch changes orders, transfers, replacement and the stopping position",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1ChangingSamplesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1ChangingSamplesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-sample-report]");
+  await visit(1);
+  await expect(svg.locator("[data-included=true]")).toHaveCount(1);
+  await touch(50);
+  await expect(report).toContainText("Probability 0.");
+  await visit(6);
+  await tap("Next count");
+  await expect(report).toContainText("Sets 4 of 84.");
+  await visit(11);
+  await expect(svg.locator("[data-arrival=red]")).toHaveCount(1);
+  await tap("Switch transfer");
+  await expect(svg.locator("[data-arrival=blue]")).toHaveCount(1);
+  await expect(report).toContainText("Restore counts 14/25.");
+  await tap("Change bag B");
+  await expect(report).toContainText("Return red 13/25.");
+  await visit(16);
+  await expect(svg.locator("[data-left='5']")).toHaveCount(1);
+  await tap("Next rule");
+  await expect(report).toContainText("Red second 27/50.");
+  await tap("Next rule");
+  await expect(svg.locator("[data-left='5']")).toHaveCount(2);
+  await visit(21);
+  await expect(svg.locator("[data-end='0']")).toHaveCount(1);
+  await tap("Next position");
+  await expect(report).toContainText("Stop at 3 · 8/35. By then 13/35.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
