@@ -69,6 +69,7 @@ import {p3ImplicitDeck} from "../../src/lib/public-p3-implicit-deck";
 import {p3ParametricDeck} from "../../src/lib/public-p3-parametric-deck";
 import {p3TangentsNormalsDeck} from "../../src/lib/public-p3-tangents-normals-deck";
 import {p3StandardIntegralsDeck} from "../../src/lib/public-p3-standard-integrals-deck";
+import {p3TrigLogIntegralsDeck} from "../../src/lib/public-p3-trig-log-integrals-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -159,6 +160,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3TrigLogIntegralsDeck,"Question 1 of 16",[
+  [1,[0,1,1,2],/Primitive.*f\(x\) = 1/],
+  [6,[0,1,0,2],/Integral from 0 to x = 0/],
+  [11,[8,1,0,2],/Integrand.*f\(x\) = 0.6667/],
+  [16,[0,1,1,2],/Integral from 0 to x = 0/],
+  [21,[8,0,1,2],/Integral from 0 to x = 0.4055/]
+]);
+
+test("9709 P3 5.2 touch tracks a changed identity and reverses the logarithmic branch",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3TrigLogIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3TrigLogIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-integral-report]");
+  await visit(1);
+  await touch(220);
+  await expect(report).toContainText("f(x) = 0.");
+  await tap("Change function");
+  await expect(report).toContainText("f(x) = 1.");
+  await visit(6);
+  await touch(390);
+  await expect(report).toContainText("f(x) = 0.4546.");
+  await tap("Change function");
+  await expect(report).toContainText("f(x) = -0.3784.");
+  await visit(11);
+  await expect(report).toContainText("= 0.6931.");
+  await visit(16);
+  await touch(50);
+  await expect(report).toContainText("f(x) = -1.5574.");
+  await visit(21);
+  await expect(report).toContainText("= -0.6931.");
+  await tap("Show primitive");
+  await expect(svg.locator("[data-slope]")).toHaveCount(1);
+  await tap("Change function");
+  await expect(report).toContainText("= 0.4055.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

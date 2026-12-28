@@ -145,6 +145,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/tangents-normals",id:"p3TangentsNormals",anchor:"show",topic:"orig_9709_p3_diff_applications"},
   {programme:"9709",paper:"p3",section:"5.1",name:"Standard integrals and linear arguments",
     path:"/lessons/9709/p3/standard-integrals",id:"p3StandardIntegrals",anchor:"show",topic:"orig_9709_p3_int_standard"},
+  {programme:"9709",paper:"p3",section:"5.2",name:"Trigonometric integrals and logarithmic derivatives",
+    path:"/lessons/9709/p3/trig-log-integrals",id:"p3TrigLogIntegrals",anchor:"show",topic:"orig_9709_p3_int_trig_log"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
