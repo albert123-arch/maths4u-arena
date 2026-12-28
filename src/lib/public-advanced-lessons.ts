@@ -109,6 +109,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/cumulative-frequency-graphs-quartiles-and-percentiles",id:"s1Cumulative",anchor:"show",topic:"orig_9709_s1_rep_cumulative"},
   {programme:"9709",paper:"s1",section:"1.5",name:"Box-and-whisker plots, outliers and interpretation",
     path:"/lessons/9709/s1/box-and-whisker-plots-outliers-and-interpretation",id:"s1BoxPlots",anchor:"show",topic:"orig_9709_s1_rep_boxplots"},
+  {programme:"9709",paper:"s1",section:"2.1",name:"Mean, median, mode and choosing a centre",
+    path:"/lessons/9709/s1/mean-median-mode-and-choosing-a-centre",id:"s1Centres",anchor:"show",topic:"orig_9709_s1_ct_centre_raw"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
@@ -138,5 +140,5 @@ function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,sectio
 
 export const advancedBooks={
   p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation","8":"Integration"}),
-  s1:paperBook("s1",normalPilot,"8.1",{"1":"Representation of data","8":"The normal distribution"})
+  s1:paperBook("s1",normalPilot,"8.1",{"1":"Representation of data","2":"Measures of central tendency","8":"The normal distribution"})
 };

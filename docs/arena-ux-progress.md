@@ -4356,3 +4356,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 2 rows 2–4 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments show five-number summaries, strict fences, full and modified whiskers, comparisons on a single scale and hidden changes to the mean.
 - Verified 30 keys, six examples and three independent tasks by sorting, computing half medians, checking strict inequalities and constructing counterexamples. Compared 23,370 earlier prompts and 15 S1 files. Verified 854 activity keys, 2,763 SVG states, 153 Night states, 90 drag positions and 48 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,575 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 53 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Measures of central tendency · 2.1 Mean, median, mode and choosing a centre
+
+- Added `/lessons/9709/s1/mean-median-mode-and-choosing-a-centre` and linked `orig_9709_s1_ct_centre_raw`. The S1 book now includes Measures of central tendency between the first chapter and the retained normal distribution chapter.
+- Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments balance distances about a mean, order values, handle ties, compare modal densities and change one extreme.
+- Verified 30 keys, six examples and three independent tasks using exact totals, ordered positions, frequency counts and class widths. Compared 23,400 earlier prompts and 15 S1 files. Verified 859 activity keys, 4,086 SVG states, 170 Night states, 100 drag positions and 39 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,577 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 53 mappings and 22 local table checksums matched.
