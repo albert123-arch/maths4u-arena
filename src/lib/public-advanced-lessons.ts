@@ -115,6 +115,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/fractional-binomial",id:"p3FractionalBinomial",anchor:"show",topic:"orig_9709_p3_alg_fractional_binomial"},
   {programme:"9709",paper:"p3",section:"2.1",name:"Logarithms and their laws",
     path:"/lessons/9709/p3/logarithm-laws",id:"p3LogarithmLaws",anchor:"show",topic:"orig_9709_p3_log_definitions_laws"},
+  {programme:"9709",paper:"p3",section:"2.2",name:"Logarithmic equations",
+    path:"/lessons/9709/p3/logarithmic-equations",id:"p3LogarithmicEquations",anchor:"show",topic:"orig_9709_p3_log_logarithmic_equations"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

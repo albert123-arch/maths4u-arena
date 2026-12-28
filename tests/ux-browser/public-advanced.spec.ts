@@ -54,6 +54,7 @@ import {p3FactorRemainderDeck} from "../../src/lib/public-p3-factor-remainder-de
 import {p3PartialFractionsDeck} from "../../src/lib/public-p3-partial-fractions-deck";
 import {p3FractionalBinomialDeck} from "../../src/lib/public-p3-fractional-binomial-deck";
 import {p3LogarithmLawsDeck} from "../../src/lib/public-p3-logarithm-laws-deck";
+import {p3LogarithmicEquationsDeck} from "../../src/lib/public-p3-logarithmic-equations-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -144,6 +145,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3LogarithmicEquationsDeck,"Question 1 of 12",[
+  [1,[4,0,0,2],/Solution. Solutions · 4/],
+  [6,[-1,1,0,2],/Outside domain. Solutions · none/],
+  [11,[-3,0,0,2],/Outside domain. Solutions · 2/],
+  [16,[2,3,0,2],/Solution. Solutions · x > 1/],
+  [21,[-2,1,3,2],/x = 1\/9. Solution. Solutions · 1\/9, 3/]
+]);
+
+test("9709 P3 2.2 touch tests rejected roots, a complete interval and a return from substitution",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3LogarithmicEquationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3LogarithmicEquationsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-log-eq-report]");
+  await visit(1);
+  await touch(220+340/3);
+  await expect(report).toContainText("Solution. Solutions · 4.");
+  await visit(6);
+  await tap("Next example");
+  await expect(svg.locator("[data-rejected]")).toHaveCount(1);
+  await visit(11);
+  await expect(svg.locator("[data-rejected]")).toHaveCount(1);
+  await tap("Next example");
+  await expect(svg.locator("[data-accepted]")).toHaveCount(2);
+  await visit(16);
+  for(let i=0;i<3;i++)await tap("Next example");
+  await expect(report).toContainText("Solutions · x > 1.");
+  await tap("Shift arguments");
+  await expect(report).toContainText("Solutions · x > 2.");
+  await visit(21);
+  await tap("Next example");
+  await tap("Next base");
+  await touch(50+340/6);
+  await expect(report).toContainText("t = -2 · x = 1/9. Solution.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

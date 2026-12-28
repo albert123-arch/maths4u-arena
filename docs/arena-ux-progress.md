@@ -4623,3 +4623,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 3, row 2 and §3.2. Six examples, 30 original questions and 21 timed picks. Five models explore powers, fractional steps, adding or subtracting indices, the power law and extra inputs after combining.
 - Verified 30 keys, six examples and three independent tasks by reversing each index, direct product checks and independent interval sampling. Compared 24,510 earlier prompts and four P3 Logarithms files. Verified 1044 activity keys, 2,043 SVG states, 114 Night states, 43 drag positions and 134 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,651 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Logarithms · 2.2 Logarithmic equations
+
+- Added `/lessons/9709/p3/logarithmic-equations` and linked `orig_9709_p3_log_logarithmic_equations`. Isolate a logarithm, combine equal-base terms and solve for a log variable before returning to the original input.
+- Pure Mathematics 3 SoW table 3, row 2 and §3.2. Six examples, 30 original questions and 21 timed picks. Five polynomial plots distinguish rejected candidates, repeated roots, domain-restricted identities and multiple positive inputs.
+- Verified 30 keys, six examples and three independent tasks by checking exact powers, quadratic roots and all candidates in the original logarithmic equations. Compared 24,540 earlier prompts and four P3 Logarithms files. Verified 1049 activity keys, 3,396 SVG states, 136 Night states, 59 drag positions and 169 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,653 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.
