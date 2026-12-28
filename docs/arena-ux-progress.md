@@ -4279,3 +4279,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 9 row 4 and §1.7. Six worked examples and 30 original questions, 21 timed. Five experiments balance gains and losses, track moving boundaries, reverse a chain through a zero slope, resolve motion on a circular path and compare a tangent estimate with a true change.
 - Checked 30 keys, six examples and three independent tasks with signed rates, exact fractions and symbolic derivatives. Compared 23,040 prompts and four bank files. Verified 799 activity keys, 6,570 SVG states, 151 Night states, 47 drag positions and 147 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,553 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 69 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Differentiation · 7.5 Optimisation, transformations and linked conditions
+
+- Added `/lessons/9709/p1/optimisation-transformations-and-linked-conditions` and linked `orig_differentiation_optimisation`. Checked all five Differentiation starts and ten book and reader links. All ten Practice snapshots, 354 mappings and 22 checksums matched.
+- Pure Mathematics 1 SoW table 9 rows 4–5 and §1.7. Six worked examples and 30 original questions, 21 timed. Five experiments share a fencing budget, test excluded bounds, balance costs, transform two turning points and fit a cubic to a height and a gradient.
+- Independently checked 30 keys, six examples and three follow-up tasks using exact ranges, symbolic derivatives and linked constraints. Compared 23,070 prompts and four bank files. Verified 804 activity keys, 6,309 SVG states, 153 Night states, 68 drag positions and 227 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,555 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 65 mappings and 22 local table checksums matched.
