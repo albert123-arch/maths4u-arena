@@ -4286,3 +4286,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 1 SoW table 9 rows 4–5 and §1.7. Six worked examples and 30 original questions, 21 timed. Five experiments share a fencing budget, test excluded bounds, balance costs, transform two turning points and fit a cubic to a height and a gradient.
 - Independently checked 30 keys, six examples and three follow-up tasks using exact ranges, symbolic derivatives and linked constraints. Compared 23,070 prompts and four bank files. Verified 804 activity keys, 6,309 SVG states, 153 Night states, 68 drag positions and 227 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,555 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 65 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Integration · 8.1 Power integration, definite integrals and improper endpoints
+
+- Opened Integration in the 9709 P1 book with `/lessons/9709/p1/power-integration-definite-integrals-and-improper-endpoints`, linked to `orig_integration_power_integrals`. Checked both book widths, reader entry and roots pilot.
+- Pure 1 SoW table 10 rows 2 and 4 and syllabus §1.8. Six worked examples, 30 original questions and 21 timed picks. Five experiments translate an antiderivative, reverse powers and inner factors, move directed bounds and compare partial integrals at finite cutoffs.
+- Independently verified all 30 keys, six examples and three follow-up tasks by differentiation, exact integrals and limits. Compared 23,100 prompts and four bank files. Verified 809 activity keys, 7,746 SVG states, 158 Night states, 58 drag positions and 172 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,557 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 76 mappings and 22 local table checksums matched.

@@ -482,6 +482,7 @@ import {p1TangentLinesLabs} from "./public-p1-tangent-lines-tools";
 import {p1StationaryLabs} from "./public-p1-stationary-tools";
 import {p1TimeRatesLabs} from "./public-p1-connected-rates-tools";
 import {p1OptimisationLabs} from "./public-p1-optimisation-tools";
+import {p1PowerIntegralsLabs} from "./public-p1-power-integrals-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -925,6 +926,7 @@ export const activities={
   ...p1StationaryLabs,
   ...p1TimeRatesLabs,
   ...p1OptimisationLabs,
+  ...p1PowerIntegralsLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

@@ -41,6 +41,7 @@ import {p1TangentLinesDeck} from "../../src/lib/public-p1-tangent-lines-deck";
 import {p1StationaryDeck} from "../../src/lib/public-p1-stationary-deck";
 import {p1TimeRatesDeck} from "../../src/lib/public-p1-connected-rates-deck";
 import {p1OptimisationDeck} from "../../src/lib/public-p1-optimisation-deck";
+import {p1PowerIntegralsDeck} from "../../src/lib/public-p1-power-integrals-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -96,6 +97,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1PowerIntegralsDeck,"Question 1 of 23",[
+  [1,[4,1,3,2],/Height 7.*Slope 4/],
+  [6,[5,4,0,2],/New power 0.5.*Coefficient 10/],
+  [11,[8,3,6,2],/New power −2.*Coefficient 2/],
+  [16,[2,1,6,2],/From 3 to 1.*Difference −8/],
+  [21,[2,4,4,2],/Partial 3.75.*Limit 4/]
+]);
+
+test("9709 P1 8.1 touch varies the constant, checks the inverse rule and moves a cutoff",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1PowerIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1PowerIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-integral-report]");
+  await visit(1);
+  await touch(220);
+  await tap("Change constant");
+  await expect(report).toContainText("Height 2. Slope −3.");
+  await expect(svg.locator("[data-tangent]")).toHaveCount(1);
+  await visit(6);
+  await tap("Differentiate");
+  await expect(svg).toContainText("Recovered factor 9");
+  await visit(11);
+  await tap("Next case");
+  await expect(report).toContainText("New power 3. Coefficient 1.33333.");
+  await visit(16);
+  await tap("Move lower limit");
+  await expect(report).toContainText("From −0.5 to 2. Difference 1.25.");
+  await visit(21);
+  await expect(svg.locator("[data-partial]")).toHaveCount(2);
+  await touch(390);
+  await expect(report).toContainText("Cutoff 1/65536. Partial 1.99219. Limit 2.");
+  await tap("Next case");
+  await expect(svg.locator("[data-limit]")).toHaveCount(0);
+  await expect(report).toContainText("No finite limit.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

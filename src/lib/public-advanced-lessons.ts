@@ -89,6 +89,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/connected-rates-units-and-small-change-estimates",id:"p1TimeRates",anchor:"show",topic:"orig_differentiation_rates"},
   {programme:"9709",paper:"p1",section:"7.5",name:"Optimisation, transformations and linked conditions",
     path:"/lessons/9709/p1/optimisation-transformations-and-linked-conditions",id:"p1Optimisation",anchor:"show",topic:"orig_differentiation_optimisation"},
+  {programme:"9709",paper:"p1",section:"8.1",name:"Power integration, definite integrals and improper endpoints",
+    path:"/lessons/9709/p1/power-integration-definite-integrals-and-improper-endpoints",id:"p1PowerIntegrals",anchor:"show",topic:"orig_integration_power_integrals"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
@@ -117,6 +119,6 @@ function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,sectio
 }
 
 export const advancedBooks={
-  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation"}),
+  p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation","8":"Integration"}),
   s1:paperBook("s1",normalPilot,"8.1",{"8":"The normal distribution"})
 };
