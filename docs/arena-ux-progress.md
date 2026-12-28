@@ -4342,3 +4342,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 2 rows 2–4 and 6, §5.1. Six examples, 30 original questions and 21 timed picks. Five labs test rounding boundaries, fixed area, printed scales, partial bars and grouped means and standard deviations.
 - Verified 30 keys, six examples and three independent tasks through rounding intervals, area calculations and recomputed moments. Compared 23,310 earlier prompts and 15 S1 files. Preserved the existing normal area model and verified 844 distinct activity keys, 3,114 SVG states, 143 Night states, 72 drag positions and 65 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,571 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 56 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Representation of data · 1.4 Cumulative frequency graphs, quartiles and percentiles
+
+- Added `/lessons/9709/s1/cumulative-frequency-graphs-quartiles-and-percentiles` and linked `orig_9709_s1_rep_cumulative`. A running-count table supports the cumulative graph. The moving guides work in both directions.
+- Probability & Statistics 1 SoW table 2 rows 3–5 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments explore a plateau, complementary counts, percentile inversion, two adjustable cuts and the effect of transferring observations between classes.
+- Verified 30 keys, six examples and three independent tasks using exact fractions, interpolation and independent cumulative sums. Compared 23,340 earlier prompts and 15 S1 files. Verified 849 activity keys, 8,379 SVG states, 203 Night states, 77 drag positions and 96 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,573 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
