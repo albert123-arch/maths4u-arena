@@ -91,6 +91,7 @@ import {p3ModelMeaningDeck} from "../../src/lib/public-p3-interpreting-models-de
 import {p3ComplexCartesianDeck} from "../../src/lib/public-p3-complex-cartesian-deck";
 import {p3ComplexRootsDeck} from "../../src/lib/public-p3-complex-roots-deck";
 import {p3ComplexAnglesDeck} from "../../src/lib/public-p3-modulus-and-argument-deck";
+import {p3PolarCalculationsDeck} from "../../src/lib/public-p3-polar-calculations-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -181,6 +182,55 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3PolarCalculationsDeck,"Question 1 of 12",[
+  [1,[2,1,1,2],/Modulus = 4.*Angle = -120°/],
+  [6,[2,1,1,2],/Angle = -180°.*argument = 180°/],
+  [11,[2,1,1,2],/Modulus = 2.*Angle = -30°/],
+  [16,[2,1,1,2],/Angle = -480°.*argument = -120°/],
+  [21,[2,1,1,2],/Modulus = 2.*Angle = 120°/]
+]);
+
+test("9709 P3 9.4 touch reverses the turn on division and selects the opposite root",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3PolarCalculationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3PolarCalculationsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-polar-report]");
+  await visit(1);
+  await tap("Sine and cosine");
+  await expect(report).toContainText("Angle = -90°");
+  await visit(6);
+  await tap("Double scale");
+  await expect(report).toContainText("Modulus = 4. Angle = 150°");
+  await visit(11);
+  await tap("Negative angle");
+  await expect(report).toContainText("Angle = 90°");
+  await visit(16);
+  await tap("Subtract turn");
+  await touch(50);
+  await expect(report).toContainText("Angle = -540°. Principal argument = 180°");
+  await visit(21);
+  await touch(220);
+  const x=await svg.locator("[data-other-root]").getAttribute("cx");
+  await tap("Other root");
+  await expect(svg.locator("[data-polar-dot]")).toHaveAttribute("cx",x!);
+  await expect(report).toContainText("Modulus = 2. Angle = 180°");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
