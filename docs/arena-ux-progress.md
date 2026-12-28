@@ -4328,3 +4328,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 2 rows 2–4 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments compare codes, counts and clocks, read and split leaves, track quartile ranks and move a single reading.
 - Verified 30 keys, six examples and three independent tasks by ordering, decoding and checking medians of halves. Compared 23,250 earlier prompts and 15 S1 files. Verified 834 activity keys, 2,484 SVG states, 164 Night states, 84 drag positions and 65 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,567 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Representation of data · 1.2 Back-to-back diagrams, comparisons and missing values
+
+- Added `/lessons/9709/s1/back-to-back-diagrams-comparisons-and-missing-values` and linked `orig_9709_s1_rep_stem_comparison`. Ordered leaves grow outwards from a shared stem. A common time axis distinguishes a shift in median from a change in spread.
+- Probability & Statistics 1 SoW table 2 rows 2–4 and 6, §5.1. Six examples, 30 original questions and 21 timed picks. Five labs cover mirrored reading and insertion, comparison, missing digits and a mixed extension on pooled descriptive statistics.
+- Verified 30 keys, six examples and three independent tasks by restoring the samples, checking all admissible digits and recomputing totals and deviations. Compared 23,280 earlier prompts and 15 S1 files. Verified 839 activity keys, 1,539 SVG states, 108 Night states, 43 drag positions and 60 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,569 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.
