@@ -77,6 +77,7 @@ import {p3BracketsDeck} from "../../src/lib/public-p3-sign-change-brackets-deck"
 import {p3SignLimitsDeck} from "../../src/lib/public-p3-sign-change-limits-deck";
 import {p3RootAccuracyDeck} from "../../src/lib/public-p3-root-accuracy-deck";
 import {p3FixedPointDeck} from "../../src/lib/public-p3-fixed-point-iteration-deck";
+import {p3CobwebsDeck} from "../../src/lib/public-p3-iteration-diagrams-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -167,6 +168,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3CobwebsDeck,"Question 1 of 11",[
+  [1,[4,1,1,2],/4.037037.*0.037037/],
+  [6,[4,1,1,2],/4.011719.*0.011719/],
+  [11,[4,1,1,2],/5.265625.*1.265625/],
+  [16,[4,1,1,2],/Current = 3.*gap = -1/],
+  [21,[4,1,1,2],/Current = 4.*gap = 2.585786/]
+]);
+
+test("9709 P3 6.5 touch traces inward, outward and closed paths",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3CobwebsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3CobwebsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-web-report]");
+  await visit(1);
+  await tap("Add step");
+  await expect(svg.locator("[data-turn]")).toHaveCount(2);
+  await expect(report).toContainText("Current = 3.25.");
+  await visit(6);
+  await touch(220);
+  await expect(report).toContainText("Signed gap = 0.375.");
+  await visit(11);
+  await tap("Switch rule");
+  await touch(390);
+  await expect(report).toContainText("Current = 1.152344.");
+  await visit(16);
+  await expect(report).toContainText("The same pair repeats.");
+  await tap("Change start");
+  await expect(report).toContainText("Current = 3.");
+  await visit(21);
+  await tap("Switch rule");
+  await touch(50);
+  await expect(report).toContainText("Current = 4.");
+  await expect(svg.locator("[data-turn]")).toHaveCount(0);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
