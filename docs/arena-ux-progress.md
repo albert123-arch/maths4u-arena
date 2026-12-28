@@ -4559,3 +4559,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 5 rows 3–4 and §5.4. Six examples, 30 original questions and 21 timed picks. Five models trace a first success, select a tail, restart a clock, test a probability ratio and combine terminal outcomes.
 - Verified 30 keys, six examples and three independent tasks by enumerating complete strings and their first successes, checking restarts and weighting the capped distributions. Compared 24,240 earlier prompts and 35 S1 files. Verified 999 activity keys, 1,392 SVG states, 101 Night states, 31 drag positions and 100 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,633 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Discrete random variables · 7.5 Repeated successes and mixed stopping rules
+
+- Added `/lessons/9709/s1/repeated-successes-and-mixed-stopping-rules` and linked `orig_9709_s1_bg_success_sequences`. Fix the last success, compare independent waiting times and count only the terminal histories of competing events.
+- Probability & Statistics 1 SoW table 5 rows 3–4 and §5.4. Six examples, 30 original questions and 21 timed picks. Five models locate a repeated success, pin two positions, compare finish times, remove or return marks and filter a race.
+- Verified 30 keys, six examples and three independent tasks by enumerating success positions, joint clock weights, finite subsets and complete race histories. Compared 24,270 earlier prompts and 35 S1 files. Verified 1004 activity keys, 855 SVG states, 91 Night states, 29 drag positions and 93 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,635 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.

@@ -521,6 +521,7 @@ import {s1BinomialModelsLabs} from "./public-s1-binomial-models-tools";
 import {s1InverseBinomialLabs} from "./public-s1-inverse-binomial-tools";
 import {s1MixedBinomialLabs} from "./public-s1-mixed-binomial-tools";
 import {s1GeometricLabs} from "./public-s1-geometric-tools";
+import {s1SuccessSequencesLabs} from "./public-s1-success-sequences-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -1003,6 +1004,7 @@ export const activities={
   ...s1InverseBinomialLabs,
   ...s1MixedBinomialLabs,
   ...s1GeometricLabs,
+  ...s1SuccessSequencesLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

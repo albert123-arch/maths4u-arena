@@ -80,6 +80,7 @@ import {s1BinomialModelsDeck} from "../../src/lib/public-s1-binomial-models-deck
 import {s1InverseBinomialDeck} from "../../src/lib/public-s1-inverse-binomial-deck";
 import {s1MixedBinomialDeck} from "../../src/lib/public-s1-mixed-binomial-deck";
 import {s1GeometricDeck} from "../../src/lib/public-s1-geometric-deck";
+import {s1SuccessSequencesDeck} from "../../src/lib/public-s1-success-sequences-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -135,6 +136,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1SuccessSequencesDeck,"Question 1 of 12",[
+  [1,[5,2,0,2],/On trial 5 · 1\/8. By then 13\/16/],
+  [6,[2,5,2,2],/Pair probability 1\/32. Given second time 1\/4/],
+  [11,[2,2,1,2],/Tie by deadline 11\/64. Both finish 21\/64. Conditional tie 11\/21/],
+  [16,[3,2,0,2],/Next chance 1\/2. First here 1\/5. Mean 7\/3/],
+  [21,[4,0,0,2],/Selected 1. Win 1\/2. Mean length 5\/2/ ]
+]);
+
+test("9709 S1 7.5 touch changes the finishing target, clocks, replacement and terminal histories",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1SuccessSequencesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1SuccessSequencesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-binomial-report]");
+  await visit(1);
+  await tap("Change target");
+  await expect(report).toContainText("On trial 5 · 3/16.");
+  await visit(6);
+  await touch(390);
+  await expect(report).toContainText("Pair probability 0.");
+  await visit(11);
+  await expect(svg.locator("[data-meeting=true]")).toHaveCount(2);
+  await touch(390);
+  await expect(svg.locator("[data-meeting=true]")).toHaveCount(4);
+  await visit(16);
+  await touch(390);
+  await expect(report).toContainText("Next chance unreachable.");
+  await tap("Change rule");
+  await expect(report).toContainText("Mean 3.");
+  await visit(21);
+  await tap("Next winner");
+  await expect(svg.locator("[data-retained=true]")).toHaveCount(3);
+  await tap("Next length");
+  await expect(svg.locator("[data-retained=true]")).toHaveCount(1);
+  await expect(report).toContainText("Selected 1/4.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
