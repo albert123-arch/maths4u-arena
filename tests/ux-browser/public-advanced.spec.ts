@@ -87,6 +87,7 @@ import {p3RateEquationsDeck} from "../../src/lib/public-p3-forming-rate-equation
 import {p3RateFamiliesDeck} from "../../src/lib/public-p3-integrating-a-rate-deck";
 import {p3SeparationDeck} from "../../src/lib/public-p3-separating-variables-deck";
 import {p3InitialConditionsDeck} from "../../src/lib/public-p3-initial-conditions-deck";
+import {p3ModelMeaningDeck} from "../../src/lib/public-p3-interpreting-models-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -177,6 +178,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3ModelMeaningDeck,"Question 1 of 14",[
+  [1,[4,1,1,2],/Limit = 40.*Approaching from below.*0.5495/],
+  [6,[4,1,1,2],/Target time = 3 h.*Below target/],
+  [11,[4,1,1,2],/Limit = 60.*Rate = -2.7067/],
+  [16,[6,1,1,2],/Empty at 6.*No finite rate/],
+  [21,[4,1,1,2],/Capacity reached at 7.*Observed interval/]
+]);
+
+test("9709 P3 8.5 touch changes a half-life and stops predictions when storage is exhausted",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3ModelMeaningDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3ModelMeaningDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-meaning-report]");
+  await visit(1);
+  await tap("Start below");
+  await expect(report).toContainText("Approaching from below.");
+  await visit(6);
+  await tap("Halve each hour");
+  await expect(report).toContainText("At target.");
+  await visit(11);
+  await tap("Start above");
+  await expect(report).toContainText("Rate = -10 L/min.");
+  await visit(16);
+  await tap("Root law");
+  await touch(220);
+  await expect(report).toContainText("No finite rate");
+  await touch(305);
+  await expect(report).toContainText("No prediction.");
+  await expect(svg.locator("[data-measure]")).toHaveCount(0);
+  await visit(21);
+  await expect(report).toContainText("Extrapolation.");
+  await tap("Longer observations");
+  await expect(report).toContainText("Observed interval.");
+  await touch(390);
+  await expect(report).toContainText("Outside the model.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -4854,3 +4854,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 9, row 4 and §3.8. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by substituting the point, differentiating the selected curve, locating excluded values and testing 180 diagram layouts. Compared 25,500 earlier prompts and 5 P3 bank files. Checked 1,209 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 216 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,717 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 19 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 P3 Differential equations · 8.5 Interpreting solutions in context
+
+- Added `/lessons/9709/p3/interpreting-models` and linked `orig_9709_p3_de_interpretation`. Students compare limiting levels and threshold times, read signed rates, test the final value of an empty tank and distinguish a forecast from a physically impossible reading.
+- P3 SoW table 9, row 5 and §3.8. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using limits, exact logarithmic solutions, one-sided derivatives, time-unit conversions and 180 diagram layouts. Compared 25,530 earlier prompts and 5 P3 bank files. Checked 1,214 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 99 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,719 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 21 mappings and 22 local table checksums matched.

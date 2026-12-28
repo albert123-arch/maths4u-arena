@@ -469,6 +469,7 @@ import {isP3RateEquationsModel} from "@/lib/public-p3-forming-rate-equations-too
 import {isP3RateFamiliesModel} from "@/lib/public-p3-integrating-a-rate-tools";
 import {isP3SeparationModel} from "@/lib/public-p3-separating-variables-tools";
 import {isP3InitialConditionsModel} from "@/lib/public-p3-initial-conditions-tools";
+import {isP3ModelMeaningModel} from "@/lib/public-p3-interpreting-models-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1103,6 +1104,7 @@ const P3RateEquationsLab=dynamic(()=>import("./p3-forming-rate-equations-lab"));
 const P3RateFamiliesLab=dynamic(()=>import("./p3-integrating-a-rate-lab"));
 const P3SeparationLab=dynamic(()=>import("./p3-separating-variables-lab"));
 const P3InitialConditionsLab=dynamic(()=>import("./p3-initial-conditions-lab"));
+const P3ModelMeaningLab=dynamic(()=>import("./p3-interpreting-models-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1677,6 +1679,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isP3RateFamiliesModel(model))return <P3RateFamiliesLab model={model} values={values} change={change}/>;
   if(isP3SeparationModel(model))return <P3SeparationLab model={model} values={values} change={change}/>;
   if(isP3InitialConditionsModel(model))return <P3InitialConditionsLab model={model} values={values} change={change}/>;
+  if(isP3ModelMeaningModel(model))return <P3ModelMeaningLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;
