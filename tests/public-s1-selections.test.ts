@@ -6,7 +6,7 @@ import {assess} from "../src/lib/public-number-tools";
 import {checkAdvancedHour} from "./public-additional-qa";
 import katex from "katex";
 
-test("9709 S1 4.3 · compositions, named members and the multiplicity of a construction",()=>{
+test("9709 S1 5.3 · compositions, named members and the multiplicity of a construction",()=>{
   checkAdvancedHour(deck,"s1","orig_9709_s1_count_selections",21,[
     56,[84,84],280,[252,5040],1,60,60,[300,600],0,120,105,21,246,396,100,[15,40,15],55,30,49,35,3,
     4,420,120,[2,70],[40,240],48,336,96,

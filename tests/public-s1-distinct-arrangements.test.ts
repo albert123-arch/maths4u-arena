@@ -6,7 +6,7 @@ import {assess} from "../src/lib/public-number-tools";
 import {checkAdvancedHour} from "./public-additional-qa";
 import katex from "katex";
 
-test("9709 S1 4.1 · distinguish cases, orders, exact gaps and blocks",()=>{
+test("9709 S1 5.1 · distinguish cases, orders, exact gaps and blocks",()=>{
   checkAdvancedHour(deck,"s1","orig_9709_s1_count_distinct_arrangements",21,[
     [12,4,16],6,6,"3 × 5 + 4 × 2",48,60,720,[210,35],[1296,360],
     "Both counts are 120.|Every four-card row has one full extension.|There is one empty arrangement.",

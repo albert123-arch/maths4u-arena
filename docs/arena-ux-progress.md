@@ -4427,30 +4427,37 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Verified 30 keys, six examples and three independent tasks from expanded lists, inverse cumulative checks and enumeration of missing pairs. Compared 23,670 earlier prompts and 15 S1 files. Verified 904 activity keys, 1,917 SVG states, 135 Night states, 73 drag positions and 73 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,595 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
 
-### 2026-12-28 · 9709 S1 Permutations and combinations · 4.1 Distinct objects, factorials and position restrictions
+### 2026-12-28 · 9709 S1 Permutations and combinations · 5.1 Distinct objects, factorials and position restrictions
 
 - Added `/lessons/9709/s1/distinct-objects-factorials-and-position-restrictions` and linked `orig_9709_s1_count_distinct_arrangements`. Open chapter 4. Count disjoint cases and ordered samples before applying restrictions on digit strings and linear arrangements.
 - Probability & Statistics 1 SoW table 3 rows 2 and 3 and §5.2. Six examples, 30 original questions and 21 timed picks. Five experiments explore two routes, ordered places, end-digit pairs, separation and relative order with or without a block.
 - Verified 30 keys, six examples and three independent tasks by enumerating tickets, digits, rows and all orders of the named people. Compared 23,700 earlier prompts and 20 S1 files. Verified 909 activity keys, 1,722 SVG states, 104 Night states, 33 drag positions and 58 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,597 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
 
-### 2026-12-28 · 9709 S1 Permutations and combinations · 4.2 Repeated symbols, blocks and gap methods
+### 2026-12-28 · 9709 S1 Permutations and combinations · 5.2 Repeated symbols, blocks and gap methods
 
 - Added `/lessons/9709/s1/repeated-symbols-blocks-and-gap-methods` and linked `orig_9709_s1_count_repeated_objects`. Count visible arrangements of repeated symbols. Distinguish a pair from a triple, then check overlapping conditions that share a person.
 - Probability & Statistics 1 SoW table 3 rows 2 and 3 and §5.2. Six examples, 30 original questions and 21 timed picks. Five experiments show fixed ends, a four-cell event table, permitted gaps, runs of identical counters and directed neighbours.
 - Verified 30 keys, six examples and three independent tasks by direct generation of visible rows, positions of counters and overlapping pair events. Compared 23,730 earlier prompts and 20 S1 files. Verified 914 activity keys, 1,188 SVG states, 95 Night states, 26 drag positions and 66 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,599 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
 
-### 2026-12-28 · 9709 S1 Permutations and combinations · 4.3 Combinations, composition and named-member restrictions
+### 2026-12-28 · 9709 S1 Permutations and combinations · 5.3 Combinations, composition and named-member restrictions
 
 - Added `/lessons/9709/s1/combinations-composition-and-named-member-restrictions` and linked `orig_9709_s1_count_selections`. Separate unordered teams from appointments, solve composition and membership constraints and diagnose a variable overcount.
 - Probability & Statistics 1 SoW table 3 rows 2 and 3 and §5.2. Six examples, 30 original questions and 21 timed picks. Five experiments assign posts, choose a fixed composition, shade a range of cases, isolate named members and display possible marked starting pairs.
 - Verified 30 keys, six examples and three independent tasks by enumerating teams, office holders, compositions, named subsets and marked pairs. Compared 23,760 earlier prompts and 20 S1 files. Verified 919 activity keys, 1,332 SVG states, 100 Night states, 32 drag positions and 67 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,601 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
 
-### 2026-12-28 · 9709 S1 Permutations and combinations · 4.4 Labelled groups, unnamed divisions and rows of seats
+### 2026-12-28 · 9709 S1 Permutations and combinations · 5.4 Labelled groups, unnamed divisions and rows of seats
 
 - Added `/lessons/9709/s1/labelled-groups-unnamed-divisions-and-rows-of-seats` and linked `orig_9709_s1_count_allocations`. Allocate labelled and unlabelled groups, remove only genuine symmetry and compare seat restrictions across separate rows.
 - Probability & Statistics 1 SoW table 3 rows 2 and 3 and §5.2. Six examples, 30 original questions and 21 timed picks. Five experiments show reserves, interchangeable groups, a fixed member, numbered seats and vacancy patterns including row boundaries.
 - Verified 30 keys, six examples and three independent tasks by enumerating labelled assignments, partitions, memberships, seat pairs and vacancy sets. Compared 23,790 earlier prompts and 20 S1 files. Verified 924 activity keys, 630 SVG states, 85 Night states, 23 drag positions and 65 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,603 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Permutations and combinations · 5.5 Mixed constructions and conditional counting probabilities
+
+- Added `/lessons/9709/s1/mixed-constructions-and-conditional-counting-probabilities` and linked `orig_9709_s1_count_mixed_counting`. Match physical and visible sample spaces, count valid orders by cases and condition on overlapping events or complete pairs. Aligned the five Counting entries and test names to S1 book chapter 5 using the reader positions and Stage 12C chapter records. Chapter 4 is Probability. All existing URL paths, reader references and activity identifiers are unchanged.
+- Probability & Statistics 1 SoW table 3 rows 2–3 and §5.2, with probability applications from table 4 rows 2 and 4. Six examples, 30 original questions and 21 timed picks. Five experiments test named programmes, physical tile weights, conditional adjacency, paired selections and a marked pair within a restricted group. The full chapter review covered 150 questions, 105 timed picks, 30 examples and 25 models. All 40 Edge tests passed after chapter alignment, with 10 Practice views, 275 mappings and 22 table checksums unchanged.
+- Verified 30 keys, six examples and three independent tasks by direct enumeration of ordered programmes, physical tile subsets, rows and selections with marked pairs. Compared 23,820 earlier prompts and 20 S1 files. Verified 929 activity keys, 1,032 SVG states, 92 Night states, 25 drag positions and 79 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,605 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.

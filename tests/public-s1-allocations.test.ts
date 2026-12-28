@@ -6,7 +6,7 @@ import {assess} from "../src/lib/public-number-tools";
 import {checkAdvancedHour} from "./public-additional-qa";
 import katex from "katex";
 
-test("9709 S1 4.4 · group labels, fixed membership, numbered rows and vacancies",()=>{
+test("9709 S1 5.4 · group labels, fixed membership, numbered rows and vacancies",()=>{
   checkAdvancedHour(deck,"s1","orig_9709_s1_count_allocations",21,[
     560,560,35,1680,6,[90,15],105,60,280,280,35,15,20,35,40,[12,288],192,8640,90720,528,
     [28,20160],11520,4320,15840,[11,264],2880,108,1260,23040,4320

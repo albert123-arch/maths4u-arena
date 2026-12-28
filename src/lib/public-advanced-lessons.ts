@@ -129,14 +129,16 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/changed-records-and-pooled-variation",id:"s1PooledVariation",anchor:"show",topic:"orig_9709_s1_var_changes_combining"},
   {programme:"9709",paper:"s1",section:"3.5",name:"Frequency models, percentiles and multi-step spread problems",
     path:"/lessons/9709/s1/frequency-models-percentiles-and-multi-step-spread-problems",id:"s1FrequencySynthesis",anchor:"show",topic:"orig_9709_s1_var_frequency_synthesis"},
-  {programme:"9709",paper:"s1",section:"4.1",name:"Distinct objects, factorials and position restrictions",
+  {programme:"9709",paper:"s1",section:"5.1",name:"Distinct objects, factorials and position restrictions",
     path:"/lessons/9709/s1/distinct-objects-factorials-and-position-restrictions",id:"s1DistinctArrangements",anchor:"show",topic:"orig_9709_s1_count_distinct_arrangements"},
-  {programme:"9709",paper:"s1",section:"4.2",name:"Repeated symbols, blocks and gap methods",
+  {programme:"9709",paper:"s1",section:"5.2",name:"Repeated symbols, blocks and gap methods",
     path:"/lessons/9709/s1/repeated-symbols-blocks-and-gap-methods",id:"s1RepeatedObjects",anchor:"show",topic:"orig_9709_s1_count_repeated_objects"},
-  {programme:"9709",paper:"s1",section:"4.3",name:"Combinations, composition and named-member restrictions",
+  {programme:"9709",paper:"s1",section:"5.3",name:"Combinations, composition and named-member restrictions",
     path:"/lessons/9709/s1/combinations-composition-and-named-member-restrictions",id:"s1Selections",anchor:"show",topic:"orig_9709_s1_count_selections"},
-  {programme:"9709",paper:"s1",section:"4.4",name:"Labelled groups, unnamed divisions and rows of seats",
+  {programme:"9709",paper:"s1",section:"5.4",name:"Labelled groups, unnamed divisions and rows of seats",
     path:"/lessons/9709/s1/labelled-groups-unnamed-divisions-and-rows-of-seats",id:"s1Allocations",anchor:"show",topic:"orig_9709_s1_count_allocations"},
+  {programme:"9709",paper:"s1",section:"5.5",name:"Mixed constructions and conditional counting probabilities",
+    path:"/lessons/9709/s1/mixed-constructions-and-conditional-counting-probabilities",id:"s1MixedCounting",anchor:"show",topic:"orig_9709_s1_count_mixed_counting"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
@@ -166,5 +168,5 @@ function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,sectio
 
 export const advancedBooks={
   p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation","8":"Integration"}),
-  s1:paperBook("s1",normalPilot,"8.1",{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Permutations and combinations","8":"The normal distribution"})
+  s1:paperBook("s1",normalPilot,"8.1",{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","5":"Permutations and combinations","8":"The normal distribution"})
 };

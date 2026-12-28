@@ -6,7 +6,7 @@ import {assess} from "../src/lib/public-number-tools";
 import {checkAdvancedHour} from "./public-additional-qa";
 import katex from "katex";
 
-test("9709 S1 4.2 · count visible strings, runs, pair events and overlaps",()=>{
+test("9709 S1 5.2 · count visible strings, runs, pair events and overlaps",()=>{
   checkAdvancedHour(deck,"s1","orig_9709_s1_count_repeated_objects",21,[
     420,180,60,120,144,60,72,84,72,1920,240,72,[240,1440],1200,[6,0],
     480,[120,480,240],720,[5400,1800],1440,48,432,384,288,216,240,[480,240],180,144,2400
