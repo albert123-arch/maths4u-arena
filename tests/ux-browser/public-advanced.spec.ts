@@ -54,6 +54,7 @@ import {s1BoxPlotsDeck} from "../../src/lib/public-s1-box-plots-deck";
 import {s1CentresDeck} from "../../src/lib/public-s1-centres-deck";
 import {s1CodingDeck} from "../../src/lib/public-s1-coding-deck";
 import {s1FrequencyDeck} from "../../src/lib/public-s1-frequency-deck";
+import {s1CombiningDeck} from "../../src/lib/public-s1-combining-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -109,6 +110,55 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1CombiningDeck,"Question 1 of 12",[
+  [1,[4,1,4,2],/Count 8. Total 64. Mean ≈ 8/],
+  [6,[10,2,5,2],/Target 11. Difference in totals 0. On target/],
+  [11,[2,1,1,2],/Sum 88. Square-sum 956/],
+  [16,[8,2,2,2],/Within ≈ 4. Between ≈ 16. Variance ≈ 20/],
+  [21,[15,1,1,2],/Restored sum 72. Combined mean ≈ 8\.8/]
+]);
+
+test("9709 S1 2.4 touch balances means, separates spread and changes the coding origin",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1CombiningDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1CombiningDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-combining-report]");
+  await visit(1);
+  await touch(50);
+  await expect(svg.locator("[data-unit]")).toHaveCount(5);
+  await expect(report).toContainText("Mean ≈ 5.6");
+  await visit(6);
+  await expect(svg.locator("[data-size]")).toHaveCount(12);
+  await expect(report).toContainText("On target");
+  await tap("Next target");
+  await expect(report).toContainText("Below target");
+  await visit(11);
+  await touch(50);
+  await expect(report).toContainText("Square-sum 932");
+  await visit(16);
+  await touch(50);
+  await expect(report).toContainText("Between ≈ 0");
+  await visit(21);
+  await tap("Show squares");
+  await touch(390);
+  await expect(report).toContainText("Coded sum for B −36. Restored sum 72");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -4377,3 +4377,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 2 rows 3–6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments cover row contributions, central ranks, midpoint estimates, an unknown frequency and grouped median interpolation.
 - Verified 30 keys, six examples and three independent tasks from expanded samples, exact weighted sums and independently inverted cumulative segments. Compared 23,460 earlier prompts and 15 S1 files. Verified 869 activity keys, 1,971 SVG states, 120 Night states, 56 drag positions and 69 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,581 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Measures of central tendency · 2.4 Weighted means and combined moments
+
+- Added `/lessons/9709/s1/weighted-means-and-combined-moments` and linked `orig_9709_s1_ct_combining`. Balance two sample sizes and recover the two moment totals on a common scale.
+- Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments cover a weighted centre, an integer size target, reconstructed totals, two sources of variance and a change of origin.
+- Verified 30 keys, six examples and three independent tasks from reconstructed data, independent variance decompositions and exact rational totals. Compared 23,490 earlier prompts and 15 S1 files. Verified 874 activity keys, 2,259 SVG states, 127 Night states, 61 drag positions and 89 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,583 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.
