@@ -4777,3 +4777,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 7, rows 2 and 4 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with exact boundary substitutions, independent root calculations and rounding at the stated precision. Compared 25,170 earlier prompts and 4 P3 bank files. Checked 1,154 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 119 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,695 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 18 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 P3 Numerical solution of equations · 6.4 Fixed-point formulae and iteration
+
+- Added `/lessons/9709/p3/fixed-point-iteration` and linked `orig_9709_p3_num_iteration`. Five sequence plots follow the input, output and residual. Students compare two starting values, reverse the update and diagnose an incorrect rounded logarithmic limit.
+- P3 SoW table 7, rows 3–4 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact feedback, high-precision iteration, domain checks and interval substitution. Compared 25,200 earlier prompts and 4 P3 bank files. Checked 1,159 activity keys, 660 SVG states, 105 Night settings, 55 touch positions and 166 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,697 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 20 mappings and 22 local table checksums matched.

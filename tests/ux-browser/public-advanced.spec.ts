@@ -76,6 +76,7 @@ import {p3PartsDeck} from "../../src/lib/public-p3-integration-by-parts-deck";
 import {p3BracketsDeck} from "../../src/lib/public-p3-sign-change-brackets-deck";
 import {p3SignLimitsDeck} from "../../src/lib/public-p3-sign-change-limits-deck";
 import {p3RootAccuracyDeck} from "../../src/lib/public-p3-root-accuracy-deck";
+import {p3FixedPointDeck} from "../../src/lib/public-p3-fixed-point-iteration-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -166,6 +167,54 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3FixedPointDeck,"Question 1 of 14",[
+  [1,[2,1,1,2],/Current = 3.11.*3.04/],
+  [6,[3,0,1,2],/Current = 2.78.*2.79/],
+  [11,[1,1,0,2],/Current = 1.442250.*1.771331/],
+  [16,[9,0,1,2],/1.50.*Rounded feedback/],
+  [21,[1,1,0,2],/0.625000.*1.081081/]
+]);
+
+test("9709 P3 6.4 touch advances the sequence and compares full and rounded feedback",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3FixedPointDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3FixedPointDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-iteration-report]");
+  await visit(1);
+  await tap("Step forward");
+  await expect(report).toContainText("Step 1. Current = 2.333333.");
+  await visit(6);
+  await touch(50);
+  await expect(report).toContainText("Next value = 3.000000.");
+  await visit(11);
+  await tap("Start from 4");
+  await expect(report).toContainText("Next value = 1.442250.");
+  await visit(16);
+  await touch(390);
+  await expect(svg.locator("[data-term]")).toHaveCount(12);
+  await expect(report).toContainText("Current = 1.505241.");
+  await tap("Round to 2 d.p.");
+  await expect(report).toContainText("Current = 1.50.");
+  await visit(21);
+  await tap("Start from 1");
+  await expect(report).toContainText("Next value = 1.000000.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
