@@ -75,6 +75,7 @@ import {p3SubstitutionDeck} from "../../src/lib/public-p3-substitution-deck";
 import {p3PartsDeck} from "../../src/lib/public-p3-integration-by-parts-deck";
 import {p3BracketsDeck} from "../../src/lib/public-p3-sign-change-brackets-deck";
 import {p3SignLimitsDeck} from "../../src/lib/public-p3-sign-change-limits-deck";
+import {p3RootAccuracyDeck} from "../../src/lib/public-p3-root-accuracy-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -165,6 +166,54 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3RootAccuracyDeck,"Question 1 of 13",[
+  [1,[4,1,1,2],/2.449.*2.4485 and 2.4495.*Root certified/],
+  [6,[4,1,0,2],/1.379.*Root certified/],
+  [11,[1,1,1,2],/0.06557.*Root certified/],
+  [16,[3,1,0,2],/9.999 to 4.*Root certified/],
+  [21,[4,1,1,2],/-2.828.*Root certified/]
+]);
+
+test("9709 P3 6.3 touch resolves neighbouring rounding boundaries at three scales",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3RootAccuracyDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3RootAccuracyDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-accuracy-report]");
+  await visit(1);
+  await expect(report).toContainText("2.235 and 2.245");
+  await touch(390);
+  await expect(report).toContainText("Try a lower value.");
+  await visit(6);
+  await tap("Switch equation");
+  await expect(report).toContainText("1.634 to 3 d.p.");
+  await visit(11);
+  await tap("One more digit");
+  await expect(report).toContainText("Try a higher value.");
+  await touch(347);
+  await expect(report).toContainText("0.06083 to 4 s.f.");
+  await visit(16);
+  await expect(report).toContainText("9.995 and 10.05");
+  await tap("One more digit");
+  await expect(report).toContainText("9.9995 and 10.005");
+  await visit(21);
+  await expect(report).toContainText("Signs + then −. Root certified.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

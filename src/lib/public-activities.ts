@@ -516,6 +516,7 @@ import {p3SubstitutionLabs} from "./public-p3-substitution-tools";
 import {p3PartsLabs} from "./public-p3-integration-by-parts-tools";
 import {p3BracketsLabs} from "./public-p3-sign-change-brackets-tools";
 import {p3SignLimitsLabs} from "./public-p3-sign-change-limits-tools";
+import {p3RootAccuracyLabs} from "./public-p3-root-accuracy-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1028,6 +1029,7 @@ export const activities={
   ...p3PartsLabs,
   ...p3BracketsLabs,
   ...p3SignLimitsLabs,
+  ...p3RootAccuracyLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

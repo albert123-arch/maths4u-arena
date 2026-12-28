@@ -4770,3 +4770,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 7, row 2 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with symbolic factorisation, one-sided limits, multiplicities and an independent grid of excluded inputs and zeros. Compared 25,140 earlier prompts and 4 P3 bank files. Checked 1,149 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 113 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,693 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 18 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 P3 Numerical solution of equations · 6.3 Rounding bounds and a root’s accuracy
+
+- Added `/lessons/9709/p3/root-accuracy` and linked `orig_9709_p3_num_accuracy`. Students adjust rounding intervals on a number line, test both boundary signs and compare unequal spacings across a power of ten. Precision checks retain significant trailing zeros.
+- P3 SoW table 7, rows 2 and 4 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with exact boundary substitutions, independent root calculations and rounding at the stated precision. Compared 25,170 earlier prompts and 4 P3 bank files. Checked 1,154 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 119 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,695 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 18 mappings and 22 local table checksums matched.
