@@ -526,6 +526,7 @@ import {p3LineRelationshipsLabs} from "./public-p3-line-relationships-tools";
 import {p3FootLabs} from "./public-p3-perpendicular-foot-tools";
 import {p3RateEquationsLabs} from "./public-p3-forming-rate-equations-tools";
 import {p3RateFamiliesLabs} from "./public-p3-integrating-a-rate-tools";
+import {p3SeparationLabs} from "./public-p3-separating-variables-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1048,6 +1049,7 @@ export const activities={
   ...p3FootLabs,
   ...p3RateEquationsLabs,
   ...p3RateFamiliesLabs,
+  ...p3SeparationLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

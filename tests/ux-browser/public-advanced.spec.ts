@@ -85,6 +85,7 @@ import {p3LineRelationshipsDeck} from "../../src/lib/public-p3-line-relationship
 import {p3FootDeck} from "../../src/lib/public-p3-perpendicular-foot-deck";
 import {p3RateEquationsDeck} from "../../src/lib/public-p3-forming-rate-equations-deck";
 import {p3RateFamiliesDeck} from "../../src/lib/public-p3-integrating-a-rate-deck";
+import {p3SeparationDeck} from "../../src/lib/public-p3-separating-variables-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -175,6 +176,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3SeparationDeck,"Question 1 of 14",[
+  [1,[4,1,1,2],/y = -2.*Rate = 0.*x² = 4/],
+  [6,[4,1,1,2],/y = -2.*Rate = -1.3333/],
+  [11,[4,1,1,2],/Constant solution.*invalid/],
+  [16,[4,1,1,2],/Rate = 1.6875.*multiplier = 1\/3/],
+  [21,[4,1,1,2],/Rate = -4.*1 and 5.*Decreasing/]
+]);
+
+test("9709 P3 8.3 touch tests a branch and restores lost constant solutions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3SeparationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3SeparationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-separation-report]");
+  await visit(1);
+  await tap("Negative branch");
+  await expect(report).toContainText("Rate = -0.7071.");
+  await visit(6);
+  await tap("Below zero");
+  await expect(report).toContainText("y(0) = -2.");
+  await visit(11);
+  await tap("y(0) = 1");
+  await tap("Cosine factor");
+  await expect(report).toContainText("Constant solution.");
+  await tap("y(0) = 0");
+  await expect(report).toContainText("Variable solution.");
+  await visit(16);
+  await tap("Upper level 3");
+  await expect(report).toContainText("multiplier = 1/3.");
+  await visit(21);
+  await touch(305);
+  await expect(report).toContainText("Zero rate.");
+  await tap("Shift levels");
+  await expect(svg.locator("[data-level]")).toHaveAttribute("data-level","5");
+  await touch(220);
+  await tap("Reverse rate");
+  await expect(report).toContainText("Decreasing.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
