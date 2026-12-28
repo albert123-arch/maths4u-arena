@@ -139,6 +139,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/product-quotient",id:"p3ProductQuotient",anchor:"show",topic:"orig_9709_p3_diff_product_quotient"},
   {programme:"9709",paper:"p3",section:"4.3",name:"Implicit differentiation",
     path:"/lessons/9709/p3/implicit",id:"p3Implicit",anchor:"show",topic:"orig_9709_p3_diff_implicit"},
+  {programme:"9709",paper:"p3",section:"4.4",name:"Parametric differentiation",
+    path:"/lessons/9709/p3/parametric",id:"p3Parametric",anchor:"show",topic:"orig_9709_p3_diff_parametric"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

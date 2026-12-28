@@ -507,6 +507,7 @@ import {p3TrigEquationsLabs} from "./public-p3-trig-equations-tools";
 import {p3ElementaryDerivativesLabs} from "./public-p3-elementary-derivatives-tools";
 import {p3ProductQuotientLabs} from "./public-p3-product-quotient-tools";
 import {p3ImplicitLabs} from "./public-p3-implicit-tools";
+import {p3ParametricLabs} from "./public-p3-parametric-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1010,6 +1011,7 @@ export const activities={
   ...p3ElementaryDerivativesLabs,
   ...p3ProductQuotientLabs,
   ...p3ImplicitLabs,
+  ...p3ParametricLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

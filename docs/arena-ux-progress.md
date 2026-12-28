@@ -4707,3 +4707,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 5, row 4 and §3.4. Six examples, 30 original questions and 21 timed picks. Five models trace circle branches, reciprocal products, mixed quadratic curves, exponential relations and parabolas with interchangeable axes.
 - Verified 30 keys, six examples and three independent tasks by symbolic implicit differentiation, exact point membership and independent tangent direction checks. Compared 24,870 earlier prompts and six P3 Differentiation files. Verified 1104 activity keys, 1,278 SVG states, 145 Night states, 94 drag positions and 184 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,675 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Differentiation · 4.4 Parametric differentiation
+
+- Added `/lessons/9709/p3/parametric` and linked `orig_9709_p3_diff_parametric`. Compare crossing paths at shared times, follow signed parameter rates and recover both tangents at a repeated point.
+- Pure Mathematics 3 SoW table 5, row 4 and §3.4. Six examples, 30 original questions and 21 timed picks. Five models show two timed paths, reversed motion, exponential coordinates, an ellipse and separate visits to a loop crossing.
+- Verified 30 keys, six examples and three independent tasks with exact symbolic rates, simultaneous coordinate tests, interval checks and numerical velocity checks. Compared 24,900 earlier prompts and six P3 Differentiation files. Verified 1109 activity keys, 852 SVG states, 121 Night states, 71 drag positions and 174 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,677 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.
