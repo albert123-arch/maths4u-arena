@@ -133,6 +133,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/sample-spaces-complements-and-event-relations",id:"s1SampleSpaces",anchor:"show",topic:"orig_9709_s1_prob_sample_spaces"},
   {programme:"9709",paper:"s1",section:"4.2",name:"Independent trials, sequences and stopping rules",
     path:"/lessons/9709/s1/independent-trials-sequences-and-stopping-rules",id:"s1FiniteSequences",anchor:"show",topic:"orig_9709_s1_prob_finite_sequences"},
+  {programme:"9709",paper:"s1",section:"4.3",name:"Two-way tables, conditioning and independence",
+    path:"/lessons/9709/s1/two-way-tables-conditioning-and-independence",id:"s1TablesConditioning",anchor:"show",topic:"orig_9709_s1_prob_tables_conditioning"},
   {programme:"9709",paper:"s1",section:"5.1",name:"Distinct objects, factorials and position restrictions",
     path:"/lessons/9709/s1/distinct-objects-factorials-and-position-restrictions",id:"s1DistinctArrangements",anchor:"show",topic:"orig_9709_s1_count_distinct_arrangements"},
   {programme:"9709",paper:"s1",section:"5.2",name:"Repeated symbols, blocks and gap methods",

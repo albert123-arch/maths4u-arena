@@ -63,6 +63,7 @@ import {s1PooledVariationDeck} from "../../src/lib/public-s1-pooled-variation-de
 import {s1FrequencySynthesisDeck} from "../../src/lib/public-s1-frequency-synthesis-deck";
 import {s1SampleSpacesDeck} from "../../src/lib/public-s1-sample-spaces-deck";
 import {s1FiniteSequencesDeck} from "../../src/lib/public-s1-finite-sequences-deck";
+import {s1TablesConditioningDeck} from "../../src/lib/public-s1-tables-conditioning-deck";
 import {s1DistinctArrangementsDeck} from "../../src/lib/public-s1-distinct-arrangements-deck";
 import {s1RepeatedObjectsDeck} from "../../src/lib/public-s1-repeated-objects-deck";
 import {s1SelectionsDeck} from "../../src/lib/public-s1-selections-deck";
@@ -123,6 +124,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1TablesConditioningDeck,"Question 1 of 12",[
+  [1,[6,1,0,2],/A or B. Count 28. Probability 7\/12/],
+  [6,[0,3,0,2],/Empty group. Conditional probability is not defined/],
+  [11,[6,1,1,2],/Joint 1\/8. Product 1\/8. Independent/],
+  [16,[8,2,2,2],/Implied P\(B\) 4\/5. Impossible table/],
+  [21,[6,0,4,2],/Diagonal products 24 and 24. Required x 6. Independent/ ]
+]);
+
+test("9709 S1 4.3 touch switches the given group, checks an impossible table and solves a missing count",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1TablesConditioningDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1TablesConditioningDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-tables-report]");
+  await visit(1);
+  await expect(lab.getByRole("table")).toBeVisible();
+  await expect(svg.locator("[data-region=true]")).toHaveCount(1);
+  await tap("Next event");
+  await expect(report).toContainText("Probability 3/5.");
+  await visit(6);
+  await expect(report).toContainText("Count 6 of 15.");
+  await expect(svg.locator("[data-group=true]")).toHaveCount(2);
+  await touch(390);
+  await expect(report).toContainText("Count 21 of 35.");
+  await visit(11);
+  await touch(390);
+  await expect(svg.locator("[data-rate='1/2']")).toHaveCount(3);
+  await tap("Swap groups");
+  await expect(svg.locator("[data-rate='2/5']")).toHaveCount(3);
+  await visit(16);
+  await touch(390);
+  await expect(svg.locator("[data-possible=false]")).toHaveCount(1);
+  await tap("Change A given B");
+  await expect(report).toContainText("Impossible table.");
+  await visit(21);
+  await tap("Change neither");
+  await expect(report).toContainText("Required x 24/5.");
+  await expect(svg.locator("[data-equal=false]")).toHaveCount(1);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
