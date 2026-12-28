@@ -79,6 +79,7 @@ import {p3RootAccuracyDeck} from "../../src/lib/public-p3-root-accuracy-deck";
 import {p3FixedPointDeck} from "../../src/lib/public-p3-fixed-point-iteration-deck";
 import {p3CobwebsDeck} from "../../src/lib/public-p3-iteration-diagrams-deck";
 import {p3ComponentsDeck} from "../../src/lib/public-p3-vector-components-deck";
+import {p3VectorLinesDeck} from "../../src/lib/public-p3-vector-lines-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -169,6 +170,53 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3VectorLinesDeck,"Question 1 of 11",[
+  [1,[7,1,5,2],/1.5.*4, -0.5, 0/],
+  [6,[7,1,5,2],/1.5.*-3, 2, 1/],
+  [11,[7,1,5,2],/5, 3, -2.5.*off the line/],
+  [16,[7,1,5,2],/-1, -4, 6.*Original t = -2/],
+  [21,[7,1,5,2],/3.5, 2, 1.5.*On segment AB/]
+]);
+
+test("9709 P3 7.2 touch moves a parameter, changes the step and tests a fixed coordinate",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3VectorLinesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3VectorLinesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-line-report]");
+  await visit(1);
+  await tap("Increase parameter");
+  await expect(report).toContainText("P = (2, -1.5, 4)");
+  await touch(390);
+  await expect(svg).toHaveAccessibleName(/Rotation 360 degrees/);
+  await visit(6);
+  await tap("Start at B");
+  await expect(report).toContainText("P = (-1, 1, 2)");
+  await visit(11);
+  await tap("Raise y by 2");
+  await expect(report).toContainText("Q is off the line.");
+  await visit(16);
+  await tap("Use u");
+  await expect(report).toContainText("Original t = -1.");
+  await visit(21);
+  await tap("Halve the step");
+  await expect(report).toContainText("B at t = 2.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
