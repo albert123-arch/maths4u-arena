@@ -472,6 +472,7 @@ import {isP3InitialConditionsModel} from "@/lib/public-p3-initial-conditions-too
 import {isP3ModelMeaningModel} from "@/lib/public-p3-interpreting-models-tools";
 import {isP3ComplexCartesianModel} from "@/lib/public-p3-complex-cartesian-tools";
 import {isP3ComplexRootsModel} from "@/lib/public-p3-complex-roots-tools";
+import {isP3ComplexAnglesModel} from "@/lib/public-p3-modulus-and-argument-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1109,6 +1110,7 @@ const P3InitialConditionsLab=dynamic(()=>import("./p3-initial-conditions-lab"));
 const P3ModelMeaningLab=dynamic(()=>import("./p3-interpreting-models-lab"));
 const P3ComplexCartesianLab=dynamic(()=>import("./p3-complex-cartesian-lab"));
 const P3ComplexRootsLab=dynamic(()=>import("./p3-complex-roots-lab"));
+const P3ComplexAnglesLab=dynamic(()=>import("./p3-modulus-and-argument-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1686,6 +1688,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isP3ModelMeaningModel(model))return <P3ModelMeaningLab model={model} values={values} change={change}/>;
   if(isP3ComplexCartesianModel(model))return <P3ComplexCartesianLab model={model} values={values} change={change}/>;
   if(isP3ComplexRootsModel(model))return <P3ComplexRootsLab model={model} values={values} change={change}/>;
+  if(isP3ComplexAnglesModel(model))return <P3ComplexAnglesLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

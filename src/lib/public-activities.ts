@@ -531,6 +531,7 @@ import {p3InitialConditionsLabs} from "./public-p3-initial-conditions-tools";
 import {p3ModelMeaningLabs} from "./public-p3-interpreting-models-tools";
 import {p3ComplexCartesianLabs} from "./public-p3-complex-cartesian-tools";
 import {p3ComplexRootsLabs} from "./public-p3-complex-roots-tools";
+import {p3ComplexAnglesLabs} from "./public-p3-modulus-and-argument-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1058,6 +1059,7 @@ export const activities={
   ...p3ModelMeaningLabs,
   ...p3ComplexCartesianLabs,
   ...p3ComplexRootsLabs,
+  ...p3ComplexAnglesLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

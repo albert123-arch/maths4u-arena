@@ -4875,3 +4875,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 10, rows 4 and 6 and §3.9. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by exact polynomial factorisation, substitution, root multiplicities, sign tests and 140 Argand layouts. Compared 25,590 earlier prompts and 4 P3 bank files. Checked 1,224 activity keys, 420 SVG states, 85 Night settings, 35 touch positions and 159 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,723 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 19 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 P3 Complex numbers · 9.3 Modulus, argument and Argand geometry
+
+- Added `/lessons/9709/p3/modulus-and-argument` and linked `orig_9709_p3_cx_modulus_argument`. Students move an Argand point, switch angular intervals without moving the point, rebuild Cartesian coordinates and reverse a displacement.
+- P3 SoW table 10, rows 2, 4 and 7 and §3.9. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact modulus and angle calculations, Cartesian reconstruction, interval endpoints, zero displacements and 196 Argand layouts. Compared 25,620 earlier prompts and 4 P3 bank files. Checked 1,229 activity keys, 588 SVG states, 99 Night settings, 49 touch positions and 152 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,725 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 15 mappings and 22 local table checksums matched.

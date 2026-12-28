@@ -187,6 +187,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/complex-cartesian",id:"p3ComplexCartesian",anchor:"show",topic:"orig_9709_p3_cx_cartesian"},
   {programme:"9709",paper:"p3",section:"9.2",name:"Complex roots, real polynomials and exact square roots",
     path:"/lessons/9709/p3/complex-roots",id:"p3ComplexRoots",anchor:"show",topic:"orig_9709_p3_cx_roots"},
+  {programme:"9709",paper:"p3",section:"9.3",name:"Modulus, argument and Argand geometry",
+    path:"/lessons/9709/p3/modulus-and-argument",id:"p3ComplexAngles",anchor:"show",topic:"orig_9709_p3_cx_modulus_argument"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
