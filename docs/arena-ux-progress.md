@@ -4735,3 +4735,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 6, rows 3 and 5 and §3.5. Six examples, 30 original questions and 21 timed picks. Five models connect square identities, equal-angle products, logarithmic changes, tangent and the branch between two poles.
 - Verified 30 keys, six examples and three independent tasks by exact integration and differentiation, trigonometric identities, interval exclusions and quadrature for the diagrams. Compared 24,990 earlier prompts and six P3 Integration files. Verified 1124 activity keys, 1,020 SVG states, 135 Night states, 85 drag positions and 156 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,683 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 24 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Integration · 5.3 Integration using partial fractions
+
+- Added `/lessons/9709/p3/integrate-fractions` and linked `orig_9709_p3_int_partial_fractions`. Students match numerator forms, handle linear rates and repeated powers and check the poles before combining endpoint logarithms.
+- Pure Mathematics 3 SoW table 6, row 4 and §3.5. Six examples, 30 original questions and 21 timed picks. Five models explore pairs of logarithms, scaled factors, repeated powers, quadratic numerators and equal-degree division.
+- Verified 30 keys, six examples and three independent tasks by solving polynomial identities, differentiating primitives and comparing exact bounds and numerical strip sums. Compared 25,020 earlier prompts and six P3 Integration files. Verified 1129 activity keys, 1,020 SVG states, 135 Night states, 85 drag positions and 177 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,685 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 24 mappings and 22 local table checksums matched.
