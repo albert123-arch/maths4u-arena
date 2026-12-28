@@ -64,6 +64,7 @@ import {s1FrequencySynthesisDeck} from "../../src/lib/public-s1-frequency-synthe
 import {s1SampleSpacesDeck} from "../../src/lib/public-s1-sample-spaces-deck";
 import {s1FiniteSequencesDeck} from "../../src/lib/public-s1-finite-sequences-deck";
 import {s1TablesConditioningDeck} from "../../src/lib/public-s1-tables-conditioning-deck";
+import {s1TreeMixturesDeck} from "../../src/lib/public-s1-tree-mixtures-deck";
 import {s1DistinctArrangementsDeck} from "../../src/lib/public-s1-distinct-arrangements-deck";
 import {s1RepeatedObjectsDeck} from "../../src/lib/public-s1-repeated-objects-deck";
 import {s1SelectionsDeck} from "../../src/lib/public-s1-selections-deck";
@@ -124,6 +125,61 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1TreeMixturesDeck,"Question 1 of 12",[
+  [1,[2,4,1,2],/Success 11\/25. Failure 14\/25/],
+  [6,[1,9,1,2],/A given S 1\/2. A given F 1\/82/],
+  [11,[3,0,0,2],/Success 45%. Target 45%. Required A share · 3\/10/],
+  [16,[2,4,1,2],/Same source 7\/25. Fresh choices 121\/625. Gap 54\/625/],
+  [21,[2,0,3,2],/Pass 103\/125. Retry given pass 33\/103/ ]
+]);
+
+test("9709 S1 4.4 touch reweights sources, matches rates and removes a retry",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1TreeMixturesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1TreeMixturesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-tree-report]");
+  await visit(1);
+  await expect(svg.locator("[data-leaf]")).toHaveCount(4);
+  await touch(390);
+  await expect(report).toContainText("Success 17/25.");
+  await visit(6);
+  await expect(svg.locator("[data-source=A]")).toHaveCount(14);
+  await expect(svg.locator("[data-source=B]")).toHaveCount(8);
+  await touch(50);
+  await expect(report).toContainText("A given S 7/16.");
+  await visit(11);
+  await tap("Next target");
+  await expect(report).toContainText("Required A share · 2/5.");
+  await tap("Next rates");
+  await tap("Next rates");
+  await expect(report).toContainText("Impossible.");
+  await tap("Next target");
+  await expect(report).toContainText("Any share.");
+  await visit(16);
+  await tap("Equal rates");
+  await expect(report).toContainText("Gap 0.");
+  await expect(svg.locator("[data-double='400']")).toHaveCount(2);
+  await visit(21);
+  await expect(svg.locator("[data-pass]")).toHaveCount(4);
+  for(let i=0;i<3;i++)await tap("Change retry");
+  await expect(report).toContainText("Pass 14/25. Retry given pass 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

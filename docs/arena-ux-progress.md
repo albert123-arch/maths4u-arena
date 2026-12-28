@@ -4482,3 +4482,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 4 rows 3–4 and §5.3. Six examples, 30 original questions and 21 timed picks. Five experiments connect margin changes, conditioning groups, proportions, the common intersection and unknown frequencies to semantic tables.
 - Verified 30 keys, six examples and three independent tasks with set counts, ratio identities, cross-products and reconstruction of all four cells. Compared 23,910 earlier prompts and 25 S1 files. Verified 944 activity keys, 3,063 SVG states, 130 Night states, 58 drag positions and 118 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,611 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Probability · 4.4 Trees, total probability and reverse conditioning
+
+- Added `/lessons/9709/s1/trees-total-probability-and-reverse-conditioning` and linked `orig_9709_s1_prob_tree_mixtures`. Calculate the probability of an observation across sources, reverse the condition and distinguish shared and independent source choices.
+- Probability & Statistics 1 SoW table 4 rows 3–4 and §5.3. Six examples, 30 original questions and 21 timed picks. Five experiments use a weighted tree, a hundred-square grid, a mixture graph, paired trials and a stopped retry.
+- Verified 30 keys, six examples and three independent tasks using equal-unit grids and independent enumeration of shared, redrawn and stopped paths. Compared 23,940 earlier prompts and 25 S1 files. Verified 949 activity keys, 5,211 SVG states, 128 Night states, 32 drag positions and 156 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,613 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
