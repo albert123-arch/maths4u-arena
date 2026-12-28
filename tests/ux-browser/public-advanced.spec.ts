@@ -63,6 +63,7 @@ import {s1PooledVariationDeck} from "../../src/lib/public-s1-pooled-variation-de
 import {s1FrequencySynthesisDeck} from "../../src/lib/public-s1-frequency-synthesis-deck";
 import {s1DistinctArrangementsDeck} from "../../src/lib/public-s1-distinct-arrangements-deck";
 import {s1RepeatedObjectsDeck} from "../../src/lib/public-s1-repeated-objects-deck";
+import {s1SelectionsDeck} from "../../src/lib/public-s1-selections-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -118,6 +119,55 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1SelectionsDeck,"Question 1 of 12",[
+  [1,[5,10,2,2],/Teams 252. Assignments per team 20. Total 5040/],
+  [6,[3,5,1,2],/Choices from A 4. Choices from B 15. Teams 60/],
+  [11,[2,5,6,2],/Accepted 100. Excluded 26/],
+  [16,[4,4,8,2],/Accepted teams 30/],
+  [21,[2,4,0,2],/Copies per selected team 4. Mixed teams 120. Constructions 420/]
+]);
+
+test("9709 S1 4.3 touch tests appointments, categories, candidate restrictions and marked pairs",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1SelectionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1SelectionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-selections-report]");
+  await visit(1);
+  await tap("Next post rule");
+  await expect(report).toContainText("Total 168.");
+  await visit(6);
+  await touch(390);
+  await expect(report).toContainText("Teams 0.");
+  await visit(11);
+  await tap("Use at most");
+  await expect(report).toContainText("Accepted 81.");
+  await expect(svg.locator("[data-term=true]")).toHaveCount(3);
+  await visit(16);
+  await touch(220);
+  await expect(report).toContainText("Accepted teams 55.");
+  await expect(svg.locator("[data-selected=true]")).toHaveCount(2);
+  await visit(21);
+  await expect(svg.locator("[data-start]")).toHaveCount(3);
+  await touch(186);
+  await expect(report).toContainText("Copies per selected team 4.");
+  await expect(svg.locator("[data-start]")).toHaveCount(4);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
