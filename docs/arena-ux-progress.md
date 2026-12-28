@@ -4468,3 +4468,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 4 rows 2–4 and §5.3. Six examples, 30 original questions and 21 timed picks. Five experiments cover a dice grid, reproducible batches of 120 to 600 rolls on fair and biased dice, event regions, independence and spinner weights.
 - Verified 30 keys, six examples and three independent tasks by enumeration of pairs, set operations, exact probability arithmetic and independent reproduction of the roll counts. Compared 23,850 earlier prompts and 25 S1 files. Verified 934 activity keys, 1,884 SVG states, 114 Night states, 37 drag positions and 77 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,607 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Probability · 4.2 Independent trials, sequences and stopping rules
+
+- Added `/lessons/9709/s1/independent-trials-sequences-and-stopping-rules` and linked `orig_9709_s1_prob_finite_sequences`. Compare one ordered result with a union and use the actual stopping time of a trial.
+- Probability & Statistics 1 SoW table 4 rows 3–4 and §5.3. Six examples, 30 original questions and 21 timed picks. Five models vary strings, three rates, terminal match paths, key strategies and conditional signals.
+- Verified 30 keys, six examples and three independent tasks by independent enumeration, conditional counts and a complete three-round expansion. Compared 23,880 earlier prompts and 25 S1 files. Verified 939 activity keys, 1,827 SVG states, 105 Night states, 24 drag positions and 119 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,609 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
