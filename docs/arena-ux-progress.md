@@ -4524,3 +4524,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 5 rows 2 and §5.4. Six examples, 30 original questions and 21 timed picks. Five experiments combine source tables, retain transfer paths, restrict scores, reweight signal observations and assign terminal rewards.
 - Verified 30 keys, six examples and three independent tasks by enumerating labelled objects, conditional weights, retained observations and terminal payoffs. Compared 24,090 earlier prompts and 35 S1 files. Verified 974 activity keys, 1,344 SVG states, 96 Night states, 21 drag positions and 113 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,623 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Discrete random variables · 6.5 Inverse problems, rewards and decisions
+
+- Added `/lessons/9709/s1/inverse-problems-rewards-and-decisions` and linked `orig_9709_s1_dist_inverse_applications`. Recover a missing score and use exact moments, event probabilities and a stated decision rule to compare games.
+- Probability & Statistics 1 SoW table 5 rows 2 and §5.4. Six examples, 30 original questions and 21 timed picks. Five models solve a score equation, transform a table, price a fair game, compare rewards and move a mean threshold.
+- Verified 30 keys, six examples and three independent tasks by rebuilding transformed tables and checking weighted gains, losses, exact threshold events and squared deviations. Compared 24,120 earlier prompts and 35 S1 files. Verified 979 activity keys, 2,076 SVG states, 117 Night states, 46 drag positions and 108 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,625 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
