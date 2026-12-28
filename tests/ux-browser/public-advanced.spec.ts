@@ -92,6 +92,7 @@ import {p3ComplexCartesianDeck} from "../../src/lib/public-p3-complex-cartesian-
 import {p3ComplexRootsDeck} from "../../src/lib/public-p3-complex-roots-deck";
 import {p3ComplexAnglesDeck} from "../../src/lib/public-p3-modulus-and-argument-deck";
 import {p3PolarCalculationsDeck} from "../../src/lib/public-p3-polar-calculations-deck";
+import {p3ArgandLociDeck} from "../../src/lib/public-p3-argand-loci-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -182,6 +183,63 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3ArgandLociDeck,"Question 1 of 12",[
+  [1,[2,1,1,2],/Included.*Distance² = 9/],
+  [6,[2,1,1,2],/Included.*Radius² = 4/],
+  [11,[2,1,1,2],/Included.*distance² = 1, second distance² = 25/],
+  [16,[2,1,1,2],/Excluded.*Off the line/],
+  [21,[2,1,1,2],/Excluded.*passes.*fails/]
+]);
+
+test("9709 P3 9.5 touch checks equality and excludes a ray endpoint and its opposite",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3ArgandLociDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3ArgandLociDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-locus-report]");
+  await visit(1);
+  await expect(report).toContainText("Included");
+  await tap("Move centre");
+  await expect(report).toContainText("Excluded");
+  await visit(6);
+  await expect(svg.locator("[data-circle]")).toHaveAttribute("stroke-dasharray","7 5");
+  await tap("Include circle");
+  await expect(report).toContainText("Included");
+  await expect(svg.locator("[data-circle]")).not.toHaveAttribute("stroke-dasharray","7 5");
+  await visit(11);
+  await expect(report).toContainText("Included");
+  await tap("Closer to first");
+  await expect(report).toContainText("Excluded");
+  await visit(16);
+  await touch(220);
+  await expect(report).toContainText("No argument at the endpoint");
+  await touch(50);
+  await expect(report).toContainText("Opposite direction");
+  await touch(390);
+  await expect(report).toContainText("Correct direction");
+  await visit(21);
+  await tap("Include axis");
+  await expect(report).toContainText("Included");
+  await touch(390);
+  await tap("Open arc");
+  await expect(svg.locator("[data-arc]")).toHaveAttribute("stroke-dasharray","7 5");
+  await expect(report).toContainText("Excluded");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

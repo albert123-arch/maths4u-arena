@@ -191,6 +191,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/modulus-and-argument",id:"p3ComplexAngles",anchor:"show",topic:"orig_9709_p3_cx_modulus_argument"},
   {programme:"9709",paper:"p3",section:"9.4",name:"Polar and exponential calculations",
     path:"/lessons/9709/p3/polar-calculations",id:"p3PolarCalculations",anchor:"show",topic:"orig_9709_p3_cx_polar"},
+  {programme:"9709",paper:"p3",section:"9.5",name:"Argand loci and regions",
+    path:"/lessons/9709/p3/argand-loci",id:"p3ArgandLoci",anchor:"show",topic:"orig_9709_p3_cx_loci"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

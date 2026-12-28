@@ -4889,3 +4889,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 10, rows 5–7 and §3.9. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using independent Cartesian products and division, exact trigonometric projections, reconstruction of both roots and 260 Argand layouts. Compared 25,650 earlier prompts and 4 P3 bank files. Checked 1,234 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 171 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,727 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 19 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 P3 Complex numbers · 9.5 Argand loci and regions
+
+- Added `/lessons/9709/p3/argand-loci` and linked `orig_9709_p3_cx_loci`. Students move a point on an Argand diagram, test circle and disc boundaries, compare distances, reject the backward half of a ray and check both conditions on a half-disc.
+- P3 SoW table 10, row 8 and §3.9. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with independent squared distances, exact intersections, signed ray angles, enumeration of lattice points and 172 diagram layouts. Compared 25,680 earlier prompts and 4 P3 bank files. Checked 1,239 activity keys, 516 SVG states, 93 Night settings, 43 touch positions and 146 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,729 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 18 mappings and 22 local table checksums matched.
