@@ -165,6 +165,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/parameters-moments-and-integer-thresholds",id:"s1InverseBinomial",anchor:"show",topic:"orig_9709_s1_bg_inverse_binomial"},
   {programme:"9709",paper:"s1",section:"7.3",name:"Conditional and multi-stage binomial models",
     path:"/lessons/9709/s1/conditional-and-multi-stage-binomial-models",id:"s1MixedBinomial",anchor:"show",topic:"orig_9709_s1_bg_mixed_binomial"},
+  {programme:"9709",paper:"s1",section:"7.4",name:"First success and geometric models",
+    path:"/lessons/9709/s1/first-success-and-geometric-models",id:"s1Geometric",anchor:"show",topic:"orig_9709_s1_bg_geometric"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
