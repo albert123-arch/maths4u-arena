@@ -57,6 +57,7 @@ import {s1FrequencyDeck} from "../../src/lib/public-s1-frequency-deck";
 import {s1CombiningDeck} from "../../src/lib/public-s1-combining-deck";
 import {s1CorrectionsDeck} from "../../src/lib/public-s1-corrections-deck";
 import {s1VariationDeck} from "../../src/lib/public-s1-variation-deck";
+import {s1CodedTotalsDeck} from "../../src/lib/public-s1-coded-totals-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -112,6 +113,53 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1CodedTotalsDeck,"Question 1 of 12",[
+  [1,[10,1,0,2],/Coded sum 4. Square-sum 24. Variance 5/],
+  [6,[4,3,1,2],/Multiplier −4. Mean 12. SD ≈ 8/],
+  [11,[-2,2,0,2],/Origin 8. New sum 4. New square-sum 28/],
+  [16,[10,3,2,2],/Cross term −320. Sum 24. Square-sum 208/],
+  [21,[3,3,1,2],/Slope −3. Intercept 39. Output SD ≈ 6/]
+]);
+
+test("9709 S1 3.2 touch shifts an origin, cancels the cross term and reverses both calibrations",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1CodedTotalsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1CodedTotalsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-coded-report]");
+  await visit(1);
+  await touch(50);
+  await expect(svg.locator("[data-raw]")).toHaveCount(4);
+  await expect(report).toContainText("Coded sum 28. Square-sum 216. Variance 5.");
+  await visit(6);
+  await tap("Reverse sign");
+  await expect(report).toContainText("Multiplier −3. Mean 17.");
+  await visit(11);
+  await touch(220);
+  await expect(report).toContainText("Origin 10. New sum 4. New square-sum 24.");
+  await visit(16);
+  await touch(50);
+  await expect(report).toContainText("Cross term 0.");
+  await visit(21);
+  await expect(svg.locator("[data-slope]")).toHaveCount(2);
+  await tap("Reverse sign");
+  await expect(report).toContainText("Slope −4. Intercept 46.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

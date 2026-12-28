@@ -4398,3 +4398,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments cover equal means, the two spans, ordered halves, squared deviations and the least square-total.
 - Verified 30 keys, six examples and three independent tasks using exact rational raw moments, ordered halves, direct distances and checks of the two nearest integer references. Compared 23,550 earlier prompts and 15 S1 files. Verified 884 activity keys, 1,602 SVG states, 134 Night states, 75 drag positions and 54 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,587 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Measures of variation · 3.2 Coded totals, origins and scale changes
+
+- Added `/lessons/9709/s1/coded-totals-origins-and-scale-changes` and linked `orig_9709_s1_var_coded_totals`. Use one signed transformation for decoding a sample, comparing the two origins and testing both directions of calibration.
+- Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments show the coded mean correction, negative scales, the change of origin, the mixed term and two affine calibrations.
+- Verified 30 keys, six examples and three independent tasks using independent raw samples, rational totals, squared distances and both calibration signs. Compared 23,580 earlier prompts and 15 S1 files. Verified 889 activity keys, 999 SVG states, 105 Night states, 49 drag positions and 123 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,589 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.
