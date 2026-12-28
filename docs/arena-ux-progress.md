@@ -4693,3 +4693,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 5, row 2 and §3.4. Six examples, 30 original questions and 21 timed picks. Five interactive models compare chords and tangents, log boundaries, wave derivatives, inverse tangent and nested rates.
 - Verified 30 keys, six examples and three independent tasks with independent SymPy differentiation, exact substitutions and numerical centred slopes in each model. Compared 24,810 earlier prompts and six P3 Differentiation files. Verified 1094 activity keys, 1,974 SVG states, 131 Night states, 69 drag positions and 150 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,671 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 26 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Differentiation · 4.2 Product and quotient rules
+
+- Added `/lessons/9709/p3/product-quotient` and linked `orig_9709_p3_diff_product_quotient`. Use a growing rectangle to derive both rules, then apply them to signed rates, composite factors, excluded points and stationary inputs.
+- Pure Mathematics 3 SoW table 5, row 3 and §3.4. Six examples, 30 original questions and 21 timed picks. Five models show an area change, two product contributions, ordered quotient terms, removable gaps and composite rates.
+- Verified 30 keys, six examples and three independent tasks with SymPy gradients, limits, stationary values, domain checks and centred differences. Compared 24,840 earlier prompts and six P3 Differentiation files. Verified 1099 activity keys, 1,110 SVG states, 109 Night states, 52 drag positions and 144 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,673 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.

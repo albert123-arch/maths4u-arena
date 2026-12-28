@@ -64,6 +64,7 @@ import {p3DoubleAnglesDeck} from "../../src/lib/public-p3-double-angles-deck";
 import {p3RFormDeck} from "../../src/lib/public-p3-r-form-deck";
 import {p3TrigEquationsDeck} from "../../src/lib/public-p3-trig-equations-deck";
 import {p3ElementaryDerivativesDeck} from "../../src/lib/public-p3-elementary-derivatives-deck";
+import {p3ProductQuotientDeck} from "../../src/lib/public-p3-product-quotient-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -154,6 +155,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3ProductQuotientDeck,"Question 1 of 12",[
+  [1,[2,3,1,2],/Average rate 13.5. Corner 0.125. Limit 13/],
+  [6,[-4,0,1,2],/Gradient = 0/],
+  [11,[0,1,0,2],/Rate = -0.5556/],
+  [16,[-4,1,1,2],/No tangent here/],
+  [21,[0,2,1,2],/Gradient = 1/]
+]);
+
+test("9709 P3 4.2 touch shrinks the corner, reverses a quotient and checks a missing point",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3ProductQuotientDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3ProductQuotientDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-rule-report]");
+  await visit(1);
+  await touch(50);
+  await expect(report).toContainText("Average rate 15.");
+  await touch(390);
+  await expect(report).toContainText("Average rate 13.0313.");
+  await visit(6);
+  await tap("Next function");
+  await expect(report).toContainText("Gradient = 0.");
+  await visit(11);
+  await tap("Swap order");
+  await expect(report).toContainText("Rate = -0.5556.");
+  await tap("Swap rule");
+  await expect(report).toContainText("Rate = 11.");
+  await visit(16);
+  await expect(svg.locator("[data-gap]")).toHaveCount(1);
+  await expect(svg.locator("[data-tangent]")).toHaveCount(0);
+  await touch(220);
+  await expect(report).toContainText("Gradient = 1.");
+  await visit(21);
+  await tap("Toggle derivative");
+  await expect(svg.locator("[data-secondary]")).toHaveCount(1);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

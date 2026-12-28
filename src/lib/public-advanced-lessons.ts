@@ -135,6 +135,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/trig-equations",id:"p3TrigEquations",anchor:"show",topic:"orig_9709_p3_trig_equations"},
   {programme:"9709",paper:"p3",section:"4.1",name:"Elementary derivatives and the chain rule",
     path:"/lessons/9709/p3/elementary-derivatives",id:"p3ElementaryDerivatives",anchor:"show",topic:"orig_9709_p3_diff_chain"},
+  {programme:"9709",paper:"p3",section:"4.2",name:"Product and quotient rules",
+    path:"/lessons/9709/p3/product-quotient",id:"p3ProductQuotient",anchor:"show",topic:"orig_9709_p3_diff_product_quotient"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
