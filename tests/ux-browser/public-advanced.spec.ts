@@ -78,6 +78,7 @@ import {s1ConditionalProcessesDeck} from "../../src/lib/public-s1-conditional-pr
 import {s1InverseApplicationsDeck} from "../../src/lib/public-s1-inverse-applications-deck";
 import {s1BinomialModelsDeck} from "../../src/lib/public-s1-binomial-models-deck";
 import {s1InverseBinomialDeck} from "../../src/lib/public-s1-inverse-binomial-deck";
+import {s1MixedBinomialDeck} from "../../src/lib/public-s1-mixed-binomial-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -133,6 +134,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1MixedBinomialDeck,"Question 1 of 12",[
+  [1,[1,1,3,2],/Total probability 15\/64/],
+  [6,[2,1,1,2],/Given total, P\(A = 1\) = 9\/23/],
+  [11,[2,0,0,2],/Given count, P\(A\) = 27\/28. Variance 9\/8/],
+  [16,[2,2,0,2],/Qualify 1\/2. P\(Y = 2\) = 3\/8/],
+  [21,[1,2,0,2],/Retained 15\/16. Mean 32\/15. Variance 176\/225/ ]
+]);
+
+test("9709 S1 7.3 touch isolates allocations, redraws machines and changes the qualifying rule",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1MixedBinomialDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1MixedBinomialDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-binomial-report]");
+  await visit(1);
+  await expect(svg.locator("[data-route=true]")).toHaveCount(2);
+  await touch(220);
+  await expect(report).toContainText("59/128.");
+  await visit(6);
+  await tap("Select row");
+  await expect(report).toContainText("P(A = 2) = 1/46.");
+  await visit(11);
+  await tap("Switch machine rule");
+  await expect(report).toContainText("Variance 3/4.");
+  await visit(16);
+  await tap("Change rule");
+  await expect(svg.locator("[data-qualifies=true]")).toHaveCount(1);
+  await expect(report).toContainText("675/2048.");
+  await visit(21);
+  await tap("Switch tail");
+  await expect(svg.locator("[data-kept=true]")).toHaveCount(2);
+  await expect(report).toContainText("Mean 4/5.");
+  await touch(50);
+  await expect(report).toContainText("Variance 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
