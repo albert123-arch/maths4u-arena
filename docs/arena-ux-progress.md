@@ -4573,3 +4573,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 2, row 2 and §3.1. Six examples, 30 original questions and 21 timed picks. Five models measure distances, fold negative heights, switch branches, move the range boundary and sweep a level line.
 - Verified 30 keys, six examples and three independent tasks by sampling linear pieces, recovering intercepts, checking symmetric pairs and calculating exact areas. Compared 24,300 earlier prompts and eight P3 Algebra files. Verified 1009 activity keys, 3,441 SVG states, 128 Night states, 46 drag positions and 149 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,637 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 17 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Algebra · 1.2 Modulus equations
+
+- Added `/lessons/9709/p3/modulus-equations` and linked `orig_9709_p3_alg_modulus_equations`. Solve for both signs, identify repeated inputs and test a signed line before accepting a root.
+- Pure Mathematics 3 SoW table 2, row 2 and §3.1. Six examples, 30 original questions and 21 timed picks. Five models sweep levels, isolate a modulus, match two moduli, flag rejected candidates and highlight overlapping rays.
+- Verified 30 keys, six examples and three independent tasks by testing both branches against the original equation on an exact rational grid and checking domain restrictions separately. Compared 24,330 earlier prompts and eight P3 Algebra files. Verified 1014 activity keys, 2,835 SVG states, 120 Night states, 38 drag positions and 161 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,639 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.

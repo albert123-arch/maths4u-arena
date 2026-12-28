@@ -488,6 +488,7 @@ import {p1IntegralAreasLabs} from "./public-p1-integral-areas-tools";
 import {p1RevolutionLabs} from "./public-p1-revolution-tools";
 import {p1AccumulationLabs} from "./public-p1-accumulation-tools";
 import {p3ModulusGraphsLabs} from "./public-p3-modulus-graphs-tools";
+import {p3ModulusEquationsLabs} from "./public-p3-modulus-equations-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -972,6 +973,7 @@ export const activities={
   ...p1RevolutionLabs,
   ...p1AccumulationLabs,
   ...p3ModulusGraphsLabs,
+  ...p3ModulusEquationsLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
