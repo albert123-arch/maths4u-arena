@@ -4721,3 +4721,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 5, row 4 and §3.4. Six examples, 30 original questions and 21 timed picks. Five models explore explicit tangents, implicit normals, matching a line, derivative signs and parameter direction.
 - Verified 30 keys, six examples and three independent tasks by symbolic differentiation, slope constraints, independent contact equations and two-sided sign tests. Compared 24,930 earlier prompts and six P3 Differentiation files. Verified 1114 activity keys, 2,079 SVG states, 141 Night states, 77 drag positions and 179 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,679 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Integration · 5.1 Standard integrals and linear arguments
+
+- Added `/lessons/9709/p3/standard-integrals` and linked `orig_9709_p3_int_standard`. Students reverse a signed linear rate and evaluate a definite integral on a continuous branch.
+- Pure Mathematics 3 SoW table 6, row 2 and §3.5. Six examples, 30 original questions and 21 timed picks. Five models compare signed accumulation with primitive slopes for exponentials, linear reciprocals, waves, squared secants and reciprocal quadratics.
+- Verified 30 keys, six examples and three independent tasks by differentiation, independent exact integration, endpoint and pole checks, with numeric strip sums for the models. Compared 24,960 earlier prompts and six P3 Integration files. Verified 1119 activity keys, 1,020 SVG states, 135 Night states, 85 drag positions and 157 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,681 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 22 mappings and 22 local table checksums matched.

@@ -509,6 +509,7 @@ import {p3ProductQuotientLabs} from "./public-p3-product-quotient-tools";
 import {p3ImplicitLabs} from "./public-p3-implicit-tools";
 import {p3ParametricLabs} from "./public-p3-parametric-tools";
 import {p3TangentsNormalsLabs} from "./public-p3-tangents-normals-tools";
+import {p3StandardIntegralsLabs} from "./public-p3-standard-integrals-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1014,6 +1015,7 @@ export const activities={
   ...p3ImplicitLabs,
   ...p3ParametricLabs,
   ...p3TangentsNormalsLabs,
+  ...p3StandardIntegralsLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
