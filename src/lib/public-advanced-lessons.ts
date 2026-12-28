@@ -161,6 +161,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/inverse-problems-rewards-and-decisions",id:"s1InverseApplications",anchor:"show",topic:"orig_9709_s1_dist_inverse_applications"},
   {programme:"9709",paper:"s1",section:"7.1",name:"Binomial models and event probabilities",
     path:"/lessons/9709/s1/binomial-models-and-event-probabilities",id:"s1BinomialModels",anchor:"show",topic:"orig_9709_s1_bg_binomial_models"},
+  {programme:"9709",paper:"s1",section:"7.2",name:"Parameters, moments and integer thresholds",
+    path:"/lessons/9709/s1/parameters-moments-and-integer-thresholds",id:"s1InverseBinomial",anchor:"show",topic:"orig_9709_s1_bg_inverse_binomial"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

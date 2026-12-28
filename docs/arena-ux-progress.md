@@ -4538,3 +4538,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 5 rows 3 and §5.4. Six examples, 30 original questions and 21 timed picks. Five models compare redraws, rotate successful positions, simulate a six-row Binostat and select tails or intervals.
 - Verified 30 keys, six examples and three independent tasks by generating distributions one trial at a time and independently enumerating paths and endpoint sets. Compared 24,150 earlier prompts and 35 S1 files. Verified 984 activity keys, 1,176 SVG states, 95 Night states, 27 drag positions and 97 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,627 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Discrete random variables · 7.2 Parameters, moments and integer thresholds
+
+- Added `/lessons/9709/s1/parameters-moments-and-integer-thresholds` and linked `orig_9709_s1_bg_inverse_binomial`. Distinguish standard deviation and variance, recover both parameters and justify integer cutoffs by testing neighbours.
+- Probability & Statistics 1 SoW table 5 rows 3–4 and §5.4. Six examples, 30 original questions and 21 timed picks. Five models vary moments, identify invalid inputs, reflect variance roots and check trial and count boundaries.
+- Verified 30 keys, six examples and three independent tasks by recomputing moments, enumerating feasible branch pairs and checking the exact neighbouring binomial probabilities. Compared 24,180 earlier prompts and 35 S1 files. Verified 989 activity keys, 2,139 SVG states, 123 Night states, 55 drag positions and 122 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,629 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.

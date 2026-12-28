@@ -518,6 +518,7 @@ import {s1SamplingPositionsLabs} from "./public-s1-sampling-positions-tools";
 import {s1ConditionalProcessesLabs} from "./public-s1-conditional-processes-tools";
 import {s1InverseApplicationsLabs} from "./public-s1-inverse-applications-tools";
 import {s1BinomialModelsLabs} from "./public-s1-binomial-models-tools";
+import {s1InverseBinomialLabs} from "./public-s1-inverse-binomial-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -997,6 +998,7 @@ export const activities={
   ...s1ConditionalProcessesLabs,
   ...s1InverseApplicationsLabs,
   ...s1BinomialModelsLabs,
+  ...s1InverseBinomialLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

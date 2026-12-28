@@ -459,6 +459,7 @@ import {isS1SamplingPositionsModel} from "@/lib/public-s1-sampling-positions-too
 import {isS1ConditionalProcessesModel} from "@/lib/public-s1-conditional-processes-tools";
 import {isS1InverseApplicationsModel} from "@/lib/public-s1-inverse-applications-tools";
 import {isS1BinomialModelsModel} from "@/lib/public-s1-binomial-models-tools";
+import {isS1InverseBinomialModel} from "@/lib/public-s1-inverse-binomial-tools";
 import {isS1NormalTablesModel} from "@/lib/public-s1-normal-tables-tools";
 import {isS1InverseModel} from "@/lib/public-s1-inverse-tools";
 import {isS1NormalModelsModel} from "@/lib/public-s1-normal-models-tools";
@@ -1048,6 +1049,7 @@ const S1SamplingPositionsLab=dynamic(()=>import("./s1-sampling-positions-lab"));
 const S1ConditionalProcessesLab=dynamic(()=>import("./s1-conditional-processes-lab"));
 const S1InverseApplicationsLab=dynamic(()=>import("./s1-inverse-applications-lab"));
 const S1BinomialModelsLab=dynamic(()=>import("./s1-binomial-models-lab"));
+const S1InverseBinomialLab=dynamic(()=>import("./s1-inverse-binomial-lab"));
 const S1NormalTablesLab=dynamic(()=>import("./s1-normal-tables-lab"));
 const S1InverseLab=dynamic(()=>import("./s1-inverse-lab"));
 const S1NormalModelsLab=dynamic(()=>import("./s1-normal-models-lab"));
@@ -1577,6 +1579,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isS1ConditionalProcessesModel(model))return <S1ConditionalProcessesLab model={model} values={values} change={change}/>;
   if(isS1InverseApplicationsModel(model))return <S1InverseApplicationsLab model={model} values={values} change={change}/>;
   if(isS1BinomialModelsModel(model))return <S1BinomialModelsLab model={model} values={values} change={change}/>;
+  if(isS1InverseBinomialModel(model))return <S1InverseBinomialLab model={model} values={values} change={change}/>;
   if(isS1NormalTablesModel(model))return <S1NormalTablesLab model={model} values={values} change={change}/>;
   if(isS1InverseModel(model))return <S1InverseLab model={model} values={values} change={change}/>;
   if(isS1NormalModelsModel(model))return <S1NormalModelsLab model={model} values={values} change={change}/>;
