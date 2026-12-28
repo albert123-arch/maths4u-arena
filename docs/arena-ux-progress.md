@@ -4391,3 +4391,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments cover replacements, insertions and deletions, signed missing values, linked pairs and quadratic variance limits.
 - Verified 30 keys, six examples and three independent tasks from exact moments, independent enumeration of pairs and checks on open and closed boundaries. Compared 23,520 earlier prompts and 15 S1 files. Verified 879 activity keys, 11,997 SVG states, 199 Night states, 93 drag positions and 94 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,585 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Measures of variation · 3.1 Range, quartiles and raw-data variance
+
+- Added `/lessons/9709/s1/range-quartiles-and-raw-data-variance` and linked `orig_9709_s1_var_raw_moments`. Opened chapter 3 Measures of variation in the public S1 book. State the quartile convention explicitly and omit only the middle position in an odd list. The comparison plot uses a single scale so its second group label stays clear on mobile.
+- Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments cover equal means, the two spans, ordered halves, squared deviations and the least square-total.
+- Verified 30 keys, six examples and three independent tasks using exact rational raw moments, ordered halves, direct distances and checks of the two nearest integer references. Compared 23,550 earlier prompts and 15 S1 files. Verified 884 activity keys, 1,602 SVG states, 134 Night states, 75 drag positions and 54 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,587 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.

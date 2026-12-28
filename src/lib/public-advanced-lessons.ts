@@ -119,6 +119,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/weighted-means-and-combined-moments",id:"s1Combining",anchor:"show",topic:"orig_9709_s1_ct_combining"},
   {programme:"9709",paper:"s1",section:"2.5",name:"Corrected records, missing observations and reverse problems",
     path:"/lessons/9709/s1/corrected-records-missing-observations-and-reverse-problems",id:"s1Corrections",anchor:"show",topic:"orig_9709_s1_ct_changes"},
+  {programme:"9709",paper:"s1",section:"3.1",name:"Range, quartiles and raw-data variance",
+    path:"/lessons/9709/s1/range-quartiles-and-raw-data-variance",id:"s1Variation",anchor:"show",topic:"orig_9709_s1_var_raw_moments"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",
@@ -148,5 +150,5 @@ function paperBook(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,sectio
 
 export const advancedBooks={
   p1:paperBook("p1",rootsPilot,"1.1",{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation","8":"Integration"}),
-  s1:paperBook("s1",normalPilot,"8.1",{"1":"Representation of data","2":"Measures of central tendency","8":"The normal distribution"})
+  s1:paperBook("s1",normalPilot,"8.1",{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","8":"The normal distribution"})
 };
