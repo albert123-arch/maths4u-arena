@@ -53,6 +53,7 @@ import {p3PolynomialDivisionDeck} from "../../src/lib/public-p3-polynomial-divis
 import {p3FactorRemainderDeck} from "../../src/lib/public-p3-factor-remainder-deck";
 import {p3PartialFractionsDeck} from "../../src/lib/public-p3-partial-fractions-deck";
 import {p3FractionalBinomialDeck} from "../../src/lib/public-p3-fractional-binomial-deck";
+import {p3LogarithmLawsDeck} from "../../src/lib/public-p3-logarithm-laws-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -143,6 +144,54 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3LogarithmLawsDeck,"Question 1 of 12",[
+  [1,[-3,4,2],/Base 1\/2. Argument 8. Exponent -3/],
+  [6,[-2,2,3,2],/Base 8. Argument 1\/4. Exponent -2\/3/],
+  [11,[2,3,-1,1,2],/Combined argument 27. Logarithm 3/],
+  [16,[-1,4,-3,2],/Combined argument 64. Logarithm 3/],
+  [21,[-3,0,0,2],/False extra input. Domain · x > 1/]
+]);
+
+test("9709 P3 2.1 touch switches between roots, index laws and extra inputs after combining",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3LogarithmLawsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3LogarithmLawsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-log-report]");
+  await visit(1);
+  await touch(50);
+  await expect(svg.locator("[data-selected=true]")).toHaveText("1/8");
+  await visit(6);
+  await tap("Change denominator");
+  await expect(report).toContainText("Base 8. Argument 2. Exponent 1/3.");
+  await visit(11);
+  await tap("Switch operation");
+  await expect(report).toContainText("Combined argument 32. Logarithm 5.");
+  await visit(16);
+  await tap("Next power");
+  await expect(report).toContainText("Logarithm 9.");
+  await visit(21);
+  await expect(svg.locator("[data-extra=true]")).toHaveCount(1);
+  await tap("Switch operation");
+  await expect(report).toContainText("False extra input.");
+  await touch(390);
+  await expect(report).toContainText("Both positive.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

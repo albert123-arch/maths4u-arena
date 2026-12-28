@@ -113,6 +113,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/partial-fractions",id:"p3PartialFractions",anchor:"show",topic:"orig_9709_p3_alg_partial_fractions"},
   {programme:"9709",paper:"p3",section:"1.7",name:"Fractional binomial expansion",
     path:"/lessons/9709/p3/fractional-binomial",id:"p3FractionalBinomial",anchor:"show",topic:"orig_9709_p3_alg_fractional_binomial"},
+  {programme:"9709",paper:"p3",section:"2.1",name:"Logarithms and their laws",
+    path:"/lessons/9709/p3/logarithm-laws",id:"p3LogarithmLaws",anchor:"show",topic:"orig_9709_p3_log_definitions_laws"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
@@ -215,6 +217,6 @@ function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot
 
 export const advancedBooks={
   p1:paperBook("p1",rootsPilot.subject.split(" · ")[1],{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation","8":"Integration"},pilotEntry("p1",rootsPilot,"1.1")),
-  p3:paperBook("p3","Pure Mathematics 3",{"1":"Algebra"}),
+  p3:paperBook("p3","Pure Mathematics 3",{"1":"Algebra","2":"Logarithmic and exponential functions"}),
   s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1"))
 };

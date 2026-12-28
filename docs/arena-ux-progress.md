@@ -4616,3 +4616,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Verified 30 keys, six examples and three independent tasks using independent rational recurrences, strict interval checks and direct evaluation. Compared 24,480 earlier prompts and eight P3 Algebra files. Verified 1039 activity keys, 3,336 SVG states, 123 Night states, 50 drag positions and 177 no-script KaTeX expressions.
 - Algebra review covered all seven Pure 3 readers, 210 prompts, 147 timed picks, 42 worked examples and 35 models. All 14 reader and Practice views and 147 local mappings matched. Both earlier pilots remain in place.
 - TypeScript, ESLint, Webpack, 1,649 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 25 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Logarithms · 2.1 Logarithms and their laws
+
+- Added `/lessons/9709/p3/logarithm-laws` and linked `orig_9709_p3_log_definitions_laws`. Open the second chapter with exact indices, reciprocal bases, same-base laws and original domain restrictions.
+- Pure Mathematics 3 SoW table 3, row 2 and §3.2. Six examples, 30 original questions and 21 timed picks. Five models explore powers, fractional steps, adding or subtracting indices, the power law and extra inputs after combining.
+- Verified 30 keys, six examples and three independent tasks by reversing each index, direct product checks and independent interval sampling. Compared 24,510 earlier prompts and four P3 Logarithms files. Verified 1044 activity keys, 2,043 SVG states, 114 Night states, 43 drag positions and 134 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,651 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.

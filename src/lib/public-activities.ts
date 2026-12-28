@@ -494,6 +494,7 @@ import {p3PolynomialDivisionLabs} from "./public-p3-polynomial-division-tools";
 import {p3FactorRemainderLabs} from "./public-p3-factor-remainder-tools";
 import {p3PartialFractionsLabs} from "./public-p3-partial-fractions-tools";
 import {p3FractionalBinomialLabs} from "./public-p3-fractional-binomial-tools";
+import {p3LogarithmLawsLabs} from "./public-p3-logarithm-laws-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -984,6 +985,7 @@ export const activities={
   ...p3FactorRemainderLabs,
   ...p3PartialFractionsLabs,
   ...p3FractionalBinomialLabs,
+  ...p3LogarithmLawsLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
