@@ -175,6 +175,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/perpendicular-foot",id:"p3Foot",anchor:"show",topic:"orig_9709_p3_vec_perpendicular_foot"},
   {programme:"9709",paper:"p3",section:"8.1",name:"Forming a differential equation",
     path:"/lessons/9709/p3/forming-rate-equations",id:"p3RateEquations",anchor:"show",topic:"orig_9709_p3_de_forming"},
+  {programme:"9709",paper:"p3",section:"8.2",name:"General solutions by integration",
+    path:"/lessons/9709/p3/integrating-a-rate",id:"p3RateFamilies",anchor:"show",topic:"orig_9709_p3_de_general"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

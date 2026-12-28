@@ -84,6 +84,7 @@ import {p3ScalarProductsDeck} from "../../src/lib/public-p3-scalar-products-deck
 import {p3LineRelationshipsDeck} from "../../src/lib/public-p3-line-relationships-deck";
 import {p3FootDeck} from "../../src/lib/public-p3-perpendicular-foot-deck";
 import {p3RateEquationsDeck} from "../../src/lib/public-p3-forming-rate-equations-deck";
+import {p3RateFamiliesDeck} from "../../src/lib/public-p3-integrating-a-rate-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -174,6 +175,55 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3RateFamiliesDeck,"Question 1 of 11",[
+  [1,[4,1,1,2],/C = 1.*y = 1.*Gradient = 0/],
+  [6,[4,1,1,2],/C = 1.*y = 0.*Gradient = 2/],
+  [11,[4,1,1,2],/y = 5.1589.*Gradient = -0.75/],
+  [16,[4,1,1,2],/C = 1.*y = 0.*Gradient = 0/],
+  [21,[4,1,1,2],/a = 1.*Change = -2/]
+]);
+
+test("9709 P3 8.2 touch shifts one member, reverses slopes and checks a constant change in height",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3RateFamiliesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3RateFamiliesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-family-report]");
+  await visit(1);
+  await tap("Raise C");
+  await expect(report).toContainText("y = 1. Gradient = 2.");
+  await visit(6);
+  await tap("Negative exponent factor");
+  await expect(report).toContainText("y = -1. Gradient = 2.");
+  await visit(11);
+  await tap("Use x minus 4");
+  await expect(report).toContainText("Gradient = -0.75.");
+  await visit(16);
+  await tap("Sine rate");
+  await expect(report).toContainText("y = -1. Gradient = 0.");
+  await touch(305);
+  await expect(report).toContainText("Gradient = 2.");
+  await visit(21);
+  await tap("Lower C");
+  await expect(report).toContainText("Change = 6.");
+  await tap("Start at 1");
+  await expect(report).toContainText("Change = 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
