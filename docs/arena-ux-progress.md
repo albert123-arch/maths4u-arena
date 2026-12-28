@@ -4405,3 +4405,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments show the coded mean correction, negative scales, the change of origin, the mixed term and two affine calibrations.
 - Verified 30 keys, six examples and three independent tasks using independent raw samples, rational totals, squared distances and both calibration signs. Compared 23,580 earlier prompts and 15 S1 files. Verified 889 activity keys, 999 SVG states, 105 Night states, 49 drag positions and 123 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,589 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Measures of variation · 3.3 Reverse moments, feasible summaries and all valid branches
+
+- Added `/lessons/9709/s1/reverse-moments-feasible-summaries-and-all-valid-branches` and linked `orig_9709_s1_var_reconstruction`. Recover both possible counts and signs and explain when a candidate is impossible. Construct a list that attains a feasible real square-sum.
+- Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five models test the bound, signed means, integer counts, unknown origins and a constructive proof of feasibility.
+- Verified 30 keys, six examples and three independent tasks by exact count and sign searches, independent origin checks and explicit real samples. Compared 23,610 earlier prompts and 15 S1 files. Verified 894 activity keys, 4,806 SVG states, 190 Night states, 124 drag positions and 74 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,591 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.
