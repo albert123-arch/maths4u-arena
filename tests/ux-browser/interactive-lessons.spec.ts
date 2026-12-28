@@ -62,7 +62,7 @@ for(const width of [375,1280]){
       for(const pilot of books.filter(b=>b.code==="9709")){
         await page.goto("/lessons");
         await search.fill("9709 "+pilot.label);
-        const item=pilot.chapters[0].lessons[0];
+        const item=pilot.chapters.flatMap(chapter=>chapter.lessons).find(lesson=>lesson.start.includes("#present-"))!;
         await page.getByRole("link",{name:"Start "+item.name+" · 60 min",exact:true}).click();
         await expect(page.locator("dialog[open]")).toBeVisible();
         await expect(page.getByRole("dialog").getByRole("button",{name:"Next",exact:true})).toBeVisible();

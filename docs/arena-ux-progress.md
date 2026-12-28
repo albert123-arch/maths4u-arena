@@ -4321,3 +4321,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure 1 SoW table 10 rows 2–4 and §1.8. Six examples, 30 original questions and 21 timed picks. Five experiments separate two constants, fit a stationary point or two levels, test a parameter that can cancel and track gains and losses.
 - Verified 30 keys, six examples and three independent tasks using symbolic integration, simultaneous conditions and sign intervals. Compared 23,220 prompts and four bank files. Verified 829 activity keys, 18,486 SVG states, 210 Night states, 65 drag positions and 195 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,565 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 63 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Representation of data · 1.1 Data types, stem-and-leaf diagrams and quartiles
+
+- Added `/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles` and linked `orig_9709_s1_rep_stem_reading`. The S1 book now opens with Representation of data. The library test follows both retained pilots by their presentation anchors.
+- Probability & Statistics 1 SoW table 2 rows 2–4 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments compare codes, counts and clocks, read and split leaves, track quartile ranks and move a single reading.
+- Verified 30 keys, six examples and three independent tasks by ordering, decoding and checking medians of halves. Compared 23,250 earlier prompts and 15 S1 files. Verified 834 activity keys, 2,484 SVG states, 164 Night states, 84 drag positions and 65 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,567 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.

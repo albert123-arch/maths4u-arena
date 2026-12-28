@@ -46,6 +46,7 @@ import {p1CurveRecoveryDeck} from "../../src/lib/public-p1-curve-recovery-deck";
 import {p1IntegralAreasDeck} from "../../src/lib/public-p1-integral-areas-deck";
 import {p1RevolutionDeck} from "../../src/lib/public-p1-revolution-deck";
 import {p1AccumulationDeck} from "../../src/lib/public-p1-accumulation-deck";
+import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -101,6 +102,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1StemReadingDeck,"Question 1 of 12",[
+  [1,[6,3,1,2],/Continuous.*14\.15 ≤ time < 14\.25/],
+  [6,[8,1,1,2],/Rank 8 gives 4 s. Range = 3\.7 s/],
+  [11,[10,1,0,2],/Inserted 22 s. 10 leaves. 1 empty/],
+  [16,[3,2,8,2],/Ranks 6 and 7.*Q₃ = 26/],
+  [23,[16,1,7,2],/Median = 18.*IQR = 26. Range = 28/]
+]);
+
+test("9709 S1 1.1 touch restores leaves, decimal keys and moving quartile ranks",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1StemReadingDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1StemReadingDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stem-report]");
+  await visit(1);
+  await tap("Next variable");
+  await expect(svg.locator("[data-object]")).toHaveCount(1);
+  await tap("Next variable");
+  await tap("Change precision");
+  await expect(report).toContainText("10.65 ≤ time < 10.75");
+  await visit(6);
+  await tap("Switch key");
+  await expect(report).toContainText("Rank 10 gives 47 s.");
+  await visit(11);
+  await tap("Split rows");
+  await touch(390);
+  await expect(svg.locator("[data-leaf]")).toHaveCount(10);
+  await expect(svg.locator("[data-selected]")).toHaveCount(1);
+  await visit(16);
+  await tap("Change size");
+  await expect(svg.locator("[data-rank]")).toHaveCount(2);
+  await visit(23);
+  await touch(50);
+  await expect(report).toContainText("Range = 25.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
