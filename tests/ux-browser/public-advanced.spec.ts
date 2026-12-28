@@ -57,6 +57,7 @@ import {p3LogarithmLawsDeck} from "../../src/lib/public-p3-logarithm-laws-deck";
 import {p3LogarithmicEquationsDeck} from "../../src/lib/public-p3-logarithmic-equations-deck";
 import {p3ExponentialEquationsDeck} from "../../src/lib/public-p3-exponential-equations-deck";
 import {p3NaturalLogsDeck} from "../../src/lib/public-p3-natural-logs-deck";
+import {p3LinearisationDeck} from "../../src/lib/public-p3-linearisation-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -147,6 +148,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3LinearisationDeck,"Question 1 of 12",[
+  [1,[5,4,1,2],/Straight\. Straight-line gradient = 1.5/],
+  [6,[4,0,-1,2],/A ≈ 0.1. n = 0/],
+  [11,[0,4,-1,2],/b ≈ 10. y ≈ 0.1/],
+  [16,[1,-1,0,2],/k = -0.25. Q ≈ 0.8825/],
+  [21,[0,1,2,2],/A ≈ 7.38906. k = -0.5/]
+]);
+
+test("9709 P3 2.5 touch changes the axes and decodes the same two points in different models",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3LinearisationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3LinearisationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-fit-report]");
+  await visit(1);
+  await expect(svg.locator("[data-shape=curved]")).toHaveCount(1);
+  await tap("Swap scale");
+  await touch(50);
+  await expect(svg.locator("[data-shape=line]")).toHaveCount(1);
+  await expect(report).toContainText("y ≈ 10.");
+  await visit(6);
+  await tap("Next power");
+  await expect(report).toContainText("n = 2.");
+  await visit(11);
+  await tap("Shift intercept");
+  await expect(report).toContainText("A ≈ 0.1. b ≈ 0.1.");
+  await visit(16);
+  await tap("Next gradient");
+  await touch(50);
+  await expect(report).toContainText("k = -0.5. Q ≈ 2.71828.");
+  await visit(21);
+  await tap("Switch axes");
+  await expect(report).toContainText("A ≈ 10. b ≈ 100.");
+  await tap("Switch axes");
+  await expect(report).toContainText("A ≈ 2.71828. k = 2.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

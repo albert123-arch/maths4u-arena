@@ -4644,3 +4644,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 3, rows 3–4 and §3.2. Six examples, 30 original questions and 21 timed picks. Five graphs track inverse points, growth and decay, original log domains, exponential inequalities and doubling or halving.
 - Verified 30 keys, six examples and three independent tasks through direct inverse checks, bisection and comparisons on both sides of each boundary. Compared 24,600 earlier prompts and four P3 Logarithms files. Verified 1059 activity keys, 3,573 SVG states, 127 Night states, 55 drag positions and 122 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,657 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Logarithms · 2.5 Linearising power and exponential models
+
+- Added `/lessons/9709/p3/linearisation` and linked `orig_9709_p3_log_linearisation`. Choose the right axes and recover a law from experimental data on both original and transformed scales.
+- Pure Mathematics 3 SoW table 3, row 5 and §3.2. Six examples, 30 original questions and 21 timed picks. Five models compare a curve with its chord, reconstruct powers, measure growth factors and continuous rates and relabel the same data pair.
+- Verified 30 keys, six examples and three independent tasks by recovering fitted relationships on the original scales, comparing ratios and solving for thresholds. Compared 24,630 earlier prompts and four P3 Logarithms files. Verified 1064 activity keys, 2,988 SVG states, 129 Night states, 47 drag positions and 198 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,659 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.

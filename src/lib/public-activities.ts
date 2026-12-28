@@ -498,6 +498,7 @@ import {p3LogarithmLawsLabs} from "./public-p3-logarithm-laws-tools";
 import {p3LogarithmicEquationsLabs} from "./public-p3-logarithmic-equations-tools";
 import {p3ExponentialEquationsLabs} from "./public-p3-exponential-equations-tools";
 import {p3NaturalLogsLabs} from "./public-p3-natural-logs-tools";
+import {p3LinearisationLabs} from "./public-p3-linearisation-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -992,6 +993,7 @@ export const activities={
   ...p3LogarithmicEquationsLabs,
   ...p3ExponentialEquationsLabs,
   ...p3NaturalLogsLabs,
+  ...p3LinearisationLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
