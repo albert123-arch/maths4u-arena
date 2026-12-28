@@ -502,6 +502,7 @@ import {p3LinearisationLabs} from "./public-p3-linearisation-tools";
 import {p3ReciprocalFunctionsLabs} from "./public-p3-reciprocal-functions-tools";
 import {p3CompoundAnglesLabs} from "./public-p3-compound-angles-tools";
 import {p3DoubleAnglesLabs} from "./public-p3-double-angles-tools";
+import {p3RFormLabs} from "./public-p3-r-form-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1000,6 +1001,7 @@ export const activities={
   ...p3ReciprocalFunctionsLabs,
   ...p3CompoundAnglesLabs,
   ...p3DoubleAnglesLabs,
+  ...p3RFormLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

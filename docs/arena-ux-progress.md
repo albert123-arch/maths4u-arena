@@ -4672,3 +4672,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 4, row 3 and §3.3. Six examples, 30 original questions and 21 timed picks. Five models compare doubled directions, signed square differences, tangent graphs, quadratic root ranges and intersection factors.
 - Verified 30 keys, six examples and three independent tasks using direct angles, interval enumeration, domain exclusions and independent inverse calculations. Compared 24,720 earlier prompts and four P3 Trigonometry files. Verified 1079 activity keys, 1,905 SVG states, 172 Night states, 121 drag positions and 135 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,665 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 29 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Trigonometry · 3.4 The R form
+
+- Added `/lessons/9709/p3/r-form` and linked `orig_9709_p3_trig_r_form`. Match phases from signed coefficients, compare full and restricted ranges and count level crossings on a stated interval.
+- Pure Mathematics 3 SoW table 4, row 3 and §3.3. Six examples, 30 original questions and 21 timed picks. Five models project coefficient pairs, switch between equivalent shifted waves, test interval endpoints and classify target levels.
+- Verified 30 keys, six examples and three independent tasks by independent optimisation, bisection, angle reconstruction and evaluation on the original curves. Compared 24,750 earlier prompts and four P3 Trigonometry files. Verified 1084 activity keys, 15,000 SVG states, 215 Night states, 125 drag positions and 173 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,667 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 29 mappings and 22 local table checksums matched.
