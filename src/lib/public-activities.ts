@@ -490,6 +490,7 @@ import {p1AccumulationLabs} from "./public-p1-accumulation-tools";
 import {p3ModulusGraphsLabs} from "./public-p3-modulus-graphs-tools";
 import {p3ModulusEquationsLabs} from "./public-p3-modulus-equations-tools";
 import {p3ModulusInequalitiesLabs} from "./public-p3-modulus-inequalities-tools";
+import {p3PolynomialDivisionLabs} from "./public-p3-polynomial-division-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -976,6 +977,7 @@ export const activities={
   ...p3ModulusGraphsLabs,
   ...p3ModulusEquationsLabs,
   ...p3ModulusInequalitiesLabs,
+  ...p3PolynomialDivisionLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

@@ -4587,3 +4587,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 2, row 2 and §3.1. Six examples, 30 original questions and 21 timed picks. Five models explore central intervals, two rays, negative multipliers, two moduli and signed targets.
 - Verified 30 keys, six examples and three independent tasks using independent interval checks and integer arithmetic for all model boundaries. Compared 24,360 earlier prompts and eight P3 Algebra files. Verified 1019 activity keys, 3,168 SVG states, 131 Night states, 55 drag positions and 156 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,641 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 17 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Algebra · 1.4 Polynomial division
+
+- Added `/lessons/9709/p3/polynomial-division` and linked `orig_9709_p3_alg_polynomial_division`. Move from numerical division to inspection, a coefficient table and long division of cubics and quartics.
+- Pure Mathematics 3 SoW table 2, row 3 and §3.1. Six examples, 30 original questions and 21 timed picks. Five models test the identity, clear columns for three divisor types and transfer a multiple out of a proposed remainder.
+- Verified 30 keys, six examples and three independent tasks by independent rational polynomial division, expansion and checks at nine inputs in every trial. Compared 24,390 earlier prompts and eight P3 Algebra files. Verified 1024 activity keys, 3,165 SVG states, 127 Night states, 51 drag positions and 224 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,643 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 18 mappings and 22 local table checksums matched.

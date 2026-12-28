@@ -49,6 +49,7 @@ import {p1AccumulationDeck} from "../../src/lib/public-p1-accumulation-deck";
 import {p3ModulusGraphsDeck} from "../../src/lib/public-p3-modulus-graphs-deck";
 import {p3ModulusEquationsDeck} from "../../src/lib/public-p3-modulus-equations-deck";
 import {p3ModulusInequalitiesDeck} from "../../src/lib/public-p3-modulus-inequalities-deck";
+import {p3PolynomialDivisionDeck} from "../../src/lib/public-p3-polynomial-division-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -139,6 +140,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3PolynomialDivisionDeck,"Question 1 of 12",[
+  [1,[2,0,1,2],/At x = 2, P = 0 and DQ \+ R = 1. Identity fails/],
+  [6,[1,0,3,2],/Q = x\^2\+3x\+1, R = 5/],
+  [11,[-1,0,3,2],/Q = 3x\^2\+2x-1, R = 4/],
+  [16,[3,0,3,2],/Q = x\^2-x\+3, R = 2x-1/],
+  [21,[2,0,0,2],/Q = 2x\+1, R = 3x-2/]
+]);
+
+test("9709 P3 1.4 touch clears coefficients and repairs a true identity with an invalid remainder",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3PolynomialDivisionDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3PolynomialDivisionDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-division-report]");
+  const trial=(n:number)=>touch(220+34*n);
+  await visit(1);
+  await tap("Change error");
+  await expect(report).toContainText("Identity fails.");
+  await visit(6);
+  await trial(1);
+  await expect(report).toContainText("Column cleared.");
+  await tap("Next step");
+  await expect(report).toContainText("Column still nonzero.");
+  await trial(3);
+  await expect(report).toContainText("Column cleared.");
+  await visit(11);
+  await trial(3);
+  await expect(report).toContainText("Residual = 4x^2-4x+5.");
+  await visit(16);
+  await tap("Next step");
+  await trial(-1);
+  await expect(report).toContainText("Residual = 3x^2+5x+5.");
+  await visit(21);
+  await expect(report).toContainText("Reduce the degree.");
+  await trial(2);
+  await tap("Next input");
+  await expect(report).toContainText("At x = 1, P = 7 and DQ + R = 7. Division complete.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
