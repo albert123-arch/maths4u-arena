@@ -55,6 +55,7 @@ import {s1CentresDeck} from "../../src/lib/public-s1-centres-deck";
 import {s1CodingDeck} from "../../src/lib/public-s1-coding-deck";
 import {s1FrequencyDeck} from "../../src/lib/public-s1-frequency-deck";
 import {s1CombiningDeck} from "../../src/lib/public-s1-combining-deck";
+import {s1CorrectionsDeck} from "../../src/lib/public-s1-corrections-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -110,6 +111,55 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1CorrectionsDeck,"Question 1 of 12",[
+  [1,[12,1,4,2],/Sum 24. Square-sum 200. Mean 6/],
+  [6,[7,2,1,2],/Count 4. Sum 20. Variance ≈ 6/],
+  [11,[-6,2,14,2],/Target sum 14. Actual sum 14. Exact match/],
+  [16,[2,1,3,2],/Sum 10. Square-sum 68. Both conditions met/],
+  [21,[3,3,12,2],/Minimum 8. Variance 12. Within limit/]
+]);
+
+test("9709 S1 2.5 touch repairs an entry, reverses a deletion and tests two constraints",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1CorrectionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1CorrectionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-corrections-report]");
+  await visit(1);
+  await touch(50);
+  await expect(svg.locator("[data-entry]")).toHaveCount(8);
+  await expect(report).toContainText("Sum 12. Square-sum 56.");
+  await visit(6);
+  await tap("Remove value");
+  await expect(svg.locator("[data-dot]")).toHaveCount(9);
+  await expect(report).toContainText("Count 4. Sum 20.");
+  await visit(11);
+  await touch(50);
+  await expect(report).toContainText("Short by 18.");
+  await visit(16);
+  await touch(220);
+  await expect(report).toContainText("Both conditions met.");
+  await tap("Change gap");
+  await expect(report).toContainText("Try a different gap.");
+  await visit(21);
+  await touch(390);
+  await expect(report).toContainText("Above limit.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
