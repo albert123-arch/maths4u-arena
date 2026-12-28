@@ -4601,3 +4601,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 2, row 4 and §3.1. Six examples, 30 original questions and 21 timed picks. Five models track running totals, exact fractions, vertical shifts, two simultaneous constraints and repeated roots.
 - Verified 30 keys, six examples and three independent tasks by exact polynomial division, simultaneous equations and independent root and multiplicity checks. Compared 24,420 earlier prompts and eight P3 Algebra files. Verified 1029 activity keys, 4,506 SVG states, 136 Night states, 51 drag positions and 213 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,645 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 20 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Algebra · 1.6 Partial fractions
+
+- Added `/lessons/9709/p3/partial-fractions` and linked `orig_9709_p3_alg_partial_fractions`. Separate a possible whole part and use cleared identities for distinct linear factors, a repeated factor and a real irreducible quadratic.
+- Pure Mathematics 3 SoW table 2, row 5 and §3.1. Six examples, 30 original questions and 21 timed picks. Five coefficient tables show how changing each numerator affects the combined expression. The questions also check the original exclusions.
+- Verified 30 keys, six examples and three independent tasks by exact recombination at rational inputs and a unique match in each of fifteen model challenges. Compared 24,450 earlier prompts and eight P3 Algebra files. Verified 1034 activity keys, 4,725 SVG states, 115 Night states, 25 drag positions and 241 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,647 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 32 mappings and 22 local table checksums matched.
