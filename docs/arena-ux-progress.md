@@ -4910,3 +4910,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 2, rows 3 and 4 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using signed projections, the cosine rule, inverse direction checks, final precision and 192 diagram layouts. Compared 25,740 earlier prompts and 5 M1 bank files. Checked 1,249 activity keys, 576 SVG states, 98 Night settings, 48 touch positions and 90 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,733 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Forces and equilibrium · 1.3 Smooth equilibrium, inclines and tension
+
+- Added `/lessons/9709/m1/smooth-equilibrium` and linked `orig_9709_m1_forces_smooth_equilibrium`. Students compare parallel, horizontal and oblique pulls on a ramp, test loss of contact on a table and balance a junction with two tensions.
+- M1 SoW table 2, rows 2–6 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using separate balances on fixed horizontal and vertical axes, limiting reactions, exact knot equations and 180 diagram layouts. Compared 25,770 earlier prompts and 5 M1 bank files. Checked 1,254 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 105 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,735 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 40 mappings and 22 local table checksums matched.

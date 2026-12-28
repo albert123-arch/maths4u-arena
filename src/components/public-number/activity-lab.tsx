@@ -477,6 +477,7 @@ import {isP3PolarCalculationsModel} from "@/lib/public-p3-polar-calculations-too
 import {isP3ArgandLociModel} from "@/lib/public-p3-argand-loci-tools";
 import {isM1ForceDiagramsModel} from "@/lib/public-m1-force-diagrams-tools";
 import {isM1ForceComponentsModel} from "@/lib/public-m1-components-and-resultants-tools";
+import {isM1SmoothEquilibriumModel} from "@/lib/public-m1-smooth-equilibrium-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1119,6 +1120,7 @@ const P3PolarCalculationsLab=dynamic(()=>import("./p3-polar-calculations-lab"));
 const P3ArgandLociLab=dynamic(()=>import("./p3-argand-loci-lab"));
 const M1ForceDiagramsLab=dynamic(()=>import("./m1-force-diagrams-lab"));
 const M1ForceComponentsLab=dynamic(()=>import("./m1-components-and-resultants-lab"));
+const M1SmoothEquilibriumLab=dynamic(()=>import("./m1-smooth-equilibrium-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1701,6 +1703,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isP3ArgandLociModel(model))return <P3ArgandLociLab model={model} values={values} change={change}/>;
   if(isM1ForceDiagramsModel(model))return <M1ForceDiagramsLab model={model} values={values} change={change}/>;
   if(isM1ForceComponentsModel(model))return <M1ForceComponentsLab model={model} values={values} change={change}/>;
+  if(isM1SmoothEquilibriumModel(model))return <M1SmoothEquilibriumLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

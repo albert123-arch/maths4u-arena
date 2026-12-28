@@ -197,6 +197,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/m1/force-diagrams",id:"m1ForceDiagrams",anchor:"show",topic:"orig_9709_m1_forces_force_models"},
   {programme:"9709",paper:"m1",section:"1.2",name:"Resolving forces and finding resultants",
     path:"/lessons/9709/m1/components-and-resultants",id:"m1ForceComponents",anchor:"show",topic:"orig_9709_m1_forces_resolving_forces"},
+  {programme:"9709",paper:"m1",section:"1.3",name:"Smooth equilibrium, inclines and tension",
+    path:"/lessons/9709/m1/smooth-equilibrium",id:"m1SmoothEquilibrium",anchor:"show",topic:"orig_9709_m1_forces_smooth_equilibrium"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

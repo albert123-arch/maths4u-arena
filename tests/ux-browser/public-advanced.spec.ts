@@ -95,6 +95,7 @@ import {p3PolarCalculationsDeck} from "../../src/lib/public-p3-polar-calculation
 import {p3ArgandLociDeck} from "../../src/lib/public-p3-argand-loci-deck";
 import {m1ForceDiagramsDeck} from "../../src/lib/public-m1-force-diagrams-deck";
 import {m1ForceComponentsDeck} from "../../src/lib/public-m1-components-and-resultants-deck";
+import {m1SmoothEquilibriumDeck} from "../../src/lib/public-m1-smooth-equilibrium-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -185,6 +186,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1SmoothEquilibriumDeck,"Question 1 of 20",[
+  [1,[2,1,1,2],/Q ≈ 10 N.*R ≈ 57.32 N/],
+  [6,[2,1,1,2],/T ≈ 20.52 N.*R ≈ 56.38 N/],
+  [11,[2,1,1,2],/R ≈ 56.38 N/],
+  [16,[2,1,1,2],/T ≈ 54.72 N.*R ≈ 42.57 N/],
+  [21,[2,1,1,2],/L ≈ 70.99 N, T ≈ 70.99 N/]
+]);
+
+test("9709 M1 1.3 touch checks lift-off, projections, a horizontal pull and a symmetric knot",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1SmoothEquilibriumDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1SmoothEquilibriumDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  await visit(1);
+  await touch(390);
+  await expect(report).toContainText("Contact limit.");
+  await tap("Steeper angle");
+  await expect(report).toContainText("Contact is lost.");
+  await tap("Push down");
+  await expect(report).toContainText("In equilibrium.");
+  await visit(6);
+  await tap("Show components");
+  await expect(svg.locator("[data-weight-components]")).toHaveCount(1);
+  await visit(11);
+  await tap("Parallel pull");
+  await expect(report).toContainText("R ≈ 21.21 N");
+  await visit(16);
+  await touch(305);
+  await expect(report).toContainText("Contact limit.");
+  await expect(svg.locator("[data-force=R]")).toHaveCount(0);
+  await tap("Steeper slope");
+  await expect(report).toContainText("Negative reaction impossible");
+  await visit(21);
+  await tap("Double load");
+  await expect(report).toContainText("L ≈ 60 N, T ≈ 60 N");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
