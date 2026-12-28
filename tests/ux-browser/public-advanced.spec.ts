@@ -94,6 +94,7 @@ import {p3ComplexAnglesDeck} from "../../src/lib/public-p3-modulus-and-argument-
 import {p3PolarCalculationsDeck} from "../../src/lib/public-p3-polar-calculations-deck";
 import {p3ArgandLociDeck} from "../../src/lib/public-p3-argand-loci-deck";
 import {m1ForceDiagramsDeck} from "../../src/lib/public-m1-force-diagrams-deck";
+import {m1ForceComponentsDeck} from "../../src/lib/public-m1-components-and-resultants-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -184,6 +185,55 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1ForceComponentsDeck,"Question 1 of 26",[
+  [1,[2,1,1,2],/H = 17.1 N, V = 46.98 N/],
+  [6,[2,1,1,2],/Direction = 200°/],
+  [11,[2,1,1,2],/Direction = 180°/],
+  [16,[2,1,1,2],/Magnitude = 56.38 N/],
+  [21,[2,1,1,2],/Balance H = 20 N, V = 30 N/]
+]);
+
+test("9709 M1 1.2 touch switches reference axes and handles zero resultants in two constructions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1ForceComponentsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1ForceComponentsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  await visit(1);
+  await tap("From vertical");
+  await expect(report).toContainText("H = 25 N, V = 43.3 N");
+  await visit(6);
+  await tap("Down");
+  await expect(report).toContainText("Direction = 240°");
+  await visit(11);
+  await tap("Zero vertical");
+  await touch(220);
+  await expect(report).toContainText("No direction");
+  await expect(svg.locator("[data-force=R]")).toHaveCount(0);
+  await visit(16);
+  await tap("Equal pulls");
+  await touch(390);
+  await expect(report).toContainText("Magnitude = 0 N. No direction.");
+  await visit(21);
+  await tap("Add balance");
+  await expect(svg.locator("[data-force=B]")).toHaveCount(1);
+  await expect(report).toContainText("Balance H = 20 N, V = -30 N. Total = 0 N.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

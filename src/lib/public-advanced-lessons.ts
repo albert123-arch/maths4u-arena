@@ -195,6 +195,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/argand-loci",id:"p3ArgandLoci",anchor:"show",topic:"orig_9709_p3_cx_loci"},
   {programme:"9709",paper:"m1",section:"1.1",name:"Force diagrams, models and Newton's third law",
     path:"/lessons/9709/m1/force-diagrams",id:"m1ForceDiagrams",anchor:"show",topic:"orig_9709_m1_forces_force_models"},
+  {programme:"9709",paper:"m1",section:"1.2",name:"Resolving forces and finding resultants",
+    path:"/lessons/9709/m1/components-and-resultants",id:"m1ForceComponents",anchor:"show",topic:"orig_9709_m1_forces_resolving_forces"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

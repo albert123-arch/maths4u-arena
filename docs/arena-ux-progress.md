@@ -4903,3 +4903,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 2, rows 2, 4–6 and 8 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with SI conversions, signed equilibrium equations, reaction pairs, contact components and 180 diagram layouts. Compared 25,710 earlier prompts and 5 M1 bank files. Checked 1,244 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 55 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,731 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 35 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Forces and equilibrium · 1.2 Resolving forces and finding resultants
+
+- Added `/lessons/9709/m1/components-and-resultants` and linked `orig_9709_m1_forces_resolving_forces`. Students change the reference axis, assign component signs, construct a resultant head to tail and test cancellation with a balancing force.
+- M1 SoW table 2, rows 3 and 4 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using signed projections, the cosine rule, inverse direction checks, final precision and 192 diagram layouts. Compared 25,740 earlier prompts and 5 M1 bank files. Checked 1,249 activity keys, 576 SVG states, 98 Night settings, 48 touch positions and 90 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,733 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.
