@@ -4826,3 +4826,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 8, row 7 and §3.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by independently minimising squared distances and checking normality, solid geometry and 364 diagram layouts. Compared 25,380 earlier prompts and 4 P3 bank files. Checked 1,189 activity keys, 1,092 SVG states, 119 Night settings, 65 touch positions and 208 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,709 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 21 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 P3 Differential equations · 8.1 Forming a differential equation
+
+- Added `/lessons/9709/p3/forming-rate-equations` and linked `orig_9709_p3_de_forming`. Students identify a signed rate, compare proportional and inverse laws through observations, and locate a balance between steady input and loss.
+- P3 SoW table 9, row 2 and §3.8. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact ratios, sign and unit checks, simultaneous equations, the chain rule and 180 chart layouts. Compared 25,410 earlier prompts and 5 P3 bank files. Checked 1,194 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 127 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,711 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 16 mappings and 22 local table checksums matched.

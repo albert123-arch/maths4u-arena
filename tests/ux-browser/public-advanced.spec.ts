@@ -83,6 +83,7 @@ import {p3VectorLinesDeck} from "../../src/lib/public-p3-vector-lines-deck";
 import {p3ScalarProductsDeck} from "../../src/lib/public-p3-scalar-products-deck";
 import {p3LineRelationshipsDeck} from "../../src/lib/public-p3-line-relationships-deck";
 import {p3FootDeck} from "../../src/lib/public-p3-perpendicular-foot-deck";
+import {p3RateEquationsDeck} from "../../src/lib/public-p3-forming-rate-equations-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -173,6 +174,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3RateEquationsDeck,"Question 1 of 11",[
+  [1,[3,1,1,2],/V = 22 L.*dV\/dt = 2 L\/min/],
+  [6,[3,1,1,2],/q = 30.*dq\/dt = -6 L\/h/],
+  [11,[3,1,1,2],/k = 0.5.*dq\/dt = 4.5/],
+  [16,[3,1,1,2],/x = 4.*dx\/dt = 1.5/],
+  [21,[3,1,1,2],/Balance at 30 L.*q is stationary/]
+]);
+
+test("9709 P3 8.1 touch changes a signed flow, fits powers and tests either side of a balance",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3RateEquationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3RateEquationsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-rate-report]");
+  await visit(1);
+  await tap("Faster outflow");
+  await expect(report).toContainText("dV/dt = -1 L/min.");
+  await visit(6);
+  await tap("Loss");
+  await expect(report).toContainText("dq/dt = -4 L/h.");
+  await visit(11);
+  await tap("Square law");
+  await expect(report).toContainText("k = 0.25.");
+  await touch(390);
+  await expect(report).toContainText("dq/dt = 16 L/min.");
+  await visit(16);
+  await tap("Inverse square");
+  await touch(178);
+  await expect(report).toContainText("dx/dt = 0.75 m/s.");
+  await visit(21);
+  await expect(report).toContainText("q is stationary.");
+  await tap("Double loss factor");
+  await expect(report).toContainText("q is decreasing.");
+  await touch(92);
+  await expect(report).toContainText("q is increasing.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
