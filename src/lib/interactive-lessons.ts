@@ -34,6 +34,7 @@ export const books:LibraryBook[]=[
   book(additional.store,additional.code,additional.title,additional.level,additional.chapters,additional.course),
   advancedBook(advancedBooks.p1),
   advancedBook(advancedBooks.p3),
+  advancedBook(advancedBooks.m1),
   advancedBook(advancedBooks.s1)
 ];
 

@@ -4896,3 +4896,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 10, row 8 and §3.9. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with independent squared distances, exact intersections, signed ray angles, enumeration of lattice points and 172 diagram layouts. Compared 25,680 earlier prompts and 4 P3 bank files. Checked 1,239 activity keys, 516 SVG states, 93 Night settings, 43 touch positions and 146 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,729 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 18 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Forces and equilibrium · 1.1 Force diagrams, models and Newton's third law
+
+- Added `/lessons/9709/m1/force-diagrams` and linked `orig_9709_m1_forces_force_models`. Added Mechanics to the interactive book and verified search and the reader link at both widths. Students tilt a plane, change from tension to compression and isolate one magnet to distinguish a third-law pair from equilibrium.
+- M1 SoW table 2, rows 2, 4–6 and 8 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with SI conversions, signed equilibrium equations, reaction pairs, contact components and 180 diagram layouts. Compared 25,710 earlier prompts and 5 M1 bank files. Checked 1,244 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 55 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,731 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 35 mappings and 22 local table checksums matched.

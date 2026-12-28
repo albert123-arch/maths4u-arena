@@ -534,6 +534,7 @@ import {p3ComplexRootsLabs} from "./public-p3-complex-roots-tools";
 import {p3ComplexAnglesLabs} from "./public-p3-modulus-and-argument-tools";
 import {p3PolarCalculationsLabs} from "./public-p3-polar-calculations-tools";
 import {p3ArgandLociLabs} from "./public-p3-argand-loci-tools";
+import {m1ForceDiagramsLabs} from "./public-m1-force-diagrams-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1064,6 +1065,7 @@ export const activities={
   ...p3ComplexAnglesLabs,
   ...p3PolarCalculationsLabs,
   ...p3ArgandLociLabs,
+  ...m1ForceDiagramsLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

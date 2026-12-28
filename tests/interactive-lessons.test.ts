@@ -38,6 +38,8 @@ test("the index keeps introductions, reviews, projects and the two public 9709 f
   assert.equal(first("#9709.p1/1").start,"/courses/maths4u-9709-p1/topics/orig_quadratics_factorisation#present-roots-product");
   assert.equal(first("#9709.p3/1").start,"/lessons/9709/p3/modulus-and-its-graph#show/60");
   assert.equal(findLessons("9709 P3 1.1")[0].lessons[0].name,"Modulus and its graph");
+  assert.equal(first("#9709.m1/1").start,"/lessons/9709/m1/force-diagrams#show/60");
+  assert.equal(findLessons("9709 M1 1.1")[0].lessons[0].name,"Force diagrams, models and Newton's third law");
   assert.equal(first("#9709.s1/8").start,"/courses/maths4u-9709-s1/topics/orig_9709_s1_norm_normal_areas#present-area-notation");
   assert.equal(books.filter(b=>b.code==="0862").length,3);
   assert.equal(findLessons("stage 7 1.P")[0].lessons[0].section,"1.P");
