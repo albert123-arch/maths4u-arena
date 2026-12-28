@@ -107,6 +107,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/modulus-inequalities",id:"p3ModulusInequalities",anchor:"show",topic:"orig_9709_p3_alg_modulus_inequalities"},
   {programme:"9709",paper:"p3",section:"1.4",name:"Polynomial division",
     path:"/lessons/9709/p3/polynomial-division",id:"p3PolynomialDivision",anchor:"show",topic:"orig_9709_p3_alg_polynomial_division"},
+  {programme:"9709",paper:"p3",section:"1.5",name:"Factor and remainder theorems",
+    path:"/lessons/9709/p3/factor-remainder",id:"p3FactorRemainder",anchor:"show",topic:"orig_9709_p3_alg_factor_remainder"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

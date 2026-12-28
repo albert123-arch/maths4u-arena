@@ -50,6 +50,7 @@ import {p3ModulusGraphsDeck} from "../../src/lib/public-p3-modulus-graphs-deck";
 import {p3ModulusEquationsDeck} from "../../src/lib/public-p3-modulus-equations-deck";
 import {p3ModulusInequalitiesDeck} from "../../src/lib/public-p3-modulus-inequalities-deck";
 import {p3PolynomialDivisionDeck} from "../../src/lib/public-p3-polynomial-division-deck";
+import {p3FactorRemainderDeck} from "../../src/lib/public-p3-factor-remainder-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -140,6 +141,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3FactorRemainderDeck,"Question 1 of 12",[
+  [1,[-2,0,0,2],/P\(-2\) = -4/],
+  [6,[1,0,2,2],/P\(1\/2\) = 33\/8/],
+  [11,[1,0,-2,2],/P\(1\) = 0. Factor confirmed/],
+  [16,[-3,0,2,2],/2 of 2 conditions met/],
+  [21,[1,1,1,2],/Multiplicity 1. Distinct roots -2, 1\/2, 2/]
+]);
+
+test("9709 P3 1.5 touch changes fractional zeros, graph shifts, errors and repeated roots",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3FactorRemainderDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3FactorRemainderDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-factor-report]");
+  await visit(1);
+  await touch(305);
+  await expect(report).toContainText("P(2) = 0. Factor confirmed.");
+  await visit(6);
+  await tap("Change a");
+  await expect(svg.locator("[data-running]").last()).toHaveText("130/27");
+  await visit(11);
+  await touch(305);
+  await expect(svg.locator("[data-zero=true]")).toHaveCount(1);
+  await tap("Shift curve");
+  await expect(report).toContainText("P(2) = 1.");
+  await visit(16);
+  await touch(118);
+  await tap("Change B");
+  await tap("Change B");
+  await expect(svg.locator("[data-error='0']")).toHaveCount(2);
+  await visit(21);
+  await tap("Next example");
+  await tap("Next example");
+  await touch(220-340/6);
+  await expect(report).toContainText("Multiplicity 2. Distinct roots -1, 2.");
+  await tap("Scale curve");
+  await expect(svg.locator("[data-root]")).toHaveCount(2);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
