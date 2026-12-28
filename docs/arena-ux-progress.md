@@ -4763,3 +4763,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 7, row 2 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact sign tables, root counts and interval minima of derivatives. Compared 25,110 earlier prompts and 4 P3 bank files. Checked 1,144 activity keys, 444 SVG states, 87 Night settings, 37 touch positions and 133 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,691 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 17 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 P3 Numerical solution of equations · 6.2 Limits of the sign-change test
+
+- Added `/lessons/9709/p3/sign-change-limits` and linked `orig_9709_p3_num_sign_limits`. Students vary an interval around a touch, a pole, several crossings, a missing point and a stationary zero. Each graph distinguishes exact endpoints from interior roots.
+- P3 SoW table 7, row 2 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with symbolic factorisation, one-sided limits, multiplicities and an independent grid of excluded inputs and zeros. Compared 25,140 earlier prompts and 4 P3 bank files. Checked 1,149 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 113 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,693 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 18 mappings and 22 local table checksums matched.

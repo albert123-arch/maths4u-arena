@@ -155,6 +155,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/integration-by-parts",id:"p3Parts",anchor:"show",topic:"orig_9709_p3_int_parts"},
   {programme:"9709",paper:"p3",section:"6.1",name:"Graphs and sign-change brackets",
     path:"/lessons/9709/p3/sign-change-brackets",id:"p3Brackets",anchor:"show",topic:"orig_9709_p3_num_bracketing"},
+  {programme:"9709",paper:"p3",section:"6.2",name:"Limits of the sign-change test",
+    path:"/lessons/9709/p3/sign-change-limits",id:"p3SignLimits",anchor:"show",topic:"orig_9709_p3_num_sign_limits"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
