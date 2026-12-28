@@ -4608,3 +4608,11 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 2, row 5 and §3.1. Six examples, 30 original questions and 21 timed picks. Five coefficient tables show how changing each numerator affects the combined expression. The questions also check the original exclusions.
 - Verified 30 keys, six examples and three independent tasks by exact recombination at rational inputs and a unique match in each of fifteen model challenges. Compared 24,450 earlier prompts and eight P3 Algebra files. Verified 1034 activity keys, 4,725 SVG states, 115 Night states, 25 drag positions and 241 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,647 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 32 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Algebra · 1.7 Fractional binomial expansion
+
+- Added `/lessons/9709/p3/fractional-binomial` and linked `orig_9709_p3_alg_fractional_binomial`. Use the first four binomial terms for rational powers and the strict validity interval after a change of variable.
+- Pure Mathematics 3 SoW table 2, row 6 and §3.1. Six examples, 30 original questions and 21 timed picks. Five models compare exponents, trace signed substitutions and outside factors, test endpoints and show approximation errors.
+- Verified 30 keys, six examples and three independent tasks using independent rational recurrences, strict interval checks and direct evaluation. Compared 24,480 earlier prompts and eight P3 Algebra files. Verified 1039 activity keys, 3,336 SVG states, 123 Night states, 50 drag positions and 177 no-script KaTeX expressions.
+- Algebra review covered all seven Pure 3 readers, 210 prompts, 147 timed picks, 42 worked examples and 35 models. All 14 reader and Practice views and 147 local mappings matched. Both earlier pilots remain in place.
+- TypeScript, ESLint, Webpack, 1,649 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 25 mappings and 22 local table checksums matched.
