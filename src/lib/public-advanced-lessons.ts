@@ -95,6 +95,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p1/recovering-a-curve-from-its-gradient",id:"p1CurveRecovery",anchor:"show",topic:"orig_integration_curve_equations"},
   {programme:"9709",paper:"p1",section:"8.3",name:"Signed integrals and geometric areas",
     path:"/lessons/9709/p1/signed-integrals-and-geometric-areas",id:"p1IntegralAreas",anchor:"show",topic:"orig_integration_areas"},
+  {programme:"9709",paper:"p1",section:"8.4",name:"Volumes of revolution about either coordinate axis",
+    path:"/lessons/9709/p1/volumes-of-revolution-about-either-coordinate-axis",id:"p1Revolution",anchor:"show",topic:"orig_integration_volumes"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

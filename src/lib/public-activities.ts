@@ -485,6 +485,7 @@ import {p1OptimisationLabs} from "./public-p1-optimisation-tools";
 import {p1PowerIntegralsLabs} from "./public-p1-power-integrals-tools";
 import {p1CurveRecoveryLabs} from "./public-p1-curve-recovery-tools";
 import {p1IntegralAreasLabs} from "./public-p1-integral-areas-tools";
+import {p1RevolutionLabs} from "./public-p1-revolution-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -931,6 +932,7 @@ export const activities={
   ...p1PowerIntegralsLabs,
   ...p1CurveRecoveryLabs,
   ...p1IntegralAreasLabs,
+  ...p1RevolutionLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

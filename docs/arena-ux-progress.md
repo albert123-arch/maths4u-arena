@@ -4307,3 +4307,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure 1 SoW table 10 rows 4–5 and §1.8. Six worked examples, 30 original questions and 21 timed picks. Five experiments refine rectangular sums, compare signed totals with areas, translate two boundaries, track crossings and accumulate horizontal strips.
 - Checked 30 keys, six examples and three follow-ups with exact integration split at all relevant roots. Compared 23,160 prompts and four Integration files. Verified 819 activity keys, 3,918 SVG states, 145 Night states, 68 drag positions and 178 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,561 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 70 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Integration · 8.4 Volumes of revolution about either coordinate axis
+
+- Added `/lessons/9709/p1/volumes-of-revolution-about-either-coordinate-axis` and linked `orig_integration_volumes`. Verified the book and reader at both widths and retained the roots pilot.
+- Pure 1 SoW table 10 row 5 and §1.8. Six worked examples, 30 original questions and 21 timed picks. Five experiments with 26 profiles, rotatable 3D solids and perpendicular section views cover both axes, crossing strips, hollow cores and moving end planes.
+- Verified 30 keys, six examples and three follow-ups with exact disc and washer integrals. Checked 12 camera orientations and section areas by independent quadrature. Compared 23,190 prompts and four bank files. Verified 824 activity keys, 36,504 SVG states, 196 Night states, 95 touch positions including 30 rotations and 199 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,563 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 65 mappings and 22 local table checksums matched.
