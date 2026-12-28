@@ -4679,3 +4679,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 4, row 3 and §3.3. Six examples, 30 original questions and 21 timed picks. Five models project coefficient pairs, switch between equivalent shifted waves, test interval endpoints and classify target levels.
 - Verified 30 keys, six examples and three independent tasks by independent optimisation, bisection, angle reconstruction and evaluation on the original curves. Compared 24,750 earlier prompts and four P3 Trigonometry files. Verified 1084 activity keys, 15,000 SVG states, 215 Night states, 125 drag positions and 173 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,667 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 29 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Trigonometry · 3.5 Further trigonometric equations and identities
+
+- Added `/lessons/9709/p3/trig-equations` and linked `orig_9709_p3_trig_equations`. Prove identities on a common domain and solve equations with reciprocal terms, altered bounds, cancellations and sign checks.
+- Pure Mathematics 3 SoW table 4, row 3 and §3.3. Six examples, 30 original questions and 21 timed picks. Five models show identical curves with holes, screen forbidden roots, substitute tangent, vary argument limits and check the signs after squaring.
+- Verified 30 keys, six examples and three independent tasks by direct evaluation and independent enumeration of all admissible angle branches and exact tangent roots. Compared 24,780 earlier prompts and four P3 Trigonometry files. Verified 1089 activity keys, 2,880 SVG states, 179 Night states, 119 drag positions and 124 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,669 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 29 mappings and 22 local table checksums matched.
