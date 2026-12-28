@@ -4300,3 +4300,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure 1 SoW table 10 rows 2–3 and §1.8. Six worked examples, 30 original questions and 21 timed picks. Five experiments fit a vertical shift, respect disconnected domains, transfer a height, recover tangent and normal conditions and fit a gradient parameter.
 - Checked all 30 keys, six examples and three independent tasks using exact curves and line equations. Compared 23,130 prompts and four Integration files. Verified 814 activity keys, 14,445 SVG states, 195 Night states, 81 drag positions and 244 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,559 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 67 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P1 Integration · 8.3 Signed integrals and geometric areas
+
+- Added `/lessons/9709/p1/signed-integrals-and-geometric-areas` and linked `orig_integration_areas`. Checked reader entry, book navigation at both widths and the roots pilot.
+- Pure 1 SoW table 10 rows 4–5 and §1.8. Six worked examples, 30 original questions and 21 timed picks. Five experiments refine rectangular sums, compare signed totals with areas, translate two boundaries, track crossings and accumulate horizontal strips.
+- Checked 30 keys, six examples and three follow-ups with exact integration split at all relevant roots. Compared 23,160 prompts and four Integration files. Verified 819 activity keys, 3,918 SVG states, 145 Night states, 68 drag positions and 178 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,561 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 70 mappings and 22 local table checksums matched.

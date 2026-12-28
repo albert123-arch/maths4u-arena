@@ -43,6 +43,7 @@ import {p1TimeRatesDeck} from "../../src/lib/public-p1-connected-rates-deck";
 import {p1OptimisationDeck} from "../../src/lib/public-p1-optimisation-deck";
 import {p1PowerIntegralsDeck} from "../../src/lib/public-p1-power-integrals-deck";
 import {p1CurveRecoveryDeck} from "../../src/lib/public-p1-curve-recovery-deck";
+import {p1IntegralAreasDeck} from "../../src/lib/public-p1-integral-areas-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -98,6 +99,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p1IntegralAreasDeck,"Question 1 of 19",[
+  [1,[4,1,1,2],/Lower 1.75. Upper 3.75/],
+  [6,[12,4,1,2],/Signed 0. Area 5/],
+  [11,[6,3,-3,2],/Area 21.33333.*second 8/],
+  [16,[6,4,1,2],/Signed −1.33333. Area 4/],
+  [21,[6,2,0,2],/Area 3.66667. Width 3/]
+]);
+
+test("9709 P1 8.3 touch refines rectangles, splits negative pieces and follows horizontal widths",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p1IntegralAreasDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p1IntegralAreasDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-area-report]");
+  await visit(1);
+  await touch(390);
+  await expect(svg.locator("[data-strip]")).toHaveCount(16);
+  await tap("Change sum");
+  await expect(svg).toContainText("Upper sum");
+  await visit(6);
+  await tap("Show pieces");
+  await expect(lab.locator("[data-split]")).toContainText("−0.5, 4.5");
+  await touch(220);
+  await expect(report).toContainText("Signed 0. Area 1.");
+  await visit(11);
+  await tap("Shift both");
+  await expect(report).toContainText("Area 4.5. First minus second 2.25.");
+  await visit(16);
+  await expect(svg.locator("[data-piece]")).toHaveCount(2);
+  await tap("Show pieces");
+  await expect(lab.locator("[data-split]")).toContainText("4, −4");
+  await visit(21);
+  await touch(390);
+  await expect(report).toContainText("Area 1.33333. Width 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
