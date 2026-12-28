@@ -4658,3 +4658,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 4, rows 2–3 and §3.3. Six examples, 30 original questions and 21 timed picks. Five models link the unit circle to three pairs of curves from −360° to 720° and compare the squared identities.
 - Verified 30 keys, six examples and three independent tasks using signed ratios, direct period tests, interval enumeration and numerical checks on each side of poles. Compared 24,660 earlier prompts and four P3 Trigonometry files. Verified 1069 activity keys, 2,475 SVG states, 181 Night states, 125 drag positions and 129 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,661 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 29 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Trigonometry · 3.2 Compound angle formulae
+
+- Added `/lessons/9709/p3/compound-angles` and linked `orig_9709_p3_trig_compound_angles`. Derive a rotation formula, follow the signs in all six expansions and solve on shifted intervals without dropping valid angles.
+- Pure Mathematics 3 SoW table 4, row 3 and §3.3. Six examples, 30 original questions and 21 timed picks. Five models rotate a radius, add signed sine and cosine terms, compare slope with rise and run and translate a wave.
+- Verified 30 keys, six examples and three independent tasks by independent angle reconstruction, surd coefficient checks and interval enumeration. Compared 24,690 earlier prompts and four P3 Trigonometry files. Verified 1074 activity keys, 6,300 SVG states, 202 Night states, 125 drag positions and 169 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,663 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 29 mappings and 22 local table checksums matched.

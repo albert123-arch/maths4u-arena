@@ -500,6 +500,7 @@ import {p3ExponentialEquationsLabs} from "./public-p3-exponential-equations-tool
 import {p3NaturalLogsLabs} from "./public-p3-natural-logs-tools";
 import {p3LinearisationLabs} from "./public-p3-linearisation-tools";
 import {p3ReciprocalFunctionsLabs} from "./public-p3-reciprocal-functions-tools";
+import {p3CompoundAnglesLabs} from "./public-p3-compound-angles-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -996,6 +997,7 @@ export const activities={
   ...p3NaturalLogsLabs,
   ...p3LinearisationLabs,
   ...p3ReciprocalFunctionsLabs,
+  ...p3CompoundAnglesLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
