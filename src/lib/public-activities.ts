@@ -502,6 +502,7 @@ import {s1CodedTotalsLabs} from "./public-s1-coded-totals-tools";
 import {s1ReconstructionLabs} from "./public-s1-reconstruction-tools";
 import {s1PooledVariationLabs} from "./public-s1-pooled-variation-tools";
 import {s1FrequencySynthesisLabs} from "./public-s1-frequency-synthesis-tools";
+import {s1DistinctArrangementsLabs} from "./public-s1-distinct-arrangements-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -965,6 +966,7 @@ export const activities={
   ...s1ReconstructionLabs,
   ...s1PooledVariationLabs,
   ...s1FrequencySynthesisLabs,
+  ...s1DistinctArrangementsLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

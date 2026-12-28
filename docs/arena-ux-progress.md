@@ -4426,3 +4426,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 2 rows 4–6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments vary a central count, change histogram areas, trace cumulative counts, move values within classes and recover two repeated observations.
 - Verified 30 keys, six examples and three independent tasks from expanded lists, inverse cumulative checks and enumeration of missing pairs. Compared 23,670 earlier prompts and 15 S1 files. Verified 904 activity keys, 1,917 SVG states, 135 Night states, 73 drag positions and 73 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,595 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Permutations and combinations · 4.1 Distinct objects, factorials and position restrictions
+
+- Added `/lessons/9709/s1/distinct-objects-factorials-and-position-restrictions` and linked `orig_9709_s1_count_distinct_arrangements`. Open chapter 4. Count disjoint cases and ordered samples before applying restrictions on digit strings and linear arrangements.
+- Probability & Statistics 1 SoW table 3 rows 2 and 3 and §5.2. Six examples, 30 original questions and 21 timed picks. Five experiments explore two routes, ordered places, end-digit pairs, separation and relative order with or without a block.
+- Verified 30 keys, six examples and three independent tasks by enumerating tickets, digits, rows and all orders of the named people. Compared 23,700 earlier prompts and 20 S1 files. Verified 909 activity keys, 1,722 SVG states, 104 Night states, 33 drag positions and 58 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,597 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.

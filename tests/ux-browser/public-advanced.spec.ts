@@ -61,6 +61,7 @@ import {s1CodedTotalsDeck} from "../../src/lib/public-s1-coded-totals-deck";
 import {s1ReconstructionDeck} from "../../src/lib/public-s1-reconstruction-deck";
 import {s1PooledVariationDeck} from "../../src/lib/public-s1-pooled-variation-deck";
 import {s1FrequencySynthesisDeck} from "../../src/lib/public-s1-frequency-synthesis-deck";
+import {s1DistinctArrangementsDeck} from "../../src/lib/public-s1-distinct-arrangements-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -116,6 +117,62 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1DistinctArrangementsDeck,"Question 1 of 12",[
+  [1,[8,4,4,2],/West 32. East 8. Total 40/],
+  [6,[3,7,2,2],/Ignore order. Count 35/],
+  [11,[4,6,1,2],/Ends in zero 60. Other endings 96. Total 156/],
+  [16,[2,7,3,2],/Position pairs 10. Orders per pair 1. Total 1200/],
+  [21,[3,6,6,2],/BCA fails. Valid orders 2. Total 120/]
+]);
+
+test("9709 S1 4.1 touch changes continuations, number length, gap and block restrictions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1DistinctArrangementsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1DistinctArrangementsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-distinct-report]");
+  await visit(1);
+  await expect(svg.locator("[data-option]")).toHaveCount(16);
+  await touch(390);
+  await expect(report).toContainText("Total 28.");
+  await visit(6);
+  await tap("Next rule");
+  await expect(report).toContainText("Count 125.");
+  await tap("Next rule");
+  await expect(report).toContainText("Count 10.");
+  await visit(11);
+  await tap("Next rule");
+  await expect(svg.locator("[data-allowed]")).toHaveCount(10);
+  await expect(report).toContainText("Total 30.");
+  await visit(16);
+  await touch(390);
+  await expect(report).toContainText("Total 0.");
+  await visit(21);
+  await expect(svg.locator("[data-order]")).toHaveCount(6);
+  await tap("Keep together");
+  await expect(report).toContainText("Total 72.");
+  await touch(390);
+  await expect(report).toContainText("CBA fails.");
+  await visit(30);
+  await expect(report).toContainText("Total 120.");
+  await tap("Allow gaps");
+  await expect(report).toContainText("Total 240.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
