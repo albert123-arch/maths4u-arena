@@ -4819,3 +4819,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 8, row 6 and §3.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving all coordinate systems independently, checking scalar multiples and coplanarity and inspecting 260 diagram layouts. Compared 25,350 earlier prompts and 4 P3 bank files. Checked 1,184 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 295 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,707 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 16 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 P3 Vectors · 7.5 Foot of a perpendicular and point-to-line distance
+
+- Added `/lessons/9709/p3/perpendicular-foot` and linked `orig_9709_p3_vec_perpendicular_foot`. Students move a trial point, reverse a step, minimise a squared distance and test endpoint constraints. A rotatable cuboid changes to a tetrahedron with the same three defining points.
+- P3 SoW table 8, row 7 and §3.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by independently minimising squared distances and checking normality, solid geometry and 364 diagram layouts. Compared 25,380 earlier prompts and 4 P3 bank files. Checked 1,189 activity keys, 1,092 SVG states, 119 Night settings, 65 touch positions and 208 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,709 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 21 mappings and 22 local table checksums matched.

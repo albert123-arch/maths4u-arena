@@ -82,6 +82,7 @@ import {p3ComponentsDeck} from "../../src/lib/public-p3-vector-components-deck";
 import {p3VectorLinesDeck} from "../../src/lib/public-p3-vector-lines-deck";
 import {p3ScalarProductsDeck} from "../../src/lib/public-p3-scalar-products-deck";
 import {p3LineRelationshipsDeck} from "../../src/lib/public-p3-line-relationships-deck";
+import {p3FootDeck} from "../../src/lib/public-p3-perpendicular-foot-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -172,6 +173,61 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3FootDeck,"Question 1 of 14",[
+  [1,[4,1,1,2],/PF = 4.5826.*QP dot d = 0/],
+  [6,[4,1,1,2],/t at F = -0.5.*2, -1, 1/],
+  [11,[4,4,1,2],/PF = 0.*0 \+ 9 = 9/],
+  [16,[4,2,1,2],/Nearest on AB = B.*4.7434/],
+  [21,[4,1,1,2],/AB² = 61.*PF² = 11.8033/]
+]);
+
+test("9709 P3 7.5 touch slides Q to its minimum and changes the solid while preserving the diagonal",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3FootDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3FootDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-foot-report]");
+  await visit(1);
+  await tap("Move Q to F");
+  await expect(report).toContainText("QP dot d = 0.");
+  await visit(6);
+  await tap("Double step");
+  await tap("Reverse step");
+  await expect(report).toContainText("t at F = -0.5. F = (2, -1, 1).");
+  await visit(11);
+  await tap("Move Q forward");
+  await tap("Move Q forward");
+  await expect(report).toContainText("9 + 0 = 9.");
+  await tap("Put P on line");
+  await expect(report).toContainText("0 + 0 = 0.");
+  await visit(16);
+  await tap("Move P forward");
+  await expect(report).toContainText("Nearest on AB = F.");
+  await tap("Move P forward");
+  await expect(report).toContainText("Nearest on AB = B.");
+  await visit(21);
+  await touch(250);
+  await tap("Tetrahedron");
+  await expect(svg.locator('[data-vertex="C"]')).toHaveCount(1);
+  await expect(report).toContainText("PF² = 8.4706.");
+  await tap("Taller solid");
+  await expect(report).toContainText("PF² = 11.8033.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

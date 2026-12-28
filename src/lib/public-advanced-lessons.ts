@@ -171,6 +171,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/scalar-products",id:"p3ScalarProducts",anchor:"show",topic:"orig_9709_p3_vec_scalar_product"},
   {programme:"9709",paper:"p3",section:"7.4",name:"Parallel, intersecting and skew lines",
     path:"/lessons/9709/p3/line-relationships",id:"p3LineRelationships",anchor:"show",topic:"orig_9709_p3_vec_line_relationships"},
+  {programme:"9709",paper:"p3",section:"7.5",name:"Foot of a perpendicular and point-to-line distance",
+    path:"/lessons/9709/p3/perpendicular-foot",id:"p3Foot",anchor:"show",topic:"orig_9709_p3_vec_perpendicular_foot"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
