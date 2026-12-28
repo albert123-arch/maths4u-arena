@@ -81,6 +81,7 @@ import {p3CobwebsDeck} from "../../src/lib/public-p3-iteration-diagrams-deck";
 import {p3ComponentsDeck} from "../../src/lib/public-p3-vector-components-deck";
 import {p3VectorLinesDeck} from "../../src/lib/public-p3-vector-lines-deck";
 import {p3ScalarProductsDeck} from "../../src/lib/public-p3-scalar-products-deck";
+import {p3LineRelationshipsDeck} from "../../src/lib/public-p3-line-relationships-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -171,6 +172,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3LineRelationshipsDeck,"Question 1 of 11",[
+  [1,[4,1,1,2],/Coincident.*1, 2, -1/],
+  [6,[4,1,1,2],/Intersecting.*t = 0.5.*3, 1, 2/],
+  [11,[4,1,1,2],/Skew.*3, 1, 2.*3, 1, 4/],
+  [16,[4,1,1,2],/Skew.*x and z.*3, 6, 3.*3, 7, 3/],
+  [21,[4,1,1,2],/Parallel and distinct.*0, 3, 2/]
+]);
+
+test("9709 P3 7.4 touch changes a starting point, rescales a step and separates skew edges",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3LineRelationshipsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3LineRelationshipsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-pair-report]");
+  await visit(1);
+  await tap("Move B onto line");
+  await expect(report).toContainText("Coincident.");
+  await visit(6);
+  await tap("Double step");
+  await expect(report).toContainText("t = -0.5. Common point (3, 1, 2).");
+  await visit(11);
+  await touch(340);
+  await tap("Larger lift");
+  await expect(report).toContainText("Candidates (3, 1, 2) and (3, 1, 4).");
+  await tap("Raise B");
+  await expect(svg.locator('[data-vertex="Q"]')).toHaveCount(0);
+  await expect(report).toContainText("Intersecting.");
+  await visit(16);
+  await tap("Shift y");
+  await expect(report).toContainText("Skew. Use x and z.");
+  await visit(21);
+  await tap("Top face");
+  await expect(report).toContainText("Skew.");
+  await tap("Along x");
+  await expect(report).toContainText("Parallel and distinct.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -522,6 +522,7 @@ import {p3CobwebsLabs} from "./public-p3-iteration-diagrams-tools";
 import {p3ComponentsLabs} from "./public-p3-vector-components-tools";
 import {p3VectorLinesLabs} from "./public-p3-vector-lines-tools";
 import {p3ScalarProductsLabs} from "./public-p3-scalar-products-tools";
+import {p3LineRelationshipsLabs} from "./public-p3-line-relationships-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1040,6 +1041,7 @@ export const activities={
   ...p3ComponentsLabs,
   ...p3VectorLinesLabs,
   ...p3ScalarProductsLabs,
+  ...p3LineRelationshipsLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
