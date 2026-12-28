@@ -183,6 +183,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/initial-conditions",id:"p3InitialConditions",anchor:"show",topic:"orig_9709_p3_de_particular"},
   {programme:"9709",paper:"p3",section:"8.5",name:"Interpreting solutions in context",
     path:"/lessons/9709/p3/interpreting-models",id:"p3ModelMeaning",anchor:"show",topic:"orig_9709_p3_de_interpretation"},
+  {programme:"9709",paper:"p3",section:"9.1",name:"Cartesian form, conjugates and division",
+    path:"/lessons/9709/p3/complex-cartesian",id:"p3ComplexCartesian",anchor:"show",topic:"orig_9709_p3_cx_cartesian"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
@@ -285,6 +287,6 @@ function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot
 
 export const advancedBooks={
   p1:paperBook("p1",rootsPilot.subject.split(" · ")[1],{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation","8":"Integration"},pilotEntry("p1",rootsPilot,"1.1")),
-  p3:paperBook("p3","Pure Mathematics 3",{"1":"Algebra","2":"Logarithmic and exponential functions","3":"Trigonometry","4":"Differentiation","5":"Integration","6":"Numerical solution of equations","7":"Vectors","8":"Differential equations"}),
+  p3:paperBook("p3","Pure Mathematics 3",{"1":"Algebra","2":"Logarithmic and exponential functions","3":"Trigonometry","4":"Differentiation","5":"Integration","6":"Numerical solution of equations","7":"Vectors","8":"Differential equations","9":"Complex numbers"}),
   s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1"))
 };
