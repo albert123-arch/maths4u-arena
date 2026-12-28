@@ -60,6 +60,7 @@ import {s1VariationDeck} from "../../src/lib/public-s1-variation-deck";
 import {s1CodedTotalsDeck} from "../../src/lib/public-s1-coded-totals-deck";
 import {s1ReconstructionDeck} from "../../src/lib/public-s1-reconstruction-deck";
 import {s1PooledVariationDeck} from "../../src/lib/public-s1-pooled-variation-deck";
+import {s1FrequencySynthesisDeck} from "../../src/lib/public-s1-frequency-synthesis-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -115,6 +116,55 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1FrequencySynthesisDeck,"Question 1 of 12",[
+  [1,[3,1,1,2],/Sum 43. Square-sum 275. Variance ≈ 5\.484/],
+  [6,[6,2,1,2],/Count 24. Estimated mean ≈ 6\.667. Estimated variance ≈ 18\.889/],
+  [11,[8,2,1,2],/Cumulative count 32. Estimated cutoff ≈ 13\.333/],
+  [16,[3,2,1,2],/Midpoint variance 16. Actual variance 1/],
+  [21,[3,3,2,2],/Trial pair 3 and 9. Both totals agree/]
+]);
+
+test("9709 S1 3.5 touch alters counts, tails, within-class positions and repeated readings",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1FrequencySynthesisDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1FrequencySynthesisDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-frequency-report]");
+  await visit(1);
+  await expect(svg.locator("[data-row]")).toHaveCount(3);
+  await touch(50);
+  await expect(report).toContainText("Variance ≈ 9.");
+  await visit(6);
+  await expect(svg.locator("[data-bar]")).toHaveCount(3);
+  await tap("Change last bar");
+  await expect(report).toContainText("Count 24.");
+  await visit(11);
+  await tap("Count above");
+  await expect(report).toContainText("Cumulative count 30. Estimated cutoff ≈ 15.");
+  await visit(16);
+  await expect(svg.locator("[data-raw]")).toHaveCount(8);
+  await tap("Next pattern");
+  await touch(390);
+  await expect(report).toContainText("Actual variance 1.");
+  await visit(21);
+  await touch(50+340*4/6);
+  await expect(report).toContainText("Both totals agree.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
