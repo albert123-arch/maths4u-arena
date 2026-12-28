@@ -89,6 +89,7 @@ import {p3SeparationDeck} from "../../src/lib/public-p3-separating-variables-dec
 import {p3InitialConditionsDeck} from "../../src/lib/public-p3-initial-conditions-deck";
 import {p3ModelMeaningDeck} from "../../src/lib/public-p3-interpreting-models-deck";
 import {p3ComplexCartesianDeck} from "../../src/lib/public-p3-complex-cartesian-deck";
+import {p3ComplexRootsDeck} from "../../src/lib/public-p3-complex-roots-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -179,6 +180,54 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3ComplexRootsDeck,"Question 1 of 12",[
+  [1,[4,1,1,2],/Repeated root 1/],
+  [6,[4,1,1,2],/B = -2 \+ i.*Non-real coefficient/],
+  [11,[4,1,1,2],/Real root = 1.*-1 \+ 2i/],
+  [16,[4,1,1,2],/Square = -3 - 4i.*Both points/],
+  [21,[4,1,1,2],/Square = -2i.*Neither point/]
+]);
+
+test("9709 P3 9.2 touch joins two roots, breaks conjugacy and verifies the opposite square root",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3ComplexRootsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3ComplexRootsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-complex-roots-report]");
+  await visit(1);
+  await tap("Repeated root");
+  await expect(report).toContainText("Repeated root 2.");
+  await visit(6);
+  await tap("Break symmetry");
+  await expect(report).toContainText("Non-real coefficient.");
+  await visit(11);
+  await touch(50);
+  await expect(report).toContainText("Real root = -3.");
+  await expect(svg.locator("[data-real-root]")).toHaveAttribute("x","142");
+  await visit(16);
+  await tap("Start below");
+  await expect(report).toContainText("Square = 3 - 4i.");
+  await visit(21);
+  await tap("Conjugate target");
+  await expect(report).toContainText("Neither point");
+  await tap("Negative imaginary part");
+  await expect(report).toContainText("Both points");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
