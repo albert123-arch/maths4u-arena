@@ -4791,3 +4791,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 7, rows 3–4 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact recurrences, independent gap laws and boundary signs. Compared 25,230 earlier prompts and 4 P3 bank files. Checked 1,164 activity keys, 420 SVG states, 85 Night settings, 35 touch positions and 135 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,699 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 17 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 P3 Vectors · 7.1 Components, displacements and unit vectors
+
+- Added `/lessons/9709/p3/vector-components` and linked `orig_9709_p3_vec_components`. Five 3D diagrams let students move endpoints, follow axis steps, swap diagonals and check the unit vector and midpoint. Adjusted initial views after inspecting the projected arrows.
+- P3 SoW table 8, rows 2–4 and §3.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact vector arithmetic, lengths, reversals and translations, with label checks on all 260 orientations and input combinations. Compared 25,260 earlier prompts and 4 P3 bank files. Checked 1,169 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 149 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,701 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 21 mappings and 22 local table checksums matched.

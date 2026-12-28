@@ -78,6 +78,7 @@ import {p3SignLimitsDeck} from "../../src/lib/public-p3-sign-change-limits-deck"
 import {p3RootAccuracyDeck} from "../../src/lib/public-p3-root-accuracy-deck";
 import {p3FixedPointDeck} from "../../src/lib/public-p3-fixed-point-iteration-deck";
 import {p3CobwebsDeck} from "../../src/lib/public-p3-iteration-diagrams-deck";
+import {p3ComponentsDeck} from "../../src/lib/public-p3-vector-components-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -168,6 +169,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3ComponentsDeck,"Question 1 of 14",[
+  [1,[7,1,1,2],/3, -2, -4/],
+  [6,[7,1,1,2],/B to A · \(-3, -2, 2/],
+  [11,[7,1,1,2],/A to C · \(-3, -3, 1/],
+  [16,[7,1,1,2],/Original length 7.*-0.2857/],
+  [21,[7,1,1,2],/Midpoint M = \(2.5, -0.5, 1.5/]
+]);
+
+test("9709 P3 7.1 touch rotates the axes, translates a pair and reverses a direction",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3ComponentsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3ComponentsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-component-report]");
+  await visit(1);
+  const dot=svg.locator('[data-vertex="P"] circle'),x=await dot.getAttribute("cx");
+  await touch(220);
+  expect(await dot.getAttribute("cx")).not.toBe(x);
+  await tap("Reverse y");
+  await expect(report).toContainText("(3, -2, 4)");
+  await visit(6);
+  await tap("Translate pair");
+  await expect(report).toContainText("A to B · (3, 2, -2)");
+  await tap("Reverse arrow");
+  await expect(report).toContainText("B to A · (-3, -2, 2)");
+  await visit(11);
+  await tap("Use AC");
+  await expect(report).toContainText("A to C · (-3, 3, 1)");
+  await visit(16);
+  await tap("Longer vector");
+  await expect(report).toContainText("Original length 7");
+  await visit(21);
+  await tap("Move A");
+  await tap("Move B");
+  await expect(report).toContainText("M = (2.5, -0.5, 1.5)");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

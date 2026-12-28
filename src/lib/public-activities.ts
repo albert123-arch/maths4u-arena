@@ -519,6 +519,7 @@ import {p3SignLimitsLabs} from "./public-p3-sign-change-limits-tools";
 import {p3RootAccuracyLabs} from "./public-p3-root-accuracy-tools";
 import {p3FixedPointLabs} from "./public-p3-fixed-point-iteration-tools";
 import {p3CobwebsLabs} from "./public-p3-iteration-diagrams-tools";
+import {p3ComponentsLabs} from "./public-p3-vector-components-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1034,6 +1035,7 @@ export const activities={
   ...p3RootAccuracyLabs,
   ...p3FixedPointLabs,
   ...p3CobwebsLabs,
+  ...p3ComponentsLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
