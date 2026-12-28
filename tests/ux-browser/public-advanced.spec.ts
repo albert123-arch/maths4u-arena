@@ -48,6 +48,7 @@ import {p1RevolutionDeck} from "../../src/lib/public-p1-revolution-deck";
 import {p1AccumulationDeck} from "../../src/lib/public-p1-accumulation-deck";
 import {p3ModulusGraphsDeck} from "../../src/lib/public-p3-modulus-graphs-deck";
 import {p3ModulusEquationsDeck} from "../../src/lib/public-p3-modulus-equations-deck";
+import {p3ModulusInequalitiesDeck} from "../../src/lib/public-p3-modulus-inequalities-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -138,6 +139,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3ModulusInequalitiesDeck,"Question 1 of 12",[
+  [1,[-2,0,0,2],/Solution · -2 < x < 4/],
+  [6,[-4,0,0,2],/Solution · x < -4 or x > 2/],
+  [11,[0,0,0,2],/Solution · -1 < x < 2/],
+  [16,[0,0,0,2],/Solution · -3 < x < 1\/3/],
+  [21,[1,0,0,2],/Solution · 2\/3 < x < 4/]
+]);
+
+test("9709 P3 1.3 touch tests open and closed boundaries, rays and signed targets",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3ModulusInequalitiesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3ModulusInequalitiesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-inequality-report]");
+  await visit(1);
+  await expect(svg.locator("[data-included=false]")).toHaveCount(2);
+  await touch(50+9*34);
+  await expect(report).toContainText("At 4 compare 3 < 3. False.");
+  await tap("Change rule");
+  await expect(svg.locator("[data-included=true]")).toHaveCount(2);
+  await expect(report).toContainText("At 4 compare 3 ≤ 3. True.");
+  await visit(6);
+  await expect(svg.locator("[data-region]")).toHaveCount(2);
+  await visit(11);
+  await tap("Next example");
+  await expect(report).toContainText("Solution · -1 < x < 4.");
+  await visit(16);
+  await tap("Next example");
+  await expect(report).toContainText("Solution · 0 < x < 2.");
+  await visit(21);
+  await touch(50);
+  await tap("Change rule");
+  await tap("Change rule");
+  await expect(report).toContainText("At -5 compare 13 > -4. True.");
+  await expect(svg.locator("[data-region]")).toHaveCount(2);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
