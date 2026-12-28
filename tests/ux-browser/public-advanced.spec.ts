@@ -50,6 +50,7 @@ import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
 import {s1CumulativeDeck} from "../../src/lib/public-s1-cumulative-deck";
+import {s1BoxPlotsDeck} from "../../src/lib/public-s1-box-plots-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -105,6 +106,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1BoxPlotsDeck,"Question 1 of 11",[
+  [1,[2,2,0,2],/Lower quartile = 12\.5 s. IQR = 9\.5/],
+  [6,[10,3,0,2],/Fences 10 and 26 s. On a fence/],
+  [11,[32,2,1,2],/Whisker ends 5 and 19 s. Outliers 32/],
+  [16,[2,1,0,2],/A 18, B 18. B minus A = 0/],
+  [21,[6,1,0,2],/A ≈ 16\.286, B ≈ 17. Same five numbers/]
+]);
+
+test("9709 S1 1.5 touch switches whiskers, crosses a fence and changes a hidden observation",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1BoxPlotsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1BoxPlotsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-box-report]");
+  await visit(1);
+  await touch(390);
+  await expect(report).toContainText("Maximum = 30 s.");
+  await visit(6);
+  await expect(report).toContainText("On a fence.");
+  await touch(390);
+  await expect(report).toContainText("Outlier.");
+  await visit(11);
+  await expect(svg.locator("[data-outlier]")).toHaveCount(0);
+  await tap("Modified whiskers");
+  await expect(svg.locator("[data-outlier]")).toHaveCount(1);
+  await expect(report).toContainText("Whisker ends 5 and 19 s.");
+  await visit(16);
+  await tap("Next measure");
+  await expect(report).toContainText("IQR in seconds.");
+  await visit(21);
+  const boxes=svg.locator("[data-box]");
+  await expect(boxes).toHaveCount(2);
+  const before=await boxes.last().getAttribute("width");
+  await touch(390);
+  await expect(report).toContainText("B ≈ 17.");
+  expect(await boxes.last().getAttribute("width")).toEqual(before);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

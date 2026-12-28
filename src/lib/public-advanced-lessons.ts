@@ -107,6 +107,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/histograms-class-boundaries-and-grouped-estimates",id:"s1Histograms",anchor:"show",topic:"orig_9709_s1_rep_histograms"},
   {programme:"9709",paper:"s1",section:"1.4",name:"Cumulative frequency graphs, quartiles and percentiles",
     path:"/lessons/9709/s1/cumulative-frequency-graphs-quartiles-and-percentiles",id:"s1Cumulative",anchor:"show",topic:"orig_9709_s1_rep_cumulative"},
+  {programme:"9709",paper:"s1",section:"1.5",name:"Box-and-whisker plots, outliers and interpretation",
+    path:"/lessons/9709/s1/box-and-whisker-plots-outliers-and-interpretation",id:"s1BoxPlots",anchor:"show",topic:"orig_9709_s1_rep_boxplots"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

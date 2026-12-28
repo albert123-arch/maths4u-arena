@@ -4349,3 +4349,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 2 rows 3–5 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments explore a plateau, complementary counts, percentile inversion, two adjustable cuts and the effect of transferring observations between classes.
 - Verified 30 keys, six examples and three independent tasks using exact fractions, interpolation and independent cumulative sums. Compared 23,340 earlier prompts and 15 S1 files. Verified 849 activity keys, 8,379 SVG states, 203 Night states, 77 drag positions and 96 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,573 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Representation of data · 1.5 Box-and-whisker plots, outliers and interpretation
+
+- Added `/lessons/9709/s1/box-and-whisker-plots-outliers-and-interpretation` and linked `orig_9709_s1_rep_boxplots`. Audited all five Representation of data starts, ten book links, ten reader links, ten Practice views, 272 mappings and 22 checksums. The chapter has 150 unique questions, 105 timed picks, 30 examples and 25 models.
+- Probability & Statistics 1 SoW table 2 rows 2–4 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments show five-number summaries, strict fences, full and modified whiskers, comparisons on a single scale and hidden changes to the mean.
+- Verified 30 keys, six examples and three independent tasks by sorting, computing half medians, checking strict inequalities and constructing counterexamples. Compared 23,370 earlier prompts and 15 S1 files. Verified 854 activity keys, 2,763 SVG states, 153 Night states, 90 drag positions and 48 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,575 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 53 mappings and 22 local table checksums matched.
