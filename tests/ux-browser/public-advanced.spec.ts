@@ -86,6 +86,7 @@ import {p3FootDeck} from "../../src/lib/public-p3-perpendicular-foot-deck";
 import {p3RateEquationsDeck} from "../../src/lib/public-p3-forming-rate-equations-deck";
 import {p3RateFamiliesDeck} from "../../src/lib/public-p3-integrating-a-rate-deck";
 import {p3SeparationDeck} from "../../src/lib/public-p3-separating-variables-deck";
+import {p3InitialConditionsDeck} from "../../src/lib/public-p3-initial-conditions-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -176,6 +177,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3InitialConditionsDeck,"Question 1 of 11",[
+  [1,[4,1,1,2],/Target = 0.*Matched/],
+  [6,[2,1,0,2],/A = -2.*Target = -4.*Matched/],
+  [11,[4,1,1,2],/Target = 1.*Correct branch/],
+  [16,[2,1,0,2],/Interval x > -1.*Undefined/],
+  [21,[6,1,0,2],/Required gradient = 2.*Actual gradient = 4/]
+]);
+
+test("9709 P3 8.4 touch fits a target and checks a pole, another branch and the gradient away from zero",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3InitialConditionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3InitialConditionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-initial-report]");
+  await visit(1);
+  await touch(263);
+  await expect(report).toContainText("Target = 3. Matched.");
+  await visit(6);
+  await tap("Negative target");
+  await touch(135);
+  await expect(report).toContainText("A = -2. Trial height = -4.");
+  await visit(11);
+  await tap("Minus sign");
+  await expect(report).toContainText("Correct branch.");
+  await visit(16);
+  await touch(305);
+  await expect(report).toContainText("Undefined at the pole.");
+  await expect(svg.locator("[data-probe-value]")).toHaveCount(0);
+  await touch(390);
+  await expect(report).toContainText("On the other branch.");
+  await tap("Other initial point");
+  await expect(report).toContainText("Inside the selected interval.");
+  await visit(21);
+  await tap("Double quadratic");
+  await expect(report).toContainText("Actual gradient = 2.");
+  await expect(report).toContainText("holds at every x.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

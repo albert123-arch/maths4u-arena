@@ -179,6 +179,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/p3/integrating-a-rate",id:"p3RateFamilies",anchor:"show",topic:"orig_9709_p3_de_general"},
   {programme:"9709",paper:"p3",section:"8.3",name:"Separating variables",
     path:"/lessons/9709/p3/separating-variables",id:"p3Separation",anchor:"show",topic:"orig_9709_p3_de_separation"},
+  {programme:"9709",paper:"p3",section:"8.4",name:"Initial conditions and particular solutions",
+    path:"/lessons/9709/p3/initial-conditions",id:"p3InitialConditions",anchor:"show",topic:"orig_9709_p3_de_particular"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

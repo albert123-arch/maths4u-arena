@@ -4847,3 +4847,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 9, row 3 and §3.8. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by implicit differentiation, explicit substitution, factored identities, signed interval tests and 198 diagram layouts. Compared 25,470 earlier prompts and 5 P3 bank files. Checked 1,204 activity keys, 594 SVG states, 96 Night settings, 45 touch positions and 166 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,715 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 22 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 P3 Differential equations · 8.4 Initial conditions and particular solutions
+
+- Added `/lessons/9709/p3/initial-conditions` and linked `orig_9709_p3_de_particular`. Students fit the marked point, choose signed and shifted branches, trace an interval through the point, and compare candidate gradients away from it.
+- P3 SoW table 9, row 4 and §3.8. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by substituting the point, differentiating the selected curve, locating excluded values and testing 180 diagram layouts. Compared 25,500 earlier prompts and 5 P3 bank files. Checked 1,209 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 216 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,717 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 19 mappings and 22 local table checksums matched.
