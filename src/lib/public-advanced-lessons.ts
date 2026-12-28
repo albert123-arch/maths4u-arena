@@ -125,6 +125,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/coded-totals-origins-and-scale-changes",id:"s1CodedTotals",anchor:"show",topic:"orig_9709_s1_var_coded_totals"},
   {programme:"9709",paper:"s1",section:"3.3",name:"Reverse moments, feasible summaries and all valid branches",
     path:"/lessons/9709/s1/reverse-moments-feasible-summaries-and-all-valid-branches",id:"s1Reconstruction",anchor:"show",topic:"orig_9709_s1_var_reconstruction"},
+  {programme:"9709",paper:"s1",section:"3.4",name:"Changed records and pooled variation",
+    path:"/lessons/9709/s1/changed-records-and-pooled-variation",id:"s1PooledVariation",anchor:"show",topic:"orig_9709_s1_var_changes_combining"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

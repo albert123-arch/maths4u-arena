@@ -4412,3 +4412,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five models test the bound, signed means, integer counts, unknown origins and a constructive proof of feasibility.
 - Verified 30 keys, six examples and three independent tasks by exact count and sign searches, independent origin checks and explicit real samples. Compared 23,610 earlier prompts and 15 S1 files. Verified 894 activity keys, 4,806 SVG states, 190 Night states, 124 drag positions and 74 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,591 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 54 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Measures of variation · 3.4 Changed records and pooled variation
+
+- Added `/lessons/9709/s1/changed-records-and-pooled-variation` and linked `orig_9709_s1_var_changes_combining`. Compare the variance before and after edits, reassemble a pooled sample, and test two ways of changing an observation while preserving a statistic.
+- Probability & Statistics 1 SoW table 2 rows 4 and 6 and §5.1. Six examples, 30 original questions and 21 timed picks. Five experiments track sequential updates, decoded batches, a missing group, equal-SD additions and symmetric changes subject to an SD bound.
+- Verified 30 keys, six examples and three independent tasks from exact raw-data reconstructions, residuals, independent additions and direct tests on the bound. Compared 23,640 earlier prompts and 15 S1 files. Verified 899 activity keys, 2,025 SVG states, 139 Night states, 77 drag positions and 84 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,593 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 57 mappings and 22 local table checksums matched.
