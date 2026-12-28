@@ -4665,3 +4665,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 4, row 3 and §3.3. Six examples, 30 original questions and 21 timed picks. Five models rotate a radius, add signed sine and cosine terms, compare slope with rise and run and translate a wave.
 - Verified 30 keys, six examples and three independent tasks by independent angle reconstruction, surd coefficient checks and interval enumeration. Compared 24,690 earlier prompts and four P3 Trigonometry files. Verified 1074 activity keys, 6,300 SVG states, 202 Night states, 125 drag positions and 169 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,663 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 29 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Trigonometry · 3.3 Double angle formulae
+
+- Added `/lessons/9709/p3/double-angles` and linked `orig_9709_p3_trig_double_angles`. Derive double angle identities, choose one ratio and preserve valid roots when factorising or restricting the domain.
+- Pure Mathematics 3 SoW table 4, row 3 and §3.3. Six examples, 30 original questions and 21 timed picks. Five models compare doubled directions, signed square differences, tangent graphs, quadratic root ranges and intersection factors.
+- Verified 30 keys, six examples and three independent tasks using direct angles, interval enumeration, domain exclusions and independent inverse calculations. Compared 24,720 earlier prompts and four P3 Trigonometry files. Verified 1079 activity keys, 1,905 SVG states, 172 Night states, 121 drag positions and 135 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,665 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 29 mappings and 22 local table checksums matched.

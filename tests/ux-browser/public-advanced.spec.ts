@@ -60,6 +60,7 @@ import {p3NaturalLogsDeck} from "../../src/lib/public-p3-natural-logs-deck";
 import {p3LinearisationDeck} from "../../src/lib/public-p3-linearisation-deck";
 import {p3ReciprocalFunctionsDeck} from "../../src/lib/public-p3-reciprocal-functions-deck";
 import {p3CompoundAnglesDeck} from "../../src/lib/public-p3-compound-angles-deck";
+import {p3DoubleAnglesDeck} from "../../src/lib/public-p3-double-angles-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -150,6 +151,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3DoubleAnglesDeck,"Question 1 of 12",[
+  [1,[3,0,2],/sin 2x = 1/],
+  [6,[6,2,2],/cos 2x = -1/],
+  [11,[3,1,2],/Zero denominator/],
+  [16,[5,0,1,2],/Allowed -1, 0.5.*Residual = 0/],
+  [21,[12,0,1,2],/Factors 0 and -3. Solution/]
+]);
+
+test("9709 P3 3.3 touch changes the identity, screens roots and checks both factors",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3DoubleAnglesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3DoubleAnglesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-double-report]");
+  await visit(1);
+  await tap("Swap focus");
+  await touch(50+340/4);
+  await expect(report).toContainText("sin x = 1. Product = 0.");
+  await visit(6);
+  await tap("Next form");
+  await expect(report).toContainText("cos 2x = 0.5.");
+  await visit(11);
+  await touch(50+340/8);
+  await expect(report).toContainText("Zero denominator.");
+  await expect(svg.locator("[data-double-point]")).toHaveCount(0);
+  await touch(50+340/4);
+  await expect(report).toContainText("Input tangent missing. Direct tangent = 0.");
+  await visit(16);
+  await tap("Next multiplier");
+  await expect(report).toContainText("Allowed 0.366.");
+  await tap("Swap ratio");
+  await expect(report).toContainText("Allowed -0.366.");
+  await visit(21);
+  await touch(220);
+  await expect(report).toContainText("Factors 0 and -3. Solution.");
+  await tap("Swap ratio");
+  await expect(report).toContainText("Not a solution.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
