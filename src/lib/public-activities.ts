@@ -514,6 +514,7 @@ import {s1AllocationsLabs} from "./public-s1-allocations-tools";
 import {s1MixedCountingLabs} from "./public-s1-mixed-counting-tools";
 import {s1DistributionTablesLabs} from "./public-s1-distribution-tables-tools";
 import {s1FiniteExperimentsLabs} from "./public-s1-finite-experiments-tools";
+import {s1SamplingPositionsLabs} from "./public-s1-sampling-positions-tools";
 import {s1NormalTablesLabs} from "./public-s1-normal-tables-tools";
 import {s1InverseLabs} from "./public-s1-inverse-tools";
 import {s1NormalModelsLabs} from "./public-s1-normal-models-tools";
@@ -989,6 +990,7 @@ export const activities={
   ...s1MixedCountingLabs,
   ...s1DistributionTablesLabs,
   ...s1FiniteExperimentsLabs,
+  ...s1SamplingPositionsLabs,
   ...s1NormalTablesLabs,
   ...s1InverseLabs,
   ...s1NormalModelsLabs,

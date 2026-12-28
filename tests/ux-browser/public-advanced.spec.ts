@@ -73,6 +73,7 @@ import {s1AllocationsDeck} from "../../src/lib/public-s1-allocations-deck";
 import {s1MixedCountingDeck} from "../../src/lib/public-s1-mixed-counting-deck";
 import {s1DistributionTablesDeck} from "../../src/lib/public-s1-distribution-tables-deck";
 import {s1FiniteExperimentsDeck} from "../../src/lib/public-s1-finite-experiments-deck";
+import {s1SamplingPositionsDeck} from "../../src/lib/public-s1-sampling-positions-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -128,6 +129,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1SamplingPositionsDeck,"Question 1 of 12",[
+  [1,[3,3,4,2],/Support 0 to 3. Sets 35. Mean 9\/7. Variance 24\/49/],
+  [6,[4,0,0,2],/Score 5. Probability 3\/10. Mean 22\/5/],
+  [11,[3,2,4,2],/1\/5. Mean 7\/3. Variance 14\/9/],
+  [16,[5,3,4,2],/6\/35. Mean 6. Variance 6\/5/],
+  [21,[3,3,2,2],/Kept 9 of 35. Mean 10\/3. Variance 2\/9/ ]
+]);
+
+test("9709 S1 6.3 touch explores changing support, labelled pairs and restricted stopping positions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1SamplingPositionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1SamplingPositionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-sampling-report]");
+  await visit(1);
+  await expect(svg.locator("[data-count='0']")).toHaveCount(3);
+  await touch(50);
+  await expect(report).toContainText("Support 0 to 1.");
+  await visit(6);
+  await expect(svg.locator("[data-card=true]")).toHaveCount(2);
+  await tap("Switch score");
+  await expect(report).toContainText("Score 0. Probability 1/10.");
+  await touch(390);
+  await expect(svg.locator("[data-same=true]")).toHaveCount(4);
+  await visit(11);
+  await touch(390);
+  await expect(svg.getByText("Beyond the final draw")).toBeVisible();
+  await visit(16);
+  await touch(50);
+  await expect(svg.getByText("No possible stop here")).toBeVisible();
+  await visit(21);
+  await expect(svg.locator("[data-kept=true]")).toHaveCount(3);
+  await tap("Next range");
+  await expect(report).toContainText("Kept 12 of 15.");
+  await tap("Next range");
+  await expect(svg.locator("[data-kept=true]")).toHaveCount(2);
+  await expect(lab.getByRole("table")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
