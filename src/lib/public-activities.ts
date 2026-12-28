@@ -504,6 +504,7 @@ import {p3CompoundAnglesLabs} from "./public-p3-compound-angles-tools";
 import {p3DoubleAnglesLabs} from "./public-p3-double-angles-tools";
 import {p3RFormLabs} from "./public-p3-r-form-tools";
 import {p3TrigEquationsLabs} from "./public-p3-trig-equations-tools";
+import {p3ElementaryDerivativesLabs} from "./public-p3-elementary-derivatives-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1004,6 +1005,7 @@ export const activities={
   ...p3DoubleAnglesLabs,
   ...p3RFormLabs,
   ...p3TrigEquationsLabs,
+  ...p3ElementaryDerivativesLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

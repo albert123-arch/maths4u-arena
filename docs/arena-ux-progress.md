@@ -4686,3 +4686,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Pure Mathematics 3 SoW table 4, row 3 and §3.3. Six examples, 30 original questions and 21 timed picks. Five models show identical curves with holes, screen forbidden roots, substitute tangent, vary argument limits and check the signs after squaring.
 - Verified 30 keys, six examples and three independent tasks by direct evaluation and independent enumeration of all admissible angle branches and exact tangent roots. Compared 24,780 earlier prompts and four P3 Trigonometry files. Verified 1089 activity keys, 2,880 SVG states, 179 Night states, 119 drag positions and 124 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,669 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 29 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 P3 Differentiation · 4.1 Elementary derivatives and the chain rule
+
+- Added `/lessons/9709/p3/elementary-derivatives` and linked `orig_9709_p3_diff_chain`. Trace signed inner rates for exponentials, logarithms, sine, cosine, tangent and inverse tangent, with the original domains and radian inputs.
+- Pure Mathematics 3 SoW table 5, row 2 and §3.4. Six examples, 30 original questions and 21 timed picks. Five interactive models compare chords and tangents, log boundaries, wave derivatives, inverse tangent and nested rates.
+- Verified 30 keys, six examples and three independent tasks with independent SymPy differentiation, exact substitutions and numerical centred slopes in each model. Compared 24,810 earlier prompts and six P3 Differentiation files. Verified 1094 activity keys, 1,974 SVG states, 131 Night states, 69 drag positions and 150 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,671 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 26 mappings and 22 local table checksums matched.

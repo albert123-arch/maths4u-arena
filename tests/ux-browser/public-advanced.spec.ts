@@ -63,6 +63,7 @@ import {p3CompoundAnglesDeck} from "../../src/lib/public-p3-compound-angles-deck
 import {p3DoubleAnglesDeck} from "../../src/lib/public-p3-double-angles-deck";
 import {p3RFormDeck} from "../../src/lib/public-p3-r-form-deck";
 import {p3TrigEquationsDeck} from "../../src/lib/public-p3-trig-equations-deck";
+import {p3ElementaryDerivativesDeck} from "../../src/lib/public-p3-elementary-derivatives-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -153,6 +154,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p3ElementaryDerivativesDeck,"Question 1 of 17",[
+  [1,[0,0,3,2],/Gradient = 1. Chord slope 1.0319/],
+  [6,[2,3,1,2],/No tangent here. Argument 0/],
+  [11,[2,1,0,2],/Gradient = 1. Inner rate 2/],
+  [16,[3,1,0,2],/No tangent here/],
+  [21,[-4,1,2,2],/Gradient = -0.4. Inner rate -2/]
+]);
+
+test("9709 P3 4.1 touch changes chord length, input domains, angular rates and inner functions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(p3ElementaryDerivativesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p3ElementaryDerivativesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-gradient-report]");
+  await visit(1);
+  await tap("Change step");
+  await expect(report).toContainText("Chord slope 1.0652.");
+  await visit(6);
+  await touch(220);
+  await expect(svg.locator("[data-tangent]")).toHaveCount(0);
+  await tap("Shift input");
+  await expect(report).toContainText("Gradient = 1.");
+  await visit(11);
+  await touch(220);
+  await expect(report).toContainText("Gradient = 2.");
+  await visit(16);
+  await touch(390);
+  await expect(report).toContainText("No tangent here");
+  await tap("Swap function");
+  await expect(svg.locator("[data-tangent]")).toHaveCount(1);
+  await visit(21);
+  await tap("Toggle derivative");
+  await expect(svg.locator("[data-secondary]")).toHaveCount(1);
+  await touch(220);
+  await expect(report).toContainText("Gradient = 0. Inner rate 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
