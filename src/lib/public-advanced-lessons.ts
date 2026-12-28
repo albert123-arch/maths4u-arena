@@ -155,6 +155,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/s1/distributions-from-finite-experiments",id:"s1FiniteExperiments",anchor:"show",topic:"orig_9709_s1_dist_finite_experiments"},
   {programme:"9709",paper:"s1",section:"6.3",name:"Sampling without replacement and stopping positions",
     path:"/lessons/9709/s1/sampling-without-replacement-and-stopping-positions",id:"s1SamplingPositions",anchor:"show",topic:"orig_9709_s1_dist_without_replacement"},
+  {programme:"9709",paper:"s1",section:"6.4",name:"Conditional models and finite-stage experiments",
+    path:"/lessons/9709/s1/conditional-models-and-finite-stage-experiments",id:"s1ConditionalProcesses",anchor:"show",topic:"orig_9709_s1_dist_conditional_processes"},
   {programme:"9709",paper:"s1",section:"8.2",name:"Normal tables and sketches",
     path:"/lessons/9709/s1/normal-tables-and-sketches",id:"s1NormalTables",anchor:"show",topic:"orig_9709_s1_norm_normal_areas"},
   {programme:"9709",paper:"s1",section:"8.3",name:"Inverse normal and unknown parameters",

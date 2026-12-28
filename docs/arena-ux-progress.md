@@ -4517,3 +4517,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Probability & Statistics 1 SoW table 5 rows 2 and §5.4. Six examples, 30 original questions and 21 timed picks. Five experiments build feasible subsets, score card pairs and place first, last and restricted stops.
 - Verified 30 keys, six examples and three independent tasks with independent physical-subset enumeration, position sets and exact conditional moments. Compared 24,060 earlier prompts and 35 S1 files. Verified 969 activity keys, 999 SVG states, 97 Night states, 35 drag positions and 77 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,621 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-28 · 9709 S1 Discrete random variables · 6.4 Conditional models and finite-stage experiments
+
+- Added `/lessons/9709/s1/conditional-models-and-finite-stage-experiments` and linked `orig_9709_s1_dist_conditional_processes`. Condition a discrete distribution on a source, a sample result or a signal, then recompute the moments.
+- Probability & Statistics 1 SoW table 5 rows 2 and §5.4. Six examples, 30 original questions and 21 timed picks. Five experiments combine source tables, retain transfer paths, restrict scores, reweight signal observations and assign terminal rewards.
+- Verified 30 keys, six examples and three independent tasks by enumerating labelled objects, conditional weights, retained observations and terminal payoffs. Compared 24,090 earlier prompts and 35 S1 files. Verified 974 activity keys, 1,344 SVG states, 96 Night states, 21 drag positions and 113 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,623 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice views, 55 mappings and 22 local table checksums matched.

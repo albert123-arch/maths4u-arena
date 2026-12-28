@@ -74,6 +74,7 @@ import {s1MixedCountingDeck} from "../../src/lib/public-s1-mixed-counting-deck";
 import {s1DistributionTablesDeck} from "../../src/lib/public-s1-distribution-tables-deck";
 import {s1FiniteExperimentsDeck} from "../../src/lib/public-s1-finite-experiments-deck";
 import {s1SamplingPositionsDeck} from "../../src/lib/public-s1-sampling-positions-deck";
+import {s1ConditionalProcessesDeck} from "../../src/lib/public-s1-conditional-processes-deck";
 import {s1NormalTablesDeck} from "../../src/lib/public-s1-normal-tables-deck";
 import {s1InverseDeck} from "../../src/lib/public-s1-inverse-deck";
 import {s1NormalModelsDeck} from "../../src/lib/public-s1-normal-models-deck";
@@ -129,6 +130,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s1ConditionalProcessesDeck,"Question 1 of 12",[
+  [1,[2,0,2,2],/11\/25. Mean 31\/25. Variance 364\/625/],
+  [6,[3,2,2,2],/given 2 · 9\/11. Mean 26\/25. Variance 249\/625/],
+  [11,[2,0,0,2],/Kept 7 of 10. Mean 18\/7. Variance 12\/49/],
+  [16,[2,1,4,2],/Signal 12\/25. Mean 17\/12. Variance 59\/144/],
+  [21,[2,3,1,2],/Retry chance 3\/5. Mean 14\/5. Variance 114\/25/ ]
+]);
+
+test("9709 S1 6.4 touch reverses a transfer, changes the condition and combines equal rewards",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(s1ConditionalProcessesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s1ConditionalProcessesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-conditional-report]");
+  await visit(1);
+  await expect(svg.locator("[data-source-a]")).toHaveCount(3);
+  await touch(390);
+  await expect(report).toContainText("7/25.");
+  await visit(6);
+  await expect(svg.locator("[data-observed='2']")).toHaveCount(1);
+  await tap("Next observation");
+  await expect(report).toContainText("given 0 · 1/3.");
+  await visit(11);
+  await expect(svg.locator("[data-retain=true]")).toHaveCount(2);
+  await tap("Next condition");
+  await expect(report).toContainText("Mean 4/3.");
+  await visit(16);
+  await expect(svg.locator("[data-updated='12']")).toHaveCount(1);
+  await touch(390);
+  await expect(report).toContainText("Signal 39/50.");
+  await visit(21);
+  await tap("Next rewards");
+  await expect(svg.locator("[data-score='4']")).toHaveCount(2);
+  await expect(lab.getByRole("table").locator("tbody tr")).toHaveCount(2);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
