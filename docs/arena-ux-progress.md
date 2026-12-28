@@ -4805,3 +4805,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - P3 SoW table 8, row 5 and §3.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with exact substitution, independent point and parameter calculations and label checks on 910 combinations. Compared 25,290 earlier prompts and 4 P3 bank files. Checked 1,174 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 188 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,703 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 16 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 P3 Vectors · 7.3 Scalar products, angles and perpendicularity
+
+- Added `/lessons/9709/p3/scalar-products` and linked `orig_9709_p3_vec_scalar_product`. Students rotate angle sectors, reverse and rescale vectors, raise one line away from another and locate the projected point. The calculation explains why the apparent angle can change with the camera.
+- P3 SoW table 8, row 7 and §3.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact dot products, independent cosine-rule checks, projections and 260 diagram layouts. Compared 25,320 earlier prompts and 4 P3 bank files. Checked 1,179 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 161 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,705 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 16 mappings and 22 local table checksums matched.
