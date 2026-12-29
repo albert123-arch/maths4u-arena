@@ -5204,3 +5204,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 3, rows 4–5 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by direct interval intersections, separate branch integration, continuity and differentiation checks. Compared 27,000 earlier prompts and 5 FS bank files. Checked 1,459 activity keys, 294 SVG states, 89 Night settings, 49 touch positions and 196 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,817 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 37 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Continuous random variables · 1.10 Mixed examination problems
+
+- Added `/lessons/9231/fs/mixed-continuous-variables` and linked `stats_crv_mixed`. A calibration problem links a PDF, an allowance and a tariff. Other investigations map a long delay to a reliability score and clip a squared-error event at an asymmetric boundary.
+- FS SoW table 3, rows 2–5 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact piecewise integrals, survival limits, inverse events and independent payment and bonus moment checks. Compared 27,030 earlier prompts and 5 FS bank files. Checked 1,464 activity keys, 342 SVG states, 97 Night settings, 57 touch positions and 208 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,819 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

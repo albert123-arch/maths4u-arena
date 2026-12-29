@@ -137,6 +137,7 @@ import {fsInfiniteDeck} from "../../src/lib/public-fs-infinite-intervals-deck";
 import {fsIncreasingDeck} from "../../src/lib/public-fs-increasing-transformations-deck";
 import {fsDecreasingDeck} from "../../src/lib/public-fs-decreasing-transformations-deck";
 import {fsPiecewiseTransformDeck} from "../../src/lib/public-fs-piecewise-transformations-deck";
+import {fsMixedContinuousDeck} from "../../src/lib/public-fs-mixed-continuous-variables-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -227,6 +228,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsMixedContinuousDeck,"Mixed examination problems · 1",[
+  [1,[6,1,2],/Ramp area = 0.3333. Plateau area = 0.1667. F\(x\) = 0.5/],
+  [6,[6,1,2],/Mapped join = 2. Input tail = 0.5. G\(y\) = 0.5/],
+  [11,[6,1,2],/First integral = 0.1667. Second integral = 0.2639. Sum = 0.4306/],
+  [16,[6,1,2],/Minimum delay = 0.3333. G\(y\) = 0.5625/],
+  [21,[6,1,2],/Input interval = \[-1.5, 1\]. G\(y\) = 0.9722/]
+]);
+
+test("9231 FS 1.10 touch checks the median, reflected join, squared weight and a one-sided clipping boundary",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsMixedContinuousDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsMixedContinuousDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await tap("View the CDF");
+  await touch(220);
+  await expect(report).toContainText("F(x) = 0.5");
+  await visit(6);
+  await tap("View the density");
+  await expect(report).toContainText("G(y) = 0.6667");
+  await visit(11);
+  await expect(report).toContainText("Sum = 1.5556");
+  await tap("Use second moment");
+  await expect(report).toContainText("Sum = 3.0556");
+  await visit(16);
+  await touch(50);
+  await expect(report).toContainText("No finite input qualifies");
+  await tap("View the density");
+  await touch(135);
+  await expect(report).toContainText("Minimum delay = 3. G(y) = 0.0625");
+  await visit(21);
+  await tap("View the CDF");
+  await touch(305);
+  await expect(report).toContainText("Input interval = [-1.5, 1]. G(y) = 0.9722");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
