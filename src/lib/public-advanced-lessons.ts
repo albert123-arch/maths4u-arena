@@ -237,6 +237,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/m1/work-by-constant-forces",id:"m1WorkByForces",anchor:"show",topic:"orig_9709_m1_energy_work_done"},
   {programme:"9709",paper:"m1",section:"5.2",name:"Kinetic and gravitational potential energy",
     path:"/lessons/9709/m1/kinetic-and-potential-energy",id:"m1KineticPotential",anchor:"show",topic:"orig_9709_m1_energy_kinetic_potential_energy"},
+  {programme:"9709",paper:"m1",section:"5.3",name:"Work–energy principle and conservation",
+    path:"/lessons/9709/m1/work-energy-principle",id:"m1WorkEnergy",anchor:"show",topic:"orig_9709_m1_energy_energy_principle"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

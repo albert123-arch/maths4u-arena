@@ -497,6 +497,7 @@ import {isM1StraightConnectionsModel} from "@/lib/public-m1-straight-line-connec
 import {isM1PulleyModelsModel} from "@/lib/public-m1-pulley-models-tools";
 import {isM1WorkByForcesModel} from "@/lib/public-m1-work-by-constant-forces-tools";
 import {isM1KineticPotentialModel} from "@/lib/public-m1-kinetic-and-potential-energy-tools";
+import {isM1WorkEnergyModel} from "@/lib/public-m1-work-energy-principle-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1159,6 +1160,7 @@ const M1StraightConnectionsLab=dynamic(()=>import("./m1-straight-line-connection
 const M1PulleyModelsLab=dynamic(()=>import("./m1-pulley-models-lab"));
 const M1WorkByForcesLab=dynamic(()=>import("./m1-work-by-constant-forces-lab"));
 const M1KineticPotentialLab=dynamic(()=>import("./m1-kinetic-and-potential-energy-lab"));
+const M1WorkEnergyLab=dynamic(()=>import("./m1-work-energy-principle-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1761,6 +1763,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isM1PulleyModelsModel(model))return <M1PulleyModelsLab model={model} values={values} change={change}/>;
   if(isM1WorkByForcesModel(model))return <M1WorkByForcesLab model={model} values={values} change={change}/>;
   if(isM1KineticPotentialModel(model))return <M1KineticPotentialLab model={model} values={values} change={change}/>;
+  if(isM1WorkEnergyModel(model))return <M1WorkEnergyLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

@@ -5050,3 +5050,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 6, row 3 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with exact kinetic and gravitational energies and a second comparison using a shifted height origin. Compared 26,340 earlier prompts and 4 M1 bank files. Checked 1,349 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 71 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,773 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Energy, work and power · 5.3 Work–energy principle and conservation
+
+- Added `/lessons/9709/m1/work-energy-principle` and linked `orig_9709_m1_energy_energy_principle`. Students compare smooth tracks, investigate the highest reachable point and balance driving work, resistance and gravity. The display stops at the physical turning point.
+- M1 SoW table 6, rows 2–4 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with independent force equations, exact endpoint balances and a precision check on the required speed. Compared 26,370 earlier prompts and 4 M1 bank files. Checked 1,354 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 73 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,775 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 33 mappings and 22 local table checksums matched.

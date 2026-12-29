@@ -115,6 +115,7 @@ import {m1StraightConnectionsDeck} from "../../src/lib/public-m1-straight-line-c
 import {m1PulleyModelsDeck} from "../../src/lib/public-m1-pulley-models-deck";
 import {m1WorkByForcesDeck} from "../../src/lib/public-m1-work-by-constant-forces-deck";
 import {m1KineticPotentialDeck} from "../../src/lib/public-m1-kinetic-and-potential-energy-deck";
+import {m1WorkEnergyDeck} from "../../src/lib/public-m1-work-energy-principle-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -205,6 +206,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1WorkEnergyDeck,"Question 1 of 21",[
+  [1,[6,1,1,2],/Final KE = 36 J. Travel = 4 m. Net work = 0 J/],
+  [6,[6,1,1,2],/Speed = 8.124 m\/s. Final KE = 66 J/],
+  [11,[6,1,1,2],/Final KE = 168 J. Height change = 3 m/],
+  [16,[6,1,1,2],/Final KE = 190 J. Travel = 10 m/],
+  [21,[6,1,1,2],/Final KE = 52 J. Travel = 10 m/]
+]);
+
+test("9709 M1 5.3 touch compares two smooth paths and detects a cart stopping short",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1WorkEnergyDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1WorkEnergyDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  await visit(1);
+  await touch(50);
+  await tap("Double resistance");
+  await expect(report).toContainText("Travel = 3 m. Net work = -36 J");
+  await visit(6);
+  await touch(220);
+  await expect(report).toContainText("Final KE = 75 J");
+  await tap("Straight path");
+  await expect(report).toContainText("Final KE = 50 J");
+  await touch(390);
+  await expect(report).toContainText("Speed = 10 m/s");
+  await tap("Straight path");
+  await expect(report).toContainText("Speed = 10 m/s");
+  await visit(11);
+  await touch(390);
+  await expect(report).toContainText("Stops short. Speed = 0 m/s");
+  await tap("Launch at 12 m/s");
+  await expect(svg.locator("[data-motion]")).toHaveAttribute("data-motion","Moving");
+  await visit(16);
+  await tap("Show coefficient");
+  await expect(svg).toContainText("μ = 0.15");
+  await visit(21);
+  await touch(50);
+  await expect(report).toContainText("Stops short. Speed = 0 m/s. Final KE = 0 J. Travel = 2 m");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
