@@ -5057,3 +5057,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 6, rows 2–4 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with independent force equations, exact endpoint balances and a precision check on the required speed. Compared 26,370 earlier prompts and 4 M1 bank files. Checked 1,354 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 73 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,775 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 33 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Energy, work and power · 5.4 Energy across stages and connected particles
+
+- Added `/lessons/9709/m1/energy-in-stages` and linked `orig_9709_m1_energy_energy_in_stages`. Students locate a stop, count friction losses on a return and separate a box’s retained kinetic energy from the energy lost when its load lands.
+- M1 SoW table 6, rows 3–4 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving the stages independently with force equations, signed work and exact stopping distances. Compared 26,400 earlier prompts and 4 M1 bank files. Checked 1,359 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 65 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,777 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 11 mappings and 22 local table checksums matched.

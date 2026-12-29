@@ -116,6 +116,7 @@ import {m1PulleyModelsDeck} from "../../src/lib/public-m1-pulley-models-deck";
 import {m1WorkByForcesDeck} from "../../src/lib/public-m1-work-by-constant-forces-deck";
 import {m1KineticPotentialDeck} from "../../src/lib/public-m1-kinetic-and-potential-energy-deck";
 import {m1WorkEnergyDeck} from "../../src/lib/public-m1-work-energy-principle-deck";
+import {m1EnergyStagesDeck} from "../../src/lib/public-m1-energy-in-stages-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -206,6 +207,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1EnergyStagesDeck,"Carry kinetic energy between two stages",[
+  [1,[6,1,1,2],/Run-out. Speed = 6.325 m\/s. KE = 80 J. Resistance loss = 120 J/],
+  [6,[6,1,1,2],/Run-out. Speed = 4.472 m\/s. KE = 20 J/],
+  [11,[6,1,1,2],/Turn. Speed = 0 m\/s. KE = 0 J. Resistance loss = 90 J/],
+  [16,[6,1,1,2],/Taut string. Speed = 4.359 m\/s. KE = 76 J/],
+  [21,[6,1,1,2],/Slack string. Speed = 2.828 m\/s. KE = 16 J. Impact loss = 8 J/]
+]);
+
+test("9709 M1 5.4 touch crosses a surface boundary, reverses on a slope and drops a load",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1EnergyStagesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1EnergyStagesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  await visit(1);
+  await touch(390);
+  await expect(report).toContainText("Stopped. Speed = 0 m/s. KE = 0 J. Resistance loss = 80 J");
+  await visit(6);
+  await tap("Rougher second patch");
+  await expect(report).toContainText("KE = 40 J");
+  await visit(11);
+  await expect(svg.locator("[data-stage]")).toHaveAttribute("data-stage","Turn");
+  await touch(390);
+  await expect(report).toContainText("KE = 80 J. Resistance loss = 80 J");
+  await visit(16);
+  await tap("Move 1 kg to B");
+  await expect(report).toContainText("Net GPE released = 80 J");
+  await visit(21);
+  await expect(svg.locator("[data-stage]")).toHaveAttribute("data-stage","Taut string");
+  await tap("Double drop");
+  await tap("Double resistance");
+  await touch(220);
+  await expect(report).toContainText("Slack string. Speed = 2.828 m/s. KE = 16 J. Impact loss = 8 J");
+  await touch(390);
+  await expect(report).toContainText("Speed = 0 m/s. KE = 0 J. Impact loss = 8 J");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

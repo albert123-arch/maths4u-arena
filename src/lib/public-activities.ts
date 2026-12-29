@@ -557,6 +557,7 @@ import {m1PulleyModelsLabs} from "./public-m1-pulley-models-tools";
 import {m1WorkByForcesLabs} from "./public-m1-work-by-constant-forces-tools";
 import {m1KineticPotentialLabs} from "./public-m1-kinetic-and-potential-energy-tools";
 import {m1WorkEnergyLabs} from "./public-m1-work-energy-principle-tools";
+import {m1EnergyStagesLabs} from "./public-m1-energy-in-stages-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1110,6 +1111,7 @@ export const activities={
   ...m1WorkByForcesLabs,
   ...m1KineticPotentialLabs,
   ...m1WorkEnergyLabs,
+  ...m1EnergyStagesLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
