@@ -131,6 +131,7 @@ import {fp1MixedVectorsDeck} from "../../src/lib/public-fp1-mixed-vector-problem
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
+import {fsQuantilesDeck} from "../../src/lib/public-fs-percentiles-and-mode-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -221,6 +222,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsQuantilesDeck,"Median, quartiles, percentiles and mode · 1",[
+  [1,[6,1,2],/Level = 0.75. Cut on support = 0.9086/],
+  [6,[6,1,2],/At the join. Cut on support = 1/],
+  [11,[6,1,2],/CDF level = 0.3. Cut = 0.1783. Upper tail = 0.7/],
+  [16,[6,1,2],/Boundary levels = 0.503409 and 0.505309. Too high/],
+  [21,[6,1,2],/Mode = 4. Median = 3.4641. Mean = 3.3333. Left area = 0.463/]
+]);
+
+test("9231 FS 1.4 touch locates a quartile, certifies a cut and separates three centres",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsQuantilesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsQuantilesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Cut on support = 0.5");
+  await tap("Use the cubic CDF");
+  await touch(220);
+  await expect(report).toContainText("Cut on support = 0.7937");
+  await visit(6);
+  await tap("Raise the join");
+  await expect(report).toContainText("First branch.");
+  await touch(305);
+  await expect(report).toContainText("At the join.");
+  await visit(11);
+  await tap("Double the rate");
+  await expect(report).toContainText("Cut = 0.602");
+  await visit(16);
+  await expect(report).toContainText("Correct to three decimal places");
+  await tap("Target probability 0.499");
+  await expect(report).toContainText("Too high");
+  await tap("Decrease candidate index");
+  await expect(report).toContainText("Correct to three decimal places");
+  await visit(21);
+  await tap("Mark the mean");
+  await touch(220);
+  await expect(report).toContainText("Mode = 3. Median = 3. Mean = 3. Left area = 0.5");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

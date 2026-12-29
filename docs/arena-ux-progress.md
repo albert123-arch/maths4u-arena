@@ -5162,3 +5162,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 3, rows 2 and 4 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by symbolic integration, differentiation, one-sided limits, boundary matching and probability differences. Compared 26,820 earlier prompts and 5 FS bank files. Checked 1,429 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 192 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,805 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Continuous random variables · 1.4 Median, quartiles, percentiles and mode
+
+- Added `/lessons/9231/fs/percentiles-and-mode` and linked `stats_crv_quantiles`. Students invert cumulative levels, change a join, set an upper-tail limit, test both rounding boundaries and compare three centres of a moving triangular density. Widened the last tick gap in the magnified graph after the mobile check and reran its focused tests, build and browser checks.
+- FS SoW table 3, row 4 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact inversion, monotone brackets, integration and centroid comparisons. Compared 26,850 earlier prompts and 5 FS bank files. Checked 1,434 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 139 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,807 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
