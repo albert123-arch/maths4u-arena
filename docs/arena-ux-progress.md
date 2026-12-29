@@ -5309,3 +5309,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 5, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with exact fractions, an independent sum of squared counts over expectations and upper-tail probabilities. Compared 27,450 earlier prompts and 5 FS bank files. Checked 1,534 activity keys, 324 SVG states, 87 Night settings, 45 touch positions and 34 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,851 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS χ² tests · 3.3 Goodness of fit for specified discrete distributions
+
+- Added `/lessons/9231/fs/specified-discrete-models` and linked `stats_chi2_specified`. Learners change a stated probability, trace the first success, retain unobserved tail events and join both ends of a four-bit experiment.
+- FS SoW table 5, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with exact probability masses, complements, rational arithmetic and independent gamma tails. Compared 27,480 earlier prompts and 5 FS bank files. Checked 1,539 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 46 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,854 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.

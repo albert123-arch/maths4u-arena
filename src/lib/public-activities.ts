@@ -593,6 +593,7 @@ import {fsChooseTestLabs} from "./public-fs-choosing-statistical-tests-tools";
 import {fsInferenceProblemsLabs} from "./public-fs-mixed-inference-problems-tools";
 import {fsChiIntroductionLabs} from "./public-fs-introduction-to-chi-squared-tests-tools";
 import {fsChiPoolingLabs} from "./public-fs-combining-categories-tools";
+import {fsChiSpecifiedLabs} from "./public-fs-specified-discrete-models-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1182,6 +1183,7 @@ export const activities={
   ...fsInferenceProblemsLabs,
   ...fsChiIntroductionLabs,
   ...fsChiPoolingLabs,
+  ...fsChiSpecifiedLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

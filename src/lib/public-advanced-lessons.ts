@@ -312,6 +312,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fs/introduction-to-chi-squared-tests",id:"fsChiIntroduction",anchor:"show",topic:"stats_chi2_introduction"},
   {programme:"9231",paper:"fs",section:"3.2",name:"Combining categories and degrees of freedom",
     path:"/lessons/9231/fs/combining-categories",id:"fsChiPooling",anchor:"show",topic:"stats_chi2_pooling"},
+  {programme:"9231",paper:"fs",section:"3.3",name:"Goodness of fit for specified discrete distributions",
+    path:"/lessons/9231/fs/specified-discrete-models",id:"fsChiSpecified",anchor:"show",topic:"stats_chi2_specified"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

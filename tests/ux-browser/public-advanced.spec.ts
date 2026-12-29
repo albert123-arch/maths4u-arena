@@ -152,6 +152,7 @@ import {fsChooseTestDeck} from "../../src/lib/public-fs-choosing-statistical-tes
 import {fsInferenceProblemsDeck} from "../../src/lib/public-fs-mixed-inference-problems-deck";
 import {fsChiIntroductionDeck} from "../../src/lib/public-fs-introduction-to-chi-squared-tests-deck";
 import {fsChiPoolingDeck} from "../../src/lib/public-fs-combining-categories-deck";
+import {fsChiSpecifiedDeck} from "../../src/lib/public-fs-specified-discrete-models-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -242,6 +243,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsChiSpecifiedDeck,"Goodness of fit for specified discrete distributions · 1",[
+  [1,[6,1,2],/Each expectation = 50. χ² = 13.12. df = 3. Cut = 7.815. Reject/],
+  [6,[6,1,2],/Expected threes = 5.12. χ² = 13.6343. df = 3/],
+  [11,[6,1,2],/Last expectation = 12. χ² = 1.125. df = 3/],
+  [16,[6,1,2],/Last expectation = 8.03. χ² = 5.6957. df = 3/],
+  [21,[6,1,2],/Groups = 3. χ² = 6.4. df = 2. Cut = 5.991. Reject/]
+]);
+
+test("9231 FS 3.3 touch preserves complete support while changing the specified discrete model",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsChiSpecifiedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsChiSpecifiedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("χ² = 4. df = 3");
+  await tap("Repeat the counts twice");
+  await expect(report).toContainText("χ² = 8. df = 3. Cut = 7.815. Reject");
+  await visit(6);
+  await expect(report).toContainText("Expected threes = 10. χ² = 1.0667");
+  await tap("Specify a probability of 0.4");
+  await expect(report).toContainText("Expected threes = 5.12. χ² = 13.1713");
+  await visit(11);
+  await touch(390);
+  await expect(report).toContainText("χ² = 13.125. df = 4. Cut = 9.488. Reject");
+  await tap("Report four trials or more");
+  await expect(report).toContainText("χ² = 1.125. df = 3. Cut = 7.815. Do not reject");
+  await visit(16);
+  await expect(report).toContainText("Last expectation = 1.899. Expected count below 5");
+  await tap("Combine three and above");
+  await expect(report).toContainText("Last expectation = 8.03. χ² = 2.6513");
+  await touch(390);
+  await expect(report).toContainText("χ² = 7.8704. df = 3. Cut = 7.815. Reject");
+  await visit(21);
+  await tap("Join both extreme pairs");
+  await expect(report).toContainText("Groups = 3. χ² = 6.4. df = 2");
+  await touch(220);
+  await expect(report).toContainText("Cut = 5.991. Do not reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
