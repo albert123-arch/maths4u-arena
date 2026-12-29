@@ -3,6 +3,7 @@ export type Matrix2=[number,number,number,number];
 export type ProofPanel=
   |{kind:"steps";from:number;to:number;stride:1|2;seeds:number[];focus:number}
   |{kind:"square";side:number;corner:boolean}
+  |{kind:"range";first:number;cut:number;values:number[]}
   |{kind:"groups";rows:number[][];omitLast:boolean}
   |{kind:"bars";values:number[];labels:string[];mark:number;summary:string}
   |{kind:"cubeSquare";size:number;previous:boolean}

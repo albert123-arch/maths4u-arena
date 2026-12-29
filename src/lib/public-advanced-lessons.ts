@@ -284,6 +284,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/standard-summation-formulae",id:"fp1SeriesPowerSums",anchor:"show",topic:"fp1_series_power_sums"},
   {programme:"9231",paper:"fp1",section:"3.2",name:"Recognising patterns in series",
     path:"/lessons/9231/fp1/summation-patterns",id:"fp1SeriesPatterns",anchor:"show",topic:"fp1_series_patterns"},
+  {programme:"9231",paper:"fp1",section:"3.3",name:"Summations with different limits",
+    path:"/lessons/9231/fp1/summation-limits",id:"fp1SeriesLimits",anchor:"show",topic:"fp1_series_finite_sums"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

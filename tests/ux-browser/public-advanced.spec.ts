@@ -138,6 +138,7 @@ import {fp1InductionDerivativesDeck} from "../../src/lib/public-fp1-induction-de
 import {fp1InductionMixedDeck} from "../../src/lib/public-fp1-induction-mixed-deck";
 import {fp1SeriesPowerSumsDeck} from "../../src/lib/public-fp1-standard-summation-formulae-deck";
 import {fp1SeriesPatternsDeck} from "../../src/lib/public-fp1-summation-patterns-deck";
+import {fp1SeriesLimitsDeck} from "../../src/lib/public-fp1-summation-limits-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2923,6 +2924,57 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1SeriesLimitsDeck,"Summations with different limits · 1",[
+  [1,[6,1,2],/Kept = 2. Full = 40. Removed = 32. Sum = 8/],
+  [6,[6,1,2],/Kept = 3. Full = 1296. Removed = 225. Sum = 1071/],
+  [11,[6,1,2],/Kept = 7. Full = 78. Removed = 15. Sum = 63/],
+  [16,[6,1,2],/Direct = 218. Trial = 162. Lost = 56/],
+  [21,[6,1,2],/Original total = 271. Trial total = 139. Last base = 9/]
+]);
+
+test("9231 FP1 3.3 touch moves the cutoff over zero, changes powers and tests the first retained term",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1SeriesLimitsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1SeriesLimitsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),kept=svg.locator("[data-kept=true]");
+  await visit(1);
+  await expect(kept).toHaveCount(1);
+  await touch(50);
+  await expect(kept).toHaveCount(9);
+  await expect(report).toContainText("Removed = 0. Sum = 36.");
+  await tap("Extend the upper limit to seven");
+  await expect(kept).toHaveCount(10);
+  await visit(6);
+  await expect(kept).toHaveCount(5);
+  await tap("Switch to cubes");
+  await expect(report).toContainText("Removed = 36. Sum = 1260.");
+  await visit(11);
+  await tap("Include the term at n");
+  await expect(kept).toHaveCount(4);
+  await expect(report).toContainText("Sum = 18.");
+  await visit(16);
+  await tap("Subtract one extra term");
+  await expect(report).toContainText("Trial = 50. Lost = 12.");
+  await visit(21);
+  await tap("Keep the old summand by mistake");
+  await expect(report).toContainText("Original total = 126. Trial total = 54.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -5561,3 +5561,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 4, row 2 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by expanding polynomial terms and independently adding every signed group and its omitted entries. Compared 28,530 earlier prompts and 4 FP1 bank files. Checked 1,714 activity keys, 204 SVG states, 74 Night settings, 34 touch positions and 86 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,932 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Summation of series · 3.3 Summations with different limits
+
+- Added `/lessons/9231/fp1/summation-limits` and linked `fp1_series_finite_sums`. Moving an endpoint reveals which terms are removed. Students compare two prefixes with a direct total and test a proposed change of index against every original term.
+- FP1 SoW table 4, row 2 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by independent summation across fixed and moving endpoints, including equal limits, negative indices and a translated index. Compared 28,560 earlier prompts and 4 FP1 bank files. Checked 1,719 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 116 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,934 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 30 mappings and 22 local table checksums matched.

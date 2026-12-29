@@ -110,6 +110,28 @@ function Bounds({p}:{p:Extract<ProofPanel,{kind:"bounds"}>}){
     <text x="31" y="303">n</text>
   </>;
 }
+function Range({p}:{p:Extract<ProofPanel,{kind:"range"}>}){
+  const {first,cut,values}=p,total=values.reduce((a,b)=>a+b,0);
+  const removed=values.slice(0,cut).reduce((a,b)=>a+b,0),step=390/values.length;
+  const divide=25+step*cut;
+  return <>
+    <text x="220" y="63">Index range · {first+cut} to {first+values.length-1}</text>
+    <path d="M21 200H419" className={s.axis}/>
+    {values.map((v,h)=>{
+      const x=25+step*(h+.5),height=84*v/Math.max(1,...values),keep=h>=cut,col=keep?jade:copper;
+      return <g key={h} data-kept={keep}>
+        <rect x={x-step*.34} y={200-height} width={step*.68} height={height} stroke={col}
+          fill={col} fillOpacity={keep ? .3 : .03} strokeDasharray={keep?"":"4 4"}/>
+        <text x={x} y={190-height}>{v}</text>
+        <text x={x} y="226">{h+first}</text>
+      </g>;
+    })}
+    <path d={"M"+divide+" 85V235"} stroke={copper} strokeWidth="2"/>
+    <path d={"M"+divide+" 237v7H415v-7"} stroke={jade} strokeWidth="2" fill="none"/>
+    <text x="220" y="276">Full {total} · remove {removed}</text>
+    <text x="220" y="310">Keep {values.length-cut} · sum = {total-removed}</text>
+  </>;
+}
 function Groups({p}:{p:Extract<ProofPanel,{kind:"groups"}>}){
   const cols=p.rows[0].length,step=282/cols,last=p.rows.length-1;
   const x=(i:number)=>22+step*(i+.5);
@@ -212,7 +234,7 @@ export function ProofLab({trial:t,activity,values,change}:{
     <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
       lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
       {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
-        p.kind==="groups"?<Groups p={p}/>:p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
+        p.kind==="range"?<Range p={p}/>:p.kind==="groups"?<Groups p={p}/>:p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
         p.kind==="cycle"?<Cycle p={p}/>:p.kind==="matrices"?<Matrices p={p}/>:p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
     </RailPlot>
     <p>{t.guide}</p>
