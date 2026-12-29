@@ -168,6 +168,7 @@ import {fsNonparamMatchedDeck} from "../../src/lib/public-fs-matched-pairs-signe
 import {fsNonparamSignedNormalDeck} from "../../src/lib/public-fs-signed-rank-normal-approximation-deck";
 import {fsNonparamRankSumDeck} from "../../src/lib/public-fs-wilcoxon-rank-sum-tests-deck";
 import {fsNonparamRankNormalDeck} from "../../src/lib/public-fs-normal-rank-sum-tests-deck";
+import {fsNonparamCompareDeck} from "../../src/lib/public-fs-comparing-statistical-tests-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -258,6 +259,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsNonparamCompareDeck,"Comparing and evaluating statistical tests · 1",[
+  [1,[6,1,2],/Mean = 24.222. Median = 17. Positive signs = 4/],
+  [6,[6,1,2],/Sign p = 18 \/ 256. Signed-rank p = 28 \/ 256/],
+  [11,[6,1,2],/Mean difference = 2.1667. Sample variance = 616.5667/],
+  [16,[6,1,2],/Mean saving = 6 s. Order contribution = 3 s/],
+  [21,[6,1,2],/Sample size = 400. Expected mean = 55. Bias = 5/]
+]);
+
+test("9231 FS 4.9 touch compares two tests, diagnoses broken pairs and balances both sequences",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsNonparamCompareDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsNonparamCompareDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await tap("Raise the proposed median to 18.5");
+  await expect(report).toContainText("Positive signs = 4.");
+  await visit(6);
+  await expect(report).toContainText("Sign p = 9 / 256. Signed-rank p = 14 / 256.");
+  await touch(135);
+  await tap("Plan a two-sided comparison");
+  await expect(report).toContainText("Sign p = 18 / 256. Signed-rank p = 6 / 256.");
+  await visit(11);
+  await expect(report).toContainText("Sample variance = 12.5667");
+  await tap("Misalign the second column for diagnosis");
+  await expect(report).toContainText("Sample variance = 110.1667");
+  await visit(16);
+  await tap("Increase the practice benefit to six");
+  await expect(report).toContainText("Mean saving = 9 s.");
+  await touch(220);
+  await expect(report).toContainText("Mean saving = 3 s. Order contribution = 0 s.");
+  await visit(21);
+  await tap("Recruit ten times as many in each block");
+  await expect(report).toContainText("Sample size = 400. Expected mean = 55. Bias = 5.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

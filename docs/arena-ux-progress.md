@@ -5421,3 +5421,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 6, row 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by calculating the finite-population variance, integrating both tails and locating integer cutoffs. Compared 27,930 earlier prompts and 4 FS bank files. Checked 1,614 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 40 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,892 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Non-parametric tests · 4.9 Comparing and evaluating statistical tests
+
+- Added `/lessons/9231/fs/comparing-statistical-tests` and linked `stats_nonparam_comparison`. Students investigate discordant exact decisions, changes in paired precision, order effects and selection bias. The order model lets them balance a practice effect and see why a larger sample cannot repair the wrong population mix.
+- FS SoW table 6, rows 2, 3 and 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks from the signs and rank subsets, corrected sample variance, order averages and expected district weights. Compared 27,960 earlier prompts and 4 FS bank files. Checked 1,619 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 22 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,894 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

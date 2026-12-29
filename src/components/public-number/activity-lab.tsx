@@ -550,6 +550,7 @@ import {isFSNonparamMatchedModel} from "@/lib/public-fs-matched-pairs-signed-ran
 import {isFSNonparamSignedNormalModel} from "@/lib/public-fs-signed-rank-normal-approximation-tools";
 import {isFSNonparamRankSumModel} from "@/lib/public-fs-wilcoxon-rank-sum-tests-tools";
 import {isFSNonparamRankNormalModel} from "@/lib/public-fs-normal-rank-sum-tests-tools";
+import {isFSNonparamCompareModel} from "@/lib/public-fs-comparing-statistical-tests-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1265,6 +1266,7 @@ const FSNonparamMatchedLab=dynamic(()=>import("./fs-matched-pairs-signed-rank-te
 const FSNonparamSignedNormalLab=dynamic(()=>import("./fs-signed-rank-normal-approximation-lab"));
 const FSNonparamRankSumLab=dynamic(()=>import("./fs-wilcoxon-rank-sum-tests-lab"));
 const FSNonparamRankNormalLab=dynamic(()=>import("./fs-normal-rank-sum-tests-lab"));
+const FSNonparamCompareLab=dynamic(()=>import("./fs-comparing-statistical-tests-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1920,6 +1922,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFSNonparamSignedNormalModel(model))return <FSNonparamSignedNormalLab model={model} values={values} change={change}/>;
   if(isFSNonparamRankSumModel(model))return <FSNonparamRankSumLab model={model} values={values} change={change}/>;
   if(isFSNonparamRankNormalModel(model))return <FSNonparamRankNormalLab model={model} values={values} change={change}/>;
+  if(isFSNonparamCompareModel(model))return <FSNonparamCompareLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;
