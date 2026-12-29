@@ -4959,3 +4959,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 3, rows 2–4 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with symbolic derivatives, independent definite integrals and Simpson integration of the polynomial models. Compared 25,950 earlier prompts and 4 M1 bank files. Checked 1,284 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 140 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,747 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 92 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Kinematics of motion in a straight line · 2.5 Piecewise motion and two particles
+
+- Added `/lessons/9709/m1/piecewise-motion` and linked `orig_9709_m1_kin_piecewise`. Students carry velocity through joins, vary the braking point and compare positions and velocities with a shared clock. The delayed start and repeated meetings test candidate times.
+- M1 SoW table 3, rows 2, 3 and 5 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by integrating velocity on each stage, solving for signed separations and checking stage domains and endpoint velocities. Compared 25,980 earlier prompts and 4 M1 bank files. Checked 1,289 activity keys, 972 SVG states, 131 Night settings, 81 touch positions and 113 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,749 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 45 mappings and 22 local table checksums matched.
