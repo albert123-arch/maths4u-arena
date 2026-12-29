@@ -112,6 +112,7 @@ import {m1ResultantAccelerationDeck} from "../../src/lib/public-m1-resultant-acc
 import {m1VerticalLiftDeck} from "../../src/lib/public-m1-vertical-lift-forces-deck";
 import {m1RoughInclineDeck} from "../../src/lib/public-m1-rough-incline-deck";
 import {m1StraightConnectionsDeck} from "../../src/lib/public-m1-straight-line-connections-deck";
+import {m1PulleyModelsDeck} from "../../src/lib/public-m1-pulley-models-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -202,6 +203,65 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1PulleyModelsDeck,"Question 1 of 37",[
+  [1,[6,1,1,2],/B descends. Acceleration = 1.765 m\/s². T = 82.353 N/],
+  [6,[6,1,1,2],/B speeds up. Acceleration = 1.667 m\/s²/],
+  [11,[6,1,1,2],/Constant speed. Acceleration = 0 m\/s². T = 40 N/],
+  [16,[6,1,1,2],/Landing speed = 4.637 m\/s. Time = 0.527 s/],
+  [21,[6,1,1,2],/Taut. A speed = 3.75 m\/s/]
+]);
+
+test("9709 M1 4.5 touch tests the friction threshold and replays the change at landing",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1PulleyModelsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1PulleyModelsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  await visit(1);
+  await tap("Add 3 kg to A");
+  await expect(report).toContainText("B rises");
+  await visit(6);
+  await tap("Double A mass");
+  await expect(report).toContainText("Constant speed");
+  await touch(50);
+  await expect(report).toContainText("B slows");
+  await tap("B moving down");
+  await expect(report).toContainText("Balance");
+  await visit(11);
+  await tap("Rough slope");
+  await touch(220);
+  await expect(report).toContainText("Balance");
+  await visit(16);
+  await tap("Move 1 kg to B");
+  await expect(report).toContainText("Acceleration = 5 m/s²");
+  await visit(21);
+  await touch(50);
+  await expect(svg.locator("[data-string]")).toHaveAttribute("data-string","taut");
+  await tap("Landing");
+  await expect(report).toContainText("Slack. A speed = 2.5 m/s");
+  await tap("Play motion");
+  await expect(svg.locator("[data-string]")).toHaveAttribute("data-string","taut");
+  await expect(report).toContainText("Slack. A speed = 0 m/s. A rise = 1.563 m. B fall = 1.25 m. T = 0 N.");
+  await tap("Move 1 kg to B");
+  await tap("Double drop");
+  await tap("Highest point");
+  await expect(report).toContainText("A rise = 3.75 m");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

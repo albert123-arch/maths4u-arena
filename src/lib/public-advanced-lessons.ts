@@ -231,6 +231,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/m1/rough-incline",id:"m1RoughIncline",anchor:"show",topic:"orig_9709_m1_dyn_incline"},
   {programme:"9709",paper:"m1",section:"4.4",name:"Connected particles in a straight line",
     path:"/lessons/9709/m1/straight-line-connections",id:"m1StraightConnections",anchor:"show",topic:"orig_9709_m1_dyn_connections"},
+  {programme:"9709",paper:"m1",section:"4.5",name:"Pulley models and changes of constraint",
+    path:"/lessons/9709/m1/pulley-models",id:"m1PulleyModels",anchor:"show",topic:"orig_9709_m1_dyn_pulleys"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
