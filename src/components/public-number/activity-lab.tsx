@@ -515,6 +515,7 @@ import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
 import {isFSQuantilesModel} from "@/lib/public-fs-percentiles-and-mode-tools";
 import {isFSMomentsModel} from "@/lib/public-fs-expectations-and-variances-tools";
+import {isFSInfiniteModel} from "@/lib/public-fs-infinite-intervals-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1195,6 +1196,7 @@ const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
 const FSQuantilesLab=dynamic(()=>import("./fs-percentiles-and-mode-lab"));
 const FSMomentsLab=dynamic(()=>import("./fs-expectations-and-variances-lab"));
+const FSInfiniteLab=dynamic(()=>import("./fs-infinite-intervals-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1815,6 +1817,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;
   if(isFSQuantilesModel(model))return <FSQuantilesLab model={model} values={values} change={change}/>;
   if(isFSMomentsModel(model))return <FSMomentsLab model={model} values={values} change={change}/>;
+  if(isFSInfiniteModel(model))return <FSInfiniteLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

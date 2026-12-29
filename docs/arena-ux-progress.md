@@ -5176,3 +5176,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 3, row 3 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by symbolic moment integrals, minimisation, signed weights and independent variance calculations. Compared 26,880 earlier prompts and 5 FS bank files. Checked 1,439 activity keys, 294 SVG states, 89 Night settings, 49 touch positions and 173 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,809 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 39 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Continuous random variables · 1.6 Continuous distributions on infinite intervals
+
+- Added `/lessons/9231/fs/infinite-intervals` and linked `stats_crv_infinite`. Students distinguish a visible tail from its omitted part, check convergence after weighting and move through a finite block into an infinite tail. A two-sided model compares separate limits and reflected probabilities.
+- FS SoW table 3, rows 2–4 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic improper integration, explicit one-sided limits and numerical quadrature with analytic remainders. Compared 26,910 earlier prompts and 5 FS bank files. Checked 1,444 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 178 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,811 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

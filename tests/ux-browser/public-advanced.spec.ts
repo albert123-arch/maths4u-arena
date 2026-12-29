@@ -133,6 +133,7 @@ import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
 import {fsQuantilesDeck} from "../../src/lib/public-fs-percentiles-and-mode-deck";
 import {fsMomentsDeck} from "../../src/lib/public-fs-expectations-and-variances-deck";
+import {fsInfiniteDeck} from "../../src/lib/public-fs-infinite-intervals-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -223,6 +224,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsInfiniteDeck,"Continuous distributions on infinite intervals · 1",[
+  [1,[6,1,2],/Area to b = 0.7769. Remaining tail = 0.2231/],
+  [6,[6,1,2],/Visible tail = 0.0076. Beyond 5 = 0.008. Whole tail = 0.0156/],
+  [11,[6,1,2],/Partial second moment = 3.8918. No finite second moment/],
+  [16,[6,1,2],/Block kept = 0.5. Tail kept = 0.3333. Remaining = 0.1667/],
+  [21,[6,1,2],/Left probability = 0.9908. Reflected left probability = 0.0092/]
+]);
+
+test("9231 FS 1.6 touch retains unseen probability, varies a moment cutoff and reflects a left tail",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsInfiniteDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsInfiniteDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await tap("Halve the rate");
+  await expect(report).toContainText("Remaining tail = 0.3679");
+  await visit(6);
+  await touch(390);
+  await expect(report).toContainText("Visible tail = 0. Beyond 5 = 0.04");
+  await tap("Use the faster decay");
+  await expect(report).toContainText("Whole tail = 0.008");
+  await visit(11);
+  await expect(report).toContainText("Limit = 3");
+  await tap("Use the heavier tail");
+  await expect(report).toContainText("No finite second moment");
+  await visit(16);
+  await tap("Use a power tail");
+  await touch(220);
+  await expect(report).toContainText("Remaining = 0.25");
+  await visit(21);
+  await touch(178);
+  await expect(report).toContainText("Left probability = 0.1839");
+  await touch(262);
+  await expect(report).toContainText("Reflected left probability = 0.1839");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
