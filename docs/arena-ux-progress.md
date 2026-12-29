@@ -4987,3 +4987,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 4, rows 2 and 3 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving the momentum equation with a single outgoing velocity, checking all contact distances, velocity bounds and mass fractions. Compared 26,070 earlier prompts and 4 M1 bank files. Checked 1,304 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 71 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,755 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 23 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Momentum · 3.4 Approach, separation and compatible collision data
+
+- Added `/lessons/9709/m1/collision-data` and linked `orig_9709_m1_mom_compatibility`. Students adjust signed velocity arrows, compare incoming and reported totals and test whether the gap opens. They use the opening rate to determine two velocities and locate a strict bound.
+- M1 SoW table 4, rows 2 and 3 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using independent gap functions, simultaneous equations and boundary checks including zero and reversed inequalities on a signed axis. Compared 26,100 earlier prompts and 4 M1 bank files. Checked 1,309 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 111 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,757 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 31 mappings and 22 local table checksums matched.
