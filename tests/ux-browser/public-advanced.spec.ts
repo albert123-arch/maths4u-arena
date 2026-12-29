@@ -169,6 +169,7 @@ import {fsNonparamSignedNormalDeck} from "../../src/lib/public-fs-signed-rank-no
 import {fsNonparamRankSumDeck} from "../../src/lib/public-fs-wilcoxon-rank-sum-tests-deck";
 import {fsNonparamRankNormalDeck} from "../../src/lib/public-fs-normal-rank-sum-tests-deck";
 import {fsNonparamCompareDeck} from "../../src/lib/public-fs-comparing-statistical-tests-deck";
+import {fsNonparamMixedDeck} from "../../src/lib/public-fs-non-parametric-mixed-problems-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -259,6 +260,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsNonparamMixedDeck,"Mixed examination problems · 1",[
+  [1,[6,1,2],/S = 6. Exact p = 260 \/ 512/],
+  [6,[6,1,2],/P = 9. Q = 36. Exact p = 33 \/ 512/],
+  [11,[6,1,2],/Reversed A = 16. Cutoff = 11. Exact p = 52 \/ 126/],
+  [16,[6,1,2],/z = 1.2646. Approximate p = 0.103/],
+  [21,[6,1,2],/z = 2.0357. Approximate p = 0.04178/]
+]);
+
+test("9231 FS 4.10 touch compares the decisions in all five independent and matched investigations",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsNonparamMixedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsNonparamMixedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await tap("Allow either direction");
+  await expect(report).toContainText("20 / 512. Reject");
+  await touch(135);
+  await expect(report).toContainText("92 / 512. Do not reject");
+  await visit(6);
+  await tap("Reverse the change and alternative");
+  await expect(report).toContainText("P = 5. Q = 40. Exact p = 10 / 512.");
+  await visit(11);
+  await expect(report).toContainText("4 / 126. Reject");
+  await tap("Test for either shift");
+  await expect(report).toContainText("8 / 126. Do not reject");
+  await visit(16);
+  await expect(report).toContainText("z = -1.6682. Approximate p = 0.04764.");
+  await tap("Follow Q instead of P");
+  await expect(report).toContainText("z = 1.6682. Approximate p = 0.04764.");
+  await visit(21);
+  await expect(report).toContainText("0.04662. Reject");
+  await tap("Allow either shift");
+  await expect(report).toContainText("0.09324. Do not reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
