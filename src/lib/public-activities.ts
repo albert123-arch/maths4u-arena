@@ -554,6 +554,7 @@ import {m1VerticalLiftLabs} from "./public-m1-vertical-lift-forces-tools";
 import {m1RoughInclineLabs} from "./public-m1-rough-incline-tools";
 import {m1StraightConnectionsLabs} from "./public-m1-straight-line-connections-tools";
 import {m1PulleyModelsLabs} from "./public-m1-pulley-models-tools";
+import {m1WorkByForcesLabs} from "./public-m1-work-by-constant-forces-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1104,6 +1105,7 @@ export const activities={
   ...m1RoughInclineLabs,
   ...m1StraightConnectionsLabs,
   ...m1PulleyModelsLabs,
+  ...m1WorkByForcesLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

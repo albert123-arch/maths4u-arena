@@ -233,6 +233,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/m1/straight-line-connections",id:"m1StraightConnections",anchor:"show",topic:"orig_9709_m1_dyn_connections"},
   {programme:"9709",paper:"m1",section:"4.5",name:"Pulley models and changes of constraint",
     path:"/lessons/9709/m1/pulley-models",id:"m1PulleyModels",anchor:"show",topic:"orig_9709_m1_dyn_pulleys"},
+  {programme:"9709",paper:"m1",section:"5.1",name:"Work done by constant forces",
+    path:"/lessons/9709/m1/work-by-constant-forces",id:"m1WorkByForces",anchor:"show",topic:"orig_9709_m1_energy_work_done"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
@@ -336,6 +338,6 @@ function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot
 export const advancedBooks={
   p1:paperBook("p1",rootsPilot.subject.split(" · ")[1],{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation","8":"Integration"},pilotEntry("p1",rootsPilot,"1.1")),
   p3:paperBook("p3","Pure Mathematics 3",{"1":"Algebra","2":"Logarithmic and exponential functions","3":"Trigonometry","4":"Differentiation","5":"Integration","6":"Numerical solution of equations","7":"Vectors","8":"Differential equations","9":"Complex numbers"}),
-  m1:paperBook("m1","Mechanics",{"1":"Forces and equilibrium","2":"Kinematics of motion in a straight line","3":"Momentum","4":"Newton’s laws of motion"}),
+  m1:paperBook("m1","Mechanics",{"1":"Forces and equilibrium","2":"Kinematics of motion in a straight line","3":"Momentum","4":"Newton’s laws of motion","5":"Energy, work and power"}),
   s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1"))
 };

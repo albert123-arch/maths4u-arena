@@ -5036,3 +5036,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 5, rows 2–5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with independent simultaneous equations, friction limits and piecewise motion up to the apex. Compared 26,280 earlier prompts and 5 M1 bank files. Checked 1,339 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 75 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,769 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 64 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Energy, work and power · 5.1 Work done by constant forces
+
+- Added `/lessons/9709/m1/work-by-constant-forces` and linked `orig_9709_m1_energy_work_done`. Students rotate a force, reach a target work, retrace a rough route, reverse a slope and compare work by several forces.
+- M1 SoW table 6, row 2 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact projections, separate leg sums and independent vertical displacements. Compared 26,310 earlier prompts and 4 M1 bank files. Checked 1,344 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 62 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,771 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.
