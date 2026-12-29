@@ -4966,3 +4966,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 3, rows 2, 3 and 5 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by integrating velocity on each stage, solving for signed separations and checking stage domains and endpoint velocities. Compared 25,980 earlier prompts and 4 M1 bank files. Checked 1,289 activity keys, 972 SVG states, 131 Night settings, 81 touch positions and 113 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,749 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 45 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Momentum · 3.1 Signed linear momentum
+
+- Added `/lessons/9709/m1/signed-momentum` and linked `orig_9709_m1_mom_signed`. Students reverse an axis without changing motion, weigh 250 g blocks, hold momentum fixed and balance two signed arrows on a common scale.
+- M1 SoW table 4, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks from signed products and independent inverse equations, with mass conversions, physical arrow direction and every balance setting checked. Compared 26,010 earlier prompts and 4 M1 bank files. Checked 1,294 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 83 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,751 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 30 mappings and 22 local table checksums matched.

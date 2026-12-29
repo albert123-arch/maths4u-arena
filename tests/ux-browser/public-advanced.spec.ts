@@ -103,6 +103,7 @@ import {m1VelocityGraphsDeck} from "../../src/lib/public-m1-velocity-time-graphs
 import {m1ConstantAccelerationDeck} from "../../src/lib/public-m1-constant-acceleration-deck";
 import {m1VariableAccelerationDeck} from "../../src/lib/public-m1-variable-acceleration-deck";
 import {m1PiecewiseMotionDeck} from "../../src/lib/public-m1-piecewise-motion-deck";
+import {m1SignedMomentumDeck} from "../../src/lib/public-m1-signed-momentum-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -193,6 +194,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1SignedMomentumDeck,"Question 1 of 22",[
+  [1,[3,1,1,2],/Velocity = 3 m\/s. Momentum = 12 kg m\/s/],
+  [6,[3,1,1,2],/Mass = 1 kg. Velocity = -4 m\/s/],
+  [11,[3,1,1,2],/Velocity = -6 m\/s. Momentum = -24 kg m\/s/],
+  [16,[3,1,1,2],/Total = -3 kg m\/s/],
+  [21,[3,1,1,2],/Total = 9 kg m\/s/]
+]);
+
+test("9709 M1 3.1 touch flips the axis, weighs blocks and balances two momenta",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1SignedMomentumDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1SignedMomentumDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  await visit(1);
+  const arrow=svg.locator('[data-quantity="Momentum"] g');
+  const before=await arrow.getAttribute("transform");
+  await tap("Left positive");
+  await expect(report).toContainText("Momentum = -10 kg m/s");
+  await expect(arrow).toHaveAttribute("transform",before!);
+  await visit(6);
+  await tap("Double speed");
+  await expect(report).toContainText("Momentum = 3 kg m/s");
+  await visit(11);
+  await touch(390);
+  await expect(report).toContainText("Mass = 13 kg. Velocity = -0.923 m/s. Momentum = -12 kg m/s");
+  await visit(16);
+  await tap("Left positive");
+  await expect(report).toContainText("Total = -18 kg m/s");
+  await visit(21);
+  const zero=svg.locator('[data-quantity="Total"] [data-null-arrow]');
+  await expect(zero).toHaveCount(1);
+  await tap("Lighter B");
+  await expect(zero).toHaveCount(0);
+  await touch(220);
+  await expect(zero).toHaveCount(1);
+  await expect(report).toContainText("Total = 0 kg m/s");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
