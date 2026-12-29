@@ -146,6 +146,7 @@ import {fsIndependentTDeck} from "../../src/lib/public-fs-independent-t-tests-de
 import {fsPairedTDeck} from "../../src/lib/public-fs-paired-t-tests-deck";
 import {fsNormalDifferenceDeck} from "../../src/lib/public-fs-normal-tests-for-mean-differences-deck";
 import {fsMeanIntervalDeck} from "../../src/lib/public-fs-confidence-intervals-for-one-mean-deck";
+import {fsGapIntervalDeck} from "../../src/lib/public-fs-confidence-intervals-for-differences-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -236,6 +237,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsGapIntervalDeck,"Confidence intervals for differences in means · 1",[
+  [1,[6,1,2],/B − A = -2. Interval \[-3.960, -0.040\]. Width = 3.920/],
+  [6,[6,1,2],/SE = 1.4142. 95% interval \[-1.033, 5.033\]/],
+  [11,[6,1,2],/Approximate normal method. SE = 0.8969. Interval \[0.242, 3.758\]/],
+  [16,[6,1,2],/Mean change = 2. SE = 0.5. Interval \[0.612, 3.388\]. Excludes zero/],
+  [21,[6,1,2],/95% interval \[0.694, 5.306\]. Includes 1.5/]
+]);
+
+test("9231 FS 2.9 touch reflects signed boundaries, switches interval models and checks a practical threshold",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsGapIntervalDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsGapIntervalDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("[-4.960, -1.040]");
+  await tap("Report B minus A");
+  await expect(report).toContainText("[1.040, 4.960]");
+  await visit(6);
+  await tap("Raise B’s sample variance to 14");
+  await expect(report).toContainText("[-0.033, 6.033]");
+  await visit(11);
+  await expect(report).toContainText("Exact normal method. SE = 1.");
+  await tap("Use a large-sample estimate");
+  await expect(report).toContainText("Approximate normal method. SE = 0.8969.");
+  await visit(16);
+  await touch(305);
+  await expect(report).toContainText("Includes zero");
+  await tap("Halve the deviations in the gains");
+  await expect(report).toContainText("Excludes zero");
+  await visit(21);
+  await expect(report).toContainText("[0.694, 5.306]. Entirely above 0.");
+  await tap("Compare with a gap of 1.5");
+  await expect(report).toContainText("[0.694, 5.306]. Includes 1.5.");
+  await touch(390);
+  await expect(report).toContainText("[1.694, 6.306]. Entirely above 1.5.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
