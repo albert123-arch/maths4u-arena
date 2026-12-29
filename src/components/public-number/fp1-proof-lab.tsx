@@ -171,7 +171,7 @@ function Range({p}:{p:Extract<ProofPanel,{kind:"range"}>}){
       return <g key={h} data-kept={keep}>
         <rect x={x-step*.34} y={200-height} width={step*.68} height={height} stroke={col}
           fill={col} fillOpacity={keep ? .3 : .03} strokeDasharray={keep?"":"4 4"}/>
-        <text x={x} y={190-height}>{v}</text>
+        <text x={x} y={190-height} style={values.length>10&&v>=100?{fontSize:14}:undefined}>{v}</text>
         <text x={x} y="226">{h+first}</text>
       </g>;
     })}

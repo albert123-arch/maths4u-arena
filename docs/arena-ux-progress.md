@@ -5589,3 +5589,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 4, row 4 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact symbolic limits, direct sums, signed remainders and independent least-index searches. Compared 28,650 earlier prompts and 4 FP1 bank files. Checked 1,734 activity keys, 264 SVG states, 84 Night settings, 44 touch positions and 104 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,940 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 37 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Summation of series · 3.7 Mixed examination problems
+
+- Added `/lessons/9231/fp1/summation-mixed` and linked `fp1_series_mixed`. Students reuse a proved sum, recover an unknown numerator from an infinite series and justify an error threshold after changing the starting index. A mobile regression checks all twelve labels on the densest range chart.
+- FP1 SoW table 4, rows 2–4 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using polynomial identities, exact prefix differences, symbolic limits and a direct search for the first qualifying index. Compared 28,680 earlier prompts and 4 FP1 bank files. Checked 1,739 activity keys, 288 SVG states, 88 Night settings, 48 touch positions and 103 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,942 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 9 mappings and 22 local table checksums matched.

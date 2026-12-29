@@ -292,6 +292,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/advanced-method-of-differences",id:"fp1SeriesAdvancedDifferences",anchor:"show",topic:"fp1_series_advanced_differences"},
   {programme:"9231",paper:"fp1",section:"3.6",name:"Convergence and remainders",
     path:"/lessons/9231/fp1/series-convergence",id:"fp1SeriesConvergence",anchor:"show",topic:"fp1_series_convergence"},
+  {programme:"9231",paper:"fp1",section:"3.7",name:"Mixed examination problems",
+    path:"/lessons/9231/fp1/summation-mixed",id:"fp1SeriesMixed",anchor:"show",topic:"fp1_series_mixed"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

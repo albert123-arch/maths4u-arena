@@ -142,6 +142,7 @@ import {fp1SeriesLimitsDeck} from "../../src/lib/public-fp1-summation-limits-dec
 import {fp1SeriesDifferencesDeck} from "../../src/lib/public-fp1-method-of-differences-deck";
 import {fp1SeriesAdvancedDifferencesDeck} from "../../src/lib/public-fp1-advanced-method-of-differences-deck";
 import {fp1SeriesConvergenceDeck} from "../../src/lib/public-fp1-series-convergence-deck";
+import {fp1SeriesMixedDeck} from "../../src/lib/public-fp1-summation-mixed-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2927,6 +2928,64 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1SeriesMixedDeck,"Mixed examination problems · 1",[
+  [1,[6,1,2],/Indices = 6. Last = 108. Total = 273/],
+  [6,[6,1,2],/Indices = 7. Last = 420. Total = 1722/],
+  [11,[6,1,2],/Sum = 953\/1980. Limit = 47\/60. Tail = 299\/990/],
+  [16,[6,1,2],/Limit = 3. Target minus limit = -1\/2/],
+  [21,[6,1,2],/Tail = 1\/2. First passing index/]
+]);
+
+test("9231 FP1 3.7 touch links a prefix and an infinite sum to a shifted start and a strict error bound",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1SeriesMixedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1SeriesMixedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);
+  await tap("Add one to each second factor");
+  await expect(report).toContainText("Last = 48. Total = 90.");
+  await visit(6);
+  await tap("Retain the term at n");
+  await expect(report).toContainText("Total = 240.");
+  await touch(390);
+  const labels=svg.locator("[data-kept] text:first-of-type");
+  await expect(labels).toHaveCount(12);
+  await page.evaluate(()=>document.fonts.ready);
+  expect(await labels.evaluateAll(nodes=>{
+    const boxes=nodes.map(n=>n.getBoundingClientRect());
+    return boxes.every((b,k)=>!k||boxes[k-1].right<b.left);
+  })).toBe(true);
+  await visit(11);
+  await tap("Move the start to two");
+  await expect(report).toContainText("Limit = 47/60. Tail = 191/504.");
+  await visit(16);
+  await touch(330);
+  await expect(report).toContainText("Numerator = 15. Limit = 5/2.");
+  await tap("Start the series at zero");
+  await expect(report).toContainText("Limit = 15/2.");
+  await touch(130);
+  await expect(svg).toContainText("Exact match");
+  await visit(21);
+  await expect(report).toContainText("Fails the bound.");
+  await tap("Allow an error of exactly one half");
+  await expect(report).toContainText("First passing index.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
