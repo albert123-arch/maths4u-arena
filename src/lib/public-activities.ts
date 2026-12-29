@@ -577,6 +577,7 @@ import {fp1InductionBoundsLabs} from "./public-fp1-induction-bounds-tools";
 import {fp1InductionMatricesLabs} from "./public-fp1-induction-matrix-powers-tools";
 import {fp1InductionDerivativesLabs} from "./public-fp1-induction-derivatives-tools";
 import {fp1InductionMixedLabs} from "./public-fp1-induction-mixed-tools";
+import {fp1SeriesPowerSumsLabs} from "./public-fp1-standard-summation-formulae-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1200,6 +1201,7 @@ export const activities={
   ...fp1InductionMatricesLabs,
   ...fp1InductionDerivativesLabs,
   ...fp1InductionMixedLabs,
+  ...fp1SeriesPowerSumsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

@@ -136,6 +136,7 @@ import {fp1InductionBoundsDeck} from "../../src/lib/public-fp1-induction-bounds-
 import {fp1InductionMatricesDeck} from "../../src/lib/public-fp1-induction-matrix-powers-deck";
 import {fp1InductionDerivativesDeck} from "../../src/lib/public-fp1-induction-derivatives-deck";
 import {fp1InductionMixedDeck} from "../../src/lib/public-fp1-induction-mixed-deck";
+import {fp1SeriesPowerSumsDeck} from "../../src/lib/public-fp1-standard-summation-formulae-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2921,6 +2922,60 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1SeriesPowerSumsDeck,"Standard summation formulae · 1",[
+  [1,[6,1,2],/Last = 18. Sum = 63/],
+  [6,[6,1,2],/Last = 42. Sum = 112/],
+  [11,[6,1,2],/Full side = 21. Last cube = 216. Shaded area = 225/],
+  [16,[6,1,2],/Cubes = 441. Squares = -91. Linear = -42. Total = 308/],
+  [21,[6,1,2],/Trial total = 155. Target = 125. Target minus trial = -30/]
+]);
+
+test("9231 FP1 3.1 touch separates individual bars, a square layer and a variable coefficient",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1SeriesPowerSumsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1SeriesPowerSumsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);
+  await expect(report).toContainText("Last = 14. Sum = 38.");
+  await tap("Drop the constant");
+  await touch(390);
+  await expect(svg.locator("[data-summand]")).toHaveCount(8);
+  await expect(report).toContainText("Last = 24. Sum = 108.");
+  await visit(6);
+  await expect(report).toContainText("Sum = 55.");
+  await tap("Add the index to its square");
+  await expect(report).toContainText("Sum = 70.");
+  await visit(11);
+  await expect(svg.locator("[data-layer]")).toHaveCount(4);
+  await tap("Hide the final layer");
+  await expect(report).toContainText("Last cube = 64. Shaded area = 36.");
+  await visit(16);
+  await tap("Replace plus two by minus two");
+  await expect(report).toContainText("Squares = -14. Linear = -12. Total = 10.");
+  await visit(21);
+  await touch(177);
+  await expect(svg).toContainText("Exact match");
+  await tap("Raise the target by fifteen");
+  await expect(svg).toContainText("Increase b");
+  await tap("Increase coefficient");
+  await expect(svg).toContainText("Exact match");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

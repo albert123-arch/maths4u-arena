@@ -5547,3 +5547,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with finite differences, modular arithmetic, symbolic matrix products, derivatives and rational interval checks. Compared 28,470 earlier prompts and 5 FP1 bank files. Checked 1,704 activity keys, 258 SVG states, 83 Night settings, 43 touch positions and 134 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,928 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Summation of series · 3.1 Standard summation formulae
+
+- Added `/lessons/9231/fp1/standard-summation-formulae` and linked `fp1_series_power_sums`. Students identify a running index, add signed contributions after expanding a cubic, and recover a coefficient from a total. Removing an outer layer from a square shows why its area is a sum of cubes.
+- FP1 SoW table 4, row 2 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with symbolic summation, direct finite addition and exact coefficient recovery. Compared 28,500 earlier prompts and 4 FP1 bank files. Checked 1,709 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 93 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,930 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 22 mappings and 22 local table checksums matched.

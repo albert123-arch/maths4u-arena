@@ -110,6 +110,38 @@ function Bounds({p}:{p:Extract<ProofPanel,{kind:"bounds"}>}){
     <text x="31" y="303">n</text>
   </>;
 }
+function Bars({p}:{p:Extract<ProofPanel,{kind:"bars"}>}){
+  const {values,labels,mark,summary}=p,step=380/values.length;
+  const high=Math.max(0,...values),low=Math.min(0,...values);
+  const y=(v:number)=>231-143*(v-low)/(high-low||1),zero=y(0),w=Math.min(65,step*.65);
+  return <>
+    <path d={"M22 "+zero+" H418"} className={s.axis}/>
+    {values.map((v,i)=>{
+      const x=30+step*(i+.5),fill=i===mark?copper:jade;
+      return <g key={i} data-summand={v}>
+        <rect x={x-w/2} width={w} y={Math.min(zero,y(v))} height={Math.abs(zero-y(v))}
+          fill={fill} fillOpacity={i===mark ? .46 : .2} stroke={fill} strokeWidth="2"/>
+        <text x={x} y={y(v)+(v<0?22:-10)}>{v}</text>
+        <text x={x} y="280">{labels[i]}</text>
+      </g>;
+    })}
+    <text x="220" y="313">{summary}</text>
+  </>;
+}
+function CubeSquare({p}:{p:Extract<ProofPanel,{kind:"cubeSquare"}>}){
+  const {size,previous}=p,side=size*(size+1)/2;
+  return <>
+    {listFrom(1,size).map(r=>{
+      const outer=202*r*(r+1)/(2*side),inner=202*r*(r-1)/(2*side),last=r===size;
+      return <path key={r} data-layer={r**3} transform="translate(119 52)"
+        d={"M"+inner+" 0H"+outer+"V"+outer+"H0V"+inner+"H"+inner+"Z"}
+        stroke={last?copper:jade} strokeWidth="1.5" strokeDasharray={last&&previous?"5 3":""}
+        fill={last?copper:jade} fillOpacity={last?(previous?0:.48):r%2 ? .28 : .08}/>;
+    })}
+    <text x="220" y="284">Side {previous?side-size:side} · area {(previous?side-size:side)**2}</text>
+    <text x="220" y="313">Outer layer · {size}³ = {size**3}</text>
+  </>;
+}
 function Cycle({p}:{p:Extract<ProofPanel,{kind:"cycle"}>}){
   const points=[[220,77],[351,170],[220,263],[89,170]];
   return <>
@@ -156,6 +188,7 @@ export function ProofLab({trial:t,activity,values,change}:{
     <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
       lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
       {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
+        p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
         p.kind==="cycle"?<Cycle p={p}/>:p.kind==="matrices"?<Matrices p={p}/>:p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
     </RailPlot>
     <p>{t.guide}</p>
