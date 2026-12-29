@@ -5281,3 +5281,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 4, rows 5 and 7 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by reversing exact interval calculations, checking minimum integers and evaluating independent t and normal quantiles. Compared 27,330 earlier prompts and 4 FS bank files. Checked 1,514 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 41 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,841 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Inference using normal and t-distributions · 2.11 Choosing and evaluating statistical tests
+
+- Added `/lessons/9231/fs/choosing-statistical-tests` and linked `stats_inference_choose_test`. Students compare known and estimated spread, measure the effect of discarding pairing, check both sample sizes and calculate the actual size of a rule that chooses a direction after seeing the sign.
+- FS SoW table 4, row 4 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by reconstructing paired and independent estimates from raw data, integrating rejection regions and checking the planned alternatives. Compared 27,360 earlier prompts and 4 FS bank files. Checked 1,519 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 26 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,843 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 10 mappings and 22 local table checksums matched.

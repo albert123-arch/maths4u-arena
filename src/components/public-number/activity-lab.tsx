@@ -530,6 +530,7 @@ import {isFSNormalDifferenceModel} from "@/lib/public-fs-normal-tests-for-mean-d
 import {isFSMeanIntervalModel} from "@/lib/public-fs-confidence-intervals-for-one-mean-tools";
 import {isFSGapIntervalModel} from "@/lib/public-fs-confidence-intervals-for-differences-tools";
 import {isFSIntervalProblemsModel} from "@/lib/public-fs-further-interval-problems-tools";
+import {isFSChooseTestModel} from "@/lib/public-fs-choosing-statistical-tests-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1225,6 +1226,7 @@ const FSNormalDifferenceLab=dynamic(()=>import("./fs-normal-tests-for-mean-diffe
 const FSMeanIntervalLab=dynamic(()=>import("./fs-confidence-intervals-for-one-mean-lab"));
 const FSGapIntervalLab=dynamic(()=>import("./fs-confidence-intervals-for-differences-lab"));
 const FSIntervalProblemsLab=dynamic(()=>import("./fs-further-interval-problems-lab"));
+const FSChooseTestLab=dynamic(()=>import("./fs-choosing-statistical-tests-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1860,6 +1862,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFSMeanIntervalModel(model))return <FSMeanIntervalLab model={model} values={values} change={change}/>;
   if(isFSGapIntervalModel(model))return <FSGapIntervalLab model={model} values={values} change={change}/>;
   if(isFSIntervalProblemsModel(model))return <FSIntervalProblemsLab model={model} values={values} change={change}/>;
+  if(isFSChooseTestModel(model))return <FSChooseTestLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

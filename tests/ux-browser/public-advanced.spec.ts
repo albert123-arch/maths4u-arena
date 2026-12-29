@@ -148,6 +148,7 @@ import {fsNormalDifferenceDeck} from "../../src/lib/public-fs-normal-tests-for-m
 import {fsMeanIntervalDeck} from "../../src/lib/public-fs-confidence-intervals-for-one-mean-deck";
 import {fsGapIntervalDeck} from "../../src/lib/public-fs-confidence-intervals-for-differences-deck";
 import {fsIntervalProblemsDeck} from "../../src/lib/public-fs-further-interval-problems-deck";
+import {fsChooseTestDeck} from "../../src/lib/public-fs-choosing-statistical-tests-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -238,6 +239,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsChooseTestDeck,"Choosing and evaluating statistical tests · 1",[
+  [1,[6,1,2],/One-sample t, df = 5. Cuts = ±2.571. Do not reject/],
+  [6,[6,1,2],/Invalid independent calculation. SE = 4.4385. Statistic = 0.2253/],
+  [11,[6,1,2],/Separate SE = 0.3266. Pooled SE = 0.3266/],
+  [16,[6,1,2],/Estimated variance = 0.2544. Share from B = 98.25%/],
+  [21,[6,1,2],/Actual size = 10%. Cuts = ±1.645. Invalid rule: Do not reject/]
+]);
+
+test("9231 FS 2.11 touch uses the stated design, exposes invalid pairing assumptions and counts both tails",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsChooseTestDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsChooseTestDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Exact normal. Cuts = ±1.960. Reject");
+  await tap("Increase design setting");
+  await expect(report).toContainText("One-sample t, df = 5. Cuts = ±2.571. Do not reject");
+  await tap("Increase design setting");
+  await tap("Increase distance index");
+  await expect(report).toContainText("Paired t, df = 5. Cut = -2.015. Reject");
+  await visit(6);
+  await expect(report).toContainText("Statistic = 2.8284");
+  await tap("Show the mistaken independent calculation");
+  await expect(report).toContainText("Invalid independent calculation. SE = 4.4385. Statistic = 0.4506.");
+  await visit(11);
+  await touch(50);
+  await tap("Use equal sample variance estimates");
+  await expect(report).toContainText("Separate SE = 0.6325. Pooled SE = 0.9678.");
+  await visit(16);
+  await expect(report).toContainText("Share from B = 96.15%");
+  await tap("Use 900 readings in A");
+  await expect(report).toContainText("Share from B = 99.56%");
+  await visit(21);
+  await expect(report).toContainText("Invalid rule: Reject");
+  await tap("Inspect the incorrect rule");
+  await expect(report).toContainText("Actual size = 5%. Cuts = ±1.960. Do not reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
