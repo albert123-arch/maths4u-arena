@@ -558,6 +558,7 @@ import {isFSPgfExtractModel} from "@/lib/public-fs-probabilities-from-pgfs-tools
 import {isFSPgfMomentsModel} from "@/lib/public-fs-pgf-mean-and-variance-tools";
 import {isFSPgfSumsModel} from "@/lib/public-fs-independent-sums-tools";
 import {isFSPgfTransformModel} from "@/lib/public-fs-pgf-transformations-tools";
+import {isFSPgfCopiesModel} from "@/lib/public-fs-repeated-observations-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1281,6 +1282,7 @@ const FSPgfExtractLab=dynamic(()=>import("./fs-probabilities-from-pgfs-lab"));
 const FSPgfMomentsLab=dynamic(()=>import("./fs-pgf-mean-and-variance-lab"));
 const FSPgfSumsLab=dynamic(()=>import("./fs-independent-sums-lab"));
 const FSPgfTransformLab=dynamic(()=>import("./fs-pgf-transformations-lab"));
+const FSPgfCopiesLab=dynamic(()=>import("./fs-repeated-observations-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1944,6 +1946,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFSPgfMomentsModel(model))return <FSPgfMomentsLab model={model} values={values} change={change}/>;
   if(isFSPgfSumsModel(model))return <FSPgfSumsLab model={model} values={values} change={change}/>;
   if(isFSPgfTransformModel(model))return <FSPgfTransformLab model={model} values={values} change={change}/>;
+  if(isFSPgfCopiesModel(model))return <FSPgfCopiesLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

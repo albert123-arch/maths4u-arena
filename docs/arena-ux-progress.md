@@ -5477,3 +5477,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 7, rows 2 and 4 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks through symbolic substitutions, Laurent coefficients and direct squared deviations. Compared 28,170 earlier prompts and 5 FS bank files. Checked 1,654 activity keys, 228 SVG states, 78 Night settings, 38 touch positions and 110 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,908 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 63 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FS Probability generating functions · 5.7 Repeated independent observations
+
+- Added `/lessons/9231/fs/repeated-observations` and linked `stats_pgf_copies`. Students locate support gaps, group compositions of a total, fix a final success and reconstruct one draw from the first two coefficients of a cube.
+- FS SoW table 7, rows 2, 3 and 4 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact polynomial powers, ordered arrangements, waiting time coefficients and inverse equations. Compared 28,200 earlier prompts and 5 FS bank files. Checked 1,659 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 73 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,910 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 55 mappings and 22 local table checksums matched.
