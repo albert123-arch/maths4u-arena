@@ -130,6 +130,7 @@ import {fp1CommonPerpendicularDeck} from "../../src/lib/public-fp1-common-perpen
 import {fp1MixedVectorsDeck} from "../../src/lib/public-fp1-mixed-vector-problems-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
+import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -220,6 +221,62 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsCumulativeDeck,"Cumulative distribution functions · 1",[
+  [1,[6,1,2],/Area to cut = 1. Cumulative height = 1. Right tail = 0/],
+  [6,[6,1,2],/First slope = 0.25. Second slope = 0.375. F\(3\) = 1/],
+  [11,[6,1,2],/Cumulative height = 0.9844. Slope from the support = 0.1875/],
+  [16,[6,1,2],/F\(3\) = 0.875. Probability from 1 to 2 = 0. Last slope = 0.125/],
+  [21,[6,1,2],/Change at join = 0.25. Point mass at 1/]
+]);
+
+test("9231 FS 1.3 touch transfers an area, compares a slope and repairs a cumulative jump",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsCumulativeDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsCumulativeDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Area to cut = 0.25");
+  await tap("Show the CDF");
+  await expect(report).toContainText("Cumulative height = 0.25");
+  await touch(347);
+  await expect(report).toContainText("Right tail = 0.");
+  await visit(6);
+  await tap("Reduce the first density");
+  await expect(report).toContainText("F(1) = 0.25");
+  await touch(220);
+  await expect(report).toContainText("F(2) = 0.625");
+  await visit(11);
+  await tap("Reflect the density");
+  await expect(report).toContainText("Cumulative height = 0.875. Slope from the support = 0.75");
+  await visit(16);
+  await tap("Move mass to the left");
+  await expect(report).toContainText("F(1.5) = 0.75");
+  await tap("Increase cut index");
+  await expect(report).toContainText("F(2) = 0.75");
+  await visit(21);
+  await expect(report).toContainText("Point mass at 1");
+  await touch(135);
+  await expect(report).toContainText("Downward step");
+  await touch(220);
+  await tap("Curve the second branch");
+  await expect(report).toContainText("Continuous CDF for a density");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

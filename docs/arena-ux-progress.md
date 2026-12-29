@@ -5155,3 +5155,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 3, row 2 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by separate branch integrals, exact continuity equations and independent product calculations. Compared 26,790 earlier prompts and 5 FS bank files. Checked 1,424 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 218 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,803 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Continuous random variables · 1.3 Cumulative distribution functions
+
+- Added `/lessons/9231/fs/cumulative-distribution` and linked `stats_crv_cdf`. Students switch between a shaded probability and its CDF, carry an earlier area across a join, compare a tangent with its ordinate and distinguish a plateau from a forbidden jump.
+- FS SoW table 3, rows 2 and 4 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic integration, differentiation, one-sided limits, boundary matching and probability differences. Compared 26,820 earlier prompts and 5 FS bank files. Checked 1,429 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 192 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,805 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.
