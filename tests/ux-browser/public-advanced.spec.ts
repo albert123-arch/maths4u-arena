@@ -132,6 +132,7 @@ import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
 import {fsQuantilesDeck} from "../../src/lib/public-fs-percentiles-and-mode-deck";
+import {fsMomentsDeck} from "../../src/lib/public-fs-expectations-and-variances-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -222,6 +223,61 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsMomentsDeck,"Expectations and variances of functions · 1",[
+  [1,[6,1,2],/Partial moment = 0.1582. Full moment = 0.5/],
+  [6,[6,1,2],/Mean = 0.6667. Squared error expectation = 0.0833. Excess = 0.0278/],
+  [11,[6,1,2],/E\(Y\) = 0.5. E\(Y²\) = 0.3333. Variance = 0.0833/],
+  [16,[6,1,2],/First piece = 0.25. Second piece = 0.1979. Sum = 0.4479/],
+  [21,[6,1,2],/Partial moment = 1.5938. Full moment = 2.5/]
+]);
+
+test("9231 FS 1.5 touch finds the optimal centre and squares the complete output without squaring the density",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsMomentsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsMomentsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await touch(220);
+  await expect(report).toContainText("Partial moment = 0.0833");
+  await tap("Use the square weight");
+  await expect(report).toContainText("Full moment = 0.5");
+  await visit(6);
+  await touch(220);
+  await expect(report).toContainText("At minimum");
+  await tap("Use the rising density");
+  await expect(report).toContainText("Excess = 0.0278");
+  await touch(277);
+  await expect(report).toContainText("At minimum");
+  await visit(11);
+  await expect(report).toContainText("E(Y) = -1. E(Y²) = 1.3333");
+  await tap("Show squared output");
+  await touch(390);
+  await expect(report).toContainText("E(Y) = 1. E(Y²) = 1.3333. Variance = 0.3333");
+  await visit(16);
+  await expect(report).toContainText("Sum = 0.75");
+  await tap("Use second moment");
+  await expect(report).toContainText("Sum = 0.8333");
+  await visit(21);
+  await expect(report).toContainText("Full moment = 1.5556");
+  await tap("Square the root output");
+  await expect(report).toContainText("Full moment = 2.5");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

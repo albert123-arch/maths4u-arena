@@ -5169,3 +5169,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 3, row 4 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by exact inversion, monotone brackets, integration and centroid comparisons. Compared 26,850 earlier prompts and 5 FS bank files. Checked 1,434 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 139 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,807 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Continuous random variables · 1.5 Expectations and variances of functions
+
+- Added `/lessons/9231/fs/expectations-and-variances` and linked `stats_crv_moments`. Students accumulate moments, minimise squared prediction error, reverse a signed scale and integrate across jumps. A root display, reciprocal and payment model check the full output rule.
+- FS SoW table 3, row 3 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic moment integrals, minimisation, signed weights and independent variance calculations. Compared 26,880 earlier prompts and 5 FS bank files. Checked 1,439 activity keys, 294 SVG states, 89 Night settings, 49 touch positions and 173 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,809 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 39 mappings and 22 local table checksums matched.
