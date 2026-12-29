@@ -45,5 +45,13 @@ export function StatisticsLab({trial:t,activity,values,change}:{
     <Modes view={view} choose={i=>change(2,i)}/>
     {view>0&&<p>{t.hint}</p>}
     {view===2&&<p data-stat-report>{t.report}</p>}
+    {view===2&&t.table&&<table>
+      <caption>{t.table.caption}</caption>
+      <thead><tr>{t.table.head.map(label=><th scope="col" key={label}>{label}</th>)}</tr></thead>
+      <tbody>{t.table.rows.map(([label,...cells])=><tr key={label}>
+        <th scope="row">{label}</th>
+        {cells.map((value,i)=><td key={i}>{value}</td>)}
+      </tr>)}</tbody>
+    </table>}
   </div>;
 }

@@ -6,6 +6,7 @@ export type Chart={
   curves:Curve[];shades?:Band[];marks?:Mark[];
 };
 export type GraphTrial={
+  table?:{caption:string;head:string[];rows:string[][]};
   title:string;formula:string;caption:string;guide:string;hint:string;report:string;chart:Chart;
 };
 export const show=(x:number,places=4)=>String(Number(x.toFixed(places)));

@@ -5295,3 +5295,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 4, rows 2–5 and 7 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks through exact variance reconstructions, joint summaries, independent t and normal probabilities and reverse interval calculations. Compared 27,390 earlier prompts and 4 FS bank files. Checked 1,524 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 38 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,845 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS χ² tests · 3.1 Introduction to chi-squared tests
+
+- Added `/lessons/9231/fs/introduction-to-chi-squared-tests` and linked `stats_chi2_introduction`. Students compare paired bars, check each contribution in a semantic table and move a statistic through an upper rejection region. Checked eight table views at two widths including Night.
+- FS SoW table 5, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact frequency identities and independent gamma probabilities for all 30 tabulated critical values. Compared 27,420 earlier prompts and 5 FS bank files. Checked 1,529 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 38 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,848 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

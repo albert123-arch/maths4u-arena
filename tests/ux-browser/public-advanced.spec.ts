@@ -150,6 +150,7 @@ import {fsGapIntervalDeck} from "../../src/lib/public-fs-confidence-intervals-fo
 import {fsIntervalProblemsDeck} from "../../src/lib/public-fs-further-interval-problems-deck";
 import {fsChooseTestDeck} from "../../src/lib/public-fs-choosing-statistical-tests-deck";
 import {fsInferenceProblemsDeck} from "../../src/lib/public-fs-mixed-inference-problems-deck";
+import {fsChiIntroductionDeck} from "../../src/lib/public-fs-introduction-to-chi-squared-tests-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -240,6 +241,62 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsChiIntroductionDeck,"Introduction to chi-squared tests · 1",[
+  [1,[6,1,2],/Expected counts = 26.667, 26.667, 26.667. Total before rounding = 80/],
+  [6,[6,1,2],/Receiving group = 1.8. Group 3 = 1.2. χ² = 3/],
+  [11,[6,1,2],/Each expectation = 40. χ² = 10.4. df = 3. Cut = 7.815. Reject/],
+  [16,[6,1,2],/χ² = 8. df = 4. Cut = 9.488. Do not reject/],
+  [21,[6,1,2],/χ² = 8.0667. df = 2. Cut = 9.210. Do not reject/]
+]);
+
+test("9231 FS 3.1 touch compares frequencies and contributions before choosing the upper-tail reference",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsChiIntroductionDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsChiIntroductionDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]"),table=lab.getByRole("table");
+  await visit(1);
+  await expect(table.getByRole("columnheader")).toHaveCount(4);
+  await touch(305);
+  await expect(report).toContainText("Expected counts = 20, 40, 20");
+  await tap("Use equal probabilities");
+  await expect(table.getByRole("cell",{name:"26.667",exact:true})).toHaveCount(3);
+  await fits(page);
+  await visit(6);
+  await expect(report).toContainText("Receiving group = 3.6. Group 3 = 1.2.");
+  await tap("Transfer into the second group");
+  await expect(report).toContainText("Receiving group = 1.8. Group 3 = 1.2.");
+  await visit(11);
+  await expect(report).toContainText("χ² = 5.2. df = 3. Cut = 7.815. Do not reject");
+  await tap("Double every count");
+  await expect(report).toContainText("χ² = 10.4. df = 3. Cut = 7.815. Reject");
+  await visit(16);
+  await expect(table).toHaveCount(0);
+  await expect(report).toContainText("Cut = 5.991. Reject");
+  await tap("Use four degrees of freedom");
+  await expect(report).toContainText("Cut = 9.488. Do not reject");
+  await visit(21);
+  await expect(report).toContainText("Cut = 5.991. Reject");
+  await tap("Use a 1% level");
+  await expect(report).toContainText("Cut = 9.210. Do not reject");
+  await touch(390);
+  await expect(report).toContainText("Cut = 9.210. Reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
