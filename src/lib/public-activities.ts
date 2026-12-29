@@ -614,6 +614,7 @@ import {fsNonparamMixedLabs} from "./public-fs-non-parametric-mixed-problems-too
 import {fsPgfIntroLabs} from "./public-fs-probability-generating-functions-tools";
 import {fsPgfStandardLabs} from "./public-fs-standard-distribution-pgfs-tools";
 import {fsPgfExtractLabs} from "./public-fs-probabilities-from-pgfs-tools";
+import {fsPgfMomentsLabs} from "./public-fs-pgf-mean-and-variance-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1224,6 +1225,7 @@ export const activities={
   ...fsPgfIntroLabs,
   ...fsPgfStandardLabs,
   ...fsPgfExtractLabs,
+  ...fsPgfMomentsLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

@@ -173,6 +173,7 @@ import {fsNonparamMixedDeck} from "../../src/lib/public-fs-non-parametric-mixed-
 import {fsPgfIntroDeck} from "../../src/lib/public-fs-probability-generating-functions-deck";
 import {fsPgfStandardDeck} from "../../src/lib/public-fs-standard-distribution-pgfs-deck";
 import {fsPgfExtractDeck} from "../../src/lib/public-fs-probabilities-from-pgfs-deck";
+import {fsPgfMomentsDeck} from "../../src/lib/public-fs-pgf-mean-and-variance-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -263,6 +264,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsPgfMomentsDeck,"All moments needed for a variance",[
+  [1,[6,1,2],/Value = 2.25. At one = 3.75/],
+  [6,[6,1,2],/Mean = 4.5. G″\(1\) = 16.875. Variance = 1.125/],
+  [11,[6,1,2],/Variance = 1.111111/],
+  [16,[6,1,2],/c = 0.4. a = 0. Mean = 1.2/],
+  [21,[6,1,2],/G″\(1\) = 5. Variance = 3/]
+]);
+
+test("9231 FS 5.4 touch checks derivative order, fixed means, impossible masses and a tangent",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsPgfMomentsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsPgfMomentsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("At one = 1.75.");
+  await tap("Use the second derivative");
+  await expect(report).toContainText("At one = 3.75.");
+  await touch(50);
+  await expect(report).toContainText("Value = 0. At one = 3.75.");
+  await visit(6);
+  await expect(report).toContainText("Mean = 3.");
+  await tap("Change p to 0.75");
+  await expect(report).toContainText("Mean = 1. G″(1) = 0.75. Variance = 0.75.");
+  await visit(11);
+  await expect(report).toContainText("Mean = 1.5.");
+  await tap("Count trials including success");
+  await expect(report).toContainText("Mean = 2.5. G″(1) = 7.5. Variance = 3.75.");
+  await visit(16);
+  await tap("Raise the mean to 1.2");
+  await expect(report).toContainText("Variance = 0.36.");
+  await touch(50);
+  await expect(report).toContainText("Invalid law.");
+  await visit(21);
+  await expect(report).toContainText("Variance = 0.5.");
+  await tap("Use endpoints zero and four");
+  await expect(report).toContainText("Variance = 2.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

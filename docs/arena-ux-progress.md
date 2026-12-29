@@ -5456,3 +5456,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 7, row 2 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with exact derivatives at zero, partial fractions and direct tail calculations. Compared 28,080 earlier prompts and 5 FS bank files. Checked 1,639 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 107 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,902 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 29 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FS Probability generating functions · 5.4 Expected value, variance and unknown parameters
+
+- Added `/lessons/9231/fs/pgf-mean-and-variance` and linked `stats_pgf_moments`. Students inspect differentiated terms and a waiting-time tangent, compare equal means, reconstruct a three-point count and reject a negative probability.
+- FS SoW table 7, rows 2 and 3 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic differentiation, direct weighted deviations and independent inverse equations. Compared 28,110 earlier prompts and 5 FS bank files. Checked 1,644 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 101 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,904 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 63 mappings and 22 local table checksums matched.
