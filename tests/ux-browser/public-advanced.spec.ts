@@ -109,6 +109,7 @@ import {m1CoalescenceDeck} from "../../src/lib/public-m1-coalescence-deck";
 import {m1CollisionDataDeck} from "../../src/lib/public-m1-collision-data-deck";
 import {m1SuccessiveImpactsDeck} from "../../src/lib/public-m1-successive-impacts-deck";
 import {m1ResultantAccelerationDeck} from "../../src/lib/public-m1-resultant-acceleration-deck";
+import {m1VerticalLiftDeck} from "../../src/lib/public-m1-vertical-lift-forces-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -199,6 +200,61 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1VerticalLiftDeck,"Question 1 of 21",[
+  [1,[11,1,1,2],/Reaction = 900 N/],
+  [6,[11,1,1,2],/Velocity after 1 s = -5.5 m\/s/],
+  [11,[11,1,1,2],/Load acceleration = 8.333 m\/s²/],
+  [16,[11,1,1,2],/Contact lost. Gap = 0.5 m/],
+  [21,[11,1,1,2],/Braking. Displacement = -53 m/]
+]);
+
+test("9709 M1 4.2 touch distinguishes free fall from separation and tests braking on descent",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1VerticalLiftDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1VerticalLiftDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  await visit(1);
+  await tap("Moving down");
+  await expect(report).toContainText("Reaction = 400 N");
+  await visit(6);
+  await tap("Start downwards");
+  await expect(report).toContainText("Speed increasing");
+  await visit(11);
+  await tap("60 kg load");
+  await expect(report).toContainText("Load acceleration = -1.667 m/s²");
+  await visit(16);
+  const gap=svg.locator("[data-gap]");
+  await expect(gap).toHaveAttribute("data-gap","0");
+  await expect(report).toContainText("Zero reaction");
+  await touch(390);
+  await expect(gap).toHaveAttribute("data-gap","0.25");
+  await tap("Wait 1 second");
+  await expect(gap).toHaveAttribute("data-gap","1");
+  await visit(21);
+  await tap("Descend");
+  await tap("Double acceleration");
+  await touch(333);
+  await expect(report).toContainText("Reaction = 600 N");
+  await expect(report).toContainText("Braking");
+  await touch(390);
+  await expect(report).toContainText("At rest. Displacement = -54 m");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

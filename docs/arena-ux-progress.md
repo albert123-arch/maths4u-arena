@@ -5008,3 +5008,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 5, rows 2 and 3 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with independent signed force equations, symbolic integration of velocity and tests across all possible and impossible resistance settings. Compared 26,160 earlier prompts and 5 M1 bank files. Checked 1,319 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 83 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,761 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 35 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Newton’s laws of motion · 4.2 Vertical motion and lift forces
+
+- Added `/lessons/9709/m1/vertical-lift-forces` and linked `orig_9709_m1_dyn_vertical`. Students distinguish travel from acceleration, invert a scale reading, separate the floor and load after contact loss and trace a three-stage lift journey on a fixed height scale.
+- M1 SoW table 5, rows 2–4 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using independent vertical force equations, relative displacements and signed areas through all stages of the lift trip. Compared 26,190 earlier prompts and 5 M1 bank files. Checked 1,324 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 109 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,763 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 33 mappings and 22 local table checksums matched.
