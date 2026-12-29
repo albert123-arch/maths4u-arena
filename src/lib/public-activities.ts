@@ -588,6 +588,7 @@ import {fsPairedTLabs} from "./public-fs-paired-t-tests-tools";
 import {fsNormalDifferenceLabs} from "./public-fs-normal-tests-for-mean-differences-tools";
 import {fsMeanIntervalLabs} from "./public-fs-confidence-intervals-for-one-mean-tools";
 import {fsGapIntervalLabs} from "./public-fs-confidence-intervals-for-differences-tools";
+import {fsIntervalProblemsLabs} from "./public-fs-further-interval-problems-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1172,6 +1173,7 @@ export const activities={
   ...fsNormalDifferenceLabs,
   ...fsMeanIntervalLabs,
   ...fsGapIntervalLabs,
+  ...fsIntervalProblemsLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

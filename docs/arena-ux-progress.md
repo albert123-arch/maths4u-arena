@@ -5274,3 +5274,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 4, row 7 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using independent calculations for pooled, normal and paired standard errors, quantiles and checks of reflected limits. Compared 27,300 earlier prompts and 4 FS bank files. Checked 1,509 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 38 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,839 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 25 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Inference using normal and t-distributions · 2.10 Further confidence interval problems
+
+- Added `/lessons/9231/fs/further-interval-problems` and linked `stats_inference_interval_problems`. Students work backwards from displayed limits, replace a multiplier, check the preceding integer in a sample-size calculation and match proposed gaps to two-sided tests.
+- FS SoW table 4, rows 5 and 7 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by reversing exact interval calculations, checking minimum integers and evaluating independent t and normal quantiles. Compared 27,330 earlier prompts and 4 FS bank files. Checked 1,514 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 41 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,841 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
