@@ -159,6 +159,7 @@ import {fsChiNormalDeck} from "../../src/lib/public-fs-normal-goodness-of-fit-de
 import {fsChiIndependenceDeck} from "../../src/lib/public-fs-contingency-tables-deck";
 import {fsChiMergingDeck} from "../../src/lib/public-fs-combining-rows-and-columns-deck";
 import {fsChiReverseDeck} from "../../src/lib/public-fs-interpretation-and-reverse-problems-deck";
+import {fsChiMixedDeck} from "../../src/lib/public-fs-mixed-chi-squared-tests-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -249,6 +250,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsChiMixedDeck,"Mixed examination problems · 1",[
+  [1,[6,1,2],/Source and channel. χ² = 0.9448. df = 2/],
+  [6,[6,1,2],/Fitted p = 0.5. χ² = 1.75. df = 2/],
+  [11,[6,1,2],/Fully specified. χ² = 11.6687. df = 3/],
+  [16,[6,1,2],/Test groups = 2. χ² = 7.2. df = 2. Cut = 5.991. Reject/],
+  [21,[6,1,2],/First expectation = 10. χ² = 15.6. df = 2/]
+]);
+
+test("9231 FS 3.10 touch selects a test, fits from raw summaries and keeps the classification after pooling",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsChiMixedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsChiMixedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Overall fit. χ² = 6.075. df = 2. Cut = 5.991. Reject");
+  await tap("Test independence by source");
+  await expect(report).toContainText("Source and channel. χ² = 0.2283. df = 2. Cut = 5.991. Do not reject");
+  await expect(lab.getByRole("table")).toContainText("14 / 14.5");
+  await visit(6);
+  await expect(report).toContainText("Expected count below 5");
+  await tap("Join four and later");
+  await expect(report).toContainText("χ² = 1.75. df = 2");
+  await visit(11);
+  await expect(report).toContainText("χ² = 3.9422. df = 1. Cut = 3.841. Reject");
+  await tap("Specify both parameters in advance");
+  await expect(report).toContainText("χ² = 3.9422. df = 3. Cut = 7.815. Do not reject");
+  await visit(16);
+  await tap("Combine both delay groups");
+  await expect(report).toContainText("χ² = 7.2. df = 2. Cut = 5.991. Reject");
+  await touch(220);
+  await expect(report).toContainText("χ² = 3.2. df = 2. Cut = 5.991. Do not reject");
+  await visit(21);
+  await expect(report).toContainText("χ² = 3.4667. df = 2. Cut = 5.991. Do not reject");
+  await tap("Use a double-sized sample");
+  await expect(report).toContainText("χ² = 6.9333. df = 2. Cut = 5.991. Reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
