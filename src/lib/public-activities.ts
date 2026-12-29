@@ -570,6 +570,7 @@ import {fp1SkewDistanceLabs} from "./public-fp1-skew-line-distance-tools";
 import {fp1CommonPerpendicularLabs} from "./public-fp1-common-perpendicular-tools";
 import {fp1MixedVectorsLabs} from "./public-fp1-mixed-vector-problems-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
+import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1136,6 +1137,7 @@ export const activities={
   ...fp1CommonPerpendicularLabs,
   ...fp1MixedVectorsLabs,
   ...fsDensityLabs,
+  ...fsPiecewiseDensityLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

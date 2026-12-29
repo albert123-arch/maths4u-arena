@@ -511,6 +511,7 @@ import {isFP1SkewDistanceModel} from "@/lib/public-fp1-skew-line-distance-tools"
 import {isFP1CommonPerpendicularModel} from "@/lib/public-fp1-common-perpendicular-tools";
 import {isFP1MixedVectorsModel} from "@/lib/public-fp1-mixed-vector-problems-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
+import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1187,6 +1188,7 @@ const FP1SkewDistanceLab=dynamic(()=>import("./fp1-skew-line-distance-lab"));
 const FP1CommonPerpendicularLab=dynamic(()=>import("./fp1-common-perpendicular-lab"));
 const FP1MixedVectorsLab=dynamic(()=>import("./fp1-mixed-vector-problems-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
+const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1803,6 +1805,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFP1CommonPerpendicularModel(model))return <FP1CommonPerpendicularLab model={model} values={values} change={change}/>;
   if(isFP1MixedVectorsModel(model))return <FP1MixedVectorsLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
+  if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

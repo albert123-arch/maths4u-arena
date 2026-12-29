@@ -266,6 +266,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/mixed-vector-problems",id:"fp1MixedVectors",anchor:"show",topic:"fp1_vectors_parameters"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
+  {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
+    path:"/lessons/9231/fs/piecewise-density",id:"fsPiecewiseDensity",anchor:"show",topic:"stats_crv_piecewise_pdf"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

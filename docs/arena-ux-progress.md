@@ -5148,3 +5148,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 3, row 2 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by symbolic integration, including support boundaries, sign tests, competing denominators and independent trials. Compared 26,760 earlier prompts and 5 FS bank files. Checked 1,419 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 148 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,801 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Continuous random variables · 1.2 Piecewise probability density functions
+
+- Added `/lessons/9231/fs/piecewise-density` and linked `stats_crv_piecewise_pdf`. Students reassign a join, normalise a triangle and plateau, move a peak, trace a gap and restrict a two-sided density. Exercises distinguish a conditional event from independent observations.
+- FS SoW table 3, row 2 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by separate branch integrals, exact continuity equations and independent product calculations. Compared 26,790 earlier prompts and 5 FS bank files. Checked 1,424 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 218 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,803 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

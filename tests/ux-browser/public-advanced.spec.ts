@@ -129,6 +129,7 @@ import {fp1SkewDistanceDeck} from "../../src/lib/public-fp1-skew-line-distance-d
 import {fp1CommonPerpendicularDeck} from "../../src/lib/public-fp1-common-perpendicular-deck";
 import {fp1MixedVectorsDeck} from "../../src/lib/public-fp1-mixed-vector-problems-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
+import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -219,6 +220,61 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsPiecewiseDensityDeck,"Piecewise probability density functions · 1",[
+  [1,[6,1,2],/Height = 0.75. Left area = 0.625/],
+  [6,[6,1,2],/Triangle = 0.5. Plateau = 1.5. Total = 2/],
+  [11,[6,1,2],/Slopes = 0.1667 and -0.5. Area to cut = 0.75/],
+  [16,[6,1,2],/First area = 0.6667. Second area = 0.1667. Total = 0.8333/],
+  [21,[6,1,2],/Overlap = 0.75. Reference = 0.875. Probability = 0.8571/]
+]);
+
+test("9231 FS 1.2 touch moves the join, rescales the pieces and compares a gap with a conditional event",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsPiecewiseDensityDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsPiecewiseDensityDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Height = 0.75. Left area = 0.25");
+  await tap("Assign join to left");
+  await expect(report).toContainText("Height = 0.25. Left area = 0.25");
+  await visit(6);
+  await touch(220);
+  await expect(report).toContainText("Valid density");
+  await tap("Raise the plateau");
+  await expect(report).toContainText("Adjust the scale");
+  await tap("Decrease scale index");
+  await expect(report).toContainText("Valid density");
+  await visit(11);
+  await tap("Move peak to 3");
+  await touch(305);
+  await expect(report).toContainText("Area to cut = 0.75");
+  await visit(16);
+  await tap("Increase cut index");
+  await expect(report).toContainText("Total = 0.3333");
+  await tap("Increase cut index");
+  await expect(report).toContainText("Total = 0.6667");
+  await visit(21);
+  await tap("Keep only x above 0.5");
+  await expect(report).toContainText("Probability = 0.8571");
+  await touch(135);
+  await expect(report).toContainText("Overlap = 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
