@@ -246,6 +246,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/m1/power-and-driving-force",id:"m1DrivingPower",anchor:"show",topic:"orig_9709_m1_energy_power"},
   {programme:"9231",paper:"fp1",section:"6.1",name:"Vector fundamentals and scalar product",
     path:"/lessons/9231/fp1/vector-fundamentals",id:"fp1VectorBasics",anchor:"show",topic:"fp1_vectors_fundamentals"},
+  {programme:"9231",paper:"fp1",section:"6.2",name:"Vector product and geometrical applications",
+    path:"/lessons/9231/fp1/vector-product",id:"fp1VectorProduct",anchor:"show",topic:"fp1_vectors_products"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

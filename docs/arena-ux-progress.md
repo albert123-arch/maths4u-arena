@@ -5078,3 +5078,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by reconstructing columns, angles and projections with exact vector arithmetic. Compared 26,460 earlier prompts and 5 FP1 bank files. Checked 1,369 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 132 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,781 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FP1 Vectors · 6.2 Vector product and geometrical applications
+
+- Added `/lessons/9231/fp1/vector-product` and linked `fp1_vectors_products`. Students can reverse the order, select a unit normal from either side and collapse or shear a parallelogram. The checks cover the basis orientation, both dot products and the magnitude identity.
+- FP1 SoW table 8, rows 3–4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using independent symbolic cross products and exact areas. Compared 26,490 earlier prompts and 5 FP1 bank files. Checked 1,374 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 116 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,783 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 22 mappings and 22 local table checksums matched.
