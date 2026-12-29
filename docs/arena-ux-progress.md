@@ -5540,3 +5540,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by symbolic differentiation of the identities and independent substitution at specific orders. Compared 28,440 earlier prompts and 5 FP1 bank files. Checked 1,699 activity keys, 252 SVG states, 82 Night settings, 42 touch positions and 118 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,926 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Proof by induction · 7.8 Conjectures and mixed examination problems
+
+- Added `/lessons/9231/fp1/induction-mixed` and linked `fp1_induction_mixed`. A false polynomial correction survives the first three checks. Five experiments ask students to find the failure, preserve a remainder, explain a matrix sign, update polynomial coefficients and infer monotonicity from a proven bound.
+- FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with finite differences, modular arithmetic, symbolic matrix products, derivatives and rational interval checks. Compared 28,470 earlier prompts and 5 FP1 bank files. Checked 1,704 activity keys, 258 SVG states, 83 Night settings, 43 touch positions and 134 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,928 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

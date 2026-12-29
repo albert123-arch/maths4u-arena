@@ -135,6 +135,7 @@ import {fp1InductionRecurrencesDeck} from "../../src/lib/public-fp1-induction-re
 import {fp1InductionBoundsDeck} from "../../src/lib/public-fp1-induction-bounds-deck";
 import {fp1InductionMatricesDeck} from "../../src/lib/public-fp1-induction-matrix-powers-deck";
 import {fp1InductionDerivativesDeck} from "../../src/lib/public-fp1-induction-derivatives-deck";
+import {fp1InductionMixedDeck} from "../../src/lib/public-fp1-induction-mixed-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2920,6 +2921,58 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1InductionMixedDeck,"Conjectures and mixed examination problems · 1",[
+  [1,[6,1,2],/Sum = 321. Claim = 381. Excess = 60/],
+  [6,[6,1,2],/Term = 3643. Remainder = 3/],
+  [11,[6,1,2],/New lower row = 129, -1. Selected entry = -1/],
+  [16,[6,1,2],/Polynomial = 30. Change = 12. Next = 42/],
+  [21,[6,1,2],/Term ≈ 2.88364. Gap ≈ -0.11636/]
+]);
+
+test("9231 FP1 7.8 touch finds the first false prediction and changes the hypothesis in linked problems",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1InductionMixedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1InductionMixedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);
+  await tap("Add a term vanishing at 1, 2 and 3");
+  await expect(report).toContainText("Sum = 17. Claim = 17.");
+  await tap("Increase index");
+  await expect(report).toContainText("Sum = 49. Claim = 55. Excess = 6.");
+  await visit(6);
+  await tap("Change the start to three");
+  await expect(report).toContainText("Term = 43. Remainder = 3.");
+  await touch(177);
+  await expect(report).toContainText("Term = 133. Remainder = 5.");
+  await visit(11);
+  await expect(report).toContainText("Selected entry = 3.");
+  await tap("Track the lower right");
+  await expect(report).toContainText("Selected entry = 1.");
+  await visit(16);
+  await tap("Evaluate at one");
+  await expect(report).toContainText("Polynomial = 0. Change = 2. Next = 2.");
+  await visit(21);
+  await tap("Start at five halves");
+  await expect(report).toContainText("Gap ≈ -0.5.");
+  await tap("Increase index");
+  await expect(report).toContainText("Gap ≈ -0.4.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
