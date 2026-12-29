@@ -172,6 +172,7 @@ import {fsNonparamCompareDeck} from "../../src/lib/public-fs-comparing-statistic
 import {fsNonparamMixedDeck} from "../../src/lib/public-fs-non-parametric-mixed-problems-deck";
 import {fsPgfIntroDeck} from "../../src/lib/public-fs-probability-generating-functions-deck";
 import {fsPgfStandardDeck} from "../../src/lib/public-fs-standard-distribution-pgfs-deck";
+import {fsPgfExtractDeck} from "../../src/lib/public-fs-probabilities-from-pgfs-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -262,6 +263,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsPgfExtractDeck,"Recovering probabilities from PGFs · geometric coefficient",[
+  [1,[6,1,2],/Binomial index = 4. Coefficient = 0.041152/],
+  [6,[6,1,2],/Pairs of indices = 7. Coefficient = 0.004268/],
+  [11,[6,1,2],/Selected = 0.987446/],
+  [16,[6,1,2],/Selected = 0.984832/],
+  [21,[6,1,2],/Through 6 = 0.875/]
+]);
+
+test("9231 FS 5.3 touch picks expanded coefficients and distinguishes the two parity supports",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsPgfExtractDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsPgfExtractDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Binomial index = 2.");
+  await tap("Add all earlier terms");
+  await expect(report).toContainText("Selected = 0.790123.");
+  await touch(390);
+  await expect(report).toContainText("Outside support. Coefficient = 0. Selected = 1.");
+  await visit(6);
+  await expect(report).toContainText("Pairs of indices = 3.");
+  await tap("Add all earlier terms");
+  await expect(report).toContainText("Selected = 0.888889.");
+  await visit(11);
+  await tap("Add all earlier terms");
+  await expect(report).toContainText("Selected = 0.496229.");
+  await visit(16);
+  await tap("Add all earlier terms");
+  await expect(report).toContainText("Selected = 0.611111.");
+  await visit(21);
+  await expect(report).toContainText("No even term. Coefficient = 0. Through 4 = 0.6875.");
+  await tap("Use the even dispenser count");
+  await expect(report).toContainText("Coefficient = 0.25. Through 4 = 0.75.");
+  await touch(305);
+  await expect(report).toContainText("Through 6 = 0.875.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

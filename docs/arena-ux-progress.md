@@ -5449,3 +5449,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 7, row 2 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by symbolic expansions, limits and independently summing coefficient probabilities. Compared 28,050 earlier prompts and 5 FS bank files. Checked 1,634 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 83 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,900 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 29 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FS Probability generating functions · 5.3 Recovering probabilities from PGFs
+
+- Added `/lessons/9231/fs/probabilities-from-pgfs` and linked `stats_pgf_coefficients`. Students collect powers after a shift, expand a repeated factor, combine polynomial and exponential terms, separate simple fractions and switch between two parity supports.
+- FS SoW table 7, row 2 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with exact derivatives at zero, partial fractions and direct tail calculations. Compared 28,080 earlier prompts and 5 FS bank files. Checked 1,639 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 107 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,902 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 29 mappings and 22 local table checksums matched.
