@@ -5001,3 +5001,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 4, rows 2 and 3 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with separate momentum equations, gap functions and 3,220 positions across the animated trajectories. Compared 26,130 earlier prompts and 4 M1 bank files. Checked 1,314 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 61 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,759 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 33 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Newton’s laws of motion · 4.1 Resultant force and acceleration
+
+- Added `/lessons/9709/m1/resultant-acceleration` and linked `orig_9709_m1_dyn_resultant`. Students distinguish weight from horizontal force, reverse the positive axis, test a requested acceleration against passive resistance and plot the motion up to rest.
+- M1 SoW table 5, rows 2 and 3 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with independent signed force equations, symbolic integration of velocity and tests across all possible and impossible resistance settings. Compared 26,160 earlier prompts and 5 M1 bank files. Checked 1,319 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 83 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,761 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 35 mappings and 22 local table checksums matched.

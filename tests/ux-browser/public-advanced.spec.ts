@@ -108,6 +108,7 @@ import {m1DirectCollisionsDeck} from "../../src/lib/public-m1-direct-collisions-
 import {m1CoalescenceDeck} from "../../src/lib/public-m1-coalescence-deck";
 import {m1CollisionDataDeck} from "../../src/lib/public-m1-collision-data-deck";
 import {m1SuccessiveImpactsDeck} from "../../src/lib/public-m1-successive-impacts-deck";
+import {m1ResultantAccelerationDeck} from "../../src/lib/public-m1-resultant-acceleration-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -198,6 +199,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1ResultantAccelerationDeck,"Question 1 of 24",[
+  [1,[9,1,1,2],/Weight = 120 N/],
+  [6,[9,1,1,2],/Resultant = -2 N. Acceleration = -0.5 m\/s²/],
+  [11,[9,1,1,2],/Resistance = 3 N/],
+  [16,[9,1,1,2],/Speed after 1 s = 8.5 m\/s/],
+  [21,[9,1,1,2],/s = 64.125 m/]
+]);
+
+test("9709 M1 4.1 touch reverses the axis and tests the limit of a passive resistance",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1ResultantAccelerationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1ResultantAccelerationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  await visit(1);
+  await tap("Add 2 kg");
+  await expect(report).toContainText("Weight = 100 N");
+  await visit(6);
+  await tap("Left positive");
+  await expect(report).toContainText("Acceleration = -3 m/s²");
+  await expect(svg).toContainText("Speed increasing");
+  await visit(11);
+  await touch(390);
+  await expect(report).toContainText("Resistance = 0 N");
+  await tap("Double drive");
+  await expect(report).toContainText("Impossible with resistance alone");
+  await expect(svg).toContainText("Extra forward force needed: 6 N");
+  await visit(16);
+  await tap("Halve initial speed");
+  await expect(report).toContainText("Speed after 1 s = 6 m/s");
+  await visit(21);
+  await touch(390);
+  const motion=lab.locator("[data-motion-report]");
+  await expect(motion).toContainText("v = 0 m/s · s = 36 m");
+  await tap("Triple drive");
+  await expect(motion).toContainText("v = 24 m/s · s = 108 m");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

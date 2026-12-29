@@ -490,6 +490,7 @@ import {isM1DirectCollisionsModel} from "@/lib/public-m1-direct-collisions-tools
 import {isM1CoalescenceModel} from "@/lib/public-m1-coalescence-tools";
 import {isM1CollisionDataModel} from "@/lib/public-m1-collision-data-tools";
 import {isM1SuccessiveImpactsModel} from "@/lib/public-m1-successive-impacts-tools";
+import {isM1ResultantAccelerationModel} from "@/lib/public-m1-resultant-acceleration-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1145,6 +1146,7 @@ const M1DirectCollisionsLab=dynamic(()=>import("./m1-direct-collisions-lab"));
 const M1CoalescenceLab=dynamic(()=>import("./m1-coalescence-lab"));
 const M1CollisionDataLab=dynamic(()=>import("./m1-collision-data-lab"));
 const M1SuccessiveImpactsLab=dynamic(()=>import("./m1-successive-impacts-lab"));
+const M1ResultantAccelerationLab=dynamic(()=>import("./m1-resultant-acceleration-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1740,6 +1742,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isM1CoalescenceModel(model))return <M1CoalescenceLab model={model} values={values} change={change}/>;
   if(isM1CollisionDataModel(model))return <M1CollisionDataLab model={model} values={values} change={change}/>;
   if(isM1SuccessiveImpactsModel(model))return <M1SuccessiveImpactsLab model={model} values={values} change={change}/>;
+  if(isM1ResultantAccelerationModel(model))return <M1ResultantAccelerationLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;
