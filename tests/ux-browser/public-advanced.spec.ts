@@ -143,6 +143,7 @@ import {fsCriticalRegionsDeck} from "../../src/lib/public-fs-critical-regions-de
 import {fsOneSampleDeck} from "../../src/lib/public-fs-one-sample-t-tests-deck";
 import {fsPooledVarianceDeck} from "../../src/lib/public-fs-pooled-variance-deck";
 import {fsIndependentTDeck} from "../../src/lib/public-fs-independent-t-tests-deck";
+import {fsPairedTDeck} from "../../src/lib/public-fs-paired-t-tests-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -233,6 +234,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsPairedTDeck,"Paired t-tests · 1",[
+  [1,[6,1,2],/Difference = 2. Mean difference = -0.8889. Pairs = 9/],
+  [6,[6,1,2],/Mean = 2. Within sum = 80. Variance estimate = 20. SE = 2/],
+  [11,[6,1,2],/Σxy = 1192. Σd² = 372. Mean change = 4. Sample variance = 73/],
+  [16,[6,1,2],/t = -2. Boundary = 1.860. p = 0.95974. Do not reject/],
+  [21,[6,1,2],/SE = 1. t = 2. Critical mean gain = 3.132. Do not reject/]
+]);
+
+test("9231 FS 2.6 touch preserves real pairs, exposes broken matches and reflects the rejection region",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsPairedTDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsPairedTDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await touch(178);
+  await expect(report).toContainText("Difference = 0.");
+  await tap("Define before minus after");
+  await expect(report).toContainText("Mean difference = -0.8889");
+  await visit(6);
+  await tap("Increase spread setting");
+  await expect(report).toContainText("Variance estimate = 20");
+  await tap("Increase spread setting");
+  await expect(report).toContainText("Variance estimate = 0. SE = 0.");
+  await visit(11);
+  await expect(report).toContainText("Σxy = 1188. Σd² = 40.");
+  await tap("Reverse the after list");
+  await expect(report).toContainText("Σxy = 1052. Σd² = 312. Mean change = 2.");
+  await visit(16);
+  await expect(report).toContainText("t = -2.25. Boundary = -1.860. p = 0.02728. Reject");
+  await tap("Define a saving as positive");
+  await expect(report).toContainText("t = 2.25. Boundary = 1.860. p = 0.02728. Reject");
+  await visit(21);
+  await expect(report).toContainText("Critical mean gain = 3.132. Do not reject");
+  await tap("Require an extra point");
+  await expect(report).toContainText("Critical mean gain = 2.132. Reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

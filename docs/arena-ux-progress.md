@@ -5246,3 +5246,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 4, rows 3 and 4 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact pooled estimates, variance propagation and independent incomplete-beta probabilities. Compared 27,180 earlier prompts and 4 FS bank files. Checked 1,489 activity keys, 324 SVG states, 87 Night settings, 45 touch positions and 51 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,831 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Inference using normal and t-distributions · 2.6 Paired t-tests
+
+- Added `/lessons/9231/fs/paired-t-tests` and linked `stats_inference_paired`. Students inspect linked observations, deliberately break the matching to see which statistics change, then reflect a directional test and assess a practical improvement target.
+- FS SoW table 4, row 4 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using paired raw data, product identities, exact variance estimates and independent Student tail calculations with the supplied rounded areas. Compared 27,210 earlier prompts and 4 FS bank files. Checked 1,494 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 44 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,833 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 25 mappings and 22 local table checksums matched.
