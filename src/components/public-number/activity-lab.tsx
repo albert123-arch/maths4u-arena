@@ -522,6 +522,7 @@ import {isFSPiecewiseTransformModel} from "@/lib/public-fs-piecewise-transformat
 import {isFSMixedContinuousModel} from "@/lib/public-fs-mixed-continuous-variables-tools";
 import {isFSSamplingModel} from "@/lib/public-fs-sampling-distributions-tools";
 import {isFSCriticalRegionsModel} from "@/lib/public-fs-critical-regions-tools";
+import {isFSOneSampleModel} from "@/lib/public-fs-one-sample-t-tests-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1209,6 +1210,7 @@ const FSPiecewiseTransformLab=dynamic(()=>import("./fs-piecewise-transformations
 const FSMixedContinuousLab=dynamic(()=>import("./fs-mixed-continuous-variables-lab"));
 const FSSamplingLab=dynamic(()=>import("./fs-sampling-distributions-lab"));
 const FSCriticalRegionsLab=dynamic(()=>import("./fs-critical-regions-lab"));
+const FSOneSampleLab=dynamic(()=>import("./fs-one-sample-t-tests-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1836,6 +1838,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFSMixedContinuousModel(model))return <FSMixedContinuousLab model={model} values={values} change={change}/>;
   if(isFSSamplingModel(model))return <FSSamplingLab model={model} values={values} change={change}/>;
   if(isFSCriticalRegionsModel(model))return <FSCriticalRegionsLab model={model} values={values} change={change}/>;
+  if(isFSOneSampleModel(model))return <FSOneSampleLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

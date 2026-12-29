@@ -288,6 +288,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fs/sampling-distributions",id:"fsSampling",anchor:"show",topic:"stats_inference_sampling"},
   {programme:"9231",paper:"fs",section:"2.2",name:"Hypothesis testing and critical regions",
     path:"/lessons/9231/fs/critical-regions",id:"fsCriticalRegions",anchor:"show",topic:"stats_inference_hypotheses"},
+  {programme:"9231",paper:"fs",section:"2.3",name:"Student’s t-distribution and one-sample tests",
+    path:"/lessons/9231/fs/one-sample-t-tests",id:"fsOneSample",anchor:"show",topic:"stats_inference_one_sample"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

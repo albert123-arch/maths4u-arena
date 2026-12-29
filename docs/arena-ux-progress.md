@@ -5225,3 +5225,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 4, rows 2 and 4 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by high-precision normal probabilities, inverse quantiles and direct area integration. Compared 27,090 earlier prompts and 4 FS bank files. Checked 1,474 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 73 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,823 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Inference using normal and t-distributions · 2.3 Student’s t-distribution and one-sample tests
+
+- Added `/lessons/9231/fs/one-sample-t-tests` and linked `stats_inference_one_sample`. Students compare the normal and Student tails, locate cumulative table columns, estimate uncertainty from five readings and test for a fall or a change in a mean.
+- FS SoW table 4, row 2 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact sample calculations, independent incomplete-beta tail probabilities and numerical quadrature. Compared 27,120 earlier prompts and 4 FS bank files. Checked 1,479 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 59 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,826 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 21 mappings and 22 local table checksums matched.
