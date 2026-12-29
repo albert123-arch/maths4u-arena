@@ -117,6 +117,7 @@ import {m1WorkByForcesDeck} from "../../src/lib/public-m1-work-by-constant-force
 import {m1KineticPotentialDeck} from "../../src/lib/public-m1-kinetic-and-potential-energy-deck";
 import {m1WorkEnergyDeck} from "../../src/lib/public-m1-work-energy-principle-deck";
 import {m1EnergyStagesDeck} from "../../src/lib/public-m1-energy-in-stages-deck";
+import {m1DrivingPowerDeck} from "../../src/lib/public-m1-power-and-driving-force-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -207,6 +208,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1DrivingPowerDeck,"Question 1 of 28",[
+  [1,[6,1,1,2],/Elapsed time = 50 s. Average power = 4.8 kW/],
+  [6,[6,1,1,2],/Driving force = 2400 N. Power = 43.2 kW/],
+  [11,[6,1,1,2],/Coast. Driving force = 0 N/],
+  [16,[6,1,1,2],/Acceleration = 1.833 m\/s². Net power = 33 kW/],
+  [21,[6,1,1,2],/Acceleration = 2.222 m\/s². Net power = 48 kW/]
+]);
+
+test("9709 M1 5.5 touch changes the averaging interval, drive law, grade and resistance",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1DrivingPowerDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1DrivingPowerDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  await visit(1);
+  await tap("Add 10 s pause");
+  await expect(report).toContainText("Average power = 2.4 kW. Running average = 3 kW");
+  await visit(6);
+  await touch(390);
+  await expect(svg.locator("[data-force-point]")).toHaveAttribute("data-force-point","800");
+  await tap("Hold force fixed");
+  await expect(report).toContainText("Power = 36 kW");
+  await visit(11);
+  await tap("Downhill");
+  await touch(220);
+  await expect(svg.locator("[data-drive]")).toHaveAttribute("data-drive","Coast");
+  await touch(390);
+  await expect(report).toContainText("Brake. Driving force = -600 N");
+  await visit(16);
+  await tap("Triple resistance");
+  await expect(report).toContainText("Steady.");
+  await touch(390);
+  await expect(report).toContainText("Acceleration = -0.5 m/s²");
+  await visit(21);
+  await tap("Downhill");
+  await expect(report).toContainText("Acceleration = 2 m/s². Net power = 24 kW");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
