@@ -5085,3 +5085,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 8, rows 3–4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using independent symbolic cross products and exact areas. Compared 26,490 earlier prompts and 5 FP1 bank files. Checked 1,374 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 116 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,783 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 22 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FP1 Vectors · 6.3 Lines in three dimensions
+
+- Added `/lessons/9231/fp1/lines-in-space` and linked `fp1_vectors_lines`. Students construct a line, test membership and compare an apparent crossing with a genuine meeting. A rotatable model links each parameter to its own point. Improved the starting camera angles after visual review and repeated the affected checks.
+- FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with exact simultaneous equations, proportionality tests and substitutions in all three coordinates. Compared 26,520 earlier prompts and 5 FP1 bank files. Checked 1,379 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 181 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,785 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 37 mappings and 22 local table checksums matched.

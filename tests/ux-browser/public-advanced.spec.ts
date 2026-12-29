@@ -120,6 +120,7 @@ import {m1EnergyStagesDeck} from "../../src/lib/public-m1-energy-in-stages-deck"
 import {m1DrivingPowerDeck} from "../../src/lib/public-m1-power-and-driving-force-deck";
 import {fp1VectorBasicsDeck} from "../../src/lib/public-fp1-vector-fundamentals-deck";
 import {fp1VectorProductDeck} from "../../src/lib/public-fp1-vector-product-deck";
+import {fp1SpaceLinesDeck} from "../../src/lib/public-fp1-lines-in-space-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -210,6 +211,63 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1SpaceLinesDeck,"Lines in three dimensions · 1",[
+  [1,[6,1,1,2],/P = \(5, 1, 0\). Distance from A = 4.899/],
+  [6,[6,1,1,2],/B lies off the line/],
+  [11,[6,1,1,2],/AB = \(-2, -4, -4\). Lines are parallel/],
+  [16,[6,1,1,2],/P = \(-1, -3, -2\), Q = \(3, 5, 0\)/],
+  [21,[6,1,1,2],/Vertical gap = 4. Lines are skew/]
+]);
+
+test("9231 FP1 6.3 touch distinguishes points, parallel lines and a crossing in projection",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1SpaceLinesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1SpaceLinesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-space-report]");
+  await visit(1);
+  await touch(220);
+  await expect(lab.getByRole("slider").first()).toHaveValue("6");
+  await tap("Reverse direction");
+  await expect(report).toContainText("P = (-1, -2, 3)");
+  await visit(6);
+  await expect(report).toContainText("Target reached");
+  await tap("Raise target y");
+  await expect(report).toContainText("B lies off the line");
+  await visit(11);
+  await tap("Decrease offset");
+  await tap("Reverse second direction");
+  await expect(report).toContainText("Lines are coincident");
+  await visit(16);
+  await tap("Increase first parameter");
+  await expect(report).toContainText("Same point");
+  await expect(svg.locator("[data-vertex=Q]")).toHaveCount(0);
+  await tap("Use t = 1");
+  await expect(report).toContainText("Different points");
+  await visit(21);
+  await tap("Decrease lift");
+  await expect(report).toContainText("Vertical gap = 0. Lines are intersecting");
+  await tap("Reverse z of v");
+  await expect(report).toContainText("Vertical gap = 2. Lines are skew");
+  await tap("Increase lift");
+  await tap("Increase lift");
+  await expect(report).toContainText("Lines are intersecting");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
