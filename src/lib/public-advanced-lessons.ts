@@ -268,6 +268,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/induction-principle",id:"fp1InductionPrinciple",anchor:"show",topic:"fp1_induction_principle"},
   {programme:"9231",paper:"fp1",section:"7.2",name:"Induction for summations",
     path:"/lessons/9231/fp1/induction-sums",id:"fp1InductionSums",anchor:"show",topic:"fp1_induction_sums"},
+  {programme:"9231",paper:"fp1",section:"7.3",name:"Induction for divisibility",
+    path:"/lessons/9231/fp1/induction-divisibility",id:"fp1InductionDivisibility",anchor:"show",topic:"fp1_induction_divisibility"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

@@ -68,6 +68,27 @@ function Plot({p}:{p:Extract<ProofPanel,{kind:"plot"}>}){
     </g>)}
   </>;
 }
+function Residues({p}:{p:Extract<ProofPanel,{kind:"residues"}>}){
+  const {first,focus,divisor,values}=p;
+  const X=(n:number)=>72+318*n/(values.length-1);
+  const Y=(r:number)=>250-145*r/(divisor-1);
+  return <>
+    <text x="220" y="63">Remainder on division by {divisor}</text>
+    {listFrom(0,divisor-1).map(r=><g key={r}>
+      <text x="34" y={Y(r)+6}>{r}</text>
+      <path d={"M52 "+Y(r)+"H409"} className={r?s.grid:s.axis}/>
+    </g>)}
+    {values.map((v,k)=>{
+      const r=v%divisor;
+      return <g key={k} data-remainder={r}>
+        {k+first===focus&&<rect x={X(k)-16} y="84" width="32" height="190" rx="8" fill={jade} fillOpacity=".1" stroke={jade}/>}
+        {r?<path fill={copper} d={"M"+X(k)+" "+(Y(r)-9)+"l9 9 -9 9 -9 -9Z"}/>:<circle cx={X(k)} cy={Y(r)} r="8" className={s.partner}/>}
+        <text x={X(k)} y="303">{first+k}</text>
+      </g>;
+    })}
+    <text x="34" y="303">n</text>
+  </>;
+}
 export function ProofLab({trial:t,activity,values,change}:{
   trial:ProofTrial;activity:Activity;values:number[];change:ActivityProps["change"];
 }){
@@ -77,7 +98,7 @@ export function ProofLab({trial:t,activity,values,change}:{
     <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
       lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
       {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
-        p.kind==="compare"?<Comparison p={p}/>:<Plot p={p}/>}
+        p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
     </RailPlot>
     <p>{t.guide}</p>
     <div>

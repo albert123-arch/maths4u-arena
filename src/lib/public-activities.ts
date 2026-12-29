@@ -571,6 +571,7 @@ import {fp1CommonPerpendicularLabs} from "./public-fp1-common-perpendicular-tool
 import {fp1MixedVectorsLabs} from "./public-fp1-mixed-vector-problems-tools";
 import {fp1InductionPrincipleLabs} from "./public-fp1-induction-principle-tools";
 import {fp1InductionSumsLabs} from "./public-fp1-induction-sums-tools";
+import {fp1InductionDivisibilityLabs} from "./public-fp1-induction-divisibility-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1188,6 +1189,7 @@ export const activities={
   ...fp1MixedVectorsLabs,
   ...fp1InductionPrincipleLabs,
   ...fp1InductionSumsLabs,
+  ...fp1InductionDivisibilityLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

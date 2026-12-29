@@ -5505,3 +5505,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with symbolic differences and direct sums of the original summands at successive indices. Compared 28,290 earlier prompts and 5 FP1 bank files. Checked 1,674 activity keys, 228 SVG states, 78 Night settings, 38 touch positions and 123 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,916 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 38 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Proof by induction · 7.3 Induction for divisibility
+
+- Added `/lessons/9231/fp1/induction-divisibility` and linked `fp1_induction_divisibility`. Students inspect successive remainders, repair a polynomial step, eliminate either exponential factor and test a false base with a correct increment.
+- FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with symbolic factorisation, independent evaluation of both subtractions and direct checks of integer quotients. Compared 28,320 earlier prompts and 5 FP1 bank files. Checked 1,679 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 115 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,918 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.

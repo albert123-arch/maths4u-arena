@@ -130,6 +130,7 @@ import {fp1CommonPerpendicularDeck} from "../../src/lib/public-fp1-common-perpen
 import {fp1MixedVectorsDeck} from "../../src/lib/public-fp1-mixed-vector-problems-deck";
 import {fp1InductionPrincipleDeck} from "../../src/lib/public-fp1-induction-principle-deck";
 import {fp1InductionSumsDeck} from "../../src/lib/public-fp1-induction-sums-deck";
+import {fp1InductionDivisibilityDeck} from "../../src/lib/public-fp1-induction-divisibility-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2915,6 +2916,56 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1InductionDivisibilityDeck,"Induction for divisibility · 1",[
+  [1,[6,1,2],/At 6 the remainder is 2. Base remainder = 2/],
+  [6,[6,1,2],/Difference used = 127. Remainder on division by 6 = 1/],
+  [11,[6,1,2],/Scale = 1. Difference = 62500/],
+  [16,[6,1,2],/Scale = 2. Difference = 588245/],
+  [21,[6,1,2],/At 6 the remainder is 2. Base remainder = 2/]
+]);
+
+test("9231 FP1 7.3 touch tracks remainders and compares scaled subtractions for two exponential proofs",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1InductionDivisibilityDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1InductionDivisibilityDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);
+  await expect(lab.locator('[data-remainder="0"]')).toHaveCount(9);
+  await tap("Test divisibility by four");
+  await touch(50);
+  await expect(report).toContainText("At 1 the remainder is 2.");
+  await visit(6);
+  await tap("Omit the linear subtraction");
+  await expect(report).toContainText("Difference used = 37.");
+  await visit(11);
+  await expect(report).toContainText("Scale = 5. Difference = 4.");
+  await tap("Subtract just one copy");
+  await expect(report).toContainText("Scale = 1. Difference = 100.");
+  await visit(16);
+  await expect(report).toContainText("Scale = 7. Difference = 20.");
+  await tap("Cancel the powers of two");
+  await expect(report).toContainText("Scale = 2. Difference = 245.");
+  await visit(21);
+  await tap("Change plus two to plus one");
+  await expect(lab.locator('[data-remainder="2"]')).toHaveCount(9);
+  await expect(report).toContainText("Base remainder = 2.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
