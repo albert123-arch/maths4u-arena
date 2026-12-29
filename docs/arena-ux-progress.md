@@ -4980,3 +4980,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 4, rows 2 and 3 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with independent symbolic momentum equations, approach and separation checks, kinetic energy bounds and full-frame track geometry. Compared 26,040 earlier prompts and 4 M1 bank files. Checked 1,299 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 101 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,753 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 32 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Momentum · 3.3 Coalescence and common velocity
+
+- Added `/lessons/9709/m1/coalescence` and linked `orig_9709_m1_mom_coalescence`. Students balance opposite momenta, reconstruct unknown data and see how changing the masses moves the common velocity along the interval. The coupled carts stay in contact after impact.
+- M1 SoW table 4, rows 2 and 3 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving the momentum equation with a single outgoing velocity, checking all contact distances, velocity bounds and mass fractions. Compared 26,070 earlier prompts and 4 M1 bank files. Checked 1,304 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 71 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,755 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 23 mappings and 22 local table checksums matched.

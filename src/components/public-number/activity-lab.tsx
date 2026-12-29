@@ -487,6 +487,7 @@ import {isM1VariableAccelerationModel} from "@/lib/public-m1-variable-accelerati
 import {isM1PiecewiseMotionModel} from "@/lib/public-m1-piecewise-motion-tools";
 import {isM1SignedMomentumModel} from "@/lib/public-m1-signed-momentum-tools";
 import {isM1DirectCollisionsModel} from "@/lib/public-m1-direct-collisions-tools";
+import {isM1CoalescenceModel} from "@/lib/public-m1-coalescence-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1139,6 +1140,7 @@ const M1VariableAccelerationLab=dynamic(()=>import("./m1-variable-acceleration-l
 const M1PiecewiseMotionLab=dynamic(()=>import("./m1-piecewise-motion-lab"));
 const M1SignedMomentumLab=dynamic(()=>import("./m1-signed-momentum-lab"));
 const M1DirectCollisionsLab=dynamic(()=>import("./m1-direct-collisions-lab"));
+const M1CoalescenceLab=dynamic(()=>import("./m1-coalescence-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1731,6 +1733,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isM1PiecewiseMotionModel(model))return <M1PiecewiseMotionLab model={model} values={values} change={change}/>;
   if(isM1SignedMomentumModel(model))return <M1SignedMomentumLab model={model} values={values} change={change}/>;
   if(isM1DirectCollisionsModel(model))return <M1DirectCollisionsLab model={model} values={values} change={change}/>;
+  if(isM1CoalescenceModel(model))return <M1CoalescenceLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;
