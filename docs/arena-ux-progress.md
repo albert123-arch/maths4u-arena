@@ -4994,3 +4994,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 4, rows 2 and 3 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using independent gap functions, simultaneous equations and boundary checks including zero and reversed inequalities on a signed axis. Compared 26,100 earlier prompts and 4 M1 bank files. Checked 1,309 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 111 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,757 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 31 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Momentum · 3.5 Successive impacts on one line
+
+- Added `/lessons/9709/m1/successive-impacts` and linked `orig_9709_m1_mom_successive`. The three-cart animation preserves pairwise state, follows a coupled pair, and stops at any further contact. Students test each transfer, measure the intervening gaps and audit the spectator.
+- M1 SoW table 4, rows 2 and 3 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with separate momentum equations, gap functions and 3,220 positions across the animated trajectories. Compared 26,130 earlier prompts and 4 M1 bank files. Checked 1,314 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 61 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,759 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 33 mappings and 22 local table checksums matched.
