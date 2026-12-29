@@ -138,6 +138,7 @@ import {fsIncreasingDeck} from "../../src/lib/public-fs-increasing-transformatio
 import {fsDecreasingDeck} from "../../src/lib/public-fs-decreasing-transformations-deck";
 import {fsPiecewiseTransformDeck} from "../../src/lib/public-fs-piecewise-transformations-deck";
 import {fsMixedContinuousDeck} from "../../src/lib/public-fs-mixed-continuous-variables-deck";
+import {fsSamplingDeck} from "../../src/lib/public-fs-sampling-distributions-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -228,6 +229,55 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsSamplingDeck,"Sampling distributions and unbiased estimators · 1",[
+  [1,[6,1,2],/Mean = 7.6. Sum of squared deviations = 27.2. Sample variance = 6.8/],
+  [6,[6,1,2],/Population variance = 16. Average estimate = 8. Biased low/],
+  [11,[6,1,2],/Possible means = 9. Centre = 0.25. Standard error = 0.1531/],
+  [16,[6,1,2],/Sample size = 49. Variance of mean = 2.9388. Standard error = 1.7143/],
+  [21,[6,1,2],/Standard error = 1.5. z = 2. Upper probability = 0.02275/]
+]);
+
+test("9231 FS 2.1 touch translates data, exposes variance bias and narrows the sampling distribution",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsSamplingDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsSamplingDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Mean = 5. Sum of squared deviations = 20");
+  await tap("Add two to every reading");
+  await expect(report).toContainText("Mean = 7. Sum of squared deviations = 20");
+  await visit(6);
+  await tap("Divide by n");
+  await expect(report).toContainText("Population variance = 9. Average estimate = 4.5");
+  await visit(11);
+  await touch(305);
+  await tap("Use a success probability of 0.25");
+  await expect(report).toContainText("Possible means = 9. Centre = 0.25");
+  await visit(16);
+  await tap("Double the population spread");
+  await expect(report).toContainText("Standard error = 3.");
+  await visit(21);
+  await touch(305);
+  await expect(report).toContainText("Upper probability = 0.15866");
+  await tap("Use a sample of 64");
+  await expect(report).toContainText("Upper probability = 0.02275");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

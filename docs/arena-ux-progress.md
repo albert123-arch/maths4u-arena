@@ -5211,3 +5211,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 3, rows 2–5 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by exact piecewise integrals, survival limits, inverse events and independent payment and bonus moment checks. Compared 27,030 earlier prompts and 5 FS bank files. Checked 1,464 activity keys, 342 SVG states, 97 Night settings, 57 touch positions and 208 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,819 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Inference using normal and t-distributions · 2.1 Sampling distributions and unbiased estimators
+
+- Added `/lessons/9231/fs/sampling-distributions` and linked `stats_inference_sampling`. The first inference hour revisits the prior knowledge required by the SoW. Students move a reading, enumerate ordered samples, plot the exact binary sample-mean law and compare normal sampling tails. Practice and the separate 9709 queue are unchanged.
+- FS SoW table 4, rows 2 and 5 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by ordered-sample enumeration, exact variance identities, high-precision normal probabilities and comparison with numerical quadrature. Compared 27,060 earlier prompts and 4 FS bank files. Checked 1,469 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 80 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,821 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

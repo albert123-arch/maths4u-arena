@@ -579,6 +579,7 @@ import {fsIncreasingLabs} from "./public-fs-increasing-transformations-tools";
 import {fsDecreasingLabs} from "./public-fs-decreasing-transformations-tools";
 import {fsPiecewiseTransformLabs} from "./public-fs-piecewise-transformations-tools";
 import {fsMixedContinuousLabs} from "./public-fs-mixed-continuous-variables-tools";
+import {fsSamplingLabs} from "./public-fs-sampling-distributions-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1154,6 +1155,7 @@ export const activities={
   ...fsDecreasingLabs,
   ...fsPiecewiseTransformLabs,
   ...fsMixedContinuousLabs,
+  ...fsSamplingLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

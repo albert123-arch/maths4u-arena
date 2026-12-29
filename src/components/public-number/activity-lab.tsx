@@ -520,6 +520,7 @@ import {isFSIncreasingModel} from "@/lib/public-fs-increasing-transformations-to
 import {isFSDecreasingModel} from "@/lib/public-fs-decreasing-transformations-tools";
 import {isFSPiecewiseTransformModel} from "@/lib/public-fs-piecewise-transformations-tools";
 import {isFSMixedContinuousModel} from "@/lib/public-fs-mixed-continuous-variables-tools";
+import {isFSSamplingModel} from "@/lib/public-fs-sampling-distributions-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1205,6 +1206,7 @@ const FSIncreasingLab=dynamic(()=>import("./fs-increasing-transformations-lab"))
 const FSDecreasingLab=dynamic(()=>import("./fs-decreasing-transformations-lab"));
 const FSPiecewiseTransformLab=dynamic(()=>import("./fs-piecewise-transformations-lab"));
 const FSMixedContinuousLab=dynamic(()=>import("./fs-mixed-continuous-variables-lab"));
+const FSSamplingLab=dynamic(()=>import("./fs-sampling-distributions-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1830,6 +1832,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFSDecreasingModel(model))return <FSDecreasingLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseTransformModel(model))return <FSPiecewiseTransformLab model={model} values={values} change={change}/>;
   if(isFSMixedContinuousModel(model))return <FSMixedContinuousLab model={model} values={values} change={change}/>;
+  if(isFSSamplingModel(model))return <FSSamplingLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;
