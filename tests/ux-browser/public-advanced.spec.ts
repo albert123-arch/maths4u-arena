@@ -111,6 +111,7 @@ import {m1SuccessiveImpactsDeck} from "../../src/lib/public-m1-successive-impact
 import {m1ResultantAccelerationDeck} from "../../src/lib/public-m1-resultant-acceleration-deck";
 import {m1VerticalLiftDeck} from "../../src/lib/public-m1-vertical-lift-forces-deck";
 import {m1RoughInclineDeck} from "../../src/lib/public-m1-rough-incline-deck";
+import {m1StraightConnectionsDeck} from "../../src/lib/public-m1-straight-line-connections-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -201,6 +202,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1StraightConnectionsDeck,"Question 1 of 27",[
+  [1,[6,1,1,2],/Tension. Force on B = 6.857 N/],
+  [6,[6,1,1,2],/Tension. Force on B = 6.667 N/],
+  [11,[6,1,1,2],/Tension. Force on B = 2 N. Common acceleration = -2 m\/s²/],
+  [16,[6,1,1,2],/Zero force. Force on B = 0 N. Common acceleration = 5 m\/s²/],
+  [21,[6,1,1,2],/Compression. Force on B = -1.333 N/]
+]);
+
+test("9709 M1 4.4 touch compares rope slack, equal free accelerations and bar thrust",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1StraightConnectionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1StraightConnectionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  const link=svg.locator("[data-link]");
+  await visit(1);
+  await touch(50);
+  await expect(link).toHaveAttribute("data-link","Zero force");
+  await visit(6);
+  await tap("More resistance on B");
+  await expect(report).toContainText("Force on B = 8 N");
+  await visit(11);
+  await expect(link).toHaveAttribute("data-link","Compression");
+  await touch(50);
+  await expect(link).toHaveAttribute("data-link","Tension");
+  await visit(16);
+  await expect(link).toHaveAttribute("data-link","Zero force");
+  await tap("Double rear drive");
+  await expect(link).toHaveAttribute("data-link","Compression");
+  await touch(220);
+  await expect(link).toHaveAttribute("data-link","Zero force");
+  await visit(21);
+  await expect(report).toContainText("Slack rope. Force on B = 0 N. A acceleration = -3 m/s². B acceleration = -1 m/s²");
+  await tap("Rigid bar");
+  await expect(link).toHaveAttribute("data-link","Compression");
+  await expect(report).toContainText("Common acceleration = -2.333 m/s²");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

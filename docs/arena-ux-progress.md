@@ -5022,3 +5022,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 5, rows 2–4 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks via signed plane equations, independently reconstructed Cartesian resultants, reaction constraints and separate kinematic stages. Compared 26,220 earlier prompts and 5 M1 bank files. Checked 1,329 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 147 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,765 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 56 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Newton’s laws of motion · 4.4 Connected particles in a straight line
+
+- Added `/lessons/9709/m1/straight-line-connections` and linked `orig_9709_m1_dyn_connections`. Students compare external and connecting forces, change the relative braking and test whether a rope stays taut or a rigid bar transmits thrust.
+- M1 SoW table 5, rows 2 and 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving both vehicle equations independently and retesting the free accelerations. Compared 26,250 earlier prompts and 5 M1 bank files. Checked 1,334 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 76 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,767 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 43 mappings and 22 local table checksums matched.
