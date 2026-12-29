@@ -5134,3 +5134,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving the two dot product equations and checking each foot, line equation and exact distance. Compared 26,700 earlier prompts and 5 FP1 bank files. Checked 1,409 activity keys, 5,187 SVG states, 149 Night settings, 65 touch positions and 179 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,797 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FP1 Vectors · 6.10 Mixed examination problems
+
+- Added `/lessons/9231/fp1/mixed-vector-problems` and linked `fp1_vectors_parameters`. Students decide whether a projected point lies inside a panel, test three planes, fit a brace and handle a direction that becomes parallel. The ten Vectors lessons now cover SoW table 8 rows 2–4.
+- FP1 SoW table 8, rows 2–4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks through symbolic plane equations, angle and area ratios, nearest pairs and exact intersections. Compared 26,730 earlier prompts and 5 FP1 bank files. Checked 1,414 activity keys, 3,549 SVG states, 143 Night settings, 65 touch positions and 173 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,799 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 31 mappings and 22 local table checksums matched.

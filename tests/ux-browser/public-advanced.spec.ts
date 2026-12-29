@@ -127,6 +127,7 @@ import {fp1SpaceAnglesDeck} from "../../src/lib/public-fp1-angles-in-space-deck"
 import {fp1ProjectionFeetDeck} from "../../src/lib/public-fp1-distances-and-projections-deck";
 import {fp1SkewDistanceDeck} from "../../src/lib/public-fp1-skew-line-distance-deck";
 import {fp1CommonPerpendicularDeck} from "../../src/lib/public-fp1-common-perpendicular-deck";
+import {fp1MixedVectorsDeck} from "../../src/lib/public-fp1-mixed-vector-problems-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -217,6 +218,63 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1MixedVectorsDeck,"Mixed examination problems · 1",[
+  [1,[6,1,1,2],/Area = 5.6569. H = \(1.5, 1, 0.5\). Squared distance = 0.5/],
+  [6,[6,1,1,2],/No common point/],
+  [11,[6,1,1,2],/s = -1, P = \(-2, 1, 3\)/],
+  [16,[6,1,1,2],/PQ · u = 3, PQ · v = 6. Squared length = 21/],
+  [21,[6,1,1,2],/Lines are skew. Squared length = 0.5/]
+]);
+
+test("9231 FP1 6.10 touch changes the number of intersections and verifies a brace and parallel separation",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1MixedVectorsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1MixedVectorsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-space-report]");
+  await visit(1);
+  await touch(220);
+  await tap("Double AC");
+  await expect(report).toContainText("Area = 5.6569");
+  await visit(6);
+  await expect(report).toContainText("Unique point P = (0, 2, 1)");
+  await tap("Use x − z");
+  await expect(report).toContainText("No common point");
+  await tap("Decrease constant");
+  await tap("Decrease constant");
+  await expect(report).toContainText("share the entire line");
+  await visit(11);
+  await tap("Decrease slope");
+  await tap("Decrease slope");
+  await expect(report).toContainText("Line contained");
+  await tap("Raise A");
+  await expect(report).toContainText("Parallel and disjoint");
+  await visit(16);
+  await tap("Increase s");
+  await tap("Decrease t");
+  await expect(report).toContainText("PQ · u = 0, PQ · v = 0. Squared length = 3");
+  await visit(21);
+  await tap("Decrease coefficient");
+  await expect(report).toContainText("parallel. Squared length = 4.5");
+  await tap("Shift B along y");
+  await tap("Increase coefficient");
+  await expect(report).toContainText("intersecting. Squared length = 0");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
