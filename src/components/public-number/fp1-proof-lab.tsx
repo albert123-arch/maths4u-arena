@@ -110,6 +110,33 @@ function Bounds({p}:{p:Extract<ProofPanel,{kind:"bounds"}>}){
     <text x="31" y="303">n</text>
   </>;
 }
+function Cancellation({p}:{p:Extract<ProofPanel,{kind:"cancel"}>}){
+  const {terms,shift,cross}=p,count=terms.length-shift,step=394/terms.length;
+  const x=(i:number)=>23+step*(i+.5);
+  function item(value:string,i:number,bottom:boolean,match:boolean){
+    const [num,den]=value.split("/"),width=Math.min(64,step-5);
+    const col=bottom?copper:jade;
+    return <g transform={"translate("+x(i)+" "+(bottom?237:110)+")"} data-cancelled={cross&&match}>
+      <rect x={-width/2} y="-32" width={width} height="64" rx="6" stroke={col}
+        fill={col} fillOpacity={match&&cross?0:.15} strokeDasharray={match&&cross?"4 3":""}/>
+      <text y={den?-8:6}>{num}</text>
+      {den&&<><path d="M-15 0H15" className={s.axis}/><text y="22">{den}</text></>}
+      {match&&cross&&<path d="M-16 26L16 -26" stroke={col} strokeWidth="2.5"/>}
+    </g>;
+  }
+  return <>
+    <text x="220" y="61">Add</text>
+    <text x="220" y="180">Subtract</text>
+    {terms.map((v,h)=>{
+      const both=h>=shift&&h<count;
+      return <g key={h}>
+        {h<count&&item(v,h,false,both)}
+        {h>=shift&&item(v,h,true,both)}
+      </g>;
+    })}
+    <text x="220" y="305">{cross?Math.max(0,count-shift)+" opposite pairs removed":"Match equal entries vertically"}</text>
+  </>;
+}
 function Range({p}:{p:Extract<ProofPanel,{kind:"range"}>}){
   const {first,cut,values}=p,total=values.reduce((a,b)=>a+b,0);
   const removed=values.slice(0,cut).reduce((a,b)=>a+b,0),step=390/values.length;
@@ -234,7 +261,7 @@ export function ProofLab({trial:t,activity,values,change}:{
     <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
       lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
       {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
-        p.kind==="range"?<Range p={p}/>:p.kind==="groups"?<Groups p={p}/>:p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
+        p.kind==="cancel"?<Cancellation p={p}/>:p.kind==="range"?<Range p={p}/>:p.kind==="groups"?<Groups p={p}/>:p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
         p.kind==="cycle"?<Cycle p={p}/>:p.kind==="matrices"?<Matrices p={p}/>:p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
     </RailPlot>
     <p>{t.guide}</p>

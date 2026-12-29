@@ -580,6 +580,7 @@ import {fp1InductionMixedLabs} from "./public-fp1-induction-mixed-tools";
 import {fp1SeriesPowerSumsLabs} from "./public-fp1-standard-summation-formulae-tools";
 import {fp1SeriesPatternsLabs} from "./public-fp1-summation-patterns-tools";
 import {fp1SeriesLimitsLabs} from "./public-fp1-summation-limits-tools";
+import {fp1SeriesDifferencesLabs} from "./public-fp1-method-of-differences-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1206,6 +1207,7 @@ export const activities={
   ...fp1SeriesPowerSumsLabs,
   ...fp1SeriesPatternsLabs,
   ...fp1SeriesLimitsLabs,
+  ...fp1SeriesDifferencesLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

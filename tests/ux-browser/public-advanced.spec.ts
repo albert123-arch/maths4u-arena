@@ -139,6 +139,7 @@ import {fp1InductionMixedDeck} from "../../src/lib/public-fp1-induction-mixed-de
 import {fp1SeriesPowerSumsDeck} from "../../src/lib/public-fp1-standard-summation-formulae-deck";
 import {fp1SeriesPatternsDeck} from "../../src/lib/public-fp1-summation-patterns-deck";
 import {fp1SeriesLimitsDeck} from "../../src/lib/public-fp1-summation-limits-deck";
+import {fp1SeriesDifferencesDeck} from "../../src/lib/public-fp1-method-of-differences-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2924,6 +2925,57 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1SeriesDifferencesDeck,"Method of differences · 1",[
+  [1,[6,1,2],/Matching pairs = 5. First added = 1. Last subtracted = 1\/7. Sum = 6\/7/],
+  [6,[6,1,2],/Original = 1\/48. Trial = 1\/24. Ratio = 2/],
+  [11,[6,1,2],/Matching pairs = 4. First added = 1\/2. Last subtracted = 1\/16. Sum = 69\/112/],
+  [16,[6,1,2],/Matching pairs = 3. First added = 1\/4. Last subtracted = 1\/12. Sum = 113\/330/],
+  [21,[6,1,2],/Matching pairs = 5. First added = 1\/3. Last subtracted = 1\/15. Sum = 4\/15/]
+]);
+
+test("9231 FP1 3.4 touch crosses equal entries and tracks the shift, scale and first index",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1SeriesDifferencesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1SeriesDifferencesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),crossed=svg.locator("[data-cancelled=true]");
+  await visit(1);
+  await expect(crossed).toHaveCount(0);
+  await tap("Cross out matching entries");
+  await expect(crossed).toHaveCount(6);
+  await touch(50);
+  await expect(crossed).toHaveCount(0);
+  await expect(report).toContainText("Sum = 1/2.");
+  await visit(6);
+  await tap("Drop the factor of one half");
+  await expect(report).toContainText("Trial = 2/15. Ratio = 2.");
+  await visit(11);
+  await expect(crossed).toHaveCount(4);
+  await tap("Halve the numerator");
+  await expect(report).toContainText("Sum = 17/30.");
+  await visit(16);
+  await expect(crossed).toHaveCount(2);
+  await tap("Start at four");
+  await expect(report).toContainText("Last subtracted = 1/10. Sum = 101/360.");
+  await visit(21);
+  await tap("Start at the next odd base");
+  await expect(report).toContainText("First added = 1/3. Last subtracted = 1/9. Sum = 2/9.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
