@@ -156,6 +156,7 @@ import {fsChiSpecifiedDeck} from "../../src/lib/public-fs-specified-discrete-mod
 import {fsChiEstimatedDeck} from "../../src/lib/public-fs-estimated-discrete-models-deck";
 import {fsChiContinuousDeck} from "../../src/lib/public-fs-continuous-goodness-of-fit-deck";
 import {fsChiNormalDeck} from "../../src/lib/public-fs-normal-goodness-of-fit-deck";
+import {fsChiIndependenceDeck} from "../../src/lib/public-fs-contingency-tables-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -246,6 +247,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsChiIndependenceDeck,"Contingency tables and independence · 1",[
+  [1,[6,1,2],/AM tea expected = 42. Contribution = 0.8571. χ² = 7.1429/],
+  [6,[6,1,2],/A blue expected = 18. χ² = 5.3333. df = 2/],
+  [11,[6,1,2],/Each contribution = 4.9. χ² = 19.6. df = 1/],
+  [16,[6,1,2],/A and X expected = 15. χ² = 9. df = 2/],
+  [21,[6,1,2],/Level = 1%. χ² = 9.8. df = 4. Cut = 13.277. Do not reject/]
+]);
+
+test("9231 FS 3.7 touch checks row and column totals through transfers, transposition and changes of significance",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsChiIndependenceDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsChiIndependenceDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]"),table=lab.getByRole("table");
+  await visit(1);
+  await expect(table).toContainText("46 / 42");
+  await tap("Reverse the transfer");
+  await expect(table).toContainText("38 / 42");
+  await expect(report).toContainText("χ² = 3.1746. df = 1");
+  await visit(6);
+  await expect(report).toContainText("χ² = 8.3333. df = 2");
+  await tap("Swap the second and third columns instead");
+  await expect(report).toContainText("χ² = 5.3333. df = 2");
+  await visit(11);
+  await expect(report).toContainText("χ² = 3.2. df = 1. Cut = 3.841. Do not reject");
+  await tap("Double the sample at the same proportions");
+  await expect(report).toContainText("χ² = 6.4. df = 1. Cut = 3.841. Reject");
+  await visit(16);
+  await expect(table.getByRole("row")).toHaveCount(4);
+  await tap("Exchange rows and columns");
+  await expect(table.getByRole("row")).toHaveCount(5);
+  await expect(report).toContainText("χ² = 6.25. df = 2");
+  await visit(21);
+  await expect(report).toContainText("Cut = 9.488. Reject");
+  await tap("Use the 1% level");
+  await expect(report).toContainText("Cut = 13.277. Do not reject");
+  await touch(390);
+  await expect(report).toContainText("Cut = 13.277. Reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

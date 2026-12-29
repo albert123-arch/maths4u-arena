@@ -320,6 +320,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fs/continuous-goodness-of-fit",id:"fsChiContinuous",anchor:"show",topic:"stats_chi2_continuous"},
   {programme:"9231",paper:"fs",section:"3.6",name:"Testing normal distribution models",
     path:"/lessons/9231/fs/normal-goodness-of-fit",id:"fsChiNormal",anchor:"show",topic:"stats_chi2_normal"},
+  {programme:"9231",paper:"fs",section:"3.7",name:"Contingency tables and independence",
+    path:"/lessons/9231/fs/contingency-tables",id:"fsChiIndependence",anchor:"show",topic:"stats_chi2_contingency"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

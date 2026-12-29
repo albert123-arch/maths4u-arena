@@ -5337,3 +5337,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 5, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact summaries, high-precision normal probabilities, numerical quadrature and upper-tail comparisons. Compared 27,570 earlier prompts and 5 FS bank files. Checked 1,554 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 40 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,861 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS χ² tests · 3.7 Contingency tables and independence
+
+- Added `/lessons/9231/fs/contingency-tables` and linked `stats_chi2_contingency`. Students transfer counts while preserving both margins, exchange the variables and assess evidence for association at two levels. The table displays paired observed and expected counts with row and column headers.
+- FS SoW table 5, row 4 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks from independent margin products, exact Pearson sums and numerical upper tails. Compared 27,600 earlier prompts and 5 FS bank files. Checked 1,559 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 43 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,864 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 31 mappings and 22 local table checksums matched.
