@@ -215,6 +215,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/m1/piecewise-motion",id:"m1PiecewiseMotion",anchor:"show",topic:"orig_9709_m1_kin_piecewise"},
   {programme:"9709",paper:"m1",section:"3.1",name:"Signed linear momentum",
     path:"/lessons/9709/m1/signed-momentum",id:"m1SignedMomentum",anchor:"show",topic:"orig_9709_m1_mom_signed"},
+  {programme:"9709",paper:"m1",section:"3.2",name:"Direct collisions and missing velocities",
+    path:"/lessons/9709/m1/direct-collisions",id:"m1DirectCollisions",anchor:"show",topic:"orig_9709_m1_mom_direct"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

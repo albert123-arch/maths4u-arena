@@ -4973,3 +4973,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 4, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks from signed products and independent inverse equations, with mass conversions, physical arrow direction and every balance setting checked. Compared 26,010 earlier prompts and 4 M1 bank files. Checked 1,294 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 83 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,751 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 30 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Momentum · 3.2 Direct collisions and missing velocities
+
+- Added `/lessons/9709/m1/direct-collisions` and linked `orig_9709_m1_mom_direct`. A touch timeline shows the two carts, their velocities and momentum totals on both sides of contact. Students solve for a missing velocity, an unknown mass or two velocities linked by a speed relation.
+- M1 SoW table 4, rows 2 and 3 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with independent symbolic momentum equations, approach and separation checks, kinetic energy bounds and full-frame track geometry. Compared 26,040 earlier prompts and 4 M1 bank files. Checked 1,299 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 101 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,753 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 32 mappings and 22 local table checksums matched.

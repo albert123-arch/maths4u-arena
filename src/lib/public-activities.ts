@@ -545,6 +545,7 @@ import {m1ConstantAccelerationLabs} from "./public-m1-constant-acceleration-tool
 import {m1VariableAccelerationLabs} from "./public-m1-variable-acceleration-tools";
 import {m1PiecewiseMotionLabs} from "./public-m1-piecewise-motion-tools";
 import {m1SignedMomentumLabs} from "./public-m1-signed-momentum-tools";
+import {m1DirectCollisionsLabs} from "./public-m1-direct-collisions-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1086,6 +1087,7 @@ export const activities={
   ...m1VariableAccelerationLabs,
   ...m1PiecewiseMotionLabs,
   ...m1SignedMomentumLabs,
+  ...m1DirectCollisionsLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
