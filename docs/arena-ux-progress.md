@@ -5043,3 +5043,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 6, row 2 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact projections, separate leg sums and independent vertical displacements. Compared 26,310 earlier prompts and 4 M1 bank files. Checked 1,344 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 62 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,771 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Energy, work and power · 5.2 Kinetic and gravitational potential energy
+
+- Added `/lessons/9709/m1/kinetic-and-potential-energy` and linked `orig_9709_m1_energy_kinetic_potential_energy`. Students reverse velocity, recover speeds and move the reference level. Signed energy bars retain a common scale for the three displayed quantities.
+- M1 SoW table 6, row 3 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with exact kinetic and gravitational energies and a second comparison using a shifted height origin. Compared 26,340 earlier prompts and 4 M1 bank files. Checked 1,349 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 71 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,773 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.

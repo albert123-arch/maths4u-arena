@@ -114,6 +114,7 @@ import {m1RoughInclineDeck} from "../../src/lib/public-m1-rough-incline-deck";
 import {m1StraightConnectionsDeck} from "../../src/lib/public-m1-straight-line-connections-deck";
 import {m1PulleyModelsDeck} from "../../src/lib/public-m1-pulley-models-deck";
 import {m1WorkByForcesDeck} from "../../src/lib/public-m1-work-by-constant-forces-deck";
+import {m1KineticPotentialDeck} from "../../src/lib/public-m1-kinetic-and-potential-energy-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -204,6 +205,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1KineticPotentialDeck,"Question 1 of 29",[
+  [1,[6,1,1,2],/Initial KE = 32 J. Final KE = 72 J. Change = 40 J/],
+  [6,[6,1,1,2],/Final KE = 72 J. Change = 0 J/],
+  [11,[6,1,1,2],/Speed = 4.243 m\/s. Velocity = -4.243 m\/s/],
+  [16,[6,1,1,2],/Initial GPE = 120 J. Final GPE = -120 J/],
+  [21,[6,1,1,2],/KE = 32 J. GPE = 0 J. Total = 32 J/]
+]);
+
+test("9709 M1 5.2 touch moves a datum and compares a reversal with a loss of kinetic energy",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1KineticPotentialDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1KineticPotentialDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  await visit(1);
+  await tap("Move left");
+  await expect(report).toContainText("Final KE = 64 J");
+  await visit(6);
+  await touch(50);
+  await expect(report).toContainText("Change = -36 J");
+  await visit(11);
+  await tap("Move left");
+  await expect(report).toContainText("Speed = 6 m/s. Velocity = -6 m/s");
+  await visit(16);
+  await touch(50);
+  await expect(report).toContainText("Initial GPE = 60 J. Final GPE = 180 J. Change = 120 J");
+  await touch(390);
+  await expect(svg.locator("[data-datum]")).toHaveAttribute("data-datum","12");
+  await expect(report).toContainText("Initial GPE = -180 J. Final GPE = -60 J. Change = 120 J");
+  await tap("Reverse journey");
+  await expect(report).toContainText("Change = -120 J");
+  await visit(21);
+  await tap("Raise datum");
+  await expect(report).toContainText("KE = 16 J. GPE = 20 J. Total = 36 J");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
