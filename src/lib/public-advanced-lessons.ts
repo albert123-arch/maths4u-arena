@@ -264,6 +264,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/common-perpendicular",id:"fp1CommonPerpendicular",anchor:"show",topic:"fp1_vectors_common_perpendicular"},
   {programme:"9231",paper:"fp1",section:"6.10",name:"Mixed examination problems",
     path:"/lessons/9231/fp1/mixed-vector-problems",id:"fp1MixedVectors",anchor:"show",topic:"fp1_vectors_parameters"},
+  {programme:"9231",paper:"fp1",section:"7.1",name:"The principle of mathematical induction",
+    path:"/lessons/9231/fp1/induction-principle",id:"fp1InductionPrinciple",anchor:"show",topic:"fp1_induction_principle"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
@@ -472,6 +474,6 @@ export const advancedBooks={
   p3:paperBook("p3","Pure Mathematics 3",{"1":"Algebra","2":"Logarithmic and exponential functions","3":"Trigonometry","4":"Differentiation","5":"Integration","6":"Numerical solution of equations","7":"Vectors","8":"Differential equations","9":"Complex numbers"}),
   m1:paperBook("m1","Mechanics",{"1":"Forces and equilibrium","2":"Kinematics of motion in a straight line","3":"Momentum","4":"Newton’s laws of motion","5":"Energy, work and power"}),
   s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1")),
-  fp1:paperBook("fp1","Further Pure Mathematics 1",{"6":"Vectors"}),
+  fp1:paperBook("fp1","Further Pure Mathematics 1",{"6":"Vectors","7":"Proof by induction"}),
   fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests","5":"Probability generating functions"})
 };

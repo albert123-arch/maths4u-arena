@@ -1,0 +1,102 @@
+import type {Activity,ActivityProps} from "@/lib/public-activities";
+import {listFrom,reachable,type ProofPanel,type ProofTrial} from "@/lib/public-fp1-proof";
+import {LessonFormula} from "../lesson-formula";
+import {RailPlot,Modes,jade,copper,paper} from "./am-vector-plane";
+import s from "./curve-plane.module.css";
+
+function Steps({p}:{p:Extract<ProofPanel,{kind:"steps"}>}){
+  const {from,to,seeds,stride,focus}=p;
+  const pitch=344/(to-from),x=(n:number)=>48+(n-from)*pitch;
+  const reached=(n:number)=>reachable(n,seeds,stride);
+  const y=(n:number)=>stride===1?175:(n-from)%2?226:132;
+  return <>
+    <text x="220" y="65">Start at {seeds.join(" and ")} · step +{stride}</text>
+    {listFrom(from,to).map(n=>{
+      const a=x(n),b=y(n),colour=reached(n)?jade:copper;
+      return <g key={n} data-reached={reached(n)}>
+        {n+stride<=to&&<path d={"M"+(a+16)+" "+b+"H"+(x(n+stride)-17)+"m-5 -5 5 5 -5 5"} stroke={colour} strokeWidth="2" strokeDasharray={reached(n)?"":"4 3"} fill="none"/>}
+        <circle cx={a} cy={b} r="15" fill={colour} fillOpacity={reached(n) ? .18 : 0} stroke={colour} strokeWidth="2" strokeDasharray={reached(n)?"":"4 3"}/>
+        {n===focus&&<circle cx={a} cy={b} r="20" className={s.axis}/>}
+        <text x={a} y={b+6}>{n}</text>
+        {seeds.includes(n)&&<text x={a} y={b-29}>Base</text>}
+      </g>;
+    })}
+    <text x="220" y="298">Index {focus} · {reached(focus)?"reached":"not reached"}</text>
+  </>;
+}
+function Square({side,corner}:{side:number;corner:boolean}){
+  const w=214/(side+1);
+  return <>
+    {listFrom(0,side).map(i=>listFrom(0,side).map(j=>{
+      const old=i<side&&j<side,blank=!corner&&i===side&&j===side;
+      return <rect key={i+"-"+j} data-tile={blank?"gap":old?"given":"extra"} x={113+i*w} y={48+j*w}
+        width={w-2} height={w-2} rx="2" fill={old?jade:copper} fillOpacity={blank ? 0 : old ? .24 : .65}
+        stroke={old?jade:copper} strokeDasharray={blank?"4 3":""}/>;
+    }))}
+    <text x="220" y="299">{side**2} original + {2*side+Number(corner)} added</text>
+  </>;
+}
+function Comparison({p}:{p:Extract<ProofPanel,{kind:"compare"}>}){
+  return <>
+    {[p.left,p.right].map(([heading,value,detail],k)=><g key={k} transform={"translate("+(114+212*k)+" 0)"}>
+      <rect x="-94" y="70" width="188" height="148" rx="12" stroke={k?copper:jade} strokeWidth="2" fill={k?copper:jade} fillOpacity=".07"/>
+      <text y="103">{heading}</text>
+      <text y="153" style={{fontSize:26}}>{value}</text>
+      <text y="193">{detail}</text>
+    </g>)}
+    <path d="M114 218V242H326V218M220 242V258" className={s.axis}/>
+    <rect x="54" y="259" width="332" height="43" rx="15" fill={p.match?jade:copper} fillOpacity=".15"/>
+    <text x="220" y="286">{p.verdict}</text>
+  </>;
+}
+function Plot({p}:{p:Extract<ProofPanel,{kind:"plot"}>}){
+  const {actual,claim,first,focus}=p;
+  const min=Math.min(0,...actual,...claim),max=Math.max(1,...actual,...claim);
+  const X=(k:number)=>52+336*k/(actual.length-1);
+  const Y=(v:number)=>264-170*(v-min)/(max-min);
+  const line=(a:number[])=>a.map((v,k)=>X(k)+","+Y(v)).join(" ");
+  return <>
+    <path d="M38 54H75" className={s.line}/><text x="120" y="60">Actual</text>
+    <path d="M232 54H269" className={s.other}/><text x="334" y="60">Claim</text>
+    <path d={"M40 84V274M40 "+Y(0)+"H400"} className={s.axis}/>
+    <polyline className={s.line} points={line(actual)}/><polyline className={s.other} points={line(claim)}/>
+    {actual.map((v,k)=><g key={k}>
+      {k+first===focus&&<path d={"M"+X(k)+" 78V276"} className={s.guide}/>}
+      <circle cx={X(k)} cy={Y(v)} r="6" stroke={jade} fill={paper} strokeWidth="3"/>
+      <rect x={X(k)-3} y={Y(claim[k])-3} width="6" height="6" fill={copper}/>
+      <text x={X(k)} y="302">{k+first}</text>
+    </g>)}
+  </>;
+}
+export function ProofLab({trial:t,activity,values,change}:{
+  trial:ProofTrial;activity:Activity;values:number[];change:ActivityProps["change"];
+}){
+  const [k,j,view]=values,[[step,lo,hi,by],[flag]]=activity.fields,p=t.panel;
+  return <div className={s.lab}>
+    <p><LessonFormula tex={t.formula}/></p>
+    <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
+      lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
+      {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
+        p.kind==="compare"?<Comparison p={p}/>:<Plot p={p}/>}
+    </RailPlot>
+    <p>{t.guide}</p>
+    <div>
+      <button type="button" disabled={k<=lo} onClick={()=>change(0,k-by)}>Decrease {step}</button>
+      <button type="button" disabled={k>=hi} onClick={()=>change(0,k+by)}>Increase {step}</button>
+      <button type="button" aria-pressed={!!j} onClick={()=>change(1,1-j)}>{flag}</button>
+    </div>
+    <Modes view={view} choose={i=>change(2,i)}/>
+    {view>0&&<><p><LessonFormula tex={t.bridge}/></p><p>{t.hint}</p></>}
+    {view===2&&<>
+      <p data-proof-report>{t.report}</p>
+      <table>
+        <caption>{t.table.caption}</caption>
+        <thead><tr>{t.table.head.map(label=><th scope="col" key={label}>{label}</th>)}</tr></thead>
+        <tbody>{t.table.rows.map(([label,...cells])=><tr key={label}>
+          <th scope="row">{label}</th>
+          {cells.map((v,i)=><td key={i}>{v}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </>}
+  </div>;
+}

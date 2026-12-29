@@ -5491,3 +5491,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 7, rows 2, 3 and 4 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using restart equations, conditional series, symbolic derivatives and cumulative probabilities. Compared 28,230 earlier prompts and 5 FS bank files. Checked 1,664 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 102 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,912 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 27 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Proof by induction · 7.1 The principle of mathematical induction
+
+- Added `/lessons/9231/fp1/induction-principle` and linked `fp1_induction_principle`. Students follow a proof from different bases, complete a tiled square, diagnose a repeated addend, test a conjecture that fails and check coverage with a step of two.
+- FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with symbolic induction steps, explicit boundary checks and enumeration of both progressions. Compared 28,260 earlier prompts and 5 FP1 bank files. Checked 1,669 activity keys, 258 SVG states, 83 Night settings, 43 touch positions and 110 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,914 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

@@ -1,0 +1,19 @@
+export type ProofRow=[string,string,string];
+export type ProofPanel=
+  |{kind:"steps";from:number;to:number;stride:1|2;seeds:number[];focus:number}
+  |{kind:"square";side:number;corner:boolean}
+  |{kind:"compare";left:[string,string,string];right:[string,string,string];match:boolean;verdict:string}
+  |{kind:"plot";actual:number[];claim:number[];first:number;focus:number};
+
+export type ProofTrial={
+  title:string;formula:string;caption:string;guide:string;hint:string;
+  bridge:string;report:string;panel:ProofPanel;
+  table:{caption:string;head:[string,string,string];rows:ProofRow[]};
+};
+export function reachable(n:number,seeds:number[],stride:number){
+  return seeds.some(a=>n>=a&&(n-a)%stride===0);
+}
+export function listFrom(first:number,last:number){
+  return Array.from({length:last-first+1},(_,k)=>first+k);
+}
+export const valuesTable=(caption:string,head:ProofRow,rows:ProofRow[])=>({caption,head,rows});
