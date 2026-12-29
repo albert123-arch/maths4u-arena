@@ -575,6 +575,7 @@ import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
 import {fsQuantilesLabs} from "./public-fs-percentiles-and-mode-tools";
 import {fsMomentsLabs} from "./public-fs-expectations-and-variances-tools";
 import {fsInfiniteLabs} from "./public-fs-infinite-intervals-tools";
+import {fsIncreasingLabs} from "./public-fs-increasing-transformations-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1146,6 +1147,7 @@ export const activities={
   ...fsQuantilesLabs,
   ...fsMomentsLabs,
   ...fsInfiniteLabs,
+  ...fsIncreasingLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

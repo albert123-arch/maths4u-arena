@@ -5183,3 +5183,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 3, rows 2–4 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by symbolic improper integration, explicit one-sided limits and numerical quadrature with analytic remainders. Compared 26,910 earlier prompts and 5 FS bank files. Checked 1,444 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 178 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,811 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Continuous random variables · 1.7 Increasing transformations
+
+- Added `/lessons/9231/fs/increasing-transformations` and linked `stats_crv_monotone`. Students map endpoints, invert a cut and match a cumulative level to a shaded output area. The labs connect linear, cubic, square-root and logarithmic scales with the original variable.
+- FS SoW table 3, rows 4–5 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by substituting inverse cuts, differentiating complete CDF branches and integrating the resulting densities. Compared 26,940 earlier prompts and 5 FS bank files. Checked 1,449 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 177 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,813 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 47 mappings and 22 local table checksums matched.

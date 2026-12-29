@@ -276,6 +276,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fs/expectations-and-variances",id:"fsMoments",anchor:"show",topic:"stats_crv_moments"},
   {programme:"9231",paper:"fs",section:"1.6",name:"Continuous distributions on infinite intervals",
     path:"/lessons/9231/fs/infinite-intervals",id:"fsInfinite",anchor:"show",topic:"stats_crv_infinite"},
+  {programme:"9231",paper:"fs",section:"1.7",name:"Increasing transformations",
+    path:"/lessons/9231/fs/increasing-transformations",id:"fsIncreasing",anchor:"show",topic:"stats_crv_monotone"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

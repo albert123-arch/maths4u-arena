@@ -134,6 +134,7 @@ import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-
 import {fsQuantilesDeck} from "../../src/lib/public-fs-percentiles-and-mode-deck";
 import {fsMomentsDeck} from "../../src/lib/public-fs-expectations-and-variances-deck";
 import {fsInfiniteDeck} from "../../src/lib/public-fs-infinite-intervals-deck";
+import {fsIncreasingDeck} from "../../src/lib/public-fs-increasing-transformations-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -224,6 +225,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsIncreasingDeck,"Increasing transformations · 1",[
+  [1,[6,1,2],/Y ≤ 3.25 means X ≤ 1.5/],
+  [6,[6,1,2],/F\(1.5\) = 0.5625. G\(4\) = 0.5625/],
+  [11,[6,1,2],/Inverse cut = 0.9086. G\(y\) = 0.5625/],
+  [16,[6,1,2],/G\(y\) = 0.5625. Area under output density to cut = 0.5625/],
+  [21,[6,1,2],/G\(y\) = 0.5449. Density from inside = 0.7015/]
+]);
+
+test("9231 FS 1.7 touch transports a cut and compares cumulative levels with density areas",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsIncreasingDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsIncreasingDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await touch(305);
+  await expect(report).toContainText("Y ≤ 4 means X ≤ 1.5");
+  await tap("Use a curved rule");
+  await expect(report).toContainText("Y ≤ 3.25 means X ≤ 1.5");
+  await visit(6);
+  await tap("Use the output scale");
+  await expect(report).toContainText("F(1) = 0.25. G(3) = 0.25");
+  await visit(11);
+  await expect(report).toContainText("Inverse cut = 0.5");
+  await tap("Use input power six");
+  await touch(220);
+  await expect(report).toContainText("G(y) = 0.25");
+  await visit(16);
+  await tap("Show the output PDF");
+  await touch(305);
+  await expect(report).toContainText("Area under output density to cut = 0.5625");
+  await visit(21);
+  await tap("Show the output PDF");
+  await expect(report).toContainText("G(y) = 0.2689. Density from inside = 0.4255");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
