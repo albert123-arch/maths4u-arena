@@ -110,6 +110,25 @@ function Bounds({p}:{p:Extract<ProofPanel,{kind:"bounds"}>}){
     <text x="31" y="303">n</text>
   </>;
 }
+function Matrices({p}:{p:Extract<ProofPanel,{kind:"matrices"}>}){
+  const {left,right,product,cell}=p,row=Math.floor(cell/2),col=cell%2;
+  return <>
+    {[left,right,product].map((a,k)=><g key={k} transform={"translate("+(k===0?111:k===1?329:220)+" "+(k===2?230:96)+")"}>
+      <path d="M-76 -48H-89V48H-76M76 -48H89V48H76" className={s.axis}/>
+      {a.map((v,h)=>{
+        const x=h%2?42:-42,y=h<2?-22:22;
+        const mark=k===0?Math.floor(h/2)===row:k===1?h%2===col:h===cell;
+        return <g key={h} data-matrix-entry={v}>
+          {mark&&<rect x={x-39} y={y-19} width="78" height="38" rx="6" fill={k===1?copper:jade}
+            fillOpacity=".16" stroke={k===1?copper:jade} strokeDasharray={k===1?"5 3":""}/>}
+          <text x={x} y={y+6}>{v}</text>
+        </g>;
+      })}
+    </g>)}
+    <text x="220" y="102">×</text><text x="220" y="168">=</text>
+    <text x="220" y="311">Row {row+1} × column {col+1} gives {product[cell]}</text>
+  </>;
+}
 export function ProofLab({trial:t,activity,values,change}:{
   trial:ProofTrial;activity:Activity;values:number[];change:ActivityProps["change"];
 }){
@@ -119,7 +138,7 @@ export function ProofLab({trial:t,activity,values,change}:{
     <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
       lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
       {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
-        p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
+        p.kind==="matrices"?<Matrices p={p}/>:p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
     </RailPlot>
     <p>{t.guide}</p>
     <div>

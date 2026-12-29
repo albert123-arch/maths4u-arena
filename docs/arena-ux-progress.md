@@ -5526,3 +5526,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with exact iteration, symbolic factorisation and interval checks for strict signs. Compared 28,380 earlier prompts and 5 FP1 bank files. Checked 1,689 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 108 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,922 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Proof by induction · 7.6 Induction for matrix powers
+
+- Added `/lessons/9231/fp1/induction-matrix-powers` and linked `fp1_induction_matrices`. Five interactive products highlight the row, column and result. Learners prove powers for two triangular patterns and a scalar multiple, then investigate when changing the order changes the answer.
+- FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using independent symbolic matrix identities, base cases and exact products. Compared 28,410 earlier prompts and 5 FP1 bank files. Checked 1,694 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 117 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,924 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.

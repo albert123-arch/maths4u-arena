@@ -133,6 +133,7 @@ import {fp1InductionSumsDeck} from "../../src/lib/public-fp1-induction-sums-deck
 import {fp1InductionDivisibilityDeck} from "../../src/lib/public-fp1-induction-divisibility-deck";
 import {fp1InductionRecurrencesDeck} from "../../src/lib/public-fp1-induction-recurrences-deck";
 import {fp1InductionBoundsDeck} from "../../src/lib/public-fp1-induction-bounds-deck";
+import {fp1InductionMatricesDeck} from "../../src/lib/public-fp1-induction-matrix-powers-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2918,6 +2919,59 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1InductionMatricesDeck,"Induction for matrix powers · 1",[
+  [1,[6,1,2],/Top row = 1, 21. Bottom row = 0, 1/],
+  [6,[6,1,2],/Top row = 128, 127/],
+  [11,[6,1,2],/Top row = 128, 448/],
+  [16,[6,1,2],/Bottom row = 31250, 62500/],
+  [21,[6,1,2],/Top row = 2, 12. Bottom row = 0, 3/]
+]);
+
+test("9231 FP1 7.6 touch checks row and column highlights, the zeroth power and the order of the factors",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1InductionMatricesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1InductionMatricesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),entries=lab.locator("[data-matrix-entry]");
+  await visit(1);
+  await expect(entries).toHaveCount(12);
+  await expect(report).toContainText("Selected entry = 6.");
+  await tap("Highlight the lower right");
+  await expect(report).toContainText("Selected entry = 1.");
+  await touch(50);
+  await expect(entries.nth(1)).toHaveAttribute("data-matrix-entry","0");
+  await visit(6);
+  await expect(entries.first()).toHaveAttribute("data-matrix-entry","4");
+  await tap("Place the base matrix first");
+  await expect(entries.first()).toHaveAttribute("data-matrix-entry","2");
+  await expect(report).toContainText("Selected entry = 7.");
+  await visit(11);
+  await expect(report).toContainText("Selected entry = 12.");
+  await tap("Highlight the upper left");
+  await expect(report).toContainText("Selected entry = 8.");
+  await visit(16);
+  await tap("Highlight the lower left");
+  await expect(report).toContainText("Selected entry = 10.");
+  await visit(21);
+  await expect(report).toContainText("Top row = 2, 9.");
+  await tap("Put the diagonal matrix first");
+  await expect(report).toContainText("Top row = 2, 6.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

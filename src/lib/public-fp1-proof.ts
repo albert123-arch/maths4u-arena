@@ -1,7 +1,9 @@
 export type ProofRow=[string,string,string];
+export type Matrix2=[number,number,number,number];
 export type ProofPanel=
   |{kind:"steps";from:number;to:number;stride:1|2;seeds:number[];focus:number}
   |{kind:"square";side:number;corner:boolean}
+  |{kind:"matrices";left:Matrix2;right:Matrix2;product:Matrix2;cell:number}
   |{kind:"bounds";first:number;focus:number;lower:number;upper:number;values:number[]}
   |{kind:"residues";first:number;focus:number;divisor:number;values:number[]}
   |{kind:"compare";left:[string,string,string];right:[string,string,string];match:boolean;verdict:string}
