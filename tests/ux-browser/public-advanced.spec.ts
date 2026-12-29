@@ -101,6 +101,7 @@ import {m1EquilibriumRangesDeck} from "../../src/lib/public-m1-equilibrium-range
 import {m1PositionGraphsDeck} from "../../src/lib/public-m1-position-time-graphs-deck";
 import {m1VelocityGraphsDeck} from "../../src/lib/public-m1-velocity-time-graphs-deck";
 import {m1ConstantAccelerationDeck} from "../../src/lib/public-m1-constant-acceleration-deck";
+import {m1VariableAccelerationDeck} from "../../src/lib/public-m1-variable-acceleration-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -191,6 +192,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1VariableAccelerationDeck,"Question 1 of 40",[
+  [1,[4,1,1,2],/Velocity = -3 m\/s. Acceleration = 6 m\/s²/],
+  [6,[4,1,1,2],/Acceleration = 2 m\/s². Speed = 1 m\/s/],
+  [11,[4,1,1,2],/Velocity change = 3 m\/s/],
+  [16,[4,1,1,2],/Displacement = -1.667 m/],
+  [21,[4,1,1,2],/Displacement = -2.333 m. Distance = 2.333 m/]
+]);
+
+test("9709 M1 2.4 touch tests a horizontal tangent, the two constants and sign reversals",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1VariableAccelerationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1VariableAccelerationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-motion-report]");
+  await visit(1);
+  await expect(svg.locator("[data-tangent]")).toHaveCount(1);
+  await tap("Remove linear term");
+  await touch(220);
+  await expect(report).toContainText("Velocity = 0 m/s. Acceleration = 0 m/s²");
+  await visit(6);
+  await tap("Reflect velocity");
+  await expect(report).toContainText("v = 1 m/s. Acceleration = 0 m/s²");
+  await visit(11);
+  await tap("Start at 3 m/s");
+  await expect(report).toContainText("v = -4 m/s. Velocity change = -4 m/s");
+  await visit(16);
+  await tap("Start at −4 m");
+  await expect(report).toContainText("s = 8 m. Velocity = 10 m/s. Displacement = 12 m");
+  await tap("Start at −2 m/s");
+  await expect(report).toContainText("Displacement = 3 m");
+  await visit(21);
+  await touch(390);
+  await expect(svg.locator("[data-motion-area]")).toHaveCount(3);
+  await expect(report).toContainText("Distance = 4 m");
+  await tap("Touch without turning");
+  await expect(report).toContainText("Displacement = 5.333 m. Distance = 5.333 m");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

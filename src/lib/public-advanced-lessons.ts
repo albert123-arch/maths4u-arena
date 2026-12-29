@@ -209,6 +209,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/m1/velocity-time-graphs",id:"m1VelocityGraphs",anchor:"show",topic:"orig_9709_m1_kin_velocity_graphs"},
   {programme:"9709",paper:"m1",section:"2.3",name:"Constant acceleration and vertical motion",
     path:"/lessons/9709/m1/constant-acceleration",id:"m1ConstantAcceleration",anchor:"show",topic:"orig_9709_m1_kin_constant"},
+  {programme:"9709",paper:"m1",section:"2.4",name:"Variable acceleration",
+    path:"/lessons/9709/m1/variable-acceleration",id:"m1VariableAcceleration",anchor:"show",topic:"orig_9709_m1_kin_variable"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

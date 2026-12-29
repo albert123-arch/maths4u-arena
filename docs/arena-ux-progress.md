@@ -4952,3 +4952,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 3, rows 2 and 5 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by integrating signed velocities, solving independently for turn and impact times and checking velocity signs along each branch. Compared 25,920 earlier prompts and 4 M1 bank files. Checked 1,279 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 111 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,745 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Kinematics of motion in a straight line · 2.4 Variable acceleration
+
+- Added `/lessons/9709/m1/variable-acceleration` and linked `orig_9709_m1_kin_variable`. Students compare horizontal tangents with reversals, integrate acceleration, vary two constants independently and split a journey into legs.
+- M1 SoW table 3, rows 2–4 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with symbolic derivatives, independent definite integrals and Simpson integration of the polynomial models. Compared 25,950 earlier prompts and 4 M1 bank files. Checked 1,284 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 140 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,747 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 92 mappings and 22 local table checksums matched.

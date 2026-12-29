@@ -542,6 +542,7 @@ import {m1EquilibriumRangesLabs} from "./public-m1-equilibrium-ranges-tools";
 import {m1PositionGraphsLabs} from "./public-m1-position-time-graphs-tools";
 import {m1VelocityGraphsLabs} from "./public-m1-velocity-time-graphs-tools";
 import {m1ConstantAccelerationLabs} from "./public-m1-constant-acceleration-tools";
+import {m1VariableAccelerationLabs} from "./public-m1-variable-acceleration-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1080,6 +1081,7 @@ export const activities={
   ...m1PositionGraphsLabs,
   ...m1VelocityGraphsLabs,
   ...m1ConstantAccelerationLabs,
+  ...m1VariableAccelerationLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
