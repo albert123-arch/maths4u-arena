@@ -5015,3 +5015,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 5, rows 2–4 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using independent vertical force equations, relative displacements and signed areas through all stages of the lift trip. Compared 26,190 earlier prompts and 5 M1 bank files. Checked 1,324 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 109 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,763 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 33 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Newton’s laws of motion · 4.3 Dynamics on a rough inclined plane
+
+- Added `/lessons/9709/m1/rough-incline` and linked `orig_9709_m1_dyn_incline`. Students resolve weight, compare uphill and downhill sliding, change the normal component of an applied force, and test both loss of contact and the friction limit at a turn.
+- M1 SoW table 5, rows 2–4 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks via signed plane equations, independently reconstructed Cartesian resultants, reaction constraints and separate kinematic stages. Compared 26,220 earlier prompts and 5 M1 bank files. Checked 1,329 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 147 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,765 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 56 mappings and 22 local table checksums matched.
