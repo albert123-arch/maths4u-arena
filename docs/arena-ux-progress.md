@@ -5463,3 +5463,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 7, rows 2 and 3 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by symbolic differentiation, direct weighted deviations and independent inverse equations. Compared 28,110 earlier prompts and 5 FS bank files. Checked 1,644 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 101 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,904 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 63 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FS Probability generating functions · 5.5 Sums of independent random variables
+
+- Added `/lessons/9231/fs/independent-sums` and linked `stats_pgf_sums`. Students test repeated records, trace the pairs behind a convolution, examine binomial and Poisson sums and cancel the first of two independent waiting times.
+- FS SoW table 7, row 4 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using symbolic products, individual coefficients, exact tails and a dependent joint distribution. Compared 28,140 earlier prompts and 5 FS bank files. Checked 1,649 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 88 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,906 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 67 mappings and 22 local table checksums matched.

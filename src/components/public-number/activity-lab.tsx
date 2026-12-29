@@ -556,6 +556,7 @@ import {isFSPgfIntroModel} from "@/lib/public-fs-probability-generating-function
 import {isFSPgfStandardModel} from "@/lib/public-fs-standard-distribution-pgfs-tools";
 import {isFSPgfExtractModel} from "@/lib/public-fs-probabilities-from-pgfs-tools";
 import {isFSPgfMomentsModel} from "@/lib/public-fs-pgf-mean-and-variance-tools";
+import {isFSPgfSumsModel} from "@/lib/public-fs-independent-sums-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1277,6 +1278,7 @@ const FSPgfIntroLab=dynamic(()=>import("./fs-probability-generating-functions-la
 const FSPgfStandardLab=dynamic(()=>import("./fs-standard-distribution-pgfs-lab"));
 const FSPgfExtractLab=dynamic(()=>import("./fs-probabilities-from-pgfs-lab"));
 const FSPgfMomentsLab=dynamic(()=>import("./fs-pgf-mean-and-variance-lab"));
+const FSPgfSumsLab=dynamic(()=>import("./fs-independent-sums-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1938,6 +1940,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFSPgfStandardModel(model))return <FSPgfStandardLab model={model} values={values} change={change}/>;
   if(isFSPgfExtractModel(model))return <FSPgfExtractLab model={model} values={values} change={change}/>;
   if(isFSPgfMomentsModel(model))return <FSPgfMomentsLab model={model} values={values} change={change}/>;
+  if(isFSPgfSumsModel(model))return <FSPgfSumsLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;

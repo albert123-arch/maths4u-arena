@@ -174,6 +174,7 @@ import {fsPgfIntroDeck} from "../../src/lib/public-fs-probability-generating-fun
 import {fsPgfStandardDeck} from "../../src/lib/public-fs-standard-distribution-pgfs-deck";
 import {fsPgfExtractDeck} from "../../src/lib/public-fs-probabilities-from-pgfs-deck";
 import {fsPgfMomentsDeck} from "../../src/lib/public-fs-pgf-mean-and-variance-deck";
+import {fsPgfSumsDeck} from "../../src/lib/public-fs-independent-sums-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -264,6 +265,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsPgfSumsDeck,"A full independent-sum distribution",[
+  [1,[6,1,2],/P\(total = 2\) = 0.75/],
+  [6,[6,1,2],/Pairs at 6 = \(3, 3\). Exact = 0.0625. Selected = 1/],
+  [11,[6,1,2],/8 \/ 729. Different probabilities/],
+  [16,[6,1,2],/Mean = 3. P\(S = 6\) = 0.050409/],
+  [21,[6,1,2],/Minimum = 1. Coefficient = 0.002743/]
+]);
+
+test("9231 FS 5.5 touch tests independence, contributing pairs, matched factors, rates and cancellation",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsPgfSumsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsPgfSumsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("P(total = 1) = 0.46875.");
+  await tap("Copy the first result");
+  await expect(report).toContainText("P(total = 1) = 0. P(total = 2) = 0.375.");
+  await touch(220);
+  await expect(report).toContainText("P(total = 2) = 0.5.");
+  await visit(6);
+  await expect(report).toContainText("(0, 3), (3, 0).");
+  await tap("Include all smaller totals");
+  await expect(report).toContainText("Selected = 0.75.");
+  await visit(11);
+  await expect(report).toContainText("160 / 729.");
+  await tap("Change the second chance to two thirds");
+  await expect(report).toContainText("245 / 729.");
+  await visit(16);
+  await expect(report).toContainText("Mean = 2. P(S = 2) = 0.270671.");
+  await tap("Increase the second mean by one");
+  await expect(report).toContainText("Mean = 3. P(S = 2) = 0.224042.");
+  await visit(21);
+  await expect(report).toContainText("Minimum = 2. Coefficient = 0.333333.");
+  await tap("Divide out the first waiting time");
+  await expect(report).toContainText("Minimum = 1. Coefficient = 0.222222.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
