@@ -89,6 +89,27 @@ function Residues({p}:{p:Extract<ProofPanel,{kind:"residues"}>}){
     <text x="34" y="303">n</text>
   </>;
 }
+function Bounds({p}:{p:Extract<ProofPanel,{kind:"bounds"}>}){
+  const {first,focus,lower,upper,values}=p;
+  const X=(n:number)=>70+322*n/(values.length-1);
+  const min=Math.min(lower,...values),max=Math.max(upper,...values);
+  const Y=(v:number)=>252-177*(v-min)/(max-min);
+  const k=focus-first;
+  return <>
+    <rect x="56" y={Y(upper)} width="350" height={Y(lower)-Y(upper)} fill={jade} fillOpacity=".08"/>
+    {[...new Set([min,lower,upper,max])].map(z=><g key={z}>
+      <text x="31" y={Y(z)+6}>{z}</text>
+      <path d={"M56 "+Y(z)+"H406"} className={z===lower||z===upper?s.guide:s.grid}/>
+    </g>)}
+    <polyline points={values.map((v,n)=>X(n)+","+Y(v)).join(" ")} className={s.line}/>
+    {values.map((v,n)=><g key={n}>
+      <circle cx={X(n)} cy={Y(v)} r="6" className={s.partner}/>
+      <text x={X(n)} y="303">{n+first}</text>
+    </g>)}
+    <circle data-bound-focus={focus} cx={X(k)} cy={Y(values[k])} r="12" fill="none" stroke={copper} strokeWidth="3"/>
+    <text x="31" y="303">n</text>
+  </>;
+}
 export function ProofLab({trial:t,activity,values,change}:{
   trial:ProofTrial;activity:Activity;values:number[];change:ActivityProps["change"];
 }){
@@ -98,7 +119,7 @@ export function ProofLab({trial:t,activity,values,change}:{
     <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
       lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
       {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
-        p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
+        p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
     </RailPlot>
     <p>{t.guide}</p>
     <div>

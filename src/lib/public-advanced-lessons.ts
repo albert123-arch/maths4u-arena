@@ -272,6 +272,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/induction-divisibility",id:"fp1InductionDivisibility",anchor:"show",topic:"fp1_induction_divisibility"},
   {programme:"9231",paper:"fp1",section:"7.4",name:"Induction for recurrence relations",
     path:"/lessons/9231/fp1/induction-recurrences",id:"fp1InductionRecurrences",anchor:"show",topic:"fp1_induction_recurrences"},
+  {programme:"9231",paper:"fp1",section:"7.5",name:"Bounds and monotonicity of sequences",
+    path:"/lessons/9231/fp1/induction-bounds",id:"fp1InductionBounds",anchor:"show",topic:"fp1_induction_bounds"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

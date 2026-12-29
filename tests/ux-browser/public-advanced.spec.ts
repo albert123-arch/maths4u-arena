@@ -132,6 +132,7 @@ import {fp1InductionPrincipleDeck} from "../../src/lib/public-fp1-induction-prin
 import {fp1InductionSumsDeck} from "../../src/lib/public-fp1-induction-sums-deck";
 import {fp1InductionDivisibilityDeck} from "../../src/lib/public-fp1-induction-divisibility-deck";
 import {fp1InductionRecurrencesDeck} from "../../src/lib/public-fp1-induction-recurrences-deck";
+import {fp1InductionBoundsDeck} from "../../src/lib/public-fp1-induction-bounds-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2917,6 +2918,60 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1InductionBoundsDeck,"Bounds and monotonicity of sequences · 1",[
+  [1,[6,1,2],/Change ≈ -0.03125. Falls/],
+  [6,[6,1,2],/Denominator = 4. Gap ≈ 0. At two/],
+  [11,[6,1,2],/Change ≈ -0.000137. Falls/],
+  [16,[6,1,2],/Change ≈ 0. Unchanged/],
+  [21,[6,1,2],/Base at 6 is true. Compared = 128. Next square = 49/]
+]);
+
+test("9231 FP1 7.5 touch moves the starting side, tests interval endpoints and distinguishes a bound from growth",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1InductionBoundsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1InductionBoundsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);
+  await expect(report).toContainText("Change ≈ 2. Rises.");
+  await tap("Start at ten instead of two");
+  await expect(report).toContainText("Change ≈ -2. Falls.");
+  await touch(220);
+  await expect(lab.locator("[data-bound-focus]")).toHaveAttribute("data-bound-focus","4");
+  await visit(6);
+  await expect(report).toContainText("Gap ≈ 0.142857. Below two.");
+  await tap("Increase the input by one half");
+  await expect(report).toContainText("At two.");
+  await touch(390);
+  await expect(report).toContainText("Above two.");
+  await visit(11);
+  await tap("Start above the fixed point");
+  await expect(report).toContainText("Current ≈ 2.2. Next ≈ 2.047619.");
+  await visit(16);
+  await expect(report).toContainText("Falls.");
+  await tap("Start at the fixed point");
+  await expect(report).toContainText("Unchanged.");
+  await visit(21);
+  await touch(135);
+  await expect(report).toContainText("Base at 3 is false. Compared = 18.");
+  await tap("Compare the actual next power");
+  await expect(report).toContainText("Compared = 16. Next square = 16.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

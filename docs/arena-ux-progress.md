@@ -5519,3 +5519,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with symbolic transitions, both initial conditions and direct sequence generation. Compared 28,350 earlier prompts and 5 FP1 bank files. Checked 1,684 activity keys, 252 SVG states, 82 Night settings, 42 touch positions and 124 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,920 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 43 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Proof by induction · 7.5 Bounds and monotonicity of sequences
+
+- Added `/lessons/9231/fp1/induction-bounds` and linked `fp1_induction_bounds`. Students vary the initial side of a fixed point, check rational gaps, explore bounded oscillation and separate an inductive estimate from the actual exponential value.
+- FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with exact iteration, symbolic factorisation and interval checks for strict signs. Compared 28,380 earlier prompts and 5 FP1 bank files. Checked 1,689 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 108 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,922 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

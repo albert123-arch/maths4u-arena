@@ -2,6 +2,7 @@ export type ProofRow=[string,string,string];
 export type ProofPanel=
   |{kind:"steps";from:number;to:number;stride:1|2;seeds:number[];focus:number}
   |{kind:"square";side:number;corner:boolean}
+  |{kind:"bounds";first:number;focus:number;lower:number;upper:number;values:number[]}
   |{kind:"residues";first:number;focus:number;divisor:number;values:number[]}
   |{kind:"compare";left:[string,string,string];right:[string,string,string];match:boolean;verdict:string}
   |{kind:"plot";actual:number[];claim:number[];first:number;focus:number};
