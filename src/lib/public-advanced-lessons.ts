@@ -276,6 +276,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/induction-bounds",id:"fp1InductionBounds",anchor:"show",topic:"fp1_induction_bounds"},
   {programme:"9231",paper:"fp1",section:"7.6",name:"Induction for matrix powers",
     path:"/lessons/9231/fp1/induction-matrix-powers",id:"fp1InductionMatrices",anchor:"show",topic:"fp1_induction_matrices"},
+  {programme:"9231",paper:"fp1",section:"7.7",name:"Induction for higher derivatives",
+    path:"/lessons/9231/fp1/induction-derivatives",id:"fp1InductionDerivatives",anchor:"show",topic:"fp1_induction_derivatives"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

@@ -516,6 +516,7 @@ import {isFP1InductionDivisibilityModel} from "@/lib/public-fp1-induction-divisi
 import {isFP1InductionRecurrencesModel} from "@/lib/public-fp1-induction-recurrences-tools";
 import {isFP1InductionBoundsModel} from "@/lib/public-fp1-induction-bounds-tools";
 import {isFP1InductionMatricesModel} from "@/lib/public-fp1-induction-matrix-powers-tools";
+import {isFP1InductionDerivativesModel} from "@/lib/public-fp1-induction-derivatives-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1247,6 +1248,7 @@ const FP1InductionDivisibilityLab=dynamic(()=>import("./fp1-induction-divisibili
 const FP1InductionRecurrencesLab=dynamic(()=>import("./fp1-induction-recurrences-lab"));
 const FP1InductionBoundsLab=dynamic(()=>import("./fp1-induction-bounds-lab"));
 const FP1InductionMatricesLab=dynamic(()=>import("./fp1-induction-matrix-powers-lab"));
+const FP1InductionDerivativesLab=dynamic(()=>import("./fp1-induction-derivatives-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -1918,6 +1920,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFP1InductionRecurrencesModel(model))return <FP1InductionRecurrencesLab model={model} values={values} change={change}/>;
   if(isFP1InductionBoundsModel(model))return <FP1InductionBoundsLab model={model} values={values} change={change}/>;
   if(isFP1InductionMatricesModel(model))return <FP1InductionMatricesLab model={model} values={values} change={change}/>;
+  if(isFP1InductionDerivativesModel(model))return <FP1InductionDerivativesLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

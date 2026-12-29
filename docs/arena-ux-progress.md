@@ -5533,3 +5533,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using independent symbolic matrix identities, base cases and exact products. Compared 28,410 earlier prompts and 5 FP1 bank files. Checked 1,694 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 117 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,924 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Proof by induction · 7.7 Induction for higher derivatives
+
+- Added `/lessons/9231/fp1/induction-derivatives` and linked `fp1_induction_derivatives`. Learners separate a chain factor from a factorial, turn a trigonometric phase wheel and diagnose a missing product term. The final investigation matches each index change to its derivative order.
+- FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic differentiation of the identities and independent substitution at specific orders. Compared 28,440 earlier prompts and 5 FP1 bank files. Checked 1,699 activity keys, 252 SVG states, 82 Night settings, 42 touch positions and 118 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,926 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.

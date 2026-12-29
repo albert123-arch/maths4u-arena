@@ -134,6 +134,7 @@ import {fp1InductionDivisibilityDeck} from "../../src/lib/public-fp1-induction-d
 import {fp1InductionRecurrencesDeck} from "../../src/lib/public-fp1-induction-recurrences-deck";
 import {fp1InductionBoundsDeck} from "../../src/lib/public-fp1-induction-bounds-deck";
 import {fp1InductionMatricesDeck} from "../../src/lib/public-fp1-induction-matrix-powers-deck";
+import {fp1InductionDerivativesDeck} from "../../src/lib/public-fp1-induction-derivatives-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2919,6 +2920,60 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1InductionDerivativesDeck,"Induction for higher derivatives · 1",[
+  [1,[6,1,2],/Coefficient = 64. Multiplier = -2. Next = -128/],
+  [6,[6,1,2],/Coefficient = 46080. Multiplier = -14. Next = -645120/],
+  [11,[6,1,2],/Factor = 64. Function = −cos 2x/],
+  [16,[6,1,2],/Actual = 13. Claim = 1. Lost = 12/],
+  [21,[6,1,2],/Trial order = 13. Target order = 14. Trial gives −sin x/]
+]);
+
+test("9231 FP1 7.7 touch changes chain factors, turns the phase wheel and tracks a missing derivative",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1InductionDerivativesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1InductionDerivativesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);
+  await touch(220);
+  await expect(report).toContainText("Coefficient = 81.");
+  await tap("Use a negative exponent");
+  await expect(report).toContainText("Coefficient = 16. Multiplier = -2.");
+  await visit(6);
+  await expect(report).toContainText("Coefficient = 8.");
+  await tap("Double the inner slope");
+  await expect(report).toContainText("Coefficient = 2.");
+  await visit(11);
+  const active=svg.locator("[data-current=true]");
+  await expect(active).toHaveText("cos 2x");
+  await tap("Start with cosine");
+  await expect(active).toHaveText("−sin 2x");
+  await touch(390);
+  await expect(active).toHaveText("cos 2x");
+  await expect(report).toContainText("Factor = 256.");
+  await visit(16);
+  await tap("Omit the linear derivative");
+  await expect(report).toContainText("Lost = 2.");
+  await visit(21);
+  await expect(report).toContainText("Trial order = 6. Target order = 6.");
+  await tap("Differentiate only once");
+  await expect(report).toContainText("Trial order = 5. Target order = 6.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

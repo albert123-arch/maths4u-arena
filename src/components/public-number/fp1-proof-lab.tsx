@@ -110,6 +110,24 @@ function Bounds({p}:{p:Extract<ProofPanel,{kind:"bounds"}>}){
     <text x="31" y="303">n</text>
   </>;
 }
+function Cycle({p}:{p:Extract<ProofPanel,{kind:"cycle"}>}){
+  const points=[[220,77],[351,170],[220,263],[89,170]];
+  return <>
+    <path d="M288 79Q351 79 351 134m-6 -8 6 8 6 -8M351 206Q351 263 294 263m8 -6 -8 6 8 6M148 263Q89 263 89 206m-6 8 6 -8 6 8M89 134Q89 77 148 77m-8 -6 8 6 -8 6"
+      stroke={copper} strokeWidth="2.5" fill="none"/>
+    {p.labels.map((name,i)=>{
+      const [x,y]=points[i],mark=i===p.phase;
+      return <g key={name} transform={"translate("+x+" "+y+")"} data-phase={i} data-current={mark}>
+        <rect x="-60" y="-24" width="120" height="48" rx="11" fill={jade} fillOpacity={mark ? .19 : .025}
+          stroke={jade} strokeWidth={mark?3:1} strokeDasharray={mark?"":"4 4"}/>
+        <text y="6">{name}</text>
+      </g>;
+    })}
+    <text x="220" y="138">Order {p.turns}</text>
+    <text x="220" y="175">Factor</text>
+    <text x="220" y="207" style={{fontSize:24}}>{p.factor}</text>
+  </>;
+}
 function Matrices({p}:{p:Extract<ProofPanel,{kind:"matrices"}>}){
   const {left,right,product,cell}=p,row=Math.floor(cell/2),col=cell%2;
   return <>
@@ -138,7 +156,7 @@ export function ProofLab({trial:t,activity,values,change}:{
     <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
       lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
       {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
-        p.kind==="matrices"?<Matrices p={p}/>:p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
+        p.kind==="cycle"?<Cycle p={p}/>:p.kind==="matrices"?<Matrices p={p}/>:p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
     </RailPlot>
     <p>{t.guide}</p>
     <div>
