@@ -5253,3 +5253,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 4, row 4 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using paired raw data, product identities, exact variance estimates and independent Student tail calculations with the supplied rounded areas. Compared 27,210 earlier prompts and 4 FS bank files. Checked 1,494 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 44 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,833 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 25 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Inference using normal and t-distributions · 2.7 Normal tests for differences in means
+
+- Added `/lessons/9231/fs/normal-tests-for-mean-differences` and linked `stats_inference_normal`. Students allocate a fixed number of observations between two populations, test a signed margin and identify which significance levels reject using the planned tail.
+- FS SoW table 4, row 4 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks through variance identities, enumeration of allocations, high-precision normal tails and independent quadrature. Compared 27,240 earlier prompts and 4 FS bank files. Checked 1,499 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 51 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,835 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.

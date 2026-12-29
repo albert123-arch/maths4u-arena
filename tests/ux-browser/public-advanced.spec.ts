@@ -144,6 +144,7 @@ import {fsOneSampleDeck} from "../../src/lib/public-fs-one-sample-t-tests-deck";
 import {fsPooledVarianceDeck} from "../../src/lib/public-fs-pooled-variance-deck";
 import {fsIndependentTDeck} from "../../src/lib/public-fs-independent-t-tests-deck";
 import {fsPairedTDeck} from "../../src/lib/public-fs-paired-t-tests-deck";
+import {fsNormalDifferenceDeck} from "../../src/lib/public-fs-normal-tests-for-mean-differences-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -234,6 +235,62 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsNormalDifferenceDeck,"Normal tests for differences in means · 1",[
+  [1,[6,1,2],/Variance = 1.25. SE = 1.118. Mean gap = 2/],
+  [6,[6,1,2],/A contribution = 0.45. B contribution = 0.45. SE = 0.9487/],
+  [11,[6,1,2],/SE = 1. z = 0.5. Cuts = ±1.960. Do not reject/],
+  [16,[6,1,2],/Estimated SE = 0.5. z = 2. Approximate upper p = 0.02275. Reject/],
+  [21,[6,1,2],/p-value = 0.07186. Reject at 10%/]
+]);
+
+test("9231 FS 2.7 touch checks separate contributions, distribution shifts, margin tests and possible levels",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsNormalDifferenceDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsNormalDifferenceDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await touch(50);
+  await expect(report).toContainText("Mean gap = -4");
+  await tap("Reduce the second variance contribution");
+  await expect(report).toContainText("Variance = 1.25. SE = 1.118. Mean gap = -4");
+  await visit(6);
+  await touch(220);
+  await expect(report).toContainText("SE = 1.2649");
+  await tap("Use equal population spreads");
+  await touch(305);
+  await expect(report).toContainText("SE = 0.9487");
+  await visit(11);
+  await expect(report).toContainText("Cuts = ±1.960. Reject");
+  await tap("Use a target of one");
+  await expect(report).toContainText("Cuts = ±1.960. Do not reject");
+  await visit(16);
+  await touch(305);
+  await expect(report).toContainText("Estimated SE = 1. z = 1.");
+  await tap("Quadruple both sample sizes");
+  await expect(report).toContainText("Estimated SE = 0.5. z = 2.");
+  await visit(21);
+  await expect(report).toContainText("p-value = 0.03593. Reject at 5%, 10%");
+  await tap("Decrease alternative setting");
+  await expect(report).toContainText("p-value = 0.07186. Reject at 10%");
+  await tap("Decrease alternative setting");
+  await expect(report).toContainText("p-value = 0.96407. Reject at none");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
