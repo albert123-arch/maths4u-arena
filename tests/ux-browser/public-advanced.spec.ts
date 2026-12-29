@@ -163,6 +163,7 @@ import {fsChiMixedDeck} from "../../src/lib/public-fs-mixed-chi-squared-tests-de
 import {fsNonparamIntroDeck} from "../../src/lib/public-fs-understanding-non-parametric-tests-deck";
 import {fsNonparamSignDeck} from "../../src/lib/public-fs-single-sample-sign-tests-deck";
 import {fsNonparamPairedSignDeck} from "../../src/lib/public-fs-paired-sign-tests-deck";
+import {fsNonparamSignedDeck} from "../../src/lib/public-fs-single-sample-signed-rank-tests-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -253,6 +254,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsNonparamSignedDeck,"Single-sample Wilcoxon signed-rank tests · 1",[
+  [1,[6,1,2],/Final signed rank = -5. P = 11. Q = 10/],
+  [6,[6,1,2],/P = 15. Q = 21. T = 15. Total = 36/],
+  [11,[6,1,2],/Positive signs = 8. P = 38. Q = 7. Exact p = 19 \/ 512/],
+  [16,[6,1,2],/Compare P = 30 with 5. Exact p = 246 \/ 256. Do not reject/],
+  [21,[6,1,2],/Compare T = 6 with 3. Exact p = 28 \/ 256. Do not reject/]
+]);
+
+test("9231 FS 4.4 touch moves a signed rank, reflects the null law and changes the preselected tail",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsNonparamSignedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsNonparamSignedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Final signed rank = 4.");
+  await tap("Move the last reading below 40");
+  await expect(report).toContainText("Final signed rank = -4.");
+  await visit(6);
+  await tap("Reverse every sign");
+  await expect(report).toContainText("P = 9. Q = 27.");
+  await visit(11);
+  await touch(390);
+  await expect(report).toContainText("Exact p = 33 / 512.");
+  await tap("Double all the deviations");
+  await expect(report).toContainText("Exact p = 33 / 512.");
+  await visit(16);
+  await expect(report).toContainText("Compare Q = 5 with 5. Exact p = 10 / 256. Reject.");
+  await tap("Test for a decrease");
+  await expect(report).toContainText("Compare P = 31 with 5. Exact p = 249 / 256. Do not reject.");
+  await visit(21);
+  await expect(report).toContainText("Compare T = 4 with 3. Exact p = 14 / 256. Do not reject.");
+  await tap("Test for either change");
+  await expect(report).toContainText("Compare Q = 4 with 5. Exact p = 7 / 256. Reject.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

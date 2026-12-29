@@ -5386,3 +5386,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 6, rows 3 and 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks from the original paired rows, exact binomial sums, normal probabilities and integer rejection bounds. Compared 27,780 earlier prompts and 4 FS bank files. Checked 1,589 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 37 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,878 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Non-parametric tests · 4.4 Single-sample Wilcoxon signed-rank tests
+
+- Added `/lessons/9231/fs/single-sample-signed-rank-tests` and linked `stats_nonparam_signed`. Students order deviations, restore their signs and compare directional and two-sided tests. The lab enumerates rank totals and explains how an unchanged sign count can hide a change in evidence.
+- FS SoW table 6, row 3 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by enumerating independent signs, ranking the original data and checking the attained test size. Compared 27,810 earlier prompts and 4 FS bank files. Checked 1,594 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 28 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,881 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 23 mappings and 22 local table checksums matched.
