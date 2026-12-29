@@ -100,6 +100,7 @@ import {m1RoughEquilibriumDeck} from "../../src/lib/public-m1-rough-equilibrium-
 import {m1EquilibriumRangesDeck} from "../../src/lib/public-m1-equilibrium-ranges-deck";
 import {m1PositionGraphsDeck} from "../../src/lib/public-m1-position-time-graphs-deck";
 import {m1VelocityGraphsDeck} from "../../src/lib/public-m1-velocity-time-graphs-deck";
+import {m1ConstantAccelerationDeck} from "../../src/lib/public-m1-constant-acceleration-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -190,6 +191,64 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1ConstantAccelerationDeck,"Question 1 of 30",[
+  [1,[2,1,1,2],/v = -6 m\/s/],
+  [6,[2,1,1,2],/s = -1 m/],
+  [11,[2,1,1,2],/Stop at 3 s. Distance = 27 m/],
+  [16,[2,1,1,2],/Displacement = -25 m/],
+  [21,[2,1,1,2],/Valid times: 7 s. Reject -1 s/]
+]);
+
+test("9709 M1 2.3 touch switches direction, runs a launch and rejects a past crossing",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1ConstantAccelerationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1ConstantAccelerationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-motion-report]");
+  await visit(1);
+  await tap("Start left");
+  await expect(report).toContainText("v = 2 m/s");
+  await visit(6);
+  await tap("Start at rest");
+  await expect(report).toContainText("s = 25 m");
+  await visit(11);
+  await tap("Harder braking");
+  await expect(report).toContainText("Stop at 2 s. Distance = 12 m");
+  await visit(16);
+  await expect(svg.locator("[data-travel]")).toHaveCount(0);
+  await touch(50);
+  await tap("Run flight");
+  await expect(svg.locator("[data-height]")).not.toHaveAttribute("data-height","0");
+  await tap("Pause flight");
+  await touch(305);
+  await expect(svg.locator('[data-travel="down"]')).toHaveCount(1);
+  await tap("Positive down");
+  await expect(svg.locator('[data-travel="down"]')).toHaveCount(1);
+  await expect(report).toContainText("Displacement = -15 m");
+  await visit(21);
+  await expect(svg.locator("[data-target]")).toHaveCount(2);
+  await tap("From platform");
+  await tap("Ground target");
+  await expect(svg.locator("[data-target]")).toHaveCount(1);
+  await expect(report).toContainText("Reject -1 s before release");
+  await touch(390);
+  await expect(report).toContainText("h = 0 m");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
