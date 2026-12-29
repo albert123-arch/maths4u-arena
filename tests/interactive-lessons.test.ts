@@ -44,6 +44,8 @@ test("the index keeps introductions, reviews, projects and the two public 9709 f
   assert.equal(first("#9709.s1/8").start,"/courses/maths4u-9709-s1/topics/orig_9709_s1_norm_normal_areas#present-area-notation");
   assert.equal(first("#9231.fp1/6").start,"/lessons/9231/fp1/vector-fundamentals#show/60");
   assert.equal(findLessons("9231 FP1 6.1")[0].lessons[0].name,"Vector fundamentals and scalar product");
+  assert.equal(first("#9231.fs/1").start,"/lessons/9231/fs/probability-density#show/60");
+  assert.equal(findLessons("9231 FS 1.1")[0].lessons[0].name,"Continuous random variables and probability density");
   assert.equal(books.filter(b=>b.code==="0862").length,3);
   assert.equal(findLessons("stage 7 1.P")[0].lessons[0].section,"1.P");
   assert.equal(findLessons("0862 30.R")[0].lessons[0].name,"Section 3 review");

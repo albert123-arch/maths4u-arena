@@ -5141,3 +5141,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 8, rows 2–4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks through symbolic plane equations, angle and area ratios, nearest pairs and exact intersections. Compared 26,730 earlier prompts and 5 FP1 bank files. Checked 1,414 activity keys, 3,549 SVG states, 143 Night settings, 65 touch positions and 173 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,799 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 31 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Continuous random variables · 1.1 Continuous random variables and probability density
+
+- Added `/lessons/9231/fs/probability-density` and linked `stats_crv_density`. Opened Further Probability & Statistics in the public lesson directory with search and a link from the existing statistics reader. Students vary a peak, expose negative density and shade retained regions in five interactive graphs.
+- FS SoW table 3, row 2 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic integration, including support boundaries, sign tests, competing denominators and independent trials. Compared 26,760 earlier prompts and 5 FS bank files. Checked 1,419 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 148 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,801 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.

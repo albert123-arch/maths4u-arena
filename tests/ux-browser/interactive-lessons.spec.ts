@@ -83,6 +83,11 @@ for(const width of [375,1280]){
       await page.getByRole("link",{name:"Start Vector fundamentals and scalar product · 60 min",exact:true}).click();
       await expect(page).toHaveURL(/9231\/fp1\/vector-fundamentals#show\/60$/);
       await expect(page.getByRole("article")).toContainText("Vector fundamentals and scalar product");
+      await page.goto("/lessons");
+      await search.fill("9231 FS 1.1");
+      await page.getByRole("link",{name:"Start Continuous random variables and probability density · 60 min",exact:true}).click();
+      await expect(page).toHaveURL(/9231\/fs\/probability-density#show\/60$/);
+      await expect(page.getByRole("article")).toContainText("Continuous random variables and probability density");
     });
   });
 }
