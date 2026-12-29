@@ -175,6 +175,7 @@ import {fsPgfStandardDeck} from "../../src/lib/public-fs-standard-distribution-p
 import {fsPgfExtractDeck} from "../../src/lib/public-fs-probabilities-from-pgfs-deck";
 import {fsPgfMomentsDeck} from "../../src/lib/public-fs-pgf-mean-and-variance-deck";
 import {fsPgfSumsDeck} from "../../src/lib/public-fs-independent-sums-deck";
+import {fsPgfTransformDeck} from "../../src/lib/public-fs-pgf-transformations-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -265,6 +266,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsPgfTransformDeck,"The entire transformed distribution",[
+  [1,[6,1,2],/Range = 6 to 10. Mean = 8.75/],
+  [6,[6,1,2],/Range = 2 to 6. Mean = 3.25/],
+  [11,[6,1,2],/Pairs = none. P\(S = 6\) = 0. Variance = 0.96875/],
+  [16,[6,1,2],/Pairs = none. P\(S = 6\) = 0/],
+  [21,[6,1,2],/Coefficient at 3 = 0.3125. Tie power = 2/]
+]);
+
+test("9231 FS 5.6 touch moves supports, compares copies and reads negative powers after shifting",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsPgfTransformDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsPgfTransformDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await tap("Double the count before shifting");
+  await expect(report).toContainText("Range = 2 to 6. Mean = 4.75.");
+  await visit(6);
+  await expect(report).toContainText("P(S < 0) = 0.5.");
+  await tap("Deduct two per count");
+  await expect(report).toContainText("Range = -3 to 1. Mean = -1.75. P(S < 0) = 0.875.");
+  await visit(11);
+  await expect(report).toContainText("P(S = 2) = 0.375.");
+  await tap("Use two independent draws");
+  await expect(report).toContainText("P(S = 2) = 0.265625.");
+  await visit(16);
+  await expect(report).toContainText("(0, 2), (1, 0). P(S = 3) = 0.21875.");
+  await tap("Subtract Y instead");
+  await expect(report).toContainText("(1, 0), (2, 2). P(S = 3) = 0.3125.");
+  await visit(21);
+  await expect(report).toContainText("Coefficient at 0 = 0.28125.");
+  await tap("Shift every difference up by two");
+  await expect(report).toContainText("Coefficient at 0 = 0.03125.");
+  await touch(263);
+  await expect(report).toContainText("Coefficient at 2 = 0.28125. Tie power = 2.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

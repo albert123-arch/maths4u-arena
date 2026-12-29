@@ -5470,3 +5470,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 7, row 4 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using symbolic products, individual coefficients, exact tails and a dependent joint distribution. Compared 28,140 earlier prompts and 5 FS bank files. Checked 1,649 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 88 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,906 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 67 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FS Probability generating functions · 5.6 Transformations and linear combinations
+
+- Added `/lessons/9231/fs/pgf-transformations` and linked `stats_pgf_transform`. Students move and reflect a score, compare a doubled outcome with independent draws, list routes to a target and move a signed difference onto non-negative powers.
+- FS SoW table 7, rows 2 and 4 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks through symbolic substitutions, Laurent coefficients and direct squared deviations. Compared 28,170 earlier prompts and 5 FS bank files. Checked 1,654 activity keys, 228 SVG states, 78 Night settings, 38 touch positions and 110 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,908 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 63 mappings and 22 local table checksums matched.

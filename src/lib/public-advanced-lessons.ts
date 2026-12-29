@@ -358,6 +358,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fs/pgf-mean-and-variance",id:"fsPgfMoments",anchor:"show",topic:"stats_pgf_moments"},
   {programme:"9231",paper:"fs",section:"5.5",name:"Sums of independent random variables",
     path:"/lessons/9231/fs/independent-sums",id:"fsPgfSums",anchor:"show",topic:"stats_pgf_sums"},
+  {programme:"9231",paper:"fs",section:"5.6",name:"Transformations and linear combinations",
+    path:"/lessons/9231/fs/pgf-transformations",id:"fsPgfTransform",anchor:"show",topic:"stats_pgf_transform"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

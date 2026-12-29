@@ -616,6 +616,7 @@ import {fsPgfStandardLabs} from "./public-fs-standard-distribution-pgfs-tools";
 import {fsPgfExtractLabs} from "./public-fs-probabilities-from-pgfs-tools";
 import {fsPgfMomentsLabs} from "./public-fs-pgf-mean-and-variance-tools";
 import {fsPgfSumsLabs} from "./public-fs-independent-sums-tools";
+import {fsPgfTransformLabs} from "./public-fs-pgf-transformations-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1228,6 +1229,7 @@ export const activities={
   ...fsPgfExtractLabs,
   ...fsPgfMomentsLabs,
   ...fsPgfSumsLabs,
+  ...fsPgfTransformLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
