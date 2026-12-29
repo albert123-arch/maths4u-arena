@@ -599,6 +599,7 @@ import {fsChiContinuousLabs} from "./public-fs-continuous-goodness-of-fit-tools"
 import {fsChiNormalLabs} from "./public-fs-normal-goodness-of-fit-tools";
 import {fsChiIndependenceLabs} from "./public-fs-contingency-tables-tools";
 import {fsChiMergingLabs} from "./public-fs-combining-rows-and-columns-tools";
+import {fsChiReverseLabs} from "./public-fs-interpretation-and-reverse-problems-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1194,6 +1195,7 @@ export const activities={
   ...fsChiNormalLabs,
   ...fsChiIndependenceLabs,
   ...fsChiMergingLabs,
+  ...fsChiReverseLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

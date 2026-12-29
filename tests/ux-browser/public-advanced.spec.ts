@@ -158,6 +158,7 @@ import {fsChiContinuousDeck} from "../../src/lib/public-fs-continuous-goodness-o
 import {fsChiNormalDeck} from "../../src/lib/public-fs-normal-goodness-of-fit-deck";
 import {fsChiIndependenceDeck} from "../../src/lib/public-fs-contingency-tables-deck";
 import {fsChiMergingDeck} from "../../src/lib/public-fs-combining-rows-and-columns-deck";
+import {fsChiReverseDeck} from "../../src/lib/public-fs-interpretation-and-reverse-problems-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -248,6 +249,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsChiReverseDeck,"Interpretation and reverse problems · 1",[
+  [1,[6,1,2],/A = 24%. B = 8%. χ² = 6. df = 1/],
+  [6,[6,1,2],/Multiplier = 7. χ² = 8.4. df = 2. Cut = 9.210. Do not reject/],
+  [11,[6,1,2],/First minus expected = -9. χ² = 8.1. df = 2/],
+  [16,[6,1,2],/Upper cuts = 7.779, 9.488, 13.277. 0.01 < p < 0.05/],
+  [21,[6,1,2],/Distance = 6. χ² = 6. df = 1. Cut = 3.841. Reject/]
+]);
+
+test("9231 FS 3.9 touch recovers reverse-test branches and checks upper-tail intervals and sample sizes",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsChiReverseDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsChiReverseDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("A = 16%. B = 32%. χ² = 6.");
+  await tap("Move failures towards A");
+  await expect(report).toContainText("A = 24%. B = 8%. χ² = 6.");
+  await visit(6);
+  await touch(220);
+  await expect(report).toContainText("Multiplier = 5. χ² = 6. df = 2. Cut = 5.991. Reject");
+  await tap("Test at 1%");
+  await expect(report).toContainText("Cut = 9.210. Do not reject");
+  await visit(11);
+  await expect(report).toContainText("First minus expected = 6. χ² = 3.6");
+  await tap("Use the smaller first count");
+  await expect(report).toContainText("First minus expected = -6. χ² = 3.6");
+  await visit(16);
+  await expect(report).toContainText("0.01 < p < 0.05");
+  await tap("Use four degrees of freedom");
+  await expect(report).toContainText("0.05 < p < 0.10");
+  await visit(21);
+  await expect(lab.getByRole("table")).toContainText("25 / 20");
+  await tap("Move below expectation");
+  await expect(lab.getByRole("table")).toContainText("15 / 20");
+  await expect(report).toContainText("Cut = 3.841. Reject");
+  await touch(220);
+  await expect(report).toContainText("Cut = 3.841. Do not reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

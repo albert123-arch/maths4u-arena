@@ -5351,3 +5351,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 5, row 4 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using full row and column sums, independent expectation tables, exact fractions and upper tails. Compared 27,630 earlier prompts and 5 FS bank files. Checked 1,564 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 43 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,866 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS χ² tests · 3.9 Interpretation and reverse problems
+
+- Added `/lessons/9231/fs/interpretation-and-reverse-problems` and linked `stats_chi2_interpretation`. Students compare conditional failure rates, scale fresh samples, locate both possible counts and bracket the right-tail probability from its critical values.
+- FS SoW table 5, rows 2 and 4 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks from exact marginal proportions, symbolic quadratic identities, every feasible table entry and independent upper-tail calculations. Compared 27,660 earlier prompts and 5 FS bank files. Checked 1,569 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 56 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,868 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
