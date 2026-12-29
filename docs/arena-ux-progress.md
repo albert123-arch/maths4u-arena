@@ -4924,3 +4924,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 2, rows 4, 5 and 7 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using force balances, limiting thresholds, numerical counterexamples for coefficient bounds, contact triangles and 204 diagram layouts. Compared 25,800 earlier prompts and 5 M1 bank files. Checked 1,259 activity keys, 612 SVG states, 101 Night settings, 51 touch positions and 92 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,737 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 70 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Forces and equilibrium · 1.5 Limiting cases and ranges of equilibrium
+
+- Added `/lessons/9709/m1/equilibrium-ranges` and linked `orig_9709_m1_forces_equilibrium_ranges`. Students compare permissible values with signed friction, test limiting angles and examine bounded and unbounded force intervals under three loading directions.
+- M1 SoW table 2, rows 4, 5 and 7 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with independent linear inequality solutions, endpoint and adjacent-value tests, contact restrictions and 228 diagram layouts. Compared 25,830 earlier prompts and 5 M1 bank files. Checked 1,264 activity keys, 684 SVG states, 107 Night settings, 57 touch positions and 140 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,739 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 35 mappings and 22 local table checksums matched.

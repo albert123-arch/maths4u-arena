@@ -538,6 +538,7 @@ import {m1ForceDiagramsLabs} from "./public-m1-force-diagrams-tools";
 import {m1ForceComponentsLabs} from "./public-m1-components-and-resultants-tools";
 import {m1SmoothEquilibriumLabs} from "./public-m1-smooth-equilibrium-tools";
 import {m1RoughEquilibriumLabs} from "./public-m1-rough-equilibrium-tools";
+import {m1EquilibriumRangesLabs} from "./public-m1-equilibrium-ranges-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1072,6 +1073,7 @@ export const activities={
   ...m1ForceComponentsLabs,
   ...m1SmoothEquilibriumLabs,
   ...m1RoughEquilibriumLabs,
+  ...m1EquilibriumRangesLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

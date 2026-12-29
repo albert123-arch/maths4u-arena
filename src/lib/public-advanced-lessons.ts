@@ -201,6 +201,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/m1/smooth-equilibrium",id:"m1SmoothEquilibrium",anchor:"show",topic:"orig_9709_m1_forces_smooth_equilibrium"},
   {programme:"9709",paper:"m1",section:"1.4",name:"Rough equilibrium and limiting friction",
     path:"/lessons/9709/m1/rough-equilibrium",id:"m1RoughEquilibrium",anchor:"show",topic:"orig_9709_m1_forces_rough_equilibrium"},
+  {programme:"9709",paper:"m1",section:"1.5",name:"Limiting cases and ranges of equilibrium",
+    path:"/lessons/9709/m1/equilibrium-ranges",id:"m1EquilibriumRanges",anchor:"show",topic:"orig_9709_m1_forces_equilibrium_ranges"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
