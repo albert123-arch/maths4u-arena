@@ -5092,3 +5092,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with exact simultaneous equations, proportionality tests and substitutions in all three coordinates. Compared 26,520 earlier prompts and 5 FP1 bank files. Checked 1,379 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 181 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,785 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 37 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FP1 Vectors · 6.4 Equations of planes
+
+- Added `/lessons/9231/fp1/equations-of-planes` and linked `fp1_vectors_planes`. Learners choose two independent coordinates, compare the effects of changing a point or a normal, and explore what happens when three points become collinear. Six additional touch regressions passed for the previous vector models after adding a second numerical control.
+- FP1 SoW table 8, row 2 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving the plane constraints symbolically and substituting the points and directions. Compared 26,550 earlier prompts and 5 FP1 bank files. Checked 1,384 activity keys, 4,368 SVG states, 146 Night settings, 65 touch positions and 165 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,787 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 32 mappings and 22 local table checksums matched.

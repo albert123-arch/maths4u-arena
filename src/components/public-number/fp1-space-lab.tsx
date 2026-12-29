@@ -14,7 +14,7 @@ export function FurtherSpaceLab({trial:t,activity,values,change}:{
   trial:Trial;activity:Activity;values:number[];change:ActivityProps["change"];
 }){
   const [turn,step,flag,view]=values;
-  const [[name,lo,hi,by],[toggle]]=activity.fields.slice(1);
+  const [[name,lo,hi,by],[toggle,min,max,increment]]=activity.fields.slice(1);
   return <div className={s.lab}>
     <p><LessonFormula tex={t.formula}/></p>
     <VectorScene title={t.title} desc={t.guide+" "+t.report} caption={t.caption} scene={t.scene}
@@ -24,7 +24,12 @@ export function FurtherSpaceLab({trial:t,activity,values,change}:{
     <div>
       <button type="button" disabled={step<=lo} onClick={()=>change(1,step-by)}>Decrease {name}</button>
       <button type="button" disabled={step>=hi} onClick={()=>change(1,step+by)}>Increase {name}</button>
-      <button type="button" aria-pressed={!!flag} onClick={()=>change(2,1-flag)}>{toggle}</button>
+      {min===0&&max===1?
+        <button type="button" aria-pressed={!!flag} onClick={()=>change(2,1-flag)}>{toggle}</button>:
+        <>
+          <button type="button" disabled={flag<=min} onClick={()=>change(2,flag-increment)}>Decrease {toggle}</button>
+          <button type="button" disabled={flag>=max} onClick={()=>change(2,flag+increment)}>Increase {toggle}</button>
+        </>}
     </div>
     <Modes view={view} choose={v=>change(3,v)}/>
     {view>0&&<p>{t.hint}</p>}

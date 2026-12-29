@@ -562,6 +562,7 @@ import {m1DrivingPowerLabs} from "./public-m1-power-and-driving-force-tools";
 import {fp1VectorBasicsLabs} from "./public-fp1-vector-fundamentals-tools";
 import {fp1VectorProductLabs} from "./public-fp1-vector-product-tools";
 import {fp1SpaceLinesLabs} from "./public-fp1-lines-in-space-tools";
+import {fp1PlaneEquationsLabs} from "./public-fp1-equations-of-planes-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1120,6 +1121,7 @@ export const activities={
   ...fp1VectorBasicsLabs,
   ...fp1VectorProductLabs,
   ...fp1SpaceLinesLabs,
+  ...fp1PlaneEquationsLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
