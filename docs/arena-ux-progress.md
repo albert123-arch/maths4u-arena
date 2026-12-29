@@ -5120,3 +5120,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using independent projection, area and midpoint calculations. Compared 26,640 earlier prompts and 5 FP1 bank files. Checked 1,399 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 148 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,793 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 32 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FP1 Vectors · 6.8 Shortest distance between skew lines
+
+- Added `/lessons/9231/fp1/skew-line-distance` and linked `fp1_vectors_skew`. Students test an apparent crossing, project a join onto a common normal and move its two endpoints independently. The parallel case uses a point-to-line distance and identifies coincidence explicitly.
+- FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving perpendicularity to both lines and comparing with exact scalar projections. Compared 26,670 earlier prompts and 5 FP1 bank files. Checked 1,404 activity keys, 3,549 SVG states, 143 Night settings, 65 touch positions and 136 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,795 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
