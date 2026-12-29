@@ -5484,3 +5484,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 7, rows 2, 3 and 4 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact polynomial powers, ordered arrangements, waiting time coefficients and inverse equations. Compared 28,200 earlier prompts and 5 FS bank files. Checked 1,659 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 73 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,910 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 55 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FS Probability generating functions · 5.8 Unfamiliar distributions and exam modelling
+
+- Added `/lessons/9231/fs/pgf-modelling` and linked `stats_pgf_modelling`. Students write a restart equation, distinguish a cap from a condition, choose between mixture and sum and check a two-scan deadline with the exact distribution.
+- FS SoW table 7, rows 2, 3 and 4 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using restart equations, conditional series, symbolic derivatives and cumulative probabilities. Compared 28,230 earlier prompts and 5 FS bank files. Checked 1,664 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 102 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,912 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 27 mappings and 22 local table checksums matched.
