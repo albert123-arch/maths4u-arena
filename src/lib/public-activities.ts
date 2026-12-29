@@ -565,6 +565,7 @@ import {fp1SpaceLinesLabs} from "./public-fp1-lines-in-space-tools";
 import {fp1PlaneEquationsLabs} from "./public-fp1-equations-of-planes-tools";
 import {fp1IntersectionsLabs} from "./public-fp1-line-plane-intersections-tools";
 import {fp1SpaceAnglesLabs} from "./public-fp1-angles-in-space-tools";
+import {fp1ProjectionFeetLabs} from "./public-fp1-distances-and-projections-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1126,6 +1127,7 @@ export const activities={
   ...fp1PlaneEquationsLabs,
   ...fp1IntersectionsLabs,
   ...fp1SpaceAnglesLabs,
+  ...fp1ProjectionFeetLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

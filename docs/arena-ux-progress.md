@@ -5113,3 +5113,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks through dot products, projections, trigonometric identities and explicit degree rounding. Compared 26,610 earlier prompts and 5 FP1 bank files. Checked 1,394 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 134 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,791 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FP1 Vectors · 6.7 Perpendicular distances and projections
+
+- Added `/lessons/9231/fp1/distances-and-projections` and linked `fp1_vectors_distances`. Students move a point to minimise a length, vary a parallelogram base, intersect a normal with a plane and shift a mirror. The exercises distinguish a signed component from a distance and check a midpoint as well as perpendicularity.
+- FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using independent projection, area and midpoint calculations. Compared 26,640 earlier prompts and 5 FP1 bank files. Checked 1,399 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 148 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,793 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 32 mappings and 22 local table checksums matched.
