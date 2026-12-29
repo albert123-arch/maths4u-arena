@@ -142,6 +142,7 @@ import {fsSamplingDeck} from "../../src/lib/public-fs-sampling-distributions-dec
 import {fsCriticalRegionsDeck} from "../../src/lib/public-fs-critical-regions-deck";
 import {fsOneSampleDeck} from "../../src/lib/public-fs-one-sample-t-tests-deck";
 import {fsPooledVarianceDeck} from "../../src/lib/public-fs-pooled-variance-deck";
+import {fsIndependentTDeck} from "../../src/lib/public-fs-independent-t-tests-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -232,6 +233,64 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsIndependentTDeck,"Independent two-sample t-tests · 1",[
+  [1,[6,1,2],/B − A = -2. Planned tail = left/],
+  [6,[6,1,2],/Pooled SD = 4. SE = 2.4495. Degrees of freedom = 10/],
+  [11,[6,1,2],/Pooled variance = 8. SE = 1.4142. t = 1.4142. Cuts = ±2.145. Do not reject/],
+  [16,[6,1,2],/Critical gap = 1.761. Reject H₀/],
+  [21,[6,1,2],/p-value = 0.16451. At 5%: Do not reject/]
+]);
+
+test("9231 FS 2.5 touch retains the population claim across reversal and distinguishes two margins",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsIndependentTDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsIndependentTDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await touch(390);
+  await expect(report).toContainText("A − B = 4. Planned tail = right");
+  await tap("Use B minus A");
+  await expect(report).toContainText("B − A = -4. Planned tail = left");
+  await visit(6);
+  await touch(220);
+  await expect(report).toContainText("SE = 1.1547");
+  await tap("Double the pooled standard deviation");
+  await expect(report).toContainText("SE = 2.3094");
+  await visit(11);
+  await expect(report).toContainText("Cuts = ±2.145. Reject");
+  await tap("Increase the second variance");
+  await expect(report).toContainText("t = 2.1213. Cuts = ±2.145. Do not reject");
+  await visit(16);
+  await expect(report).toContainText("Critical gap = 3.761. Do not reject");
+  await tap("Increase study setting");
+  await expect(report).toContainText("Critical gap = 1.761. Reject");
+  await tap("Increase study setting");
+  await expect(report).toContainText("Critical gap = 2.860. Reject");
+  await tap("Increase study setting");
+  await touch(50);
+  await expect(report).toContainText("SE = 0.75. t = -2.");
+  await visit(21);
+  await touch(92);
+  await expect(report).toContainText("p-value = 0.02409");
+  await tap("Plan for either direction");
+  await expect(report).toContainText("p-value = 0.04818");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
