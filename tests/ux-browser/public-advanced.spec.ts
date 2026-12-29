@@ -140,6 +140,7 @@ import {fp1SeriesPowerSumsDeck} from "../../src/lib/public-fp1-standard-summatio
 import {fp1SeriesPatternsDeck} from "../../src/lib/public-fp1-summation-patterns-deck";
 import {fp1SeriesLimitsDeck} from "../../src/lib/public-fp1-summation-limits-deck";
 import {fp1SeriesDifferencesDeck} from "../../src/lib/public-fp1-method-of-differences-deck";
+import {fp1SeriesAdvancedDifferencesDeck} from "../../src/lib/public-fp1-advanced-method-of-differences-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2925,6 +2926,57 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1SeriesAdvancedDifferencesDeck,"More advanced method of differences · 1",[
+  [1,[6,1,2],/Last subtracted = 1\/112. Sum = 27\/112/],
+  [6,[6,1,2],/Last subtracted = 1\/99. Sum = 1339\/7920/],
+  [11,[6,1,2],/Trial = 17\/140. Missing = 2509\/2520/],
+  [16,[6,1,2],/Add √10. Subtract 2. Sum ≈ 1.16228/],
+  [21,[6,1,2],/Last subtracted = 1\/720. Sum = 29\/720/]
+]);
+
+test("9231 FP1 3.5 touch matches shared factors, signed numerator columns and rationalised roots",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1SeriesAdvancedDifferencesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1SeriesAdvancedDifferencesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),crossed=svg.locator("[data-cancelled=true]");
+  await visit(1);
+  await tap("Use numerator one");
+  await expect(report).toContainText("Sum = 7/30.");
+  await visit(6);
+  await expect(crossed).toHaveCount(4);
+  await tap("Start at two");
+  await expect(report).toContainText("Sum = 781/5040.");
+  await touch(50);
+  await expect(crossed).toHaveCount(0);
+  await visit(11);
+  await expect(svg.locator("[data-net]").nth(3)).toHaveText("0");
+  await tap("Omit the third fraction");
+  await expect(svg.locator("[data-net]").nth(3)).toHaveText("-1");
+  await expect(report).toContainText("Missing = 319/420.");
+  await visit(16);
+  await expect(report).toContainText("Add 2. Subtract 1. Sum ≈ 1.");
+  await tap("Start at four");
+  await expect(report).toContainText("Add √7. Subtract 2.");
+  await visit(21);
+  await tap("Move the start to two");
+  await expect(report).toContainText("First = 1/24. Last subtracted = 1/210. Sum = 31/840.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

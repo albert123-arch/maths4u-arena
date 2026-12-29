@@ -110,6 +110,28 @@ function Bounds({p}:{p:Extract<ProofPanel,{kind:"bounds"}>}){
     <text x="31" y="303">n</text>
   </>;
 }
+function Coefficients({p}:{p:Extract<ProofPanel,{kind:"coefficients"}>}){
+  const pitch=336/p.totals.length,x=(k:number)=>78+(k+.5)*pitch;
+  return <>
+    <text x="220" y="59">Denominator</text>
+    {p.totals.map((_,k)=><text key={k} x={x(k)} y="89">{k+1}</text>)}
+    <path d="M24 100H416M24 243H416" className={s.axis}/>
+    {[...p.rows,p.totals].map((row,r)=>{
+      const final=r===p.rows.length;
+      return <g key={r} transform={"translate(0 "+(final?274:126+45*r)+")"}>
+        <text x="48" y="6">{final?"Net":"Part "+(r+1)}</text>
+        {row.map((v,k)=>{
+          const colour=v<0?copper:jade;
+          return <g key={k} transform={"translate("+x(k)+" 0)"} data-net={final?v:undefined}>
+            {(final||v!==0)&&<rect x={-pitch*.43} width={pitch*.86} y="-17" height="34" rx="4" fill={colour}
+              fillOpacity={v?(final ? .32 : .1):0} stroke={colour} strokeDasharray={v?"":"4 3"}/>}
+            {(v!==0||final)&&<text y="6">{v}</text>}
+          </g>;
+        })}
+      </g>;
+    })}
+  </>;
+}
 function Cancellation({p}:{p:Extract<ProofPanel,{kind:"cancel"}>}){
   const {terms,shift,cross}=p,count=terms.length-shift,step=394/terms.length;
   const x=(i:number)=>23+step*(i+.5);
@@ -261,7 +283,7 @@ export function ProofLab({trial:t,activity,values,change}:{
     <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
       lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
       {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
-        p.kind==="cancel"?<Cancellation p={p}/>:p.kind==="range"?<Range p={p}/>:p.kind==="groups"?<Groups p={p}/>:p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
+        p.kind==="coefficients"?<Coefficients p={p}/>:p.kind==="cancel"?<Cancellation p={p}/>:p.kind==="range"?<Range p={p}/>:p.kind==="groups"?<Groups p={p}/>:p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
         p.kind==="cycle"?<Cycle p={p}/>:p.kind==="matrices"?<Matrices p={p}/>:p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
     </RailPlot>
     <p>{t.guide}</p>

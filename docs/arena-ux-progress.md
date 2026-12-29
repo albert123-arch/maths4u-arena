@@ -5575,3 +5575,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 4, row 3 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with symbolic partial fractions, exact finite differences and direct addition at every short range. Compared 28,590 earlier prompts and 4 FP1 bank files. Checked 1,724 activity keys, 192 SVG states, 72 Night settings, 32 touch positions and 97 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,936 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 48 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Summation of series · 3.5 More advanced method of differences
+
+- Added `/lessons/9231/fp1/advanced-method-of-differences` and linked `fp1_series_advanced_differences`. Five experiments align products with shared factors, add signed numerators by denominator and expose a conjugate difference. Students derive the partial fractions and use the surviving terms to check each finite sum.
+- FP1 SoW table 4, row 3 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by recombination of rational identities, exact summation of boundary terms and radical simplification. Compared 28,620 earlier prompts and 4 FP1 bank files. Checked 1,729 activity keys, 180 SVG states, 70 Night settings, 30 touch positions and 103 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,938 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.
