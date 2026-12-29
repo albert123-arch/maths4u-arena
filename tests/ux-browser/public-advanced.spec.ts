@@ -131,6 +131,7 @@ import {fp1MixedVectorsDeck} from "../../src/lib/public-fp1-mixed-vector-problem
 import {fp1InductionPrincipleDeck} from "../../src/lib/public-fp1-induction-principle-deck";
 import {fp1InductionSumsDeck} from "../../src/lib/public-fp1-induction-sums-deck";
 import {fp1InductionDivisibilityDeck} from "../../src/lib/public-fp1-induction-divisibility-deck";
+import {fp1InductionRecurrencesDeck} from "../../src/lib/public-fp1-induction-recurrences-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2916,6 +2917,54 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1InductionRecurrencesDeck,"Induction for recurrence relations · 1",[
+  [1,[6,1,2],/Actual = 52. Claim = 67. First mismatch at 0/],
+  [6,[6,1,2],/Actual = 64. Claim = 64/],
+  [11,[6,1,2],/Actual = 67. Claim = 67. First mismatch at 1/],
+  [16,[6,1,2],/Used = 7\/1. Correct = 7\/8/],
+  [21,[6,1,2],/Actual = 41. Claim = 36. First mismatch at 2/]
+]);
+
+test("9231 FP1 7.4 touch changes a starting value, shifts a fixed point and diagnoses a rational step",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1InductionRecurrencesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1InductionRecurrencesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);
+  await tap("Shift the formula forward by one");
+  await expect(report).toContainText("Actual = 4. Claim = 7.");
+  await visit(6);
+  await tap("Plot the shifted values");
+  await expect(report).toContainText("Actual = 8. Claim = 8.");
+  await visit(11);
+  await expect(report).toContainText("Actual = -5. Claim = -5.");
+  await tap("Drop the negative sign in the power");
+  await expect(report).toContainText("Actual = -5. Claim = 11.");
+  await visit(16);
+  await tap("Omit the factor two");
+  await expect(report).toContainText("Used = 4/1. Correct = 4/5.");
+  await visit(21);
+  await tap("Change the second initial value");
+  await expect(report).toContainText("Actual = 19. Claim = 16.");
+  await touch(390);
+  await expect(report).toContainText("Actual = 71. Claim = 64.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
