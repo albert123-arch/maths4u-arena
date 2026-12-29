@@ -5127,3 +5127,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving perpendicularity to both lines and comparing with exact scalar projections. Compared 26,670 earlier prompts and 5 FP1 bank files. Checked 1,404 activity keys, 3,549 SVG states, 143 Night settings, 65 touch positions and 136 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,795 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FP1 Vectors · 6.9 The common perpendicular
+
+- Added `/lessons/9231/fp1/common-perpendicular` and linked `fp1_vectors_common_perpendicular`. Both lines have defined points, directions and independent parameters. Students can move each point by thirds, verify both perpendicularity conditions and extend the shortest join into a full line through both feet.
+- FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving the two dot product equations and checking each foot, line equation and exact distance. Compared 26,700 earlier prompts and 5 FP1 bank files. Checked 1,409 activity keys, 5,187 SVG states, 149 Night settings, 65 touch positions and 179 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,797 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

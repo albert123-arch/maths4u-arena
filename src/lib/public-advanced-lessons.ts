@@ -260,6 +260,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/distances-and-projections",id:"fp1ProjectionFeet",anchor:"show",topic:"fp1_vectors_distances"},
   {programme:"9231",paper:"fp1",section:"6.8",name:"Shortest distance between skew lines",
     path:"/lessons/9231/fp1/skew-line-distance",id:"fp1SkewDistance",anchor:"show",topic:"fp1_vectors_skew"},
+  {programme:"9231",paper:"fp1",section:"6.9",name:"The common perpendicular",
+    path:"/lessons/9231/fp1/common-perpendicular",id:"fp1CommonPerpendicular",anchor:"show",topic:"fp1_vectors_common_perpendicular"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
