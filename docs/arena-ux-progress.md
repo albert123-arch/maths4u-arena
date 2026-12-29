@@ -5554,3 +5554,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 4, row 2 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with symbolic summation, direct finite addition and exact coefficient recovery. Compared 28,500 earlier prompts and 4 FP1 bank files. Checked 1,709 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 93 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,930 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 22 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Summation of series · 3.2 Recognising patterns in series
+
+- Added `/lessons/9231/fp1/summation-patterns` and linked `fp1_series_patterns`. Interactive rows preserve the original signs while pairing cubes and grouping squares. Comparing removed entries with reversed signs explains when to subtract one or two copies of a subsequence.
+- FP1 SoW table 4, row 2 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by expanding polynomial terms and independently adding every signed group and its omitted entries. Compared 28,530 earlier prompts and 4 FP1 bank files. Checked 1,714 activity keys, 204 SVG states, 74 Night settings, 34 touch positions and 86 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,932 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.

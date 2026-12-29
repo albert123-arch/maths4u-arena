@@ -110,6 +110,30 @@ function Bounds({p}:{p:Extract<ProofPanel,{kind:"bounds"}>}){
     <text x="31" y="303">n</text>
   </>;
 }
+function Groups({p}:{p:Extract<ProofPanel,{kind:"groups"}>}){
+  const cols=p.rows[0].length,step=282/cols,last=p.rows.length-1;
+  const x=(i:number)=>22+step*(i+.5);
+  return <>
+    {listFrom(0,cols-1).map(i=><text key={i} x={x(i)} y="64">Term {i+1}</text>)}
+    <text x="366" y="64">Group</text>
+    {p.rows.map((row,h)=>{
+      const total=row.reduce((s,v,i)=>s+(p.omitLast&&i===cols-1?0:v),0);
+      return <g transform={"translate(0 "+(92+h*40)+")"} key={h} data-group-total={total}>
+        {row.map((v,i)=>{
+          const omitted=p.omitLast&&i===cols-1,col=v<0?copper:jade;
+          return <g key={i} transform={"translate("+x(i)+" 0)"}>
+            <rect x={-step/2+4} width={step-8} y="-16" height="32" rx="5" stroke={col}
+              fill={col} fillOpacity={omitted?0:.11} strokeDasharray={omitted?"4 4":""}/>
+            <text y="6" textDecoration={omitted?"line-through":"none"}>{v}</text>
+          </g>;
+        })}
+        <rect x="321" y="-16" width="90" height="32" rx="5" fill={h===last?copper:jade} fillOpacity={h===last ? .28 : .1}/>
+        <text x="366" y="6">{total}</text>
+      </g>;
+    })}
+    <path d="M311 47V312" className={s.guide}/>
+  </>;
+}
 function Bars({p}:{p:Extract<ProofPanel,{kind:"bars"}>}){
   const {values,labels,mark,summary}=p,step=380/values.length;
   const high=Math.max(0,...values),low=Math.min(0,...values);
@@ -188,7 +212,7 @@ export function ProofLab({trial:t,activity,values,change}:{
     <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
       lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
       {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
-        p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
+        p.kind==="groups"?<Groups p={p}/>:p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
         p.kind==="cycle"?<Cycle p={p}/>:p.kind==="matrices"?<Matrices p={p}/>:p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
     </RailPlot>
     <p>{t.guide}</p>

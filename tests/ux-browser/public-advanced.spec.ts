@@ -137,6 +137,7 @@ import {fp1InductionMatricesDeck} from "../../src/lib/public-fp1-induction-matri
 import {fp1InductionDerivativesDeck} from "../../src/lib/public-fp1-induction-derivatives-deck";
 import {fp1InductionMixedDeck} from "../../src/lib/public-fp1-induction-mixed-deck";
 import {fp1SeriesPowerSumsDeck} from "../../src/lib/public-fp1-standard-summation-formulae-deck";
+import {fp1SeriesPatternsDeck} from "../../src/lib/public-fp1-summation-patterns-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2922,6 +2923,60 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1SeriesPatternsDeck,"Recognising patterns in series · 1",[
+  [1,[6,1,2],/Base = 19. Last = 19. Sum = 69/],
+  [6,[6,1,2],/Midpoint = 12. Last = 144. Sum = 364/],
+  [11,[6,1,2],/Terms counted = 12. Last group = -397. Sum = -972/],
+  [16,[6,1,2],/Terms counted = 18. Last group = 869. Sum = 2109/],
+  [21,[6,1,2],/Terms counted = 18. Last group = 869. Sum = 2109/]
+]);
+
+test("9231 FP1 3.2 touch counts terms, changes the unit of grouping and distinguishes omission from reversal",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1SeriesPatternsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1SeriesPatternsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);
+  await expect(report).toContainText("Last = 169. Sum = 334.");
+  await tap("Show the bases only");
+  await expect(report).toContainText("Last = 13. Sum = 34.");
+  await visit(6);
+  await tap("Show the middle squares");
+  await expect(report).toContainText("Last = 36. Sum = 56.");
+  await visit(11);
+  await expect(svg.locator("[data-group-total]")).toHaveCount(2);
+  await tap("Reverse every sign");
+  await expect(report).toContainText("Sum = -44.");
+  await touch(390);
+  await expect(svg.locator("[data-group-total]")).toHaveCount(6);
+  await expect(report).toContainText("Sum = -972.");
+  await visit(16);
+  await expect(report).toContainText("Sum = 1.");
+  await tap("Make the final term positive");
+  await expect(report).toContainText("Sum = 91.");
+  await visit(21);
+  await expect(svg.locator("[text-decoration=line-through]")).toHaveCount(3);
+  await expect(report).toContainText("Sum = 159.");
+  await tap("Restore multiples of three");
+  await expect(svg.locator("[text-decoration=line-through]")).toHaveCount(0);
+  await expect(report).toContainText("Sum = 285.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
