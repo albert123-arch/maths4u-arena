@@ -5582,3 +5582,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 4, row 3 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by recombination of rational identities, exact summation of boundary terms and radical simplification. Compared 28,620 earlier prompts and 4 FP1 bank files. Checked 1,729 activity keys, 180 SVG states, 70 Night settings, 30 touch positions and 103 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,938 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Summation of series · 3.6 Convergence and remainders
+
+- Added `/lessons/9231/fp1/series-convergence` and linked `fp1_series_convergence`. Students contrast shrinking terms with growing totals and split an exact tail into two parts. A sign switch separates overshoot from absolute error, and an equality switch tests minimality at a strict threshold.
+- FP1 SoW table 4, row 4 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact symbolic limits, direct sums, signed remainders and independent least-index searches. Compared 28,650 earlier prompts and 4 FP1 bank files. Checked 1,734 activity keys, 264 SVG states, 84 Night settings, 44 touch positions and 104 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,940 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 37 mappings and 22 local table checksums matched.

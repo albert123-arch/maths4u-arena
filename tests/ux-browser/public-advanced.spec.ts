@@ -141,6 +141,7 @@ import {fp1SeriesPatternsDeck} from "../../src/lib/public-fp1-summation-patterns
 import {fp1SeriesLimitsDeck} from "../../src/lib/public-fp1-summation-limits-deck";
 import {fp1SeriesDifferencesDeck} from "../../src/lib/public-fp1-method-of-differences-deck";
 import {fp1SeriesAdvancedDifferencesDeck} from "../../src/lib/public-fp1-advanced-method-of-differences-deck";
+import {fp1SeriesConvergenceDeck} from "../../src/lib/public-fp1-series-convergence-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2926,6 +2927,59 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1SeriesConvergenceDeck,"Convergence and remainders · 1",[
+  [1,[6,1,2],/Partial sum = 5\/12. Limit = 2\/3. Gap = 1\/4/],
+  [6,[6,1,2],/Remainder = 1\/56. First omitted = 1\/252. Following tail = 1\/72/],
+  [11,[6,1,2],/Term ≈ 0.19626. Sum ≈ 1.64575. Showing terms/],
+  [16,[6,1,2],/Sum = 15\/7. Remainder = -1\/7. Error = 1\/7/],
+  [21,[6,1,2],/Index 6. Remainder = 1\/7. Does not pass/]
+]);
+
+test("9231 FP1 3.6 touch switches between terms and totals and locates the exact equality boundary",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1SeriesConvergenceDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1SeriesConvergenceDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);
+  await expect(report).toContainText("Limit = 1. Gap = 1/3.");
+  await tap("Remove the first term");
+  await expect(report).toContainText("Limit = 2/3. Gap = 1/3.");
+  await visit(6);
+  await expect(svg).toContainText("Difference = 1/30");
+  await tap("Compare with the following tail");
+  await expect(svg).toContainText("Difference = 1/60");
+  await visit(11);
+  await touch(390);
+  await tap("Plot individual terms");
+  await expect(report).toContainText("Term ≈ 0.17157. Sum ≈ 2. Showing terms.");
+  await visit(16);
+  await expect(svg).toContainText("-1/5");
+  await tap("Display absolute errors");
+  await expect(svg).not.toContainText("-1/5");
+  await expect(svg).toContainText("Absolute error");
+  await visit(21);
+  await expect(report).toContainText("1/10. Does not pass.");
+  await tap("Allow equality");
+  await expect(report).toContainText("1/10. First passing index.");
+  await tap("Increase index");
+  await expect(report).toContainText("earlier indices also pass.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

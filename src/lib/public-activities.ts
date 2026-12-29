@@ -582,6 +582,7 @@ import {fp1SeriesPatternsLabs} from "./public-fp1-summation-patterns-tools";
 import {fp1SeriesLimitsLabs} from "./public-fp1-summation-limits-tools";
 import {fp1SeriesDifferencesLabs} from "./public-fp1-method-of-differences-tools";
 import {fp1SeriesAdvancedDifferencesLabs} from "./public-fp1-advanced-method-of-differences-tools";
+import {fp1SeriesConvergenceLabs} from "./public-fp1-series-convergence-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1210,6 +1211,7 @@ export const activities={
   ...fp1SeriesLimitsLabs,
   ...fp1SeriesDifferencesLabs,
   ...fp1SeriesAdvancedDifferencesLabs,
+  ...fp1SeriesConvergenceLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
