@@ -5393,3 +5393,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 6, row 3 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by enumerating independent signs, ranking the original data and checking the attained test size. Compared 27,810 earlier prompts and 4 FS bank files. Checked 1,594 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 28 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,881 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 23 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Non-parametric tests · 4.5 Wilcoxon matched-pairs signed-rank tests
+
+- Added `/lessons/9231/fs/matched-pairs-signed-rank-tests` and linked `stats_nonparam_paired`. Students retain the original rows, reverse subtraction and the claim together and verify that a shared delay cancels. A stricter significance level changes the threshold while the exact probability stays fixed.
+- FS SoW table 6, row 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using the original paired measurements, subset enumeration and exact cutoffs at two levels. Compared 27,840 earlier prompts and 4 FS bank files. Checked 1,599 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 27 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,883 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 26 mappings and 22 local table checksums matched.
