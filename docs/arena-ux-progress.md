@@ -5379,3 +5379,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 6, row 3 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by enumerating sign patterns, taking exact binomial sums and checking both critical boundaries. Compared 27,750 earlier prompts and 4 FS bank files. Checked 1,584 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 44 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,876 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 16 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Non-parametric tests · 4.3 Paired sign tests and normal approximations
+
+- Added `/lessons/9231/fs/paired-sign-tests` and linked `stats_nonparam_paired_sign`. Students preserve eight pairs, evaluate exact tails and compare corrected and uncorrected decisions. Reversing the paired differences and the alternative mirrors the normal area.
+- FS SoW table 6, rows 3 and 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks from the original paired rows, exact binomial sums, normal probabilities and integer rejection bounds. Compared 27,780 earlier prompts and 4 FS bank files. Checked 1,589 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 37 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,878 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

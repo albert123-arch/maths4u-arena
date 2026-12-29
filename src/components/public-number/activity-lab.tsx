@@ -544,6 +544,7 @@ import {isFSChiReverseModel} from "@/lib/public-fs-interpretation-and-reverse-pr
 import {isFSChiMixedModel} from "@/lib/public-fs-mixed-chi-squared-tests-tools";
 import {isFSNonparamIntroModel} from "@/lib/public-fs-understanding-non-parametric-tests-tools";
 import {isFSNonparamSignModel} from "@/lib/public-fs-single-sample-sign-tests-tools";
+import {isFSNonparamPairedSignModel} from "@/lib/public-fs-paired-sign-tests-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1253,6 +1254,7 @@ const FSChiReverseLab=dynamic(()=>import("./fs-interpretation-and-reverse-proble
 const FSChiMixedLab=dynamic(()=>import("./fs-mixed-chi-squared-tests-lab"));
 const FSNonparamIntroLab=dynamic(()=>import("./fs-understanding-non-parametric-tests-lab"));
 const FSNonparamSignLab=dynamic(()=>import("./fs-single-sample-sign-tests-lab"));
+const FSNonparamPairedSignLab=dynamic(()=>import("./fs-paired-sign-tests-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1902,6 +1904,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFSChiMixedModel(model))return <FSChiMixedLab model={model} values={values} change={change}/>;
   if(isFSNonparamIntroModel(model))return <FSNonparamIntroLab model={model} values={values} change={change}/>;
   if(isFSNonparamSignModel(model))return <FSNonparamSignLab model={model} values={values} change={change}/>;
+  if(isFSNonparamPairedSignModel(model))return <FSNonparamPairedSignLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;
