@@ -139,6 +139,7 @@ import {fsDecreasingDeck} from "../../src/lib/public-fs-decreasing-transformatio
 import {fsPiecewiseTransformDeck} from "../../src/lib/public-fs-piecewise-transformations-deck";
 import {fsMixedContinuousDeck} from "../../src/lib/public-fs-mixed-continuous-variables-deck";
 import {fsSamplingDeck} from "../../src/lib/public-fs-sampling-distributions-deck";
+import {fsCriticalRegionsDeck} from "../../src/lib/public-fs-critical-regions-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -229,6 +230,61 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsCriticalRegionsDeck,"Hypothesis testing and critical regions · 1",[
+  [1,[6,1,2],/Boundary = -1.645. Observed z = 1. Do not reject H₀/],
+  [6,[6,1,2],/Standard error = 1. Observed z = 1. Do not reject H₀/],
+  [11,[6,1,2],/Area per tail = 0.025. Positive boundary = 1.960. Reject H₀/],
+  [16,[6,1,2],/p-value = 0.31731. At 5%: Do not reject H₀/],
+  [21,[6,1,2],/p-value = 0.02145. Critical magnitude = 2.576. Do not reject H₀/]
+]);
+
+test("9231 FS 2.2 touch compares a fixed critical region with observed p-value shading in three directions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsCriticalRegionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsCriticalRegionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await touch(50);
+  await expect(report).toContainText("Do not reject");
+  await tap("Test for a decrease");
+  await expect(report).toContainText("Reject H₀");
+  await visit(6);
+  await touch(390);
+  await expect(report).toContainText("Observed z = 1.");
+  await tap("Use 36 observations");
+  await expect(report).toContainText("Observed z = 2. Reject H₀");
+  await visit(11);
+  await expect(report).toContainText("1.960. Do not reject");
+  await tap("Split between two tails");
+  await expect(report).toContainText("1.645. Reject H₀");
+  await visit(16);
+  await touch(50);
+  await expect(report).toContainText("p-value = 0.97725");
+  await tap("Increase tail setting");
+  await expect(report).toContainText("p-value = 0.04550");
+  await tap("Increase tail setting");
+  await expect(report).toContainText("p-value = 0.02275");
+  await visit(21);
+  await expect(report).toContainText("1.960. Reject H₀");
+  await tap("Use a 1% level");
+  await expect(report).toContainText("2.576. Do not reject H₀");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

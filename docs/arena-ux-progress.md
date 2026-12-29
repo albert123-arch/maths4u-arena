@@ -5218,3 +5218,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 4, rows 2 and 5 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by ordered-sample enumeration, exact variance identities, high-precision normal probabilities and comparison with numerical quadrature. Compared 27,060 earlier prompts and 4 FS bank files. Checked 1,469 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 80 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,821 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Inference using normal and t-distributions · 2.2 Hypothesis testing and critical regions
+
+- Added `/lessons/9231/fs/critical-regions` and linked `stats_inference_hypotheses`. Students choose an alternative, standardise a sample result and compare critical regions with observed p-values in three directions. The touch check follows the initial two-sided setting before switching to the upper test.
+- FS SoW table 4, rows 2 and 4 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by high-precision normal probabilities, inverse quantiles and direct area integration. Compared 27,090 earlier prompts and 4 FS bank files. Checked 1,474 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 73 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,823 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
