@@ -5106,3 +5106,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 8, rows 2 and 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with simultaneous equations, exact substitutions and both plane normals. Compared 26,580 earlier prompts and 5 FP1 bank files. Checked 1,389 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 168 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,789 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 10 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FP1 Vectors · 6.6 Angles between lines and planes
+
+- Added `/lessons/9231/fp1/angles-in-space` and linked `fp1_vectors_angles`. Students trace a projected direction, compare inclination with the angle to a normal and solve for both signs of a component. The model checks compare the actual endpoints of each 3D arc with the required angle.
+- FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks through dot products, projections, trigonometric identities and explicit degree rounding. Compared 26,610 earlier prompts and 5 FP1 bank files. Checked 1,394 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 134 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,791 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

@@ -123,6 +123,7 @@ import {fp1VectorProductDeck} from "../../src/lib/public-fp1-vector-product-deck
 import {fp1SpaceLinesDeck} from "../../src/lib/public-fp1-lines-in-space-deck";
 import {fp1PlaneEquationsDeck} from "../../src/lib/public-fp1-equations-of-planes-deck";
 import {fp1IntersectionsDeck} from "../../src/lib/public-fp1-line-plane-intersections-deck";
+import {fp1SpaceAnglesDeck} from "../../src/lib/public-fp1-angles-in-space-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -213,6 +214,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1SpaceAnglesDeck,"Angles between lines and planes · 1",[
+  [1,[6,1,1,2],/Arrow angle = 135.0°. Line angle = 45.0°/],
+  [6,[6,1,1,2],/Angle to normal line = 45.0°. Inclination = 45.0°/],
+  [11,[6,1,1,2],/Dot product = -1. Plane angle = 45.0°/],
+  [16,[6,1,1,2],/Inclination = 45.0°/],
+  [21,[6,1,1,2],/Squared sine = 1\/2. Inclination = 45.0°/]
+]);
+
+test("9231 FP1 6.6 touch checks supplements, complements, both limits and both solutions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1SpaceAnglesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1SpaceAnglesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-space-report]");
+  await visit(1);
+  await touch(220);
+  await expect(report).toContainText("Arrow angle = 135.0°. Line angle = 45.0°");
+  await tap("Reverse second arrow");
+  await expect(report).toContainText("Arrow angle = 45.0°. Line angle = 45.0°");
+  await visit(6);
+  await tap("Reverse the normal");
+  await expect(report).toContainText("Angle to normal line = 26.6°. Inclination = 63.4°");
+  await visit(11);
+  await tap("Reverse second normal");
+  await expect(report).toContainText("Dot product = 1. Plane angle = 45.0°");
+  await visit(16);
+  await tap("Decrease parameter");
+  await expect(report).toContainText("Inclination = 90.0°");
+  await tap("Exchange x and z");
+  await expect(report).toContainText("Inclination = 0.0°");
+  await visit(21);
+  await tap("Increase parameter");
+  await expect(report).toContainText("Inclination = 45.0°");
+  for(let i=0;i<4;i++)await tap("Decrease parameter");
+  await expect(report).toContainText("Squared sine = 4/8. Inclination = 45.0°");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
