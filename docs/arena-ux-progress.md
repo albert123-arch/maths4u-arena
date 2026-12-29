@@ -5288,3 +5288,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 4, row 4 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by reconstructing paired and independent estimates from raw data, integrating rejection regions and checking the planned alternatives. Compared 27,360 earlier prompts and 4 FS bank files. Checked 1,519 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 26 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,843 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 10 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Inference using normal and t-distributions · 2.12 Mixed examination problems
+
+- Added `/lessons/9231/fs/mixed-inference-problems` and linked `stats_inference_mixed`. Six linked investigations cover small samples, independent batches, repeated measurements, calibration offsets, large surveys and recovery of a missing report. Students distinguish a directional claim from a two-sided comparison.
+- FS SoW table 4, rows 2–5 and 7 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks through exact variance reconstructions, joint summaries, independent t and normal probabilities and reverse interval calculations. Compared 27,390 earlier prompts and 4 FS bank files. Checked 1,524 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 38 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,845 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

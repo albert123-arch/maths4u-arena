@@ -149,6 +149,7 @@ import {fsMeanIntervalDeck} from "../../src/lib/public-fs-confidence-intervals-f
 import {fsGapIntervalDeck} from "../../src/lib/public-fs-confidence-intervals-for-differences-deck";
 import {fsIntervalProblemsDeck} from "../../src/lib/public-fs-further-interval-problems-deck";
 import {fsChooseTestDeck} from "../../src/lib/public-fs-choosing-statistical-tests-deck";
+import {fsInferenceProblemsDeck} from "../../src/lib/public-fs-mixed-inference-problems-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -239,6 +240,60 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsInferenceProblemsDeck,"Mixed examination problems · 1",[
+  [1,[6,1,2],/SE = 0.8. t = 0.5. Cuts = ±2.262. Do not reject/],
+  [6,[6,1,2],/df = 12. SE = 0.9354. t = 2.1381. Critical magnitude = 2.179. Do not reject/],
+  [11,[6,1,2],/Saving = -1. 95% interval \[-2.182, 0.182\]/],
+  [16,[6,1,2],/SE = 1.25. z = 0.2. p = 0.84148. Do not reject/],
+  [21,[6,1,2],/Approximate interval \[-0.176, 4.976\]. Includes zero. Does not clear one second/]
+]);
+
+test("9231 FS 2.12 touch audits six reports with a change of direction, target, units and confidence",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsInferenceProblemsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsInferenceProblemsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Cut = -1.833. Reject");
+  await tap("Check any change instead");
+  await expect(report).toContainText("Cuts = ±2.262. Do not reject");
+  await visit(6);
+  await expect(report).toContainText("Critical magnitude = 1.782. Reject");
+  await tap("Test for any departure from two");
+  await expect(report).toContainText("Critical magnitude = 2.179. Do not reject");
+  await visit(11);
+  await expect(report).toContainText("Change = -1.5. 95% interval [-2.682, -0.318]");
+  await tap("Report time saved");
+  await expect(report).toContainText("Saving = 1.5. 95% interval [0.318, 2.682]");
+  await visit(16);
+  await expect(report).toContainText("p = 0.04550. Reject");
+  await tap("Allow a one-unit calibration offset");
+  await expect(report).toContainText("p = 0.23014. Do not reject");
+  await visit(21);
+  await expect(report).toContainText("Excludes zero. Does not clear one second");
+  await touch(390);
+  await expect(report).toContainText("Excludes zero. Clears one second");
+  await tap("Inspect 99% confidence");
+  await expect(report).toContainText("Excludes zero. Does not clear one second");
+  await visit(30);
+  await expect(report).toContainText("t = -2. Cut = -1.833. Reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
