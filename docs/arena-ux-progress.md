@@ -5365,3 +5365,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 5, rows 2 and 4 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact probabilities, normal integrals, margin products, polynomial identities and independent tail areas. Compared 27,690 earlier prompts and 5 FS bank files. Checked 1,574 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 48 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,870 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Non-parametric tests · 4.1 Understanding non-parametric tests
+
+- Added `/lessons/9231/fs/understanding-non-parametric-tests` and linked `stats_nonparam_introduction`. Students move extremes, compare signs with signed ranks, reverse matched changes and exchange pooled group labels. The experiments preserve the difference between a median change and a change of medians.
+- FS SoW table 6, rows 2, 3 and 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by ordering original values, recomputing all paired differences and independently counting ranks. Compared 27,720 earlier prompts and 4 FS bank files. Checked 1,579 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 11 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,873 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
