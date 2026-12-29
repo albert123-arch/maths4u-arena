@@ -5372,3 +5372,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 6, rows 2, 3 and 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by ordering original values, recomputing all paired differences and independently counting ranks. Compared 27,720 earlier prompts and 4 FS bank files. Checked 1,579 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 11 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,873 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Non-parametric tests · 4.2 Single-sample sign tests
+
+- Added `/lessons/9231/fs/single-sample-sign-tests` and linked `stats_nonparam_sign`. Students switch between a point probability, an inclusive tail and a symmetric two-sided test. The size experiment checks the next pair of bars. Night checks cover the widened labels through fourteen signs.
+- FS SoW table 6, row 3 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by enumerating sign patterns, taking exact binomial sums and checking both critical boundaries. Compared 27,750 earlier prompts and 4 FS bank files. Checked 1,584 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 44 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,876 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 16 mappings and 22 local table checksums matched.

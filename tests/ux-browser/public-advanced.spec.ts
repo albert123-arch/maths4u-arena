@@ -161,6 +161,7 @@ import {fsChiMergingDeck} from "../../src/lib/public-fs-combining-rows-and-colum
 import {fsChiReverseDeck} from "../../src/lib/public-fs-interpretation-and-reverse-problems-deck";
 import {fsChiMixedDeck} from "../../src/lib/public-fs-mixed-chi-squared-tests-deck";
 import {fsNonparamIntroDeck} from "../../src/lib/public-fs-understanding-non-parametric-tests-deck";
+import {fsNonparamSignDeck} from "../../src/lib/public-fs-single-sample-sign-tests-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -251,6 +252,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsNonparamSignDeck,"Single-sample sign tests · 1",[
+  [1,[6,1,2],/S = 3. Negative signs = 5. Null mean = 4/],
+  [6,[6,1,2],/Point probability = 45 \/ 1024/],
+  [11,[6,1,2],/Upper p = 37 \/ 256/],
+  [16,[6,1,2],/Two-sided p = 4096 \/ 4096/],
+  [21,[6,1,2],/Reject for S ≤ 2 or S ≥ 10. Size = 158 \/ 4096/]
+]);
+
+test("9231 FS 4.2 touch includes each observed outcome, reflects counts and chooses the planned sign tail",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsNonparamSignDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsNonparamSignDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]"),bars=lab.locator("svg [data-band]");
+  await visit(1);
+  await expect(report).toContainText("S = 7.");
+  await tap("Replace 8 by 21");
+  await expect(report).toContainText("S = 8.");
+  await visit(6);
+  await expect(report).toContainText("Upper p = 56 / 1024");
+  await expect(bars).toHaveCount(3);
+  await tap("Show the observed count alone");
+  await expect(bars).toHaveCount(1);
+  await expect(report).toContainText("Point probability = 45 / 1024");
+  await visit(11);
+  await expect(report).toContainText("Lower p = 9 / 256");
+  await tap("Test for an increase");
+  await expect(report).toContainText("Upper p = 255 / 256");
+  await visit(16);
+  await tap("Reflect the observed count");
+  await expect(report).toContainText("Two-sided p = 158 / 4096");
+  await touch(305);
+  await expect(bars).toHaveCount(13);
+  await visit(21);
+  await expect(report).toContainText("Reject for S ≤ 1. Size = 9 / 256");
+  await tap("Use a two-sided test");
+  await expect(report).toContainText("Reject for S ≤ 0 or S ≥ 8. Size = 2 / 256");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

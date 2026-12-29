@@ -602,6 +602,7 @@ import {fsChiMergingLabs} from "./public-fs-combining-rows-and-columns-tools";
 import {fsChiReverseLabs} from "./public-fs-interpretation-and-reverse-problems-tools";
 import {fsChiMixedLabs} from "./public-fs-mixed-chi-squared-tests-tools";
 import {fsNonparamIntroLabs} from "./public-fs-understanding-non-parametric-tests-tools";
+import {fsNonparamSignLabs} from "./public-fs-single-sample-sign-tests-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1200,6 +1201,7 @@ export const activities={
   ...fsChiReverseLabs,
   ...fsChiMixedLabs,
   ...fsNonparamIntroLabs,
+  ...fsNonparamSignLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
