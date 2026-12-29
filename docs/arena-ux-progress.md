@@ -5190,3 +5190,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 3, rows 4–5 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by substituting inverse cuts, differentiating complete CDF branches and integrating the resulting densities. Compared 26,940 earlier prompts and 5 FS bank files. Checked 1,449 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 177 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,813 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 47 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Continuous random variables · 1.8 Decreasing transformations
+
+- Added `/lessons/9231/fs/decreasing-transformations` and linked `stats_crv_decreasing`. Students preserve a high-input tail as a low-output event, check both signs in a new PDF, reverse quartiles and distinguish a positive score from its limiting value at zero.
+- FS SoW table 3, rows 4–5 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by mapping support endpoints, integrating reversed events, differentiating complement rules and checking quantile locations. Compared 26,970 earlier prompts and 5 FS bank files. Checked 1,454 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 168 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,815 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
