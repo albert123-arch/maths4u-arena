@@ -141,6 +141,7 @@ import {fsMixedContinuousDeck} from "../../src/lib/public-fs-mixed-continuous-va
 import {fsSamplingDeck} from "../../src/lib/public-fs-sampling-distributions-deck";
 import {fsCriticalRegionsDeck} from "../../src/lib/public-fs-critical-regions-deck";
 import {fsOneSampleDeck} from "../../src/lib/public-fs-one-sample-t-tests-deck";
+import {fsPooledVarianceDeck} from "../../src/lib/public-fs-pooled-variance-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -231,6 +232,61 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsPooledVarianceDeck,"Pooled estimates of population variance · 1",[
+  [1,[6,1,2],/Within = 40. Overall = 94. Extra = 54. Pooled variance = 10/],
+  [6,[6,1,2],/Within sums = 96 and 16. Pooled variance = 11.2/],
+  [11,[6,1,2],/Corrected A = 72. Corrected B = 48. Numerator = 120/],
+  [16,[6,1,2],/Divisors 4 and 6. Within sums = 24 and 24. Pooled variance = 6/],
+  [21,[6,1,2],/Variance B = 6. Pooled variance = 5.5. Pooled SD = 2.3452/]
+]);
+
+test("9231 FS 2.4 touch shows translation invariance, unequal weights and reverse variance calculations",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsPooledVarianceDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsPooledVarianceDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await touch(50);
+  await expect(report).toContainText("Within = 16. Overall = 16.");
+  await touch(390);
+  await expect(report).toContainText("Within = 16. Overall = 112.");
+  await tap("Double the gaps inside B");
+  await expect(report).toContainText("Within = 40. Overall = 136.");
+  await visit(6);
+  await touch(305);
+  await expect(report).toContainText("Weights 7 and 3.");
+  await tap("Exchange the two variances");
+  await expect(report).toContainText("Pooled variance = 12.4");
+  await visit(11);
+  await expect(report).toContainText("Numerator = 20.");
+  await tap("Double the deviations in B");
+  await expect(report).toContainText("Numerator = 56.");
+  await visit(16);
+  await expect(report).toContainText("Pooled variance = 6.");
+  await tap("Treat inputs as mean squares about sample means");
+  await expect(report).toContainText("Pooled variance = 4.75.");
+  await visit(21);
+  await expect(report).toContainText("Pooled SD = 2.4495");
+  await tap("Give B three times the weight");
+  await touch(220);
+  await expect(report).toContainText("Variance B = 4. Pooled variance = 4. Pooled SD = 2.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

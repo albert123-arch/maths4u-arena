@@ -582,6 +582,7 @@ import {fsMixedContinuousLabs} from "./public-fs-mixed-continuous-variables-tool
 import {fsSamplingLabs} from "./public-fs-sampling-distributions-tools";
 import {fsCriticalRegionsLabs} from "./public-fs-critical-regions-tools";
 import {fsOneSampleLabs} from "./public-fs-one-sample-t-tests-tools";
+import {fsPooledVarianceLabs} from "./public-fs-pooled-variance-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1160,6 +1161,7 @@ export const activities={
   ...fsSamplingLabs,
   ...fsCriticalRegionsLabs,
   ...fsOneSampleLabs,
+  ...fsPooledVarianceLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,

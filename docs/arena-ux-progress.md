@@ -5232,3 +5232,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 4, row 2 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact sample calculations, independent incomplete-beta tail probabilities and numerical quadrature. Compared 27,120 earlier prompts and 4 FS bank files. Checked 1,479 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 59 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,826 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 21 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Inference using normal and t-distributions · 2.4 Pooled estimates of population variance
+
+- Added `/lessons/9231/fs/pooled-variance` and linked `stats_inference_pooling`. Students move one group without changing its internal spread, compare degrees of freedom, undo two reporting conventions and recover a missing variance or group size.
+- FS SoW table 4, row 3 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact deviations, independent sample totals and symbolic inversion. Compared 27,150 earlier prompts and 4 FS bank files. Checked 1,484 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 65 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,829 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
