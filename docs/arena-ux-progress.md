@@ -5344,3 +5344,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 5, row 4 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks from independent margin products, exact Pearson sums and numerical upper tails. Compared 27,600 earlier prompts and 5 FS bank files. Checked 1,559 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 43 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,864 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 31 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS χ² tests · 3.8 Combining rows and columns
+
+- Added `/lessons/9231/fs/combining-rows-and-columns` and linked `stats_chi2_merging`. Students combine age rows and rating columns, repair a household table in two stages and compare identical statistics with different reference rows.
+- FS SoW table 5, row 4 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using full row and column sums, independent expectation tables, exact fractions and upper tails. Compared 27,630 earlier prompts and 5 FS bank files. Checked 1,564 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 43 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,866 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

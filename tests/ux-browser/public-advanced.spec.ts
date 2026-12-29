@@ -157,6 +157,7 @@ import {fsChiEstimatedDeck} from "../../src/lib/public-fs-estimated-discrete-mod
 import {fsChiContinuousDeck} from "../../src/lib/public-fs-continuous-goodness-of-fit-deck";
 import {fsChiNormalDeck} from "../../src/lib/public-fs-normal-goodness-of-fit-deck";
 import {fsChiIndependenceDeck} from "../../src/lib/public-fs-contingency-tables-deck";
+import {fsChiMergingDeck} from "../../src/lib/public-fs-combining-rows-and-columns-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -247,6 +248,62 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsChiMergingDeck,"Combining rows and columns · 1",[
+  [1,[6,1,2],/Columns = 2. χ² = 2.6667. df = 1/],
+  [6,[6,1,2],/Rows = 2. χ² = 5.625. df = 1/],
+  [11,[6,1,2],/Minimum expected = 4. Expected cells below 5 = 2/],
+  [16,[6,1,2],/Last column total = 50. χ² = 6. df = 1/],
+  [21,[6,1,2],/Final shape = 3 by 2. χ² = 6. df = 2. Cut = 5.991. Reject/]
+]);
+
+test("9231 FS 3.8 touch rechecks every expected frequency after a complete row or column merger",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsChiMergingDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsChiMergingDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]"),table=lab.getByRole("table");
+  await visit(1);
+  await expect(report).toContainText("Expected cells below 5 = 2");
+  await tap("Join middle and high");
+  await touch(390);
+  await expect(table).toContainText("16 / 20");
+  await expect(report).toContainText("χ² = 2.6667. df = 1");
+  await visit(6);
+  await expect(table).toContainText("6 / 4.8");
+  await tap("Group ages 10 to 19");
+  await expect(table).toContainText("29 / 24");
+  await expect(report).toContainText("χ² = 3.9063. df = 1");
+  await visit(11);
+  await expect(report).toContainText("Expected cells below 5 = 5");
+  await tap("Increase merge stage");
+  await expect(report).toContainText("Expected cells below 5 = 2");
+  await tap("Increase merge stage");
+  await expect(report).toContainText("Minimum expected = 30. χ² = 2.1333. df = 1");
+  await expect(table).toContainText("34 / 30");
+  await visit(16);
+  await tap("Combine staff bookings");
+  await expect(report).toContainText("χ² = 4.1667. df = 1. Cut = 3.841. Reject");
+  await visit(21);
+  await tap("Combine all repeat visits");
+  await expect(report).toContainText("χ² = 4.1667. df = 2. Cut = 5.991. Do not reject");
+  await touch(305);
+  await expect(report).toContainText("χ² = 6. df = 2. Cut = 5.991. Reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

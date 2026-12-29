@@ -539,6 +539,7 @@ import {isFSChiEstimatedModel} from "@/lib/public-fs-estimated-discrete-models-t
 import {isFSChiContinuousModel} from "@/lib/public-fs-continuous-goodness-of-fit-tools";
 import {isFSChiNormalModel} from "@/lib/public-fs-normal-goodness-of-fit-tools";
 import {isFSChiIndependenceModel} from "@/lib/public-fs-contingency-tables-tools";
+import {isFSChiMergingModel} from "@/lib/public-fs-combining-rows-and-columns-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1243,6 +1244,7 @@ const FSChiEstimatedLab=dynamic(()=>import("./fs-estimated-discrete-models-lab")
 const FSChiContinuousLab=dynamic(()=>import("./fs-continuous-goodness-of-fit-lab"));
 const FSChiNormalLab=dynamic(()=>import("./fs-normal-goodness-of-fit-lab"));
 const FSChiIndependenceLab=dynamic(()=>import("./fs-contingency-tables-lab"));
+const FSChiMergingLab=dynamic(()=>import("./fs-combining-rows-and-columns-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1887,6 +1889,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFSChiContinuousModel(model))return <FSChiContinuousLab model={model} values={values} change={change}/>;
   if(isFSChiNormalModel(model))return <FSChiNormalLab model={model} values={values} change={change}/>;
   if(isFSChiIndependenceModel(model))return <FSChiIndependenceLab model={model} values={values} change={change}/>;
+  if(isFSChiMergingModel(model))return <FSChiMergingLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;
