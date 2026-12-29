@@ -166,6 +166,7 @@ import {fsNonparamPairedSignDeck} from "../../src/lib/public-fs-paired-sign-test
 import {fsNonparamSignedDeck} from "../../src/lib/public-fs-single-sample-signed-rank-tests-deck";
 import {fsNonparamMatchedDeck} from "../../src/lib/public-fs-matched-pairs-signed-rank-tests-deck";
 import {fsNonparamSignedNormalDeck} from "../../src/lib/public-fs-signed-rank-normal-approximation-deck";
+import {fsNonparamRankSumDeck} from "../../src/lib/public-fs-wilcoxon-rank-sum-tests-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -256,6 +257,56 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsNonparamRankSumDeck,"Wilcoxon rank-sum tests · 1",[
+  [1,[6,1,2],/A = 27. B = 28. Total = 55/],
+  [6,[6,1,2],/A = 28. B = 27. Reversed A = 16/],
+  [11,[6,1,2],/Compare 28 with 13. Exact p = 192 \/ 210. Do not reject/],
+  [16,[6,1,2],/Compare 16 with 12. Exact p = 54 \/ 210/],
+  [21,[6,1,2],/Compare 21 with 19. Exact p = 28 \/ 252/]
+]);
+
+test("9231 FS 4.7 touch keeps the smaller group and exact probabilities through a reversal",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsNonparamRankSumDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsNonparamRankSumDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("A = 16. B = 39.");
+  await touch(220);
+  await expect(report).toContainText("A = 17. B = 38.");
+  await visit(6);
+  await tap("Display ranks from largest to smallest");
+  await expect(report).toContainText("Reversed A = 13.");
+  await visit(11);
+  await expect(report).toContainText("7 / 210. Reject.");
+  await tap("Predict lower values for A");
+  await expect(report).toContainText("206 / 210. Do not reject.");
+  await visit(16);
+  await expect(report).toContainText("Compare 13 with 13. Exact p = 7 / 210. Reject.");
+  await tap("Test for either shift");
+  await expect(report).toContainText("Compare 13 with 12. Exact p = 14 / 210. Do not reject.");
+  await tap("Test for either shift");
+  await expect(report).toContainText("7 / 210. Reject.");
+  await visit(21);
+  await tap("Use B for the calculation");
+  await expect(report).toContainText("Compare 19 with 19. Exact p = 12 / 252. Reject.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
