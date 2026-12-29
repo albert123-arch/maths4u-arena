@@ -129,6 +129,7 @@ import {fp1SkewDistanceDeck} from "../../src/lib/public-fp1-skew-line-distance-d
 import {fp1CommonPerpendicularDeck} from "../../src/lib/public-fp1-common-perpendicular-deck";
 import {fp1MixedVectorsDeck} from "../../src/lib/public-fp1-mixed-vector-problems-deck";
 import {fp1InductionPrincipleDeck} from "../../src/lib/public-fp1-induction-principle-deck";
+import {fp1InductionSumsDeck} from "../../src/lib/public-fp1-induction-sums-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2914,6 +2915,54 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1InductionSumsDeck,"Induction for summations · 1",[
+  [1,[6,1,2],/New sum = 101. Target = 105/],
+  [6,[6,1,2],/Claim minus sum = 3. Base fails/],
+  [11,[6,1,2],/New bracket = 7. Target = 9/],
+  [16,[6,1,2],/Updated = 10079. Target = 40319/],
+  [21,[6,1,2],/New numerator = 55. Required = 56/]
+]);
+
+test("9231 FP1 7.2 touch contrasts correct and incomplete induction steps in five summation rules",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1InductionSumsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1InductionSumsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);
+  await expect(report).toContainText("New sum = 36. Target = 36.");
+  await tap("Use the previous term again");
+  await expect(report).toContainText("New sum = 32. Target = 36.");
+  await visit(6);
+  await tap("Omit the lower-limit correction");
+  await touch(390);
+  await expect(report).toContainText("Index 9. Claim minus sum = 3. Base fails.");
+  await visit(11);
+  await tap("Miss the factor of three");
+  await expect(report).toContainText("New bracket = 3. Target = 5.");
+  await visit(16);
+  await expect(report).toContainText("Updated = 119. Target = 119.");
+  await tap("Keep the old factorial");
+  await expect(report).toContainText("Updated = 47. Target = 119.");
+  await visit(21);
+  await tap("Forget to double the new numerator");
+  await expect(report).toContainText("New numerator = 11. Required = 12. Common denominator = 40.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

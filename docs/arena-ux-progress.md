@@ -5498,3 +5498,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with symbolic induction steps, explicit boundary checks and enumeration of both progressions. Compared 28,260 earlier prompts and 5 FP1 bank files. Checked 1,669 activity keys, 258 SVG states, 83 Night settings, 43 touch positions and 110 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,914 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Proof by induction · 7.2 Induction for summations
+
+- Added `/lessons/9231/fp1/induction-sums` and linked `fp1_induction_sums`. Students contrast the old and new term, test a missing constant at the base and carry a factor, factorial or denominator through the induction step.
+- FP1 SoW table 3, row 2 and §1.7. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with symbolic differences and direct sums of the original summands at successive indices. Compared 28,290 earlier prompts and 5 FP1 bank files. Checked 1,674 activity keys, 228 SVG states, 78 Night settings, 38 touch positions and 123 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,916 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 38 mappings and 22 local table checksums matched.

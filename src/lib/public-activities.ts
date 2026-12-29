@@ -570,6 +570,7 @@ import {fp1SkewDistanceLabs} from "./public-fp1-skew-line-distance-tools";
 import {fp1CommonPerpendicularLabs} from "./public-fp1-common-perpendicular-tools";
 import {fp1MixedVectorsLabs} from "./public-fp1-mixed-vector-problems-tools";
 import {fp1InductionPrincipleLabs} from "./public-fp1-induction-principle-tools";
+import {fp1InductionSumsLabs} from "./public-fp1-induction-sums-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1186,6 +1187,7 @@ export const activities={
   ...fp1CommonPerpendicularLabs,
   ...fp1MixedVectorsLabs,
   ...fp1InductionPrincipleLabs,
+  ...fp1InductionSumsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

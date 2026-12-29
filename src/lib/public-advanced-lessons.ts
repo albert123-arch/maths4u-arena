@@ -266,6 +266,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/mixed-vector-problems",id:"fp1MixedVectors",anchor:"show",topic:"fp1_vectors_parameters"},
   {programme:"9231",paper:"fp1",section:"7.1",name:"The principle of mathematical induction",
     path:"/lessons/9231/fp1/induction-principle",id:"fp1InductionPrinciple",anchor:"show",topic:"fp1_induction_principle"},
+  {programme:"9231",paper:"fp1",section:"7.2",name:"Induction for summations",
+    path:"/lessons/9231/fp1/induction-sums",id:"fp1InductionSums",anchor:"show",topic:"fp1_induction_sums"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
