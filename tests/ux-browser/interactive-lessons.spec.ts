@@ -78,6 +78,11 @@ for(const width of [375,1280]){
       await page.getByRole("link",{name:"Start Force diagrams, models and Newton's third law · 60 min",exact:true}).click();
       await expect(page).toHaveURL(/9709\/m1\/force-diagrams#show\/60$/);
       await expect(page.getByRole("article")).toContainText("Force diagrams, models and Newton's third law");
+      await page.goto("/lessons");
+      await search.fill("9231 FP1 6.1");
+      await page.getByRole("link",{name:"Start Vector fundamentals and scalar product · 60 min",exact:true}).click();
+      await expect(page).toHaveURL(/9231\/fp1\/vector-fundamentals#show\/60$/);
+      await expect(page.getByRole("article")).toContainText("Vector fundamentals and scalar product");
     });
   });
 }

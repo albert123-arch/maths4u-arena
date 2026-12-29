@@ -22,7 +22,7 @@ export async function fits(page:Page){
 export function checkLesson(deck:Deck,practiceTitle:string,edits:[number,number[],RegExp][]){
   if(!("programme" in deck))throw new Error("Programme lesson expected");
   const {section,path,fullLesson,hour,groups,name,reader}=deck;
-  const title=("paper" in deck?"9709 "+deck.paper.toUpperCase():"0606")+" "+section+" ",book=lessonBook(deck);
+  const title=("paper" in deck?deck.programme+" "+deck.paper.toUpperCase():"0606")+" "+section+" ",book=lessonBook(deck);
   const entry=book.chapterStarts[0].path,chapter=chapterOf(section);
   for(const width of [375,1280])test(title+"full lesson, checks and models at "+width,async({page})=>{
     test.setTimeout(250000);

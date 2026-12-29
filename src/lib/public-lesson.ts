@@ -310,7 +310,7 @@ export type Deck=LessonEntry & {
   examples:string[][]; notes?:[string,string][];
 };
 export function lessonBook(deck:Deck){
-  if("programme" in deck)return deck.programme==="9709"?advancedBooks[deck.paper]:additionalBook;
+  if("programme" in deck)return "paper" in deck?advancedBooks[deck.paper]:additionalBook;
   return "stage" in deck?lowerBook(deck.stage):{
     course,chapters,chapterStarts,code:"0580",title:"IGCSE Mathematics",level:"Core & Extended",store:"0580"
   };

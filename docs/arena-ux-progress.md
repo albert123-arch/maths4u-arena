@@ -5071,3 +5071,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 6, rows 5–6 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks through force and energy-rate equations, exact time conversions and differentiation of the constant-power model. Compared 26,430 earlier prompts and 4 M1 bank files. Checked 1,364 activity keys, 780 SVG states, 115 Night settings, 65 touch positions and 70 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,779 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 37 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FP1 Vectors · 6.1 Vector fundamentals and scalar product
+
+- Added `/lessons/9231/fp1/vector-fundamentals` and linked `fp1_vectors_fundamentals`. Students distinguish positions and displacements, test changing parameters for perpendicularity and reverse an axis to compare a signed component with its projected vector. Added the FP1 book and course-specific reader links. Rechecked 320 pairs of links across all four 9709 books, including the pilot lessons.
+- FP1 SoW table 8, row 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by reconstructing columns, angles and projections with exact vector arithmetic. Compared 26,460 earlier prompts and 5 FP1 bank files. Checked 1,369 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 132 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,781 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

@@ -77,7 +77,7 @@ export function LessonStudy({ lesson, study, activeId, checkpoints = {}, onCheck
   const conePilot = igcse0580 && lesson.topic.lessonId === "igcse-0580-mensuration-cones";
   const pathLesson=igcse0580 && numberEdition(lesson.topic.lessonId,lesson.topic.version);
   const publicLessons=igcse0580&&!pathLesson?publicLessonsFor(lesson.topic.lessonId)
-    :lesson.topic.path.startsWith("/courses/maths4u-9709-")?advancedLessons.filter(item=>
+    :/^\/courses\/maths4u-(9709|9231)-/.test(lesson.topic.path)?advancedLessons.filter(item=>
       item.topic===lesson.topic.lessonId&&advancedReaderPath(item.paper,item.topic)===lesson.topic.path)
     :additionalMaths?additionalLessons.filter(item=>item.topic===lesson.topic.lessonId)
     :lesson.topic.lessonId.startsWith("lower-0862-")?lowerLessonsFor(lesson.topic.lessonId):[];
