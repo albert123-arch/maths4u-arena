@@ -5302,3 +5302,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 5, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact frequency identities and independent gamma probabilities for all 30 tabulated critical values. Compared 27,420 earlier prompts and 5 FS bank files. Checked 1,529 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 38 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,848 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS χ² tests · 3.2 Combining categories and degrees of freedom
+
+- Added `/lessons/9231/fs/combining-categories` and linked `stats_chi2_pooling`. Students join neighbouring scores and compare the statistic before and after a merge. They vary the number of fitted parameters and detect when no reference row is available.
+- FS SoW table 5, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with exact fractions, an independent sum of squared counts over expectations and upper-tail probabilities. Compared 27,450 earlier prompts and 5 FS bank files. Checked 1,534 activity keys, 324 SVG states, 87 Night settings, 45 touch positions and 34 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,851 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

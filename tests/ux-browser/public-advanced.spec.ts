@@ -151,6 +151,7 @@ import {fsIntervalProblemsDeck} from "../../src/lib/public-fs-further-interval-p
 import {fsChooseTestDeck} from "../../src/lib/public-fs-choosing-statistical-tests-deck";
 import {fsInferenceProblemsDeck} from "../../src/lib/public-fs-mixed-inference-problems-deck";
 import {fsChiIntroductionDeck} from "../../src/lib/public-fs-introduction-to-chi-squared-tests-deck";
+import {fsChiPoolingDeck} from "../../src/lib/public-fs-combining-categories-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -241,6 +242,64 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsChiPoolingDeck,"Combining categories and degrees of freedom · 1",[
+  [1,[6,1,2],/Minimum expected = 6. All expectations meet/],
+  [6,[6,1,2],/Final groups = 4. χ² = 1.75. df = 3. Cut = 7.815. Do not reject/],
+  [11,[6,1,2],/Small expectations = 1. Expected count below 5/],
+  [16,[6,1,2],/Calculation = 8 − 1 − 1 = 6. Use row 6/],
+  [21,[6,1,2],/Original tail contributions = 3.75. Expected count below 5/]
+]);
+
+test("9231 FS 3.2 touch retains both totals when grouping ordered scores and checks the remaining degrees of freedom",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsChiPoolingDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsChiPoolingDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]"),rows=lab.getByRole("row");
+  await visit(1);
+  await expect(report).toContainText("Minimum expected = 4.5. Combine");
+  await touch(220);
+  await tap("Observe eight in the last group");
+  await expect(report).toContainText("Minimum expected = 5. All expectations meet");
+  await visit(6);
+  await expect(rows).toHaveCount(6);
+  await tap("Combine groups 4 and 5");
+  await expect(rows).toHaveCount(5);
+  await touch(390);
+  await expect(report).toContainText("χ² = 1.75. df = 3");
+  await visit(11);
+  await expect(report).toContainText("Small expectations = 3");
+  await tap("Increase grouping stage");
+  await expect(report).toContainText("Small expectations = 1");
+  await tap("Increase grouping stage");
+  await expect(report).toContainText("χ² = 0.25. df = 3");
+  await visit(16);
+  await tap("Increase estimated parameters");
+  await tap("Increase estimated parameters");
+  await expect(report).toContainText("Use row 1.");
+  await touch(50);
+  await expect(report).toContainText("No valid row.");
+  await visit(21);
+  await tap("Inspect the original four groups");
+  await expect(report).toContainText("χ² = 5.3333. df = 2. Cut = 5.991. Do not reject");
+  await touch(390);
+  await expect(report).toContainText("χ² = 8.3333. df = 2. Cut = 5.991. Reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
