@@ -5323,3 +5323,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 5, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with weighted totals, exact binomial and geometric masses, Poisson complements and independent tail checks. Compared 27,510 earlier prompts and 5 FS bank files. Checked 1,544 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 51 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,856 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 21 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS χ² tests · 3.5 Goodness of fit for continuous distributions
+
+- Added `/lessons/9231/fs/continuous-goodness-of-fit` and linked `stats_chi2_continuous`. Learners compare shaded bands, an unbounded waiting time and two proposed shapes on one support. They identify an impossible observation and repair a small tail without dropping data.
+- FS SoW table 5, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic integration, exact cumulative probabilities and independent chi-squared tail comparisons. Compared 27,540 earlier prompts and 5 FS bank files. Checked 1,549 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 55 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,858 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 19 mappings and 22 local table checksums matched.

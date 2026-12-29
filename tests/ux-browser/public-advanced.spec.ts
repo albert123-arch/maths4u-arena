@@ -154,6 +154,7 @@ import {fsChiIntroductionDeck} from "../../src/lib/public-fs-introduction-to-chi
 import {fsChiPoolingDeck} from "../../src/lib/public-fs-combining-categories-deck";
 import {fsChiSpecifiedDeck} from "../../src/lib/public-fs-specified-discrete-models-deck";
 import {fsChiEstimatedDeck} from "../../src/lib/public-fs-estimated-discrete-models-deck";
+import {fsChiContinuousDeck} from "../../src/lib/public-fs-continuous-goodness-of-fit-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -244,6 +245,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsChiContinuousDeck,"Goodness of fit for continuous distributions · 1",[
+  [1,[6,1,2],/Area = 0.2. Expected count = 24/],
+  [6,[6,1,2],/Area = 0.28. Expected count = 28/],
+  [11,[6,1,2],/Probability = 0.015625. Expected count = 2.5/],
+  [16,[6,1,2],/Final classes = 3. χ² = 4.2. df = 2/],
+  [21,[6,1,2],/Uniform. χ² = 10.6. df = 3. Cut = 7.815. Reject/]
+]);
+
+test("9231 FS 3.5 touch links probability bands and CDF differences to the continuous fit test",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsChiContinuousDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsChiContinuousDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Expected count = 12.");
+  await touch(390);
+  await tap("Use width two");
+  await expect(report).toContainText("Expected count = 24.");
+  await visit(6);
+  await expect(report).toContainText("Area = 0.12. Expected count = 12.");
+  await touch(305);
+  await expect(report).toContainText("Area = 0.28. Expected count = 28.");
+  await visit(11);
+  await expect(report).toContainText("Probability = 0.0625. Expected count = 10.");
+  await tap("Include the full upper tail");
+  await expect(report).toContainText("Probability = 0.125. Expected count = 20.");
+  await visit(16);
+  await tap("Join the last intervals");
+  await expect(report).toContainText("χ² = 2.1429. df = 2");
+  await touch(390);
+  await expect(report).toContainText("χ² = 6.9429. df = 2. Cut = 5.991. Reject");
+  await visit(21);
+  await expect(report).toContainText("Rising. χ² = 3.6571. df = 3. Cut = 7.815. Do not reject");
+  await tap("Test a uniform law");
+  await expect(report).toContainText("Uniform. χ² = 14.6. df = 3. Cut = 7.815. Reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
