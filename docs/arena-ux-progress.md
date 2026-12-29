@@ -4917,3 +4917,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 2, rows 2–6 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using separate balances on fixed horizontal and vertical axes, limiting reactions, exact knot equations and 180 diagram layouts. Compared 25,770 earlier prompts and 5 M1 bank files. Checked 1,254 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 105 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,735 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 40 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Forces and equilibrium · 1.4 Rough equilibrium and limiting friction
+
+- Added `/lessons/9709/m1/rough-equilibrium` and linked `orig_9709_m1_forces_rough_equilibrium`. Students test a signed friction demand, compare lifting and pressing, reverse the friction on a slope and reconstruct the full contact force.
+- M1 SoW table 2, rows 4, 5 and 7 and §4.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using force balances, limiting thresholds, numerical counterexamples for coefficient bounds, contact triangles and 204 diagram layouts. Compared 25,800 earlier prompts and 5 M1 bank files. Checked 1,259 activity keys, 612 SVG states, 101 Night settings, 51 touch positions and 92 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,737 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 70 mappings and 22 local table checksums matched.

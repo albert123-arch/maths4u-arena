@@ -96,6 +96,7 @@ import {p3ArgandLociDeck} from "../../src/lib/public-p3-argand-loci-deck";
 import {m1ForceDiagramsDeck} from "../../src/lib/public-m1-force-diagrams-deck";
 import {m1ForceComponentsDeck} from "../../src/lib/public-m1-components-and-resultants-deck";
 import {m1SmoothEquilibriumDeck} from "../../src/lib/public-m1-smooth-equilibrium-deck";
+import {m1RoughEquilibriumDeck} from "../../src/lib/public-m1-rough-equilibrium-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -186,6 +187,57 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(m1RoughEquilibriumDeck,"Question 1 of 39",[
+  [1,[2,1,1,2],/Limit = 30 N.*Required f = 10 N/],
+  [6,[2,1,1,2],/R = 66 N. Limit = 16.5 N/],
+  [11,[2,1,1,2],/Required f = 40 N.*Cannot hold/],
+  [16,[2,1,1,2],/μ = 0.1875.*Impending slip/],
+  [21,[2,1,1,2],/C ≈ 60.299 N.*left/]
+]);
+
+test("9709 M1 1.4 touch tests the friction limit, reverses a slope force and distinguishes a coefficient bound",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(m1RoughEquilibriumDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(m1RoughEquilibriumDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-force-report]");
+  await visit(1);
+  await touch(220);
+  await expect(report).toContainText("At the limit");
+  await touch(390);
+  await expect(svg.locator("[data-friction-band]")).toHaveAttribute("data-friction-band","outside");
+  await expect(svg.locator("[data-force=f]")).toHaveCount(0);
+  await visit(6);
+  await tap("Push down");
+  await expect(report).toContainText("R = 72 N");
+  await visit(11);
+  await touch(220);
+  await expect(report).toContainText("No friction needed");
+  await touch(305);
+  await expect(report).toContainText("Required f = -15 N");
+  await visit(16);
+  await tap("About to slip");
+  await expect(report).toContainText("μ ≥ 0.4");
+  await visit(21);
+  await tap("Friction left");
+  await expect(report).toContainText("C ≈ 50 N");
+  await expect(report).toContainText("to the left");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
