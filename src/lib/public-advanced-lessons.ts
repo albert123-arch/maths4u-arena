@@ -298,6 +298,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fs/paired-t-tests",id:"fsPairedT",anchor:"show",topic:"stats_inference_paired"},
   {programme:"9231",paper:"fs",section:"2.7",name:"Normal tests for differences in means",
     path:"/lessons/9231/fs/normal-tests-for-mean-differences",id:"fsNormalDifference",anchor:"show",topic:"stats_inference_normal"},
+  {programme:"9231",paper:"fs",section:"2.8",name:"Confidence intervals for one mean",
+    path:"/lessons/9231/fs/confidence-intervals-for-one-mean",id:"fsMeanInterval",anchor:"show",topic:"stats_inference_intervals"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

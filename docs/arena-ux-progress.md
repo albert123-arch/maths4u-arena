@@ -5260,3 +5260,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 4, row 4 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks through variance identities, enumeration of allocations, high-precision normal tails and independent quadrature. Compared 27,240 earlier prompts and 4 FS bank files. Checked 1,499 activity keys, 297 SVG states, 86 Night settings, 45 touch positions and 51 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,835 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Inference using normal and t-distributions · 2.8 Confidence intervals for one mean
+
+- Added `/lessons/9231/fs/confidence-intervals-for-one-mean` and linked `stats_inference_intervals`. Students reconstruct small-sample t intervals, compare multipliers with controlled changes of size and spread, then count coverage across nine illustrative samples using a fixed population mean.
+- FS SoW table 4, row 5 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using sample totals, quantile checks, central areas and a separate count of intervals covering the mean. Compared 27,270 earlier prompts and 4 FS bank files. Checked 1,504 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 43 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,837 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 32 mappings and 22 local table checksums matched.

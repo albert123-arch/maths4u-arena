@@ -145,6 +145,7 @@ import {fsPooledVarianceDeck} from "../../src/lib/public-fs-pooled-variance-deck
 import {fsIndependentTDeck} from "../../src/lib/public-fs-independent-t-tests-deck";
 import {fsPairedTDeck} from "../../src/lib/public-fs-paired-t-tests-deck";
 import {fsNormalDifferenceDeck} from "../../src/lib/public-fs-normal-tests-for-mean-differences-deck";
+import {fsMeanIntervalDeck} from "../../src/lib/public-fs-confidence-intervals-for-one-mean-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -235,6 +236,59 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsMeanIntervalDeck,"Confidence intervals for one mean · 1",[
+  [1,[6,1,2],/Area per tail = 0.025. Column = 0.975. Multiplier = 2.306/],
+  [6,[6,1,2],/Mean = 22. s² = 1.25. SE = 0.5. Interval \[20.612, 23.388\]/],
+  [11,[6,1,2],/df = 9. Multiplier = 1.833. Width = 3.478/],
+  [16,[6,1,2],/Student interval \[49.094, 53.706\]. Includes 50/],
+  [21,[6,1,2],/Covers 100. Total covering = 8 of 9/]
+]);
+
+test("9231 FS 2.8 touch compares equal-tail multipliers, controlled widths and repeated coverage",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsMeanIntervalDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsMeanIntervalDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Multiplier = 1.960");
+  await tap("Use Student with 8 degrees of freedom");
+  await expect(report).toContainText("Multiplier = 2.306");
+  await visit(6);
+  await touch(220);
+  await expect(report).toContainText("[17.224, 22.776]");
+  await tap("Halve all deviations");
+  await expect(report).toContainText("[18.612, 21.388]");
+  await visit(11);
+  await expect(report).toContainText("df = 8. Multiplier = 2.306. Width = 4.612");
+  await tap("Use 90% confidence");
+  await expect(report).toContainText("Multiplier = 1.860. Width = 3.719");
+  await visit(16);
+  await expect(report).toContainText("Excludes 50");
+  await tap("Estimate the spread from the sample");
+  await expect(report).toContainText("Includes 50");
+  await visit(21);
+  await expect(report).toContainText("Misses 100. Total covering = 7 of 9");
+  await tap("Use 99% confidence");
+  await expect(report).toContainText("Covers 100. Total covering = 8 of 9");
+  await touch(347);
+  await expect(report).toContainText("Misses 100. Total covering = 8 of 9");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
