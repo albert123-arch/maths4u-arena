@@ -4938,3 +4938,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - M1 SoW table 3, rows 2 and 3 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact leg lengths, slopes, integration of speed, independent fine time steps and 180 diagram layouts. Compared 25,860 earlier prompts and 4 M1 bank files. Checked 1,269 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 90 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,741 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 32 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9709 M1 Kinematics of motion in a straight line · 2.2 Velocity–time graphs
+
+- Added `/lessons/9709/m1/velocity-time-graphs` and linked `orig_9709_m1_kin_velocity_graphs`. Students trace velocities and shaded areas and draw a separate staged graph from instructions. The checker identifies the first misplaced reading without changing Practice.
+- M1 SoW table 3, rows 2 and 3 and §4.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by integrating signed velocity and speed separately, checking zero crossings, all 3,125 graph sketches and 180 label layouts. Compared 25,890 earlier prompts and 4 M1 bank files. Checked 1,274 activity keys, 540 SVG states, 95 Night settings, 45 touch positions and 91 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,743 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 19 mappings and 22 local table checksums matched.

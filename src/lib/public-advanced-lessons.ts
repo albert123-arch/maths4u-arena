@@ -205,6 +205,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9709/m1/equilibrium-ranges",id:"m1EquilibriumRanges",anchor:"show",topic:"orig_9709_m1_forces_equilibrium_ranges"},
   {programme:"9709",paper:"m1",section:"2.1",name:"Distance, displacement and position–time graphs",
     path:"/lessons/9709/m1/position-time-graphs",id:"m1PositionGraphs",anchor:"show",topic:"orig_9709_m1_kin_motion"},
+  {programme:"9709",paper:"m1",section:"2.2",name:"Velocity–time graphs",
+    path:"/lessons/9709/m1/velocity-time-graphs",id:"m1VelocityGraphs",anchor:"show",topic:"orig_9709_m1_kin_velocity_graphs"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
