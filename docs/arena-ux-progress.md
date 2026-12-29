@@ -5400,3 +5400,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 6, row 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using the original paired measurements, subset enumeration and exact cutoffs at two levels. Compared 27,840 earlier prompts and 4 FS bank files. Checked 1,599 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 27 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,883 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 26 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Non-parametric tests · 4.6 Normal approximations for signed-rank tests
+
+- Added `/lessons/9231/fs/signed-rank-normal-approximation` and linked `stats_nonparam_signed_normal`. Students build the mean and variance from individual ranks, mirror a paired saving and test a higher median at a boundary where a half-step changes the decision.
+- FS SoW table 6, rows 3 and 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by summing rank contributions and evaluating high-precision normal probabilities and integer rejection regions. Compared 27,870 earlier prompts and 4 FS bank files. Checked 1,604 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 45 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,886 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

@@ -606,6 +606,7 @@ import {fsNonparamSignLabs} from "./public-fs-single-sample-sign-tests-tools";
 import {fsNonparamPairedSignLabs} from "./public-fs-paired-sign-tests-tools";
 import {fsNonparamSignedLabs} from "./public-fs-single-sample-signed-rank-tests-tools";
 import {fsNonparamMatchedLabs} from "./public-fs-matched-pairs-signed-rank-tests-tools";
+import {fsNonparamSignedNormalLabs} from "./public-fs-signed-rank-normal-approximation-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1208,6 +1209,7 @@ export const activities={
   ...fsNonparamPairedSignLabs,
   ...fsNonparamSignedLabs,
   ...fsNonparamMatchedLabs,
+  ...fsNonparamSignedNormalLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
