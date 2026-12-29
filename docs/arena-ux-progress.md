@@ -5414,3 +5414,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 6, row 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by independently enumerating position subsets and checking table cutoffs and directional reversals. Compared 27,900 earlier prompts and 4 FS bank files. Checked 1,609 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 34 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,889 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 22 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Non-parametric tests · 4.8 Normal approximations for rank-sum tests
+
+- Added `/lessons/9231/fs/normal-rank-sum-tests` and linked `stats_nonparam_rank_normal`. Students move a block of pooled positions, compare neighbouring integer probabilities and follow a claim about the larger group through a reflected lower tail. The rank plot uses four-unit ticks after the Night layout check.
+- FS SoW table 6, row 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by calculating the finite-population variance, integrating both tails and locating integer cutoffs. Compared 27,930 earlier prompts and 4 FS bank files. Checked 1,614 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 40 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,892 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
