@@ -5435,3 +5435,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 6, rows 2, 3 and 5 and §4.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by enumerating the three small reference laws and independently deriving the standard scores and probabilities. Compared 27,990 earlier prompts and 4 FS bank files. Checked 1,624 activity keys, 264 SVG states, 84 Night settings, 44 touch positions and 30 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,896 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Probability generating functions · 5.1 Introduction to probability generating functions
+
+- Added `/lessons/9231/fs/probability-generating-functions` and linked `stats_pgf_construct`. Students turn envelope counts into coefficients, test a negative candidate, trace a moved term and reconstruct a law from its parity. The coefficient chart and the function plot include tables in Check values.
+- FS SoW table 7, row 2 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with exact polynomial derivatives, symbolic constraints and independent parity checks. Compared 28,020 earlier prompts and 5 FS bank files. Checked 1,629 activity keys, 258 SVG states, 83 Night settings, 43 touch positions and 83 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,898 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 79 mappings and 22 local table checksums matched.

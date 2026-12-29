@@ -348,6 +348,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fs/comparing-statistical-tests",id:"fsNonparamCompare",anchor:"show",topic:"stats_nonparam_comparison"},
   {programme:"9231",paper:"fs",section:"4.10",name:"Mixed examination problems",
     path:"/lessons/9231/fs/non-parametric-mixed-problems",id:"fsNonparamMixed",anchor:"show",topic:"stats_nonparam_mixed"},
+  {programme:"9231",paper:"fs",section:"5.1",name:"Introduction to probability generating functions",
+    path:"/lessons/9231/fs/probability-generating-functions",id:"fsPgfIntro",anchor:"show",topic:"stats_pgf_construct"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",
@@ -457,5 +459,5 @@ export const advancedBooks={
   m1:paperBook("m1","Mechanics",{"1":"Forces and equilibrium","2":"Kinematics of motion in a straight line","3":"Momentum","4":"Newton’s laws of motion","5":"Energy, work and power"}),
   s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1")),
   fp1:paperBook("fp1","Further Pure Mathematics 1",{"6":"Vectors"}),
-  fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests"})
+  fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests","5":"Probability generating functions"})
 };

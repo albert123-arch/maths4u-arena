@@ -552,6 +552,7 @@ import {isFSNonparamRankSumModel} from "@/lib/public-fs-wilcoxon-rank-sum-tests-
 import {isFSNonparamRankNormalModel} from "@/lib/public-fs-normal-rank-sum-tests-tools";
 import {isFSNonparamCompareModel} from "@/lib/public-fs-comparing-statistical-tests-tools";
 import {isFSNonparamMixedModel} from "@/lib/public-fs-non-parametric-mixed-problems-tools";
+import {isFSPgfIntroModel} from "@/lib/public-fs-probability-generating-functions-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1269,6 +1270,7 @@ const FSNonparamRankSumLab=dynamic(()=>import("./fs-wilcoxon-rank-sum-tests-lab"
 const FSNonparamRankNormalLab=dynamic(()=>import("./fs-normal-rank-sum-tests-lab"));
 const FSNonparamCompareLab=dynamic(()=>import("./fs-comparing-statistical-tests-lab"));
 const FSNonparamMixedLab=dynamic(()=>import("./fs-non-parametric-mixed-problems-lab"));
+const FSPgfIntroLab=dynamic(()=>import("./fs-probability-generating-functions-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1926,6 +1928,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFSNonparamRankNormalModel(model))return <FSNonparamRankNormalLab model={model} values={values} change={change}/>;
   if(isFSNonparamCompareModel(model))return <FSNonparamCompareLab model={model} values={values} change={change}/>;
   if(isFSNonparamMixedModel(model))return <FSNonparamMixedLab model={model} values={values} change={change}/>;
+  if(isFSPgfIntroModel(model))return <FSPgfIntroLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;
