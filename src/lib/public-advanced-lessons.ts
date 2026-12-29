@@ -252,6 +252,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/lines-in-space",id:"fp1SpaceLines",anchor:"show",topic:"fp1_vectors_lines"},
   {programme:"9231",paper:"fp1",section:"6.4",name:"Equations of planes",
     path:"/lessons/9231/fp1/equations-of-planes",id:"fp1PlaneEquations",anchor:"show",topic:"fp1_vectors_planes"},
+  {programme:"9231",paper:"fp1",section:"6.5",name:"Intersections of lines and planes",
+    path:"/lessons/9231/fp1/line-plane-intersections",id:"fp1Intersections",anchor:"show",topic:"fp1_vectors_intersections"},
   {programme:"9709",paper:"s1",section:"1.1",name:"Data types, stem-and-leaf diagrams and quartiles",
     path:"/lessons/9709/s1/data-types-stem-and-leaf-diagrams-and-quartiles",id:"s1StemReading",anchor:"show",topic:"orig_9709_s1_rep_stem_reading"},
   {programme:"9709",paper:"s1",section:"1.2",name:"Back-to-back diagrams, comparisons and missing values",

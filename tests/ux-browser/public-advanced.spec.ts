@@ -122,6 +122,7 @@ import {fp1VectorBasicsDeck} from "../../src/lib/public-fp1-vector-fundamentals-
 import {fp1VectorProductDeck} from "../../src/lib/public-fp1-vector-product-deck";
 import {fp1SpaceLinesDeck} from "../../src/lib/public-fp1-lines-in-space-deck";
 import {fp1PlaneEquationsDeck} from "../../src/lib/public-fp1-equations-of-planes-deck";
+import {fp1IntersectionsDeck} from "../../src/lib/public-fp1-line-plane-intersections-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -212,6 +213,65 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1IntersectionsDeck,"Intersections of lines and planes · 1",[
+  [1,[6,1,1,2],/Coordinate sum = 1. Off the plane. Crossing at s = -2/],
+  [6,[6,1,1,2],/one point. s = -1, P = \(0, -1, 1\)/],
+  [11,[6,1,1,2],/x \+ z = 1.5. Planes are parallel and distinct/],
+  [16,[6,1,1,2],/Direction = \(-1, 1, -1\). x \+ y = 3, y \+ z = 4/],
+  [21,[6,1,1,2],/one line. z = 1. Direction = \(1, -1, 0\)/]
+]);
+
+test("9231 FP1 6.5 touch changes an intersection from a line to a plane and then to no common points",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1IntersectionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1IntersectionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-space-report]");
+  await visit(1);
+  await touch(220);
+  await tap("Increase s");
+  await expect(report).toContainText("On the plane");
+  await tap("Reverse direction");
+  await expect(report).toContainText("Crossing at s = -2");
+  await visit(6);
+  await expect(report).toContainText("contained in the plane");
+  await tap("Increase offset");
+  await expect(report).toContainText("parallel and disjoint");
+  await tap("Add a vertical step");
+  await expect(report).toContainText("P = (0, -1, 1)");
+  await visit(11);
+  await tap("Decrease offset");
+  await tap("Use multiplier −2");
+  await expect(report).toContainText("Planes are coincident");
+  await expect(svg.locator("polygon")).toHaveCount(1);
+  await visit(16);
+  await tap("Swap normal order");
+  await expect(report).toContainText("Direction = (-1, 1, -1)");
+  await visit(21);
+  await tap("Raise constant by one");
+  await expect(report).toContainText("one line. z = 0");
+  await tap("Decrease coefficient");
+  await tap("Decrease coefficient");
+  await expect(report).toContainText("coincident");
+  await tap("Raise constant by one");
+  await expect(report).toContainText("parallel and distinct");
+  await expect(svg.locator("polygon")).toHaveCount(2);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

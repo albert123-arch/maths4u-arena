@@ -5099,3 +5099,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 8, row 2 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving the plane constraints symbolically and substituting the points and directions. Compared 26,550 earlier prompts and 5 FP1 bank files. Checked 1,384 activity keys, 4,368 SVG states, 146 Night settings, 65 touch positions and 165 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,787 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 32 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FP1 Vectors · 6.5 Intersections of lines and planes
+
+- Added `/lessons/9231/fp1/line-plane-intersections` and linked `fp1_vectors_intersections`. Students move between contained and disjoint lines, find a unique crossing and test an entire intersection line against both plane equations. A variable coefficient exposes the exceptional cases before division.
+- FP1 SoW table 8, rows 2 and 4 and §1.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with simultaneous equations, exact substitutions and both plane normals. Compared 26,580 earlier prompts and 5 FP1 bank files. Checked 1,389 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 168 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,789 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 10 mappings and 22 local table checksums matched.

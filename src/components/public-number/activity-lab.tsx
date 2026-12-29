@@ -504,6 +504,7 @@ import {isFP1VectorBasicsModel} from "@/lib/public-fp1-vector-fundamentals-tools
 import {isFP1VectorProductModel} from "@/lib/public-fp1-vector-product-tools";
 import {isFP1SpaceLinesModel} from "@/lib/public-fp1-lines-in-space-tools";
 import {isFP1PlaneEquationsModel} from "@/lib/public-fp1-equations-of-planes-tools";
+import {isFP1IntersectionsModel} from "@/lib/public-fp1-line-plane-intersections-tools";
 import {isS1StemReadingModel} from "@/lib/public-s1-stem-reading-tools";
 import {isS1PairedStemsModel} from "@/lib/public-s1-paired-stems-tools";
 import {isS1HistogramsModel} from "@/lib/public-s1-histograms-tools";
@@ -1173,6 +1174,7 @@ const FP1VectorBasicsLab=dynamic(()=>import("./fp1-vector-fundamentals-lab"));
 const FP1VectorProductLab=dynamic(()=>import("./fp1-vector-product-lab"));
 const FP1SpaceLinesLab=dynamic(()=>import("./fp1-lines-in-space-lab"));
 const FP1PlaneEquationsLab=dynamic(()=>import("./fp1-equations-of-planes-lab"));
+const FP1IntersectionsLab=dynamic(()=>import("./fp1-line-plane-intersections-lab"));
 const S1StemReadingLab=dynamic(()=>import("./s1-stem-reading-lab"));
 const S1PairedStemsLab=dynamic(()=>import("./s1-paired-stems-lab"));
 const S1HistogramsLab=dynamic(()=>import("./s1-histograms-lab"));
@@ -1782,6 +1784,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFP1VectorProductModel(model))return <FP1VectorProductLab model={model} values={values} change={change}/>;
   if(isFP1SpaceLinesModel(model))return <FP1SpaceLinesLab model={model} values={values} change={change}/>;
   if(isFP1PlaneEquationsModel(model))return <FP1PlaneEquationsLab model={model} values={values} change={change}/>;
+  if(isFP1IntersectionsModel(model))return <FP1IntersectionsLab model={model} values={values} change={change}/>;
   if(isS1StemReadingModel(model))return <S1StemReadingLab model={model} values={values} change={change}/>;
   if(isS1PairedStemsModel(model))return <S1PairedStemsLab model={model} values={values} change={change}/>;
   if(isS1HistogramsModel(model))return <S1HistogramsLab model={model} values={values} change={change}/>;
