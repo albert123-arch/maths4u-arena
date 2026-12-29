@@ -5442,3 +5442,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 7, row 2 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with exact polynomial derivatives, symbolic constraints and independent parity checks. Compared 28,020 earlier prompts and 5 FS bank files. Checked 1,629 activity keys, 258 SVG states, 83 Night settings, 43 touch positions and 83 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,898 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 79 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS Probability generating functions · 5.2 PGFs of standard distributions
+
+- Added `/lessons/9231/fs/standard-distribution-pgfs` and linked `stats_pgf_standard`. Students shift uniform labels, pair binomial successes with failures, change the geometric convention and compare Poisson and binomial PGFs at a common mean.
+- FS SoW table 7, row 2 and §4.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic expansions, limits and independently summing coefficient probabilities. Compared 28,050 earlier prompts and 5 FS bank files. Checked 1,634 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 83 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,900 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 29 mappings and 22 local table checksums matched.

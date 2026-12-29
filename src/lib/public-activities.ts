@@ -612,6 +612,7 @@ import {fsNonparamRankNormalLabs} from "./public-fs-normal-rank-sum-tests-tools"
 import {fsNonparamCompareLabs} from "./public-fs-comparing-statistical-tests-tools";
 import {fsNonparamMixedLabs} from "./public-fs-non-parametric-mixed-problems-tools";
 import {fsPgfIntroLabs} from "./public-fs-probability-generating-functions-tools";
+import {fsPgfStandardLabs} from "./public-fs-standard-distribution-pgfs-tools";
 import {s1StemReadingLabs} from "./public-s1-stem-reading-tools";
 import {s1PairedStemsLabs} from "./public-s1-paired-stems-tools";
 import {s1HistogramsLabs} from "./public-s1-histograms-tools";
@@ -1220,6 +1221,7 @@ export const activities={
   ...fsNonparamCompareLabs,
   ...fsNonparamMixedLabs,
   ...fsPgfIntroLabs,
+  ...fsPgfStandardLabs,
   ...s1StemReadingLabs,
   ...s1PairedStemsLabs,
   ...s1HistogramsLabs,
