@@ -5330,3 +5330,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FS SoW table 5, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by symbolic integration, exact cumulative probabilities and independent chi-squared tail comparisons. Compared 27,540 earlier prompts and 5 FS bank files. Checked 1,549 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 55 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,858 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 19 mappings and 22 local table checksums matched.
+
+### 2026-12-29 · 9231 FS χ² tests · 3.6 Testing normal distribution models
+
+- Added `/lessons/9231/fs/normal-goodness-of-fit` and linked `stats_chi2_normal`. Five experiments show the effect of the measurement convention, symmetry, the source of the parameters and the treatment of empty tails on a normal model test.
+- FS SoW table 5, row 2 and §4.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact summaries, high-precision normal probabilities, numerical quadrature and upper-tail comparisons. Compared 27,570 earlier prompts and 5 FS bank files. Checked 1,554 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 40 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,861 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

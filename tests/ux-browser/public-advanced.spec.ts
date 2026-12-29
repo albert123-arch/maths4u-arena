@@ -155,6 +155,7 @@ import {fsChiPoolingDeck} from "../../src/lib/public-fs-combining-categories-dec
 import {fsChiSpecifiedDeck} from "../../src/lib/public-fs-specified-discrete-models-deck";
 import {fsChiEstimatedDeck} from "../../src/lib/public-fs-estimated-discrete-models-deck";
 import {fsChiContinuousDeck} from "../../src/lib/public-fs-continuous-goodness-of-fit-deck";
+import {fsChiNormalDeck} from "../../src/lib/public-fs-normal-goodness-of-fit-deck";
 import {s1StemReadingDeck} from "../../src/lib/public-s1-stem-reading-deck";
 import {s1PairedStemsDeck} from "../../src/lib/public-s1-paired-stems-deck";
 import {s1HistogramsDeck} from "../../src/lib/public-s1-histograms-deck";
@@ -245,6 +246,58 @@ test("9709 P1 1.2 touch aligns a chord, repairs a vertical error and moves a dom
   await touch(50);
   await expect(report).toContainText("minimum is 33 and the maximum is 99");
   await expect(lab).toContainText("Vertex outside");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fsChiNormalDeck,"Testing normal distribution models · 1",[
+  [1,[6,1,2],/Limits = 99.5 and 101.5. z = -0.25 and 0.75. Expected count = 74.416/],
+  [6,[6,1,2],/z = -2. Probability = 0.02275. Expected count = 4.55/],
+  [11,[6,1,2],/Fitted mean. χ² = 9.3989. df = 2. Cut = 5.991. Reject/],
+  [16,[6,1,2],/One estimate. χ² = 14.961. df = 3/],
+  [21,[6,1,2],/Groups = 4. χ² = 5.4684. df = 3. Cut = 7.815. Do not reject/]
+]);
+
+test("9231 FS 3.6 touch rebuilds rounded limits and normal tail groups before a fitted decision",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fsChiNormalDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fsChiNormalDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-stat-report]");
+  await visit(1);
+  await expect(report).toContainText("Limits = 98 and 100. z = -1 and 0. Expected count = 68.269");
+  await tap("Record to the nearest unit");
+  await expect(report).toContainText("Limits = 97.5 and 99.5. z = -1.25 and -0.25. Expected count = 59.129");
+  await visit(6);
+  await touch(305);
+  await expect(report).toContainText("z = 2. Probability = 0.02275");
+  await tap("Inspect the lower tail");
+  await expect(report).toContainText("z = -2. Probability = 0.02275");
+  await visit(11);
+  await expect(report).toContainText("χ² = 6.9488. df = 3. Cut = 7.815. Do not reject");
+  await tap("Estimate the mean from the sample");
+  await expect(report).toContainText("χ² = 6.9488. df = 2. Cut = 5.991. Reject");
+  await visit(16);
+  await expect(report).toContainText("Two estimates. χ² = 6.9594. df = 2. Cut = 5.991. Reject");
+  await tap("Supply the variance in advance");
+  await expect(report).toContainText("One estimate. χ² = 6.9594. df = 3. Cut = 7.815. Do not reject");
+  await visit(21);
+  await expect(report).toContainText("Groups = 6. Expected count below 5");
+  await tap("Combine both tails");
+  await touch(390);
+  await expect(report).toContainText("Groups = 4. χ² = 9.7532. df = 3. Cut = 7.815. Reject");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
