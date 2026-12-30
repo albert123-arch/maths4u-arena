@@ -5757,3 +5757,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 7, row 3 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by differentiating both Cartesian components and testing endpoints, critical angles and limiting chords. Compared 29,370 earlier prompts and 5 FP1 bank files. Checked 1,854 activity keys, 294 SVG states, 89 Night settings, 49 touch positions and 141 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,995 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Polar coordinates · 5.6 Intersections of polar curves
+
+- Added `/lessons/9231/fp1/polar-intersections` and linked `fp1_polar_intersections`. Students align two angular intervals and check the pole separately. A moving secant and an expanding circle distinguish contacts from crossings.
+- FP1 SoW table 7, row 3 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving admissible radial equations, checking the pole separately and verifying chords in Cartesian form. Compared 29,400 earlier prompts and 5 FP1 bank files. Checked 1,859 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 139 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,997 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.

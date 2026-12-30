@@ -607,6 +607,7 @@ import {fp1PolarEquationsLabs} from "./public-fp1-polar-cartesian-equations-tool
 import {fp1PolarSketchesLabs} from "./public-fp1-sketching-polar-curves-tools";
 import {fp1PolarFamiliesLabs} from "./public-fp1-polar-circles-cardioids-petals-tools";
 import {fp1PolarExtremaLabs} from "./public-fp1-polar-distances-tangents-tools";
+import {fp1PolarIntersectionsLabs} from "./public-fp1-polar-intersections-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1260,6 +1261,7 @@ export const activities={
   ...fp1PolarSketchesLabs,
   ...fp1PolarFamiliesLabs,
   ...fp1PolarExtremaLabs,
+  ...fp1PolarIntersectionsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
