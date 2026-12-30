@@ -386,6 +386,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/inverse-hyperbolic-logarithms",id:"fp2HyperbolicLogarithms",anchor:"show",topic:"fp2_hyperbolic_logarithms"},
   {programme:"9231",paper:"fp2",section:"1.8",name:"Inverse identities and mixed examination problems",
     path:"/lessons/9231/fp2/hyperbolic-mixed-problems",id:"fp2HyperbolicMixed",anchor:"show",topic:"fp2_hyperbolic_mixed"},
+  {programme:"9231",paper:"fp2",section:"3.1",name:"Implicit differentiation and product rules",
+    path:"/lessons/9231/fp2/implicit-differentiation",id:"fp2ImplicitProducts",anchor:"show",topic:"fp2_differentiation_implicit"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
@@ -595,6 +597,6 @@ export const advancedBooks={
   m1:paperBook("m1","Mechanics",{"1":"Forces and equilibrium","2":"Kinematics of motion in a straight line","3":"Momentum","4":"Newton’s laws of motion","5":"Energy, work and power"}),
   s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1")),
   fp1:paperBook("fp1","Further Pure Mathematics 1",{"6":"Vectors","7":"Proof by induction","3":"Summation of series","1":"Roots of polynomial equations","2":"Rational functions and graphs","5":"Polar coordinates","4":"Matrices"}),
-  fp2:paperBook("fp2","Further Pure Mathematics 2",{"1":"Hyperbolic functions"}),
+  fp2:paperBook("fp2","Further Pure Mathematics 2",{"1":"Hyperbolic functions","3":"Differentiation"}),
   fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests","5":"Probability generating functions"})
 };

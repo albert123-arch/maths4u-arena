@@ -5918,3 +5918,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 3, rows 2–4 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with exponential products, principal signs, distinct folded roots and positive intersections. Compared 30,060 earlier prompts and 5 FP2 bank files. Checked 1,969 activity keys, 216 SVG states, 76 Night settings, 36 touch positions and 143 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,044 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Differentiation · 3.1 Implicit differentiation and product rules
+
+- Added `/lessons/9231/fp2/implicit-differentiation` and linked `fp2_differentiation_implicit`. A shared square grid displays the curve, contact point and tangent, plus an optional normal. Students check the chain and product factors, opposing branches and vertical exceptions.
+- FP2 SoW table 4, row 3 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact implicit differentiation at verified points, original locus residuals and directional differences at every setting. Compared 30,090 earlier prompts and 4 FP2 bank files. Checked 1,974 activity keys, 192 SVG states, 72 Night settings, 32 touch positions and 179 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,046 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 58 mappings and 22 local table checksums matched.
