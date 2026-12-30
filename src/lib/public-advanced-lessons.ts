@@ -326,6 +326,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/rational-reciprocal-graphs",id:"fp1RationalReciprocal",anchor:"show",topic:"fp1_rational_relationships"},
   {programme:"9231",paper:"fp1",section:"2.8",name:"Modulus graphs",
     path:"/lessons/9231/fp1/rational-modulus-graphs",id:"fp1RationalModulus",anchor:"show",topic:"fp1_rational_modulus"},
+  {programme:"9231",paper:"fp1",section:"2.9",name:"Curves of the form y²=f(x)",
+    path:"/lessons/9231/fp1/rational-squared-curves",id:"fp1RationalSquared",anchor:"show",topic:"fp1_rational_squared"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

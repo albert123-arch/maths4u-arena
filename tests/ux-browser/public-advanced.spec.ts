@@ -159,6 +159,7 @@ import {fp1RationalRangeDeck} from "../../src/lib/public-fp1-rational-function-r
 import {fp1RationalGraphSolvingDeck} from "../../src/lib/public-fp1-rational-graph-solving-deck";
 import {fp1RationalReciprocalDeck} from "../../src/lib/public-fp1-rational-reciprocal-graphs-deck";
 import {fp1RationalModulusDeck} from "../../src/lib/public-fp1-rational-modulus-graphs-deck";
+import {fp1RationalSquaredDeck} from "../../src/lib/public-fp1-rational-squared-curves-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2944,6 +2945,45 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RationalSquaredDeck,"Curves of the form y²=f(x) · 1",[
+  [1,[4,1,2],/y = 2.4495/],[6,[4,1,2],/y = ±3.4641/],
+  [11,[4,1,2],/Radicand = -2. No real point/],[16,[5,1,2],/y = ±0.3922/],[21,[4,1,2],/y = ±2.4495/]
+]);
+
+test("9231 FP1 2.9 touch compare a single root with two heights and restore both missing points",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RationalSquaredDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RationalSquaredDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await expect(report).toContainText("y = ±2.");
+  await tap("Keep only the principal root");await expect(svg.locator('[data-curve="second"]')).toHaveCount(0);
+  await touch(50);await expect(report).toContainText("No real point.");
+  await visit(6);await tap("Reverse the sign");await expect(svg.locator("[data-solution-band]")).toHaveCount(2);
+  await touch(305);await expect(report).toContainText("y = 0.");
+  await visit(11);await expect(report).toContainText("y = ±2.");
+  await tap("Negate the fraction");await expect(report).toContainText("No real point.");
+  await visit(16);await tap("Replace the squared factor by one");await touch(220);
+  await expect(report).toContainText("y = ±2.");
+  await visit(21);await expect(svg.locator("[data-hole]")).toHaveCount(2);
+  await tap("Fill the cancelled input");await expect(svg.locator("[data-hole]")).toHaveCount(0);
+  await expect(report).toContainText("y = ±2.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
