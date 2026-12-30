@@ -5981,3 +5981,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 4, rows 2–4 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by independent implicit and parametric differentiation, derivative identities and local expansions. Compared 30,330 earlier prompts and 4 FP2 bank files. Checked 2,014 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 176 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,062 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Integration · 4.1 Integrating hyperbolic functions
+
+- Added `/lessons/9231/fp2/hyperbolic-integration` and linked `fp2_integration_hyperbolic`. A shared integral plot shades contributions on either side of the axis. Five experiments link changes of limits to chain factors, logarithms, reciprocal derivatives and double angles.
+- FP2 SoW table 6, row 2 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by differentiating primitives, evaluating exact endpoints and comparing with numerical quadrature. Compared 30,360 earlier prompts and 5 FP2 bank files. Checked 2,019 activity keys, 180 SVG states, 70 Night settings, 30 touch positions and 127 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,064 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

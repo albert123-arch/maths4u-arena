@@ -5,6 +5,7 @@ import {RootPlot,RootSelection,RatioGrid,RootMap} from "./fp1-root-plot";
 import {RationalPlot} from "./fp1-rational-plot";
 import {InversePlot} from "./fp2-inverse-pair";
 import {TangentGraph} from "./fp2-tangent-plot";
+import {IntegralGraph} from "./fp2-integral-plot";
 import {PolarPlot} from "./fp1-polar-plot";
 import {MatrixDisplay} from "./fp1-matrix-display";
 import {MatrixPlane} from "./fp1-matrix-plane";
@@ -293,6 +294,7 @@ export function ProofLab({trial:t,activity,values,change}:{
         p.kind==="planeMap"?<MatrixPlane p={p}/>:
         p.kind==="inversePair"?<InversePlot p={p}/>:
         p.kind==="tangentPlot"?<TangentGraph p={p}/>:
+        p.kind==="integralPlot"?<IntegralGraph p={p}/>:
         p.kind==="matrixBoard"?<MatrixDisplay p={p}/>:
         p.kind==="polar"?<PolarPlot p={p}/>:
         p.kind==="rational"?<RationalPlot p={p}/>:p.kind==="rootMap"?<RootMap p={p}/>:p.kind==="ratios"?<RatioGrid p={p}/>:p.kind==="selection"?<RootSelection p={p}/>:p.kind==="polynomial"?<RootPlot p={p}/>:p.kind==="coefficients"?<Coefficients p={p}/>:p.kind==="cancel"?<Cancellation p={p}/>:p.kind==="range"?<Range p={p}/>:p.kind==="groups"?<Groups p={p}/>:p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:

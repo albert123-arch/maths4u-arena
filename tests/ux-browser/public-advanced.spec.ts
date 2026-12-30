@@ -198,6 +198,7 @@ import {fp2MaclaurinDerivationDeck} from "../../src/lib/public-fp2-maclaurin-der
 import {fp2StandardExpansionsDeck} from "../../src/lib/public-fp2-standard-expansions-deck";
 import {fp2ImplicitSeriesDeck} from "../../src/lib/public-fp2-implicit-series-deck";
 import {fp2DifferentiationMixedDeck} from "../../src/lib/public-fp2-differentiation-mixed-deck";
+import {fp2HyperbolicIntegrationDeck} from "../../src/lib/public-fp2-hyperbolic-integration-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2983,6 +2984,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2HyperbolicIntegrationDeck,"Question 1 of 6",[
+  [1,[6,1,2],/Integral 5.0089/],[6,[4,1,2],/Integral 2.3504/],[11,[6,1,2],/Integral 2.9782/],
+  [16,[6,1,2],/Integral 2.1317/],[21,[6,1,2],/Integral 3.2545/]
+]);
+
+test("9231 FP2 4.1 touch drag limits and compare signed and reciprocal integrals",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2HyperbolicIntegrationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2HyperbolicIntegrationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Double the inner rate");await touch(390);await expect(report).toContainText("Integral 5.0089.");
+  await visit(6);await expect(svg.locator("[data-integral=negative]")).toHaveCount(1);
+  await expect(report).toContainText("Integral 0.");await touch(50);await expect(report).toContainText("Integral -");
+  await visit(11);await tap("Use cosech squared");await touch(390);await expect(report).toContainText("Integral 2.9782.");
+  await visit(16);await tap("Use hyperbolic cotangent");await touch(390);await expect(report).toContainText("Integral 2.1317.");
+  await visit(21);await touch(390);await expect(report).toContainText("Integral 1.7545.");
+  await tap("Use cosh squared");await expect(report).toContainText("Integral 3.2545.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
