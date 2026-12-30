@@ -199,6 +199,7 @@ import {fp2StandardExpansionsDeck} from "../../src/lib/public-fp2-standard-expan
 import {fp2ImplicitSeriesDeck} from "../../src/lib/public-fp2-implicit-series-deck";
 import {fp2DifferentiationMixedDeck} from "../../src/lib/public-fp2-differentiation-mixed-deck";
 import {fp2HyperbolicIntegrationDeck} from "../../src/lib/public-fp2-hyperbolic-integration-deck";
+import {fp2RadicalSubstitutionsDeck} from "../../src/lib/public-fp2-radical-substitutions-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2984,6 +2985,42 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2RadicalSubstitutionsDeck,"Question 1 of 6",[
+  [1,[5,1,2],/Integral 1.25/],[6,[5,1,2],/Integral 1.25/],[11,[6,1,2],/Integral 1.25/],
+  [16,[5,1,2],/Integral 0.625/],[21,[5,1,2],/Integral 3.0985/]
+]);
+
+test("9231 FP2 4.2 touch transform the axis and both endpoints while preserving each integral",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2RadicalSubstitutionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2RadicalSubstitutionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const n of [1,6,11,16,21]){
+    await visit(n);await touch(390);
+    const area=(await report.innerText()).split(". Change")[0];
+    await tap("Show the transformed integral");
+    await expect(report).toContainText(area+". Change");
+    await expect(svg.getByText("u",{exact:true})).toHaveCount(1);
+    await expect(lab.locator("table")).toContainText("Transformed g");
+    await expect(svg.locator("[data-limit]")).toHaveCount(2);
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

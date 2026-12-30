@@ -28,7 +28,7 @@ export function IntegralGraph({p}:{p:IntegralPlot}){
     {lo<=0&&hi>=0&&<path d={"M"+X(0)+" 60V276"} className={s.axis}/>}
     <text x="38" y="66">{scale}</text><text x="38" y={Y(0)+6}>0</text>
     {bottom<0&&<text x="38" y="282">{bottom}</text>}
-    <text x="422" y="305">x</text><text x="38" y="39">f</text>
+    <text x="422" y="305">{p.variable}</text><text x="38" y="39">{p.variable==="u"?"g":"f"}</text>
     <polygon data-integral="positive" points={area} clipPath={"url(#"+id+"up)"} fill="var(--jade)" opacity=".28"/>
     {bottom<0&&<polygon data-integral="negative" points={area} clipPath={"url(#"+id+"down)"} fill={copper} opacity=".36"/>}
     <polyline data-integrand points={points(curve)} className={s.line}/>
