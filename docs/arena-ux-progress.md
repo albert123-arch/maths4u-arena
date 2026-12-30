@@ -5925,3 +5925,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 4, row 3 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using exact implicit differentiation at verified points, original locus residuals and directional differences at every setting. Compared 30,090 earlier prompts and 4 FP2 bank files. Checked 1,974 activity keys, 192 SVG states, 72 Night settings, 32 touch positions and 179 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,046 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 58 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Differentiation · 3.2 Second derivatives of implicit functions
+
+- Added `/lessons/9231/fp2/implicit-second-derivatives` and linked `fp2_differentiation_geometry`. Students compare the tangent and a local quadratic, test both branches, isolate repeated product terms and distinguish two flat stationary points using neighbouring derivative signs.
+- FP2 SoW table 4, row 3 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact implicit derivatives, symbolic reductions using the original relations and checks of the plotted quadratic coefficients. Compared 30,120 earlier prompts and 4 FP2 bank files. Checked 1,979 activity keys, 180 SVG states, 70 Night settings, 30 touch positions and 192 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,048 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 44 mappings and 22 local table checksums matched.

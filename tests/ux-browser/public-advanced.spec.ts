@@ -190,6 +190,7 @@ import {fp2HyperbolicInverseDeck} from "../../src/lib/public-fp2-inverse-hyperbo
 import {fp2HyperbolicLogarithmsDeck} from "../../src/lib/public-fp2-inverse-hyperbolic-logarithms-deck";
 import {fp2HyperbolicMixedDeck} from "../../src/lib/public-fp2-hyperbolic-mixed-problems-deck";
 import {fp2ImplicitProductsDeck} from "../../src/lib/public-fp2-implicit-differentiation-deck";
+import {fp2ImplicitSecondDeck} from "../../src/lib/public-fp2-implicit-second-derivatives-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2975,6 +2976,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2ImplicitSecondDeck,"Question 1 of 6",[
+  [1,[4,1,2],/First -0.5. Second 0.0625/],[6,[2,1,2],/Second 0.805/],[11,[3,1,2],/Second -0.064/],
+  [16,[3,1,2],/Second -0.0853/],[21,[3,1,2],/Second 0.0934/]
+]);
+
+test("9231 FP2 3.2 touch compare local quadratics and test both sides of a flat stationary point",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2ImplicitSecondDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2ImplicitSecondDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await expect(svg.locator("[data-local-parabola]")).toHaveCount(1);
+  await tap("Use the negative branch");await expect(report).toContainText("Second 0.5.");
+  await visit(6);await tap("Take the lower semicircle");await expect(report).toContainText("Minimum.");
+  await visit(11);await tap("Switch the quadratic root");await expect(report).toContainText("Second -0.125.");
+  await visit(16);await tap("Move to the lower branch");await expect(report).toContainText("Maximum.");
+  await visit(21);await touch(220);await expect(report).toContainText("Test inconclusive.");
+  await tap("Use a fourth power");await expect(report).toContainText("Test inconclusive.");
+  await touch(50);await expect(report).toContainText("Sloping. First -");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

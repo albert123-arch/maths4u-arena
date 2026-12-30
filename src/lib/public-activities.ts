@@ -631,6 +631,7 @@ import {fp2HyperbolicInverseLabs} from "./public-fp2-inverse-hyperbolic-function
 import {fp2HyperbolicLogarithmsLabs} from "./public-fp2-inverse-hyperbolic-logarithms-tools";
 import {fp2HyperbolicMixedLabs} from "./public-fp2-hyperbolic-mixed-problems-tools";
 import {fp2ImplicitProductsLabs} from "./public-fp2-implicit-differentiation-tools";
+import {fp2ImplicitSecondLabs} from "./public-fp2-implicit-second-derivatives-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1308,6 +1309,7 @@ export const activities={
   ...fp2HyperbolicLogarithmsLabs,
   ...fp2HyperbolicMixedLabs,
   ...fp2ImplicitProductsLabs,
+  ...fp2ImplicitSecondLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

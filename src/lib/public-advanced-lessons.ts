@@ -388,6 +388,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/hyperbolic-mixed-problems",id:"fp2HyperbolicMixed",anchor:"show",topic:"fp2_hyperbolic_mixed"},
   {programme:"9231",paper:"fp2",section:"3.1",name:"Implicit differentiation and product rules",
     path:"/lessons/9231/fp2/implicit-differentiation",id:"fp2ImplicitProducts",anchor:"show",topic:"fp2_differentiation_implicit"},
+  {programme:"9231",paper:"fp2",section:"3.2",name:"Second derivatives of implicit functions",
+    path:"/lessons/9231/fp2/implicit-second-derivatives",id:"fp2ImplicitSecond",anchor:"show",topic:"fp2_differentiation_geometry"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
