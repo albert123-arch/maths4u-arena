@@ -168,6 +168,7 @@ import {fp1PolarFamiliesDeck} from "../../src/lib/public-fp1-polar-circles-cardi
 import {fp1PolarExtremaDeck} from "../../src/lib/public-fp1-polar-distances-tangents-deck";
 import {fp1PolarIntersectionsDeck} from "../../src/lib/public-fp1-polar-intersections-deck";
 import {fp1PolarSectorDeck} from "../../src/lib/public-fp1-polar-sector-area-deck";
+import {fp1PolarBetweenDeck} from "../../src/lib/public-fp1-polar-between-curves-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2953,6 +2954,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1PolarBetweenDeck,"Question 1 of 6",[
+  [1,[6,1,2],/Area = 7π\/2/],[6,[6,1,2],/Limit = π\/4. Area ≈ 4/],
+  [11,[6,1,2],/Cosine boundary. Area ≈ 0.5708/],[16,[4,1,2],/Area ≈ 9.827/],[21,[6,1,2],/Union. Area ≈ 17.4248/]
+]);
+
+test("9231 FP1 5.8 touch compare a crescent, an overlap and a union by changing the radial limits",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1PolarBetweenDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1PolarBetweenDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Enlarge the hole");await expect(report).toContainText("Area = 7π/4.");
+  await visit(6);await tap("Set the fixed radius to 2√2");await expect(report).toContainText("Area ≈ 4.");
+  await visit(11);await touch(220);await expect(report).toContainText("Switch here.");
+  await touch(390);await expect(report).toContainText("Cosine boundary.");
+  await visit(16);await tap("Cut above a horizontal chord");await touch(390);
+  await expect(report).toContainText("Area ≈ 9.827.");
+  await visit(21);await touch(390);await expect(report).toContainText("Overlap. Area ≈ 2.8496.");
+  await tap("Shade the union");await expect(report).toContainText("Union. Area ≈ 34.8496.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

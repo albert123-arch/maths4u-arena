@@ -5771,3 +5771,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 7, row 4 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by integrating the squared radii and checking the sector limits and midpoint shortfalls. Compared 29,430 earlier prompts and 5 FP1 bank files. Checked 1,864 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 132 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,999 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 48 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Polar coordinates · 5.8 Areas between polar curves
+
+- Added `/lessons/9231/fp1/polar-between-curves` and linked `fp1_polar_between`. Interactive shading follows a ring, crescent, lens, circular segment and two cardioids. The union and overlap share a boundary switch. Each SVG was compared with numerical integration on 2,400 rays.
+- FP1 SoW table 7, rows 3 and 4 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving for crossings, splitting the radial integrals and checking the lens and straight cut as circular segments. Compared 29,460 earlier prompts and 5 FP1 bank files. Checked 1,869 activity keys, 264 SVG states, 84 Night settings, 44 touch positions and 152 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,001 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
