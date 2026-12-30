@@ -148,6 +148,7 @@ import {fp1RootsCubicQuarticDeck} from "../../src/lib/public-fp1-cubic-quartic-r
 import {fp1RootsSymmetricDeck} from "../../src/lib/public-fp1-symmetric-functions-deck";
 import {fp1RootsPowerSumsDeck} from "../../src/lib/public-fp1-power-sums-recurrences-deck";
 import {fp1RootsLinearDeck} from "../../src/lib/public-fp1-linear-root-transformations-deck";
+import {fp1RootsFractionalDeck} from "../../src/lib/public-fp1-reciprocal-fractional-roots-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2933,6 +2934,43 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RootsFractionalDeck,"Reciprocals of two roots",[
+  [1,[6,1,2],/6, 0, -1, 0, 2. Degree = 4/],[6,[6,1,2],/Undefined positions = 0. Finite images = 4/],
+  [11,[6,1,2],/Images = 0, 3, 12\/5. Reversible/],[16,[6,1,2],/Square coefficient = 18. Degree = 2/],
+  [21,[6,1,2],/Q\(3\) = 1296/]
+]);
+
+test("9231 FP1 1.6 touch detect forbidden inputs, lost degrees and a constant fraction",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RootsFractionalDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RootsFractionalDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Use a quartic");await touch(50);await expect(report).toContainText("Degree = 2. Zero roots excluded.");
+  await visit(6);await touch(107);await tap("Repeat the root one");
+  await expect(svg.locator('[data-root-image="Undefined"]')).toHaveCount(2);
+  await expect(report).toContainText("Undefined positions = 2. Finite images = 2.");
+  await visit(11);await touch(163);await expect(report).toContainText("2, 2, 2. Constant rule.");
+  await tap("Use a larger denominator shift");await expect(report).toContainText("4, 1, 8/5. Reversible.");
+  await visit(16);await touch(220);await expect(report).toContainText("Square coefficient = 0. Degree = 1.");
+  await tap("Change the denominator to x plus two");await expect(report).toContainText("Square coefficient = 12. Degree = 2.");
+  await visit(21);await tap("Use degree four");await expect(report).toContainText("P(2) = 15. Q(3) = 16.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -5631,3 +5631,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 5, row 3 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by exact polynomial substitution and independent root, sum and product checks. Compared 28,830 earlier prompts and 4 FP1 bank files. Checked 1,764 activity keys, 204 SVG states, 74 Night settings, 34 touch positions and 118 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,953 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 126 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Roots of polynomial equations · 1.6 Reciprocal and fractional transformations
+
+- Added `/lessons/9231/fp1/reciprocal-fractional-roots` and linked `fp1_roots_fractional_transformations`. Students reverse full coefficient lists, follow shifted reciprocals, detect constant fractions, explain degree loss and check the inverse restriction.
+- FP1 SoW table 5, row 3 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic denominator clearing, factorisation and direct substitution at every excluded value. Compared 28,860 earlier prompts and 4 FP1 bank files. Checked 1,769 activity keys, 204 SVG states, 74 Night settings, 34 touch positions and 129 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,956 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.

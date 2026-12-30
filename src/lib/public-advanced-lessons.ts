@@ -304,6 +304,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/power-sums-recurrences",id:"fp1RootsPowerSums",anchor:"show",topic:"fp1_roots_power_sums"},
   {programme:"9231",paper:"fp1",section:"1.5",name:"Linear transformations of roots",
     path:"/lessons/9231/fp1/linear-root-transformations",id:"fp1RootsLinear",anchor:"show",topic:"fp1_roots_transformations"},
+  {programme:"9231",paper:"fp1",section:"1.6",name:"Reciprocal and fractional transformations",
+    path:"/lessons/9231/fp1/reciprocal-fractional-roots",id:"fp1RootsFractional",anchor:"show",topic:"fp1_roots_fractional_transformations"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
