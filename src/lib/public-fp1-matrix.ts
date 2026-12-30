@@ -37,6 +37,11 @@ export function determinant(M:Matrix):number{
 export function cofactors(A:Matrix){
   return A.map((row,r)=>row.map((_,c)=>((r+c)%2?-1:1)*determinant(omit(A,r,c))));
 }
+export function inverse(A:Matrix){
+  const d=determinant(A);
+  if(!d)return null;
+  return A.length===1?[[1/d]]:scale(1/d,transpose(cofactors(A)));
+}
 export function power(M:Matrix,exponent:number){
   if(M.length!==M[0].length||!Number.isInteger(exponent)||exponent<0)throw new RangeError("Use a square matrix and a non-negative integer");
   let result=identity(M.length);

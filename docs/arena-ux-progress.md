@@ -5806,3 +5806,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 9, row 3 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by comparing signed expansions with direct determinants and solving the resulting parameter equations. Compared 29,580 earlier prompts and 5 FP1 bank files. Checked 1,889 activity keys, 216 SVG states, 76 Night settings, 36 touch positions and 100 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,011 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 44 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Matrices · 4.3 Inverse matrices
+
+- Added `/lessons/9231/fp1/inverse-matrices` and linked `fp1_matrices_inverses`. Students transpose cofactors, test a singular parameter and step through both halves of a row reduction. Deliberate sign and row-operation errors can be toggled to see precisely where a product fails.
+- FP1 SoW table 9, row 3 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks through exact inverse products in both orders, symbolic parameter solves and a complete row reduction. Compared 29,610 earlier prompts and 5 FP1 bank files. Checked 1,894 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 140 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,014 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 51 mappings and 22 local table checksums matched.
