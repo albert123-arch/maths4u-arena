@@ -338,6 +338,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/sketching-polar-curves",id:"fp1PolarSketches",anchor:"show",topic:"fp1_polar_sketches"},
   {programme:"9231",paper:"fp1",section:"5.4",name:"Circles, cardioids and petals",
     path:"/lessons/9231/fp1/polar-circles-cardioids-petals",id:"fp1PolarFamilies",anchor:"show",topic:"fp1_polar_families"},
+  {programme:"9231",paper:"fp1",section:"5.5",name:"Distances and tangents",
+    path:"/lessons/9231/fp1/polar-distances-tangents",id:"fp1PolarExtrema",anchor:"show",topic:"fp1_polar_extrema"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

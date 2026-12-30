@@ -5750,3 +5750,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 7, row 3 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by completing squares, rotating and reflecting exact points, checking zeros and counting positive trigonometric intervals. Compared 29,340 earlier prompts and 5 FP1 bank files. Checked 1,849 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 116 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,993 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Polar coordinates · 5.5 Distances and tangents
+
+- Added `/lessons/9231/fp1/polar-distances-tangents` and linked `fp1_polar_extrema`. Students compare signed height with distance, check a boundary maximum, follow a limiting chord at a cusp and move a tangent and normal. The petal experiment marks three distinct extremal directions.
+- FP1 SoW table 7, row 3 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by differentiating both Cartesian components and testing endpoints, critical angles and limiting chords. Compared 29,370 earlier prompts and 5 FP1 bank files. Checked 1,854 activity keys, 294 SVG states, 89 Night settings, 49 touch positions and 141 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,995 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.
