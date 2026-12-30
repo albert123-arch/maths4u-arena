@@ -6009,3 +6009,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 6, row 3 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by direct symbolic integration and numerical checks of all intermediate indices. Compared 30,450 earlier prompts and 5 FP2 bank files. Checked 2,034 activity keys, 174 SVG states, 69 Night settings, 29 touch positions and 154 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,070 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 78 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Integration · 4.5 Trigonometric and hyperbolic reduction formulae
+
+- Added `/lessons/9231/fp2/trigonometric-reductions` and linked `fp2_integration_trigonometric`. Five indexed areas show how shortening the interval changes the endpoint product and why the two hyperbolic families use opposite signs. Students compare even and odd starting values.
+- FP2 SoW table 6, row 3 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic integration, endpoint substitution and numerical integration of every intermediate index. Compared 30,480 earlier prompts and 5 FP2 bank files. Checked 2,039 activity keys, 210 SVG states, 75 Night settings, 35 touch positions and 145 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,072 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 52 mappings and 22 local table checksums matched.
