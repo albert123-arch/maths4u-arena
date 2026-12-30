@@ -1,6 +1,6 @@
 import {normalPilot,rootsPilot} from "./lesson-pilots";
 
-const programmes={p1:"9709",p3:"9709",m1:"9709",s1:"9709",fp1:"9231",fs:"9231"} as const;
+const programmes={p1:"9709",p3:"9709",m1:"9709",s1:"9709",fp1:"9231",fp2:"9231",fs:"9231"} as const;
 type Paper=keyof typeof programmes;
 export type AdvancedLesson={
   programme:typeof programmes[Paper];paper:Paper;section:string;name:string;
@@ -370,6 +370,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/invariant-lines",id:"fp1InvariantLines",anchor:"show",topic:"fp1_matrices_invariants"},
   {programme:"9231",paper:"fp1",section:"4.10",name:"Mixed examination problems",
     path:"/lessons/9231/fp1/matrix-mixed-problems",id:"fp1MixedMatrices",anchor:"show",topic:"fp1_matrices_mixed"},
+  {programme:"9231",paper:"fp2",section:"1.1",name:"Exponential definitions and exact values",
+    path:"/lessons/9231/fp2/exponential-definitions",id:"fp2HyperbolicDefinitions",anchor:"show",topic:"fp2_hyperbolic_exponential"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
@@ -579,5 +581,6 @@ export const advancedBooks={
   m1:paperBook("m1","Mechanics",{"1":"Forces and equilibrium","2":"Kinematics of motion in a straight line","3":"Momentum","4":"Newton’s laws of motion","5":"Energy, work and power"}),
   s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1")),
   fp1:paperBook("fp1","Further Pure Mathematics 1",{"6":"Vectors","7":"Proof by induction","3":"Summation of series","1":"Roots of polynomial equations","2":"Rational functions and graphs","5":"Polar coordinates","4":"Matrices"}),
+  fp2:paperBook("fp2","Further Pure Mathematics 2",{"1":"Hyperbolic functions"}),
   fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests","5":"Probability generating functions"})
 };

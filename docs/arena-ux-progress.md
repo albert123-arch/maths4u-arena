@@ -5862,3 +5862,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 9, rows 2–5 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using symbolic products, concrete order-three witnesses, transformed directions and both signed area equations. Compared 29,820 earlier prompts and 5 FP1 bank files. Checked 1,929 activity keys, 150 SVG states, 65 Night settings, 25 touch positions and 153 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,028 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Hyperbolic functions · 1.1 Exponential definitions and exact values
+
+- Added `/lessons/9231/fp2/exponential-definitions` and linked `fp2_hyperbolic_exponential`. Linked the FP2 book and its search result at both viewport sizes. Five graphs connect a reciprocal exponential pair to all six functions, exclusions at zero and the ratio giving a squared exponential.
+- FP2 SoW table 3, row 2 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using independent exponential rewrites, exact rational arithmetic and positive-root checks. Compared 29,850 earlier prompts and 5 FP2 bank files. Checked 1,934 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 127 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,030 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 38 mappings and 22 local table checksums matched.

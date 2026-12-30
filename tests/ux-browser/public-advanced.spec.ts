@@ -181,6 +181,7 @@ import {fp1CompositionsDeck} from "../../src/lib/public-fp1-combined-inverse-tra
 import {fp1InvariantPointsDeck} from "../../src/lib/public-fp1-invariant-points-deck";
 import {fp1InvariantLinesDeck} from "../../src/lib/public-fp1-invariant-lines-deck";
 import {fp1MixedMatricesDeck} from "../../src/lib/public-fp1-matrix-mixed-problems-deck";
+import {fp2HyperbolicDefinitionsDeck} from "../../src/lib/public-fp2-exponential-definitions-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2966,6 +2967,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2HyperbolicDefinitionsDeck,"Question 1 of 6",[
+  [1,[4,1,2],/cosh x: 13\/5/],[6,[4,1,2],/sech x: 5\/13/],[11,[4,1,2],/coth x: 13\/12/],
+  [16,[4,1,2],/Result 1\/5/],[21,[2,1,2],/Result 1\/9/]
+]);
+
+test("9231 FP2 1.1 touch cross the excluded input and recover exact exponentials",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2HyperbolicDefinitionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2HyperbolicDefinitionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await touch(220);await expect(report).toContainText("sinh x: 0.");
+  await tap("Use the half sum");await expect(report).toContainText("cosh x: 1.");
+  await visit(6);await touch(50);await expect(report).toContainText("tanh x: -12/13");
+  await visit(11);await touch(220);await expect(report).toContainText("Excluded");
+  await expect(svg.locator("[data-pole]")).toHaveCount(1);
+  await tap("Replace cosech by coth");await touch(390);await expect(report).toContainText("coth x: 13/12");
+  await visit(16);await tap("Subtract instead");await expect(report).toContainText("Result 1/4.");
+  await visit(21);await tap("Invert the quotient");await touch(50);await expect(report).toContainText("Result 9.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
