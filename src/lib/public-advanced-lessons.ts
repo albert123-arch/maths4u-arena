@@ -396,6 +396,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/hyperbolic-derivatives",id:"fp2HyperbolicDerivatives",anchor:"show",topic:"fp2_differentiation_functions"},
   {programme:"9231",paper:"fp2",section:"3.5",name:"Differentiating inverse functions",
     path:"/lessons/9231/fp2/inverse-derivatives",id:"fp2InverseDerivatives",anchor:"show",topic:"fp2_differentiation_inverse_functions"},
+  {programme:"9231",paper:"fp2",section:"3.6",name:"Deriving Maclaurin series",
+    path:"/lessons/9231/fp2/maclaurin-derivation",id:"fp2MaclaurinDerivation",anchor:"show",topic:"fp2_differentiation_maclaurin"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

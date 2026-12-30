@@ -5953,3 +5953,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 4, row 2 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using principal ranges, independent differentiation and reciprocal tangent identities. Compared 30,210 earlier prompts and 4 FP2 bank files. Checked 1,994 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 158 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,054 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Differentiation · 3.6 Deriving Maclaurin series
+
+- Added `/lessons/9231/fp2/maclaurin-derivation` and linked `fp2_differentiation_maclaurin`. Five overlays show a local polynomial against its function. Exact factorial tables distinguish a power limit from a term count, and probes compare errors on either side of zero.
+- FP2 SoW table 4, row 4 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by successive differentiation and independent series expansion. Compared 30,240 earlier prompts and 4 FP2 bank files. Checked 1,999 activity keys, 306 SVG states, 91 Night settings, 51 touch positions and 136 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,056 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 56 mappings and 22 local table checksums matched.

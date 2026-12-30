@@ -194,6 +194,7 @@ import {fp2ImplicitSecondDeck} from "../../src/lib/public-fp2-implicit-second-de
 import {fp2ParametricDerivativesDeck} from "../../src/lib/public-fp2-parametric-differentiation-deck";
 import {fp2HyperbolicDerivativesDeck} from "../../src/lib/public-fp2-hyperbolic-derivatives-deck";
 import {fp2InverseDerivativesDeck} from "../../src/lib/public-fp2-inverse-derivatives-deck";
+import {fp2MaclaurinDerivationDeck} from "../../src/lib/public-fp2-maclaurin-derivation-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2979,6 +2980,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2MaclaurinDerivationDeck,"Question 1 of 6",[
+  [1,[3,1,2],/Estimate 4.1875/],[6,[6,1,2],/Estimate 2.3359/],[11,[6,1,2],/Estimate 1.0008/],
+  [16,[4,1,2],/Estimate 5.375/],[21,[4,1,2],/Estimate 0.6507/]
+]);
+
+test("9231 FP2 3.6 touch compare order, nonzero term count and errors on both sides of zero",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2MaclaurinDerivationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2MaclaurinDerivationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Include the cubic");await touch(390);await expect(report).toContainText("Estimate 4.1875.");
+  await expect(svg.locator("[data-curve=comparison]").first()).toBeVisible();
+  await visit(6);await expect(report).toContainText("Through power 3. Terms 2.");
+  await tap("Include the fourth power");await expect(report).toContainText("Through power 4. Terms 3.");
+  await visit(11);await tap("Include the fifth power");await touch(50);await expect(report).toContainText("Estimate -1.0008.");
+  await visit(16);await touch(220);await expect(report).toContainText("Absolute error 0.");
+  await visit(21);await tap("Include the cubic");await touch(390);await expect(report).toContainText("Absolute error 0.0629.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
