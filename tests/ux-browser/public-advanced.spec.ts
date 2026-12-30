@@ -156,6 +156,7 @@ import {fp1RationalDivisionDeck} from "../../src/lib/public-fp1-rational-divisio
 import {fp1RationalLinearDeck} from "../../src/lib/public-fp1-curves-linear-denominators-deck";
 import {fp1RationalQuadraticDeck} from "../../src/lib/public-fp1-curves-quadratic-denominators-deck";
 import {fp1RationalRangeDeck} from "../../src/lib/public-fp1-rational-function-range-deck";
+import {fp1RationalGraphSolvingDeck} from "../../src/lib/public-fp1-rational-graph-solving-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2941,6 +2942,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RationalGraphSolvingDeck,"Using graphs to solve equations and inequalities · 1",[
+  [1,[3,1,2],/Discriminant = -4. Points = 0/],[6,[4,1,2],/2 < x ≤ 3/],
+  [11,[5,1,2],/Intersections = 2. x ≤ -1.3416/],[16,[3,1,2],/Intersections = 0. No solutions/],
+  [21,[5,1,2],/Intersections = 1. 3 ≤ x/]
+]);
+
+test("9231 FP1 2.6 touch distinguish equality, separated bands, tangency and an excluded point",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RationalGraphSolvingDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RationalGraphSolvingDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),bands=svg.locator("[data-solution-band]");
+  await visit(1);await expect(report).toContainText("Inputs = -1, 2.");
+  await tap("Use a falling line");await expect(report).toContainText("No intersections.");
+  await visit(6);await tap("Include equality");await expect(report).toContainText("2 < x ≤ 5.");
+  await visit(11);await expect(bands).toHaveCount(2);await tap("Include equality");await expect(bands).toHaveCount(1);
+  await visit(16);await expect(bands).toHaveCount(0);await tap("Include equality");await expect(report).toContainText("x = 1.");
+  await visit(21);await expect(bands).toHaveCount(2);
+  await touch(348);await tap("Include equality");await expect(report).toContainText("Intersections = 0. 2 < x.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

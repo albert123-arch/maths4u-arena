@@ -597,6 +597,7 @@ import {fp1RationalDivisionLabs} from "./public-fp1-rational-division-asymptotes
 import {fp1RationalLinearLabs} from "./public-fp1-curves-linear-denominators-tools";
 import {fp1RationalQuadraticLabs} from "./public-fp1-curves-quadratic-denominators-tools";
 import {fp1RationalRangeLabs} from "./public-fp1-rational-function-range-tools";
+import {fp1RationalGraphSolvingLabs} from "./public-fp1-rational-graph-solving-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1240,6 +1241,7 @@ export const activities={
   ...fp1RationalLinearLabs,
   ...fp1RationalQuadraticLabs,
   ...fp1RationalRangeLabs,
+  ...fp1RationalGraphSolvingLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

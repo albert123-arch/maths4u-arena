@@ -5687,3 +5687,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 6, row 2 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by independent discriminant calculations, direct level solving, exact limits and stationary values. Compared 29,070 earlier prompts and 6 FP1 bank files. Checked 1,804 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 78 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,974 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 36 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Rational functions and graphs · 2.6 Using graphs to solve equations and inequalities
+
+- Added `/lessons/9231/fp1/rational-graph-solving` and linked `fp1_rational_graph_solving`. Students intersect a moving line and identify the intervals that satisfy an inequality. Open and closed endpoints on the new number line separate strict inequalities, isolated solutions and holes.
+- FP1 SoW table 6, rows 2 and 3 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact equation solving, symbolic inequalities and direct substitution across the interval bands. Compared 29,100 earlier prompts and 6 FP1 bank files. Checked 1,809 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 119 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,976 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

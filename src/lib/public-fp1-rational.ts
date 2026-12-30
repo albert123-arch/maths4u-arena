@@ -1,6 +1,37 @@
 export type Curve=(x:number)=>number|null;
 export type Point=[number,number];
+export type Band={from:number|null;to:number|null;left:boolean;right:boolean};
+
+// The signs are constant between successive zeros and exclusions.
+// A tangency may contribute one isolated solution or split a strict interval.
+export function signBands(diff:Curve,zeros:number[],excluded:number[],equal:boolean){
+  const marks=[...new Set([...zeros,...excluded])].sort((a,b)=>a-b);
+  const closed=(x:number|null)=>x!==null&&equal&&zeros.includes(x)&&!excluded.includes(x);
+  const bands:Band[]=[];
+  for(let i=0;i<=marks.length;i++){
+    const a=marks[i-1]??null,b=marks[i]??null;
+    const x=a===null?(b??1)-1:b===null?a+1:(a+b)/2;
+    const v=diff(x),previous=bands.at(-1);
+    if(v!==null&&v>0){
+      if(closed(a)&&previous?.to===a){previous.to=b;previous.right=closed(b)}
+      else bands.push({from:a,to:b,left:closed(a),right:closed(b)});
+    }else if(closed(a)&&previous?.to!==a){
+      bands.push({from:a,to:a,left:true,right:true});
+    }
+  }
+  return bands;
+}
+export function bandText(bands:Band[]){
+  if(!bands.length)return "No solutions";
+  return bands.map(({from:a,to:b,left,right})=>{
+    if(a===null&&b===null)return "All real inputs";
+    if(a===b)return "x = "+display(a);
+    const L=left?" ≤ ":" < ",R=right?" ≤ ":" < ";
+    return (a===null?"":display(a)+L)+"x"+(b===null?"":R+display(b));
+  }).join(" or ");
+}
 type Features={
+  bands?:Band[];
   poles?:number[];holes?:Point[];points?:Point[];probe?:number;
   asymptote?:Curve;compare?:Curve;second?:Curve;
   // Include exact boundary points (e.g. zero radicands) in the mesh.

@@ -32,5 +32,15 @@ export function RationalPlot({p}:{p:RationalSketch}){
       {p.holes?.map(([x,y],h)=><circle key={h} data-hole={x+","+y} cx={X(x)} cy={Y(y)} r="6.5"
         fill="var(--page)" stroke={copper} strokeWidth="3"/>)}
     </g>
+    {p.bands?.map(({from,to,left,right},h)=>{
+      const a=from===null?54:X(from),b=to===null?402:X(to);
+      return <g key={h} data-solution-band={h} transform="translate(0 325)">
+        <path d={"M"+a+" 0H"+b} stroke={copper} strokeWidth="4" fill="none"/>
+        {from===null?<path d="M62 -5L54 0L62 5" fill="none" stroke={copper} strokeWidth="3"/>:
+          <circle cx={a} r="4.5" stroke={copper} strokeWidth="2" fill={left?copper:"var(--page)"}/>}
+        {to===null?<path d="M394 -5L402 0L394 5" fill="none" stroke={copper} strokeWidth="3"/>:
+          <circle cx={b} r="4.5" stroke={copper} strokeWidth="2" fill={right?copper:"var(--page)"}/>}
+      </g>;
+    })}
   </>;
 }
