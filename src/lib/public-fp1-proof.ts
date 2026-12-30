@@ -1,6 +1,7 @@
 export type ProofRow=[string,string,string];
 export type Matrix2=[number,number,number,number];
 export type ProofPanel=
+  |import("./public-fp1-polar").PolarSketch
   |import("./public-fp1-rational").RationalSketch
   |{kind:"rootMap";roots:number[];images:(number|null)[];labels:string[];order:number[]}
   |{kind:"steps";from:number;to:number;stride:1|2;seeds:number[];focus:number}

@@ -5722,3 +5722,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 6, rows 2 and 3 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by polynomial division, discriminants, one-sided sign checks and substitution into the original domains. Compared 29,220 earlier prompts and 6 FP1 bank files. Checked 1,829 activity keys, 204 SVG states, 74 Night settings, 34 touch positions and 116 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,984 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 52 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Polar coordinates · 5.1 The polar coordinate system
+
+- Added `/lessons/9231/fp1/polar-coordinate-system` and linked `fp1_polar_coordinates`. An equal-scale polar grid lets students rotate a radius through the quadrants, inspect projections, switch angle intervals and compare opposite rays. At zero radius the directional arrow disappears.
+- FP1 SoW table 7, row 2 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact trigonometric projection, independent quadrant checks, rotations and distances. Compared 29,250 earlier prompts and 5 FP1 bank files. Checked 1,834 activity keys, 450 SVG states, 115 Night settings, 75 touch positions and 120 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,987 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.
