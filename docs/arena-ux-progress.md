@@ -5617,3 +5617,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 5, row 2 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by exact expansion, independent evaluation on the roots and enumeration of all ordered ratios. Compared 28,770 earlier prompts and 4 FP1 bank files. Checked 1,754 activity keys, 276 SVG states, 86 Night settings, 46 touch positions and 100 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,948 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 65 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Roots of polynomial equations · 1.4 Power sums and recurrence relations
+
+- Added `/lessons/9231/fp1/power-sums-recurrences` and linked `fp1_roots_power_sums`. Students choose a multiplier, count the constant at each root, follow even and odd subsequences, check negative powers and handle non-monic equations.
+- FP1 SoW table 5, row 2 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by evaluating powers of the exact roots with multiplicity and substituting them back into each recurrence. Compared 28,800 earlier prompts and 4 FP1 bank files. Checked 1,759 activity keys, 204 SVG states, 74 Night settings, 34 touch positions and 127 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,950 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.

@@ -146,6 +146,7 @@ import {fp1SeriesMixedDeck} from "../../src/lib/public-fp1-summation-mixed-deck"
 import {fp1RootsQuadraticDeck} from "../../src/lib/public-fp1-quadratic-roots-deck";
 import {fp1RootsCubicQuarticDeck} from "../../src/lib/public-fp1-cubic-quartic-roots-deck";
 import {fp1RootsSymmetricDeck} from "../../src/lib/public-fp1-symmetric-functions-deck";
+import {fp1RootsPowerSumsDeck} from "../../src/lib/public-fp1-power-sums-recurrences-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2931,6 +2932,39 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RootsPowerSumsDeck,"Quadratic power recurrence",[
+  [1,[6,1,2],/Power sum = 65\./],[6,[6,1,2],/Trial = 106\./],[11,[6,1,2],/Power 13\. Sum = 0\./],[16,[6,1,2],/Negative power = Not defined/],[21,[6,1,2],/Trial = 34\./]
+]);
+
+test("9231 FP1 1.4 touch derive a power sum and test each recurrence boundary",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RootsPowerSumsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RootsPowerSumsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await expect(report).toContainText("Power sum = 7.");
+  await tap("Change the product to two");await expect(report).toContainText("Power sum = 5.");
+  await touch(390);await expect(report).toContainText("Power sum = 257.");
+  await visit(6);await tap("Count the constant only once");await expect(report).toContainText("Trial = 12. Excess = 4.");
+  await visit(11);await tap("Follow the odd powers");await expect(report).toContainText("Power 5. Sum = 0.");
+  await visit(16);await tap("Replace two by a zero root");await expect(report).toContainText("Negative power = Not defined.");
+  await visit(21);await tap("Skip division by two");await expect(report).toContainText("Actual = 9. Trial = 18.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
