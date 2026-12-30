@@ -187,6 +187,7 @@ import {fp2HyperbolicIdentitiesDeck} from "../../src/lib/public-fp2-hyperbolic-i
 import {fp2HyperbolicAdditionDeck} from "../../src/lib/public-fp2-hyperbolic-addition-deck";
 import {fp2HyperbolicEquationsDeck} from "../../src/lib/public-fp2-hyperbolic-equations-deck";
 import {fp2HyperbolicInverseDeck} from "../../src/lib/public-fp2-inverse-hyperbolic-functions-deck";
+import {fp2HyperbolicLogarithmsDeck} from "../../src/lib/public-fp2-inverse-hyperbolic-logarithms-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2972,6 +2973,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2HyperbolicLogarithmsDeck,"Question 1 of 6",[
+  [1,[4,1,2],/Use 4.2361. Log 1.4436/],[6,[6,1,2],/Use 5.8284. Log 1.7627/],[11,[4,1,2],/Ratio Excluded. Display: Excluded/],
+  [16,[4,1,2],/Reciprocal 0.5. Inverse 0.5493/],[21,[2,1,2],/Solution x = 2.125/]
+]);
+
+test("9231 FP2 1.7 touch restrict exponentials and separate positive roots from principal logarithms",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2HyperbolicLogarithmsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2HyperbolicLogarithmsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),dots=svg.locator("[data-feature]");
+  await visit(1);await touch(50);await expect(dots).toHaveCount(2);await tap("Show only positive roots");await expect(dots).toHaveCount(1);
+  await visit(6);await touch(50);await expect(report).toContainText("Marked roots: 1. Use 1. Log 0.");
+  await visit(11);await touch(50);await expect(report).toContainText("Ratio Excluded.");await tap("Plot the half logarithm");
+  await expect(svg.locator("[data-pole]")).toHaveCount(2);
+  await visit(16);await tap("Use inverse coth");await expect(report).toContainText("Inverse Excluded.");
+  await visit(21);await tap("Require a principal cosh value");await touch(50);await expect(dots).toHaveCount(0);
+  await expect(report).toContainText("No solution on the principal branch.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

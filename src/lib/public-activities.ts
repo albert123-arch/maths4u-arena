@@ -628,6 +628,7 @@ import {fp2HyperbolicIdentitiesLabs} from "./public-fp2-hyperbolic-identities-to
 import {fp2HyperbolicAdditionLabs} from "./public-fp2-hyperbolic-addition-tools";
 import {fp2HyperbolicEquationsLabs} from "./public-fp2-hyperbolic-equations-tools";
 import {fp2HyperbolicInverseLabs} from "./public-fp2-inverse-hyperbolic-functions-tools";
+import {fp2HyperbolicLogarithmsLabs} from "./public-fp2-inverse-hyperbolic-logarithms-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1302,6 +1303,7 @@ export const activities={
   ...fp2HyperbolicAdditionLabs,
   ...fp2HyperbolicEquationsLabs,
   ...fp2HyperbolicInverseLabs,
+  ...fp2HyperbolicLogarithmsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

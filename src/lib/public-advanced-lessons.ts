@@ -382,6 +382,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/hyperbolic-equations",id:"fp2HyperbolicEquations",anchor:"show",topic:"fp2_hyperbolic_equations"},
   {programme:"9231",paper:"fp2",section:"1.6",name:"Inverse functions and principal branches",
     path:"/lessons/9231/fp2/inverse-hyperbolic-functions",id:"fp2HyperbolicInverse",anchor:"show",topic:"fp2_hyperbolic_inverse"},
+  {programme:"9231",paper:"fp2",section:"1.7",name:"Deriving logarithmic forms",
+    path:"/lessons/9231/fp2/inverse-hyperbolic-logarithms",id:"fp2HyperbolicLogarithms",anchor:"show",topic:"fp2_hyperbolic_logarithms"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
