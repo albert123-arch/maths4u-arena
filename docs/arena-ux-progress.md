@@ -5680,3 +5680,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 6, row 2 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by exact discriminants, quotient-rule derivatives, two-sided limits and classifications of each stationary point. Compared 29,040 earlier prompts and 6 FP1 bank files. Checked 1,799 activity keys, 186 SVG states, 71 Night settings, 31 touch positions and 84 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,971 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Rational functions and graphs · 2.5 Finding the range of a function
+
+- Added `/lessons/9231/fp1/rational-function-range` and linked `fp1_rational_ranges`. Students move horizontal lines through contact points, solve the exceptional linear case, reject excluded inputs and compare attained endpoints with limiting levels. A shared solver retains each original denominator restriction.
+- FP1 SoW table 6, row 2 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by independent discriminant calculations, direct level solving, exact limits and stationary values. Compared 29,070 earlier prompts and 6 FP1 bank files. Checked 1,804 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 78 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,974 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 36 mappings and 22 local table checksums matched.

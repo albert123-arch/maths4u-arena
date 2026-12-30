@@ -155,6 +155,7 @@ import {fp1RationalIntroductionDeck} from "../../src/lib/public-fp1-rational-fun
 import {fp1RationalDivisionDeck} from "../../src/lib/public-fp1-rational-division-asymptotes-deck";
 import {fp1RationalLinearDeck} from "../../src/lib/public-fp1-curves-linear-denominators-deck";
 import {fp1RationalQuadraticDeck} from "../../src/lib/public-fp1-curves-quadratic-denominators-deck";
+import {fp1RationalRangeDeck} from "../../src/lib/public-fp1-rational-function-range-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2940,6 +2941,43 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RationalRangeDeck,"Finding the range of a function · 1",[
+  [1,[5,1,2],/Discriminant = 9. Allowed points = 2/],[6,[3,1,2],/Discriminant = -5. Allowed points = 0/],
+  [11,[4,1,2],/Discriminant = 0. Allowed points = 1/],[16,[4,1,2],/Discriminant = 64. Allowed points = 1/],
+  [21,[4,1,2],/Discriminant = -84. Allowed points = 0/]
+]);
+
+test("9231 FP1 2.5 touch find exceptional levels and remove a false point from a repeated root",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RationalRangeDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RationalRangeDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await expect(svg.locator('[data-feature="1,2"]')).toHaveCount(1);
+  await tap("Increase the remainder to four");await expect(report).toContainText("Outside range.");
+  await touch(390);await expect(svg.locator("[data-feature]")).toHaveCount(2);
+  await visit(6);await expect(report).toContainText("Linear. Allowed points = 1.");
+  await touch(277);await expect(svg.locator("[data-feature]")).toHaveCount(2);
+  await visit(11);await tap("Replace the linear correction by one");await expect(report).toContainText("Inconsistent. Allowed points = 0.");
+  await visit(16);await expect(report).toContainText("Discriminant = 0. Allowed points = 0.");
+  await tap("Move the cancelled factor to negative two");await expect(svg.locator('[data-feature="6,4"]')).toHaveCount(1);
+  await visit(21);await tap("Reflect and raise by one");await touch(93);await expect(report).toContainText("Level = -3. Quadratic. Discriminant = 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
