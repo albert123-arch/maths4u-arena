@@ -316,6 +316,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/rational-division-asymptotes",id:"fp1RationalDivision",anchor:"show",topic:"fp1_rational_division"},
   {programme:"9231",paper:"fp1",section:"2.3",name:"Curves with linear denominators",
     path:"/lessons/9231/fp1/curves-linear-denominators",id:"fp1RationalLinear",anchor:"show",topic:"fp1_rational_asymptotes"},
+  {programme:"9231",paper:"fp1",section:"2.4",name:"Curves with quadratic denominators",
+    path:"/lessons/9231/fp1/curves-quadratic-denominators",id:"fp1RationalQuadratic",anchor:"show",topic:"fp1_rational_quadratic"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

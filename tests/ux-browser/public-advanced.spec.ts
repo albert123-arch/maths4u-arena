@@ -154,6 +154,7 @@ import {fp1RootsMixedDeck} from "../../src/lib/public-fp1-mixed-polynomial-roots
 import {fp1RationalIntroductionDeck} from "../../src/lib/public-fp1-rational-functions-introduction-deck";
 import {fp1RationalDivisionDeck} from "../../src/lib/public-fp1-rational-division-asymptotes-deck";
 import {fp1RationalLinearDeck} from "../../src/lib/public-fp1-curves-linear-denominators-deck";
+import {fp1RationalQuadraticDeck} from "../../src/lib/public-fp1-curves-quadratic-denominators-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2939,6 +2940,42 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RationalQuadraticDeck,"Curves with quadratic denominators · 1",[
+  [1,[3,1,2],/Poles = 0. Branches = 1/],[6,[6,1,2],/Gradient = -1.5. Crossing/],
+  [11,[3,1,2],/Left tends to negative infinity/],[16,[4,1,2],/Maximum at x = -4. Minimum at x = 4/],
+  [21,[3,1,2],/Poles = 2. Crossing at x = 3/]
+]);
+
+test("9231 FP1 2.4 touch merge denominator zeros, change order and inspect a cancelled crossing",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RationalQuadraticDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RationalQuadraticDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await expect(svg.locator("[data-pole]")).toHaveCount(2);
+  await touch(220);await expect(svg.locator("[data-pole]")).toHaveCount(1);
+  await touch(390);await expect(svg.locator("[data-pole]")).toHaveCount(0);
+  await visit(6);await tap("Include a factor of x above");await expect(report).toContainText("Gradient = -1. Crossing.");
+  await visit(11);await tap("Cancel one copy");await expect(report).toContainText("Left tends to negative infinity.");
+  await visit(16);await tap("Reverse the graph vertically");await expect(report).toContainText("Maximum at x = -2.");
+  await visit(21);await touch(333);await expect(svg.locator('[data-hole="2,2.25"]')).toHaveCount(1);
+  await tap("Reverse the correction");await expect(report).toContainText("Hole height = 1.75. No crossing.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
