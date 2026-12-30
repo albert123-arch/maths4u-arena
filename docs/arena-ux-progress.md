@@ -6002,3 +6002,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 6, rows 2 and 5 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with independent symbolic differentiation, endpoint identities and midpoint quadrature. Compared 30,420 earlier prompts and 5 FP2 bank files. Checked 2,029 activity keys, 150 SVG states, 65 Night settings, 25 touch positions and 166 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,068 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Integration · 4.4 Introduction to reduction formulae
+
+- Added `/lessons/9231/fp2/reduction-formulae` and linked `fp2_integration_reduction`. Five integral families retain both endpoint products and let students compare each target with its predecessor. The table follows parity when the index drops by two.
+- FP2 SoW table 6, row 3 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by direct symbolic integration and numerical checks of all intermediate indices. Compared 30,450 earlier prompts and 5 FP2 bank files. Checked 2,034 activity keys, 174 SVG states, 69 Night settings, 29 touch positions and 154 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,070 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 78 mappings and 22 local table checksums matched.

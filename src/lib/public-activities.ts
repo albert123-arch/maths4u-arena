@@ -642,6 +642,7 @@ import {fp2DifferentiationMixedLabs} from "./public-fp2-differentiation-mixed-to
 import {fp2HyperbolicIntegrationLabs} from "./public-fp2-hyperbolic-integration-tools";
 import {fp2RadicalSubstitutionsLabs} from "./public-fp2-radical-substitutions-tools";
 import {fp2IntegratingInversesLabs} from "./public-fp2-integrating-inverses-tools";
+import {fp2ReductionFormulaeLabs} from "./public-fp2-reduction-formulae-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1330,6 +1331,7 @@ export const activities={
   ...fp2HyperbolicIntegrationLabs,
   ...fp2RadicalSubstitutionsLabs,
   ...fp2IntegratingInversesLabs,
+  ...fp2ReductionFormulaeLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

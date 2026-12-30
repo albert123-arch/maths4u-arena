@@ -410,6 +410,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/radical-substitutions",id:"fp2RadicalSubstitutions",anchor:"show",topic:"fp2_integration_techniques"},
   {programme:"9231",paper:"fp2",section:"4.3",name:"Integration of inverse functions and mixed techniques",
     path:"/lessons/9231/fp2/integrating-inverses",id:"fp2IntegratingInverses",anchor:"show",topic:"fp2_integration_inverse"},
+  {programme:"9231",paper:"fp2",section:"4.4",name:"Introduction to reduction formulae",
+    path:"/lessons/9231/fp2/reduction-formulae",id:"fp2ReductionFormulae",anchor:"show",topic:"fp2_integration_reduction"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
