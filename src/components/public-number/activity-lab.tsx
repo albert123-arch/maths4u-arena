@@ -540,6 +540,7 @@ import {isFP1RationalQuadraticModel} from "@/lib/public-fp1-curves-quadratic-den
 import {isFP1RationalRangeModel} from "@/lib/public-fp1-rational-function-range-tools";
 import {isFP1RationalGraphSolvingModel} from "@/lib/public-fp1-rational-graph-solving-tools";
 import {isFP1RationalReciprocalModel} from "@/lib/public-fp1-rational-reciprocal-graphs-tools";
+import {isFP1RationalModulusModel} from "@/lib/public-fp1-rational-modulus-graphs-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1295,6 +1296,7 @@ const FP1RationalQuadraticLab=dynamic(()=>import("./fp1-curves-quadratic-denomin
 const FP1RationalRangeLab=dynamic(()=>import("./fp1-rational-function-range-lab"));
 const FP1RationalGraphSolvingLab=dynamic(()=>import("./fp1-rational-graph-solving-lab"));
 const FP1RationalReciprocalLab=dynamic(()=>import("./fp1-rational-reciprocal-graphs-lab"));
+const FP1RationalModulusLab=dynamic(()=>import("./fp1-rational-modulus-graphs-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -1990,6 +1992,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFP1RationalRangeModel(model))return <FP1RationalRangeLab model={model} values={values} change={change}/>;
   if(isFP1RationalGraphSolvingModel(model))return <FP1RationalGraphSolvingLab model={model} values={values} change={change}/>;
   if(isFP1RationalReciprocalModel(model))return <FP1RationalReciprocalLab model={model} values={values} change={change}/>;
+  if(isFP1RationalModulusModel(model))return <FP1RationalModulusLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

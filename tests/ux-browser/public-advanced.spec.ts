@@ -158,6 +158,7 @@ import {fp1RationalQuadraticDeck} from "../../src/lib/public-fp1-curves-quadrati
 import {fp1RationalRangeDeck} from "../../src/lib/public-fp1-rational-function-range-deck";
 import {fp1RationalGraphSolvingDeck} from "../../src/lib/public-fp1-rational-graph-solving-deck";
 import {fp1RationalReciprocalDeck} from "../../src/lib/public-fp1-rational-reciprocal-graphs-deck";
+import {fp1RationalModulusDeck} from "../../src/lib/public-fp1-rational-modulus-graphs-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2943,6 +2944,44 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RationalModulusDeck,"Modulus graphs · 1",[
+  [1,[4,1,2],/Result at 4 = 2/],[6,[4,1,2],/Result at 4 = 2.5/],
+  [11,[4,1,2],/Result at 4 = 0.4/],[16,[4,1,2],/Result at 4 = 2.5/],[21,[5,1,2],/Result at 5 = 7/]
+]);
+
+test("9231 FP1 2.8 touch choose the input or the output and check the new missing points",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RationalModulusDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RationalModulusDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),flip=()=>tap("Take the modulus of the input");
+  await visit(1);await expect(report).toContainText("Result at -1 = 3.");
+  await flip();await expect(report).toContainText("Result at -1 = -1.");
+  await touch(305);await expect(report).toContainText("Result at 2 = 0.");
+  await visit(6);await expect(svg.locator("[data-pole]")).toHaveCount(1);
+  await flip();await expect(svg.locator("[data-pole]")).toHaveCount(2);
+  await visit(11);await expect(report).toContainText("Result at -1 = Excluded.");
+  await flip();await expect(svg.locator("[data-pole]")).toHaveCount(0);
+  await expect(report).toContainText("Result at -1 = -0.5.");
+  await visit(16);await flip();await expect(svg.locator('[data-feature="0,-1.5"]')).toHaveCount(1);
+  await visit(21);await flip();await expect(svg.locator("[data-hole]")).toHaveCount(2);
+  await touch(152);await expect(report).toContainText("Result at -2 = Excluded.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

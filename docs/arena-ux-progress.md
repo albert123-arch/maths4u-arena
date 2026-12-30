@@ -5701,3 +5701,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 6, row 3 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving both fixed-height equations, differentiating and calculating limits on each side. Compared 29,130 earlier prompts and 6 FP1 bank files. Checked 1,814 activity keys, 294 SVG states, 89 Night settings, 49 touch positions and 119 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,978 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Rational functions and graphs · 2.8 Modulus graphs
+
+- Added `/lessons/9231/fp1/rational-modulus-graphs` and linked `fp1_rational_modulus`. Students switch where the modulus acts and compare zeros, corners, turning points and asymptotes. A cancelled factor reveals how two exclusions can come from one missing point.
+- FP1 SoW table 6, row 3 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by testing both piecewise definitions, taking one-sided derivatives and solving both signs with the domain restored. Compared 29,160 earlier prompts and 6 FP1 bank files. Checked 1,819 activity keys, 282 SVG states, 87 Night settings, 47 touch positions and 98 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,980 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.
