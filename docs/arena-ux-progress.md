@@ -5792,3 +5792,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 7, rows 2, 3 and 4 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using Cartesian checks, polar derivatives and signed integrals with restricted angular bounds. Compared 29,520 earlier prompts and 5 FP1 bank files. Checked 1,879 activity keys, 210 SVG states, 75 Night settings, 35 touch positions and 138 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,005 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Matrices · 4.1 Matrix operations
+
+- Added `/lessons/9231/fp1/matrix-operations` and linked `fp1_matrices_operations`. A responsive matrix display highlights matching entries and the row and column of each product. Students compare orders, switch signs, reverse factors and test short cycles with up to three rows and columns.
+- FP1 SoW table 9, row 2 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with direct rectangular products, equality checks and independent matrix powers. Compared 29,550 earlier prompts and 5 FP1 bank files. Checked 1,884 activity keys, 174 SVG states, 69 Night settings, 29 touch positions and 168 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,008 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 47 mappings and 22 local table checksums matched.

@@ -4,6 +4,7 @@ import {LessonFormula} from "../lesson-formula";
 import {RootPlot,RootSelection,RatioGrid,RootMap} from "./fp1-root-plot";
 import {RationalPlot} from "./fp1-rational-plot";
 import {PolarPlot} from "./fp1-polar-plot";
+import {MatrixDisplay} from "./fp1-matrix-display";
 import {RailPlot,Modes,jade,copper,paper} from "./am-vector-plane";
 import s from "./curve-plane.module.css";
 
@@ -286,6 +287,7 @@ export function ProofLab({trial:t,activity,values,change}:{
     <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
       lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
       {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
+        p.kind==="matrixBoard"?<MatrixDisplay p={p}/>:
         p.kind==="polar"?<PolarPlot p={p}/>:
         p.kind==="rational"?<RationalPlot p={p}/>:p.kind==="rootMap"?<RootMap p={p}/>:p.kind==="ratios"?<RatioGrid p={p}/>:p.kind==="selection"?<RootSelection p={p}/>:p.kind==="polynomial"?<RootPlot p={p}/>:p.kind==="coefficients"?<Coefficients p={p}/>:p.kind==="cancel"?<Cancellation p={p}/>:p.kind==="range"?<Range p={p}/>:p.kind==="groups"?<Groups p={p}/>:p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
         p.kind==="cycle"?<Cycle p={p}/>:p.kind==="matrices"?<Matrices p={p}/>:p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}

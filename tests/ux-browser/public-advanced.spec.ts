@@ -171,6 +171,7 @@ import {fp1PolarSectorDeck} from "../../src/lib/public-fp1-polar-sector-area-dec
 import {fp1PolarBetweenDeck} from "../../src/lib/public-fp1-polar-between-curves-deck";
 import {fp1PolarConditionsDeck} from "../../src/lib/public-fp1-polar-area-conditions-deck";
 import {fp1PolarMixedDeck} from "../../src/lib/public-fp1-polar-mixed-problems-deck";
+import {fp1MatrixOperationsDeck} from "../../src/lib/public-fp1-matrix-operations-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2956,6 +2957,42 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1MatrixOperationsDeck,"Matrix operations · 1",[
+  [1,[3,1,2],/Product defined. Order 2 × 1/],[6,[6,1,2],/Entry 6 = 5/],
+  [11,[4,1,2],/C \(2, 2\) = -15/],[16,[4,1,2],/BA \(2, 2\) = -1/],[21,[6,1,2],/Identity. Period 3/]
+]);
+
+test("9231 FP1 4.1 touch compare matrix dimensions, matching slots, product order and power cycles",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1MatrixOperationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1MatrixOperationsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),result=svg.locator("[data-matrix-block=result]");
+  await visit(1);await expect(svg.locator("[data-matrix-stop]")).toHaveCount(1);
+  await touch(390);await expect(result.locator("[data-matrix-cell]")).toHaveCount(4);
+  await tap("Use a column vector");await expect(result.locator("[data-matrix-cell]")).toHaveCount(2);
+  await visit(6);await tap("Subtract the second array");await expect(report).toContainText("Entry 1 = 3.");
+  await visit(11);await expect(svg.locator("[data-matrix-focus]")).toHaveCount(7);
+  await touch(390);await tap("Negate the middle row of B");await expect(report).toContainText("= -15.");
+  await visit(16);await expect(report).toContainText("= -1.");await tap("Reverse the product");await expect(report).toContainText("= 1.");
+  await visit(21);await touch(390);await expect(report).toContainText("Identity. Period 4.");
+  await tap("Use a period-three matrix");await expect(report).toContainText("Identity. Period 3.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
