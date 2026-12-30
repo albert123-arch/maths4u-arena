@@ -5729,3 +5729,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 7, row 2 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by exact trigonometric projection, independent quadrant checks, rotations and distances. Compared 29,250 earlier prompts and 5 FP1 bank files. Checked 1,834 activity keys, 450 SVG states, 115 Night settings, 75 touch positions and 120 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,987 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Polar coordinates · 5.2 Polar and Cartesian equations
+
+- Added `/lessons/9231/fp1/polar-cartesian-equations` and linked `fp1_polar_equations`. Students switch projections, recover a circle from its moving radius and check both branches of two hyperbolas. A restricted arc shows which Cartesian points to omit.
+- FP1 SoW table 7, row 2 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact substitution, square completion, double-angle identities and endpoint checks. Compared 29,280 earlier prompts and 5 FP1 bank files. Checked 1,839 activity keys, 288 SVG states, 88 Night settings, 48 touch positions and 147 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,989 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.

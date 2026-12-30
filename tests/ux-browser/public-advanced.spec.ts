@@ -162,6 +162,7 @@ import {fp1RationalModulusDeck} from "../../src/lib/public-fp1-rational-modulus-
 import {fp1RationalSquaredDeck} from "../../src/lib/public-fp1-rational-squared-curves-deck";
 import {fp1RationalMixedDeck} from "../../src/lib/public-fp1-rational-mixed-problems-deck";
 import {fp1PolarCoordinatesDeck} from "../../src/lib/public-fp1-polar-coordinate-system-deck";
+import {fp1PolarEquationsDeck} from "../../src/lib/public-fp1-polar-cartesian-equations-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2947,6 +2948,42 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1PolarEquationsDeck,"Question 1 of 6",[
+  [1,[4,1,2],/Fixed component y = 2/],[6,[6,1,2],/Circle radius = 2. Point = \(0, 0\)/],
+  [11,[4,1,2],/Difference of squares = 4. Left branch/],[16,[6,1,2],/Product = -2/],[21,[6,1,2],/Upper semicircle. Pole included/]
+]);
+
+test("9231 FP1 5.2 touch follow lines, both hyperbola branches and the endpoint omitted by a restriction",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1PolarEquationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1PolarEquationsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Fix the vertical component");await touch(220);
+  await expect(report).toContainText("Position = (0, 2).");
+  await visit(6);await touch(390);await expect(svg.locator("[data-radius]")).toHaveCount(0);
+  await visit(11);await tap("Choose the left branch");await touch(220);
+  await expect(report).toContainText("Position = (-2, 0).");
+  await visit(16);await tap("Negate the product");await expect(report).toContainText("Quadrants IV and II.");
+  await visit(21);await expect(report).toContainText("Position = (2, 2).");
+  await tap("Allow twice the angle");await expect(report).toContainText("Position = (0, 0).");
+  await expect(svg.locator("[data-polar-other]")).toHaveCount(1);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

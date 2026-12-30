@@ -603,6 +603,7 @@ import {fp1RationalModulusLabs} from "./public-fp1-rational-modulus-graphs-tools
 import {fp1RationalSquaredLabs} from "./public-fp1-rational-squared-curves-tools";
 import {fp1RationalMixedLabs} from "./public-fp1-rational-mixed-problems-tools";
 import {fp1PolarCoordinatesLabs} from "./public-fp1-polar-coordinate-system-tools";
+import {fp1PolarEquationsLabs} from "./public-fp1-polar-cartesian-equations-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1252,6 +1253,7 @@ export const activities={
   ...fp1RationalSquaredLabs,
   ...fp1RationalMixedLabs,
   ...fp1PolarCoordinatesLabs,
+  ...fp1PolarEquationsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
