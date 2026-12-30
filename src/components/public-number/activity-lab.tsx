@@ -574,6 +574,7 @@ import {isFP2HyperbolicMixedModel} from "@/lib/public-fp2-hyperbolic-mixed-probl
 import {isFP2ImplicitProductsModel} from "@/lib/public-fp2-implicit-differentiation-tools";
 import {isFP2ImplicitSecondModel} from "@/lib/public-fp2-implicit-second-derivatives-tools";
 import {isFP2ParametricDerivativesModel} from "@/lib/public-fp2-parametric-differentiation-tools";
+import {isFP2HyperbolicDerivativesModel} from "@/lib/public-fp2-hyperbolic-derivatives-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1363,6 +1364,7 @@ const FP2HyperbolicMixedLab=dynamic(()=>import("./fp2-hyperbolic-mixed-problems-
 const FP2ImplicitProductsLab=dynamic(()=>import("./fp2-implicit-differentiation-lab"));
 const FP2ImplicitSecondLab=dynamic(()=>import("./fp2-implicit-second-derivatives-lab"));
 const FP2ParametricDerivativesLab=dynamic(()=>import("./fp2-parametric-differentiation-lab"));
+const FP2HyperbolicDerivativesLab=dynamic(()=>import("./fp2-hyperbolic-derivatives-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2092,6 +2094,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFP2ImplicitProductsModel(model))return <FP2ImplicitProductsLab model={model} values={values} change={change}/>;
   if(isFP2ImplicitSecondModel(model))return <FP2ImplicitSecondLab model={model} values={values} change={change}/>;
   if(isFP2ParametricDerivativesModel(model))return <FP2ParametricDerivativesLab model={model} values={values} change={change}/>;
+  if(isFP2HyperbolicDerivativesModel(model))return <FP2HyperbolicDerivativesLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

@@ -5939,3 +5939,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 4, row 3 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by differentiating parametric and eliminated equations independently. Compared 30,150 earlier prompts and 4 FP2 bank files. Checked 1,984 activity keys, 192 SVG states, 72 Night settings, 32 touch positions and 173 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,050 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Differentiation · 3.4 Differentiating hyperbolic functions
+
+- Added `/lessons/9231/fp2/hyperbolic-derivatives` and linked `fp2_differentiation_functions`. Five moving tangents compare the exponential pair, ratios, reciprocal branches, chain factors and the position of a minimum. Two finite differences let students check the slope independently.
+- FP2 SoW table 4, row 2 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with exponential definitions, identity checks and exact stationary values. Compared 30,180 earlier prompts and 4 FP2 bank files. Checked 1,989 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 156 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,052 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 36 mappings and 22 local table checksums matched.
