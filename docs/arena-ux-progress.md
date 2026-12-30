@@ -5652,3 +5652,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 5, rows 2 and 3 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by independent factorisation, derivative ratios, resultants and coefficient comparisons. Compared 28,920 earlier prompts and 4 FP1 bank files. Checked 1,779 activity keys, 198 SVG states, 73 Night settings, 33 touch positions and 125 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,962 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 76 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Rational functions and graphs · 2.1 Introduction to rational functions
+
+- Added `/lessons/9231/fp1/rational-functions-introduction` and linked `fp1_rational_introduction`. A shared scaled plot draws each branch separately. Students test original exclusions, move a common factor, track marked intercepts and compare values on opposite sides of a pole.
+- FP1 SoW table 6, row 2 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving for permitted real zeros, factoring before cancellation and comparing exact one-sided limits. Compared 28,950 earlier prompts and 6 FP1 bank files. Checked 1,784 activity keys, 210 SVG states, 75 Night settings, 35 touch positions and 93 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,965 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
