@@ -160,6 +160,7 @@ import {fp1RationalGraphSolvingDeck} from "../../src/lib/public-fp1-rational-gra
 import {fp1RationalReciprocalDeck} from "../../src/lib/public-fp1-rational-reciprocal-graphs-deck";
 import {fp1RationalModulusDeck} from "../../src/lib/public-fp1-rational-modulus-graphs-deck";
 import {fp1RationalSquaredDeck} from "../../src/lib/public-fp1-rational-squared-curves-deck";
+import {fp1RationalMixedDeck} from "../../src/lib/public-fp1-rational-mixed-problems-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2945,6 +2946,42 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RationalMixedDeck,"Mixed examination problems · 1",[
+  [1,[4,1,2],/Pole. Turns = 2. Intercept on y-axis = 5/],[6,[5,1,2],/Discriminant = 9. Points = 2/],
+  [11,[3,1,2],/Discriminant = 0. Points = 1/],[16,[4,1,2],/Level = 2. Points = 0/],[21,[2,1,2],/x ≤ 1.5858 or 2 < x ≤ 4.4142/]
+]);
+
+test("9231 FP1 2.10 touch compare a hole, a double contact and a linear exception",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RationalMixedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RationalMixedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await touch(196);await expect(svg.locator('[data-hole="1,0"]')).toHaveCount(1);
+  await touch(390);await expect(svg.locator("[data-feature]")).toHaveCount(2);
+  await visit(6);await expect(report).toContainText("Discriminant = 0. Points = 1.");
+  await tap("Change the numerator constant to four");await expect(svg.locator("[data-feature]")).toHaveCount(2);
+  await visit(11);await expect(report).toContainText("Linear equation. Points = 1.");
+  await visit(16);await touch(220);await expect(report).toContainText("Points = 1. Output rule.");
+  await tap("Apply the modulus to the input");await expect(report).toContainText("Points = 0. Input rule.");
+  await visit(21);await expect(report).toContainText("1 ≤ x < 2 or 3 ≤ x");
+  await tap("Select heights below or equal");await expect(report).toContainText("x ≤ 1 or 2 < x ≤ 3");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
