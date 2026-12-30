@@ -167,6 +167,7 @@ import {fp1PolarSketchesDeck} from "../../src/lib/public-fp1-sketching-polar-cur
 import {fp1PolarFamiliesDeck} from "../../src/lib/public-fp1-polar-circles-cardioids-petals-deck";
 import {fp1PolarExtremaDeck} from "../../src/lib/public-fp1-polar-distances-tangents-deck";
 import {fp1PolarIntersectionsDeck} from "../../src/lib/public-fp1-polar-intersections-deck";
+import {fp1PolarSectorDeck} from "../../src/lib/public-fp1-polar-sector-area-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2952,6 +2953,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1PolarSectorDeck,"Question 1 of 6",[
+  [1,[6,1,2],/Width = π. Area = 8π/],[6,[6,1,2],/Estimate ≈ 5.2963/],
+  [11,[6,1,2],/Disc fraction ≈ 0.5/],[16,[6,1,2],/Total ≈ 12.5664/],[21,[6,1,2],/Area ≈ 9.4248/]
+]);
+
+test("9231 FP1 5.7 touch compare areas for doubled radii, refined sectors and mirrored curves",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1PolarSectorDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1PolarSectorDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),regions=svg.locator("[data-polar-region]");
+  await visit(1);await expect(report).toContainText("Area = π.");
+  await tap("Double the radius");await expect(report).toContainText("Area = 4π.");
+  await visit(6);await touch(390);await expect(regions).toHaveCount(8);
+  await expect(report).toContainText("Shortfall ≈ 0.0052.");
+  await visit(11);await tap("Switch to the sine circle");await touch(50);await expect(report).toContainText("Area ≈ 0.");
+  await visit(16);await tap("Include the opposite petal");await expect(regions).toHaveCount(2);
+  await visit(21);await tap("Reverse the cosine sign");await expect(report).toContainText("Area ≈ 0.7124.");
+  await touch(390);await expect(report).toContainText("Fraction ≈ 1.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

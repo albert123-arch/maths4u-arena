@@ -5764,3 +5764,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 7, row 3 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving admissible radial equations, checking the pole separately and verifying chords in Cartesian form. Compared 29,400 earlier prompts and 5 FP1 bank files. Checked 1,859 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 139 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,997 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Polar coordinates · 5.7 Area of a polar sector
+
+- Added `/lessons/9231/fp1/polar-sector-area` and linked `fp1_polar_areas`. Students refine an estimate on a spiral, check a disc, select non-negative petal intervals and reflect a cardioid. The shaded polygons are checked against independent numerical integrals.
+- FP1 SoW table 7, row 4 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by integrating the squared radii and checking the sector limits and midpoint shortfalls. Compared 29,430 earlier prompts and 5 FP1 bank files. Checked 1,864 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 132 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,999 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 48 mappings and 22 local table checksums matched.

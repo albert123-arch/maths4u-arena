@@ -549,6 +549,7 @@ import {isFP1PolarSketchesModel} from "@/lib/public-fp1-sketching-polar-curves-t
 import {isFP1PolarFamiliesModel} from "@/lib/public-fp1-polar-circles-cardioids-petals-tools";
 import {isFP1PolarExtremaModel} from "@/lib/public-fp1-polar-distances-tangents-tools";
 import {isFP1PolarIntersectionsModel} from "@/lib/public-fp1-polar-intersections-tools";
+import {isFP1PolarSectorModel} from "@/lib/public-fp1-polar-sector-area-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1313,6 +1314,7 @@ const FP1PolarSketchesLab=dynamic(()=>import("./fp1-sketching-polar-curves-lab")
 const FP1PolarFamiliesLab=dynamic(()=>import("./fp1-polar-circles-cardioids-petals-lab"));
 const FP1PolarExtremaLab=dynamic(()=>import("./fp1-polar-distances-tangents-lab"));
 const FP1PolarIntersectionsLab=dynamic(()=>import("./fp1-polar-intersections-lab"));
+const FP1PolarSectorLab=dynamic(()=>import("./fp1-polar-sector-area-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2017,6 +2019,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFP1PolarFamiliesModel(model))return <FP1PolarFamiliesLab model={model} values={values} change={change}/>;
   if(isFP1PolarExtremaModel(model))return <FP1PolarExtremaLab model={model} values={values} change={change}/>;
   if(isFP1PolarIntersectionsModel(model))return <FP1PolarIntersectionsLab model={model} values={values} change={change}/>;
+  if(isFP1PolarSectorModel(model))return <FP1PolarSectorLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

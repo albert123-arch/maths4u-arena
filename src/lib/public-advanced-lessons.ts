@@ -342,6 +342,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/polar-distances-tangents",id:"fp1PolarExtrema",anchor:"show",topic:"fp1_polar_extrema"},
   {programme:"9231",paper:"fp1",section:"5.6",name:"Intersections of polar curves",
     path:"/lessons/9231/fp1/polar-intersections",id:"fp1PolarIntersections",anchor:"show",topic:"fp1_polar_intersections"},
+  {programme:"9231",paper:"fp1",section:"5.7",name:"Area of a polar sector",
+    path:"/lessons/9231/fp1/polar-sector-area",id:"fp1PolarSector",anchor:"show",topic:"fp1_polar_areas"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
