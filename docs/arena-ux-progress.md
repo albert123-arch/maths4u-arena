@@ -5785,3 +5785,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 7, row 4 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving the area equations on their domains, verifying primitives and evaluating the transformed definite integrals. Compared 29,490 earlier prompts and 5 FP1 bank files. Checked 1,874 activity keys, 252 SVG states, 82 Night settings, 42 touch positions and 162 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,003 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Polar coordinates · 5.10 Mixed examination problems
+
+- Added `/lessons/9231/fp1/polar-mixed-problems` and linked `fp1_polar_mixed`. Five multi-part investigations connect an oblique circle, competing extrema, a double loop, an ellipse and two strips with matching radial widths. Each retains the original domain through the change of coordinates.
+- FP1 SoW table 7, rows 2, 3 and 4 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using Cartesian checks, polar derivatives and signed integrals with restricted angular bounds. Compared 29,520 earlier prompts and 5 FP1 bank files. Checked 1,879 activity keys, 210 SVG states, 75 Night settings, 35 touch positions and 138 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,005 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

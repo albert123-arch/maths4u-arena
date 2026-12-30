@@ -348,6 +348,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/polar-between-curves",id:"fp1PolarBetween",anchor:"show",topic:"fp1_polar_between"},
   {programme:"9231",paper:"fp1",section:"5.9",name:"Advanced area problems",
     path:"/lessons/9231/fp1/polar-area-conditions",id:"fp1PolarConditions",anchor:"show",topic:"fp1_polar_advanced_areas"},
+  {programme:"9231",paper:"fp1",section:"5.10",name:"Mixed examination problems",
+    path:"/lessons/9231/fp1/polar-mixed-problems",id:"fp1PolarMixed",anchor:"show",topic:"fp1_polar_mixed"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

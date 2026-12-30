@@ -552,6 +552,7 @@ import {isFP1PolarIntersectionsModel} from "@/lib/public-fp1-polar-intersections
 import {isFP1PolarSectorModel} from "@/lib/public-fp1-polar-sector-area-tools";
 import {isFP1PolarBetweenModel} from "@/lib/public-fp1-polar-between-curves-tools";
 import {isFP1PolarConditionsModel} from "@/lib/public-fp1-polar-area-conditions-tools";
+import {isFP1PolarMixedModel} from "@/lib/public-fp1-polar-mixed-problems-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1319,6 +1320,7 @@ const FP1PolarIntersectionsLab=dynamic(()=>import("./fp1-polar-intersections-lab
 const FP1PolarSectorLab=dynamic(()=>import("./fp1-polar-sector-area-lab"));
 const FP1PolarBetweenLab=dynamic(()=>import("./fp1-polar-between-curves-lab"));
 const FP1PolarConditionsLab=dynamic(()=>import("./fp1-polar-area-conditions-lab"));
+const FP1PolarMixedLab=dynamic(()=>import("./fp1-polar-mixed-problems-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2026,6 +2028,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFP1PolarSectorModel(model))return <FP1PolarSectorLab model={model} values={values} change={change}/>;
   if(isFP1PolarBetweenModel(model))return <FP1PolarBetweenLab model={model} values={values} change={change}/>;
   if(isFP1PolarConditionsModel(model))return <FP1PolarConditionsLab model={model} values={values} change={change}/>;
+  if(isFP1PolarMixedModel(model))return <FP1PolarMixedLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

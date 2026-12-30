@@ -170,6 +170,7 @@ import {fp1PolarIntersectionsDeck} from "../../src/lib/public-fp1-polar-intersec
 import {fp1PolarSectorDeck} from "../../src/lib/public-fp1-polar-sector-area-deck";
 import {fp1PolarBetweenDeck} from "../../src/lib/public-fp1-polar-between-curves-deck";
 import {fp1PolarConditionsDeck} from "../../src/lib/public-fp1-polar-area-conditions-deck";
+import {fp1PolarMixedDeck} from "../../src/lib/public-fp1-polar-mixed-problems-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2955,6 +2956,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1PolarMixedDeck,"Question 1 of 6",[
+  [1,[6,1,2],/Centre \(2, -1\)/],[6,[6,1,2],/Peak height ≈ 2.1773/],
+  [11,[3,1,2],/Shaded ≈ 16/],[16,[6,1,2],/Right side ≈ 2.6667/],[21,[6,1,2],/Difference ≈ 6.2832/]
+]);
+
+test("9231 FP1 5.10 touch trace a tangent, restricted loops and two areas with equal radial gaps",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1PolarMixedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1PolarMixedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await touch(220);await expect(report).toContainText("Gradient -0.5.");
+  await tap("Reflect in the x-axis");await expect(report).toContainText("Gradient 0.5.");
+  await visit(6);await tap("Emphasise the highest points");await expect(report).toContainText("Peak height ≈ 2.1773.");
+  await visit(11);await tap("Add the left loop");await expect(svg.locator("[data-polar-region]")).toHaveCount(2);
+  await touch(220);await expect(report).toContainText("Shaded ≈ 8.");
+  await visit(16);await tap("Reflect in the y-axis");await expect(report).toContainText("Top (1.3333, 2.3094).");
+  await visit(21);await touch(390);await expect(report).toContainText("Difference ≈ 1.5708.");
+  await tap("Increase the sine coefficient");await expect(report).toContainText("Difference ≈ 6.2832.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
