@@ -3,7 +3,7 @@ import { test } from "node:test";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { materializeNextAliases } from "../scripts/repair-package-links.mjs";
+import { materializeNextAliases, stageStandaloneTree } from "../scripts/repair-package-links.mjs";
 
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
 const localRoot = path.join(projectRoot, ".local");
@@ -29,6 +29,25 @@ async function fixture(context) {
   await fs.writeFile(path.join(sourceDependency, "value.txt"), "SOURCE_DEPENDENCY_CONTENT");
   return { temporaryRoot, artifact, sourceDependencies, sourceDependency, alias };
 }
+
+test("staging reuses generated files, materializes symlinks and survives removal of the build paths", async context => {
+  const { temporaryRoot, artifact, sourceDependency } = await fixture(context);
+  const source = path.join(temporaryRoot, "standalone");
+  const destination = path.join(artifact, "public");
+  await fs.mkdir(path.join(source, "nested"), { recursive: true });
+  const original = path.join(source, "nested", "page.html");
+  const packaged = path.join(destination, "nested", "page.html");
+  await fs.writeFile(original, "rendered lesson");
+  await directoryLink(sourceDependency, path.join(source, "assets"));
+  assert.equal(stageStandaloneTree(source, destination), 1);
+  assert.equal((await fs.stat(packaged)).ino, (await fs.stat(original)).ino);
+  assert.equal((await fs.lstat(path.join(destination, "assets"))).isSymbolicLink(), false);
+  assert.throws(() => stageStandaloneTree(source, destination), { code: "EEXIST" });
+  await fs.unlink(original);
+  await fs.unlink(path.join(sourceDependency, "value.txt"));
+  assert.equal(await fs.readFile(packaged, "utf8"), "rendered lesson");
+  assert.equal(await fs.readFile(path.join(destination, "assets", "value.txt"), "utf8"), "SOURCE_DEPENDENCY_CONTENT");
+});
 
 async function directoryLink(target, link) {
   await fs.symlink(target, link, process.platform === "win32" ? "junction" : "dir");

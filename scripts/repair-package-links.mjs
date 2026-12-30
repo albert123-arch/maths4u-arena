@@ -1,6 +1,36 @@
 import fs from "node:fs";
 import path from "node:path";
 
+// Stage immutable generated files once on the builder's filesystem. A hard link
+// remains a regular file when standalone is removed or dist is copied elsewhere.
+export function stageStandaloneTree(source, destination) {
+  let reused = 0;
+  function stage(from, to) {
+    fs.mkdirSync(to);
+    for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+      const src = path.join(from, entry.name), dest = path.join(to, entry.name);
+      if (entry.isDirectory()) {
+        stage(src, dest);
+      } else if (entry.isFile()) {
+        try {
+          fs.linkSync(src, dest);
+          reused++;
+        } catch (error) {
+          if (!["EXDEV", "ENOTSUP", "EPERM", "EACCES", "EMLINK", "ENOSYS"].includes(error.code)) throw error;
+          fs.copyFileSync(src, dest, fs.constants.COPYFILE_EXCL);
+        }
+      } else if (entry.isSymbolicLink()) {
+        // A traced symlink must never point back to the source checkout.
+        fs.cpSync(src, dest, { recursive: true, dereference: true });
+      } else {
+        throw new Error("Unexpected standalone entry: " + src);
+      }
+    }
+  }
+  stage(source, destination);
+  return reused;
+}
+
 function inside(root, filename) {
   const relative = path.relative(root, filename);
   return relative && relative !== ".." && !relative.startsWith(".." + path.sep) && !path.isAbsolute(relative);
