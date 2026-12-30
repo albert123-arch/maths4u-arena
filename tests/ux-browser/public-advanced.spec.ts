@@ -157,6 +157,7 @@ import {fp1RationalLinearDeck} from "../../src/lib/public-fp1-curves-linear-deno
 import {fp1RationalQuadraticDeck} from "../../src/lib/public-fp1-curves-quadratic-denominators-deck";
 import {fp1RationalRangeDeck} from "../../src/lib/public-fp1-rational-function-range-deck";
 import {fp1RationalGraphSolvingDeck} from "../../src/lib/public-fp1-rational-graph-solving-deck";
+import {fp1RationalReciprocalDeck} from "../../src/lib/public-fp1-rational-reciprocal-graphs-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2942,6 +2943,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RationalReciprocalDeck,"Reciprocal graphs · 1",[
+  [1,[5,1,2],/Reciprocal = 0.3333/],[6,[4,1,2],/Reciprocal = 0.25/],
+  [11,[4,1,2],/Reciprocal = -0.5/],[16,[4,1,2],/Reciprocal = -0.1176/],[21,[5,1,2],/Reciprocal = 1.3/]
+]);
+
+test("9231 FP1 2.7 touch track shared heights, a double pole and the original exclusion",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RationalReciprocalDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RationalReciprocalDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await touch(186);await expect(report).toContainText("Shared point.");
+  await touch(254);await expect(report).toContainText("Source zero.");
+  await visit(6);await expect(svg.locator("[data-pole]")).toHaveCount(2);
+  await tap("Merge the two roots");await expect(svg.locator('[data-pole="0"]')).toHaveCount(1);
+  await visit(11);await expect(svg.locator('[data-hole="1,0"]')).toHaveCount(1);
+  await expect(report).toContainText("Source excluded.");
+  await visit(16);await tap("Use a negative quadratic");await expect(report).toContainText("Reciprocal = -2.");
+  await visit(21);await tap("Double the original numerator");await expect(report).toContainText("Reciprocal = 1.0625.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

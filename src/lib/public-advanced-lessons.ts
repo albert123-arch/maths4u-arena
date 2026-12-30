@@ -322,6 +322,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/rational-function-range",id:"fp1RationalRange",anchor:"show",topic:"fp1_rational_ranges"},
   {programme:"9231",paper:"fp1",section:"2.6",name:"Using graphs to solve equations and inequalities",
     path:"/lessons/9231/fp1/rational-graph-solving",id:"fp1RationalGraphSolving",anchor:"show",topic:"fp1_rational_graph_solving"},
+  {programme:"9231",paper:"fp1",section:"2.7",name:"Reciprocal graphs",
+    path:"/lessons/9231/fp1/rational-reciprocal-graphs",id:"fp1RationalReciprocal",anchor:"show",topic:"fp1_rational_relationships"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
