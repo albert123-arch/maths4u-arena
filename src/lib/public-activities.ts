@@ -636,6 +636,7 @@ import {fp2ParametricDerivativesLabs} from "./public-fp2-parametric-differentiat
 import {fp2HyperbolicDerivativesLabs} from "./public-fp2-hyperbolic-derivatives-tools";
 import {fp2InverseDerivativesLabs} from "./public-fp2-inverse-derivatives-tools";
 import {fp2MaclaurinDerivationLabs} from "./public-fp2-maclaurin-derivation-tools";
+import {fp2StandardExpansionsLabs} from "./public-fp2-standard-expansions-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1318,6 +1319,7 @@ export const activities={
   ...fp2HyperbolicDerivativesLabs,
   ...fp2InverseDerivativesLabs,
   ...fp2MaclaurinDerivationLabs,
+  ...fp2StandardExpansionsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

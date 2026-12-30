@@ -5960,3 +5960,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 4, row 4 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by successive differentiation and independent series expansion. Compared 30,240 earlier prompts and 4 FP2 bank files. Checked 1,999 activity keys, 306 SVG states, 91 Night settings, 51 touch positions and 136 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,056 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 56 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Differentiation · 3.7 Using and manipulating standard expansions
+
+- Added `/lessons/9231/fp2/standard-expansions` and linked `fp2_differentiation_standard_expansions`. Students compare a substitution, a cancelling product, a quotient, a derivative and an integral with the corresponding function. Replaced a duplicate prompt with a scaled geometric derivative and retested it.
+- FP2 SoW table 4, row 4 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by expanding independently and checking the integral against quadrature. Compared 30,270 earlier prompts and 4 FP2 bank files. Checked 2,004 activity keys, 282 SVG states, 87 Night settings, 47 touch positions and 146 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,058 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
