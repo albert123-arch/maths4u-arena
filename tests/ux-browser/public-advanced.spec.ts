@@ -153,6 +153,7 @@ import {fp1RootsPowersDeck} from "../../src/lib/public-fp1-squares-cubes-roots-d
 import {fp1RootsMixedDeck} from "../../src/lib/public-fp1-mixed-polynomial-roots-deck";
 import {fp1RationalIntroductionDeck} from "../../src/lib/public-fp1-rational-functions-introduction-deck";
 import {fp1RationalDivisionDeck} from "../../src/lib/public-fp1-rational-division-asymptotes-deck";
+import {fp1RationalLinearDeck} from "../../src/lib/public-fp1-curves-linear-denominators-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2938,6 +2939,43 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RationalLinearDeck,"Curves with linear denominators · 1",[
+  [1,[3,1,2],/Left height = 3. Right height = -1. Each branch increases/],
+  [6,[4,1,2],/Height = 3. Gradient = 1.25/],[11,[3,1,2],/Local maximum at x = 4. Local minimum at x = 2/],
+  [16,[6,1,2],/Line slope = 6. Tangent slope = 7/],[21,[4,1,2],/Right turn = 8. Distinct zeros = 1/]
+]);
+
+test("9231 FP1 2.3 touch move a tangent, reflect the turns and test a strict gradient bound",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RationalLinearDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RationalLinearDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Reverse the reciprocal term");await expect(report).toContainText("Each branch increases.");
+  await visit(6);await expect(report).toContainText("Gradient = 0. Stationary.");
+  await tap("Subtract the reciprocal term");await expect(report).toContainText("Gradient = 2.");
+  await touch(220);await expect(svg.locator('[data-curve="comparison"]')).toHaveCount(0);await expect(report).toContainText("outside the domain");
+  await visit(11);await tap("Reflect in the horizontal axis");await expect(report).toContainText("Local maximum at x = 2. Local minimum at x = 0.");
+  await visit(16);await tap("Use four in the reciprocal term");await expect(report).toContainText("Tangent slope = 3. Excess = 1.");
+  await visit(21);await expect(report).toContainText("Distinct zeros = 1.");
+  await tap("Use a remainder of four");await expect(report).toContainText("Distinct zeros = 0.");
+  await touch(50);await expect(report).toContainText("Right turn = 0. Distinct zeros = 1.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

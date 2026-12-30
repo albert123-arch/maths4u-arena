@@ -5666,3 +5666,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 6, row 2 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by reconstructing numerators and verifying both limiting differences and the signs on each interval. Compared 28,980 earlier prompts and 6 FP1 bank files. Checked 1,789 activity keys, 204 SVG states, 74 Night settings, 34 touch positions and 117 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,967 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Rational functions and graphs · 2.3 Curves with linear denominators
+
+- Added `/lessons/9231/fp1/curves-linear-denominators` and linked `fp1_rational_asymptotes`. Students position a tangent, identify local extrema on separate branches, prove a strict gradient bound and test when translating a curve produces tangency to the axis.
+- FP1 SoW table 6, row 2 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic differentiation, exact sign and intercept checks and numerical tangents at every permitted probe. Compared 29,010 earlier prompts and 6 FP1 bank files. Checked 1,794 activity keys, 228 SVG states, 78 Night settings, 38 touch positions and 90 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,969 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.
