@@ -620,6 +620,7 @@ import {fp1PlaneMapsLabs} from "./public-fp1-rotations-reflections-tools";
 import {fp1StretchesShearsLabs} from "./public-fp1-stretches-shears-tools";
 import {fp1CompositionsLabs} from "./public-fp1-combined-inverse-transformations-tools";
 import {fp1InvariantPointsLabs} from "./public-fp1-invariant-points-tools";
+import {fp1InvariantLinesLabs} from "./public-fp1-invariant-lines-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1286,6 +1287,7 @@ export const activities={
   ...fp1StretchesShearsLabs,
   ...fp1CompositionsLabs,
   ...fp1InvariantPointsLabs,
+  ...fp1InvariantLinesLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

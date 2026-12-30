@@ -11,7 +11,10 @@ export function MatrixPlane({p}:{p:PlaneMap}){
   return <>
     <Grid/>
     {guides.map((path,k)=><polyline key={k} data-map-guide points={line(path)} className={s.guide}/>)}
-    {before.length===3?<>
+    {p.loci?<>
+      {p.loci.target&&<polyline data-image-line points={line(p.loci.target)} className={s.line} style={{strokeWidth:5}}/>}
+      <polyline data-source-line points={line(p.loci.source)} className={s.other}/>
+    </>:before.length===3?<>
       <polygon data-map-polygon="image" points={line(after)} stroke={jade} strokeWidth="4" fill={jade} fillOpacity=".16"/>
       <polygon data-map-polygon="original" points={line(before)} stroke={copper} strokeWidth="2.75" strokeDasharray="7 4" fill={copper} fillOpacity=".1"/>
     </>:before.map((P,k)=><g key={k}>

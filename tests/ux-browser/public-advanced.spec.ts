@@ -179,6 +179,7 @@ import {fp1PlaneMapsDeck} from "../../src/lib/public-fp1-rotations-reflections-d
 import {fp1StretchesShearsDeck} from "../../src/lib/public-fp1-stretches-shears-deck";
 import {fp1CompositionsDeck} from "../../src/lib/public-fp1-combined-inverse-transformations-deck";
 import {fp1InvariantPointsDeck} from "../../src/lib/public-fp1-invariant-points-deck";
+import {fp1InvariantLinesDeck} from "../../src/lib/public-fp1-invariant-lines-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2964,6 +2965,44 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1InvariantLinesDeck,"Invariant lines · 1",[
+  [1,[2,1,2],/Different line. Direction image \(-1, 3\)/],[6,[2,1,2],/Different line. Direction image \(1, 1\)/],
+  [11,[3,1,2],/Different line. Direction image \(4, 8\)/],[16,[2,1,2],/Different line. Direction image \(1, 1\)/],
+  [21,[2,1,2],/Different line. Direction image \(2, 1\)/]
+]);
+
+test("9231 FP1 4.9 touch trace invariant lines and reject a collapsed candidate",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1InvariantLinesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1InvariantLinesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await touch(390);await expect(report).toContainText("Different line.");
+  await touch(135);await expect(report).toContainText("Invariant line.");
+  await visit(6);await tap("Change to a tilted image");await expect(report).toContainText("Different line.");
+  await visit(11);await expect(svg.locator("[data-source-line]")).toHaveCount(1);
+  await expect(svg.locator("[data-image-line]")).toHaveCount(0);
+  await touch(305);await expect(svg.locator("[data-image-line]")).toHaveCount(1);
+  await expect(report).toContainText("Invariant line.");
+  await visit(16);await tap("Reflect in the rising diagonal");await expect(report).toContainText("Different line.");
+  await touch(220);await expect(report).toContainText("Invariant line.");
+  await visit(21);await tap("Use the falling line");await touch(135);await expect(report).toContainText("Invariant line.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
