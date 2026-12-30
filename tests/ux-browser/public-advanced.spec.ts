@@ -203,6 +203,7 @@ import {fp2RadicalSubstitutionsDeck} from "../../src/lib/public-fp2-radical-subs
 import {fp2IntegratingInversesDeck} from "../../src/lib/public-fp2-integrating-inverses-deck";
 import {fp2ReductionFormulaeDeck} from "../../src/lib/public-fp2-reduction-formulae-deck";
 import {fp2TrigReductionsDeck} from "../../src/lib/public-fp2-trigonometric-reductions-deck";
+import {fp2FurtherReductionsDeck} from "../../src/lib/public-fp2-further-reductions-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2988,6 +2989,45 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2FurtherReductionsDeck,"Question 1 of 6",[
+  [1,[6,1,2],/Target I[(]6[)] = 1.8667. Plotted index 4/],
+  [6,[6,1,2],/Target I[(]6[)] = 11.1462. Plotted index 5/],
+  [11,[6,1,2],/Target I[(]6[)] = 0.6441. Plotted index 4/],
+  [16,[6,1,2],/Target I[(]6[)] = 0.3532. Plotted index 5/],
+  [21,[6,1,2],/Target I[(]6[)] = 0.341. Plotted index 5/]
+]);
+
+test("9231 FP2 4.6 touch switch between first and second predecessors under five reduction rules",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2FurtherReductionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2FurtherReductionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,base,prior] of [[1,0,6],[6,0,5],[11,0,4],[16,0,5],[21,0,6]]){
+    await visit(n);await touch(390);
+    const value=(await report.innerText()).split(". Plotted")[0];
+    await tap("Plot the earlier index");
+    await expect(report).toContainText(value+". Plotted index "+prior+".");
+    await expect(lab.locator("tbody tr").first().locator("th")).toHaveText(String(base));
+    await expect(svg.locator("[data-integrand]")).toHaveCount(1);
+    await touch(50);await expect(report).toContainText("Plotted index 0.");
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
