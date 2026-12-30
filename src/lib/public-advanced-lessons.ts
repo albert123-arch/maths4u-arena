@@ -296,6 +296,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/summation-mixed",id:"fp1SeriesMixed",anchor:"show",topic:"fp1_series_mixed"},
   {programme:"9231",paper:"fp1",section:"1.1",name:"Quadratic equations",
     path:"/lessons/9231/fp1/quadratic-roots",id:"fp1RootsQuadratic",anchor:"show",topic:"fp1_roots_coefficients"},
+  {programme:"9231",paper:"fp1",section:"1.2",name:"Cubic and quartic equations",
+    path:"/lessons/9231/fp1/cubic-quartic-roots",id:"fp1RootsCubicQuartic",anchor:"show",topic:"fp1_roots_cubic_quartic"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

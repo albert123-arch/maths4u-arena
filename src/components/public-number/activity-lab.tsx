@@ -526,6 +526,7 @@ import {isFP1SeriesAdvancedDifferencesModel} from "@/lib/public-fp1-advanced-met
 import {isFP1SeriesConvergenceModel} from "@/lib/public-fp1-series-convergence-tools";
 import {isFP1SeriesMixedModel} from "@/lib/public-fp1-summation-mixed-tools";
 import {isFP1RootsQuadraticModel} from "@/lib/public-fp1-quadratic-roots-tools";
+import {isFP1RootsCubicQuarticModel} from "@/lib/public-fp1-cubic-quartic-roots-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1267,6 +1268,7 @@ const FP1SeriesAdvancedDifferencesLab=dynamic(()=>import("./fp1-advanced-method-
 const FP1SeriesConvergenceLab=dynamic(()=>import("./fp1-series-convergence-lab"));
 const FP1SeriesMixedLab=dynamic(()=>import("./fp1-summation-mixed-lab"));
 const FP1RootsQuadraticLab=dynamic(()=>import("./fp1-quadratic-roots-lab"));
+const FP1RootsCubicQuarticLab=dynamic(()=>import("./fp1-cubic-quartic-roots-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -1948,6 +1950,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFP1SeriesConvergenceModel(model))return <FP1SeriesConvergenceLab model={model} values={values} change={change}/>;
   if(isFP1SeriesMixedModel(model))return <FP1SeriesMixedLab model={model} values={values} change={change}/>;
   if(isFP1RootsQuadraticModel(model))return <FP1RootsQuadraticLab model={model} values={values} change={change}/>;
+  if(isFP1RootsCubicQuarticModel(model))return <FP1RootsCubicQuarticLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

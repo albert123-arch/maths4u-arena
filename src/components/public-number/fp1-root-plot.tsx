@@ -3,6 +3,28 @@ import {valueAt} from "@/lib/public-fp1-roots";
 import s from "./curve-plane.module.css";
 import {copper} from "./am-vector-plane";
 
+export function RootSelection({p}:{p:Extract<ProofPanel,{kind:"selection"}>}){
+  const {roots,chosen,value,total}=p;
+  const points=roots.length===3?[[220,88],[350,215],[90,215]]:[[96,88],[344,88],[344,217],[96,217]];
+  const line=chosen.map(h=>points[h].join(",")).join(" ");
+  return <>
+    <polygon points={points.map(v=>v.join(",")).join(" ")} className={s.grid}/>
+    {chosen.length===2?<polyline points={line} className={s.line}/>:
+      <polygon points={line} stroke={copper} strokeWidth="3" fill={copper} fillOpacity=".14"/>}
+    {roots.map((v,h)=>{
+      const mark=chosen.includes(h);
+      return <g key={h} data-selected-position={mark?"ABCD"[h]:undefined}
+        transform={"translate("+points[h].join(" ")+")"}>
+        <circle r="34" fill="var(--page)" stroke={mark?copper:"currentColor"} strokeWidth={mark?3:1}/>
+        <text y="-5">{"ABCD"[h]}</text>
+        <text y="20">{v}</text>
+      </g>;
+    })}
+    <text x="220" y="282">Selected product = {value}</text>
+    <text x="220" y="311">Sum of all products = {total}</text>
+  </>;
+}
+
 export function RootPlot({p}:{p:Extract<ProofPanel,{kind:"polynomial"}>}){
   const {real,coefficients}=p;
   const roots=Array.from(new Set(real)).sort((a,b)=>a-b);

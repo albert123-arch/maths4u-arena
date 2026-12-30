@@ -21,3 +21,15 @@ export function polynomialTex(coefficients:number[],variable="x"){
   }).join("")||"0";
 }
 export const realGraph=(coefficients:number[],real:number[])=>({kind:"polynomial" as const,coefficients,real});
+export function rootProducts(roots:number[],size:number){
+  const parts:{chosen:number[];label:string;value:number}[]=[];
+  function extend(first:number,chosen:number[],value:number){
+    if(chosen.length===size){
+      parts.push({chosen,label:chosen.map(h=>"ABCD"[h]).join(""),value:value||0});
+    }else{
+      for(let h=first;h<roots.length;h++)extend(h+1,[...chosen,h],value*roots[h]);
+    }
+  }
+  extend(0,[],1);
+  return {parts,total:parts.reduce((s,p)=>s+p.value,0)};
+}

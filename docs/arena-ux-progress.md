@@ -5603,3 +5603,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 5, row 2 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with exact polynomial expansion, independent roots, discriminants and parameter elimination. Compared 28,710 earlier prompts and 4 FP1 bank files. Checked 1,744 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 108 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,944 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 53 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Roots of polynomial equations · 1.2 Cubic and quartic equations
+
+- Added `/lessons/9231/fp1/cubic-quartic-roots` and linked `fp1_roots_cubic_quartic`. The six pair selections and four triple selections can be inspected even when two root values coincide. Graphs connect the comparison of coefficients to missing powers and roots of higher multiplicity.
+- FP1 SoW table 5, row 2 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with direct polynomial expansion, all combinations of roots and derivative tests for multiplicity. Compared 28,740 earlier prompts and 4 FP1 bank files. Checked 1,749 activity keys, 228 SVG states, 78 Night settings, 38 touch positions and 91 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,946 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.

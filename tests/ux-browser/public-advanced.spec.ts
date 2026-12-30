@@ -144,6 +144,7 @@ import {fp1SeriesAdvancedDifferencesDeck} from "../../src/lib/public-fp1-advance
 import {fp1SeriesConvergenceDeck} from "../../src/lib/public-fp1-series-convergence-deck";
 import {fp1SeriesMixedDeck} from "../../src/lib/public-fp1-summation-mixed-deck";
 import {fp1RootsQuadraticDeck} from "../../src/lib/public-fp1-quadratic-roots-deck";
+import {fp1RootsCubicQuarticDeck} from "../../src/lib/public-fp1-cubic-quartic-roots-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2929,6 +2930,58 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RootsCubicQuarticDeck,"Three cubic quantities",[
+  [1,[6,1,2],/Sum = 5. Pairs = -8. Triples = -12. Leading coefficient = 2/],
+  [6,[6,1,2],/Positions CD. Product = 3. Total = -3/],
+  [11,[4,1,2],/Positions BCD. Product = 3. Total = -11. Coefficient = 11/],
+  [16,[6,1,2],/Pairs = -37. Triples = 0. Product = 36/],
+  [21,[6,1,2],/Sum = 12. Pairs = 36. Triples = 0/]
+]);
+
+test("9231 FP1 1.2 touch selects pairs and triples by position and counts multiple zeros",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RootsCubicQuarticDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RootsCubicQuarticDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),selected=svg.locator("[data-selected-position]");
+  await visit(1);
+  await tap("Use leading coefficient two");
+  await expect(report).toContainText("Sum = 3. Pairs = -6. Triples = -8. Leading coefficient = 2.");
+  await visit(6);
+  await expect(selected).toHaveCount(2);
+  await touch(390);
+  await expect(report).toContainText("Positions CD. Product = 12.");
+  await tap("Repeat the root at B");
+  await expect(report).toContainText("Product = 3. Total = -3.");
+  await visit(11);
+  await expect(selected).toHaveCount(3);
+  await expect(report).toContainText("Positions ABD. Product = -8.");
+  await tap("Repeat the root at B");
+  await expect(report).toContainText("Total = -11. Coefficient = 11.");
+  await visit(16);
+  await touch(50);
+  await expect(svg.locator('[data-multiplicity="2"]')).toHaveCount(2);
+  await visit(21);
+  await tap("Increase repeated root");
+  await expect(svg.locator('[data-multiplicity="3"]')).toHaveCount(1);
+  await tap("Replace the single root by zero");
+  await expect(report).toContainText("Sum = 6. Pairs = 9. Triples = 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
