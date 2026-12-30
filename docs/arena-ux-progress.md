@@ -5967,3 +5967,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 4, row 4 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by expanding independently and checking the integral against quadrature. Compared 30,270 earlier prompts and 4 FP2 bank files. Checked 2,004 activity keys, 282 SVG states, 87 Night settings, 47 touch positions and 146 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,058 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Differentiation · 3.8 Maclaurin series by successive implicit differentiation
+
+- Added `/lessons/9231/fp2/implicit-series` and linked `fp2_differentiation_implicit_series`. Five graph comparisons expose surviving product terms, alternative branches and a case in which the fifth-degree polynomial is less accurate. A numerical root check verifies the implicit cubic.
+- FP2 SoW table 4, row 4 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by repeated implicit differentiation, exact coefficients and substitution. Compared 30,300 earlier prompts and 4 FP2 bank files. Checked 2,009 activity keys, 282 SVG states, 87 Night settings, 47 touch positions and 170 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,060 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

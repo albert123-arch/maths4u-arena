@@ -196,6 +196,7 @@ import {fp2HyperbolicDerivativesDeck} from "../../src/lib/public-fp2-hyperbolic-
 import {fp2InverseDerivativesDeck} from "../../src/lib/public-fp2-inverse-derivatives-deck";
 import {fp2MaclaurinDerivationDeck} from "../../src/lib/public-fp2-maclaurin-derivation-deck";
 import {fp2StandardExpansionsDeck} from "../../src/lib/public-fp2-standard-expansions-deck";
+import {fp2ImplicitSeriesDeck} from "../../src/lib/public-fp2-implicit-series-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2981,6 +2982,39 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2ImplicitSeriesDeck,"Question 1 of 6",[
+  [1,[4,1,2],/Estimate 0.8/],[6,[4,1,2],/Estimate 0.7083/],[11,[4,1,2],/Estimate 0.7392/],
+  [16,[4,1,2],/Estimate -2.336/],[21,[5,1,2],/Estimate 0.667/]
+]);
+
+test("9231 FP2 3.8 touch inspect branch choices and a less accurate fifth-degree estimate",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2ImplicitSeriesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2ImplicitSeriesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Use hyperbolic tangent");await touch(390);await expect(report).toContainText("Estimate 0.8.");
+  await visit(6);await tap("Use hyperbolic secant");await touch(390);await expect(report).toContainText("Estimate 0.7083.");
+  await visit(11);await tap("Use inverse hyperbolic sine");await touch(50);await expect(report).toContainText("Estimate -0.7392.");
+  await visit(16);await touch(220);await tap("Use the lower branch");await expect(report).toContainText("Estimate -2.");
+  await visit(21);await touch(390);await expect(report).toContainText("Absolute error 0.1191.");
+  await tap("Include power five");await expect(report).toContainText("Absolute error 0.167.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
