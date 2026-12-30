@@ -5659,3 +5659,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 6, row 2 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving for permitted real zeros, factoring before cancellation and comparing exact one-sided limits. Compared 28,950 earlier prompts and 6 FP1 bank files. Checked 1,784 activity keys, 210 SVG states, 75 Night settings, 35 touch positions and 93 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,965 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Rational functions and graphs · 2.2 Polynomial division and asymptotes
+
+- Added `/lessons/9231/fp1/rational-division-asymptotes` and linked `fp1_rational_division`. Students reconstruct a numerator, test when a curve can cross its horizontal asymptote and compare signed distances on the two ends. Graph tests keep both branches in view as the remainder changes.
+- FP1 SoW table 6, row 2 and §1.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by reconstructing numerators and verifying both limiting differences and the signs on each interval. Compared 28,980 earlier prompts and 6 FP1 bank files. Checked 1,789 activity keys, 204 SVG states, 74 Night settings, 34 touch positions and 117 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,967 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

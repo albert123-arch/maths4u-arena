@@ -593,6 +593,7 @@ import {fp1RootsFractionalLabs} from "./public-fp1-reciprocal-fractional-roots-t
 import {fp1RootsPowersLabs} from "./public-fp1-squares-cubes-roots-tools";
 import {fp1RootsMixedLabs} from "./public-fp1-mixed-polynomial-roots-tools";
 import {fp1RationalIntroductionLabs} from "./public-fp1-rational-functions-introduction-tools";
+import {fp1RationalDivisionLabs} from "./public-fp1-rational-division-asymptotes-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1232,6 +1233,7 @@ export const activities={
   ...fp1RootsPowersLabs,
   ...fp1RootsMixedLabs,
   ...fp1RationalIntroductionLabs,
+  ...fp1RationalDivisionLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

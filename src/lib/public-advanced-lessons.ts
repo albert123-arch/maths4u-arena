@@ -312,6 +312,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/mixed-polynomial-roots",id:"fp1RootsMixed",anchor:"show",topic:"fp1_roots_mixed"},
   {programme:"9231",paper:"fp1",section:"2.1",name:"Introduction to rational functions",
     path:"/lessons/9231/fp1/rational-functions-introduction",id:"fp1RationalIntroduction",anchor:"show",topic:"fp1_rational_introduction"},
+  {programme:"9231",paper:"fp1",section:"2.2",name:"Polynomial division and asymptotes",
+    path:"/lessons/9231/fp1/rational-division-asymptotes",id:"fp1RationalDivision",anchor:"show",topic:"fp1_rational_division"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

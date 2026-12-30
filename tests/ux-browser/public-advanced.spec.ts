@@ -152,6 +152,7 @@ import {fp1RootsFractionalDeck} from "../../src/lib/public-fp1-reciprocal-fracti
 import {fp1RootsPowersDeck} from "../../src/lib/public-fp1-squares-cubes-roots-deck";
 import {fp1RootsMixedDeck} from "../../src/lib/public-fp1-mixed-polynomial-roots-deck";
 import {fp1RationalIntroductionDeck} from "../../src/lib/public-fp1-rational-functions-introduction-deck";
+import {fp1RationalDivisionDeck} from "../../src/lib/public-fp1-rational-division-asymptotes-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2937,6 +2938,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RationalDivisionDeck,"Polynomial division and asymptotes · 1",[
+  [1,[3,1,2],/Horizontal level = 3. Remainder = 1/],[6,[3,1,2],/Slope = -1. Intercept = 2. Remainder = 3/],
+  [11,[3,1,2],/Above for x > 3. Horizontal level = 2/],[16,[6,1,2],/Gap = -0.3333. Curve below/],
+  [21,[3,1,2],/Numerator coefficients = 1, -5, 3/]
+]);
+
+test("9231 FP1 2.2 touch test an exact division, a crossing and an inverse construction",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RationalDivisionDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RationalDivisionDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Use x plus one below");await expect(report).toContainText("Remainder = 2. Pole = -1.");
+  await visit(6);await touch(220);await expect(svg.locator('[data-hole="1,3"]')).toHaveCount(1);
+  await tap("Reverse the leading sign");await expect(report).toContainText("Hole at height 1.");
+  await visit(11);await tap("Add a constant level of two");await expect(svg.locator('[data-feature="1,2"]')).toHaveCount(1);
+  await visit(16);await tap("Inspect the negative branch");await expect(report).toContainText("Input = -2. Gap = -1.");
+  await visit(21);await tap("Pass below the line on the right");await expect(report).toContainText("Numerator coefficients = 1, -3, -1.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
