@@ -5596,3 +5596,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 4, rows 2–4 and §1.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using polynomial identities, exact prefix differences, symbolic limits and a direct search for the first qualifying index. Compared 28,680 earlier prompts and 4 FP1 bank files. Checked 1,739 activity keys, 288 SVG states, 88 Night settings, 48 touch positions and 103 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,942 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 9 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Roots of polynomial equations · 1.1 Quadratic equations
+
+- Added `/lessons/9231/fp1/quadratic-roots` and linked `fp1_roots_coefficients`. A movable graph identifies distinct and repeated roots, while four further experiments isolate normalisation, midpoint, ratio and complex conjugacy. Learners reconstruct equations and solve for unknown coefficients.
+- FP1 SoW table 5, row 2 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with exact polynomial expansion, independent roots, discriminants and parameter elimination. Compared 28,710 earlier prompts and 4 FP1 bank files. Checked 1,744 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 108 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,944 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 53 mappings and 22 local table checksums matched.

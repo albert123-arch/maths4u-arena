@@ -143,6 +143,7 @@ import {fp1SeriesDifferencesDeck} from "../../src/lib/public-fp1-method-of-diffe
 import {fp1SeriesAdvancedDifferencesDeck} from "../../src/lib/public-fp1-advanced-method-of-differences-deck";
 import {fp1SeriesConvergenceDeck} from "../../src/lib/public-fp1-series-convergence-deck";
 import {fp1SeriesMixedDeck} from "../../src/lib/public-fp1-summation-mixed-deck";
+import {fp1RootsQuadraticDeck} from "../../src/lib/public-fp1-quadratic-roots-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2928,6 +2929,59 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RootsQuadraticDeck,"Sum and product",[
+  [1,[6,1,2],/Coefficients = 2, -8, -24. Sum = 4. Product = -12/],
+  [6,[6,1,2],/Sum = 3. Product = -3\/2. Discriminant = 60/],
+  [11,[6,1,2],/Product = -36. Discriminant = 144/],
+  [16,[6,1,2],/Roots = 6, 18. Sum = 24. Product = 108/],
+  [21,[6,1,2],/Product = 40. Discriminant = -144/]
+]);
+
+test("9231 FP1 1.1 touch rescales a polynomial, merges two roots and checks imaginary displacements",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RootsQuadraticDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RootsQuadraticDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),zeros=svg.locator("[data-real-zero]");
+  await visit(1);
+  await expect(zeros).toHaveCount(2);
+  await tap("Double the leading coefficient");
+  await expect(report).toContainText("Coefficients = 2, -2, -12.");
+  await touch(118);
+  await expect(zeros).toHaveCount(1);
+  await expect(zeros).toHaveAttribute("data-multiplicity","2");
+  await visit(6);
+  await tap("Reverse the linear sign");
+  await expect(report).toContainText("Sum = 5/2. Product = -3/2.");
+  await visit(11);
+  await tap("Centre the roots at zero");
+  await expect(report).toContainText("Sum = 0. Product = -4.");
+  await visit(16);
+  await tap("Triple the first root instead");
+  await tap("Decrease first root");
+  await expect(report).toContainText("Sum = 12. Product = 27.");
+  await visit(21);
+  await tap("Use an imaginary offset");
+  await expect(svg).toContainText("No real roots");
+  await expect(report).toContainText("Product = 8. Discriminant = -16.");
+  await touch(50);
+  await expect(svg).toContainText("A repeated real root");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
