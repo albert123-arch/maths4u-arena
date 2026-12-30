@@ -5897,3 +5897,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 3, rows 2 and 3 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with independent positive exponential roots, substitution into each original expression and domain checks. Compared 29,970 earlier prompts and 5 FP2 bank files. Checked 1,954 activity keys, 186 SVG states, 71 Night settings, 31 touch positions and 157 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,038 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Hyperbolic functions · 1.6 Inverse functions and principal branches
+
+- Added `/lessons/9231/fp2/inverse-hyperbolic-functions` and linked `fp2_hyperbolic_inverse`. A square grid exchanges every sampled coordinate pair, with gaps kept between branches. Students compare six inverse domains, undo input scalings and test the absolute value returned by inverse cosh.
+- FP2 SoW table 3, rows 2 and 4 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using forward evaluations, principal inverse domains, signed composition checks and exact boundary solutions. Compared 30,000 earlier prompts and 5 FP2 bank files. Checked 1,959 activity keys, 294 SVG states, 89 Night settings, 49 touch positions and 121 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,040 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.

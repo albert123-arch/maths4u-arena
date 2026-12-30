@@ -26,3 +26,20 @@ export function logStep(i:number){
   };
   return {p,q,z:ratio(p,q),x:Math.log(p/q),exact};
 }
+
+export type InversePair={
+  kind:"inversePair";fn:Curve;input:number;output:number|null;bounds:number[];
+};
+export function inversePair(fn:Curve,input:number,bounds:number[]=[]):InversePair{
+  return {kind:"inversePair",fn,input,output:fn(input),bounds};
+}
+export function inverseValue(f:Hyperbolic,x:number):number|null{
+  switch(f){
+    case "sinh":return Math.asinh(x);
+    case "cosh":return x>=1?Math.acosh(x):null;
+    case "tanh":return Math.abs(x)<1?Math.atanh(x):null;
+    case "sech":return x>0&&x<=1?Math.acosh(1/x):null;
+    case "cosech":return x!==0?Math.asinh(1/x):null;
+    case "coth":return Math.abs(x)>1?Math.atanh(1/x):null;
+  }
+}
