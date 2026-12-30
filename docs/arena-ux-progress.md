@@ -5778,3 +5778,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 7, rows 3 and 4 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving for crossings, splitting the radial integrals and checking the lens and straight cut as circular segments. Compared 29,460 earlier prompts and 5 FP1 bank files. Checked 1,869 activity keys, 264 SVG states, 84 Night settings, 44 touch positions and 152 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,001 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Polar coordinates · 5.9 Advanced area problems
+
+- Added `/lessons/9231/fp1/polar-area-conditions` and linked `fp1_polar_advanced_areas`. Students move a bisecting ray, recover a positive scale and evaluate areas by parts, substitution and partial fractions. The drawings track the transformed limits and compare exact targets.
+- FP1 SoW table 7, row 4 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving the area equations on their domains, verifying primitives and evaluating the transformed definite integrals. Compared 29,490 earlier prompts and 5 FP1 bank files. Checked 1,874 activity keys, 252 SVG states, 82 Night settings, 42 touch positions and 162 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,003 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

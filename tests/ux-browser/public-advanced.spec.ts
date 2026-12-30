@@ -169,6 +169,7 @@ import {fp1PolarExtremaDeck} from "../../src/lib/public-fp1-polar-distances-tang
 import {fp1PolarIntersectionsDeck} from "../../src/lib/public-fp1-polar-intersections-deck";
 import {fp1PolarSectorDeck} from "../../src/lib/public-fp1-polar-sector-area-deck";
 import {fp1PolarBetweenDeck} from "../../src/lib/public-fp1-polar-between-curves-deck";
+import {fp1PolarConditionsDeck} from "../../src/lib/public-fp1-polar-area-conditions-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2954,6 +2955,42 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1PolarConditionsDeck,"Question 1 of 6",[
+  [1,[6,1,2],/Fraction ≈ 0.36/],[6,[6,1,2],/Target reached/],
+  [11,[6,1,2],/Area ≈ 0.3374/],[16,[6,1,2],/Limits 1 to 3/],[21,[6,1,2],/Area ≈ 1.3863/]
+]);
+
+test("9231 FP1 5.9 touch locate a bisector and test both orientations of a substitution",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1PolarConditionsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1PolarConditionsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await expect(report).toContainText("Fraction ≈ 0.125.");
+  await tap("Use a square-root radius");await expect(report).toContainText("Half at ≈ 1.4142 rad.");
+  await visit(6);await expect(report).toContainText("Target reached.");
+  await tap("Use the cardioid target");await expect(report).toContainText("Below target.");
+  await touch(390);await expect(report).toContainText("Above target.");
+  await visit(11);await tap("Use exponential decay");await expect(report).toContainText("Area ≈ 0.2642.");
+  await visit(16);await tap("Use the minus sign");await expect(report).toContainText("Limits 1 to 2.");
+  await visit(21);await touch(220);await expect(report).toContainText("Log ratio ≈ 3.");
+  await tap("Change a to three");await expect(report).toContainText("Log ratio ≈ 2.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
