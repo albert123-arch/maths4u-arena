@@ -188,6 +188,7 @@ import {fp2HyperbolicAdditionDeck} from "../../src/lib/public-fp2-hyperbolic-add
 import {fp2HyperbolicEquationsDeck} from "../../src/lib/public-fp2-hyperbolic-equations-deck";
 import {fp2HyperbolicInverseDeck} from "../../src/lib/public-fp2-inverse-hyperbolic-functions-deck";
 import {fp2HyperbolicLogarithmsDeck} from "../../src/lib/public-fp2-inverse-hyperbolic-logarithms-deck";
+import {fp2HyperbolicMixedDeck} from "../../src/lib/public-fp2-hyperbolic-mixed-problems-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2973,6 +2974,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2HyperbolicMixedDeck,"Question 1 of 6",[
+  [1,[3,1,2],/Combined argument 2\/5. Value 0.4236/],[6,[4,1,2],/Match. Returned 1/],[11,[4,1,2],/Centre height 2. Roots: 2/],
+  [16,[3,1,2],/Intersections: 0. Offset 3/],[21,[3,1,2],/Mismatch. Result 24\/25/]
+]);
+
+test("9231 FP2 1.8 touch change a branch and compare a folded level with true intersections",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2HyperbolicMixedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2HyperbolicMixedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),dots=svg.locator("[data-feature]");
+  await visit(1);await touch(220);await expect(report).toContainText("Combined argument 1/2.");
+  await visit(6);await expect(report).toContainText("Wrong sign.");await tap("Correct the proposed identity");await expect(report).toContainText("Match.");
+  await visit(11);await touch(186);await expect(dots).toHaveCount(3);await tap("Raise the centre level");await expect(dots).toHaveCount(4);
+  await visit(16);await tap("Exchange the coefficients");await touch(50);await expect(dots).toHaveCount(2);
+  await touch(390);await expect(dots).toHaveCount(0);
+  await visit(21);await tap("Compare with twice the input");await expect(report).toContainText("Mismatch.");
+  await touch(220);await expect(report).toContainText("Match. Result 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

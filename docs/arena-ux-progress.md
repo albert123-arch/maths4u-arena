@@ -5911,3 +5911,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 3, row 4 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by symbolic rationalisation, forward substitution and checks of both branches and boundary signs. Compared 30,030 earlier prompts and 5 FP2 bank files. Checked 1,964 activity keys, 222 SVG states, 77 Night settings, 37 touch positions and 139 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,042 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Hyperbolic functions · 1.8 Inverse identities and mixed examination problems
+
+- Added `/lessons/9231/fp2/hyperbolic-mixed-problems` and linked `fp2_hyperbolic_mixed`. Students test inverse addition, a lost sign and a restricted rational expression. Graphs compare actual intersections with the surviving exponential roots and the levels of a folded graph.
+- FP2 SoW table 3, rows 2–4 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with exponential products, principal signs, distinct folded roots and positive intersections. Compared 30,060 earlier prompts and 5 FP2 bank files. Checked 1,969 activity keys, 216 SVG states, 76 Night settings, 36 touch positions and 143 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,044 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.
