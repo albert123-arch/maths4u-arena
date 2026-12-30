@@ -185,6 +185,7 @@ import {fp2HyperbolicDefinitionsDeck} from "../../src/lib/public-fp2-exponential
 import {fp2HyperbolicGraphsDeck} from "../../src/lib/public-fp2-hyperbolic-graphs-deck";
 import {fp2HyperbolicIdentitiesDeck} from "../../src/lib/public-fp2-hyperbolic-identities-deck";
 import {fp2HyperbolicAdditionDeck} from "../../src/lib/public-fp2-hyperbolic-addition-deck";
+import {fp2HyperbolicEquationsDeck} from "../../src/lib/public-fp2-hyperbolic-equations-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2970,6 +2971,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2HyperbolicEquationsDeck,"Question 1 of 6",[
+  [1,[3,1,2],/Allowed x: 2, 3. Solutions: 2/],[6,[6,1,2],/Discriminant 20. Solutions: 2/],[11,[4,1,2],/Fixed root 1. Solutions: 3/],
+  [16,[3,1,2],/Allowed: 0. Solutions: 1/],[21,[3,1,2],/cosech at level 3\/2. Solutions: 1/]
+]);
+
+test("9231 FP2 1.5 touch filter polynomial roots, tangencies, repeated factors and reciprocal zeroes",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2HyperbolicEquationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2HyperbolicEquationsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]"),dots=svg.locator("[data-feature]");
+  await visit(1);await expect(dots).toHaveCount(1);await tap("Show the whole polynomial");await expect(dots).toHaveCount(2);
+  await expect(report).toContainText("Solutions: 1.");
+  await visit(6);await tap("Increase the reciprocal weight");await touch(220);await expect(report).toContainText("Discriminant 0. Solutions: 1.");
+  await visit(11);await touch(390);await expect(dots).toHaveCount(2);await tap("Set the other root to one");await expect(dots).toHaveCount(3);
+  await visit(16);await expect(svg.locator("[data-hole]")).toHaveCount(2);await touch(220);await expect(dots).toHaveCount(2);
+  await visit(21);await tap("Replace sech by cosech");await touch(186);await expect(dots).toHaveCount(0);
+  await expect(report).toContainText("cosech at level 0.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
