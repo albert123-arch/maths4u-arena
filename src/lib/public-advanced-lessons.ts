@@ -416,6 +416,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/trigonometric-reductions",id:"fp2TrigReductions",anchor:"show",topic:"fp2_integration_trigonometric"},
   {programme:"9231",paper:"fp2",section:"4.6",name:"Further reduction formulae",
     path:"/lessons/9231/fp2/further-reductions",id:"fp2FurtherReductions",anchor:"show",topic:"fp2_integration_further_reductions"},
+  {programme:"9231",paper:"fp2",section:"4.7",name:"Cartesian arc length",
+    path:"/lessons/9231/fp2/cartesian-arc-length",id:"fp2CartesianArcLength",anchor:"show",topic:"fp2_integration_arcs"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
