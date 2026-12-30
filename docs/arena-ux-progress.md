@@ -5820,3 +5820,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 9, rows 2 and 3 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using both multiplication orders, independent substitutions and polynomial reductions. Compared 29,640 earlier prompts and 5 FP1 bank files. Checked 1,899 activity keys, 180 SVG states, 70 Night settings, 30 touch positions and 167 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,016 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Matrices · 4.5 Rotations and reflections
+
+- Added `/lessons/9231/fp1/rotations-reflections` and linked `fp1_matrices_plane_maps`. Five equal-scale plane models track original squares, image circles and the corresponding triangle. Students turn a mirror line, distinguish directed angles and identify which maps reverse orientation.
+- FP1 SoW table 9, row 4 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using independent rotation matrices, projections on mirror directions, perpendicular bisectors and signed triangle areas. Compared 29,670 earlier prompts and 5 FP1 bank files. Checked 1,904 activity keys, 210 SVG states, 75 Night settings, 35 touch positions and 135 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,018 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 53 mappings and 22 local table checksums matched.

@@ -616,6 +616,7 @@ import {fp1MatrixOperationsLabs} from "./public-fp1-matrix-operations-tools";
 import {fp1DeterminantsLabs} from "./public-fp1-determinants-singularity-tools";
 import {fp1InverseMatricesLabs} from "./public-fp1-inverse-matrices-tools";
 import {fp1MatrixEquationsLabs} from "./public-fp1-matrix-equations-tools";
+import {fp1PlaneMapsLabs} from "./public-fp1-rotations-reflections-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1278,6 +1279,7 @@ export const activities={
   ...fp1DeterminantsLabs,
   ...fp1InverseMatricesLabs,
   ...fp1MatrixEquationsLabs,
+  ...fp1PlaneMapsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

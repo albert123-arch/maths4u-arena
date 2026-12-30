@@ -175,6 +175,7 @@ import {fp1MatrixOperationsDeck} from "../../src/lib/public-fp1-matrix-operation
 import {fp1DeterminantsDeck} from "../../src/lib/public-fp1-determinants-singularity-deck";
 import {fp1InverseMatricesDeck} from "../../src/lib/public-fp1-inverse-matrices-deck";
 import {fp1MatrixEquationsDeck} from "../../src/lib/public-fp1-matrix-equations-deck";
+import {fp1PlaneMapsDeck} from "../../src/lib/public-fp1-rotations-reflections-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2960,6 +2961,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1PlaneMapsDeck,"Recover a reflection",[
+  [1,[3,1,2],/Second image \(-1, 0\). Determinant = -1/],[6,[6,1,2],/Image \(-3, -1\)/],
+  [11,[6,1,2],/Image \(2, -1\)/],[16,[4,1,2],/On the mirror/],[21,[6,1,2],/Clockwise. Area = 1/]
+]);
+
+test("9231 FP1 4.5 touch compare unit images, turn a mirror and reverse the orientation of a triangle",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1PlaneMapsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1PlaneMapsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await expect(svg.locator("[data-map-to]")).toHaveCount(2);
+  await tap("Reflect the second column");await expect(report).toContainText("Determinant = -1.");
+  await visit(6);await tap("Turn clockwise");await expect(report).toContainText("Image (1, -3).");
+  await visit(11);await touch(147);await expect(report).toContainText("Image (1, 3).");
+  await visit(16);await expect(report).toContainText("On the mirror.");
+  await tap("Use the steeper line");await touch(390);await expect(report).toContainText("Image (2, 4).");
+  await visit(21);await expect(svg.locator("[data-map-polygon]")).toHaveCount(2);
+  await tap("Reflect the triangle");await expect(report).toContainText("Clockwise. Area = 1.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
