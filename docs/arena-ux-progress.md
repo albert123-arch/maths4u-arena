@@ -5979,6 +5979,7 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - The release through FP2 3.9 adds 318 lessons to the previous 472. The initial Hostinger build generated all 793 static pages, then hit the file quota during the production dependency install.
 - The packaging step now reuses generated standalone files through hard links, copies files on unsupported filesystems and materializes traced symbolic links. The locked production install and artifact audit still run. Three packaging tests and ESLint passed. The local staging check matched all 10,039 generated files under the standalone Next output by size and SHA-256.
+- The full local staging check matched all 26,609 files. Hostinger reused 26,523 files and audited 50,162 packaged files before its separate version copy reached the account limit. After a successful package audit, the disposable Arena Linux builder now drops its root build directories before that copy. The production entry point uses the self-contained dist. Four packaging tests passed, including checks against local, deployed, redirected and incomplete paths.
 
 ### 2026-12-30 · 9231 FP2 Differentiation · 3.9 Mixed examination problems
 

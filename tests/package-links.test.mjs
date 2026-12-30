@@ -4,9 +4,39 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { materializeNextAliases, stageStandaloneTree } from "../scripts/repair-package-links.mjs";
+import { finishHostedBuild } from "../scripts/finish-hosted-build.mjs";
 
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
 const localRoot = path.join(projectRoot, ".local");
+
+test("only the temporary Arena builder can discard intermediates after a complete package", () => {
+  const root = "/home/u123/domains/arena.maths4u.sbs/hbuilds/source/repository";
+  const linux = { platform: "linux", cwd: () => root };
+  const removed = [];
+  const disk = {
+    realpathSync: file => file,
+    lstatSync: file => ({
+      isDirectory: () => file === root + "/.next" || file === root + "/node_modules",
+      isFile: () => file.startsWith(root + "/dist/"),
+    }),
+    rmSync: file => removed.push(file),
+  };
+  for (const folder of ["/home/dev/arena", root.replace("arena.", "other."),
+    root.replace("source/repository", "versions/123/nodejs"), root + "/dist"]) {
+    finishHostedBuild({ ...linux, cwd: () => folder }, disk);
+  }
+  finishHostedBuild({ ...linux, platform: "win32" }, disk);
+  assert.throws(() => finishHostedBuild(linux, { ...disk, realpathSync: () => "/other" }), /root/);
+  assert.throws(() => finishHostedBuild(linux, {
+    ...disk, realpathSync: file => file === root + "/node_modules" ? "/shared" : file,
+  }), /path/);
+  assert.throws(() => finishHostedBuild(linux, {
+    ...disk, lstatSync: file => file.endsWith("BUILD_ID") ? { isFile: () => false } : disk.lstatSync(file),
+  }), /BUILD_ID/);
+  assert.deepEqual(removed, []);
+  finishHostedBuild(linux, disk);
+  assert.deepEqual(removed, [root + "/.next", root + "/node_modules"]);
+});
 
 async function fixture(context) {
   await fs.mkdir(localRoot, { recursive: true });
