@@ -5876,3 +5876,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 3, row 2 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using one-sided limits, stationary points and counts of positive exponential roots. Compared 29,880 earlier prompts and 5 FP2 bank files. Checked 1,939 activity keys, 228 SVG states, 78 Night settings, 38 touch positions and 108 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,032 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 38 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Hyperbolic functions · 1.3 Fundamental identities and Osborne’s rule
+
+- Added `/lessons/9231/fp2/hyperbolic-identities` and linked `fp2_hyperbolic_identities`. Five experiments compare sums and differences, preserve a missing input, select a point on the right-hand hyperbola and distinguish an identity from a single numerical match.
+- FP2 SoW table 3, row 3 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact exponential substitution, both signed branches, positive-root counts and symbolic identity checks. Compared 29,910 earlier prompts and 5 FP2 bank files. Checked 1,944 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 133 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,034 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.
