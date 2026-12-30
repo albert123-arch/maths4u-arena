@@ -174,6 +174,7 @@ import {fp1PolarMixedDeck} from "../../src/lib/public-fp1-polar-mixed-problems-d
 import {fp1MatrixOperationsDeck} from "../../src/lib/public-fp1-matrix-operations-deck";
 import {fp1DeterminantsDeck} from "../../src/lib/public-fp1-determinants-singularity-deck";
 import {fp1InverseMatricesDeck} from "../../src/lib/public-fp1-inverse-matrices-deck";
+import {fp1MatrixEquationsDeck} from "../../src/lib/public-fp1-matrix-equations-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2959,6 +2960,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1MatrixEquationsDeck,"Matrix algebra and equations · 1",[
+  [1,[4,1,2],/Right cancellation. Entry = 0/],[6,[4,1,2],/Incorrect order. Entry = -1/],
+  [11,[5,1,2],/First row of X = \(3, 0\)/],[16,[6,1,2],/Entry \(1, 2\) = -1/],[21,[3,1,2],/Different inputs. Different products/]
+]);
+
+test("9231 FP1 4.4 touch compare cancellation sides, check substitution and find a lost row",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1MatrixEquationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1MatrixEquationsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await expect(report).toContainText("Left cancellation. Entry = 1.");
+  await tap("Solve XA = C instead");await expect(report).toContainText("Right cancellation. Entry = 3.");
+  await visit(6);await tap("Keep the original order");await expect(report).toContainText("Incorrect order.");
+  await visit(11);await touch(390);await tap("Check by substitution");await expect(report).toContainText("Target recovered.");
+  await visit(16);await tap("Reverse the subtraction");await expect(report).toContainText("Divide D by -4.");
+  await visit(21);await expect(report).toContainText("Different inputs. Same products.");
+  await tap("Use a non-singular factor");await expect(report).toContainText("Different products.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
