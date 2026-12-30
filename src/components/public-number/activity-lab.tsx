@@ -558,6 +558,7 @@ import {isFP1DeterminantsModel} from "@/lib/public-fp1-determinants-singularity-
 import {isFP1InverseMatricesModel} from "@/lib/public-fp1-inverse-matrices-tools";
 import {isFP1MatrixEquationsModel} from "@/lib/public-fp1-matrix-equations-tools";
 import {isFP1PlaneMapsModel} from "@/lib/public-fp1-rotations-reflections-tools";
+import {isFP1StretchesShearsModel} from "@/lib/public-fp1-stretches-shears-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1331,6 +1332,7 @@ const FP1DeterminantsLab=dynamic(()=>import("./fp1-determinants-singularity-lab"
 const FP1InverseMatricesLab=dynamic(()=>import("./fp1-inverse-matrices-lab"));
 const FP1MatrixEquationsLab=dynamic(()=>import("./fp1-matrix-equations-lab"));
 const FP1PlaneMapsLab=dynamic(()=>import("./fp1-rotations-reflections-lab"));
+const FP1StretchesShearsLab=dynamic(()=>import("./fp1-stretches-shears-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2044,6 +2046,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFP1InverseMatricesModel(model))return <FP1InverseMatricesLab model={model} values={values} change={change}/>;
   if(isFP1MatrixEquationsModel(model))return <FP1MatrixEquationsLab model={model} values={values} change={change}/>;
   if(isFP1PlaneMapsModel(model))return <FP1PlaneMapsLab model={model} values={values} change={change}/>;
+  if(isFP1StretchesShearsModel(model))return <FP1StretchesShearsLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

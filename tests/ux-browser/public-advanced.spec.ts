@@ -176,6 +176,7 @@ import {fp1DeterminantsDeck} from "../../src/lib/public-fp1-determinants-singula
 import {fp1InverseMatricesDeck} from "../../src/lib/public-fp1-inverse-matrices-deck";
 import {fp1MatrixEquationsDeck} from "../../src/lib/public-fp1-matrix-equations-deck";
 import {fp1PlaneMapsDeck} from "../../src/lib/public-fp1-rotations-reflections-deck";
+import {fp1StretchesShearsDeck} from "../../src/lib/public-fp1-stretches-shears-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2961,6 +2962,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1StretchesShearsDeck,"Enlargements, stretches and shears · 1",[
+  [1,[4,1,2],/Area = 6. Orientation kept/],[6,[4,1,2],/Area = 2/],
+  [11,[2,1,2],/Determinant = 1. Area = 2/],[16,[2,1,2],/Change \(3, -3\)/],[21,[4,1,2],/Determinant = -3/]
+]);
+
+test("9231 FP1 4.6 touch contrast a signed stretch with an enlargement, shear and collapse",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1StretchesShearsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1StretchesShearsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await touch(50);await expect(report).toContainText("Area = 4. Orientation kept.");
+  await visit(6);await touch(50);await expect(report).toContainText("Area = 2. Orientation reversed.");
+  await visit(11);await tap("Shear parallel to the y-axis");await expect(report).toContainText("Area = 2.");
+  await visit(16);await tap("Fix the other diagonal");await expect(report).toContainText("Change (3, -3).");
+  await visit(21);await touch(263);await expect(report).toContainText("Collapsed.");
+  await touch(390);await tap("Interchange the output coordinates");
+  await expect(report).toContainText("Area = 6. Orientation reversed.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
