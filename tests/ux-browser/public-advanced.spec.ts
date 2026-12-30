@@ -191,6 +191,7 @@ import {fp2HyperbolicLogarithmsDeck} from "../../src/lib/public-fp2-inverse-hype
 import {fp2HyperbolicMixedDeck} from "../../src/lib/public-fp2-hyperbolic-mixed-problems-deck";
 import {fp2ImplicitProductsDeck} from "../../src/lib/public-fp2-implicit-differentiation-deck";
 import {fp2ImplicitSecondDeck} from "../../src/lib/public-fp2-implicit-second-derivatives-deck";
+import {fp2ParametricDerivativesDeck} from "../../src/lib/public-fp2-parametric-differentiation-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2976,6 +2977,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2ParametricDerivativesDeck,"Question 1 of 6",[
+  [1,[2,1,2],/Second 0.5/],[6,[3,1,2],/First 2.5833/],[11,[6,1,2],/Vertical/],
+  [16,[6,1,2],/Second 2.6667/],[21,[2,1,2],/First 1. Second 0/]
+]);
+
+test("9231 FP2 3.3 touch distinguish a vertical tangent from a stopped parameter",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2ParametricDerivativesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2ParametricDerivativesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Double the horizontal rate");await expect(report).toContainText("First 1. Second 0.5");
+  await visit(6);await expect(report).toContainText("Vertical.");
+  await touch(333);await expect(report).toContainText("Minimum.");
+  await visit(11);await touch(135);await expect(report).toContainText("Maximum.");
+  await visit(16);await tap("Replace the sum by a difference");await expect(report).toContainText("First 2. Second 0.");
+  await visit(21);await expect(report).toContainText("Use elimination. First 0. Second 2.");
+  await tap("Use the straight path");await expect(report).toContainText("First 1. Second 0.");
+  await expect(svg.locator("[data-tangent]")).toHaveCount(1);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
