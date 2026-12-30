@@ -149,6 +149,7 @@ import {fp1RootsSymmetricDeck} from "../../src/lib/public-fp1-symmetric-function
 import {fp1RootsPowerSumsDeck} from "../../src/lib/public-fp1-power-sums-recurrences-deck";
 import {fp1RootsLinearDeck} from "../../src/lib/public-fp1-linear-root-transformations-deck";
 import {fp1RootsFractionalDeck} from "../../src/lib/public-fp1-reciprocal-fractional-roots-deck";
+import {fp1RootsPowersDeck} from "../../src/lib/public-fp1-squares-cubes-roots-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2934,6 +2935,44 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RootsPowersDeck,"Squared quadratic roots",[
+  [1,[6,1,2],/Images = -216, 1, 216. Distinct = 3/],[6,[6,1,2],/Difference = 46. Rejected/],
+  [11,[6,1,2],/Copies at each value = 1. Two missing positions/],[16,[6,1,2],/1, -18, 116, -216/],
+  [21,[6,1,2],/Original power = 18. Sum = 524289/]
+]);
+
+test("9231 FP1 1.7 touch track both copies, compare powers and eliminate the original root",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RootsPowersDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RootsPowersDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await expect(svg.locator('[data-root-image="9"]')).toHaveCount(2);
+  await tap("Cube every root");await expect(report).toContainText("Images = -27, 1, 27.");
+  await visit(6);await expect(report).toContainText("Difference = 0. Accepted.");
+  await tap("Change the constant to two");await expect(report).toContainText("Difference = -4. Rejected.");
+  await visit(11);await expect(svg.locator('[data-multiplicity="2"]')).toHaveCount(2);
+  await touch(390);await expect(svg.locator('[data-real-zero="36"]')).toHaveCount(1);
+  await tap("Discard repeated images");await expect(svg.locator('[data-multiplicity="1"]')).toHaveCount(2);
+  await visit(16);await tap("Negate the multiplier of x");await expect(report).toContainText("1, -6, 20, -8.");
+  await visit(21);await tap("Start from cubed roots");await expect(report).toContainText("Original power = 6. Sum = 129.");
+  await touch(186);await expect(report).toContainText("Original power = 9. Sum = 1.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

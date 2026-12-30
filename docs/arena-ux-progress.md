@@ -5638,3 +5638,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 5, row 3 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by symbolic denominator clearing, factorisation and direct substitution at every excluded value. Compared 28,860 earlier prompts and 4 FP1 bank files. Checked 1,769 activity keys, 204 SVG states, 74 Night settings, 34 touch positions and 129 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,956 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Roots of polynomial equations · 1.7 Squares and cubes of roots
+
+- Added `/lessons/9231/fp1/squares-cubes-roots` and linked `fp1_roots_powers_transformations`. Students follow both copies of a repeated image, compare even and odd parts, inspect double intercepts and verify higher powers by two routes.
+- FP1 SoW table 5, rows 2 and 3 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact elimination, reflected products and power-sum recurrences. Compared 28,890 earlier prompts and 4 FP1 bank files. Checked 1,774 activity keys, 174 SVG states, 69 Night settings, 29 touch positions and 106 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,959 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.

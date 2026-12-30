@@ -590,6 +590,7 @@ import {fp1RootsSymmetricLabs} from "./public-fp1-symmetric-functions-tools";
 import {fp1RootsPowerSumsLabs} from "./public-fp1-power-sums-recurrences-tools";
 import {fp1RootsLinearLabs} from "./public-fp1-linear-root-transformations-tools";
 import {fp1RootsFractionalLabs} from "./public-fp1-reciprocal-fractional-roots-tools";
+import {fp1RootsPowersLabs} from "./public-fp1-squares-cubes-roots-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1226,6 +1227,7 @@ export const activities={
   ...fp1RootsPowerSumsLabs,
   ...fp1RootsLinearLabs,
   ...fp1RootsFractionalLabs,
+  ...fp1RootsPowersLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
