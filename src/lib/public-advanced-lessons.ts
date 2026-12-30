@@ -334,6 +334,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/polar-coordinate-system",id:"fp1PolarCoordinates",anchor:"show",topic:"fp1_polar_coordinates"},
   {programme:"9231",paper:"fp1",section:"5.2",name:"Polar and Cartesian equations",
     path:"/lessons/9231/fp1/polar-cartesian-equations",id:"fp1PolarEquations",anchor:"show",topic:"fp1_polar_equations"},
+  {programme:"9231",paper:"fp1",section:"5.3",name:"Sketching polar curves",
+    path:"/lessons/9231/fp1/sketching-polar-curves",id:"fp1PolarSketches",anchor:"show",topic:"fp1_polar_sketches"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

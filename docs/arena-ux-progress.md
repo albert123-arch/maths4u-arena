@@ -5736,3 +5736,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 7, row 2 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by exact substitution, square completion, double-angle identities and endpoint checks. Compared 29,280 earlier prompts and 5 FP1 bank files. Checked 1,839 activity keys, 288 SVG states, 88 Night settings, 48 touch positions and 147 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,989 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Polar coordinates · 5.3 Sketching polar curves
+
+- Added `/lessons/9231/fp1/sketching-polar-curves` and linked `fp1_polar_sketches`. A growing spiral distinguishes open and closed endpoints. Students mirror a ray, restrict a curve to non-negative radii and follow an unbounded branch towards a fixed height.
+- FP1 SoW table 7, row 3 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact ray tables, interval and derivative checks, symmetry tests and Cartesian limits. Compared 29,310 earlier prompts and 5 FP1 bank files. Checked 1,844 activity keys, 348 SVG states, 98 Night settings, 58 touch positions and 139 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,991 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.

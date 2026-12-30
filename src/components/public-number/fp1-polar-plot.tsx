@@ -35,6 +35,8 @@ export function PolarPlot({p}:{p:PolarSketch}){
     </>}
     <circle cx="220" cy="178" r="3.5" fill="currentColor"/>
     {p.marks?.map(([u,v],n)=><circle key={n} data-polar-mark={n} cx={X(u)} cy={Y(v)} r="6" className={s.point}/>)}
+    {p.holes?.map(([u,v],n)=><circle key={n} data-polar-open={n} cx={X(u)} cy={Y(v)} r="6"
+      fill="var(--page)" stroke={copper} strokeWidth="3"/>)}
     <circle data-polar-focus="true" cx={X(x)} cy={Y(y)} r="7" className={s.partner}/>
   </>;
 }

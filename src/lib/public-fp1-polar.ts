@@ -4,7 +4,7 @@ export type PolarSketch={
   kind:"polar";unit:number;focus:XY;direction:number|null;
   // Positions are in mathematical units. The two axes always have the same scale.
   projections?:boolean;tracks?:XY[][];secondary?:XY[][];guides?:XY[][];
-  marks?:XY[];regions?:XY[][];arc?:boolean;
+  marks?:XY[];holes?:XY[];regions?:XY[][];arc?:boolean;
 };
 export const pi=Math.PI;
 export const tidy=(v:number)=>Math.abs(v)<1e-10?0:v;
