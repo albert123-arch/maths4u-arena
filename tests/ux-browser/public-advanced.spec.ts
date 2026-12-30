@@ -150,6 +150,7 @@ import {fp1RootsPowerSumsDeck} from "../../src/lib/public-fp1-power-sums-recurre
 import {fp1RootsLinearDeck} from "../../src/lib/public-fp1-linear-root-transformations-deck";
 import {fp1RootsFractionalDeck} from "../../src/lib/public-fp1-reciprocal-fractional-roots-deck";
 import {fp1RootsPowersDeck} from "../../src/lib/public-fp1-squares-cubes-roots-deck";
+import {fp1RootsMixedDeck} from "../../src/lib/public-fp1-mixed-polynomial-roots-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2935,6 +2936,42 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RootsMixedDeck,"Pairwise sums and products",[
+  [1,[6,1,2],/Pair sum = 99. Product = 162/],[6,[6,1,2],/6, -12, -2. New sum = -8/],
+  [11,[6,1,2],/Product = 28. Sum = 39\/28/],[16,[6,1,2],/3, -5, -2. New sum = -4/],
+  [21,[6,1,2],/Square coefficient = 2. Full sum = -1\/3/]
+]);
+
+test("9231 FP1 1.8 touch select the right transformation and reject an excluded parameter",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RootsMixedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RootsMixedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Use a gap of three");await expect(report).toContainText("Pair sum = 3. Product = -10.");
+  await visit(6);await tap("Multiply the other two roots");await expect(report).toContainText("3, -6, -2. New sum = -5.");
+  await visit(11);await tap("Reverse every difference");await expect(report).toContainText("Sum = -3/4.");
+  await touch(163);await expect(report).toContainText("Product = 0. Sum = Blocked.");
+  await visit(16);await tap("Square before subtracting");await expect(report).toContainText("7, -1, 2. New sum = 8.");
+  await visit(21);await expect(report).toContainText("Full sum = 0.");
+  await touch(107);await expect(report).toContainText("Full sum = Blocked.");
+  await tap("Use a shift of two");await expect(report).toContainText("Full sum = -3/4.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

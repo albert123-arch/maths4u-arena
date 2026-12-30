@@ -308,6 +308,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/reciprocal-fractional-roots",id:"fp1RootsFractional",anchor:"show",topic:"fp1_roots_fractional_transformations"},
   {programme:"9231",paper:"fp1",section:"1.7",name:"Squares and cubes of roots",
     path:"/lessons/9231/fp1/squares-cubes-roots",id:"fp1RootsPowers",anchor:"show",topic:"fp1_roots_powers_transformations"},
+  {programme:"9231",paper:"fp1",section:"1.8",name:"Mixed examination problems",
+    path:"/lessons/9231/fp1/mixed-polynomial-roots",id:"fp1RootsMixed",anchor:"show",topic:"fp1_roots_mixed"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

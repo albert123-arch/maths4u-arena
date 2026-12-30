@@ -5645,3 +5645,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 5, rows 2 and 3 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by exact elimination, reflected products and power-sum recurrences. Compared 28,890 earlier prompts and 4 FP1 bank files. Checked 1,774 activity keys, 174 SVG states, 69 Night settings, 29 touch positions and 106 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,959 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Roots of polynomial equations · 1.8 Mixed examination problems
+
+- Added `/lessons/9231/fp1/mixed-polynomial-roots` and linked `fp1_roots_mixed`. Students recover a cubic from a progression, omit one root to form pairs, evaluate shifted reciprocal sums and test composite maps and parameter restrictions.
+- FP1 SoW table 5, rows 2 and 3 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by independent factorisation, derivative ratios, resultants and coefficient comparisons. Compared 28,920 earlier prompts and 4 FP1 bank files. Checked 1,779 activity keys, 198 SVG states, 73 Night settings, 33 touch positions and 125 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,962 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 76 mappings and 22 local table checksums matched.
