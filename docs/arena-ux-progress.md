@@ -5995,3 +5995,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 6, row 2 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks through transformed limits, branch checks and independent quadrature in both variables. Compared 30,390 earlier prompts and 5 FP2 bank files. Checked 2,024 activity keys, 150 SVG states, 65 Night settings, 25 touch positions and 176 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,066 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Integration · 4.3 Integration of inverse functions and mixed techniques
+
+- Added `/lessons/9231/fp2/integrating-inverses` and linked `fp2_integration_inverse`. Five experiments compare complementary angles, hyperbolic branches, logarithmic corrections, returning integrals and an equivalent rational integral.
+- FP2 SoW table 6, rows 2 and 5 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with independent symbolic differentiation, endpoint identities and midpoint quadrature. Compared 30,420 earlier prompts and 5 FP2 bank files. Checked 2,029 activity keys, 150 SVG states, 65 Night settings, 25 touch positions and 166 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,068 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
