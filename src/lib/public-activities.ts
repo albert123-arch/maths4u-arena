@@ -623,6 +623,7 @@ import {fp1InvariantPointsLabs} from "./public-fp1-invariant-points-tools";
 import {fp1InvariantLinesLabs} from "./public-fp1-invariant-lines-tools";
 import {fp1MixedMatricesLabs} from "./public-fp1-matrix-mixed-problems-tools";
 import {fp2HyperbolicDefinitionsLabs} from "./public-fp2-exponential-definitions-tools";
+import {fp2HyperbolicGraphsLabs} from "./public-fp2-hyperbolic-graphs-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1292,6 +1293,7 @@ export const activities={
   ...fp1InvariantLinesLabs,
   ...fp1MixedMatricesLabs,
   ...fp2HyperbolicDefinitionsLabs,
+  ...fp2HyperbolicGraphsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

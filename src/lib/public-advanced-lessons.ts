@@ -372,6 +372,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/matrix-mixed-problems",id:"fp1MixedMatrices",anchor:"show",topic:"fp1_matrices_mixed"},
   {programme:"9231",paper:"fp2",section:"1.1",name:"Exponential definitions and exact values",
     path:"/lessons/9231/fp2/exponential-definitions",id:"fp2HyperbolicDefinitions",anchor:"show",topic:"fp2_hyperbolic_exponential"},
+  {programme:"9231",paper:"fp2",section:"1.2",name:"Graphs, symmetry and transformations",
+    path:"/lessons/9231/fp2/hyperbolic-graphs",id:"fp2HyperbolicGraphs",anchor:"show",topic:"fp2_hyperbolic_graphs"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

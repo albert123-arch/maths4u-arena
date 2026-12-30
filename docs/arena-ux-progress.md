@@ -5869,3 +5869,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 3, row 2 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using independent exponential rewrites, exact rational arithmetic and positive-root checks. Compared 29,850 earlier prompts and 5 FP2 bank files. Checked 1,934 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 127 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,030 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 38 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Hyperbolic functions · 1.2 Graphs, symmetry and transformations
+
+- Added `/lessons/9231/fp2/hyperbolic-graphs` and linked `fp2_hyperbolic_graphs`. The six curves expose opposite inputs, open and closed range boundaries, folds, reflected extrema and actual points of intersection at a moving level.
+- FP2 SoW table 3, row 2 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using one-sided limits, stationary points and counts of positive exponential roots. Compared 29,880 earlier prompts and 5 FP2 bank files. Checked 1,939 activity keys, 228 SVG states, 78 Night settings, 38 touch positions and 108 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,032 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 38 mappings and 22 local table checksums matched.

@@ -182,6 +182,7 @@ import {fp1InvariantPointsDeck} from "../../src/lib/public-fp1-invariant-points-
 import {fp1InvariantLinesDeck} from "../../src/lib/public-fp1-invariant-lines-deck";
 import {fp1MixedMatricesDeck} from "../../src/lib/public-fp1-matrix-mixed-problems-deck";
 import {fp2HyperbolicDefinitionsDeck} from "../../src/lib/public-fp2-exponential-definitions-deck";
+import {fp2HyperbolicGraphsDeck} from "../../src/lib/public-fp2-hyperbolic-graphs-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2967,6 +2968,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2HyperbolicGraphsDeck,"Question 1 of 6",[
+  [1,[4,1,2],/cosh at 2 gives 3.7622/],[6,[6,1,2],/sech at 3 gives 0.0993/],[11,[2,1,2],/Pole at x = 2.*−1 and 1/],
+  [16,[2,1,2],/Maximum at \(2, 1\)/],[21,[3,1,2],/Level 3. Intersections: 2/]
+]);
+
+test("9231 FP2 1.2 touch move the pole and distinguish a limiting level from a single contact",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2HyperbolicGraphsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2HyperbolicGraphsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await touch(50);await expect(report).toContainText("sinh at -2 gives -3.6269");
+  await visit(6);await tap("Change tanh to sech");await touch(220);await expect(report).toContainText("sech at 0 gives 1.");
+  await visit(11);await touch(50);await expect(svg.locator("[data-pole]")).toHaveAttribute("data-pole","-2");
+  await visit(16);await tap("Reflect cosh and lift it");await touch(220);await expect(report).toContainText("Maximum at (0, 1).");
+  await visit(21);await expect(svg.locator("[data-feature]")).toHaveCount(0);
+  await tap("Switch to a shifted cosh");await expect(svg.locator("[data-feature]")).toHaveCount(1);
+  await touch(390);await expect(svg.locator("[data-feature]")).toHaveCount(2);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
