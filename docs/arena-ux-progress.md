@@ -5883,3 +5883,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 3, row 3 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by exact exponential substitution, both signed branches, positive-root counts and symbolic identity checks. Compared 29,910 earlier prompts and 5 FP2 bank files. Checked 1,944 activity keys, 246 SVG states, 81 Night settings, 41 touch positions and 133 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,034 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Hyperbolic functions · 1.4 Addition, double-angle and related identities
+
+- Added `/lessons/9231/fp2/hyperbolic-addition` and linked `fp2_hyperbolic_addition`. Five experiments compare addition with subtraction, track the denominator of the tanh quotient and reconstruct double and triple arguments from the original function.
+- FP2 SoW table 3, row 3 and §2.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using symbolic exponential expansions, cleared rational identities, exact logarithmic inputs and signed root checks. Compared 29,940 earlier prompts and 5 FP2 bank files. Checked 1,949 activity keys, 198 SVG states, 73 Night settings, 33 touch positions and 138 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,036 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
