@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { build } from "esbuild";
 import prismaPlatform from "@prisma/get-platform";
 import { auditArtifact } from "./verify-hostinger-artifact.mjs";
-import { materializeNextAliases } from "./repair-package-links.mjs";
+import { materializeNextAliases, stageStandaloneTree } from "./repair-package-links.mjs";
 const root = process.cwd(), output = path.resolve(root, "dist");
 if (path.dirname(output) !== root || path.basename(output) !== "dist") throw new Error("Invalid output directory.");
 const standalone = path.join(root, ".next/standalone");
@@ -13,11 +13,12 @@ if (!fs.existsSync(path.join(standalone, "server.js"))) throw new Error("Standal
 // This is the generated deployment directory only, never the repository or storage.
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output);
+let reused = 0;
 for (const name of [".next", "public", "content"]) {
-  // Next may emit links to traced files on Linux. Materialize them so the
-  // deployment cannot retain references to the builder's checkout.
-  if (fs.existsSync(path.join(standalone, name))) fs.cpSync(path.join(standalone, name), path.join(output, name), { recursive: true, dereference: true });
+  const source = path.join(standalone, name);
+  if (fs.existsSync(source)) reused += stageStandaloneTree(source, path.join(output, name));
 }
+console.log("Reused " + reused + " generated files while staging the release.");
 fs.copyFileSync("scripts/hostinger/next-server.cjs", path.join(output, "next-server.cjs"));
 fs.copyFileSync("scripts/hostinger/server.js", path.join(output, "server.js"));
 fs.copyFileSync("scripts/hostinger/readiness-gate.cjs", path.join(output, "readiness-gate.cjs"));

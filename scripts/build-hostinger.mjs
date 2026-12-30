@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { finishHostedBuild } from "./finish-hosted-build.mjs";
 if (Number(process.versions.node.split('.')[0]) !== 22) {
   console.error('Build requires Node.js 22. Select Node.js 22 before running npm run build.');
   process.exit(1);
@@ -24,3 +25,5 @@ for (const command of [
   const result = spawnSync(process.execPath, command, { env, stdio: "inherit" });
   if (result.status !== 0) process.exit(result.status || 1);
 }
+// The last child has finished the locked install and audited the complete dist.
+finishHostedBuild();
