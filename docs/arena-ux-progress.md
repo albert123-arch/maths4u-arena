@@ -5841,3 +5841,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 9, rows 3 and 4 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by applying the component maps separately and checking both basis reconstruction and inverse area factors. Compared 29,730 earlier prompts and 5 FP1 bank files. Checked 1,914 activity keys, 162 SVG states, 67 Night settings, 27 touch positions and 146 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,022 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 7 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Matrices · 4.8 Invariant points
+
+- Added `/lessons/9231/fp1/invariant-points` and linked `fp1_matrices_fixed_points`. Students test both coordinate changes, compare dependent and independent equations and use two probe points to recover the fixed lines at exceptional parameter values.
+- FP1 SoW table 9, row 5 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving both fixed-point equations and independently checking ranks, determinants and line images. Compared 29,760 earlier prompts and 5 FP1 bank files. Checked 1,919 activity keys, 198 SVG states, 73 Night settings, 33 touch positions and 127 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,024 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 7 mappings and 22 local table checksums matched.

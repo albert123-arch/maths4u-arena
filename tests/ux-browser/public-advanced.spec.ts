@@ -178,6 +178,7 @@ import {fp1MatrixEquationsDeck} from "../../src/lib/public-fp1-matrix-equations-
 import {fp1PlaneMapsDeck} from "../../src/lib/public-fp1-rotations-reflections-deck";
 import {fp1StretchesShearsDeck} from "../../src/lib/public-fp1-stretches-shears-deck";
 import {fp1CompositionsDeck} from "../../src/lib/public-fp1-combined-inverse-transformations-deck";
+import {fp1InvariantPointsDeck} from "../../src/lib/public-fp1-invariant-points-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2963,6 +2964,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1InvariantPointsDeck,"Invariant points · 1",[
+  [1,[3,1,2],/P moves. Q fixed/],[6,[3,1,2],/P fixed. Q fixed/],
+  [11,[3,1,2],/P moves. Q moves/],[16,[3,1,2],/Q moves. det\(M − I\) = 3/],[21,[3,1,2],/P moves. Q moves/]
+]);
+
+test("9231 FP1 4.8 touch distinguish a fixed point from movement on its invariant line",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1InvariantPointsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1InvariantPointsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await touch(220);await expect(report).toContainText("P fixed. Q fixed.");
+  await visit(6);await tap("Use the identity instead");await expect(report).toContainText("P fixed. Q fixed.");
+  await visit(11);await tap("Change the second row");await expect(report).toContainText("P moves. Q moves.");
+  await visit(16);await touch(186);await expect(report).toContainText("P fixed. Q moves.");
+  await tap("Probe the other diagonal");await expect(report).toContainText("P moves. Q fixed.");
+  await visit(21);await touch(220);await expect(report).toContainText("P fixed. Q fixed.");
+  await tap("Stretch horizontally instead");await expect(report).toContainText("P moves. Q moves.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
