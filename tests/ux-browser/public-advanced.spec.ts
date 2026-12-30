@@ -172,6 +172,7 @@ import {fp1PolarBetweenDeck} from "../../src/lib/public-fp1-polar-between-curves
 import {fp1PolarConditionsDeck} from "../../src/lib/public-fp1-polar-area-conditions-deck";
 import {fp1PolarMixedDeck} from "../../src/lib/public-fp1-polar-mixed-problems-deck";
 import {fp1MatrixOperationsDeck} from "../../src/lib/public-fp1-matrix-operations-deck";
+import {fp1DeterminantsDeck} from "../../src/lib/public-fp1-determinants-singularity-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2957,6 +2958,42 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1DeterminantsDeck,"Determinants and singularity · 1",[
+  [1,[4,1,2],/Determinant = 18/],[6,[6,1,2],/Minor = 11. Cofactor = -11/],
+  [11,[3,1,2],/Determinant = 39. Non-zero terms = 2/],[16,[3,1,2],/Final determinant = 6/],[21,[4,1,2],/Determinant = 13/]
+]);
+
+test("9231 FP1 4.2 touch expand by different lines, track a row swap and find singular parameters",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1DeterminantsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1DeterminantsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await touch(293);await expect(report).toContainText("Singular.");
+  await tap("Change the lower left sign");await expect(report).toContainText("Non-singular.");
+  await visit(6);await expect(svg.locator("[data-matrix-block=left] [data-matrix-focus]")).toHaveCount(5);
+  await touch(220);await expect(report).toContainText("Cofactor = 4.");
+  await visit(11);await expect(report).toContainText("Non-zero terms = 1.");
+  await tap("Expand by column");await expect(report).toContainText("Determinant = 39.");
+  await visit(16);await tap("Swap rows one and two afterwards");await expect(report).toContainText("Final determinant = 6.");
+  await visit(21);await expect(report).toContainText("Singular.");
+  await tap("Use a positive quadratic");await expect(report).toContainText("Minimum 4.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

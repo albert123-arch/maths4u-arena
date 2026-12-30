@@ -22,6 +22,21 @@ export function multiply(A:Matrix,B:Matrix){
   if(A[0].length!==B.length)throw new RangeError("Check the inner dimensions");
   return A.map(row=>B[0].map((_,j)=>row.reduce((v,a,k)=>v+a*B[k][j],0)));
 }
+export function transpose(A:Matrix){
+  return A[0].map((_,j)=>A.map(row=>row[j]));
+}
+export function omit(A:Matrix,r:number,c:number){
+  return A.filter((_,i)=>i!==r).map(row=>row.filter((_,j)=>j!==c));
+}
+export function determinant(M:Matrix):number{
+  if(!M.length||M.length>3||M.some(row=>row.length!==M.length))throw new RangeError("Use a square matrix of order one, two or three");
+  if(M.length===1)return M[0][0];
+  if(M.length===2)return M[0][0]*M[1][1]-M[0][1]*M[1][0];
+  return M[0].reduce((s,v,i)=>s+(i===1?-v:v)*determinant(omit(M,0,i)),0);
+}
+export function cofactors(A:Matrix){
+  return A.map((row,r)=>row.map((_,c)=>((r+c)%2?-1:1)*determinant(omit(A,r,c))));
+}
 export function power(M:Matrix,exponent:number){
   if(M.length!==M[0].length||!Number.isInteger(exponent)||exponent<0)throw new RangeError("Use a square matrix and a non-negative integer");
   let result=identity(M.length);

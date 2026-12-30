@@ -5799,3 +5799,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 9, row 2 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with direct rectangular products, equality checks and independent matrix powers. Compared 29,550 earlier prompts and 5 FP1 bank files. Checked 1,884 activity keys, 174 SVG states, 69 Night settings, 29 touch positions and 168 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,008 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 47 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Matrices · 4.2 Determinants and singularity
+
+- Added `/lessons/9231/fp1/determinants-singularity` and linked `fp1_matrices_determinants`. Students delete rows and columns, transpose an array, choose a short expansion and track how row changes affect a determinant. Two parameter families contrast real singular values with a positive minimum.
+- FP1 SoW table 9, row 3 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by comparing signed expansions with direct determinants and solving the resulting parameter equations. Compared 29,580 earlier prompts and 5 FP1 bank files. Checked 1,889 activity keys, 216 SVG states, 76 Night settings, 36 touch positions and 100 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,011 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 44 mappings and 22 local table checksums matched.

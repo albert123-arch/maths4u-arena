@@ -352,6 +352,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/polar-mixed-problems",id:"fp1PolarMixed",anchor:"show",topic:"fp1_polar_mixed"},
   {programme:"9231",paper:"fp1",section:"4.1",name:"Matrix operations",
     path:"/lessons/9231/fp1/matrix-operations",id:"fp1MatrixOperations",anchor:"show",topic:"fp1_matrices_operations"},
+  {programme:"9231",paper:"fp1",section:"4.2",name:"Determinants and singularity",
+    path:"/lessons/9231/fp1/determinants-singularity",id:"fp1Determinants",anchor:"show",topic:"fp1_matrices_determinants"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

@@ -613,6 +613,7 @@ import {fp1PolarBetweenLabs} from "./public-fp1-polar-between-curves-tools";
 import {fp1PolarConditionsLabs} from "./public-fp1-polar-area-conditions-tools";
 import {fp1PolarMixedLabs} from "./public-fp1-polar-mixed-problems-tools";
 import {fp1MatrixOperationsLabs} from "./public-fp1-matrix-operations-tools";
+import {fp1DeterminantsLabs} from "./public-fp1-determinants-singularity-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1272,6 +1273,7 @@ export const activities={
   ...fp1PolarConditionsLabs,
   ...fp1PolarMixedLabs,
   ...fp1MatrixOperationsLabs,
+  ...fp1DeterminantsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
