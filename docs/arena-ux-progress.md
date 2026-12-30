@@ -5743,3 +5743,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 7, row 3 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by exact ray tables, interval and derivative checks, symmetry tests and Cartesian limits. Compared 29,310 earlier prompts and 5 FP1 bank files. Checked 1,844 activity keys, 348 SVG states, 98 Night settings, 58 touch positions and 139 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,991 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Polar coordinates · 5.4 Circles, cardioids and petals
+
+- Added `/lessons/9231/fp1/polar-circles-cardioids-petals` and linked `fp1_polar_families`. Moving a diameter distinguishes two circles of equal size. Students change a constant across the cusp threshold and compare the positive sectors of a sine curve with the extra petals from an absolute value.
+- FP1 SoW table 7, row 3 and §1.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by completing squares, rotating and reflecting exact points, checking zeros and counting positive trigonometric intervals. Compared 29,340 earlier prompts and 5 FP1 bank files. Checked 1,849 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 116 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,993 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

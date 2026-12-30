@@ -164,6 +164,7 @@ import {fp1RationalMixedDeck} from "../../src/lib/public-fp1-rational-mixed-prob
 import {fp1PolarCoordinatesDeck} from "../../src/lib/public-fp1-polar-coordinate-system-deck";
 import {fp1PolarEquationsDeck} from "../../src/lib/public-fp1-polar-cartesian-equations-deck";
 import {fp1PolarSketchesDeck} from "../../src/lib/public-fp1-sketching-polar-curves-deck";
+import {fp1PolarFamiliesDeck} from "../../src/lib/public-fp1-polar-circles-cardioids-petals-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2949,6 +2950,42 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1PolarFamiliesDeck,"Question 1 of 6",[
+  [1,[6,1,2],/Pole inside/],[6,[6,1,2],/Cusp at 3π\/2/],
+  [11,[4,1,2],/No contact. Allowed radii from 2 to 6/],[16,[6,1,2],/Petals = 6/],[21,[6,1,2],/Petals = 4/]
+]);
+
+test("9231 FP1 5.4 touch draw only allowed petals and compare two rays with a cusp",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1PolarFamiliesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1PolarFamiliesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Centre the circle at the pole");await expect(report).toContainText("Centre = (0, 0).");
+  await visit(6);await expect(svg.locator("[data-radius]")).toHaveCount(0);
+  await tap("Turn the curve upwards");await expect(report).toContainText("Cusp at 3π/2.");
+  await visit(11);await expect(report).toContainText("Cusp.");await touch(50);
+  await expect(svg.locator("[data-polar-guide]")).toHaveCount(2);
+  await visit(16);await touch(390);await expect(svg.locator("[data-polar-curve]")).toHaveCount(6);
+  await tap("Change cosine to sine");await expect(report).toContainText("First tip at π/12.");
+  await visit(21);await expect(svg.locator("[data-polar-curve]")).toHaveCount(2);
+  await tap("Take the absolute value");await expect(svg.locator("[data-polar-curve]")).toHaveCount(4);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
