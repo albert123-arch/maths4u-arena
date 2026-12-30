@@ -3,6 +3,25 @@ import {valueAt} from "@/lib/public-fp1-roots";
 import s from "./curve-plane.module.css";
 import {copper} from "./am-vector-plane";
 
+export function RatioGrid({p}:{p:Extract<ProofPanel,{kind:"ratios"}>}){
+  const {roots,values,diagonal}=p;
+  return <>
+    <text x="220" y="62">Row divided by column</text>
+    {roots.map((v,i)=><g key={i}>
+      <text x={135+100*i} y="100">{v}</text>
+      <text x="48" y={148+62*i}>{v}</text>
+      {values[i].map((value,j)=>{
+        const removed=i===j&&!diagonal;
+        return <g key={j} transform={"translate("+(135+100*j)+" "+(142+62*i)+")"} data-ratio-included={!removed}>
+          <rect x="-45" y="-26" width="90" height="52" rx="7" fill={copper} fillOpacity={removed?0:.1}
+            stroke={removed?"currentColor":copper} strokeDasharray={removed?"4 3":""}/>
+          <text y="6" textDecoration={removed?"line-through":"none"}>{value}</text>
+        </g>;
+      })}
+    </g>)}
+  </>;
+}
+
 export function RootSelection({p}:{p:Extract<ProofPanel,{kind:"selection"}>}){
   const {roots,chosen,value,total}=p;
   const points=roots.length===3?[[220,88],[350,215],[90,215]]:[[96,88],[344,88],[344,217],[96,217]];

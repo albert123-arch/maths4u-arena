@@ -5610,3 +5610,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 5, row 2 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with direct polynomial expansion, all combinations of roots and derivative tests for multiplicity. Compared 28,740 earlier prompts and 4 FP1 bank files. Checked 1,749 activity keys, 228 SVG states, 78 Night settings, 38 touch positions and 91 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 1,946 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Roots of polynomial equations · 1.3 Symmetric functions of roots
+
+- Added `/lessons/9231/fp1/symmetric-functions` and linked `fp1_roots_symmetric_sums`. The six permutations test symmetry, bars isolate the mixed contributions in squares and cubes, and a grid distinguishes the six ordered ratios from its three diagonal entries. The reciprocal model checks for a zero denominator.
+- FP1 SoW table 5, row 2 and §1.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by exact expansion, independent evaluation on the roots and enumeration of all ordered ratios. Compared 28,770 earlier prompts and 4 FP1 bank files. Checked 1,754 activity keys, 276 SVG states, 86 Night settings, 46 touch positions and 100 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 1,948 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 65 mappings and 22 local table checksums matched.

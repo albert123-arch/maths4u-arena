@@ -1,7 +1,7 @@
 import type {Activity,ActivityProps} from "@/lib/public-activities";
 import {listFrom,reachable,type ProofPanel,type ProofTrial} from "@/lib/public-fp1-proof";
 import {LessonFormula} from "../lesson-formula";
-import {RootPlot,RootSelection} from "./fp1-root-plot";
+import {RootPlot,RootSelection,RatioGrid} from "./fp1-root-plot";
 import {RailPlot,Modes,jade,copper,paper} from "./am-vector-plane";
 import s from "./curve-plane.module.css";
 
@@ -284,7 +284,7 @@ export function ProofLab({trial:t,activity,values,change}:{
     <RailPlot title={t.title} desc={t.title+". "+t.guide+" "+t.caption+". "+t.report}
       lo={lo} hi={hi} probe={k} move={i=>change(0,i)} caption={t.caption}>
       {p.kind==="steps"?<Steps p={p}/>:p.kind==="square"?<Square side={p.side} corner={p.corner}/>:
-        p.kind==="selection"?<RootSelection p={p}/>:p.kind==="polynomial"?<RootPlot p={p}/>:p.kind==="coefficients"?<Coefficients p={p}/>:p.kind==="cancel"?<Cancellation p={p}/>:p.kind==="range"?<Range p={p}/>:p.kind==="groups"?<Groups p={p}/>:p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
+        p.kind==="ratios"?<RatioGrid p={p}/>:p.kind==="selection"?<RootSelection p={p}/>:p.kind==="polynomial"?<RootPlot p={p}/>:p.kind==="coefficients"?<Coefficients p={p}/>:p.kind==="cancel"?<Cancellation p={p}/>:p.kind==="range"?<Range p={p}/>:p.kind==="groups"?<Groups p={p}/>:p.kind==="bars"?<Bars p={p}/>:p.kind==="cubeSquare"?<CubeSquare p={p}/>:
         p.kind==="cycle"?<Cycle p={p}/>:p.kind==="matrices"?<Matrices p={p}/>:p.kind==="bounds"?<Bounds p={p}/>:p.kind==="compare"?<Comparison p={p}/>:p.kind==="residues"?<Residues p={p}/>:<Plot p={p}/>}
     </RailPlot>
     <p>{t.guide}</p>

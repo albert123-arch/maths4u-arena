@@ -145,6 +145,7 @@ import {fp1SeriesConvergenceDeck} from "../../src/lib/public-fp1-series-converge
 import {fp1SeriesMixedDeck} from "../../src/lib/public-fp1-summation-mixed-deck";
 import {fp1RootsQuadraticDeck} from "../../src/lib/public-fp1-quadratic-roots-deck";
 import {fp1RootsCubicQuarticDeck} from "../../src/lib/public-fp1-cubic-quartic-roots-deck";
+import {fp1RootsSymmetricDeck} from "../../src/lib/public-fp1-symmetric-functions-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2930,6 +2931,60 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RootsSymmetricDeck,"Squares, reciprocals and reality",[
+  [1,[6,1,2],/Original = -3. Current = 2. Order matters/],
+  [6,[6,1,2],/Squares = 41. Mixed = -16. Square of sum = 25/],
+  [11,[6,1,2],/Actual = 209. Trial = 245. Correction = -36/],
+  [16,[6,1,2],/Product = -36. Reciprocal sum = 1/],
+  [21,[6,1,2],/Included = 9. Sum = 10\/3. Full sum = 10\/3/]
+]);
+
+test("9231 FP1 1.3 touch tests symmetry, exposes mixed terms and rejects division by zero",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RootsSymmetricDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RootsSymmetricDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);
+  await touch(186);
+  await expect(report).toContainText("Current = -5. Equal here.");
+  await tap("Compare a difference");
+  await expect(report).toContainText("Current = 3. Order matters.");
+  await visit(6);
+  await tap("Show twice the pair products");
+  await expect(svg).toContainText("Bar total = -10");
+  await visit(11);
+  await tap("Omit the triple correction");
+  await expect(report).toContainText("Actual = 20. Trial = 38.");
+  await touch(186);
+  await expect(report).toContainText("Correction = 0.");
+  await visit(16);
+  await tap("Use four roots");
+  await expect(report).toContainText("Reciprocal sum = 13/12.");
+  await touch(163);
+  await expect(report).toContainText("not defined");
+  await visit(21);
+  await expect(svg.locator("[data-ratio-included=true]")).toHaveCount(6);
+  await expect(report).toContainText("Sum = -4/3.");
+  await tap("Include the diagonal");
+  await expect(svg.locator("[data-ratio-included=true]")).toHaveCount(9);
+  await expect(report).toContainText("Sum = 5/3.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
