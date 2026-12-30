@@ -5834,3 +5834,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 9, row 4 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using unit images, displacement ratios, determinants and both signs of area equations. Compared 29,700 earlier prompts and 5 FP1 bank files. Checked 1,909 activity keys, 222 SVG states, 77 Night settings, 37 touch positions and 105 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,020 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Matrices · 4.7 Combined and inverse transformations
+
+- Added `/lessons/9231/fp1/combined-inverse-transformations` and linked `fp1_matrices_composition`. Students reverse successive actions, turn two mirrors, distinguish independent data from dependent data and recover vertices and areas from a given image.
+- FP1 SoW table 9, rows 3 and 4 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by applying the component maps separately and checking both basis reconstruction and inverse area factors. Compared 29,730 earlier prompts and 5 FP1 bank files. Checked 1,914 activity keys, 162 SVG states, 67 Night settings, 27 touch positions and 146 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,022 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 7 mappings and 22 local table checksums matched.

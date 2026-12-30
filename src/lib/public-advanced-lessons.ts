@@ -362,6 +362,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/rotations-reflections",id:"fp1PlaneMaps",anchor:"show",topic:"fp1_matrices_plane_maps"},
   {programme:"9231",paper:"fp1",section:"4.6",name:"Enlargements, stretches and shears",
     path:"/lessons/9231/fp1/stretches-shears",id:"fp1StretchesShears",anchor:"show",topic:"fp1_matrices_stretches_shears"},
+  {programme:"9231",paper:"fp1",section:"4.7",name:"Combined and inverse transformations",
+    path:"/lessons/9231/fp1/combined-inverse-transformations",id:"fp1Compositions",anchor:"show",topic:"fp1_matrices_composition"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
