@@ -193,6 +193,7 @@ import {fp2ImplicitProductsDeck} from "../../src/lib/public-fp2-implicit-differe
 import {fp2ImplicitSecondDeck} from "../../src/lib/public-fp2-implicit-second-derivatives-deck";
 import {fp2ParametricDerivativesDeck} from "../../src/lib/public-fp2-parametric-differentiation-deck";
 import {fp2HyperbolicDerivativesDeck} from "../../src/lib/public-fp2-hyperbolic-derivatives-deck";
+import {fp2InverseDerivativesDeck} from "../../src/lib/public-fp2-inverse-derivatives-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2978,6 +2979,39 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2InverseDerivativesDeck,"Question 1 of 6",[
+  [1,[4,1,2],/Slope Vertical. Input 1/],[6,[4,1,2],/Slope 0.2/],[11,[3,1,2],/Slope 1.6162/],
+  [16,[4,1,2],/Slope 5.5556/],[21,[4,1,2],/Slope 1.4436/]
+]);
+
+test("9231 FP2 3.5 touch identify endpoints and reciprocal slopes on principal branches",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2InverseDerivativesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2InverseDerivativesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Use inverse cosine");await expect(report).toContainText("Slope -1.");
+  await touch(390);await expect(report).toContainText("Slope Vertical.");
+  await visit(6);await touch(390);await expect(report).toContainText("Slope 0.4472.");
+  await visit(11);await tap("Halve the horizontal scale");await expect(report).toContainText("Slope Vertical. Input 0.5.");
+  await visit(16);await tap("Double the inner rate");await expect(report).toContainText("Slope 2.");
+  await visit(21);await tap("Subtract the radical");await touch(50);await expect(report).toContainText("Slope -1.4436.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
