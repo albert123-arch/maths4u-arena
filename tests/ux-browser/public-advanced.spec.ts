@@ -147,6 +147,7 @@ import {fp1RootsQuadraticDeck} from "../../src/lib/public-fp1-quadratic-roots-de
 import {fp1RootsCubicQuarticDeck} from "../../src/lib/public-fp1-cubic-quartic-roots-deck";
 import {fp1RootsSymmetricDeck} from "../../src/lib/public-fp1-symmetric-functions-deck";
 import {fp1RootsPowerSumsDeck} from "../../src/lib/public-fp1-power-sums-recurrences-deck";
+import {fp1RootsLinearDeck} from "../../src/lib/public-fp1-linear-root-transformations-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2932,6 +2933,43 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1RootsLinearDeck,"Scale both roots",[
+  [1,[6,1,2],/10, 4, 0. Sum = 14/],[6,[6,1,2],/Trial = -7, -2. Wrong direction/],
+  [11,[6,1,2],/Coefficients = 1, 6, -144, -864/],[16,[6,1,2],/New sum = -6. Square coefficient = 6/],
+  [21,[6,1,2],/New sum = 38. Constant = -1728/]
+]);
+
+test("9231 FP1 1.5 touch reverse the order, remove a term and change the composition",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1RootsLinearDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1RootsLinearDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await expect(svg.locator("[data-root-image]")).toHaveCount(3);
+  await tap("Use a negative scale");await expect(report).toContainText("7, 1, -3. Sum = 5.");
+  await touch(50);await expect(report).toContainText("4, -2, -6.");
+  await visit(6);await tap("Use the forward substitution");await expect(report).toContainText("Trial = -3, 2. Wrong direction.");
+  await touch(50);await expect(report).toContainText("Trial = -1, 4. Correct.");
+  await visit(11);await tap("Negate the factor");await expect(report).toContainText("1, 2, -16, -32.");
+  await visit(16);await touch(220);await expect(report).toContainText("Square coefficient = 0. Centred.");
+  await tap("Use a second cubic");await expect(report).toContainText("New sum = 3.");
+  await visit(21);await tap("Add before doubling");await expect(report).toContainText("New sum = 8. Constant = 32.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

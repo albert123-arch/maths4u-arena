@@ -3,6 +3,28 @@ import {valueAt} from "@/lib/public-fp1-roots";
 import s from "./curve-plane.module.css";
 import {copper} from "./am-vector-plane";
 
+export function RootMap({p}:{p:Extract<ProofPanel,{kind:"rootMap"}>}){
+  const {roots,images,labels,order}=p,centre=(h:number)=>105+179*h/(roots.length-1);
+  return <>
+    <text x="76" y="61">Old root</text>
+    <text x="351" y="61">New value</text>
+    {roots.map((x,i)=>{
+      const a=centre(i),b=centre(order.indexOf(i)),missing=images[i]===null;
+      const colour=i%2?copper:"currentColor";
+      return <g key={i} data-root-image={labels[i]}>
+        <rect x="30" y={a-20} width="92" height="40" rx="9" fill={colour} fillOpacity=".08" stroke={colour}/>
+        <text x="76" y={a+6}>{x}</text>
+        <path d={"M126 "+a+"C195 "+a+" 210 "+b+" 279 "+b} stroke={colour} strokeWidth="2.5"
+          strokeDasharray={missing?"2 5":i%2?"8 4":""} fill="none"/>
+        <path d={"M271 "+(b-7)+"l9 7-9 7"} stroke={colour} strokeWidth="2.5" fill="none"/>
+        <rect x="286" y={b-20} width="130" height="40" rx="9" fill={colour} fillOpacity=".08" stroke={colour}
+          strokeDasharray={missing?"3 4":""}/>
+        <text x="351" y={b+6}>{labels[i]}</text>
+      </g>;
+    })}
+  </>;
+}
+
 export function RatioGrid({p}:{p:Extract<ProofPanel,{kind:"ratios"}>}){
   const {roots,values,diagonal}=p;
   return <>

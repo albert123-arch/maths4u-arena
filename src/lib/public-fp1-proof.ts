@@ -1,6 +1,7 @@
 export type ProofRow=[string,string,string];
 export type Matrix2=[number,number,number,number];
 export type ProofPanel=
+  |{kind:"rootMap";roots:number[];images:(number|null)[];labels:string[];order:number[]}
   |{kind:"steps";from:number;to:number;stride:1|2;seeds:number[];focus:number}
   |{kind:"square";side:number;corner:boolean}
   |{kind:"ratios";roots:number[];values:string[][];diagonal:boolean}

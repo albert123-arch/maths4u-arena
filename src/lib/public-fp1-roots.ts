@@ -21,6 +21,25 @@ export function polynomialTex(coefficients:number[],variable="x"){
   }).join("")||"0";
 }
 export const realGraph=(coefficients:number[],real:number[])=>({kind:"polynomial" as const,coefficients,real});
+// Substitute x = (u*y + v)/(w*y + z) and clear the full denominator.
+// Keep a leading zero so a lost finite root is visible to the caller.
+export function substituteRatio(coefficients:number[],u:number,v:number,w:number,z:number){
+  const times=(row:number[],a:number,b:number)=>{
+    const out=Array<number>(row.length+1).fill(0);
+    row.forEach((c,h)=>{out[h]+=a*c;out[h+1]+=b*c});
+    return out;
+  };
+  let row=[coefficients[0]],den=[1];
+  for(const c of coefficients.slice(1)){
+    den=times(den,w,z);
+    row=times(row,u,v).map((a,h)=>a+c*den[h]||0);
+  }
+  return row;
+}
+export function rootMap(roots:number[],images:(number|null)[],labels=images.map(v=>v===null?"Undefined":String(v))){
+  const order=images.map((_,i)=>i).sort((a,b)=>(images[a]??Infinity)-(images[b]??Infinity)||a-b);
+  return {kind:"rootMap" as const,roots,images,labels,order};
+}
 export function rootProducts(roots:number[],size:number){
   const parts:{chosen:number[];label:string;value:number}[]=[];
   function extend(first:number,chosen:number[],value:number){
