@@ -368,6 +368,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp1/invariant-points",id:"fp1InvariantPoints",anchor:"show",topic:"fp1_matrices_fixed_points"},
   {programme:"9231",paper:"fp1",section:"4.9",name:"Invariant lines",
     path:"/lessons/9231/fp1/invariant-lines",id:"fp1InvariantLines",anchor:"show",topic:"fp1_matrices_invariants"},
+  {programme:"9231",paper:"fp1",section:"4.10",name:"Mixed examination problems",
+    path:"/lessons/9231/fp1/matrix-mixed-problems",id:"fp1MixedMatrices",anchor:"show",topic:"fp1_matrices_mixed"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

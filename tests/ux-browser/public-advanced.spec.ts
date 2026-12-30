@@ -180,6 +180,7 @@ import {fp1StretchesShearsDeck} from "../../src/lib/public-fp1-stretches-shears-
 import {fp1CompositionsDeck} from "../../src/lib/public-fp1-combined-inverse-transformations-deck";
 import {fp1InvariantPointsDeck} from "../../src/lib/public-fp1-invariant-points-deck";
 import {fp1InvariantLinesDeck} from "../../src/lib/public-fp1-invariant-lines-deck";
+import {fp1MixedMatricesDeck} from "../../src/lib/public-fp1-matrix-mixed-problems-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2965,6 +2966,39 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp1MixedMatricesDeck,"Mixed examination problems · 1",[
+  [1,[3,1,2],/Entry 2, 2 gives 3. det\(AB\) = 9/],[6,[3,1,2],/AC = 3I. Divide C by 3/],
+  [11,[2,1,2],/SR sends P to \(1, 1\)/],[16,[2,1,2],/Preserved. Area 3/],[21,[4,1,2],/Different line. Area factor 0/]
+]);
+
+test("9231 FP1 4.10 touch carry an algebra check through to an area and an invariant line",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp1MixedMatricesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp1MixedMatricesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Change the top right sign");await expect(report).toContainText("Entry 1, 2 gives 3.");
+  await visit(6);await tap("Increase the last diagonal entry");await touch(390);await expect(report).toContainText("AC = 3I.");
+  await visit(11);await tap("Reflect first");await expect(report).toContainText("SR sends P to (1, 1)");
+  await visit(16);await expect(report).toContainText("Collapsed.");await touch(220);await expect(report).toContainText("Reversed.");
+  await visit(21);await tap("Give the line intercept one");await expect(report).toContainText("Invariant line.");
+  await touch(390);await expect(report).toContainText("Different line.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -5855,3 +5855,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP1 SoW table 9, row 5 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving direction and offset equations, checking image coverage and independently computing the transformed points. Compared 29,790 earlier prompts and 5 FP1 bank files. Checked 1,924 activity keys, 150 SVG states, 65 Night settings, 25 touch positions and 155 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,026 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 56 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP1 Matrices · 4.10 Mixed examination problems
+
+- Added `/lessons/9231/fp1/matrix-mixed-problems` and linked `fp1_matrices_mixed`. Five investigations trace a rectangular product, construct an inverse from a polynomial, exchange a shear and reflection, identify collapse and fit an invariant family.
+- FP1 SoW table 9, rows 2–5 and §1.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using symbolic products, concrete order-three witnesses, transformed directions and both signed area equations. Compared 29,820 earlier prompts and 5 FP1 bank files. Checked 1,929 activity keys, 150 SVG states, 65 Night settings, 25 touch positions and 153 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,028 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 8 mappings and 22 local table checksums matched.
