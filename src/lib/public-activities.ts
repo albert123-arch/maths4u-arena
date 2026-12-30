@@ -638,6 +638,7 @@ import {fp2InverseDerivativesLabs} from "./public-fp2-inverse-derivatives-tools"
 import {fp2MaclaurinDerivationLabs} from "./public-fp2-maclaurin-derivation-tools";
 import {fp2StandardExpansionsLabs} from "./public-fp2-standard-expansions-tools";
 import {fp2ImplicitSeriesLabs} from "./public-fp2-implicit-series-tools";
+import {fp2DifferentiationMixedLabs} from "./public-fp2-differentiation-mixed-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1322,6 +1323,7 @@ export const activities={
   ...fp2MaclaurinDerivationLabs,
   ...fp2StandardExpansionsLabs,
   ...fp2ImplicitSeriesLabs,
+  ...fp2DifferentiationMixedLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

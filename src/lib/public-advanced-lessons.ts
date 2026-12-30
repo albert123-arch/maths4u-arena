@@ -402,6 +402,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/standard-expansions",id:"fp2StandardExpansions",anchor:"show",topic:"fp2_differentiation_standard_expansions"},
   {programme:"9231",paper:"fp2",section:"3.8",name:"Maclaurin series by successive implicit differentiation",
     path:"/lessons/9231/fp2/implicit-series",id:"fp2ImplicitSeries",anchor:"show",topic:"fp2_differentiation_implicit_series"},
+  {programme:"9231",paper:"fp2",section:"3.9",name:"Mixed examination problems",
+    path:"/lessons/9231/fp2/differentiation-mixed",id:"fp2DifferentiationMixed",anchor:"show",topic:"fp2_differentiation_mixed"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

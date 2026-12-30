@@ -5974,3 +5974,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 4, row 4 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by repeated implicit differentiation, exact coefficients and substitution. Compared 30,300 earlier prompts and 4 FP2 bank files. Checked 2,009 activity keys, 282 SVG states, 87 Night settings, 47 touch positions and 170 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,060 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-30 · 9231 FP2 Differentiation · 3.9 Mixed examination problems
+
+- Added `/lessons/9231/fp2/differentiation-mixed` and linked `fp2_differentiation_mixed`. Five linked problem sets connect implicit and parametric derivatives, hyperbolic elimination, inverse functions and Maclaurin coefficients. Students compare tangent and quadratic approximations.
+- FP2 SoW table 4, rows 2–4 and §2.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by independent implicit and parametric differentiation, derivative identities and local expansions. Compared 30,330 earlier prompts and 4 FP2 bank files. Checked 2,014 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 176 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,062 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.

@@ -197,6 +197,7 @@ import {fp2InverseDerivativesDeck} from "../../src/lib/public-fp2-inverse-deriva
 import {fp2MaclaurinDerivationDeck} from "../../src/lib/public-fp2-maclaurin-derivation-deck";
 import {fp2StandardExpansionsDeck} from "../../src/lib/public-fp2-standard-expansions-deck";
 import {fp2ImplicitSeriesDeck} from "../../src/lib/public-fp2-implicit-series-deck";
+import {fp2DifferentiationMixedDeck} from "../../src/lib/public-fp2-differentiation-mixed-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2982,6 +2983,39 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2DifferentiationMixedDeck,"Question 1 of 6",[
+  [1,[5,1,2],/Second 1.4929/],[6,[2,1,2],/Vertical/],[11,[2,1,2],/First 3. Second 4/],
+  [16,[4,1,2],/Second 12.3457/],[21,[4,1,2],/Second 14.7781/]
+]);
+
+test("9231 FP2 3.9 touch follow linked local terms in five differentiation problems",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2DifferentiationMixedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2DifferentiationMixedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  await visit(1);await tap("Choose the lower root");await expect(report).toContainText("Second 0.336.");
+  await visit(6);await expect(report).toContainText("Vertical.");
+  await tap("Exchange x and y");await expect(report).toContainText("Stationary.");
+  await visit(11);await tap("Double the argument of cosh");await expect(report).toContainText("First 3. Second 4.");
+  await visit(16);await touch(220);await expect(report).toContainText("First 1. Second 0.");
+  await visit(21);await tap("Use hyperbolic cosine");await expect(report).toContainText("First 1. Second 2.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
