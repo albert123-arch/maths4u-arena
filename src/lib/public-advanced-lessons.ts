@@ -506,6 +506,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/successive-impacts",id:"fmSuccessive",anchor:"show",topic:"fm_momentum_successive"},
   {programme:"9231",paper:"fm",section:"6.7",name:"Multiple Surfaces and Repeated Rebounds",
     path:"/lessons/9231/fm/multiple-surfaces-and-rebounds",id:"fmRebounds",anchor:"show",topic:"fm_momentum_walls"},
+  {programme:"9231",paper:"fm",section:"6.8",name:"Combined Mechanics and Exam Modelling",
+    path:"/lessons/9231/fm/combined-mechanics",id:"fmCombined",anchor:"show",topic:"fm_momentum_combined"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

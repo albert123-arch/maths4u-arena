@@ -690,6 +690,7 @@ import {fmSphereImpactsLabs} from "./public-fm-oblique-sphere-impacts-tools";
 import {fmAdvancedObliqueLabs} from "./public-fm-advanced-oblique-impacts-tools";
 import {fmSuccessiveLabs} from "./public-fm-successive-impacts-tools";
 import {fmReboundsLabs} from "./public-fm-multiple-surfaces-and-rebounds-tools";
+import {fmCombinedLabs} from "./public-fm-combined-mechanics-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1426,6 +1427,7 @@ export const activities={
   ...fmAdvancedObliqueLabs,
   ...fmSuccessiveLabs,
   ...fmReboundsLabs,
+  ...fmCombinedLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
