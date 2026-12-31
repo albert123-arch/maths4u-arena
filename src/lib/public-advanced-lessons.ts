@@ -446,6 +446,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/infinite-complex-summations",id:"fp2InfiniteComplexSums",anchor:"show",topic:"fp2_complex_infinite"},
   {programme:"9231",paper:"fp2",section:"5.9",name:"Binomial summations",
     path:"/lessons/9231/fp2/binomial-summations",id:"fp2BinomialSums",anchor:"show",topic:"fp2_complex_binomial"},
+  {programme:"9231",paper:"fp2",section:"5.10",name:"Mixed examination problems",
+    path:"/lessons/9231/fp2/mixed-complex-problems",id:"fp2LinkedComplex",anchor:"show",topic:"fp2_complex_mixed"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

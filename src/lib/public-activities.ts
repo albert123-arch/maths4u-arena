@@ -660,6 +660,7 @@ import {fp2UnityRootsLabs} from "./public-fp2-roots-of-unity-tools";
 import {fp2FiniteComplexSumsLabs} from "./public-fp2-finite-complex-summations-tools";
 import {fp2InfiniteComplexSumsLabs} from "./public-fp2-infinite-complex-summations-tools";
 import {fp2BinomialSumsLabs} from "./public-fp2-binomial-summations-tools";
+import {fp2LinkedComplexLabs} from "./public-fp2-mixed-complex-problems-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1366,6 +1367,7 @@ export const activities={
   ...fp2FiniteComplexSumsLabs,
   ...fp2InfiniteComplexSumsLabs,
   ...fp2BinomialSumsLabs,
+  ...fp2LinkedComplexLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
