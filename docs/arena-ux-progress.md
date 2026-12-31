@@ -6197,3 +6197,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 8, row 4 and §2.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using symbolic integer powers, inverse products, recurrence checks and exact initial-vector calculations. Compared 31,230 earlier prompts and 5 FP2 bank files. Checked 2,164 activity keys, 162 SVG states, 67 Night settings, 27 touch positions and 149 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,122 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 44 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Matrices · 2.9 Characteristic equations and the Cayley-Hamilton theorem
+
+- Added `/lessons/9231/fp2/cayley-hamilton` and linked `fp2_matrices2_cayley`. Five matrix boards test the constant term, successive quadratic and cubic reductions, inverse divisors and products in both orders.
+- FP2 SoW table 8, row 5 and §2.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using polynomial division and exact matrix products for every reduction, inverse and transformed vector. Compared 31,260 earlier prompts and 5 FP2 bank files. Checked 2,169 activity keys, 162 SVG states, 67 Night settings, 27 touch positions and 160 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,124 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 38 mappings and 22 local table checksums matched.
