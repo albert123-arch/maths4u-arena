@@ -450,6 +450,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/mixed-complex-problems",id:"fp2LinkedComplex",anchor:"show",topic:"fp2_complex_mixed"},
   {programme:"9231",paper:"fp2",section:"2.1",name:"Matrix equations and systems of three equations",
     path:"/lessons/9231/fp2/matrix-equations-and-systems",id:"fp2MatrixSystems",anchor:"show",topic:"fp2_matrices2_systems"},
+  {programme:"9231",paper:"fp2",section:"2.2",name:"Consistency and geometrical interpretation",
+    path:"/lessons/9231/fp2/consistency-and-geometry",id:"fp2SystemGeometry",anchor:"show",topic:"fp2_matrices2_consistency"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

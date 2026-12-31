@@ -662,6 +662,7 @@ import {fp2InfiniteComplexSumsLabs} from "./public-fp2-infinite-complex-summatio
 import {fp2BinomialSumsLabs} from "./public-fp2-binomial-summations-tools";
 import {fp2LinkedComplexLabs} from "./public-fp2-mixed-complex-problems-tools";
 import {fp2MatrixSystemsLabs} from "./public-fp2-matrix-equations-and-systems-tools";
+import {fp2SystemGeometryLabs} from "./public-fp2-consistency-and-geometry-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1370,6 +1371,7 @@ export const activities={
   ...fp2BinomialSumsLabs,
   ...fp2LinkedComplexLabs,
   ...fp2MatrixSystemsLabs,
+  ...fp2SystemGeometryLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
