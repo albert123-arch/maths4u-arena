@@ -6232,3 +6232,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 9, row 3 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by substituting all families, testing independence, comparing gradients and checking the coefficients, root cases and oscillation periods. Compared 31,380 earlier prompts and 5 FP2 bank files. Checked 2,189 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 130 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,132 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Differential equations · 6.4 Polynomial and exponential particular integrals
+
+- Added `/lessons/9231/fp2/polynomial-exponential-particular-integrals` and linked `fp2_ode_forcing`. Five pairs of curves compare a fixed particular integral with solutions shifted by a complementary term.
+- FP2 SoW table 9, row 3 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by matching polynomial and exponential coefficients, testing homogeneous additions and substituting the complete solutions and initial data. Compared 31,410 earlier prompts and 5 FP2 bank files. Checked 2,194 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 164 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,134 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 65 mappings and 22 local table checksums matched.
