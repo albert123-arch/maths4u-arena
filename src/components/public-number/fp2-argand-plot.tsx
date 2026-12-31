@@ -12,7 +12,7 @@ export function ArgandGraph({p}:{p:ArgandPlot}){
     <path className={s.axis} d="M92 178H348m-6 -5 6 5 -6 5M220 303V53m-5 6 5 -6 5 6"/>
     <text x="373" y="184">Re</text><text x="220" y="43">Im</text>
     <text x="106" y="314">{-r}</text><text x="334" y="314">{r}</text>
-    <text x="84" y="69">{r}</text><text x="84" y="298">{-r}</text>
+    <text x={r<10?84:60} y="69">{r}</text><text x={r<10?84:60} y="298">{-r}</text>
     {rings.map((radius,k)=><circle key={k} cx="220" cy="178" r={radius*scale} stroke="currentColor" strokeDasharray="4 5" fill="none" opacity=".52"/>)}
     {trail.length>1&&<polyline points={trail.map(pair).join(" ")} stroke={jade} strokeWidth="2" fill="none" strokeDasharray="4 3"/>}
     {trail.map(([x,y],k)=><circle key={k} data-step={k} cx={X(x)} cy={Y(y)} r="3.3" fill={jade}/>)}
