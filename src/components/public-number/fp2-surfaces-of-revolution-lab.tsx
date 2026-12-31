@@ -45,8 +45,14 @@ function Wireframe({p,turn}:{p:Surface;turn:number}){
 }
 
 export default function FP2SurfacesOfRevolutionLab({model,values,change}:ActivityProps<FP2SurfacesOfRevolutionModel>){
-  const [turn,band,extended,view]=values;
   const p=surfaceTrial(model,values),flag=fp2SurfacesOfRevolutionLabs[model].fields[2][0];
+  return <RotatingSurface p={p} flag={flag} values={values} change={change}/>;
+}
+
+export function RotatingSurface({p,flag,values,change}:{
+  p:Surface;flag:string;values:ActivityProps["values"];change:ActivityProps["change"];
+}){
+  const [turn,band,extended,view]=values;
   const axis=p.axis+"-axis",caption=axis+"   Radius "+display(p.r);
   return <div className={s.lab}>
     <p><LessonFormula tex={p.formula}/></p>

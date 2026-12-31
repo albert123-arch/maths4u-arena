@@ -426,6 +426,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/rectangle-estimates-and-bounds-for-sums",id:"fp2RectangleBounds",anchor:"show",topic:"fp2_integration_rectangles"},
   {programme:"9231",paper:"fp2",section:"4.11",name:"Limits of sums and convergence",
     path:"/lessons/9231/fp2/limits-of-sums-and-convergence",id:"fp2LimitsOfSums",anchor:"show",topic:"fp2_integration_limits"},
+  {programme:"9231",paper:"fp2",section:"4.12",name:"Mixed examination problems",
+    path:"/lessons/9231/fp2/integration-mixed-examination-problems",id:"fp2MixedIntegration",anchor:"show",topic:"fp2_integration_mixed"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

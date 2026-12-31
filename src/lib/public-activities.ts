@@ -650,6 +650,7 @@ import {fp2ParametricPolarArcLengthLabs} from "./public-fp2-parametric-and-polar
 import {fp2SurfacesOfRevolutionLabs} from "./public-fp2-surfaces-of-revolution-tools";
 import {fp2RectangleBoundsLabs} from "./public-fp2-rectangle-estimates-and-bounds-for-sums-tools";
 import {fp2LimitsOfSumsLabs} from "./public-fp2-limits-of-sums-and-convergence-tools";
+import {fp2MixedIntegrationLabs} from "./public-fp2-integration-mixed-examination-problems-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1346,6 +1347,7 @@ export const activities={
   ...fp2SurfacesOfRevolutionLabs,
   ...fp2RectangleBoundsLabs,
   ...fp2LimitsOfSumsLabs,
+  ...fp2MixedIntegrationLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
