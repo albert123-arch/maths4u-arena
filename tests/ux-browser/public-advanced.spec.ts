@@ -250,6 +250,7 @@ import {fmAdvancedObliqueDeck} from "../../src/lib/public-fm-advanced-oblique-im
 import {fmSuccessiveDeck} from "../../src/lib/public-fm-successive-impacts-deck";
 import {fmReboundsDeck} from "../../src/lib/public-fm-multiple-surfaces-and-rebounds-deck";
 import {fmCombinedDeck} from "../../src/lib/public-fm-combined-mechanics-deck";
+import {fmMomentsDeck} from "../../src/lib/public-fm-moments-and-equilibrium-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3035,6 +3036,56 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmMomentsDeck,"Question 1 of 29",[
+  [1,[5,1,1,2],/Signed moment = 4 N m/],
+  [6,[5,1,1,2],/Signed moment = 15 N m/],
+  [11,[5,1,1,2],/Signed moment = 6 N m/],
+  [16,[5,1,1,2],/Signed moment = -23 N m/],
+  [21,[5,1,1,2],/Signed moment = 8 N m/]
+]);
+
+test("9231 FM 2.1 touch vary the pivot and verify signed forces and moments",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fmMomentsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmMomentsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Point the force upwards","Shift O to x = 2","Signed moment = 4 N m"],
+    [6,"Reverse the horizontal part","Raise the point by 1 m","Signed moment = 15 N m"],
+    [11,"Halve the upward force","Move O to the far end","Signed moment = 6 N m"],
+    [16,"Remove force B","Shift W to x = 3","Signed moment = -23 N m"],
+    [21,"Move the load to x = 2","Add 2 N at A","Signed moment = 8 N m"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);await touch(156.25);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await expect(svg).toContainText("Pivot O");
+    if(n===6)await expect(svg.locator("[data-arm]")).toHaveCount(1);
+    await fits(page);
+  }
+  await tap("Middle");await tap("+1 step");
+  await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","9");
+  await tap("−1 step");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -6351,3 +6351,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by independently checking launch velocities, flight times, energy transfers, loss of contact and the resistance differential equation. Compared 31,890 earlier prompts and 4 FM bank files. Checked 2,274 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 99 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,166 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Equilibrium of a rigid body · 2.1 Moments and equilibrium conditions
+
+- Added `/lessons/9231/fm/moments-and-equilibrium` and linked `fm_equilibrium_moments`. Five adjustable force diagrams compare the perpendicular arm, component moments, couples, changes of pivot and both balance conditions.
+- FM SoW table 4, rows 2, 5 and 6 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks with independent moment sums, distances to lines of action, shifted pivots, equilibrium equations and hinge forces. Compared 31,920 earlier prompts and 5 FM bank files. Checked 2,279 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 86 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,168 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 43 mappings and 22 local table checksums matched.
