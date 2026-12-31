@@ -6386,3 +6386,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 4, rows 3, 4 and 5 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by integrating solid and surface first moments and verifying inversion, signed cavities and frustum geometry. Compared 32,040 earlier prompts and 5 FM bank files. Checked 2,299 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 89 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,176 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 48 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Equilibrium of a rigid body · 2.6 Suspension of rigid bodies
+
+- Added `/lessons/9231/fm/suspension-of-rigid-bodies` and linked `fm_equilibrium_suspension`. Five investigations compare original and suspended shapes, including a rotatable cylinder and a true side view. Checked 28 additional orientations, using centred controls for the touch tests.
+- FM SoW table 4, rows 2, 3, 4, 5 and 6 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks from weight moments, rigid distances, vertex and area means, complete pin intervals and complementary angles. Compared 32,070 earlier prompts and 5 FM bank files. Checked 2,304 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 85 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,178 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 29 mappings and 22 local table checksums matched.
