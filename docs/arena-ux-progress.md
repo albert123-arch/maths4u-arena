@@ -6120,3 +6120,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by comparing partial sums with exact geometric quotients, half-angle forms, direct coordinates and exceptional cases. Compared 30,900 earlier prompts and 5 FP2 bank files. Checked 2,109 activity keys, 264 SVG states, 84 Night settings, 44 touch positions and 133 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,100 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Complex numbers · 5.8 Infinite complex summations
+
+- Added `/lessons/9231/fp2/infinite-complex-summations` and linked `fp2_complex_infinite`. Five Argand experiments compare a cycle with decay, reflect limits, remove terms, identify a ratio and measure the remainder.
+- FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by checking convergence, exact complex limits and partial sums, parameter restrictions and strict error bounds. Compared 30,930 earlier prompts and 5 FP2 bank files. Checked 2,114 activity keys, 306 SVG states, 91 Night settings, 51 touch positions and 143 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,102 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

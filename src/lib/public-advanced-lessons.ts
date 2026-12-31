@@ -442,6 +442,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/roots-of-unity",id:"fp2UnityRoots",anchor:"show",topic:"fp2_complex_unity"},
   {programme:"9231",paper:"fp2",section:"5.7",name:"Finite complex summations",
     path:"/lessons/9231/fp2/finite-complex-summations",id:"fp2FiniteComplexSums",anchor:"show",topic:"fp2_complex_sums"},
+  {programme:"9231",paper:"fp2",section:"5.8",name:"Infinite complex summations",
+    path:"/lessons/9231/fp2/infinite-complex-summations",id:"fp2InfiniteComplexSums",anchor:"show",topic:"fp2_complex_infinite"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
