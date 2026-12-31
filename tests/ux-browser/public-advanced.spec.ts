@@ -210,6 +210,7 @@ import {fp2SurfacesOfRevolutionDeck} from "../../src/lib/public-fp2-surfaces-of-
 import {fp2RectangleBoundsDeck} from "../../src/lib/public-fp2-rectangle-estimates-and-bounds-for-sums-deck";
 import {fp2LimitsOfSumsDeck} from "../../src/lib/public-fp2-limits-of-sums-and-convergence-deck";
 import {fp2MixedIntegrationDeck} from "../../src/lib/public-fp2-integration-mixed-examination-problems-deck";
+import {fp2DeMoivreDeck} from "../../src/lib/public-fp2-de-moivres-theorem-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2995,6 +2996,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2DeMoivreDeck,"Question 1 of 6",[
+  [1,[4,1,2],/Result -3. Modulus 3. Arg . π = 1/],[6,[6,1,2],/Modulus 1.3333/],
+  [11,[6,1,2],/Arg . π = -0.25/],[16,[3,1,2],/Result -1. Modulus 1/],[21,[6,1,2],/Result -1. Modulus 1/]
+]);
+
+test("9231 FP2 5.1 touch turn points and compare integer powers",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2DeMoivreDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2DeMoivreDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,flag,answer] of [[1,"Take the conjugate","Result -3."],[6,"Divide instead","Modulus 1.3333."],
+    [11,"Change to quarter pi","Arg / π = 0.25."],[16,"Use unit modulus","Modulus 1."],[21,"Invert the ratio","Result 1."]] as const){
+    await visit(n);await touch(50);await tap(flag);await touch(390);
+    await expect(svg.locator("[data-input]")).toHaveCount(1);
+    await expect(svg.locator("[data-output]")).toHaveCount(1);
+    await expect(report).toContainText(answer);
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

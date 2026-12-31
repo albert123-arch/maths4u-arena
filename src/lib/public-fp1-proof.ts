@@ -2,6 +2,7 @@ export type ProofRow=[string,string,string];
 export type Matrix2=[number,number,number,number];
 export type ProofPanel=
   |import("./public-fp2-arc").ArcPlot
+  |import("./public-fp2-argand").ArgandPlot
   |import("./public-fp2-rectangles").RectanglePlot
   |import("./public-fp2-integral-plot").IntegralPlot
   |import("./public-fp1-matrix-plane").PlaneMap

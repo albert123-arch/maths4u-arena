@@ -7,6 +7,7 @@ import {InversePlot} from "./fp2-inverse-pair";
 import {TangentGraph} from "./fp2-tangent-plot";
 import {IntegralGraph} from "./fp2-integral-plot";
 import {ArcGraph} from "./fp2-arc-plot";
+import {ArgandGraph} from "./fp2-argand-plot";
 import {RectangleGraph} from "./fp2-rectangle-plot";
 import {PolarPlot} from "./fp1-polar-plot";
 import {MatrixDisplay} from "./fp1-matrix-display";
@@ -298,6 +299,7 @@ export function ProofLab({trial:t,activity,values,change}:{
         p.kind==="tangentPlot"?<TangentGraph p={p}/>:
         p.kind==="integralPlot"?<IntegralGraph p={p}/>:
         p.kind==="arcPlot"?<ArcGraph p={p}/>:
+        p.kind==="argandPlot"?<ArgandGraph p={p}/>:
         p.kind==="rectanglePlot"?<RectangleGraph p={p}/>:
         p.kind==="matrixBoard"?<MatrixDisplay p={p}/>:
         p.kind==="polar"?<PolarPlot p={p}/>:
