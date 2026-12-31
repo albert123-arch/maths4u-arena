@@ -482,6 +482,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/modified-trials",id:"fp2ModifiedTrial",anchor:"show",topic:"fp2_ode_overlap"},
   {programme:"9231",paper:"fp2",section:"6.7",name:"Initial and boundary conditions",
     path:"/lessons/9231/fp2/initial-boundary-conditions",id:"fp2BoundaryData",anchor:"show",topic:"fp2_ode_conditions"},
+  {programme:"9231",paper:"fp2",section:"6.8",name:"Mathematical models and long-term behaviour",
+    path:"/lessons/9231/fp2/differential-equation-models",id:"fp2EquationModels",anchor:"show",topic:"fp2_ode_models"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

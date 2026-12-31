@@ -6260,3 +6260,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 9, rows 3 and 5 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by differentiation, solving the data equations, testing consistency and substituting recovered parameters. Compared 31,500 earlier prompts and 5 FP2 bank files. Checked 2,209 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 207 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,140 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Differential equations · 6.8 Mathematical models and long-term behaviour
+
+- Added `/lessons/9231/fp2/differential-equation-models` and linked `fp2_ode_models`. Five interactive comparisons explore dye balance, peak time, unstable growth, damping and a persistent periodic input.
+- FP2 SoW table 9, rows 2, 3 and 5 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by dimensional checks, differential equations, derivative signs, permitted intervals and exact limits. Compared 31,530 earlier prompts and 5 FP2 bank files. Checked 2,214 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 128 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,142 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

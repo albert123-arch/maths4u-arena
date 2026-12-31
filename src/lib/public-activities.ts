@@ -678,6 +678,7 @@ import {fp2PolynomialExponentialPILabs} from "./public-fp2-polynomial-exponentia
 import {fp2TrigonometricPILabs} from "./public-fp2-trigonometric-particular-integrals-tools";
 import {fp2ModifiedTrialLabs} from "./public-fp2-modified-trials-tools";
 import {fp2BoundaryDataLabs} from "./public-fp2-initial-boundary-conditions-tools";
+import {fp2EquationModelsLabs} from "./public-fp2-differential-equation-models-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1402,6 +1403,7 @@ export const activities={
   ...fp2TrigonometricPILabs,
   ...fp2ModifiedTrialLabs,
   ...fp2BoundaryDataLabs,
+  ...fp2EquationModelsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

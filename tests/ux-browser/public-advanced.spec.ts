@@ -237,6 +237,7 @@ import {fp2PolynomialExponentialPIDeck} from "../../src/lib/public-fp2-polynomia
 import {fp2TrigonometricPIDeck} from "../../src/lib/public-fp2-trigonometric-particular-integrals-deck";
 import {fp2ModifiedTrialDeck} from "../../src/lib/public-fp2-modified-trials-deck";
 import {fp2BoundaryDataDeck} from "../../src/lib/public-fp2-initial-boundary-conditions-deck";
+import {fp2EquationModelsDeck} from "../../src/lib/public-fp2-differential-equation-models-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3022,6 +3023,56 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2EquationModelsDeck,"Question 1 of 6",[
+  [1,[6,1,2],/60 g initially\./],
+  [6,[6,1,2],/3 mg initially\./],
+  [11,[6,1,2],/initial slope −0\.5\./],
+  [16,[6,1,2],/damped\./],
+  [21,[6,1,2],/initial value 5\./]
+]);
+
+test("9231 FP2 6.8 touch compare transient and sustained responses in time",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2EquationModelsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2EquationModelsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,flag,value] of [[1,"Begin with 60 g","60 g initially."],
+    [6,"Add 3 mg at the start","3 mg initially."],
+    [11,"Change the launch rate","initial slope −0.5."],
+    [16,"Include resistance","damped."],
+    [21,"Reduce the initial reading","initial value 5."]] as const){
+    await visit(n);await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    const before=await svg.locator("[data-other-solution]").getAttribute("points");
+    await tap(flag);await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
+    await expect(svg.locator("[data-solution]")).toHaveAttribute("points",before!);
+    // A horizontal tangent has a zero-height bounding box even with a visible stroke.
+    const span=await svg.locator("[data-slope]").evaluate(el=>{
+      const path=el as SVGPathElement;
+      return getComputedStyle(path).stroke==="none"?0:path.getTotalLength();
+    });
+    expect(span).toBeGreaterThan(75);
+    await expect(svg.locator("[data-solution-point]")).toBeVisible();
+    await expect(report).toContainText(value);
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
