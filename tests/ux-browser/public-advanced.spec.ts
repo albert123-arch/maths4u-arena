@@ -223,6 +223,7 @@ import {fp2LinkedComplexDeck} from "../../src/lib/public-fp2-mixed-complex-probl
 import {fp2MatrixSystemsDeck} from "../../src/lib/public-fp2-matrix-equations-and-systems-deck";
 import {fp2SystemGeometryDeck} from "../../src/lib/public-fp2-consistency-and-geometry-deck";
 import {fp2ParameterSystemsDeck} from "../../src/lib/public-fp2-systems-with-unknown-parameters-deck";
+import {fp2EigenPairsDeck} from "../../src/lib/public-fp2-two-by-two-eigenvectors-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3008,6 +3009,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2EigenPairsDeck,"Question 1 of 6",[
+  [1,[2,1,2],/Direction changes/],[6,[3,1,2],/Pair fails/],[11,[2,1,2],/Trial λ = -1/],
+  [16,[2,1,2],/Direction changes/],[21,[2,1,2],/Eigenpair/ ]
+]);
+
+test("9231 FP2 2.4 touch test two directions, a mismatched pair, zero input and a collapsed image",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2EigenPairsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2EigenPairsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,flag,x,value] of [[1,"Subtract twice the identity",135,"Eigenpair. Trial λ = -1."],
+    [6,"Switch vector",118,"Eigenpair. Trial λ = -1."],[11,"Use the other diagonal",220,"Zero input excluded."],
+    [16,"Change the off-diagonal signs",305,"Eigenpair. Trial λ = 0."],[21,"Reverse the second coordinate",390,"Eigenpair."]] as const){
+    await visit(n);await touch(50);await tap(flag);await touch(x);
+    await expect(svg.locator("[data-map-to]")).toHaveCount(1);
+    await expect(svg.locator("[data-map-focus]")).toBeVisible();
+    await expect(report).toContainText(value);
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
