@@ -656,6 +656,7 @@ import {fp2ComplexRootsLabs} from "./public-fp2-complex-roots-and-rational-power
 import {fp2MultipleAnglesLabs} from "./public-fp2-multiple-angle-identities-tools";
 import {fp2PolynomialAnglesLabs} from "./public-fp2-complex-polynomial-equations-tools";
 import {fp2HarmonicPowersLabs} from "./public-fp2-powers-of-sine-and-cosine-tools";
+import {fp2UnityRootsLabs} from "./public-fp2-roots-of-unity-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1358,6 +1359,7 @@ export const activities={
   ...fp2MultipleAnglesLabs,
   ...fp2PolynomialAnglesLabs,
   ...fp2HarmonicPowersLabs,
+  ...fp2UnityRootsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

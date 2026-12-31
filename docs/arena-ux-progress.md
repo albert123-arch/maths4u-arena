@@ -6106,3 +6106,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by pairing Laurent coefficients, integrating exact waves and testing the residual at 121 points per setting. Compared 30,840 earlier prompts and 5 FP2 bank files. Checked 2,099 activity keys, 390 SVG states, 105 Night settings, 65 touch positions and 129 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,096 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Complex numbers · 5.6 Roots of unity and their applications
+
+- Added `/lessons/9231/fp2/roots-of-unity` and linked `fp2_complex_unity`. Five interactive Argand diagrams show vertex steps, return times, vector sums, conjugate pairs and real projections.
+- FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by reducing powers modulo cyclotomic polynomials, comparing return indices and verifying each complex sum. Compared 30,870 earlier prompts and 5 FP2 bank files. Checked 2,104 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 138 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,098 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 40 mappings and 22 local table checksums matched.

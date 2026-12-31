@@ -438,6 +438,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/complex-polynomial-equations",id:"fp2PolynomialAngles",anchor:"show",topic:"fp2_complex_polynomials"},
   {programme:"9231",paper:"fp2",section:"5.5",name:"Powers of sine and cosine",
     path:"/lessons/9231/fp2/powers-of-sine-and-cosine",id:"fp2HarmonicPowers",anchor:"show",topic:"fp2_complex_harmonics"},
+  {programme:"9231",paper:"fp2",section:"5.6",name:"Roots of unity and their applications",
+    path:"/lessons/9231/fp2/roots-of-unity",id:"fp2UnityRoots",anchor:"show",topic:"fp2_complex_unity"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
