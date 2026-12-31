@@ -460,6 +460,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/three-by-three-eigenvectors",id:"fp2SpatialEigenvectors",anchor:"show",topic:"fp2_matrices2_eigen3"},
   {programme:"9231",paper:"fp2",section:"2.6",name:"Properties of eigenvalues and eigenvectors",
     path:"/lessons/9231/fp2/eigenvalue-properties",id:"fp2EigenProperties",anchor:"show",topic:"fp2_matrices2_algebra"},
+  {programme:"9231",paper:"fp2",section:"2.7",name:"Diagonalisation of matrices",
+    path:"/lessons/9231/fp2/diagonalisation",id:"fp2Diagonalisation",anchor:"show",topic:"fp2_matrices2_reconstruct"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

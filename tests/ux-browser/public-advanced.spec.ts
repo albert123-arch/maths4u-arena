@@ -226,6 +226,7 @@ import {fp2ParameterSystemsDeck} from "../../src/lib/public-fp2-systems-with-unk
 import {fp2EigenPairsDeck} from "../../src/lib/public-fp2-two-by-two-eigenvectors-deck";
 import {fp2SpatialEigenvectorsDeck} from "../../src/lib/public-fp2-three-by-three-eigenvectors-deck";
 import {fp2EigenPropertiesDeck} from "../../src/lib/public-fp2-eigenvalue-properties-deck";
+import {fp2DiagonalisationDeck} from "../../src/lib/public-fp2-diagonalisation-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3011,6 +3012,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2DiagonalisationDeck,"Question 1 of 6",[
+  [1,[2,1,2],/Column 2 matches/],[6,[2,1,2],/det Q = 1/],[11,[4,1,2],/No inverse/],
+  [16,[4,1,2],/Entry 4 is 4/],[21,[3,1,2],/Column 3 differs/]
+]);
+
+test("9231 FP2 2.7 touch exchange eigenpairs and test dependent columns",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2DiagonalisationDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2DiagonalisationDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,flag,value] of [[1,"Show QD","Column 2 matches."],
+    [6,"Swap the diagonal too","det Q = 1."],[11,"Use a parallel column","No inverse."],
+    [16,"Reverse the diagonal","Entry 4 is 4."],[21,"Cycle the scales only","Column 3 differs."]] as const){
+    await visit(n);await touch(50);await tap(flag);await touch(390);
+    await expect(svg.locator("[data-matrix-block]")).toHaveCount(3);
+    await expect(svg.locator("[data-matrix-focus]").first()).toBeVisible();
+    await expect(report).toContainText(value);
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
