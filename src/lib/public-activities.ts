@@ -686,6 +686,7 @@ import {fp2MixedEquationsLabs} from "./public-fp2-mixed-differential-equations-t
 import {fmDirectImpactsLabs} from "./public-fm-restitution-and-direct-impacts-tools";
 import {fmImpactParametersLabs} from "./public-fm-impact-parameters-energy-loss-tools";
 import {fmFixedSurfaceLabs} from "./public-fm-impacts-fixed-surfaces-tools";
+import {fmSphereImpactsLabs} from "./public-fm-oblique-sphere-impacts-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1418,6 +1419,7 @@ export const activities={
   ...fmDirectImpactsLabs,
   ...fmImpactParametersLabs,
   ...fmFixedSurfaceLabs,
+  ...fmSphereImpactsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

@@ -41,6 +41,10 @@ export function FMContactLab({trial:d,activity,values,change}:{
     setPlayhead(n);setStart(performance.now()-n*200);
   };
   const {project,scale,wall,axis}=contactScene(d,oblique),r=radius*scale;
+  // Draw the farther sphere first after applying the same table rotation as the camera.
+  const depth=(p:readonly number[])=>p[0]*Math.sin(Math.PI/12)+p[1]*Math.cos(Math.PI/12);
+  const order=d.bodies.map((body,i)=>({body,i}));
+  if(oblique)order.sort((a,b)=>depth(a.body.at(frame))-depth(b.body.at(frame)));
   const time=(frame-8)/16;
   const caption=frame===8?"Contact · t = 0":Math.abs(time).toFixed(3)+" s "+(time<0?"before":"after")+" impact";
   const title=d.B?"Smooth spheres · plan axes":"Smooth wall · plan axes";
@@ -53,7 +57,7 @@ export function FMContactLab({trial:d,activity,values,change}:{
         {!d.B&&<polygon data-wall="" points={wall.map(p=>project(p).join(",")).join(" ")}
           fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth={oblique?2:5}/>}
         <path d={"M"+project(axis[0])+"L"+project(axis[1])} className={s.guide}/>
-        {d.bodies.map((body,i)=>{
+        {order.map(({body,i})=>{
           const point=body.at(frame),[x,y]=project(point),[sx,sy]=project([point[0],point[1],0]);
           const a=project(body.at(0)),contact=project(body.at(8)),b=project(body.at(16));
           const colour=i?copper:jade,key=id+"-ball-"+i;

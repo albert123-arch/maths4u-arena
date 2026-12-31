@@ -6316,3 +6316,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by independently resolving the two axes, comparing angle references, impulses and energy changes and testing the wall constraint. Compared 31,740 earlier prompts and 4 FM bank files. Checked 2,249 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 82 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,156 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 40 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Momentum · 6.4 Oblique Impacts of Two Smooth Spheres
+
+- Added `/lessons/9231/fm/oblique-sphere-impacts` and linked `fm_momentum_spheres`. Five animated plan and 3D views compare normal approach, momentum, equal masses, direction and separation. Verified 30 extra 3D frames.
+- FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving for normal velocities, checking tangential motion, vector momentum, impulses and both energy totals. Compared 31,770 earlier prompts and 4 FM bank files. Checked 2,254 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 113 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,158 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 47 mappings and 22 local table checksums matched.
