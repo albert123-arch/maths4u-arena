@@ -6204,3 +6204,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 8, row 5 and §2.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using polynomial division and exact matrix products for every reduction, inverse and transformed vector. Compared 31,260 earlier prompts and 5 FP2 bank files. Checked 2,169 activity keys, 162 SVG states, 67 Night settings, 27 touch positions and 160 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,124 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 38 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Matrices · 2.10 Mixed examination problems
+
+- Added `/lessons/9231/fp2/mixed-matrices` and linked `fp2_matrices2_mixed`. Five interactive investigations vary system constants, test matched columns, iterate a vector, validate an inverse and classify shifted systems.
+- FP2 SoW table 8, rows 2–5 and §2.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by comparing augmented ranks, parameterising solution families, reconstructing powers and checking inverse formulas against direct products. Compared 31,290 earlier prompts and 5 FP2 bank files. Checked 2,174 activity keys, 162 SVG states, 67 Night settings, 27 touch positions and 152 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,126 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.

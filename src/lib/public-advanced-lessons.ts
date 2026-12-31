@@ -466,6 +466,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/powers-by-diagonalisation",id:"fp2DiagonalPowers",anchor:"show",topic:"fp2_matrices2_diagonal"},
   {programme:"9231",paper:"fp2",section:"2.9",name:"Characteristic equations and the Cayley-Hamilton theorem",
     path:"/lessons/9231/fp2/cayley-hamilton",id:"fp2CayleyHamilton",anchor:"show",topic:"fp2_matrices2_cayley"},
+  {programme:"9231",paper:"fp2",section:"2.10",name:"Mixed examination problems",
+    path:"/lessons/9231/fp2/mixed-matrices",id:"fp2MatrixProblems",anchor:"show",topic:"fp2_matrices2_mixed"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

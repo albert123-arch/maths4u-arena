@@ -670,6 +670,7 @@ import {fp2EigenPropertiesLabs} from "./public-fp2-eigenvalue-properties-tools";
 import {fp2DiagonalisationLabs} from "./public-fp2-diagonalisation-tools";
 import {fp2DiagonalPowersLabs} from "./public-fp2-powers-by-diagonalisation-tools";
 import {fp2CayleyHamiltonLabs} from "./public-fp2-cayley-hamilton-tools";
+import {fp2MatrixProblemsLabs} from "./public-fp2-mixed-matrices-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1386,6 +1387,7 @@ export const activities={
   ...fp2DiagonalisationLabs,
   ...fp2DiagonalPowersLabs,
   ...fp2CayleyHamiltonLabs,
+  ...fp2MatrixProblemsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
