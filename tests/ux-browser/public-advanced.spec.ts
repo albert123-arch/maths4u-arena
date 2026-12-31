@@ -247,6 +247,7 @@ import {fmImpactParametersDeck} from "../../src/lib/public-fm-impact-parameters-
 import {fmFixedSurfaceDeck} from "../../src/lib/public-fm-impacts-fixed-surfaces-deck";
 import {fmSphereImpactsDeck} from "../../src/lib/public-fm-oblique-sphere-impacts-deck";
 import {fmAdvancedObliqueDeck} from "../../src/lib/public-fm-advanced-oblique-impacts-deck";
+import {fmSuccessiveDeck} from "../../src/lib/public-fm-successive-impacts-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3032,6 +3033,57 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmSuccessiveDeck,"Question 1 of 35",[
+  [1,[5,1,1,2],/A–B at 0\.857 s/],
+  [6,[5,1,1,2],/Next is A–B at 1\.2 s/],
+  [11,[5,1,1,2],/Wall at 3 s/],
+  [16,[5,1,1,2],/A–B at 3\.7 s/],
+  [21,[5,1,1,2],/A–B at 5\.375 s/]
+]);
+
+test("9231 FM 6.6 touch advance both centres through pair and wall events",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fmSuccessiveDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmSuccessiveDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Reverse B","Make the impact elastic","A–B at 0.857 s"],
+    [6,"Bring the wall closer","Increase A to 7 m/s","Next is A–B at 1.2 s"],
+    [11,"Lower pair e to 0.5","Make the wall elastic","Wall at 3 s"],
+    [16,"Double the radius","Move the wall to 12 m","A–B at 3.7 s"],
+    [21,"Raise wall e to 0.75","Reduce B to 1.5 kg","A–B at 5.375 s"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Event 1");
+    await expect(svg).toContainText(n===6?"Wall · t":"A–B · t");
+    await expect(svg).toContainText("Clear gap");
+    await tap("Initial");await expect(svg).toContainText("Start · t = 0 s");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
