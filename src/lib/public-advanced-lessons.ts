@@ -496,6 +496,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/restitution-and-direct-impacts",id:"fmDirectImpacts",anchor:"show",topic:"fm_momentum_direct"},
   {programme:"9231",paper:"fm",section:"6.2",name:"Unknown Parameters and Energy Loss",
     path:"/lessons/9231/fm/impact-parameters-energy-loss",id:"fmImpactParameters",anchor:"show",topic:"fm_momentum_inverse"},
+  {programme:"9231",paper:"fm",section:"6.3",name:"Direct and Oblique Impacts with Fixed Surfaces",
+    path:"/lessons/9231/fm/impacts-fixed-surfaces",id:"fmFixedSurface",anchor:"show",topic:"fm_momentum_surfaces"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

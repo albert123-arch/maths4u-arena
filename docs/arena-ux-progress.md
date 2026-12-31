@@ -6309,3 +6309,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving inverse collision data, checking restitution and velocity ordering, comparing both system totals and deriving physical parameter bounds. Compared 31,710 earlier prompts and 4 FM bank files. Checked 2,244 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 107 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,154 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Momentum · 6.3 Direct and Oblique Impacts with Fixed Surfaces
+
+- Added `/lessons/9231/fm/impacts-fixed-surfaces` and linked `fm_momentum_surfaces`. Five interactive collision models trace signed motion before and after contact in plan and 3D. Both screen widths passed 30 additional projection checks.
+- FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by independently resolving the two axes, comparing angle references, impulses and energy changes and testing the wall constraint. Compared 31,740 earlier prompts and 4 FM bank files. Checked 2,249 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 82 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,156 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 40 mappings and 22 local table checksums matched.
