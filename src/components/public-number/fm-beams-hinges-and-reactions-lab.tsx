@@ -1,7 +1,6 @@
 import type {ActivityProps} from "@/lib/public-activities";
 import {beamTrial,fmBeamsLabs,type FMBeamsModel} from "@/lib/public-fm-beams-hinges-and-reactions-tools";
 import {Investigation} from "./fm-investigation";
-import {motionValue as f} from "@/lib/public-m1-motion";
 import {copper,jade,paper} from "./am-vector-plane";
 
 function Arrow({x,y,angle,name,ending=false,off=false}:{x:number;y:number;angle:number;name:string;ending?:boolean;off?:boolean}){

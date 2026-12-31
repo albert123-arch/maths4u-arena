@@ -6372,3 +6372,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 4, rows 3, 4 and 5 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by finding the first moments about G and independently integrating the curved wire contributions. Compared 31,980 earlier prompts and 5 FM bank files. Checked 2,289 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 131 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,172 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 27 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Equilibrium of a rigid body · 2.4 Centres of mass of composite laminas
+
+- Added `/lessons/9231/fm/centres-of-mass-of-composite-laminas` and linked `fm_equilibrium_laminas`. Five diagrams examine triangles, L sections, paired holes, circular sectors and material interfaces. Removed an unused import in 2.2 and rechecked its five focused tests, strict lint and 12 Edge checks.
+- FM SoW table 4, rows 3, 4 and 5 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using disjoint and subtractive models, polygon area moments, integrated sector positions, and both roots of an inverse design. Compared 32,010 earlier prompts and 5 FM bank files. Checked 2,294 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 118 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,174 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 52 mappings and 22 local table checksums matched.
