@@ -422,6 +422,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/parametric-and-polar-arc-length",id:"fp2ParametricPolarArcLength",anchor:"show",topic:"fp2_integration_parametric_polar"},
   {programme:"9231",paper:"fp2",section:"4.9",name:"Surfaces of revolution",
     path:"/lessons/9231/fp2/surfaces-of-revolution",id:"fp2SurfacesOfRevolution",anchor:"show",topic:"fp2_integration_surfaces"},
+  {programme:"9231",paper:"fp2",section:"4.10",name:"Rectangle estimates and bounds for sums",
+    path:"/lessons/9231/fp2/rectangle-estimates-and-bounds-for-sums",id:"fp2RectangleBounds",anchor:"show",topic:"fp2_integration_rectangles"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

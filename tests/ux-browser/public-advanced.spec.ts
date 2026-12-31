@@ -207,6 +207,7 @@ import {fp2FurtherReductionsDeck} from "../../src/lib/public-fp2-further-reducti
 import {fp2CartesianArcLengthDeck} from "../../src/lib/public-fp2-cartesian-arc-length-deck";
 import {fp2ParametricPolarArcLengthDeck} from "../../src/lib/public-fp2-parametric-and-polar-arc-length-deck";
 import {fp2SurfacesOfRevolutionDeck} from "../../src/lib/public-fp2-surfaces-of-revolution-deck";
+import {fp2RectangleBoundsDeck} from "../../src/lib/public-fp2-rectangle-estimates-and-bounds-for-sums-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2992,6 +2993,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2RectangleBoundsDeck,"Question 1 of 6",[
+  [1,[6,1,2],/Upper sum 8.6667/],[6,[6,1,2],/Lower sum 0.6532/],
+  [11,[6,1,2],/Upper sum 91/],[16,[6,1,2],/Lower sum 1.5929/],[21,[6,1,2],/Lower sum 0.7285/]
+]);
+
+test("9231 FP2 4.10 touch refine rectangles and reverse the sampled endpoint",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2RectangleBoundsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2RectangleBoundsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,result] of [[1,"Upper"],[6,"Lower"],[11,"Upper"],[16,"Lower"],[21,"Lower"]] as const){
+    await visit(n);await touch(50);await expect(svg.locator("[data-strip]")).toHaveCount(1);
+    await tap("Sample right endpoints");await touch(390);
+    await expect(svg.locator("[data-strip]")).toHaveCount(12);
+    await expect(svg.locator("[data-sample]")).toHaveCount(12);
+    await expect(report).toContainText(result+" sum");
+    await tap("Decrease strips");await expect(svg.locator("[data-strip]")).toHaveCount(11);
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
