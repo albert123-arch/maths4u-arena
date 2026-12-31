@@ -243,6 +243,7 @@ import {fp2DependentChangeDeck} from "../../src/lib/public-fp2-change-dependent-
 import {fp2IndependentChangeDeck} from "../../src/lib/public-fp2-change-independent-variable-deck";
 import {fp2MixedEquationsDeck} from "../../src/lib/public-fp2-mixed-differential-equations-deck";
 import {fmDirectImpactsDeck} from "../../src/lib/public-fm-restitution-and-direct-impacts-deck";
+import {fmImpactParametersDeck} from "../../src/lib/public-fm-impact-parameters-energy-loss-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3028,6 +3029,59 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmImpactParametersDeck,"Question 1 of 26",[
+  [1,[5,1,1,2],/Energy lost = 64\.286 J/],
+  [6,[5,1,1,2],/Energy lost = 9\.333 J/],
+  [11,[5,1,1,2],/Energy lost = 20\.829 J/],
+  [16,[5,1,1,2],/Energy lost = 56 J/],
+  [21,[5,1,1,2],/Energy lost = 18 J/]
+]);
+
+test("9231 FM 6.2 touch verify the inverse data, loss identity and reversal threshold",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fmImpactParametersDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmImpactParametersDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-impact-report]");
+  for(const [n,first,second,expected] of [[1,"Double the mass of B","Use half restitution","Energy lost = 64.286 J"],
+    [6,"Let B approach from the right","Increase e to 0.75","Energy lost = 9.333 J"],
+    [11,"Increase the target mass","Raise e to 0.8","Energy lost = 20.829 J"],
+    [16,"Double both speeds","Set e to 0.75","Energy lost = 56 J"],
+    [21,"Add 3 m/s to both carts","Set e to 0.5","Energy lost = 18 J"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg).toContainText("Before impact");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await tap("Contact");
+    await expect(svg.locator('[data-cart="A"]')).toHaveAttribute("transform","translate(198 0)");
+    await expect(svg.locator('[data-cart="B"]')).toHaveAttribute("transform","translate(242 0)");
+    await touch(390);
+    await expect(svg).toContainText("After impact");
+    const table=lab.locator("table");
+    await expect(table.locator("tbody tr")).toHaveCount(5);
+    const momenta=table.locator("tbody tr").nth(3).locator("td");
+    expect(await momenta.first().innerText()).toBe(await momenta.last().innerText());
+    await fits(page);
+  }
+  await tap("Run impact");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run impact")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

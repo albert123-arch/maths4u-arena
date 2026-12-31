@@ -6302,3 +6302,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving the signed momentum and restitution equations independently and checking contact, opposite impulses and energy loss over every frame. Compared 31,680 earlier prompts and 4 FM bank files. Checked 2,239 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 127 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,152 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 32 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Momentum · 6.2 Unknown Parameters and Energy Loss
+
+- Added `/lessons/9231/fm/impact-parameters-energy-loss` and linked `fm_momentum_inverse`. Five animated experiments test unknown masses and speeds, the sign of the exit velocity, the square law for energy loss and its upper bound.
+- FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving inverse collision data, checking restitution and velocity ordering, comparing both system totals and deriving physical parameter bounds. Compared 31,710 earlier prompts and 4 FM bank files. Checked 2,244 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 107 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,154 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.
