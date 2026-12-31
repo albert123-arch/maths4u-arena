@@ -222,6 +222,7 @@ import {fp2BinomialSumsDeck} from "../../src/lib/public-fp2-binomial-summations-
 import {fp2LinkedComplexDeck} from "../../src/lib/public-fp2-mixed-complex-problems-deck";
 import {fp2MatrixSystemsDeck} from "../../src/lib/public-fp2-matrix-equations-and-systems-deck";
 import {fp2SystemGeometryDeck} from "../../src/lib/public-fp2-consistency-and-geometry-deck";
+import {fp2ParameterSystemsDeck} from "../../src/lib/public-fp2-systems-with-unknown-parameters-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3007,6 +3008,49 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2ParameterSystemsDeck,"Question 1 of 6",[
+  [1,[6,0,1,2],/No solution/],[6,[6,-1,1,2],/One point. P = .2, -1, 2/],
+  [11,[6,-1,1,2],/Common line/],[16,[6,1,1,2],/No solution/],[21,[6,0,1,2],/One point. P = .2, -1, 0/]
+]);
+
+test("9231 FP2 2.3 touch change the pivot, recover singular cases and compare displaced totals",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2ParameterSystemsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2ParameterSystemsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-space-report]");
+  for(const [n,step,flag,value] of [[1,"Decrease k","Change the total","No solution."],
+    [6,"Decrease k","Set b to three","No solution."],[11,"Decrease k","Reverse the second total","Common line."],
+    [16,"Increase k","Increase the last total","One point."],[21,"Decrease k","Add one to the target","No solution."]] as const){
+    await visit(n);await touch(220);
+    await expect(lab.getByRole("slider").first()).toHaveValue("6");
+    const before=await report.innerText();
+    await tap("Turn right");
+    await expect(report).toHaveText(before);
+    await tap(step);await tap(flag);
+    await expect(report).toContainText(value);
+    // A vertical plane can appear edge-on at 225 degrees. Return to the oblique view.
+    await tap("Turn left");
+    await expect(report).toContainText(value);
+    for(const face of await svg.locator("polygon").all())await expect(face).toBeVisible();
+    await expect(svg.locator("polygon").first()).toBeVisible();
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

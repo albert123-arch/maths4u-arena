@@ -452,6 +452,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/matrix-equations-and-systems",id:"fp2MatrixSystems",anchor:"show",topic:"fp2_matrices2_systems"},
   {programme:"9231",paper:"fp2",section:"2.2",name:"Consistency and geometrical interpretation",
     path:"/lessons/9231/fp2/consistency-and-geometry",id:"fp2SystemGeometry",anchor:"show",topic:"fp2_matrices2_consistency"},
+  {programme:"9231",paper:"fp2",section:"2.3",name:"Systems with unknown parameters",
+    path:"/lessons/9231/fp2/systems-with-unknown-parameters",id:"fp2ParameterSystems",anchor:"show",topic:"fp2_matrices2_parameters"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

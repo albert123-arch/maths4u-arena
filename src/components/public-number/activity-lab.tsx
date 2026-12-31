@@ -604,6 +604,7 @@ import {isFP2BinomialSumsModel} from "@/lib/public-fp2-binomial-summations-tools
 import {isFP2LinkedComplexModel} from "@/lib/public-fp2-mixed-complex-problems-tools";
 import {isFP2MatrixSystemsModel} from "@/lib/public-fp2-matrix-equations-and-systems-tools";
 import {isFP2SystemGeometryModel} from "@/lib/public-fp2-consistency-and-geometry-tools";
+import {isFP2ParameterSystemsModel} from "@/lib/public-fp2-systems-with-unknown-parameters-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1423,6 +1424,7 @@ const FP2BinomialSumsLab=dynamic(()=>import("./fp2-binomial-summations-lab"));
 const FP2LinkedComplexLab=dynamic(()=>import("./fp2-mixed-complex-problems-lab"));
 const FP2MatrixSystemsLab=dynamic(()=>import("./fp2-matrix-equations-and-systems-lab"));
 const FP2SystemGeometryLab=dynamic(()=>import("./fp2-consistency-and-geometry-lab"));
+const FP2ParameterSystemsLab=dynamic(()=>import("./fp2-systems-with-unknown-parameters-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2182,6 +2184,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFP2LinkedComplexModel(model))return <FP2LinkedComplexLab model={model} values={values} change={change}/>;
   if(isFP2MatrixSystemsModel(model))return <FP2MatrixSystemsLab model={model} values={values} change={change}/>;
   if(isFP2SystemGeometryModel(model))return <FP2SystemGeometryLab model={model} values={values} change={change}/>;
+  if(isFP2ParameterSystemsModel(model))return <FP2ParameterSystemsLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

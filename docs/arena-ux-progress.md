@@ -6155,3 +6155,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 8, row 2 and §2.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by checking ranks, line directions, normals and constants, and testing every plotted plane and intersection against its equations. Compared 31,050 earlier prompts and 5 FP2 bank files. Checked 2,134 activity keys, 1,950 SVG states, 130 Night settings, 65 touch positions and 131 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,110 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Matrices · 2.3 Systems with unknown parameters
+
+- Added `/lessons/9231/fp2/systems-with-unknown-parameters` and linked `fp2_matrices2_parameters`. Five rotatable plane models show regular and singular cases, two different singular values, a repeated determinant root and solutions lost by cancellation.
+- FP2 SoW table 8, row 2 and §2.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by symbolic determinants, exact solutions and substitutions, independent ranks and intersection coordinates. Compared 31,080 earlier prompts and 5 FP2 bank files. Checked 2,139 activity keys, 1,950 SVG states, 130 Night settings, 65 touch positions and 154 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,112 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
