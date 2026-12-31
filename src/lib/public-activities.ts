@@ -676,6 +676,7 @@ import {fp2FurtherFirstOrderLabs} from "./public-fp2-further-first-order-tools";
 import {fp2ComplementaryFunctionsLabs} from "./public-fp2-complementary-functions-tools";
 import {fp2PolynomialExponentialPILabs} from "./public-fp2-polynomial-exponential-particular-integrals-tools";
 import {fp2TrigonometricPILabs} from "./public-fp2-trigonometric-particular-integrals-tools";
+import {fp2ModifiedTrialLabs} from "./public-fp2-modified-trials-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1398,6 +1399,7 @@ export const activities={
   ...fp2ComplementaryFunctionsLabs,
   ...fp2PolynomialExponentialPILabs,
   ...fp2TrigonometricPILabs,
+  ...fp2ModifiedTrialLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
