@@ -470,6 +470,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/mixed-matrices",id:"fp2MatrixProblems",anchor:"show",topic:"fp2_matrices2_mixed"},
   {programme:"9231",paper:"fp2",section:"6.1",name:"First-order differential equations and integrating factors",
     path:"/lessons/9231/fp2/integrating-factors",id:"fp2IntegratingFactors",anchor:"show",topic:"fp2_ode_first"},
+  {programme:"9231",paper:"fp2",section:"6.2",name:"Further first-order equations",
+    path:"/lessons/9231/fp2/further-first-order",id:"fp2FurtherFirstOrder",anchor:"show",topic:"fp2_ode_further_first"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

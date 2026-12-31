@@ -6218,3 +6218,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 9, row 2 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by differentiating the proposed solutions, testing integrating factors, restoring excluded constants and checking initial data and intervals. Compared 31,320 earlier prompts and 5 FP2 bank files. Checked 2,179 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 172 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,128 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 58 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Differential equations · 6.2 Further first-order equations
+
+- Added `/lessons/9231/fp2/further-first-order` and linked `fp2_ode_further_first`. Five direction fields connect rational, trigonometric, hyperbolic and logarithmic factors with data and boundedness at singular endpoints.
+- FP2 SoW table 9, rows 2 and 5 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by differentiating product equations, applying exact point conditions and evaluating one-sided limits. Compared 31,350 earlier prompts and 5 FP2 bank files. Checked 2,184 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 181 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,130 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
