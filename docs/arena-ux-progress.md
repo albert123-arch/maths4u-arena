@@ -6190,3 +6190,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 8, row 4 and §2.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving shifted systems, comparing columns, checking determinants and reconstructing each matrix with exact inverses. Compared 31,200 earlier prompts and 5 FP2 bank files. Checked 2,159 activity keys, 96 SVG states, 56 Night settings, 16 touch positions and 136 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,120 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 36 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Matrices · 2.8 Matrix powers and applications of diagonalisation
+
+- Added `/lessons/9231/fp2/powers-by-diagonalisation` and linked `fp2_matrices2_diagonal`. Five product boards compare diagonal and direct methods, track three scales, invert shifted powers and compare growing and bounded trajectories.
+- FP2 SoW table 8, row 4 and §2.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using symbolic integer powers, inverse products, recurrence checks and exact initial-vector calculations. Compared 31,230 earlier prompts and 5 FP2 bank files. Checked 2,164 activity keys, 162 SVG states, 67 Night settings, 27 touch positions and 149 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,122 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 44 mappings and 22 local table checksums matched.
