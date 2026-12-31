@@ -6253,3 +6253,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 9, row 3 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by computing the residuals of failed and modified trials, identifying maxima and checking fitted conditions. Compared 31,470 earlier prompts and 5 FP2 bank files. Checked 2,204 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 181 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,138 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Differential equations · 6.7 Initial and boundary conditions
+
+- Added `/lessons/9231/fp2/initial-boundary-conditions` and linked `fp2_ode_conditions`. Five curve comparisons connect changes in height and slope with independent, redundant and conflicting data and an unknown forcing.
+- FP2 SoW table 9, rows 3 and 5 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by differentiation, solving the data equations, testing consistency and substituting recovered parameters. Compared 31,500 earlier prompts and 5 FP2 bank files. Checked 2,209 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 207 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,140 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
