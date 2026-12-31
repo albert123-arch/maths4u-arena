@@ -430,6 +430,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/integration-mixed-examination-problems",id:"fp2MixedIntegration",anchor:"show",topic:"fp2_integration_mixed"},
   {programme:"9231",paper:"fp2",section:"5.1",name:"De Moivre's theorem",
     path:"/lessons/9231/fp2/de-moivres-theorem",id:"fp2DeMoivre",anchor:"show",topic:"fp2_complex_powers"},
+  {programme:"9231",paper:"fp2",section:"5.2",name:"Complex roots and rational powers",
+    path:"/lessons/9231/fp2/complex-roots-and-rational-powers",id:"fp2ComplexRoots",anchor:"show",topic:"fp2_complex_roots"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

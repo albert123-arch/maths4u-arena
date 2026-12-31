@@ -6078,3 +6078,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 7, rows 2–3 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with rectangular multiplication, angle addition identities, exact principal arguments and direct period checks. Compared 30,720 earlier prompts and 5 FP2 bank files. Checked 2,079 activity keys, 312 SVG states, 92 Night settings, 52 touch positions and 153 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,088 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Complex numbers · 5.2 Complex roots and rational powers
+
+- Added `/lessons/9231/fp2/complex-roots-and-rational-powers` and linked `fp2_complex_roots`. Five Argand investigations cover root polygons, repeated indices, coprime powers, a reciprocal triangle and competing principal choices.
+- FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by substitution in the defining equations, checking distinct vertices and reducing principal arguments both exactly and numerically. Compared 30,750 earlier prompts and 5 FP2 bank files. Checked 2,084 activity keys, 180 SVG states, 70 Night settings, 30 touch positions and 143 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,090 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 11 mappings and 22 local table checksums matched.

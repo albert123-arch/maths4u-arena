@@ -211,6 +211,7 @@ import {fp2RectangleBoundsDeck} from "../../src/lib/public-fp2-rectangle-estimat
 import {fp2LimitsOfSumsDeck} from "../../src/lib/public-fp2-limits-of-sums-and-convergence-deck";
 import {fp2MixedIntegrationDeck} from "../../src/lib/public-fp2-integration-mixed-examination-problems-deck";
 import {fp2DeMoivreDeck} from "../../src/lib/public-fp2-de-moivres-theorem-deck";
+import {fp2ComplexRootsDeck} from "../../src/lib/public-fp2-complex-roots-and-rational-powers-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2996,6 +2997,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2ComplexRootsDeck,"Question 1 of 3",[
+  [1,[5,1,2],/Arg . π = -0.3333/],[6,[6,1,2],/Result i. Modulus 1/],
+  [11,[4,1,2],/Arg . π = -0.6/],[16,[2,1,2],/Modulus 0.5/],[21,[4,1,2],/Result i. Modulus 1/]
+]);
+
+test("9231 FP2 5.2 touch visit every root, invert a triangle and switch principal branches",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2ComplexRootsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2ComplexRootsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,flag,count,answer] of [[1,"Start at minus one",4,"Arg / π = -0.3333."],
+    [6,"Select the next root",10,"Arg / π = 0.3333."],[11,"Square each root",6,"Arg / π = -0.6."],
+    [16,"Take reciprocals",4,"Modulus 0.5."],[21,"Cube before taking the root",2,"Result i."]] as const){
+    await visit(n);await touch(50);await tap(flag);await touch(390);
+    await expect(svg.locator("[data-step]")).toHaveCount(count);
+    await expect(report).toContainText(answer);
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
