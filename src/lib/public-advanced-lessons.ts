@@ -456,6 +456,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/systems-with-unknown-parameters",id:"fp2ParameterSystems",anchor:"show",topic:"fp2_matrices2_parameters"},
   {programme:"9231",paper:"fp2",section:"2.4",name:"Eigenvalues and eigenvectors of two-by-two matrices",
     path:"/lessons/9231/fp2/two-by-two-eigenvectors",id:"fp2EigenPairs",anchor:"show",topic:"fp2_matrices2_eigen"},
+  {programme:"9231",paper:"fp2",section:"2.5",name:"Eigenvalues and eigenvectors of three-by-three matrices",
+    path:"/lessons/9231/fp2/three-by-three-eigenvectors",id:"fp2SpatialEigenvectors",anchor:"show",topic:"fp2_matrices2_eigen3"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

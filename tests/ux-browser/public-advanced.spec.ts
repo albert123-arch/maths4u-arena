@@ -224,6 +224,7 @@ import {fp2MatrixSystemsDeck} from "../../src/lib/public-fp2-matrix-equations-an
 import {fp2SystemGeometryDeck} from "../../src/lib/public-fp2-consistency-and-geometry-deck";
 import {fp2ParameterSystemsDeck} from "../../src/lib/public-fp2-systems-with-unknown-parameters-deck";
 import {fp2EigenPairsDeck} from "../../src/lib/public-fp2-two-by-two-eigenvectors-deck";
+import {fp2SpatialEigenvectorsDeck} from "../../src/lib/public-fp2-three-by-three-eigenvectors-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3009,6 +3010,47 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2SpatialEigenvectorsDeck,"Question 1 of 6",[
+  [1,[6,2,1,2],/Pair fails/],[6,[6,1,1,2],/Pair fails/],[11,[6,1,1,2],/Pair fails/],
+  [16,[6,3,1,2],/Av = .10, 10, 10/],[21,[6,2,1,2],/Pair fails/]
+]);
+
+test("9231 FP2 2.5 touch rotate the eigenvectors and inspect a perturbed coordinate in each system",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2SpatialEigenvectorsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2SpatialEigenvectorsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-space-report]");
+  for(const [n,step,flag,value] of [[1,"Decrease pair number","Add one to z","Pair fails."],
+    [6,"Increase pair number","Mix in a new direction","Pair fails."],[11,"Increase pair number","Change the final sign","Pair fails."],
+    [16,"Decrease pair number","Double the vector","Eigenpair."],[21,"Increase pair number","Use the next vector","Pair fails."]] as const){
+    await visit(n);await touch(220);
+    await expect(lab.getByRole("slider").first()).toHaveValue("6");
+    const before=await report.innerText();
+    await tap("Turn right");
+    await expect(report).toHaveText(before);
+    await tap(step);await tap(flag);
+    await expect(report).toContainText(value);
+    await tap("Turn left");
+    await expect(report).toContainText(value);
+    await expect(svg.locator("circle").first()).toBeVisible();
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
