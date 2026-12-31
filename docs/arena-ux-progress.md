@@ -6043,3 +6043,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 6, row 5 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using differentiated coordinates, signed intervals, exact integrals and independent polygonal estimates. Compared 30,570 earlier prompts and 5 FP2 bank files. Checked 2,054 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 164 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,078 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Integration · 4.9 Surfaces of revolution
+
+- Added `/lessons/9231/fp2/surfaces-of-revolution` and linked `fp2_integration_surfaces`. Added five rotatable 3D models with movable bands on a cone or frustum, paraboloid, spherical zone, cycloid shell and torus.
+- FP2 SoW table 6, row 5 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by independent symbolic integration and a mesh of 16,000 frusta per profile. Compared 30,600 earlier prompts and 5 FP2 bank files. Checked 2,059 activity keys, 2,730 SVG states, 140 Night settings, 65 touch positions and 174 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,080 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 68 mappings and 22 local table checksums matched.

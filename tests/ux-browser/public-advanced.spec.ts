@@ -206,6 +206,7 @@ import {fp2TrigReductionsDeck} from "../../src/lib/public-fp2-trigonometric-redu
 import {fp2FurtherReductionsDeck} from "../../src/lib/public-fp2-further-reductions-deck";
 import {fp2CartesianArcLengthDeck} from "../../src/lib/public-fp2-cartesian-arc-length-deck";
 import {fp2ParametricPolarArcLengthDeck} from "../../src/lib/public-fp2-parametric-and-polar-arc-length-deck";
+import {fp2SurfacesOfRevolutionDeck} from "../../src/lib/public-fp2-surfaces-of-revolution-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2991,6 +2992,45 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2SurfacesOfRevolutionDeck,"Question 1 of 6",[
+  [1,[6,2,1,2],/Curved area 45π\/4/],[6,[6,3,1,2],/Curved area 52π\/3/],
+  [11,[6,5,1,2],/Curved area 32π/],[16,[6,6,1,2],/Curved area 64π\/3/],[21,[6,4,1,2],/Curved area 12π²/]
+]);
+
+test("9231 FP2 4.9 touch rotate surfaces and move a generating band",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2SurfacesOfRevolutionDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2SurfacesOfRevolutionDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,flag,area] of [[1,"Remove the tip","45π/4"],[6,"Widen the rim","52π/3"],
+    [11,"Add the left half","32π"],[16,"Use the whole arch","64π/3"],[21,"Include the inner wall","12π²"]] as const){
+    await visit(n);await touch(50);
+    const profile=svg.locator("[data-profile]"),band=svg.locator("[data-band]");
+    const initial=await profile.getAttribute("points"),before=await report.textContent();
+    await tap("Turn right");await expect(profile).not.toHaveAttribute("points",initial!);
+    const at=await band.getAttribute("points");
+    await tap("Next band");await expect(band).not.toHaveAttribute("points",at!);
+    await expect(report).toHaveText(before!);
+    await tap(flag);await touch(390);await expect(report).toContainText("Curved area "+area);
+    await expect(svg.locator("[data-radius]")).toHaveCount(1);
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
