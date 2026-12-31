@@ -6288,3 +6288,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 9, rows 4 and 5 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by differentiating the recovered functions twice, independently translating the slope data and checking the variable-coefficient equations. Compared 31,620 earlier prompts and 5 FP2 bank files. Checked 2,229 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 205 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,148 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FP2 Differential equations · 6.12 Mixed examination problems
+
+- Added `/lessons/9231/fp2/mixed-differential-equations` and linked `fp2_ode_mixed`. Five linked problems test the choice of method, sign restrictions, rescaled slopes and the difference between a stationary reading and a peak.
+- FP2 SoW table 9, rows 2–5 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by direct substitution, integrating factors, fitting full solutions, testing inverse branches and comparing extrema with interval endpoints. Compared 31,650 earlier prompts and 5 FP2 bank files. Checked 2,234 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 199 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,150 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

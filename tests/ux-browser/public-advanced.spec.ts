@@ -241,6 +241,7 @@ import {fp2EquationModelsDeck} from "../../src/lib/public-fp2-differential-equat
 import {fp2FirstSubstitutionDeck} from "../../src/lib/public-fp2-first-order-substitutions-deck";
 import {fp2DependentChangeDeck} from "../../src/lib/public-fp2-change-dependent-variable-deck";
 import {fp2IndependentChangeDeck} from "../../src/lib/public-fp2-change-independent-variable-deck";
+import {fp2MixedEquationsDeck} from "../../src/lib/public-fp2-mixed-differential-equations-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3026,6 +3027,56 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2MixedEquationsDeck,"Question 1 of 6",[
+  [1,[6,1,2],/initial height 2\./],
+  [6,[6,1,2],/initial slope 4\./],
+  [11,[6,1,2],/negative solution\./],
+  [16,[6,1,2],/slope 2\./],
+  [21,[6,1,2],/initial value 5\./]
+]);
+
+test("9231 FP2 6.12 touch test method choices, inverse branches and stationary readings",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2MixedEquationsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2MixedEquationsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,flag,value] of [[1,"Set the initial value to 2","initial height 2."],
+    [6,"Reduce the initial rate","initial slope 4."],
+    [11,"Switch initial sign","negative solution."],
+    [16,"Reduce the slope at one","slope 2."],
+    [21,"Increase the initial reading","initial value 5."]] as const){
+    await visit(n);await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    const before=await svg.locator("[data-other-solution]").getAttribute("points");
+    await tap(flag);await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
+    await expect(svg.locator("[data-solution]")).toHaveAttribute("points",before!);
+    // A horizontal tangent has a zero-height bounding box even with a visible stroke.
+    const span=await svg.locator("[data-slope]").evaluate(el=>{
+      const path=el as SVGPathElement;
+      return getComputedStyle(path).stroke==="none"?0:path.getTotalLength();
+    });
+    expect(span).toBeGreaterThan(75);
+    await expect(svg.locator("[data-solution-point]")).toBeVisible();
+    await expect(report).toContainText(value);
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

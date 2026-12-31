@@ -682,6 +682,7 @@ import {fp2EquationModelsLabs} from "./public-fp2-differential-equation-models-t
 import {fp2FirstSubstitutionLabs} from "./public-fp2-first-order-substitutions-tools";
 import {fp2DependentChangeLabs} from "./public-fp2-change-dependent-variable-tools";
 import {fp2IndependentChangeLabs} from "./public-fp2-change-independent-variable-tools";
+import {fp2MixedEquationsLabs} from "./public-fp2-mixed-differential-equations-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1410,6 +1411,7 @@ export const activities={
   ...fp2FirstSubstitutionLabs,
   ...fp2DependentChangeLabs,
   ...fp2IndependentChangeLabs,
+  ...fp2MixedEquationsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
