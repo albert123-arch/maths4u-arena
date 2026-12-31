@@ -6274,3 +6274,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 9, rows 4 and 5 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by applying the original rates, testing solutions lost through division and locating the real intervals through each initial point. Compared 31,560 earlier prompts and 5 FP2 bank files. Checked 2,219 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 190 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,144 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FP2 Differential equations · 6.10 Changing the dependent variable
+
+- Added `/lessons/9231/fp2/change-dependent-variable` and linked `fp2_ode_dependent`. Five experiments compare product, exponential, square, square-root and logarithmic changes for second-order equations.
+- FP2 SoW table 9, rows 4 and 5 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by differentiating twice, checking transformed data, verifying the original residuals and justifying branch selection. Compared 31,590 earlier prompts and 5 FP2 bank files. Checked 2,224 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 191 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,146 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
