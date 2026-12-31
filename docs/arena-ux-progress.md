@@ -6176,3 +6176,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 8, row 3 and §2.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by factoring characteristic polynomials, verifying all three coordinates of each eigenpair and checking trace and determinant identities. Compared 31,140 earlier prompts and 5 FP2 bank files. Checked 2,149 activity keys, 1,170 SVG states, 120 Night settings, 65 touch positions and 129 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,116 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Matrices · 2.6 Properties of eigenvalues and eigenvectors
+
+- Added `/lessons/9231/fp2/eigenvalue-properties` and linked `fp2_matrices2_algebra`. Five matrix boards test shifts, powers, inverses, polynomial evaluation and the need for a shared eigenvector.
+- FP2 SoW table 8, row 3 and §2.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using exact matrix operations, induction, singularity checks and counterexamples for a missing inverse and mismatched eigenvectors. Compared 31,170 earlier prompts and 5 FP2 bank files. Checked 2,154 activity keys, 156 SVG states, 66 Night settings, 26 touch positions and 138 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,118 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.

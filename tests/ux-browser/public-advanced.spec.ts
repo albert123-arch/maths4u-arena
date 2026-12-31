@@ -225,6 +225,7 @@ import {fp2SystemGeometryDeck} from "../../src/lib/public-fp2-consistency-and-ge
 import {fp2ParameterSystemsDeck} from "../../src/lib/public-fp2-systems-with-unknown-parameters-deck";
 import {fp2EigenPairsDeck} from "../../src/lib/public-fp2-two-by-two-eigenvectors-deck";
 import {fp2SpatialEigenvectorsDeck} from "../../src/lib/public-fp2-three-by-three-eigenvectors-deck";
+import {fp2EigenPropertiesDeck} from "../../src/lib/public-fp2-eigenvalue-properties-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3010,6 +3011,41 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2EigenPropertiesDeck,"Question 1 of 6",[
+  [1,[5,1,2],/Scale 1 verified/],[6,[6,1,2],/Scale 1 verified/],[11,[4,1,2],/Scale 16 verified/],
+  [16,[5,1,2],/Scale -8 verified/],[21,[4,1,2],/Scale -6 fails in row 2/]
+]);
+
+test("9231 FP2 2.6 touch predict new scales and break the shared direction",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2EigenPropertiesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2EigenPropertiesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,flag,value] of [[1,"Double A","Scale 1 verified."],
+    [6,"Use the other vector","Scale 1 verified."],[11,"Use forward powers","Scale 16 verified."],
+    [16,"Subtract two identities","Scale -8 verified."],[21,"Break the common direction","Scale -6 fails in row 2."]] as const){
+    await visit(n);await touch(50);await tap(flag);await touch(390);
+    await expect(svg.locator("[data-matrix-block]")).toHaveCount(3);
+    await expect(svg.locator("[data-matrix-focus]").first()).toBeVisible();
+    await expect(report).toContainText(value);
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
