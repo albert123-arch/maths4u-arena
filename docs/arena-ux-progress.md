@@ -6295,3 +6295,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 9, rows 2–5 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by direct substitution, integrating factors, fitting full solutions, testing inverse branches and comparing extrema with interval endpoints. Compared 31,650 earlier prompts and 5 FP2 bank files. Checked 2,234 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 199 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,150 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Momentum · 6.1 Momentum, Restitution and Direct Impacts
+
+- Added `/lessons/9231/fm/restitution-and-direct-impacts` and linked `fm_momentum_direct`. Registered the Further Mechanics book and mapped its existing mechanics readers. Five animated impact tracks compare approach, separation, rebound, impulse and kinetic energy.
+- FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving the signed momentum and restitution equations independently and checking contact, opposite impulses and energy loss over every frame. Compared 31,680 earlier prompts and 4 FM bank files. Checked 2,239 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 127 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,152 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 32 mappings and 22 local table checksums matched.

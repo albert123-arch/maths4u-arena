@@ -1,6 +1,6 @@
 import {normalPilot,rootsPilot} from "./lesson-pilots";
 
-const programmes={p1:"9709",p3:"9709",m1:"9709",s1:"9709",fp1:"9231",fp2:"9231",fs:"9231"} as const;
+const programmes={p1:"9709",p3:"9709",m1:"9709",s1:"9709",fp1:"9231",fp2:"9231",fs:"9231",fm:"9231"} as const;
 type Paper=keyof typeof programmes;
 export type AdvancedLesson={
   programme:typeof programmes[Paper];paper:Paper;section:string;name:string;
@@ -492,6 +492,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/change-independent-variable",id:"fp2IndependentChange",anchor:"show",topic:"fp2_ode_independent"},
   {programme:"9231",paper:"fp2",section:"6.12",name:"Mixed examination problems",
     path:"/lessons/9231/fp2/mixed-differential-equations",id:"fp2MixedEquations",anchor:"show",topic:"fp2_ode_mixed"},
+  {programme:"9231",paper:"fm",section:"6.1",name:"Momentum, Restitution and Direct Impacts",
+    path:"/lessons/9231/fm/restitution-and-direct-impacts",id:"fmDirectImpacts",anchor:"show",topic:"fm_momentum_direct"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
@@ -675,7 +677,7 @@ export const advancedLessons:AdvancedLesson[]=[
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
-  const reader=paper==="fs"?"statistics":paper;
+  const reader=paper==="fs"?"statistics":paper==="fm"?"mechanics":paper;
   return "/courses/maths4u-"+programmes[paper]+"-"+reader+"/topics/"+topic;
 }
 
@@ -702,5 +704,6 @@ export const advancedBooks={
   s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1")),
   fp1:paperBook("fp1","Further Pure Mathematics 1",{"6":"Vectors","7":"Proof by induction","3":"Summation of series","1":"Roots of polynomial equations","2":"Rational functions and graphs","5":"Polar coordinates","4":"Matrices"}),
   fp2:paperBook("fp2","Further Pure Mathematics 2",{"1":"Hyperbolic functions","3":"Differentiation","4":"Integration","5":"Complex numbers","2":"Matrices","6":"Differential equations"}),
-  fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests","5":"Probability generating functions"})
+  fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests","5":"Probability generating functions"}),
+  fm:paperBook("fm","Further Mechanics",{"6":"Momentum"})
 };

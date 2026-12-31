@@ -242,6 +242,7 @@ import {fp2FirstSubstitutionDeck} from "../../src/lib/public-fp2-first-order-sub
 import {fp2DependentChangeDeck} from "../../src/lib/public-fp2-change-dependent-variable-deck";
 import {fp2IndependentChangeDeck} from "../../src/lib/public-fp2-change-independent-variable-deck";
 import {fp2MixedEquationsDeck} from "../../src/lib/public-fp2-mixed-differential-equations-deck";
+import {fmDirectImpactsDeck} from "../../src/lib/public-fm-restitution-and-direct-impacts-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3027,6 +3028,59 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmDirectImpactsDeck,"Question 1 of 23",[
+  [1,[5,1,1,2],/A leaves at 1 m\/s and B at 5 m\/s/],
+  [6,[5,1,1,2],/A leaves at 8 m\/s and B at 8 m\/s/],
+  [11,[5,1,1,2],/A leaves at -3\.375 m\/s and B at -0\.875 m\/s/],
+  [16,[5,1,1,2],/A leaves at -1 m\/s and B at 4 m\/s/],
+  [21,[5,1,1,2],/A leaves at 4 m\/s and B at 12 m\/s/]
+]);
+
+test("9231 FM 6.1 touch verify contact, relative speed, opposite impulses and energy loss",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fmDirectImpactsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmDirectImpactsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-impact-report]");
+  for(const [n,first,second,expected] of [[1,"Reverse B","Set e to 1","A leaves at 1 m/s and B at 5 m/s"],
+    [6,"Increase A to 10 m/s","Set e to 0","A leaves at 8 m/s and B at 8 m/s"],
+    [11,"Increase B’s speed","Set e to 0.25","A leaves at -3.375 m/s and B at -0.875 m/s"],
+    [16,"Halve the incoming speed","Make the impact elastic","A leaves at -1 m/s and B at 4 m/s"],
+    [21,"Make A three times as heavy","Set e to 1","A leaves at 4 m/s and B at 12 m/s"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg).toContainText("Before impact");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await tap("Contact");
+    await expect(svg.locator('[data-cart="A"]')).toHaveAttribute("transform","translate(198 0)");
+    await expect(svg.locator('[data-cart="B"]')).toHaveAttribute("transform","translate(242 0)");
+    await touch(390);
+    await expect(svg).toContainText("After impact");
+    const table=lab.locator("table");
+    await expect(table.locator("tbody tr")).toHaveCount(5);
+    const momenta=table.locator("tbody tr").nth(3).locator("td");
+    expect(await momenta.first().innerText()).toBe(await momenta.last().innerText());
+    await fits(page);
+  }
+  await tap("Run impact");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run impact")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

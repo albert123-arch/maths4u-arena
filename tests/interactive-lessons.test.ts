@@ -48,6 +48,8 @@ test("the index keeps introductions, reviews, projects and the two public 9709 f
   assert.equal(findLessons("9231 FP2 1.1")[0].lessons[0].name,"Exponential definitions and exact values");
   assert.equal(first("#9231.fs/1").start,"/lessons/9231/fs/probability-density#show/60");
   assert.equal(findLessons("9231 FS 1.1")[0].lessons[0].name,"Continuous random variables and probability density");
+  assert.equal(first("#9231.fm/6").start,"/lessons/9231/fm/restitution-and-direct-impacts#show/60");
+  assert.equal(findLessons("9231 FM 6.1")[0].lessons[0].name,"Momentum, Restitution and Direct Impacts");
   assert.equal(books.filter(b=>b.code==="0862").length,3);
   assert.equal(findLessons("stage 7 1.P")[0].lessons[0].section,"1.P");
   assert.equal(findLessons("0862 30.R")[0].lessons[0].name,"Section 3 review");

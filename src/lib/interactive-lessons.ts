@@ -38,7 +38,8 @@ export const books:LibraryBook[]=[
   advancedBook(advancedBooks.s1),
   advancedBook(advancedBooks.fp1),
   advancedBook(advancedBooks.fp2),
-  advancedBook(advancedBooks.fs)
+  advancedBook(advancedBooks.fs),
+  advancedBook(advancedBooks.fm)
 ];
 
 export const libraryChapters=books.flatMap(book=>book.chapters.map(chapter=>({
