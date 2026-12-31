@@ -248,6 +248,7 @@ import {fmFixedSurfaceDeck} from "../../src/lib/public-fm-impacts-fixed-surfaces
 import {fmSphereImpactsDeck} from "../../src/lib/public-fm-oblique-sphere-impacts-deck";
 import {fmAdvancedObliqueDeck} from "../../src/lib/public-fm-advanced-oblique-impacts-deck";
 import {fmSuccessiveDeck} from "../../src/lib/public-fm-successive-impacts-deck";
+import {fmReboundsDeck} from "../../src/lib/public-fm-multiple-surfaces-and-rebounds-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3033,6 +3034,56 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmReboundsDeck,"Question 1 of 15",[
+  [1,[5,1,1,2],/Final velocity = \(4, 0\.75\)/],
+  [6,[5,1,1,2],/Energy lost per kg = 0 J\/kg/],
+  [11,[5,1,1,2],/Final velocity = \(-1\.36, 2\.48\)/],
+  [16,[5,1,1,2],/Three impacts lose 328\.809 J/],
+  [21,[5,1,1,2],/Limiting time from release = 18 s/]
+]);
+
+test("9231 FM 6.7 touch change contact axes and compare energy, height and flight duration",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fmReboundsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmReboundsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Make wall 1 elastic","Lower wall 2 e to 0.25","Final velocity = (4, 0.75)"],
+    [6,"Make wall 1 elastic","Make wall 2 elastic","Energy lost per kg = 0 J/kg"],
+    [11,"Halve wall 1 e","Make wall 2 elastic","Final velocity = (-1.36, 2.48)"],
+    [16,"Raise e to 0.75","Double the mass","Three impacts lose 328.809 J"],
+    [21,"Raise e to 0.8","Quadruple the height","Limiting time from release = 18 s"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap(n<16?"Wall 2":"Peak 2");
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe",n<16?"12":"10");
+    await expect(svg).toContainText(n<16?"Velocity":"Mechanical energy");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

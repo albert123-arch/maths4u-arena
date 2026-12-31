@@ -6337,3 +6337,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving the free-motion intervals, updating signed velocities and positions and checking strict rebound thresholds. Compared 31,830 earlier prompts and 4 FM bank files. Checked 2,264 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 95 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,162 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 52 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Momentum · 6.7 Multiple Surfaces and Repeated Rebounds
+
+- Added `/lessons/9231/fm/multiple-surfaces-and-rebounds` and linked `fm_momentum_walls`. Three animated plan views test perpendicular, parallel and inclined walls. Two vertical bounce experiments synchronise the motion and height graph with an energy table.
+- FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving the local projection equations and verifying complete flight durations, bounce energy, height ratios and geometric sums. Compared 31,860 earlier prompts and 4 FM bank files. Checked 2,269 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 122 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,164 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 19 mappings and 22 local table checksums matched.
