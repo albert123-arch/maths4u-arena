@@ -500,6 +500,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/impacts-fixed-surfaces",id:"fmFixedSurface",anchor:"show",topic:"fm_momentum_surfaces"},
   {programme:"9231",paper:"fm",section:"6.4",name:"Oblique Impacts of Two Smooth Spheres",
     path:"/lessons/9231/fm/oblique-sphere-impacts",id:"fmSphereImpacts",anchor:"show",topic:"fm_momentum_spheres"},
+  {programme:"9231",paper:"fm",section:"6.5",name:"Advanced Oblique Impact Problems",
+    path:"/lessons/9231/fm/advanced-oblique-impacts",id:"fmAdvancedOblique",anchor:"show",topic:"fm_momentum_oblique"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

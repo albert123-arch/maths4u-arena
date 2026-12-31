@@ -687,6 +687,7 @@ import {fmDirectImpactsLabs} from "./public-fm-restitution-and-direct-impacts-to
 import {fmImpactParametersLabs} from "./public-fm-impact-parameters-energy-loss-tools";
 import {fmFixedSurfaceLabs} from "./public-fm-impacts-fixed-surfaces-tools";
 import {fmSphereImpactsLabs} from "./public-fm-oblique-sphere-impacts-tools";
+import {fmAdvancedObliqueLabs} from "./public-fm-advanced-oblique-impacts-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1420,6 +1421,7 @@ export const activities={
   ...fmImpactParametersLabs,
   ...fmFixedSurfaceLabs,
   ...fmSphereImpactsLabs,
+  ...fmAdvancedObliqueLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

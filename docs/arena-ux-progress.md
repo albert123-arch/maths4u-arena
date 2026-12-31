@@ -6323,3 +6323,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving for normal velocities, checking tangential motion, vector momentum, impulses and both energy totals. Compared 31,770 earlier prompts and 4 FM bank files. Checked 2,254 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 113 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,158 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 47 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Momentum · 6.5 Advanced Oblique Impact Problems
+
+- Added `/lessons/9231/fm/advanced-oblique-impacts` and linked `fm_momentum_oblique`. Five plan and 3D experiments vary tangent speed, restitution and mass to test right-angle turns, energy fractions and reversal. Verified 30 additional projection frames.
+- FM SoW table 3, rows 2 and 3 and §3.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving the angle and energy equations, bounding the possible ratios and checking signed directions for every admissible root. Compared 31,800 earlier prompts and 4 FM bank files. Checked 2,259 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 141 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,160 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 37 mappings and 22 local table checksums matched.
