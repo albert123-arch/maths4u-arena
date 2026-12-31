@@ -468,6 +468,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/cayley-hamilton",id:"fp2CayleyHamilton",anchor:"show",topic:"fp2_matrices2_cayley"},
   {programme:"9231",paper:"fp2",section:"2.10",name:"Mixed examination problems",
     path:"/lessons/9231/fp2/mixed-matrices",id:"fp2MatrixProblems",anchor:"show",topic:"fp2_matrices2_mixed"},
+  {programme:"9231",paper:"fp2",section:"6.1",name:"First-order differential equations and integrating factors",
+    path:"/lessons/9231/fp2/integrating-factors",id:"fp2IntegratingFactors",anchor:"show",topic:"fp2_ode_first"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
@@ -677,6 +679,6 @@ export const advancedBooks={
   m1:paperBook("m1","Mechanics",{"1":"Forces and equilibrium","2":"Kinematics of motion in a straight line","3":"Momentum","4":"Newton’s laws of motion","5":"Energy, work and power"}),
   s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1")),
   fp1:paperBook("fp1","Further Pure Mathematics 1",{"6":"Vectors","7":"Proof by induction","3":"Summation of series","1":"Roots of polynomial equations","2":"Rational functions and graphs","5":"Polar coordinates","4":"Matrices"}),
-  fp2:paperBook("fp2","Further Pure Mathematics 2",{"1":"Hyperbolic functions","3":"Differentiation","4":"Integration","5":"Complex numbers","2":"Matrices"}),
+  fp2:paperBook("fp2","Further Pure Mathematics 2",{"1":"Hyperbolic functions","3":"Differentiation","4":"Integration","5":"Complex numbers","2":"Matrices","6":"Differential equations"}),
   fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests","5":"Probability generating functions"})
 };

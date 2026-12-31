@@ -6211,3 +6211,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 8, rows 2–5 and §2.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by comparing augmented ranks, parameterising solution families, reconstructing powers and checking inverse formulas against direct products. Compared 31,290 earlier prompts and 5 FP2 bank files. Checked 2,174 activity keys, 162 SVG states, 67 Night settings, 27 touch positions and 152 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,126 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Differential equations · 6.1 First-order differential equations and integrating factors
+
+- Added `/lessons/9231/fp2/integrating-factors` and linked `fp2_ode_first`. Five interactive direction fields compare solutions, their local tangents, a lost constant solution and the effect of initial conditions.
+- FP2 SoW table 9, row 2 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by differentiating the proposed solutions, testing integrating factors, restoring excluded constants and checking initial data and intervals. Compared 31,320 earlier prompts and 5 FP2 bank files. Checked 2,179 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 172 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,128 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 58 mappings and 22 local table checksums matched.
