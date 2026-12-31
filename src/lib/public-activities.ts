@@ -653,6 +653,7 @@ import {fp2LimitsOfSumsLabs} from "./public-fp2-limits-of-sums-and-convergence-t
 import {fp2MixedIntegrationLabs} from "./public-fp2-integration-mixed-examination-problems-tools";
 import {fp2DeMoivreLabs} from "./public-fp2-de-moivres-theorem-tools";
 import {fp2ComplexRootsLabs} from "./public-fp2-complex-roots-and-rational-powers-tools";
+import {fp2MultipleAnglesLabs} from "./public-fp2-multiple-angle-identities-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1352,6 +1353,7 @@ export const activities={
   ...fp2MixedIntegrationLabs,
   ...fp2DeMoivreLabs,
   ...fp2ComplexRootsLabs,
+  ...fp2MultipleAnglesLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

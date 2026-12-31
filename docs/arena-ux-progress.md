@@ -6085,3 +6085,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by substitution in the defining equations, checking distinct vertices and reducing principal arguments both exactly and numerically. Compared 30,750 earlier prompts and 5 FP2 bank files. Checked 2,084 activity keys, 180 SVG states, 70 Night settings, 30 touch positions and 143 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,090 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 11 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Complex numbers · 5.3 Multiple-angle identities
+
+- Added `/lessons/9231/fp2/multiple-angle-identities` and linked `fp2_complex_angles`. Five Argand experiments compare signed binomial terms with projected coordinates, keep quadrant signs and check where ratios exist.
+- FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using binomial coefficients, polynomial remainders on the unit circle and independent repeated multiplication. Compared 30,780 earlier prompts and 5 FP2 bank files. Checked 2,089 activity keys, 324 SVG states, 94 Night settings, 54 touch positions and 163 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,092 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 62 mappings and 22 local table checksums matched.
