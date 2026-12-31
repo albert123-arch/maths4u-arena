@@ -6239,3 +6239,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 9, row 3 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by matching polynomial and exponential coefficients, testing homogeneous additions and substituting the complete solutions and initial data. Compared 31,410 earlier prompts and 5 FP2 bank files. Checked 2,194 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 164 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,134 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 65 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Differential equations · 6.5 Trigonometric and combined particular integrals
+
+- Added `/lessons/9231/fp2/trigonometric-particular-integrals` and linked `fp2_ode_oscillations`. Five pairs of graphs show phase, sign, frequency, superposition and a supplied product trial.
+- FP2 SoW table 9, row 3 and §2.6. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by substitution, comparing sine and cosine terms, checking all model inputs, initial conditions and the limiting motion. Compared 31,440 earlier prompts and 5 FP2 bank files. Checked 2,199 activity keys, 270 SVG states, 85 Night settings, 45 touch positions and 197 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,136 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 57 mappings and 22 local table checksums matched.
