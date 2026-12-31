@@ -679,6 +679,7 @@ import {fp2TrigonometricPILabs} from "./public-fp2-trigonometric-particular-inte
 import {fp2ModifiedTrialLabs} from "./public-fp2-modified-trials-tools";
 import {fp2BoundaryDataLabs} from "./public-fp2-initial-boundary-conditions-tools";
 import {fp2EquationModelsLabs} from "./public-fp2-differential-equation-models-tools";
+import {fp2FirstSubstitutionLabs} from "./public-fp2-first-order-substitutions-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1404,6 +1405,7 @@ export const activities={
   ...fp2ModifiedTrialLabs,
   ...fp2BoundaryDataLabs,
   ...fp2EquationModelsLabs,
+  ...fp2FirstSubstitutionLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
