@@ -6379,3 +6379,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 4, rows 3, 4 and 5 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using disjoint and subtractive models, polygon area moments, integrated sector positions, and both roots of an inverse design. Compared 32,010 earlier prompts and 5 FM bank files. Checked 2,294 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 118 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,174 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 52 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Equilibrium of a rigid body · 2.5 Centres of mass of composite solids
+
+- Added `/lessons/9231/fm/centres-of-mass-of-composite-solids` and linked `fm_equilibrium_solids`. Five tilt-controlled 3D models compare shells, domes, joined solids, cavities and frustums with their true axial sections. Checked 40 views and 30 stepped touch drags. With an instantaneous synthetic fling Edge omitted the next click. All 10 section switches passed after continuous touch movement.
+- FM SoW table 4, rows 3, 4 and 5 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by integrating solid and surface first moments and verifying inversion, signed cavities and frustum geometry. Compared 32,040 earlier prompts and 5 FM bank files. Checked 2,299 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 89 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,176 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 48 mappings and 22 local table checksums matched.

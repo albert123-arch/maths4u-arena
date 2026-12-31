@@ -254,6 +254,7 @@ import {fmMomentsDeck} from "../../src/lib/public-fm-moments-and-equilibrium-dec
 import {fmBeamsDeck} from "../../src/lib/public-fm-beams-hinges-and-reactions-deck";
 import {fmWireCentresDeck} from "../../src/lib/public-fm-centres-of-mass-of-rods-and-wires-deck";
 import {fmLaminasDeck} from "../../src/lib/public-fm-centres-of-mass-of-composite-laminas-deck";
+import {fmSolidCentresDeck} from "../../src/lib/public-fm-centres-of-mass-of-composite-solids-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3039,6 +3040,63 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmSolidCentresDeck,"Question 1 of 32",[
+  [1,[5,1,1,2],/G at y = -1\.125 m/],
+  [6,[5,1,1,2],/G at y = 3\.283 m/],
+  [11,[5,1,1,2],/G at y = -0\.673 m/],
+  [16,[5,1,1,2],/G at y = 3\.232 m/],
+  [21,[5,1,1,2],/G at y = 1\.895 m/]
+]);
+
+test("9231 FM 2.5 touch rotate solid profiles and test masses, sections and inversion",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fmSolidCentresDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmSolidCentresDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Use a thin shell","Flip the hemisphere","G at y = -1.125 m"],
+    [6,"Use radius 3 m","Double dome density","G at y = 3.283 m"],
+    [11,"Use radius 3 m","Double dome density","G at y = -0.673 m"],
+    [16,"Widen the hole to 2.5 m","Drill from below","G at y = 3.232 m"],
+    [21,"Use base radius 4 m","Stand on the smaller end","G at y = 1.895 m"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);await touch(156.25);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    const surface=svg.locator("[data-solid-view]");
+    await expect(surface).toHaveAttribute("data-solid-view","3d");
+    await tap("Tilt up");
+    await expect(surface).toHaveAttribute("data-tilt","38");
+    await tap("Axial section");
+    await expect(surface).toHaveAttribute("data-solid-view","section");
+    await expect(svg).toContainText("True axial section");
+    await tap("3D view");await tap("Tilt down");
+    await expect(surface).toHaveAttribute("data-tilt","23");
+    await fits(page);
+  }
+  await tap("Middle");await tap("+1 step");
+  await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","9");
+  await tap("−1 step");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
