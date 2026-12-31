@@ -6092,3 +6092,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using binomial coefficients, polynomial remainders on the unit circle and independent repeated multiplication. Compared 30,780 earlier prompts and 5 FP2 bank files. Checked 2,089 activity keys, 324 SVG states, 94 Night settings, 54 touch positions and 163 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,092 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 62 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Complex numbers · 5.4 Solving polynomial equations
+
+- Added `/lessons/9231/fp2/complex-polynomial-equations` and linked `fp2_complex_polynomials`. Five interactive root plots match angle lists to crossings, track a removed zero and compare reciprocal substitutions and squared values.
+- FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by checking coefficients, complete root sets, excluded denominators and exact symmetric functions. Compared 30,810 earlier prompts and 5 FP2 bank files. Checked 2,094 activity keys, 96 SVG states, 56 Night settings, 16 touch positions and 146 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,094 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 10 mappings and 22 local table checksums matched.
