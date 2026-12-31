@@ -488,6 +488,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fp2/first-order-substitutions",id:"fp2FirstSubstitution",anchor:"show",topic:"fp2_ode_substitutions"},
   {programme:"9231",paper:"fp2",section:"6.10",name:"Changing the dependent variable",
     path:"/lessons/9231/fp2/change-dependent-variable",id:"fp2DependentChange",anchor:"show",topic:"fp2_ode_dependent"},
+  {programme:"9231",paper:"fp2",section:"6.11",name:"Changing the independent variable",
+    path:"/lessons/9231/fp2/change-independent-variable",id:"fp2IndependentChange",anchor:"show",topic:"fp2_ode_independent"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
