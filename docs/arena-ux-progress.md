@@ -6036,3 +6036,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 6, row 5 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using symbolic length factors and independent dense polygonal approximations. Compared 30,540 earlier prompts and 5 FP2 bank files. Checked 2,049 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 172 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,076 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 60 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Integration · 4.8 Parametric and polar arc length
+
+- Added `/lessons/9231/fp2/parametric-and-polar-arc-length` and linked `fp2_integration_parametric_polar`. Five chord experiments compare two clocks on a quarter circle, a rolling wheel, an astroid, a spiral and a cardioid.
+- FP2 SoW table 6, row 5 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using differentiated coordinates, signed intervals, exact integrals and independent polygonal estimates. Compared 30,570 earlier prompts and 5 FP2 bank files. Checked 2,054 activity keys, 240 SVG states, 80 Night settings, 40 touch positions and 164 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,078 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.

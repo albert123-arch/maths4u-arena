@@ -205,6 +205,7 @@ import {fp2ReductionFormulaeDeck} from "../../src/lib/public-fp2-reduction-formu
 import {fp2TrigReductionsDeck} from "../../src/lib/public-fp2-trigonometric-reductions-deck";
 import {fp2FurtherReductionsDeck} from "../../src/lib/public-fp2-further-reductions-deck";
 import {fp2CartesianArcLengthDeck} from "../../src/lib/public-fp2-cartesian-arc-length-deck";
+import {fp2ParametricPolarArcLengthDeck} from "../../src/lib/public-fp2-parametric-and-polar-arc-length-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2990,6 +2991,39 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2ParametricPolarArcLengthDeck,"Question 1 of 6",[
+  [1,[6,1,2],/Length 6.2832. Shortfall 0.0353/],[6,[6,1,2],/Length 8. Shortfall 0.0855/],
+  [11,[6,1,2],/Length 24. Shortfall 4.5644/],[16,[6,1,2],/Length 5.3365/],[21,[6,1,2],/Length 16. Shortfall 1.4974/]
+]);
+
+test("9231 FP2 4.8 touch compare arc lengths with changed clocks, tracing intervals and radii",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2ParametricPolarArcLengthDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2ParametricPolarArcLengthDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,flag,length] of [[1,"Start slowly","6.2832"],[6,"Complete the arch","8"],
+    [11,"Trace four quadrants","24"],[16,"Spiral outwards","5.3365"],[21,"Include the lower half","16"]] as const){
+    await visit(n);await touch(50);await expect(svg.locator("[data-node]")).toHaveCount(2);
+    await tap(flag);await touch(390);await expect(svg.locator("[data-node]")).toHaveCount(9);
+    await expect(report).toContainText("Length "+length+".");
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
