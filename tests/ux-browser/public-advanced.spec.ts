@@ -214,6 +214,7 @@ import {fp2DeMoivreDeck} from "../../src/lib/public-fp2-de-moivres-theorem-deck"
 import {fp2ComplexRootsDeck} from "../../src/lib/public-fp2-complex-roots-and-rational-powers-deck";
 import {fp2MultipleAnglesDeck} from "../../src/lib/public-fp2-multiple-angle-identities-deck";
 import {fp2PolynomialAnglesDeck} from "../../src/lib/public-fp2-complex-polynomial-equations-deck";
+import {fp2HarmonicPowersDeck} from "../../src/lib/public-fp2-powers-of-sine-and-cosine-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -2999,6 +3000,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2HarmonicPowersDeck,"Question 1 of 6",[
+  [1,[6,1,2],/Power 1. Sum 1/],[6,[6,1,2],/Power 0. Sum 0/],[11,[6,1,2],/Power 1. Sum 1/],
+  [16,[6,1,2],/Power 0. Sum 0/],[21,[6,1,2],/Power 1. Sum 1/]
+]);
+
+test("9231 FP2 5.5 touch close each harmonic gap and check both ends of the graph",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2HarmonicPowersDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2HarmonicPowersDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,power] of [[1,-1],[6,0],[11,1],[16,0],[21,-1]]){
+    await visit(n);await touch(50);
+    await expect(svg.locator("[data-slice]")).toHaveAttribute("data-slice","-6");
+    await tap("Add highest frequency");await touch(390);
+    await expect(svg.locator("[data-slice]")).toHaveAttribute("data-slice","6");
+    await expect(report).toContainText("Power "+power+". Sum "+power+". Gap 0.");
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

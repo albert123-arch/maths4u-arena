@@ -655,6 +655,7 @@ import {fp2DeMoivreLabs} from "./public-fp2-de-moivres-theorem-tools";
 import {fp2ComplexRootsLabs} from "./public-fp2-complex-roots-and-rational-powers-tools";
 import {fp2MultipleAnglesLabs} from "./public-fp2-multiple-angle-identities-tools";
 import {fp2PolynomialAnglesLabs} from "./public-fp2-complex-polynomial-equations-tools";
+import {fp2HarmonicPowersLabs} from "./public-fp2-powers-of-sine-and-cosine-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1356,6 +1357,7 @@ export const activities={
   ...fp2ComplexRootsLabs,
   ...fp2MultipleAnglesLabs,
   ...fp2PolynomialAnglesLabs,
+  ...fp2HarmonicPowersLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

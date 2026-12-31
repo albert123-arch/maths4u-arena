@@ -6099,3 +6099,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by checking coefficients, complete root sets, excluded denominators and exact symmetric functions. Compared 30,810 earlier prompts and 5 FP2 bank files. Checked 2,094 activity keys, 96 SVG states, 56 Night settings, 16 touch positions and 146 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,094 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 10 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Complex numbers · 5.5 Powers of sine and cosine
+
+- Added `/lessons/9231/fp2/powers-of-sine-and-cosine` and linked `fp2_complex_harmonics`. Five interactive graphs compare a power with its partial sum. Restore the highest frequency, move the probe and check each signed contribution.
+- FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by pairing Laurent coefficients, integrating exact waves and testing the residual at 121 points per setting. Compared 30,840 earlier prompts and 5 FP2 bank files. Checked 2,099 activity keys, 390 SVG states, 105 Night settings, 65 touch positions and 129 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,096 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 50 mappings and 22 local table checksums matched.
