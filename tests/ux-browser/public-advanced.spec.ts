@@ -216,6 +216,7 @@ import {fp2MultipleAnglesDeck} from "../../src/lib/public-fp2-multiple-angle-ide
 import {fp2PolynomialAnglesDeck} from "../../src/lib/public-fp2-complex-polynomial-equations-deck";
 import {fp2HarmonicPowersDeck} from "../../src/lib/public-fp2-powers-of-sine-and-cosine-deck";
 import {fp2UnityRootsDeck} from "../../src/lib/public-fp2-roots-of-unity-deck";
+import {fp2FiniteComplexSumsDeck} from "../../src/lib/public-fp2-finite-complex-summations-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3001,6 +3002,40 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fp2FiniteComplexSumsDeck,"Question 1 of 6",[
+  [1,[6,1,2],/Sum 0. Modulus 0/],[6,[6,1,2],/No argument/],[11,[6,1,2],/Sum 1 . i/],
+  [16,[6,1,2],/Sum 6i/],[21,[6,1,2],/Sum 0.8125 - 0.4063i/]
+]);
+
+test("9231 FP2 5.7 touch rotate the first term and test every limiting case of the finite walks",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fp2FiniteComplexSumsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fp2FiniteComplexSumsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-proof-report]");
+  for(const [n,flag,count,answer] of [[1,"Begin at index one",9,"Sum 1.7321i."],
+    [6,"Double the angle step",13,"No argument."],[11,"Begin at zero",9,"Sum 0."],
+    [16,"Set the ratio to one",10,"Sum 9i."],[21,"Reverse rotation",9,"Sum 0.7969 - 0.3984i."]] as const){
+    await visit(n);await touch(50);await tap(flag);await touch(390);
+    await expect(svg.locator("[data-step]")).toHaveCount(count);
+    await expect(report).toContainText(answer);
+  }
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -6113,3 +6113,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by reducing powers modulo cyclotomic polynomials, comparing return indices and verifying each complex sum. Compared 30,870 earlier prompts and 5 FP2 bank files. Checked 2,104 activity keys, 234 SVG states, 79 Night settings, 39 touch positions and 138 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,098 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 40 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Complex numbers · 5.7 Finite complex summations
+
+- Added `/lessons/9231/fp2/finite-complex-summations` and linked `fp2_complex_sums`. Five interactive walks track index shifts, the signed half-angle factor, odd powers, equal terms and weighted rotations.
+- FP2 SoW table 7, row 4 and §2.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by comparing partial sums with exact geometric quotients, half-angle forms, direct coordinates and exceptional cases. Compared 30,900 earlier prompts and 5 FP2 bank files. Checked 2,109 activity keys, 264 SVG states, 84 Night settings, 44 touch positions and 133 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,100 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 42 mappings and 22 local table checksums matched.
