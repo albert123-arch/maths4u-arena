@@ -6057,3 +6057,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FP2 SoW table 6, row 4 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with symbolic integral comparisons and independent endpoint, midpoint and rounding checks. Compared 30,630 earlier prompts and 5 FP2 bank files. Checked 2,064 activity keys, 360 SVG states, 100 Night settings, 60 touch positions and 123 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,082 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 6 mappings and 22 local table checksums matched.
+
+### 2026-12-31 · 9231 FP2 Integration · 4.11 Limits of sums and convergence
+
+- Added `/lessons/9231/fp2/limits-of-sums-and-convergence` and linked `fp2_integration_limits`. Students vary the grid on fixed intervals, follow moving reciprocal blocks and prove conclusions about partial sums and tails.
+- FP2 SoW table 6, row 4 and §2.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by checking the scaled identities, continuity, integrals, strict thresholds and independent midpoint estimates. Compared 30,660 earlier prompts and 5 FP2 bank files. Checked 2,069 activity keys, 360 SVG states, 100 Night settings, 60 touch positions and 139 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,084 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 62 mappings and 22 local table checksums matched.
