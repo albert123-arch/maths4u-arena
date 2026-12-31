@@ -634,6 +634,7 @@ import {isFMReboundsModel} from "@/lib/public-fm-multiple-surfaces-and-rebounds-
 import {isFMCombinedModel} from "@/lib/public-fm-combined-mechanics-tools";
 import {isFMMomentsModel} from "@/lib/public-fm-moments-and-equilibrium-tools";
 import {isFMBeamsModel} from "@/lib/public-fm-beams-hinges-and-reactions-tools";
+import {isFMWireCentresModel} from "@/lib/public-fm-centres-of-mass-of-rods-and-wires-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1483,6 +1484,7 @@ const FMReboundsLab=dynamic(()=>import("./fm-multiple-surfaces-and-rebounds-lab"
 const FMCombinedLab=dynamic(()=>import("./fm-combined-mechanics-lab"));
 const FMMomentsLab=dynamic(()=>import("./fm-moments-and-equilibrium-lab"));
 const FMBeamsLab=dynamic(()=>import("./fm-beams-hinges-and-reactions-lab"));
+const FMWireCentresLab=dynamic(()=>import("./fm-centres-of-mass-of-rods-and-wires-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2272,6 +2274,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFMCombinedModel(model))return <FMCombinedLab model={model} values={values} change={change}/>;
   if(isFMMomentsModel(model))return <FMMomentsLab model={model} values={values} change={change}/>;
   if(isFMBeamsModel(model))return <FMBeamsLab model={model} values={values} change={change}/>;
+  if(isFMWireCentresModel(model))return <FMWireCentresLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

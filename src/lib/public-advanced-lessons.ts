@@ -512,6 +512,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/moments-and-equilibrium",id:"fmMoments",anchor:"show",topic:"fm_equilibrium_moments"},
   {programme:"9231",paper:"fm",section:"2.2",name:"Beams, hinges and support reactions",
     path:"/lessons/9231/fm/beams-hinges-and-reactions",id:"fmBeams",anchor:"show",topic:"fm_equilibrium_beams"},
+  {programme:"9231",paper:"fm",section:"2.3",name:"Centres of mass of rods and wires",
+    path:"/lessons/9231/fm/centres-of-mass-of-rods-and-wires",id:"fmWireCentres",anchor:"show",topic:"fm_equilibrium_wires"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

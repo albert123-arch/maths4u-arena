@@ -252,6 +252,7 @@ import {fmReboundsDeck} from "../../src/lib/public-fm-multiple-surfaces-and-rebo
 import {fmCombinedDeck} from "../../src/lib/public-fm-combined-mechanics-deck";
 import {fmMomentsDeck} from "../../src/lib/public-fm-moments-and-equilibrium-deck";
 import {fmBeamsDeck} from "../../src/lib/public-fm-beams-hinges-and-reactions-deck";
+import {fmWireCentresDeck} from "../../src/lib/public-fm-centres-of-mass-of-rods-and-wires-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3037,6 +3038,57 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmWireCentresDeck,"Question 1 of 22",[
+  [1,[5,1,1,2],/G = \(0\.375, 0\)/],
+  [6,[5,1,1,2],/G = \(0\.941, -0\.596\)/],
+  [11,[5,1,1,2],/G = \(1\.235, 0\.86\)/],
+  [16,[5,1,1,2],/G = \(0, 1\.557\)/],
+  [21,[5,1,1,2],/G = \(0\.929, 0\)/]
+]);
+
+test("9231 FM 2.3 touch weight wires by length and test the arc and chord",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const tap=(name:string)=>button(lab,name).tap();
+  const visit=async(n:number)=>{
+    await page.goto(fmWireCentresDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmWireCentresDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Double left density","Double right density","G = (0.375, 0)"],
+    [6,"Reverse the leg","Double leg density","G = (0.941, -0.596)"],
+    [11,"Shorten the base","Double slope density","G = (1.235, 0.86)"],
+    [16,"Reduce radius to 2 m","Add a chord","G = (0, 1.557)"],
+    [21,"Halve the clip mass","Double the end mass","G = (0.929, 0)"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);await touch(156.25);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await expect(svg.locator("[data-centre]")).toHaveCount(1);
+    await expect(svg.locator("[data-component]")).toHaveCount(n===11||n===21?3:2);
+    await expect(svg).toContainText("Ring at G");
+    await fits(page);
+  }
+  await tap("Middle");await tap("+1 step");
+  await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","9");
+  await tap("−1 step");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

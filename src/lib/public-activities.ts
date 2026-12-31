@@ -693,6 +693,7 @@ import {fmReboundsLabs} from "./public-fm-multiple-surfaces-and-rebounds-tools";
 import {fmCombinedLabs} from "./public-fm-combined-mechanics-tools";
 import {fmMomentsLabs} from "./public-fm-moments-and-equilibrium-tools";
 import {fmBeamsLabs} from "./public-fm-beams-hinges-and-reactions-tools";
+import {fmWireCentresLabs} from "./public-fm-centres-of-mass-of-rods-and-wires-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1432,6 +1433,7 @@ export const activities={
   ...fmCombinedLabs,
   ...fmMomentsLabs,
   ...fmBeamsLabs,
+  ...fmWireCentresLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
