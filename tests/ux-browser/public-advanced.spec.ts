@@ -281,6 +281,7 @@ import {fmHookeModelsDeck} from "../../src/lib/public-fm-elastic-strings-springs
 import {fmLoadBalanceDeck} from "../../src/lib/public-fm-equilibrium-and-changes-of-load-deck";
 import {fmElasticSystemsDeck} from "../../src/lib/public-fm-multiple-elastic-elements-and-geometry-deck";
 import {fmElasticWorkDeck} from "../../src/lib/public-fm-elastic-potential-energy-and-work-deck";
+import {fmElasticTurnsDeck} from "../../src/lib/public-fm-motion-maximum-speed-and-turning-points-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3066,6 +3067,65 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmElasticTurnsDeck,"Question 1 of 20",[
+  [1,[5,1,1,2],/First turn at x = 1 m/],
+  [6,[5,1,1,2],/First turn at x = 0\.75 m/],
+  [11,[5,1,1,2],/Peak speed = 4\.301 m\/s/],
+  [16,[5,1,1,2],/First turn at x = 0\.8 m/],
+  [21,[5,1,1,2],/Peak speed = 8 m\/s/]
+]);
+
+test("9231 FM 4.5 touch separate speed extrema, force balance and first turning positions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmElasticTurnsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmElasticTurnsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Double the mass","Double the stiffness","First turn at x = 1 m"],
+    [6,"Start below balance","Use 2 kg","First turn at x = 0.75 m"],
+    [11,"Launch at 4 m/s","Use 40 N/m","Peak speed = 4.301 m/s"],
+    [16,"Steepen to sine 0.8","Use 40 N/m","First turn at x = 0.8 m"],
+    [21,"Compress by 0.8 m","Fit a 100 N/m spring","Peak speed = 8 m/s"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await expect(svg.locator("[data-speed]")).toHaveAttribute("data-speed","0");
+    await tap("Peak speed");
+    await expect(svg.locator("[data-speed]")).toHaveAttribute("data-speed",expected.includes("Peak speed")?expected.split(" ")[3]:n===1?"2.236":n===6?"0.791":"1.789");
+    await tap("First turn");await expect(svg.locator("[data-speed]")).toHaveAttribute("data-speed","0");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

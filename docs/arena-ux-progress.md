@@ -6568,3 +6568,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by integrating signed force areas, imposing zero energy for loose strings and solving the potential equation at a turning point. Compared 32,820 earlier prompts and 4 FM bank files. Checked 2,429 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 57 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,228 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 53 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Hooke’s law · 4.5 Motion, maximum speed and turning points
+
+- Added `/lessons/9231/fm/motion-maximum-speed-and-turning-points` and linked `fm_hooke_speed`. Five animated journeys link signed motion to a squared-speed graph for a first descent, an offset release, an initial launch, an inclined track and a compressed spring.
+- FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by integrating the forces and checking the order of the vertex, the first reachable root and the change of acceleration. Compared 32,850 earlier prompts and 4 FM bank files. Checked 2,434 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 59 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,230 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 25 mappings and 22 local table checksums matched.

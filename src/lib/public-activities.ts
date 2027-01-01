@@ -722,6 +722,7 @@ import {fmHookeModelsLabs} from "./public-fm-elastic-strings-springs-and-hookes-
 import {fmLoadBalanceLabs} from "./public-fm-equilibrium-and-changes-of-load-tools";
 import {fmElasticSystemsLabs} from "./public-fm-multiple-elastic-elements-and-geometry-tools";
 import {fmElasticWorkLabs} from "./public-fm-elastic-potential-energy-and-work-tools";
+import {fmElasticTurnsLabs} from "./public-fm-motion-maximum-speed-and-turning-points-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1490,6 +1491,7 @@ export const activities={
   ...fmLoadBalanceLabs,
   ...fmElasticSystemsLabs,
   ...fmElasticWorkLabs,
+  ...fmElasticTurnsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
