@@ -817,7 +817,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"4.5",name:"The central limit theorem",
     path:"/lessons/9709/s2/central-limit-theorem",id:"s2CentralLimit",anchor:"show",topic:"central-limit-theorem"},
   {programme:"9709",paper:"s2",section:"4.6",name:"Unbiased estimates from sample data",
-    path:"/lessons/9709/s2/unbiased-estimates",id:"s2Unbiased",anchor:"show",topic:"unbiased-estimates"}
+    path:"/lessons/9709/s2/unbiased-estimates",id:"s2Unbiased",anchor:"show",topic:"unbiased-estimates"},
+  {programme:"9709",paper:"s2",section:"4.7",name:"Confidence intervals for a mean",
+    path:"/lessons/9709/s2/confidence-intervals-for-a-mean",id:"s2MeanIntervals",anchor:"show",topic:"confidence-intervals-for-a-mean"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
