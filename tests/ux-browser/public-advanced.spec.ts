@@ -266,6 +266,7 @@ import {fmBankedDeck} from "../../src/lib/public-fm-banked-roads-and-limiting-sp
 import {fmConstraintsDeck} from "../../src/lib/public-fm-multiple-strings-and-elastic-constraints-deck";
 import {fmVerticalDeck} from "../../src/lib/public-fm-vertical-circles-energy-and-signed-radial-forces-deck";
 import {fmSlackDeck} from "../../src/lib/public-fm-complete-circles-turning-points-and-slackness-deck";
+import {fmTrackContactDeck} from "../../src/lib/public-fm-loss-of-contact-and-joined-circular-tracks-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3051,6 +3052,64 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmTrackContactDeck,"Question 1 of 26",[
+  [1,[5,1,1,2],/Required R = 10 N/],
+  [6,[5,1,1,2],/Required R = 2\.703 N/],
+  [11,[5,1,1,2],/Angle = 8\.076°/],
+  [16,[5,1,1,2],/Rise = 3 m\. 60 < u² ≤ 100/],
+  [21,[5,1,1,2],/No speed works\. Rise = 5\.2 m\./]
+]);
+
+test("9231 FM 3.8 touch check rim order, continuity and the one-sided normals at a curvature change",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmTrackContactDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmTrackContactDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Double radius to 4 m","Double mass to 2 kg","Required R = 10 N"],
+    [6,"Raise the launch ratio to 0.7","Increase radius to 5 m","Required R = 2.703 N"],
+    [11,"Raise the launch ratio to 0.7","Shorten the arc to cosine 0.9","Angle = 8.076°"],
+    [16,"Double crest radius to 10 m","Make the join limiting","Rise = 3 m. 60 < u² ≤ 100"],
+    [21,"Use crest radius 8 m","Steepen to cosine 0.6","No speed works. Rise = 5.2 m."]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);await touch(156.25);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    const status=n===1?"Contact impossible":n===6?"Natural release":n===11?"Release at edge":n===16?"Crest arc":"No speed works";
+    await expect(svg.locator("[data-status]")).toHaveAttribute("data-status",status);
+    await fits(page);
+  }
+  await tap("Middle");await tap("+1 step");
+  await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","9");
+  await tap("−1 step");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

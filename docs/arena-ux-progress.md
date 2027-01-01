@@ -6463,3 +6463,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 5, rows 3 and 6 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by comparing accessible roots in order, testing both sides of a zero and checking the limiting travel time. Compared 32,370 earlier prompts and 6 FM bank files. Checked 2,354 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 93 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,198 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Circular motion · 3.8 Loss of contact and joined circular tracks
+
+- Added `/lessons/9231/fm/loss-of-contact-and-joined-circular-tracks` and linked `fm_circular_contact`. Five diagrams compare the natural release point with a rim and follow the change from a valley into a crest, including an empty interval of feasible speeds.
+- FM SoW table 5, rows 3 and 6 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by changing the radial sign at the join, matching heights and speeds, and intersecting strict energy and contact conditions. Compared 32,400 earlier prompts and 6 FM bank files. Checked 2,359 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 92 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,200 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 58 mappings and 22 local table checksums matched.
