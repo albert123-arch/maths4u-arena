@@ -811,7 +811,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"4.2",name:"Sampling bias and reliability",
     path:"/lessons/9709/s2/sampling-bias",id:"s2SurveyBias",anchor:"show",topic:"sampling-bias"},
   {programme:"9709",paper:"s2",section:"4.3",name:"The distribution of a sample mean",
-    path:"/lessons/9709/s2/sample-means",id:"s2SamplingMeans",anchor:"show",topic:"sample-means"}
+    path:"/lessons/9709/s2/sample-means",id:"s2SamplingMeans",anchor:"show",topic:"sample-means"},
+  {programme:"9709",paper:"s2",section:"4.4",name:"Sample means from normal populations",
+    path:"/lessons/9709/s2/normal-sample-means",id:"s2NormalMeans",anchor:"show",topic:"normal-sample-means"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

@@ -694,6 +694,7 @@ import {isS2InfiniteIntervalModel} from "@/lib/public-s2-densities-on-an-infinit
 import {isS2PopulationsModel} from "@/lib/public-s2-populations-and-samples-tools";
 import {isS2SurveyBiasModel} from "@/lib/public-s2-sampling-bias-tools";
 import {isS2SamplingMeansModel} from "@/lib/public-s2-sample-means-tools";
+import {isS2NormalMeansModel} from "@/lib/public-s2-normal-sample-means-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1603,6 +1604,7 @@ const S2InfiniteIntervalLab=dynamic(()=>import("./s2-densities-on-an-infinite-in
 const S2PopulationsLab=dynamic(()=>import("./s2-populations-and-samples-lab"));
 const S2SurveyBiasLab=dynamic(()=>import("./s2-sampling-bias-lab"));
 const S2SamplingMeansLab=dynamic(()=>import("./s2-sample-means-lab"));
+const S2NormalMeansLab=dynamic(()=>import("./s2-normal-sample-means-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2452,6 +2454,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isS2PopulationsModel(model))return <S2PopulationsLab model={model} values={values} change={change}/>;
   if(isS2SurveyBiasModel(model))return <S2SurveyBiasLab model={model} values={values} change={change}/>;
   if(isS2SamplingMeansModel(model))return <S2SamplingMeansLab model={model} values={values} change={change}/>;
+  if(isS2NormalMeansModel(model))return <S2NormalMeansLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

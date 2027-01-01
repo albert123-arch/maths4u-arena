@@ -312,6 +312,7 @@ import {s2InfiniteIntervalDeck} from "../../src/lib/public-s2-densities-on-an-in
 import {s2PopulationsDeck} from "../../src/lib/public-s2-populations-and-samples-deck";
 import {s2SurveyBiasDeck} from "../../src/lib/public-s2-sampling-bias-deck";
 import {s2SamplingMeansDeck} from "../../src/lib/public-s2-sample-means-deck";
+import {s2NormalMeansDeck} from "../../src/lib/public-s2-normal-sample-means-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3097,6 +3098,62 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s2NormalMeansDeck,"Question 1 of 30",[
+  [1,[5,1,1,2],/Simulate 600 averages/],
+  [6,[5,1,1,2],/One reading or a mean\?/],
+  [11,[5,1,1,2],/Move the two limits/],
+  [16,[5,1,1,2],/Recover the boundary/],
+  [21,[5,1,1,2],/Choose the sample size/]
+]);
+
+test("9709 S2 4.4 touch verify sample mean areas by integration and test design boundaries",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(s2NormalMeansDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s2NormalMeansDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Double the bin width","Use a second run","Simulate 600 averages"],
+    [6,"Use one observation","Shade the upper tail","One reading or a mean?"],
+    [11,"Use 25 observations","Select both tails","Move the two limits"],
+    [16,"Use a sample of 25","Set right-hand area","Recover the boundary"],
+    [21,"Increase SD to 6","Require 95 percent","Choose the sample size"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Middle");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
