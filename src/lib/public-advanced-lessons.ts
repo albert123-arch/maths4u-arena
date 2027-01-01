@@ -566,6 +566,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/elastic-strings-springs-and-hookes-law",id:"fmHookeModels",anchor:"show",topic:"fm_hooke_models"},
   {programme:"9231",paper:"fm",section:"4.2",name:"Equilibrium and changes of load",
     path:"/lessons/9231/fm/equilibrium-and-changes-of-load",id:"fmLoadBalance",anchor:"show",topic:"fm_hooke_loads"},
+  {programme:"9231",paper:"fm",section:"4.3",name:"Multiple elastic elements and geometry",
+    path:"/lessons/9231/fm/multiple-elastic-elements-and-geometry",id:"fmElasticSystems",anchor:"show",topic:"fm_hooke_systems"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

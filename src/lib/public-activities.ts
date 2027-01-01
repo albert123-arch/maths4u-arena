@@ -720,6 +720,7 @@ import {fmFlightStagesLabs} from "./public-fm-multiple-projectiles-and-rebounds-
 import {fmReleaseStagesLabs} from "./public-fm-combined-mechanics-and-exam-modelling-tools";
 import {fmHookeModelsLabs} from "./public-fm-elastic-strings-springs-and-hookes-law-tools";
 import {fmLoadBalanceLabs} from "./public-fm-equilibrium-and-changes-of-load-tools";
+import {fmElasticSystemsLabs} from "./public-fm-multiple-elastic-elements-and-geometry-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1486,6 +1487,7 @@ export const activities={
   ...fmReleaseStagesLabs,
   ...fmHookeModelsLabs,
   ...fmLoadBalanceLabs,
+  ...fmElasticSystemsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

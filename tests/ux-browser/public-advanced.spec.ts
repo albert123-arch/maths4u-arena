@@ -279,6 +279,7 @@ import {fmFlightStagesDeck} from "../../src/lib/public-fm-multiple-projectiles-a
 import {fmReleaseStagesDeck} from "../../src/lib/public-fm-combined-mechanics-and-exam-modelling-deck";
 import {fmHookeModelsDeck} from "../../src/lib/public-fm-elastic-strings-springs-and-hookes-law-deck";
 import {fmLoadBalanceDeck} from "../../src/lib/public-fm-equilibrium-and-changes-of-load-deck";
+import {fmElasticSystemsDeck} from "../../src/lib/public-fm-multiple-elastic-elements-and-geometry-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3064,6 +3065,72 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmElasticSystemsDeck,"Question 1 of 34",[
+  [1,[5,1,1,2],/Equivalent stiffness = 60 N\/m/],
+  [6,[5,1,1,2],/Resultant = \(32\.5, 0\)/],
+  [11,[5,1,1,2],/Resultant = \(0, -50\)/],
+  [16,[5,1,1,2],/Resultant = \(0, 0\)/],
+  [21,[5,1,1,2],/Resultant = \(-3\.946, 11\.73\)/]
+]);
+
+test("9231 FM 4.3 touch check link forces and the active branch at every geometry",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmElasticSystemsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmElasticSystemsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Connect in parallel","Use 40 N/m for B","Equivalent stiffness = 60 N/m"],
+    [6,"Replace both by springs","Double right stiffness","Resultant = (32.5, 0)"],
+    [11,"Use weight 20 N","Double lower stiffness","Resultant = (0, -50)"],
+    [16,"Separate anchors to 8 m","Use 10 m of string","Resultant = (0, 0)"],
+    [21,"Halve right modulus","Set right length to 4.5 m","Resultant = (-3.946, 11.73)"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);await touch(156.25);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    if(n===1){
+      await expect(svg.locator("[data-setup]")).toHaveAttribute("data-setup","parallel");
+      await tap("Try 6 N");await expect(report).toContainText("Extension = 0.1 m");
+    }else{
+      await expect(svg.locator("[data-pull]")).toHaveCount(2);
+      if(n===6||n===11){
+        await tap("A just straight");await expect(svg.locator("[data-pull]").first()).toHaveAttribute("data-pull","0");
+      }
+      if(n===16){await tap("Try 3 m sag");await expect(report).toContainText("Resultant = (0, 0)");}
+    }
+    await fits(page);
+  }
+  await tap("Middle");await tap("+1 step");
+  await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","9");
+  await tap("−1 step");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
