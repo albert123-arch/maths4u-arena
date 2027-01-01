@@ -283,6 +283,7 @@ import {fmElasticSystemsDeck} from "../../src/lib/public-fm-multiple-elastic-ele
 import {fmElasticWorkDeck} from "../../src/lib/public-fm-elastic-potential-energy-and-work-deck";
 import {fmElasticTurnsDeck} from "../../src/lib/public-fm-motion-maximum-speed-and-turning-points-deck";
 import {fmElasticFrictionDeck} from "../../src/lib/public-fm-elastic-motion-with-friction-deck";
+import {fmSlackStagesDeck} from "../../src/lib/public-fm-slack-strings-and-multistage-motion-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3068,6 +3069,67 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmSlackStagesDeck,"Question 1 of 23",[
+  [1,[5,1,1,2],/Boundary speed = 5\.477/],
+  [6,[5,1,1,2],/First turn at y = 0\.95/],
+  [11,[5,1,1,2],/Boundary speed = 6 m\/s/],
+  [16,[5,1,1,2],/Boundary speed = 8\.367/],
+  [21,[5,1,1,2],/Boundary speed = 6\.25/]
+]);
+
+test("9231 FM 4.7 touch match velocity and force at slack boundaries and reject later roots",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmSlackStagesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmSlackStagesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Release at 0.5 m","Use 40 N/m","Boundary speed = 5.477"],
+    [6,"Start at 3.4 m","Use 25 N/m","First turn at y = 0.95"],
+    [11,"Start at −3 m","Use 36 N/m","Boundary speed = 6 m/s"],
+    [16,"Start 1.5 m above","Use 40 N/m","Boundary speed = 8.367"],
+    [21,"Start at 0.75 m","Match stiffnesses","Boundary speed = 6.25"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    if(n===11||n===21){
+      await tap("First boundary");await expect(svg.locator("[data-tension]")).toHaveAttribute("data-tension","0");
+      await tap("Second boundary");
+    }else await tap("Natural length");
+    await expect(svg.locator("[data-tension]")).toHaveAttribute("data-tension","0");
+    await tap("First turn");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

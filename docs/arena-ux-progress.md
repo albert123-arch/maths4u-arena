@@ -6582,3 +6582,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by integrating friction against path length on each active branch, testing the natural-length boundary and rechecking static feasibility at rest. Compared 32,880 earlier prompts and 4 FM bank files. Checked 2,439 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 53 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,232 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 26 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Hooke’s law · 4.7 Slack strings and multistage motion
+
+- Added `/lessons/9231/fm/slack-strings-and-multistage-motion` and linked `fm_hooke_stages`. Five guided journeys trace free fall, upward slackening, two unobstructed anchor crossings and a transfer between opposing cords. Each boundary has a velocity and force reading.
+- FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by matching energies and speeds on each side of a change in constraint and comparing the first turning root with the available track. Compared 32,910 earlier prompts and 4 FM bank files. Checked 2,444 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 49 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,234 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 52 mappings and 22 local table checksums matched.
