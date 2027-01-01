@@ -718,6 +718,7 @@ import {fmTangentFlightLabs} from "./public-fm-velocity-and-direction-of-motion-
 import {fmFlightTargetsLabs} from "./public-fm-targets-obstacles-and-inclined-planes-tools";
 import {fmFlightStagesLabs} from "./public-fm-multiple-projectiles-and-rebounds-tools";
 import {fmReleaseStagesLabs} from "./public-fm-combined-mechanics-and-exam-modelling-tools";
+import {fmHookeModelsLabs} from "./public-fm-elastic-strings-springs-and-hookes-law-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1482,6 +1483,7 @@ export const activities={
   ...fmFlightTargetsLabs,
   ...fmFlightStagesLabs,
   ...fmReleaseStagesLabs,
+  ...fmHookeModelsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

@@ -6540,3 +6540,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 6, rows 2–4 and §3.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by factoring the squared distance from the peg, solving simultaneous impact equations and checking event times and clearances. Compared 32,700 earlier prompts and 5 FM bank files. Checked 2,409 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 99 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,220 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 31 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Hooke’s law · 4.1 Elastic strings, springs and Hooke’s law
+
+- Added `/lessons/9231/fm/elastic-strings-springs-and-hookes-law` and linked `fm_hooke_models`. Five ruler and load experiments compare slackness, tension, thrust, cut lengths and calibration. The SVG link tracks changes in separation.
+- FM SoW table 7, row 2 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by recovering the spring parameters from paired readings and checking force direction, proportional extension and units. Compared 32,730 earlier prompts and 4 FM bank files. Checked 2,414 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 59 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,222 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 54 mappings and 22 local table checksums matched.

@@ -277,6 +277,7 @@ import {fmTangentFlightDeck} from "../../src/lib/public-fm-velocity-and-directio
 import {fmFlightTargetsDeck} from "../../src/lib/public-fm-targets-obstacles-and-inclined-planes-deck";
 import {fmFlightStagesDeck} from "../../src/lib/public-fm-multiple-projectiles-and-rebounds-deck";
 import {fmReleaseStagesDeck} from "../../src/lib/public-fm-combined-mechanics-and-exam-modelling-deck";
+import {fmHookeModelsDeck} from "../../src/lib/public-fm-elastic-strings-springs-and-hookes-law-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3062,6 +3063,67 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmHookeModelsDeck,"Question 1 of 30",[
+  [1,[5,1,1,2],/Signed pull = 2 N\. Stiffness = 10\.667/],
+  [6,[5,1,1,2],/Signed pull = 4 N\. Stiffness = 64/],
+  [11,[5,1,1,2],/Signed pull = 4 N\. Stiffness = 64/],
+  [16,[5,1,1,2],/Signed pull = 5 N\. Stiffness = 80/],
+  [21,[5,1,1,2],/Signed pull = 3 N\. Stiffness = 24/]
+]);
+
+test("9231 FM 4.1 touch compare slack and compressed branches and recover the slope",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmHookeModelsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmHookeModelsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Use a 3 m element","Try a spring","Signed pull = 2 N. Stiffness = 10.667"],
+    [6,"Double the modulus","Halve the length","Signed pull = 4 N. Stiffness = 64"],
+    [11,"Set modulus to 64 N","Use a 1 m spring","Signed pull = 4 N. Stiffness = 64"],
+    [16,"Test half the string","Use an 80 N material","Signed pull = 5 N. Stiffness = 80"],
+    [21,"Change specimen","Fit a spring","Signed pull = 3 N. Stiffness = 24"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);await touch(156.25);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Natural length");
+    await expect(svg.locator("[data-load]")).toHaveAttribute("data-load","0");
+    await tap("−1 step");
+    await expect(svg.locator("[data-link]")).toHaveAttribute("data-link",n===6||n===16?"slack":"spring");
+    await expect(report).toContainText(n===6||n===16?"Slack":"Thrust");
+    await fits(page);
+  }
+  await tap("Middle");await tap("+1 step");
+  await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","9");
+  await tap("−1 step");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

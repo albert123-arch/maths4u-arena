@@ -562,6 +562,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/multiple-projectiles-and-rebounds",id:"fmFlightStages",anchor:"show",topic:"fm_projectiles_stages"},
   {programme:"9231",paper:"fm",section:"1.8",name:"Combined mechanics and exam modelling",
     path:"/lessons/9231/fm/combined-mechanics-and-exam-modelling",id:"fmReleaseStages",anchor:"show",topic:"fm_projectiles_combined"},
+  {programme:"9231",paper:"fm",section:"4.1",name:"Elastic strings, springs and Hooke’s law",
+    path:"/lessons/9231/fm/elastic-strings-springs-and-hookes-law",id:"fmHookeModels",anchor:"show",topic:"fm_hooke_models"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
@@ -773,5 +775,5 @@ export const advancedBooks={
   fp1:paperBook("fp1","Further Pure Mathematics 1",{"6":"Vectors","7":"Proof by induction","3":"Summation of series","1":"Roots of polynomial equations","2":"Rational functions and graphs","5":"Polar coordinates","4":"Matrices"}),
   fp2:paperBook("fp2","Further Pure Mathematics 2",{"1":"Hyperbolic functions","3":"Differentiation","4":"Integration","5":"Complex numbers","2":"Matrices","6":"Differential equations"}),
   fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests","5":"Probability generating functions"}),
-  fm:paperBook("fm","Further Mechanics",{"6":"Momentum","2":"Equilibrium of a rigid body","3":"Circular motion","1":"Motion of a projectile"})
+  fm:paperBook("fm","Further Mechanics",{"6":"Momentum","2":"Equilibrium of a rigid body","3":"Circular motion","1":"Motion of a projectile","4":"Hooke’s law"})
 };
