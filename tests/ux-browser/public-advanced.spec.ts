@@ -287,6 +287,7 @@ import {fmSlackStagesDeck} from "../../src/lib/public-fm-slack-strings-and-multi
 import {fmElasticOrbitDeck} from "../../src/lib/public-fm-elastic-circular-motion-deck";
 import {fmElasticExamDeck} from "../../src/lib/public-fm-advanced-elasticity-and-exam-modelling-deck";
 import {fmMotionModelDeck} from "../../src/lib/public-fm-modelling-variable-acceleration-deck";
+import {fmTimeForcesDeck} from "../../src/lib/public-fm-time-dependent-forces-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3072,6 +3073,69 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmTimeForcesDeck,"Question 1 of 25",[
+  [1,[5,1,1,2],/Final force = -48 N/],
+  [6,[5,1,1,2],/Final velocity = 2\.927/],
+  [11,[5,1,1,2],/Final velocity = 0 m\/s/],
+  [16,[5,1,1,2],/Final velocity = 3\.2/],
+  [21,[5,1,1,2],/Final velocity = 2\.634/]
+]);
+
+test("9231 FM 5.2 touch cross-check initial conditions, impulse and displacement for five drives",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmTimeForcesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmTimeForcesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Start at −2 m/s","Use a 3 kg cart","Final force = -48 N"],
+    [6,"Start at −1 m/s","Use a 3 kg mass","Final velocity = 2.927"],
+    [11,"Double frequency","Use a 3 kg puck","Final velocity = 0 m/s"],
+    [16,"Square the denominator","Use a 3 kg cart","Final velocity = 3.2"],
+    [21,"Launch at −1 m/s","Use a 3 kg body","Final velocity = 2.634"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Plot force");
+    await expect(svg.locator("[data-motion-axis]")).toHaveAttribute("data-motion-axis","F");
+    await tap("Shade area");
+    await expect(svg.locator("[data-area]")).toHaveCount(1);
+    await tap("Plot x");await expect(button(lab,"Shade area")).toBeDisabled();
+    await tap("Plot v");await expect(svg.locator("[data-area]")).toHaveCount(1);
+    await tap("Hide area");await tap("Start position");
+
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

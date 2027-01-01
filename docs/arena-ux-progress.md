@@ -6610,3 +6610,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 8, row 2 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by differentiating and integrating the motion laws, splitting travel at true reversals and checking momentum and signed branches. Compared 33,000 earlier prompts and 4 FM bank files. Checked 2,459 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 90 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,240 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Linear motion under a variable force · 5.2 Time-dependent Forces
+
+- Added `/lessons/9231/fm/time-dependent-forces` and linked `fm_variable_timeforces`. Five measured drives compare a polynomial, exponential, trigonometric cycle, rational tails and a delayed pulse. Position and force views link to signed area checks.
+- FM SoW table 8, row 2 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by integrating each law twice with its own starting conditions, checking impulse by quadrature and separating the first reversal from maximum velocity. Compared 33,030 earlier prompts and 4 FM bank files. Checked 2,464 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 125 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,242 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 30 mappings and 22 local table checksums matched.
