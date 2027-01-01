@@ -6393,3 +6393,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 4, rows 2, 3, 4, 5 and 6 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks from weight moments, rigid distances, vertex and area means, complete pin intervals and complementary angles. Compared 32,070 earlier prompts and 5 FM bank files. Checked 2,304 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 85 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,178 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 29 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Equilibrium of a rigid body · 2.7 Contact forces and limiting friction
+
+- Added `/lessons/9231/fm/contact-forces-and-limiting-friction` and linked `fm_equilibrium_contacts`. Five investigations show the force required for rest against separate friction limits, including a loaded ladder and two rough contacts.
+- FM SoW table 4, rows 2, 3, 5 and 6 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by resolving forces, taking moments about the foot and intersecting unilateral inequalities. Compared 32,100 earlier prompts and 5 FM bank files. Checked 2,309 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 73 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,180 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 53 mappings and 22 local table checksums matched.
