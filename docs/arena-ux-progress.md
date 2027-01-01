@@ -6596,3 +6596,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by resolving vertical and radial forces, including signed static friction and the full length of a cord through a smooth hole. Compared 32,940 earlier prompts and 4 FM bank files. Checked 2,449 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 61 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,236 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 22 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Hooke’s law · 4.9 Advanced mechanics and exam modelling
+
+- Added `/lessons/9231/fm/advanced-elasticity-and-exam-modelling` and linked `fm_hooke_exam`. Five switchable energy plots cover inverse calibration, opposing sensor readings, a rough incline, a labelled §3.6 capture and a floor clearance.
+- FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by reconstructing both turning positions, comparing energy balances before and after impact, and testing the residual kinetic energy at the barrier. Compared 32,970 earlier prompts and 4 FM bank files. Checked 2,454 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 61 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,238 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 18 mappings and 22 local table checksums matched.

@@ -578,6 +578,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/slack-strings-and-multistage-motion",id:"fmSlackStages",anchor:"show",topic:"fm_hooke_stages"},
   {programme:"9231",paper:"fm",section:"4.8",name:"Elastic circular motion",
     path:"/lessons/9231/fm/elastic-circular-motion",id:"fmElasticOrbit",anchor:"show",topic:"fm_hooke_circular"},
+  {programme:"9231",paper:"fm",section:"4.9",name:"Advanced mechanics and exam modelling",
+    path:"/lessons/9231/fm/advanced-elasticity-and-exam-modelling",id:"fmElasticExam",anchor:"show",topic:"fm_hooke_exam"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

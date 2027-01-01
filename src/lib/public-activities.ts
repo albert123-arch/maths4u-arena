@@ -726,6 +726,7 @@ import {fmElasticTurnsLabs} from "./public-fm-motion-maximum-speed-and-turning-p
 import {fmElasticFrictionLabs} from "./public-fm-elastic-motion-with-friction-tools";
 import {fmSlackStagesLabs} from "./public-fm-slack-strings-and-multistage-motion-tools";
 import {fmElasticOrbitLabs} from "./public-fm-elastic-circular-motion-tools";
+import {fmElasticExamLabs} from "./public-fm-advanced-elasticity-and-exam-modelling-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1498,6 +1499,7 @@ export const activities={
   ...fmElasticFrictionLabs,
   ...fmSlackStagesLabs,
   ...fmElasticOrbitLabs,
+  ...fmElasticExamLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
