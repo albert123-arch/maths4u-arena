@@ -6526,3 +6526,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 6, rows 3–4 and §3.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by matching the time and trajectory equations, testing both ends of the roof, and verifying the admissible speed and angle intervals. Compared 32,640 earlier prompts and 5 FM bank files. Checked 2,399 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 119 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,216 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 37 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Motion of a projectile · 1.7 Multiple projectiles and rebounds
+
+- Added `/lessons/9231/fm/multiple-projectiles-and-rebounds` and linked `fm_projectiles_stages`. Two simultaneous-flight experiments compare both coordinates at equal x. Three two-stage diagrams transfer impact velocities across smooth floors, walls and inclines.
+- FM SoW table 6, rows 2–3 and §3.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using global and local clocks, momentum along each surface, restitution normal to it and independent second-contact equations. Compared 32,670 earlier prompts and 5 FM bank files. Checked 2,404 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 118 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,218 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 45 mappings and 22 local table checksums matched.

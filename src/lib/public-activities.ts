@@ -716,6 +716,7 @@ import {fmTrajectoryLabs} from "./public-fm-cartesian-equation-of-a-trajectory-t
 import {fmLaunchInverseLabs} from "./public-fm-unknown-angles-and-initial-speed-tools";
 import {fmTangentFlightLabs} from "./public-fm-velocity-and-direction-of-motion-tools";
 import {fmFlightTargetsLabs} from "./public-fm-targets-obstacles-and-inclined-planes-tools";
+import {fmFlightStagesLabs} from "./public-fm-multiple-projectiles-and-rebounds-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1478,6 +1479,7 @@ export const activities={
   ...fmLaunchInverseLabs,
   ...fmTangentFlightLabs,
   ...fmFlightTargetsLabs,
+  ...fmFlightStagesLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
