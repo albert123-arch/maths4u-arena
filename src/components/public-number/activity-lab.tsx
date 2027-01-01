@@ -672,6 +672,7 @@ import {isFMMotionModelModel} from "@/lib/public-fm-modelling-variable-accelerat
 import {isFMTimeForcesModel} from "@/lib/public-fm-time-dependent-forces-tools";
 import {isFMPositionForcesModel} from "@/lib/public-fm-position-dependent-forces-tools";
 import {isFMLinearDragModel} from "@/lib/public-fm-linear-resistance-and-stopping-tools";
+import {isFMNonlinearDragModel} from "@/lib/public-fm-quadratic-resistance-and-nonlinear-models-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1559,6 +1560,7 @@ const FMMotionModelLab=dynamic(()=>import("./fm-modelling-variable-acceleration-
 const FMTimeForcesLab=dynamic(()=>import("./fm-time-dependent-forces-lab"));
 const FMPositionForcesLab=dynamic(()=>import("./fm-position-dependent-forces-lab"));
 const FMLinearDragLab=dynamic(()=>import("./fm-linear-resistance-and-stopping-lab"));
+const FMNonlinearDragLab=dynamic(()=>import("./fm-quadratic-resistance-and-nonlinear-models-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2386,6 +2388,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isFMTimeForcesModel(model))return <FMTimeForcesLab model={model} values={values} change={change}/>;
   if(isFMPositionForcesModel(model))return <FMPositionForcesLab model={model} values={values} change={change}/>;
   if(isFMLinearDragModel(model))return <FMLinearDragLab model={model} values={values} change={change}/>;
+  if(isFMNonlinearDragModel(model))return <FMNonlinearDragLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

@@ -731,6 +731,7 @@ import {fmMotionModelLabs} from "./public-fm-modelling-variable-acceleration-too
 import {fmTimeForcesLabs} from "./public-fm-time-dependent-forces-tools";
 import {fmPositionForcesLabs} from "./public-fm-position-dependent-forces-tools";
 import {fmLinearDragLabs} from "./public-fm-linear-resistance-and-stopping-tools";
+import {fmNonlinearDragLabs} from "./public-fm-quadratic-resistance-and-nonlinear-models-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1508,6 +1509,7 @@ export const activities={
   ...fmTimeForcesLabs,
   ...fmPositionForcesLabs,
   ...fmLinearDragLabs,
+  ...fmNonlinearDragLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

@@ -588,6 +588,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/position-dependent-forces",id:"fmPositionForces",anchor:"show",topic:"fm_variable_position"},
   {programme:"9231",paper:"fm",section:"5.4",name:"Linear Resistance and Stopping",
     path:"/lessons/9231/fm/linear-resistance-and-stopping",id:"fmLinearDrag",anchor:"show",topic:"fm_variable_resistance"},
+  {programme:"9231",paper:"fm",section:"5.5",name:"Quadratic Resistance and Nonlinear Models",
+    path:"/lessons/9231/fm/quadratic-resistance-and-nonlinear-models",id:"fmNonlinearDrag",anchor:"show",topic:"fm_variable_nonlinear"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
