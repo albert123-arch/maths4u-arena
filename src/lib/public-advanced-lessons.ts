@@ -793,7 +793,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"2.2",name:"Sums, differences and independent copies",
     path:"/lessons/9709/s2/sums-and-differences",id:"s2IndependentCopies",anchor:"show",topic:"sums-and-differences"},
   {programme:"9709",paper:"s2",section:"2.3",name:"Combining normal variables",
-    path:"/lessons/9709/s2/combining-normal-variables",id:"s2NormalMix",anchor:"show",topic:"combining-normal-variables"}
+    path:"/lessons/9709/s2/combining-normal-variables",id:"s2NormalMix",anchor:"show",topic:"combining-normal-variables"},
+  {programme:"9709",paper:"s2",section:"2.4",name:"Adding independent Poisson counts",
+    path:"/lessons/9709/s2/adding-poisson-counts",id:"s2PoissonTotals",anchor:"show",topic:"adding-poisson-counts"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
