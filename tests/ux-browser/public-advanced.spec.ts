@@ -284,6 +284,7 @@ import {fmElasticWorkDeck} from "../../src/lib/public-fm-elastic-potential-energ
 import {fmElasticTurnsDeck} from "../../src/lib/public-fm-motion-maximum-speed-and-turning-points-deck";
 import {fmElasticFrictionDeck} from "../../src/lib/public-fm-elastic-motion-with-friction-deck";
 import {fmSlackStagesDeck} from "../../src/lib/public-fm-slack-strings-and-multistage-motion-deck";
+import {fmElasticOrbitDeck} from "../../src/lib/public-fm-elastic-circular-motion-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3069,6 +3070,68 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmElasticOrbitDeck,"Question 1 of 16",[
+  [1,[5,1,1,2],/Length = 4 m\. Tension = 40 N/],
+  [6,[5,1,1,2],/Length = 3 m\. Tension = 15 N/],
+  [11,[5,1,1,2],/Squared angular speed = 13\.333/],
+  [16,[5,1,1,2],/Squared angular speed = 4\./],
+  [21,[5,1,1,2],/Length = 5\.5 m\. Tension = 30 N/]
+]);
+
+test("9231 FM 4.8 touch resolve three-dimensional conical geometry and both disc limits",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmElasticOrbitDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmElasticOrbitDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Use cosine 0.6","Double moving mass","Length = 4 m. Tension = 40 N"],
+    [6,"Set squared rate to 5","Use modulus 30 N","Length = 3 m. Tension = 15 N"],
+    [11,"Use radius 3 m","Double the modulus","Squared angular speed = 13.333"],
+    [16,"Choose upper limit","Use coefficient 0.4","Squared angular speed = 4."],
+    [21,"Hang 3 kg","Use radius 3 m","Length = 5.5 m. Tension = 30 N"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Quarter turn");
+    await tap("Rotate 45°");
+    await expect(svg.locator("[data-camera]")).toHaveAttribute("data-camera",/^\d+$/);
+    await tap("Axial section");
+    await expect(svg.locator("[data-camera]")).toHaveAttribute("data-camera","section");
+    await expect(button(lab,"Rotate 45°")).toBeDisabled();
+    await tap("Orbit view");await tap("Half turn");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

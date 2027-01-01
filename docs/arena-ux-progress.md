@@ -6589,3 +6589,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by matching energies and speeds on each side of a change in constraint and comparing the first turning root with the available track. Compared 32,910 earlier prompts and 4 FM bank files. Checked 2,444 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 49 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,234 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 52 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Hooke’s law · 4.8 Elastic circular motion
+
+- Added `/lessons/9231/fm/elastic-circular-motion` and linked `fm_hooke_circular`. Five rotatable spatial models link conical geometry, prescribed angular speed, two disc conditions and a hanging mass. An axial section follows the bead.
+- FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by resolving vertical and radial forces, including signed static friction and the full length of a cord through a smooth hole. Compared 32,940 earlier prompts and 4 FM bank files. Checked 2,449 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 61 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,236 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 22 mappings and 22 local table checksums matched.
