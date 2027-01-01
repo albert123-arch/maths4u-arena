@@ -791,7 +791,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"2.1",name:"Shifting and scaling a random variable",
     path:"/lessons/9709/s2/shifting-and-scaling",id:"s2ShiftScale",anchor:"show",topic:"shifting-and-scaling"},
   {programme:"9709",paper:"s2",section:"2.2",name:"Sums, differences and independent copies",
-    path:"/lessons/9709/s2/sums-and-differences",id:"s2IndependentCopies",anchor:"show",topic:"sums-and-differences"}
+    path:"/lessons/9709/s2/sums-and-differences",id:"s2IndependentCopies",anchor:"show",topic:"sums-and-differences"},
+  {programme:"9709",paper:"s2",section:"2.3",name:"Combining normal variables",
+    path:"/lessons/9709/s2/combining-normal-variables",id:"s2NormalMix",anchor:"show",topic:"combining-normal-variables"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
