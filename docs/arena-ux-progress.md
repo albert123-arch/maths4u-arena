@@ -6533,3 +6533,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 6, rows 2–3 and §3.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using global and local clocks, momentum along each surface, restitution normal to it and independent second-contact equations. Compared 32,670 earlier prompts and 5 FM bank files. Checked 2,404 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 118 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,218 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 45 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Motion of a projectile · 1.8 Combined mechanics and exam modelling
+
+- Added `/lessons/9231/fm/combined-mechanics-and-exam-modelling` and linked `fm_projectiles_combined`. Five experiments trace release from a ramp, an arc and a slack string, launch by impact and a chute followed by a bounce.
+- FM SoW table 6, rows 2–4 and §3.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by factoring the squared distance from the peg, solving simultaneous impact equations and checking event times and clearances. Compared 32,700 earlier prompts and 5 FM bank files. Checked 2,409 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 99 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,220 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 31 mappings and 22 local table checksums matched.

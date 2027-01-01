@@ -560,6 +560,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/targets-obstacles-and-inclined-planes",id:"fmFlightTargets",anchor:"show",topic:"fm_projectiles_constraints"},
   {programme:"9231",paper:"fm",section:"1.7",name:"Multiple projectiles and rebounds",
     path:"/lessons/9231/fm/multiple-projectiles-and-rebounds",id:"fmFlightStages",anchor:"show",topic:"fm_projectiles_stages"},
+  {programme:"9231",paper:"fm",section:"1.8",name:"Combined mechanics and exam modelling",
+    path:"/lessons/9231/fm/combined-mechanics-and-exam-modelling",id:"fmReleaseStages",anchor:"show",topic:"fm_projectiles_combined"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
