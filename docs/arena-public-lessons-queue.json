@@ -2,32 +2,34 @@
   "status": "QUEUED",
   "active": null,
   "continuation": false,
-  "asOf": "2026-12-26",
+  "asOf": "2027-01-01",
   "scope": "Public Interactive Lessons only",
   "plan": "ARENA-PUBLIC-LESSONS-AND-PRACTICE-PLAN-RU.md#queue",
   "lastVerified": {
-    "release": "f81561cc",
-    "lesson": "0862 Stage 9 · 30.R Section 3 review · exit Q25",
-    "commit": "2c745b33",
-    "previousReport": ".local/0862-public-lessons/release-26-f81561cc.md"
+    "lesson": "9231 FM 5.8 Multistage Motion and Exam Modelling · exit Q30",
+    "commit": "08e092a9",
+    "previousReport": ".local/0606-public-lessons/public-20270101-1131-report.md",
+    "completedThrough": "9231-FM/3.5",
+    "retainedLibraryEntries": 886
   },
   "firstUnchecked": {
-    "unit": "0606/2",
-    "objective": "2.1",
-    "table": 3,
-    "row": 3,
-    "reader": "addmaths-0606-quadratics-simultaneous-turning-point",
-    "version": "1.6.0",
-    "sourceNote": "The example in table 2 row 2 repeats table 3 row 3 verbatim. Count objective 2.1 once."
+    "unit": "9709-P6/6.1",
+    "objective": "6.1",
+    "table": 2,
+    "row": 2,
+    "section": "1.1",
+    "lesson": "Poisson probabilities and count events",
+    "route": "/lessons/9709/s2/poisson-probabilities-and-count-events"
   },
-  "nextAction": "Read 0606 table 3 rows 3–7 against the 2025–27 syllabus and existing readers. Begin 2.1 with completing the square and a movable turning point. Compare a minimum and a maximum. Revisit differentiation in calculus.",
+  "nextAction": "Start Statistics 2 in a new public 9709.s2 book. Use the first lesson to link a count event to a Poisson bar chart. Continue by the active local journal after each verified lesson.",
   "rules": [
     "Work in queue order on the next authorised run. The unit ID uses the SoW topic number, not its teaching position or book chapter. Row and table numbers start at one.",
     "Resolve packages against src/lib/content-package-content.ts. Check the exact source and syllabus edition before mapping activities. Review the 2020-era schemes for 9709 and 9231 before use.",
     "Count teaching time by unit. Use original English 60-minute lessons, checked worked solutions, SVG or code experiments, 3D for solids and accessible alternatives. Preserve reading and presentation modes, themes and book navigation.",
     "Keep existing pilot routes, private material, Practice behaviour, assessment and student progress intact. Do not import classroom problems or display textbook references.",
     "Check mathematics, objective coverage, touch, keyboard, no-JavaScript reading and 375/1280 px layouts. Save the first unchecked position and next action after each batch. Commit only verified work locally.",
-    "The deferred list is outside the active queue. Do not start it automatically. Recheck overlap with P3 before mapping P2. 9709 P6 means Statistics 2. 9231 Further Statistics stays active.",
+    "9709-P6 is Probability & Statistics 2 (S2). Follow the 2026–27 syllabus, pages 37–39, and the table and row mappings below. Empty packages here mean there is no matching local course package. Use original stand-alone public lessons with reading and presentation modes. Do not invent database links or change Practice.",
+    "Only 9709 P2 stays deferred. Start it only after a separate owner decision. Check overlap with P3 before mapping P2.",
     "Do not prioritise 4 by 4 matrices. Flag any required syllabus conflict before omitting an objective."
   ],
   "sources": {
@@ -112,7 +114,48 @@
     {"id":"9231-FM/3.3","title":"Circular motion","table":5,"rows":[2,3,4,6],"packages":["9231-mechanics-circular"],"state":"QUEUED"},
     {"id":"9231-FM/3.1","title":"Motion of a projectile","table":6,"rows":[2,3,4],"packages":["9231-mechanics-projectiles"],"state":"QUEUED"},
     {"id":"9231-FM/3.4","title":"Hooke’s law","table":7,"rows":[2,3],"packages":["9231-mechanics-hooke"],"state":"QUEUED"},
-    {"id":"9231-FM/3.5","title":"Linear motion under a variable force","table":8,"rows":[2],"packages":["9231-mechanics-variable"],"state":"QUEUED"}
+    {"id":"9231-FM/3.5","title":"Linear motion under a variable force","table":8,"rows":[2],"packages":["9231-mechanics-variable"],"state":"QUEUED"},
+    {"id":"9709-P6/6.1","title":"The Poisson distribution","table":2,"rows":[2,3,4,5,6],"state":"QUEUED","packages":[],"book":"9709.s2","chapter":1,"lessons":[
+      {"section":"1.1","title":"Poisson probabilities and count events","slug":"poisson-probabilities-and-count-events","rows":[2]},
+      {"section":"1.2","title":"Tails and intervals for Poisson counts","slug":"poisson-tails-and-intervals","rows":[2]},
+      {"section":"1.3","title":"Mean, variance and an unknown rate","slug":"poisson-mean-variance-and-rate","rows":[2,3]},
+      {"section":"1.4","title":"Modelling events over time and space","slug":"modelling-poisson-events","rows":[4]},
+      {"section":"1.5","title":"Approximating binomial counts by Poisson","slug":"binomial-to-poisson","rows":[5]},
+      {"section":"1.6","title":"Normal approximation to Poisson counts","slug":"poisson-to-normal","rows":[6]}
+    ]},
+    {"id":"9709-P6/6.2","title":"Linear combinations of random variables","table":3,"rows":[2],"state":"QUEUED","packages":[],"book":"9709.s2","chapter":2,"lessons":[
+      {"section":"2.1","title":"Shifting and scaling a random variable","slug":"shifting-and-scaling","rows":[2]},
+      {"section":"2.2","title":"Sums, differences and independent copies","slug":"sums-and-differences","rows":[2]},
+      {"section":"2.3","title":"Combining normal variables","slug":"combining-normal-variables","rows":[2]},
+      {"section":"2.4","title":"Adding independent Poisson counts","slug":"adding-poisson-counts","rows":[2]}
+    ]},
+    {"id":"9709-P6/6.3","title":"Continuous random variables","table":4,"rows":[2,3],"state":"QUEUED","packages":[],"book":"9709.s2","chapter":3,"lessons":[
+      {"section":"3.1","title":"Probability density and total area","slug":"probability-density-and-total-area","rows":[2]},
+      {"section":"3.2","title":"Probabilities over intervals","slug":"density-intervals","rows":[2,3]},
+      {"section":"3.3","title":"Medians and percentiles by area","slug":"percentiles-by-area","rows":[3]},
+      {"section":"3.4","title":"Mean and variance from a density","slug":"density-mean-and-variance","rows":[3]},
+      {"section":"3.5","title":"Densities on an infinite interval","slug":"densities-on-an-infinite-interval","rows":[2,3]}
+    ]},
+    {"id":"9709-P6/6.4","title":"Sampling and estimation","table":5,"rows":[2,3,4,5,6,7,8,9],"state":"QUEUED","packages":[],"book":"9709.s2","chapter":4,"lessons":[
+      {"section":"4.1","title":"Populations, samples and randomness","slug":"populations-and-samples","rows":[2]},
+      {"section":"4.2","title":"Sampling bias and reliability","slug":"sampling-bias","rows":[3]},
+      {"section":"4.3","title":"The distribution of a sample mean","slug":"sample-means","rows":[4]},
+      {"section":"4.4","title":"Sample means from normal populations","slug":"normal-sample-means","rows":[5]},
+      {"section":"4.5","title":"The central limit theorem","slug":"central-limit-theorem","rows":[6]},
+      {"section":"4.6","title":"Unbiased estimates from sample data","slug":"unbiased-estimates","rows":[7]},
+      {"section":"4.7","title":"Confidence intervals for a mean","slug":"confidence-intervals-for-a-mean","rows":[8]},
+      {"section":"4.8","title":"Confidence intervals for a proportion","slug":"confidence-intervals-for-a-proportion","rows":[9]}
+    ]},
+    {"id":"9709-P6/6.5","title":"Hypothesis tests","table":6,"rows":[2,3,4,5,6],"state":"QUEUED","packages":[],"book":"9709.s2","chapter":5,"lessons":[
+      {"section":"5.1","title":"Hypotheses, tails and significance","slug":"hypotheses-and-significance","rows":[2]},
+      {"section":"5.2","title":"Critical regions and decisions in context","slug":"critical-regions","rows":[2,3]},
+      {"section":"5.3","title":"Exact binomial tests","slug":"exact-binomial-tests","rows":[3]},
+      {"section":"5.4","title":"Exact Poisson tests","slug":"exact-poisson-tests","rows":[3]},
+      {"section":"5.5","title":"Normal approximations in tests for counts","slug":"approximating-tests-for-counts","rows":[3]},
+      {"section":"5.6","title":"Testing a population mean","slug":"testing-a-population-mean","rows":[4]},
+      {"section":"5.7","title":"Type I and Type II errors","slug":"types-of-error","rows":[5,6]},
+      {"section":"5.8","title":"Error probabilities and power","slug":"error-probabilities-and-power","rows":[6]}
+    ]}
   ],
   "separateReviews": [
     {"id":"QA-CI","task":"Investigate the 20-minute preview timeout in GitHub Actions run 51886608809. Confirm completion of packaging and the separate repeat-deployment test."},
@@ -129,11 +172,6 @@
     {"id":"9709-P2/2.3","title":"Trigonometry","table":4,"rows":[2,3],"state":"DEFERRED"},
     {"id":"9709-P2/2.4","title":"Differentiation","table":5,"rows":[2,3,4],"state":"DEFERRED"},
     {"id":"9709-P2/2.5","title":"Integration","table":6,"rows":[2,3,4],"state":"DEFERRED"},
-    {"id":"9709-P2/2.6","title":"Numerical solution of equations","table":7,"rows":[2,3,4],"state":"DEFERRED"},
-    {"id":"9709-P6/6.1","title":"The Poisson distribution","table":2,"rows":[2,3,4,5,6],"state":"DEFERRED"},
-    {"id":"9709-P6/6.2","title":"Linear combinations of random variables","table":3,"rows":[2],"state":"DEFERRED"},
-    {"id":"9709-P6/6.3","title":"Continuous random variables","table":4,"rows":[2,3],"state":"DEFERRED"},
-    {"id":"9709-P6/6.4","title":"Sampling and estimation","table":5,"rows":[2,3,4,5,6,7,8,9],"state":"DEFERRED"},
-    {"id":"9709-P6/6.5","title":"Hypothesis tests","table":6,"rows":[2,3,4,5,6],"state":"DEFERRED"}
+    {"id":"9709-P2/2.6","title":"Numerical solution of equations","table":7,"rows":[2,3,4],"state":"DEFERRED"}
   ]
 }

@@ -6659,3 +6659,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 8, row 2 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using first admissible roots, matching of both state variables, work, impulse and exact stopping distances. Compared 33,210 earlier prompts and 4 FM bank files. Checked 2,494 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 96 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,254 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9709 Probability & Statistics 2 · public lesson queue
+
+- Moved the five Paper 6 units after 9231 FM 5.8. Mapped 31 planned hours to all 21 objective rows in tables 2–6 of the local Statistics 2 scheme and checked the [2026–27 syllabus](https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf#page=37).
+- Start with Poisson probabilities and count events. Retain 886 existing local book entries. The local snapshot has no S2 course or matching content package. Use stand-alone reading and presentation pages without database writes or new Practice dependencies. P2 remains deferred.
