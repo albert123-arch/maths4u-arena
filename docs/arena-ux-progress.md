@@ -6678,3 +6678,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 2, row 2 · §6.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks by enumerating the included integers, evaluating independent factorial sums and checking every conditional denominator. Compared 33,270 earlier prompts and 8 S1 bank files. Checked 2,504 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 95 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 234 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-01 · 9709 S2 The Poisson distribution · 1.3 Mean, variance and an unknown rate
+
+- Added `/lessons/9709/s2/poisson-mean-variance-and-rate` with a stand-alone reader and revision sheet. A parameter graph relates the spread, consecutive and separated probability ratios, empty windows and non-unique fits to trial means.
+- 9709 S2 table 2, rows 2, 3 · §6.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks by solving ratio equations, evaluating logarithms and checking turning points and brackets on both branches. Compared 33,300 earlier prompts and 8 S1 bank files. Checked 2,509 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 67 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 236 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
