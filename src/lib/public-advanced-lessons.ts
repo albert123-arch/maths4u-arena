@@ -522,6 +522,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/suspension-of-rigid-bodies",id:"fmSuspension",anchor:"show",topic:"fm_equilibrium_suspension"},
   {programme:"9231",paper:"fm",section:"2.7",name:"Contact forces and limiting friction",
     path:"/lessons/9231/fm/contact-forces-and-limiting-friction",id:"fmContacts",anchor:"show",topic:"fm_equilibrium_contacts"},
+  {programme:"9231",paper:"fm",section:"2.8",name:"Sliding, toppling and stability",
+    path:"/lessons/9231/fm/sliding-toppling-and-stability",id:"fmStability",anchor:"show",topic:"fm_equilibrium_toppling"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

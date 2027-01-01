@@ -257,6 +257,7 @@ import {fmLaminasDeck} from "../../src/lib/public-fm-centres-of-mass-of-composit
 import {fmSolidCentresDeck} from "../../src/lib/public-fm-centres-of-mass-of-composite-solids-deck";
 import {fmSuspensionDeck} from "../../src/lib/public-fm-suspension-of-rigid-bodies-deck";
 import {fmContactsDeck} from "../../src/lib/public-fm-contact-forces-and-limiting-friction-deck";
+import {fmStabilityDeck} from "../../src/lib/public-fm-sliding-toppling-and-stability-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3042,6 +3043,67 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmStabilityDeck,"Question 1 of 26",[
+  [1,[5,1,1,2],/Required x = 1\.5 m/],
+  [6,[5,1,1,2],/Required x = 4 m\. Base: At limit/],
+  [11,[5,1,1,2],/Required x = 0\.75 m/],
+  [16,[5,1,1,2],/First limit: Simultaneous/],
+  [21,[5,1,1,2],/Required x = 6\.75 m\. Base: Failed/]
+]);
+
+test("9231 FM 2.8 touch compare slip and edge thresholds using independent moments about both ends",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmStabilityDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmStabilityDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Shift centre to 3 m","Apply at height 6 m","Required x = 1.5 m"],
+    [6,"Raise push to 4 m","Use coefficient 0.8","Required x = 4 m. Base: At limit"],
+    [11,"Raise centre to 4 m","Use coefficient 0.75","Required x = 0.75 m"],
+    [16,"Push down and right","Use coefficient 0.8","First limit: Simultaneous"],
+    [21,"Move force to 6 m","Use coefficient 0.75","Required x = 6.75 m. Base: Failed"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);await touch(156.25);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Compare limits");
+    await expect(svg.locator("[data-thresholds]")).toHaveAttribute("data-thresholds","yes");
+    await expect(svg).toContainText(n===16?"Simultaneous":n===21?"Sliding":"Toppling");
+    await tap("Show balance");
+    await expect(svg.locator("[data-thresholds]")).toHaveAttribute("data-thresholds","no");
+    await fits(page);
+  }
+  await tap("Middle");await tap("+1 step");
+  await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","9");
+  await tap("−1 step");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -698,6 +698,7 @@ import {fmLaminasLabs} from "./public-fm-centres-of-mass-of-composite-laminas-to
 import {fmSolidCentresLabs} from "./public-fm-centres-of-mass-of-composite-solids-tools";
 import {fmSuspensionLabs} from "./public-fm-suspension-of-rigid-bodies-tools";
 import {fmContactsLabs} from "./public-fm-contact-forces-and-limiting-friction-tools";
+import {fmStabilityLabs} from "./public-fm-sliding-toppling-and-stability-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1442,6 +1443,7 @@ export const activities={
   ...fmSolidCentresLabs,
   ...fmSuspensionLabs,
   ...fmContactsLabs,
+  ...fmStabilityLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
