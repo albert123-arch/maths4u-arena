@@ -293,6 +293,7 @@ import {fmLinearDragDeck} from "../../src/lib/public-fm-linear-resistance-and-st
 import {fmNonlinearDragDeck} from "../../src/lib/public-fm-quadratic-resistance-and-nonlinear-models-deck";
 import {fmPowerLimitsDeck} from "../../src/lib/public-fm-terminal-speed-limiting-distance-and-power-deck";
 import {fmInverseMotionDeck} from "../../src/lib/public-fm-inverse-problems-and-motion-analysis-deck";
+import {fmMotionStagesDeck} from "../../src/lib/public-fm-multistage-motion-and-exam-modelling-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3078,6 +3079,80 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmMotionStagesDeck,"Question 1 of 18",[
+  [1,[5,1,1,2],/Speed = 4\.625/],
+  [6,[5,1,1,2],/Height = 48\.333/],
+  [11,[5,1,1,2],/Limiting position = 20\.444/],
+  [16,[5,1,1,2],/Additional time to halve again = 0\.333/],
+  [21,[5,1,1,2],/Final position = 17\.333/]
+]);
+
+test("9231 FM 5.8 touch check first events, force jumps and transferred states",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmMotionStagesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmMotionStagesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Start at 2 m/s","Set timer to 0.5 s","Speed = 4.625"],
+    [6,"Launch at 5 m/s","Add 5 N of thrust","Height = 48.333"],
+    [11,"Start at 4 m/s","Halve the drag coefficient","Limiting position = 20.444"],
+    [16,"Start at 12 m/s","Double quadratic drag","Additional time to halve again = 0.333"],
+    [21,"Start at 2 m/s","Use a weaker brake","Final position = 17.333"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Plot force");
+    await expect(svg.locator("[data-motion-axis]")).toHaveAttribute("data-motion-axis","F");
+    await tap("Shade area");
+    await expect(svg.locator("[data-area]")).toHaveCount(1);
+    await tap("Plot x");await expect(button(lab,"Shade area")).toBeDisabled();
+    await tap("Plot v");await expect(svg.locator("[data-area]")).toHaveCount(1);
+    await tap("Hide area");await tap("Start position");
+    await tap("Plot force");
+    const line=svg.locator("[data-force-jump]");
+    await expect(line).toHaveAttribute("data-force-jump",n===21?"4":"8");
+    const points=(await line.getAttribute("points"))!.split(" ").map(pair=>pair.split(",").map(Number));
+    const jump=n===21?32:64;
+    expect(points).toHaveLength(130);
+    expect(points[jump][0]).toEqual(points[jump+1][0]);
+    expect(points[jump][1]).not.toEqual(points[jump+1][1]);
+    await tap("Event");await tap("Shade area");
+    await expect(svg.locator("[data-area]")).toHaveCount(1);
+    await tap("Hide area");await tap("Plot v");
+    await expect(line).toHaveCount(0);
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -8,7 +8,7 @@ import {VectorMark} from "./fm-wheel";
 import s from "./curve-plane.module.css";
 
 type Props={
-  d:MotionTrace;activity:Activity;values:number[];change:ActivityProps["change"];
+  d:MotionTrace & {forceBefore?:number};activity:Activity;values:number[];change:ActivityProps["change"];
 };
 const labels={v:"Velocity (m/s)",F:"Resultant force (N)",x:"Position (m)"};
 export function MotionPlot({d,activity,values,change}:Props){
@@ -18,6 +18,12 @@ export function MotionPlot({d,activity,values,change}:Props){
     <button type="button" disabled={axis==="x"} aria-pressed={area&&axis!=="x"} onClick={()=>setArea(!area)}>{area&&axis!=="x"?"Hide area":"Shade area"}</button>
   </>;
   const points=Array.from({length:129},(_,i)=>d.at(i/8));
+  // At a switch, draw both one-sided force values at the same time.
+  const jump=axis==="F"&&d.event!==undefined&&d.forceBefore!==undefined?{index:8*d.event,force:d.forceBefore}:null;
+  if(jump){
+    const i=jump.index;
+    points.splice(i,0,{...points[i],F:jump.force});
+  }
   const xs=points.map(p=>p.x),left=Math.min(0,...xs),right=Math.max(0,...xs);
   const ys=points.map(p=>p[axis]),lo=Math.min(0,...ys),hi=Math.max(0,...ys);
   const x=(z:number)=>71+298*(z-left)/(right-left||1);
@@ -28,7 +34,7 @@ export function MotionPlot({d,activity,values,change}:Props){
   return <FMStory title={d.title} notes={d} activity={activity} values={values} change={change}
     label={n=>"Time = "+f(d.at(n).t)+" s"} extra={options} steps={steps}
     draw={n=>{
-      const p=d.at(n),cut=points.slice(0,Math.ceil(n*8));
+      const p=d.at(n),cut=jump?points.filter(q=>q.t<=p.t):points.slice(0,Math.ceil(n*8));
       const shaded=area&&axis!=="x",amount=axis==="v"?p.x-points[0].x:d.mass*(p.v-points[0].v);
       return <g data-motion-axis={axis}>
         <text x="220" y="50">x = {f(p.x)} m · v = {f(p.v)} m/s</text>
@@ -41,7 +47,7 @@ export function MotionPlot({d,activity,values,change}:Props){
         <text x="35" y="236">{Number(lo.toFixed(1))}</text>
         <path className={s.guide} d={"M72 "+Y(p[axis])+"H"+T(p.t)+"V"+Y(0)}/>
         {shaded&&<polygon data-area={f(amount)} points={"72,"+Y(0)+" "+cut.map(pt).join(" ")+" "+pt(p)+" "+T(p.t)+","+Y(0)} fill={jade} opacity=".23"/>}
-        <polyline points={points.map(pt).join(" ")} stroke={jade} fill="none" strokeWidth="3"/>
+        <polyline data-force-jump={jump?d.event:undefined} points={points.map(pt).join(" ")} stroke={jade} fill="none" strokeWidth="3"/>
         <circle cx={T(p.t)} cy={Y(p[axis])} r="5" fill={copper}/>
         <text x="72" y="260">0</text>
         <text x="220" y="260">Time (s)</text>

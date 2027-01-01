@@ -594,6 +594,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/terminal-speed-limiting-distance-and-power",id:"fmPowerLimits",anchor:"show",topic:"fm_variable_limits"},
   {programme:"9231",paper:"fm",section:"5.7",name:"Inverse Problems and Motion Analysis",
     path:"/lessons/9231/fm/inverse-problems-and-motion-analysis",id:"fmInverseMotion",anchor:"show",topic:"fm_variable_inverse"},
+  {programme:"9231",paper:"fm",section:"5.8",name:"Multistage Motion and Exam Modelling",
+    path:"/lessons/9231/fm/multistage-motion-and-exam-modelling",id:"fmMotionStages",anchor:"show",topic:"fm_variable_multistage"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
