@@ -746,6 +746,7 @@ import {s2IndependentCopiesLabs} from "./public-s2-sums-and-differences-tools";
 import {s2NormalMixLabs} from "./public-s2-combining-normal-variables-tools";
 import {s2PoissonTotalsLabs} from "./public-s2-adding-poisson-counts-tools";
 import {s2DensityAreaLabs} from "./public-s2-probability-density-and-total-area-tools";
+import {s2DensityIntervalLabs} from "./public-s2-density-intervals-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1538,6 +1539,7 @@ export const activities={
   ...s2NormalMixLabs,
   ...s2PoissonTotalsLabs,
   ...s2DensityAreaLabs,
+  ...s2DensityIntervalLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

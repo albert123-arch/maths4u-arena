@@ -797,7 +797,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"2.4",name:"Adding independent Poisson counts",
     path:"/lessons/9709/s2/adding-poisson-counts",id:"s2PoissonTotals",anchor:"show",topic:"adding-poisson-counts"},
   {programme:"9709",paper:"s2",section:"3.1",name:"Probability density and total area",
-    path:"/lessons/9709/s2/probability-density-and-total-area",id:"s2DensityArea",anchor:"show",topic:"probability-density-and-total-area"}
+    path:"/lessons/9709/s2/probability-density-and-total-area",id:"s2DensityArea",anchor:"show",topic:"probability-density-and-total-area"},
+  {programme:"9709",paper:"s2",section:"3.2",name:"Probabilities over intervals",
+    path:"/lessons/9709/s2/density-intervals",id:"s2DensityInterval",anchor:"show",topic:"density-intervals"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
