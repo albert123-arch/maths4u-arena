@@ -6704,3 +6704,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 2, row 5 · §6.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks by independent binomial convolution, Poisson sums and comparison of exact and approximate decisions. Compared 33,360 earlier prompts and 8 S1 bank files. Checked 2,519 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 81 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 240 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-01 · 9709 S2 The Poisson distribution · 1.6 Normal approximation to Poisson counts
+
+- Added `/lessons/9709/s2/poisson-to-normal` with a stand-alone reader and revision sheet. Five normal overlays compare count shapes, inclusive and strict tails, intervals, one-unit strips and neighbouring trigger values.
+- 9709 S2 table 2, row 6 · §6.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks by integrating the normal density independently and checking quantiles, neighbouring cut-offs and Poisson tails. Compared 33,390 earlier prompts and 8 S1 bank files. Checked 2,524 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 78 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,266 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.

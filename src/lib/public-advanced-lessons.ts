@@ -785,7 +785,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"1.4",name:"Modelling events over time and space",
     path:"/lessons/9709/s2/modelling-poisson-events",id:"s2PoissonProcess",anchor:"show",topic:"modelling-poisson-events"},
   {programme:"9709",paper:"s2",section:"1.5",name:"Approximating binomial counts by Poisson",
-    path:"/lessons/9709/s2/binomial-to-poisson",id:"s2RareEvents",anchor:"show",topic:"binomial-to-poisson"}
+    path:"/lessons/9709/s2/binomial-to-poisson",id:"s2RareEvents",anchor:"show",topic:"binomial-to-poisson"},
+  {programme:"9709",paper:"s2",section:"1.6",name:"Normal approximation to Poisson counts",
+    path:"/lessons/9709/s2/poisson-to-normal",id:"s2CountCorrection",anchor:"show",topic:"poisson-to-normal"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
