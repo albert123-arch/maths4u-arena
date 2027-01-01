@@ -6561,3 +6561,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by checking piecewise extensions and independently adding vector forces for loaded joints and midpoint ties. Compared 32,790 earlier prompts and 4 FM bank files. Checked 2,424 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 72 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,226 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 64 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Hooke’s law · 4.4 Elastic potential energy and work
+
+- Added `/lessons/9231/fm/elastic-potential-energy-and-work` and linked `fm_hooke_energy`. Five linked force and potential plots test contractions, zero crossings, opposed cords and gravity. Shading follows changes in the selected interval.
+- FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by integrating signed force areas, imposing zero energy for loose strings and solving the potential equation at a turning point. Compared 32,820 earlier prompts and 4 FM bank files. Checked 2,429 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 57 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,228 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 53 mappings and 22 local table checksums matched.
