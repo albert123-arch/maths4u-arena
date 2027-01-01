@@ -271,6 +271,7 @@ import {fmFlightDeck} from "../../src/lib/public-fm-circular-motion-and-subseque
 import {fmOrbitReviewDeck} from "../../src/lib/public-fm-advanced-circular-motion-and-exam-modelling-deck";
 import {fmLaunchDataDeck} from "../../src/lib/public-fm-projectile-motion-and-components-deck";
 import {fmFlightEventsDeck} from "../../src/lib/public-fm-time-of-flight-range-and-maximum-height-deck";
+import {fmTrajectoryDeck} from "../../src/lib/public-fm-cartesian-equation-of-a-trajectory-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3056,6 +3057,66 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmTrajectoryDeck,"Question 1 of 32",[
+  [1,[5,1,1,2],/A = 0\.75\. C = 1\/80/],
+  [6,[5,1,1,2],/A = 4\/3\. C = 1\/180/],
+  [11,[5,1,1,2],/A = -0\.5\. C = 1\/20/],
+  [16,[5,1,1,2],/A = 1\.5\. C = 1\/80/],
+  [21,[5,1,1,2],/Range = 60 m/]
+]);
+
+test("9231 FM 1.3 touch compare the eliminated trajectory with flight data and reflect level-ground positions",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmTrajectoryDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmTrajectoryDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Horizontal speed 20 m/s","Vertical speed 15 m/s","A = 0.75. C = 1/80"],
+    [6,"Steeper launch","Double launch speed","A = 4/3. C = 1/180"],
+    [11,"Height 15 m","Launch downwards","A = -0.5. C = 1/20"],
+    [16,"Choose slope 1.5","Reduce C to 1/80 per metre","A = 1.5. C = 1/80"],
+    [21,"Widen the range","Raise the peak","Range = 60 m"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Hide straight line");await expect(svg.locator("[data-straight]")).toHaveCount(0);
+    await tap("Half range");await tap("Show straight line");
+    await expect(svg.locator("[data-straight]")).toHaveCount(1);
+    if(n===21)await expect(svg.locator("[data-mirror]")).toHaveCount(1);
+    await tap("Launch");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

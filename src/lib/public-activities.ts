@@ -712,6 +712,7 @@ import {fmFlightLabs} from "./public-fm-circular-motion-and-subsequent-flight-to
 import {fmOrbitReviewLabs} from "./public-fm-advanced-circular-motion-and-exam-modelling-tools";
 import {fmLaunchDataLabs} from "./public-fm-projectile-motion-and-components-tools";
 import {fmFlightEventsLabs} from "./public-fm-time-of-flight-range-and-maximum-height-tools";
+import {fmTrajectoryLabs} from "./public-fm-cartesian-equation-of-a-trajectory-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1470,6 +1471,7 @@ export const activities={
   ...fmOrbitReviewLabs,
   ...fmLaunchDataLabs,
   ...fmFlightEventsLabs,
+  ...fmTrajectoryLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

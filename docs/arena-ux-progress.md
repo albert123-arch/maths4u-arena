@@ -6498,3 +6498,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 6, row 3 and §3.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving the vertical quadratics, comparing both velocity components and maximising the range at fixed speed. Compared 32,520 earlier prompts and 5 FM bank files. Checked 2,379 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 103 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,208 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 34 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Motion of a projectile · 1.3 Cartesian equation of a trajectory
+
+- Added `/lessons/9231/fm/cartesian-equation-of-a-trajectory` and linked `fm_projectiles_trajectories`. Five Cartesian views isolate the gravitational drop, reveal the effect of angle, change the reference height, recover velocity and reflect a position across the vertex.
+- FM SoW table 6, rows 3–4 and §3.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by eliminating time, solving coefficient systems, checking physical roots and proving the reflected-height identity. Compared 32,550 earlier prompts and 5 FM bank files. Checked 2,384 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 128 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,210 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 49 mappings and 22 local table checksums matched.
