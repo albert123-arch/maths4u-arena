@@ -6575,3 +6575,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by integrating the forces and checking the order of the vertex, the first reachable root and the change of acceleration. Compared 32,850 earlier prompts and 4 FM bank files. Checked 2,434 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 59 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,230 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 25 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Hooke’s law · 4.6 Elastic motion with friction
+
+- Added `/lessons/9231/fm/elastic-motion-with-friction` and linked `fm_hooke_friction`. Five rough tracks compare static and sliding contact, a stop under tension, slack travel, descent and uphill reversal.
+- FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by integrating friction against path length on each active branch, testing the natural-length boundary and rechecking static feasibility at rest. Compared 32,880 earlier prompts and 4 FM bank files. Checked 2,439 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 53 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,232 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 26 mappings and 22 local table checksums matched.

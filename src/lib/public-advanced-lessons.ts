@@ -572,6 +572,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/elastic-potential-energy-and-work",id:"fmElasticWork",anchor:"show",topic:"fm_hooke_energy"},
   {programme:"9231",paper:"fm",section:"4.5",name:"Motion, maximum speed and turning points",
     path:"/lessons/9231/fm/motion-maximum-speed-and-turning-points",id:"fmElasticTurns",anchor:"show",topic:"fm_hooke_speed"},
+  {programme:"9231",paper:"fm",section:"4.6",name:"Elastic motion with friction",
+    path:"/lessons/9231/fm/elastic-motion-with-friction",id:"fmElasticFriction",anchor:"show",topic:"fm_hooke_friction"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
