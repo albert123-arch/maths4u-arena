@@ -554,6 +554,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/cartesian-equation-of-a-trajectory",id:"fmTrajectory",anchor:"show",topic:"fm_projectiles_trajectories"},
   {programme:"9231",paper:"fm",section:"1.4",name:"Unknown angles and initial speed",
     path:"/lessons/9231/fm/unknown-angles-and-initial-speed",id:"fmLaunchInverse",anchor:"show",topic:"fm_projectiles_inverse"},
+  {programme:"9231",paper:"fm",section:"1.5",name:"Velocity and direction of motion",
+    path:"/lessons/9231/fm/velocity-and-direction-of-motion",id:"fmTangentFlight",anchor:"show",topic:"fm_projectiles_direction"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

@@ -6512,3 +6512,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 6, row 4 and §3.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using the tangent quadratic, signed angle restrictions, horizontal and vertical substitution and independent recovery from two observations. Compared 32,580 earlier prompts and 5 FM bank files. Checked 2,389 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 134 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,212 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 37 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Motion of a projectile · 1.5 Velocity and direction of motion
+
+- Added `/lessons/9231/fm/velocity-and-direction-of-motion` and linked `fm_projectiles_direction`. Five moving diagrams compare a tangent and chord, test parallel and perpendicular directions and illustrate recovery of both launch components.
+- FM SoW table 6, rows 3–4 and §3.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by differentiating each path, checking component products, solving for the observation times and reconstructing the cameras’ launch data. Compared 32,610 earlier prompts and 5 FM bank files. Checked 2,394 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 143 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,214 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 37 mappings and 22 local table checksums matched.
