@@ -6414,3 +6414,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 4, rows 2–6 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by repartitioning the plate and solving independent force, moment and contact conditions. Compared 32,160 earlier prompts and 5 FM bank files. Checked 2,319 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 78 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,184 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 25 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Circular motion · 3.1 Angular speed and radial acceleration
+
+- Added `/lessons/9231/fm/angular-speed-and-radial-acceleration` and linked `fm_circular_angular`. Five moving diagrams compare arc and chord, timed revolutions, two wheel radii, velocity with acceleration and actual force requirements. Checked vectors at 257 instants per configuration.
+- FM SoW table 5, rows 2 and 3 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by differentiating the circle parametrisation and checking rate conversions, signed vectors and inward resultants. Compared 32,190 earlier prompts and 6 FM bank files. Checked 2,324 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 55 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,186 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 21 mappings and 22 local table checksums matched.

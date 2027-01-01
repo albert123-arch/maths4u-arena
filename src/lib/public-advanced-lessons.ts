@@ -526,6 +526,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/sliding-toppling-and-stability",id:"fmStability",anchor:"show",topic:"fm_equilibrium_toppling"},
   {programme:"9231",paper:"fm",section:"2.9",name:"Advanced equilibrium and exam modelling",
     path:"/lessons/9231/fm/advanced-equilibrium-and-exam-modelling",id:"fmEquilibriumReview",anchor:"show",topic:"fm_equilibrium_modelling"},
+  {programme:"9231",paper:"fm",section:"3.1",name:"Angular speed and radial acceleration",
+    path:"/lessons/9231/fm/angular-speed-and-radial-acceleration",id:"fmAngular",anchor:"show",topic:"fm_circular_angular"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
@@ -737,5 +739,5 @@ export const advancedBooks={
   fp1:paperBook("fp1","Further Pure Mathematics 1",{"6":"Vectors","7":"Proof by induction","3":"Summation of series","1":"Roots of polynomial equations","2":"Rational functions and graphs","5":"Polar coordinates","4":"Matrices"}),
   fp2:paperBook("fp2","Further Pure Mathematics 2",{"1":"Hyperbolic functions","3":"Differentiation","4":"Integration","5":"Complex numbers","2":"Matrices","6":"Differential equations"}),
   fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests","5":"Probability generating functions"}),
-  fm:paperBook("fm","Further Mechanics",{"6":"Momentum","2":"Equilibrium of a rigid body"})
+  fm:paperBook("fm","Further Mechanics",{"6":"Momentum","2":"Equilibrium of a rigid body","3":"Circular motion"})
 };

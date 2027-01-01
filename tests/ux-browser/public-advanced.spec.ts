@@ -259,6 +259,7 @@ import {fmSuspensionDeck} from "../../src/lib/public-fm-suspension-of-rigid-bodi
 import {fmContactsDeck} from "../../src/lib/public-fm-contact-forces-and-limiting-friction-deck";
 import {fmStabilityDeck} from "../../src/lib/public-fm-sliding-toppling-and-stability-deck";
 import {fmEquilibriumReviewDeck} from "../../src/lib/public-fm-advanced-equilibrium-and-exam-modelling-deck";
+import {fmAngularDeck} from "../../src/lib/public-fm-angular-speed-and-radial-acceleration-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3044,6 +3045,66 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmAngularDeck,"Question 1 of 20",[
+  [1,[5,1,1,2],/One turn = 25\.133 m/],
+  [6,[5,1,1,2],/Frequency = 1 Hz\. Period = 1 s/],
+  [11,[5,1,1,2],/Inner speed = 12 m\/s\. Outer speed = 24 m\/s/],
+  [16,[5,1,1,2],/Inward acceleration = 48 m\/s²/],
+  [21,[5,1,1,2],/Resultant = 36 N/]
+]);
+
+test("9231 FM 3.1 touch check radial vectors, arc distance and turn rate throughout continuous motion",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmAngularDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmAngularDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Double the radius","Reverse the turn","One turn = 25.133 m"],
+    [6,"Increase to 60 rpm","Halve radius to 1 m","Frequency = 1 Hz. Period = 1 s"],
+    [11,"Double angular speed","Double both radii","Inner speed = 12 m/s. Outer speed = 24 m/s"],
+    [16,"Reverse velocity","Double angular speed","Inward acceleration = 48 m/s²"],
+    [21,"Double the mass","Double radius at fixed speed","Resultant = 36 N"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Quarter time");
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","4");
+    const theta=Number(await svg.locator("[data-bearing]").getAttribute("data-bearing"));
+    expect(theta).toBeCloseTo(n===6?Math.PI:(n===1||n===16?-Math.PI/2:Math.PI/2),6);
+    await tap("Halfway");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
