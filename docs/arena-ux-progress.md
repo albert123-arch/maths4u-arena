@@ -6823,3 +6823,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 5, row 8 · §6.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks with independent quantiles, numerical integration, exact summary calculations and adjacent sample sizes. Compared 33,870 earlier prompts and 8 S1 bank files. Checked 2,604 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 60 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 274 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-02 · 9709 S2 Sampling and estimation · 4.8 Confidence intervals for a proportion
+
+- Added `/lessons/9709/s2/confidence-intervals-for-a-proportion` with a stand-alone reader and revision sheet. Choose an outcome, vary the sample size, spot incorrect margins, inspect simulated polls and plan for a target margin. The poll examples deliberately include intervals missing the true value.
+- 9709 S2 table 5, row 9 · §6.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks using exact proportion arithmetic, numerical integration and minimum sample size checks. Compared 33,900 earlier prompts and 8 S1 bank files. Checked 2,609 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 59 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,300 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.

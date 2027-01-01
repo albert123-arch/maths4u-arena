@@ -757,6 +757,7 @@ import {s2NormalMeansLabs} from "./public-s2-normal-sample-means-tools";
 import {s2CentralLimitLabs} from "./public-s2-central-limit-theorem-tools";
 import {s2UnbiasedLabs} from "./public-s2-unbiased-estimates-tools";
 import {s2MeanIntervalsLabs} from "./public-s2-confidence-intervals-for-a-mean-tools";
+import {s2ProportionIntervalsLabs} from "./public-s2-confidence-intervals-for-a-proportion-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1560,6 +1561,7 @@ export const activities={
   ...s2CentralLimitLabs,
   ...s2UnbiasedLabs,
   ...s2MeanIntervalsLabs,
+  ...s2ProportionIntervalsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

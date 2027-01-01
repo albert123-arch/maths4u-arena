@@ -819,7 +819,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"4.6",name:"Unbiased estimates from sample data",
     path:"/lessons/9709/s2/unbiased-estimates",id:"s2Unbiased",anchor:"show",topic:"unbiased-estimates"},
   {programme:"9709",paper:"s2",section:"4.7",name:"Confidence intervals for a mean",
-    path:"/lessons/9709/s2/confidence-intervals-for-a-mean",id:"s2MeanIntervals",anchor:"show",topic:"confidence-intervals-for-a-mean"}
+    path:"/lessons/9709/s2/confidence-intervals-for-a-mean",id:"s2MeanIntervals",anchor:"show",topic:"confidence-intervals-for-a-mean"},
+  {programme:"9709",paper:"s2",section:"4.8",name:"Confidence intervals for a proportion",
+    path:"/lessons/9709/s2/confidence-intervals-for-a-proportion",id:"s2ProportionIntervals",anchor:"show",topic:"confidence-intervals-for-a-proportion"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
