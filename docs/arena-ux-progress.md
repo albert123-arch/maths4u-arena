@@ -6442,3 +6442,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 5, rows 2–4 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by solving the vertical and radial equations independently, then testing both friction inequalities and endpoint conversions. Compared 32,280 earlier prompts and 6 FM bank files. Checked 2,339 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 85 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,192 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Circular motion · 3.5 Multiple strings and elastic constraints
+
+- Added `/lessons/9231/fm/multiple-strings-and-elastic-constraints` and linked `fm_circular_connected`. Five rotatable rigs show sign changes in the lower tension, inverse gauge calculations and actual stretched lengths. The elastic applications also use SoW table 7, rows 2–3 and §3.4.
+- FM SoW table 5, rows 2–4 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using independent force equations for each string, Hooke’s law, vertical support and strict length and tension bounds. Compared 32,310 earlier prompts and 6 FM bank files. Checked 2,344 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 100 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,194 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.
