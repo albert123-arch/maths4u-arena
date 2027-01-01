@@ -6718,3 +6718,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 3, row 2 · §6.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks by exact two-point distributions, weighted second moments, inverse rules, a collapsed scale and composed transforms. Compared 33,420 earlier prompts and 8 S1 bank files. Checked 2,529 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 86 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,268 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-01 · 9709 S2 Linear combinations of random variables · 2.2 Sums, differences and independent copies
+
+- Added `/lessons/9709/s2/sums-and-differences` with a stand-alone reader and revision sheet. Five experiments change a joint distribution, compare contributions, sums and averages, and collect shared inputs. After the browser checks, clarified two term-count captions and rechecked all 340 layouts, lint and five targeted tests.
+- 9709 S2 table 3, row 2 · §6.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks by enumerating independent and paired outcomes and checking second moments, shared errors and the minimum variance weight. Compared 33,450 earlier prompts and 8 S1 bank files. Checked 2,534 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 95 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 246 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.

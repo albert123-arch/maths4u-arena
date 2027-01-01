@@ -301,6 +301,7 @@ import {s2PoissonProcessDeck} from "../../src/lib/public-s2-modelling-poisson-ev
 import {s2RareEventsDeck} from "../../src/lib/public-s2-binomial-to-poisson-deck";
 import {s2CountCorrectionDeck} from "../../src/lib/public-s2-poisson-to-normal-deck";
 import {s2ShiftScaleDeck} from "../../src/lib/public-s2-shifting-and-scaling-deck";
+import {s2IndependentCopiesDeck} from "../../src/lib/public-s2-sums-and-differences-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3086,6 +3087,62 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s2IndependentCopiesDeck,"Question 1 of 30",[
+  [1,[5,1,1,2],/Keep the margins fixed/],
+  [6,[5,1,1,2],/Add variance contributions/],
+  [11,[5,1,1,2],/Many draws or one draw\?/],
+  [16,[5,1,1,2],/Average independent draws/],
+  [21,[5,1,1,2],/Spot the shared term/]
+]);
+
+test("9709 S2 2.2 touch compare joint weights and independent draws with shared ingredients",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(s2IndependentCopiesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s2IndependentCopiesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Double X","Subtract Y","Keep the margins fixed"],
+    [6,"Use coefficient −2 for Y","Use SD 3 for Y","Add variance contributions"],
+    [11,"Use variance 4","Show standard deviation","Many draws or one draw?"],
+    [16,"Use variance 4","Show standard deviation","Average independent draws"],
+    [21,"Replace X in B with W","Use variance 9 for Z","Spot the shared term"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Middle");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

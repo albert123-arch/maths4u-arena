@@ -742,6 +742,7 @@ import {s2PoissonProcessLabs} from "./public-s2-modelling-poisson-events-tools";
 import {s2RareEventsLabs} from "./public-s2-binomial-to-poisson-tools";
 import {s2CountCorrectionLabs} from "./public-s2-poisson-to-normal-tools";
 import {s2ShiftScaleLabs} from "./public-s2-shifting-and-scaling-tools";
+import {s2IndependentCopiesLabs} from "./public-s2-sums-and-differences-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1530,6 +1531,7 @@ export const activities={
   ...s2RareEventsLabs,
   ...s2CountCorrectionLabs,
   ...s2ShiftScaleLabs,
+  ...s2IndependentCopiesLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

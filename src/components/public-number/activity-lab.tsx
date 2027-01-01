@@ -683,6 +683,7 @@ import {isS2PoissonProcessModel} from "@/lib/public-s2-modelling-poisson-events-
 import {isS2RareEventsModel} from "@/lib/public-s2-binomial-to-poisson-tools";
 import {isS2CountCorrectionModel} from "@/lib/public-s2-poisson-to-normal-tools";
 import {isS2ShiftScaleModel} from "@/lib/public-s2-shifting-and-scaling-tools";
+import {isS2IndependentCopiesModel} from "@/lib/public-s2-sums-and-differences-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1581,6 +1582,7 @@ const S2PoissonProcessLab=dynamic(()=>import("./s2-modelling-poisson-events-lab"
 const S2RareEventsLab=dynamic(()=>import("./s2-binomial-to-poisson-lab"));
 const S2CountCorrectionLab=dynamic(()=>import("./s2-poisson-to-normal-lab"));
 const S2ShiftScaleLab=dynamic(()=>import("./s2-shifting-and-scaling-lab"));
+const S2IndependentCopiesLab=dynamic(()=>import("./s2-sums-and-differences-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2419,6 +2421,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isS2RareEventsModel(model))return <S2RareEventsLab model={model} values={values} change={change}/>;
   if(isS2CountCorrectionModel(model))return <S2CountCorrectionLab model={model} values={values} change={change}/>;
   if(isS2ShiftScaleModel(model))return <S2ShiftScaleLab model={model} values={values} change={change}/>;
+  if(isS2IndependentCopiesModel(model))return <S2IndependentCopiesLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;
