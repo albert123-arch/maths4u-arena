@@ -6603,3 +6603,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by reconstructing both turning positions, comparing energy balances before and after impact, and testing the residual kinetic energy at the barrier. Compared 32,970 earlier prompts and 4 FM bank files. Checked 2,454 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 61 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,238 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 18 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Linear motion under a variable force · 5.1 Modelling Variable Acceleration
+
+- Added `/lessons/9231/fm/modelling-variable-acceleration` and linked `fm_variable_time`. Five time experiments share an animated particle and switchable position, velocity and force graphs. Shaded areas report displacement and impulse.
+- FM SoW table 8, row 2 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by differentiating and integrating the motion laws, splitting travel at true reversals and checking momentum and signed branches. Compared 33,000 earlier prompts and 4 FM bank files. Checked 2,459 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 90 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,240 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 46 mappings and 22 local table checksums matched.
