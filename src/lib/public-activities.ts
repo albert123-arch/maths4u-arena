@@ -710,6 +710,7 @@ import {fmSlackLabs} from "./public-fm-complete-circles-turning-points-and-slack
 import {fmTrackContactLabs} from "./public-fm-loss-of-contact-and-joined-circular-tracks-tools";
 import {fmFlightLabs} from "./public-fm-circular-motion-and-subsequent-flight-tools";
 import {fmOrbitReviewLabs} from "./public-fm-advanced-circular-motion-and-exam-modelling-tools";
+import {fmLaunchDataLabs} from "./public-fm-projectile-motion-and-components-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1466,6 +1467,7 @@ export const activities={
   ...fmTrackContactLabs,
   ...fmFlightLabs,
   ...fmOrbitReviewLabs,
+  ...fmLaunchDataLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

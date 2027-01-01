@@ -6484,3 +6484,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 5, rows 2–4 and 6 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using the two radial equations, the impulse and restitution balances and independent bounds on the allowed radius. Compared 32,460 earlier prompts and 6 FM bank files. Checked 2,369 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 84 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,204 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 20 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Motion of a projectile · 1.1 Projectile motion and components
+
+- Added `/lessons/9231/fm/projectile-motion-and-components` and linked `fm_projectiles_components`. Five time-controlled launches show constant horizontal velocity, descending shots, the effect of the reference height and the difference between speed and velocity.
+- FM SoW table 6, rows 2–3 and §3.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by differentiating position, evaluating signed components, solving for the physical interval and checking heights at gates. Compared 32,490 earlier prompts and 5 FM bank files. Checked 2,374 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 82 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,206 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 47 mappings and 22 local table checksums matched.
