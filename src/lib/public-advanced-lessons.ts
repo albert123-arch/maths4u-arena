@@ -548,6 +548,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/advanced-circular-motion-and-exam-modelling",id:"fmOrbitReview",anchor:"show",topic:"fm_circular_modelling"},
   {programme:"9231",paper:"fm",section:"1.1",name:"Projectile motion and components",
     path:"/lessons/9231/fm/projectile-motion-and-components",id:"fmLaunchData",anchor:"show",topic:"fm_projectiles_components"},
+  {programme:"9231",paper:"fm",section:"1.2",name:"Time of flight, range and maximum height",
+    path:"/lessons/9231/fm/time-of-flight-range-and-maximum-height",id:"fmFlightEvents",anchor:"show",topic:"fm_projectiles_flight_events"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

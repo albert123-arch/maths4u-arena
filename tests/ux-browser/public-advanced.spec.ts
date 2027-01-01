@@ -270,6 +270,7 @@ import {fmTrackContactDeck} from "../../src/lib/public-fm-loss-of-contact-and-jo
 import {fmFlightDeck} from "../../src/lib/public-fm-circular-motion-and-subsequent-flight-deck";
 import {fmOrbitReviewDeck} from "../../src/lib/public-fm-advanced-circular-motion-and-exam-modelling-deck";
 import {fmLaunchDataDeck} from "../../src/lib/public-fm-projectile-motion-and-components-deck";
+import {fmFlightEventsDeck} from "../../src/lib/public-fm-time-of-flight-range-and-maximum-height-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3055,6 +3056,66 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmFlightEventsDeck,"Question 1 of 24",[
+  [1,[5,1,1,2],/Flight time = 3 s\. Range = 54 m/],
+  [6,[5,1,1,2],/Range = 44\.495 m\. Rise = 20 m/],
+  [11,[5,1,1,2],/Flight time = 6\.4 s\. Range = 153\.6 m/],
+  [16,[5,1,1,2],/Range = 27 m/],
+  [21,[5,1,1,2],/Sensor times = 2 s/]
+]);
+
+test("9231 FM 1.2 touch find the peak, count valid crossings and compare complementary launches",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmFlightEventsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmFlightEventsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Use 18 m/s horizontally","Launch at 15 m/s upwards","Flight time = 3 s. Range = 54 m"],
+    [6,"Start at 10 m","Double the upward speed","Range = 44.495 m. Rise = 20 m"],
+    [11,"Swap components","Double both speeds","Flight time = 6.4 s. Range = 153.6 m"],
+    [16,"Start at 15 m","Raise vertical speed to 10 m/s","Range = 27 m"],
+    [21,"Raise sensor to 20 m","Double horizontal speed","Sensor times = 2 s"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Hide guides");await expect(svg.locator("[data-guides]")).toHaveCount(0);
+    await tap("Half time");await tap("Show guides");
+    await expect(svg.locator("[data-guides]")).toHaveCount(1);
+    if(n===21)await expect(svg.locator("[data-guides]")).toHaveAttribute("data-guides","1");
+    await tap("Landing");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
