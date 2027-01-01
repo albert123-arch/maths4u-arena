@@ -552,6 +552,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/time-of-flight-range-and-maximum-height",id:"fmFlightEvents",anchor:"show",topic:"fm_projectiles_flight_events"},
   {programme:"9231",paper:"fm",section:"1.3",name:"Cartesian equation of a trajectory",
     path:"/lessons/9231/fm/cartesian-equation-of-a-trajectory",id:"fmTrajectory",anchor:"show",topic:"fm_projectiles_trajectories"},
+  {programme:"9231",paper:"fm",section:"1.4",name:"Unknown angles and initial speed",
+    path:"/lessons/9231/fm/unknown-angles-and-initial-speed",id:"fmLaunchInverse",anchor:"show",topic:"fm_projectiles_inverse"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

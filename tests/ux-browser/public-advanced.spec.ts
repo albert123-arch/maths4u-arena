@@ -272,6 +272,7 @@ import {fmOrbitReviewDeck} from "../../src/lib/public-fm-advanced-circular-motio
 import {fmLaunchDataDeck} from "../../src/lib/public-fm-projectile-motion-and-components-deck";
 import {fmFlightEventsDeck} from "../../src/lib/public-fm-time-of-flight-range-and-maximum-height-deck";
 import {fmTrajectoryDeck} from "../../src/lib/public-fm-cartesian-equation-of-a-trajectory-deck";
+import {fmLaunchInverseDeck} from "../../src/lib/public-fm-unknown-angles-and-initial-speed-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3057,6 +3058,66 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmLaunchInverseDeck,"Question 1 of 27",[
+  [1,[5,1,1,2],/Tangent = 3\. Speed = 20 m\/s/],
+  [6,[5,1,1,2],/Tangent = 3\.414/],
+  [11,[5,1,1,2],/Tangent = 5\. Speed = 20 m\/s/],
+  [16,[5,1,1,2],/Speed = 18\.028 m\/s/],
+  [21,[5,1,1,2],/Time to marker = 2 s/]
+]);
+
+test("9231 FM 1.4 touch verify candidate angles against both coordinates at a positive time",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmLaunchInverseDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmLaunchInverseDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Move marker to 24 m","Choose high path","Tangent = 3. Speed = 20 m/s"],
+    [6,"Lower marker to 5 m","Choose high path","Tangent = 3.414"],
+    [11,"Drop target 30 m below launch","Choose upward launch","Tangent = 5. Speed = 20 m/s"],
+    [16,"Raise target to 10 m","Use slope 1.5","Speed = 18.028 m/s"],
+    [21,"Move sensor to 32 m","Allow 2 seconds","Time to marker = 2 s"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Join launch and target");await expect(svg.locator("[data-sight]")).toHaveCount(1);
+    await expect(svg.locator("[data-selected]")).toHaveCount(n<=11?2:1);
+    await tap("Halfway");await tap("Hide sight line");
+    await expect(svg.locator("[data-sight]")).toHaveCount(0);
+    await tap("At target");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
