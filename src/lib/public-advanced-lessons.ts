@@ -803,7 +803,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"3.3",name:"Medians and percentiles by area",
     path:"/lessons/9709/s2/percentiles-by-area",id:"s2AreaQuantiles",anchor:"show",topic:"percentiles-by-area"},
   {programme:"9709",paper:"s2",section:"3.4",name:"Mean and variance from a density",
-    path:"/lessons/9709/s2/density-mean-and-variance",id:"s2DensityMoments",anchor:"show",topic:"density-mean-and-variance"}
+    path:"/lessons/9709/s2/density-mean-and-variance",id:"s2DensityMoments",anchor:"show",topic:"density-mean-and-variance"},
+  {programme:"9709",paper:"s2",section:"3.5",name:"Densities on an infinite interval",
+    path:"/lessons/9709/s2/densities-on-an-infinite-interval",id:"s2InfiniteInterval",anchor:"show",topic:"densities-on-an-infinite-interval"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

@@ -6767,3 +6767,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 4, row 3 · §6.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks by exact integration, independent quadrature and direct checks of centred moments. Compared 33,630 earlier prompts and 8 S1 bank files. Checked 2,564 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 143 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 258 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-02 · 9709 S2 Continuous random variables · 3.5 Densities on an infinite interval
+
+- Added `/lessons/9709/s2/densities-on-an-infinite-interval` with a stand-alone reader and revision sheet. Adjust an upper bound, subtract two tails, locate percentiles, test a weighted integral and vary a waiting-time rate. The arrows show the part of each curve extending off the plot.
+- 9709 S2 table 4, rows 2, 3 · §6.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks using improper integrals, numerical quadrature, symbolic limits and independent checks of conditional probabilities. Compared 33,660 earlier prompts and 8 S1 bank files. Checked 2,569 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 148 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,284 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
