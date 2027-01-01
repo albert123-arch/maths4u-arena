@@ -6781,3 +6781,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 5, row 2 · §6.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks by replaying random blocks and independently enumerating selections and possible pairs. Compared 33,690 earlier prompts and 8 S1 bank files. Checked 2,574 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 27 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,286 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-02 · 9709 S2 Sampling and estimation · 4.2 Sampling bias and reliability
+
+- Added `/lessons/9709/s2/sampling-bias` with a stand-alone reader and revision sheet. Use a survey grid and an exact distribution plot to test coverage, non-response, repeated entries, regular intervals and the effect of sample size on bias.
+- 9709 S2 table 5, row 3 · §6.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks using independent response totals, all starting positions, exact repeated-sample moments and contextual reviews. Compared 33,720 earlier prompts and 8 S1 bank files. Checked 2,579 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 36 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 264 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.

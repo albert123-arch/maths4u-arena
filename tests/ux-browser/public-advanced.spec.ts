@@ -310,6 +310,7 @@ import {s2AreaQuantilesDeck} from "../../src/lib/public-s2-percentiles-by-area-d
 import {s2DensityMomentsDeck} from "../../src/lib/public-s2-density-mean-and-variance-deck";
 import {s2InfiniteIntervalDeck} from "../../src/lib/public-s2-densities-on-an-infinite-interval-deck";
 import {s2PopulationsDeck} from "../../src/lib/public-s2-populations-and-samples-deck";
+import {s2SurveyBiasDeck} from "../../src/lib/public-s2-sampling-bias-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3095,6 +3096,62 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s2SurveyBiasDeck,"Question 1 of 30",[
+  [1,[5,1,1,2],/Audit the list/],
+  [6,[5,1,1,2],/Follow up replies/],
+  [11,[5,1,1,2],/Count repeated entries/],
+  [16,[5,1,1,2],/Spot a repeating pattern/],
+  [21,[5,1,1,2],/Bias and spread/]
+]);
+
+test("9709 S2 4.2 touch verify selection effects, cycles and repeated survey spread",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(s2SurveyBiasDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s2SurveyBiasDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Restore the last six","Give missing units lower values","Audit the list"],
+    [6,"Alternate the groups","Reverse the two values","Follow up replies"],
+    [11,"Repeat lower values","Use three copies","Count repeated entries"],
+    [16,"Shuffle the values","Take every third item","Spot a repeating pattern"],
+    [21,"Use a skewed list","Reverse the skew","Bias and spread"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Middle");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

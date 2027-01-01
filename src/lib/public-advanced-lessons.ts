@@ -807,7 +807,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"3.5",name:"Densities on an infinite interval",
     path:"/lessons/9709/s2/densities-on-an-infinite-interval",id:"s2InfiniteInterval",anchor:"show",topic:"densities-on-an-infinite-interval"},
   {programme:"9709",paper:"s2",section:"4.1",name:"Populations, samples and randomness",
-    path:"/lessons/9709/s2/populations-and-samples",id:"s2Populations",anchor:"show",topic:"populations-and-samples"}
+    path:"/lessons/9709/s2/populations-and-samples",id:"s2Populations",anchor:"show",topic:"populations-and-samples"},
+  {programme:"9709",paper:"s2",section:"4.2",name:"Sampling bias and reliability",
+    path:"/lessons/9709/s2/sampling-bias",id:"s2SurveyBias",anchor:"show",topic:"sampling-bias"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

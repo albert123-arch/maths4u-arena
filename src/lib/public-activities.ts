@@ -751,6 +751,7 @@ import {s2AreaQuantilesLabs} from "./public-s2-percentiles-by-area-tools";
 import {s2DensityMomentsLabs} from "./public-s2-density-mean-and-variance-tools";
 import {s2InfiniteIntervalLabs} from "./public-s2-densities-on-an-infinite-interval-tools";
 import {s2PopulationsLabs} from "./public-s2-populations-and-samples-tools";
+import {s2SurveyBiasLabs} from "./public-s2-sampling-bias-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1548,6 +1549,7 @@ export const activities={
   ...s2DensityMomentsLabs,
   ...s2InfiniteIntervalLabs,
   ...s2PopulationsLabs,
+  ...s2SurveyBiasLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
