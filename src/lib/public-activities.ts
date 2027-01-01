@@ -708,6 +708,7 @@ import {fmConstraintsLabs} from "./public-fm-multiple-strings-and-elastic-constr
 import {fmVerticalLabs} from "./public-fm-vertical-circles-energy-and-signed-radial-forces-tools";
 import {fmSlackLabs} from "./public-fm-complete-circles-turning-points-and-slackness-tools";
 import {fmTrackContactLabs} from "./public-fm-loss-of-contact-and-joined-circular-tracks-tools";
+import {fmFlightLabs} from "./public-fm-circular-motion-and-subsequent-flight-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1462,6 +1463,7 @@ export const activities={
   ...fmVerticalLabs,
   ...fmSlackLabs,
   ...fmTrackContactLabs,
+  ...fmFlightLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

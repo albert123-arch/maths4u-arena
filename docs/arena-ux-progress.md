@@ -6470,3 +6470,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 5, rows 3 and 6 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by changing the radial sign at the join, matching heights and speeds, and intersecting strict energy and contact conditions. Compared 32,400 earlier prompts and 6 FM bank files. Checked 2,359 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 92 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,200 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 58 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Circular motion · 3.9 Circular motion and subsequent flight
+
+- Added `/lessons/9231/fm/circular-motion-and-subsequent-flight` and linked `fm_circular_stages`. Five moving diagrams connect circular arcs to projectile paths. Compare a cut string with natural slackening, an open guide with a short cap and a dome with a full free trajectory.
+- FM SoW table 5, rows 3 and 6 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using tangent dot products, energy, slack distance factorisation and the first admissible time. Compared 32,430 earlier prompts and 6 FM bank files. Checked 2,364 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 104 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,202 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 78 mappings and 22 local table checksums matched.
