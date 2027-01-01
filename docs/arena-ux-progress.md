@@ -6685,3 +6685,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 2, rows 2, 3 · §6.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks by solving ratio equations, evaluating logarithms and checking turning points and brackets on both branches. Compared 33,300 earlier prompts and 8 S1 bank files. Checked 2,509 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 67 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 236 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-01 · 9709 S2 The Poisson distribution · 1.4 Modelling events over time and space
+
+- Added `/lessons/9709/s2/modelling-poisson-events` with a stand-alone reader and revision sheet. Five experiments compare simulated single and paired streams, observation time, surface area, joint silence and repeated windows. After the browser run, tightened two slider labels and rechecked all 34 values, 340 layouts, lint and five targeted tests.
+- 9709 S2 table 2, row 4 · §6.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks by calculating union lengths, conditioning on shared windows and independently verifying the binomial model for empty intervals. Compared 33,330 earlier prompts and 8 S1 bank files. Checked 2,514 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 50 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 238 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.

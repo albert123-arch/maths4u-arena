@@ -781,7 +781,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"1.2",name:"Tails and intervals for Poisson counts",
     path:"/lessons/9709/s2/poisson-tails-and-intervals",id:"s2CountIntervals",anchor:"show",topic:"poisson-tails-and-intervals"},
   {programme:"9709",paper:"s2",section:"1.3",name:"Mean, variance and an unknown rate",
-    path:"/lessons/9709/s2/poisson-mean-variance-and-rate",id:"s2RateInference",anchor:"show",topic:"poisson-mean-variance-and-rate"}
+    path:"/lessons/9709/s2/poisson-mean-variance-and-rate",id:"s2RateInference",anchor:"show",topic:"poisson-mean-variance-and-rate"},
+  {programme:"9709",paper:"s2",section:"1.4",name:"Modelling events over time and space",
+    path:"/lessons/9709/s2/modelling-poisson-events",id:"s2PoissonProcess",anchor:"show",topic:"modelling-poisson-events"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

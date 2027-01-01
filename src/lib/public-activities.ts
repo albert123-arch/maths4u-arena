@@ -738,6 +738,7 @@ import {fmMotionStagesLabs} from "./public-fm-multistage-motion-and-exam-modelli
 import {s2CountEventsLabs} from "./public-s2-poisson-probabilities-and-count-events-tools";
 import {s2CountIntervalsLabs} from "./public-s2-poisson-tails-and-intervals-tools";
 import {s2RateInferenceLabs} from "./public-s2-poisson-mean-variance-and-rate-tools";
+import {s2PoissonProcessLabs} from "./public-s2-modelling-poisson-events-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1522,6 +1523,7 @@ export const activities={
   ...s2CountEventsLabs,
   ...s2CountIntervalsLabs,
   ...s2RateInferenceLabs,
+  ...s2PoissonProcessLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
