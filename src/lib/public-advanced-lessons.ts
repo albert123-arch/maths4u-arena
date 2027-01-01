@@ -777,7 +777,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s1",section:"8.6",name:"Mixed inverse questions and decisions",
     path:"/lessons/9709/s1/mixed-inverse-questions-and-decisions",id:"s1NormalDecisions",anchor:"show",topic:"orig_9709_s1_norm_mixed_inverse"},
   {programme:"9709",paper:"s2",section:"1.1",name:"Poisson probabilities and count events",
-    path:"/lessons/9709/s2/poisson-probabilities-and-count-events",id:"s2CountEvents",anchor:"show",topic:"poisson-probabilities-and-count-events"}
+    path:"/lessons/9709/s2/poisson-probabilities-and-count-events",id:"s2CountEvents",anchor:"show",topic:"poisson-probabilities-and-count-events"},
+  {programme:"9709",paper:"s2",section:"1.2",name:"Tails and intervals for Poisson counts",
+    path:"/lessons/9709/s2/poisson-tails-and-intervals",id:"s2CountIntervals",anchor:"show",topic:"poisson-tails-and-intervals"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

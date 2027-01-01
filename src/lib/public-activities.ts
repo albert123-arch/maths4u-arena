@@ -736,6 +736,7 @@ import {fmPowerLimitsLabs} from "./public-fm-terminal-speed-limiting-distance-an
 import {fmInverseMotionLabs} from "./public-fm-inverse-problems-and-motion-analysis-tools";
 import {fmMotionStagesLabs} from "./public-fm-multistage-motion-and-exam-modelling-tools";
 import {s2CountEventsLabs} from "./public-s2-poisson-probabilities-and-count-events-tools";
+import {s2CountIntervalsLabs} from "./public-s2-poisson-tails-and-intervals-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1518,6 +1519,7 @@ export const activities={
   ...fmInverseMotionLabs,
   ...fmMotionStagesLabs,
   ...s2CountEventsLabs,
+  ...s2CountIntervalsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
