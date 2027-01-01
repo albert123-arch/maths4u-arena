@@ -706,6 +706,7 @@ import {fmConicalLabs} from "./public-fm-conical-pendulums-and-smooth-surfaces-t
 import {fmBankedLabs} from "./public-fm-banked-roads-and-limiting-speeds-tools";
 import {fmConstraintsLabs} from "./public-fm-multiple-strings-and-elastic-constraints-tools";
 import {fmVerticalLabs} from "./public-fm-vertical-circles-energy-and-signed-radial-forces-tools";
+import {fmSlackLabs} from "./public-fm-complete-circles-turning-points-and-slackness-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1458,6 +1459,7 @@ export const activities={
   ...fmBankedLabs,
   ...fmConstraintsLabs,
   ...fmVerticalLabs,
+  ...fmSlackLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

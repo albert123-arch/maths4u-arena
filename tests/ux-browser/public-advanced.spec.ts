@@ -265,6 +265,7 @@ import {fmConicalDeck} from "../../src/lib/public-fm-conical-pendulums-and-smoot
 import {fmBankedDeck} from "../../src/lib/public-fm-banked-roads-and-limiting-speeds-deck";
 import {fmConstraintsDeck} from "../../src/lib/public-fm-multiple-strings-and-elastic-constraints-deck";
 import {fmVerticalDeck} from "../../src/lib/public-fm-vertical-circles-energy-and-signed-radial-forces-deck";
+import {fmSlackDeck} from "../../src/lib/public-fm-complete-circles-turning-points-and-slackness-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3050,6 +3051,66 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmSlackDeck,"Question 1 of 20",[
+  [1,[5,1,1,2],/Turns at the side/],
+  [6,[5,1,1,2],/Leaves track\. Shown to 143\.13°/],
+  [11,[5,1,1,2],/Completes circle\. Shown to 180°\. Final shown v² = 40/],
+  [16,[5,1,1,2],/Q = -5 N/],
+  [21,[5,1,1,2],/Limiting circle/]
+]);
+
+test("9231 FM 3.7 touch stop at the first physical event and distinguish isolated force zeros",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmSlackDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmSlackDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Set k to 2","Use an inside track","Turns at the side"],
+    [6,"Set k to 4.4","Use an inside track","Leaves track. Shown to 143.13°"],
+    [11,"Add one to k","Use an inside track","Completes circle. Shown to 180°. Final shown v² = 40"],
+    [16,"Set k to 4.5","Thread the bead on a wire","Q = -5 N"],
+    [21,"Set k to 5","Replace rod by string","Limiting circle"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await expect(svg.locator("[data-radial]")).toHaveAttribute("data-radial",n===16?"outward":n===11?"inward":"zero");
+    await tap("Plot tests");await expect(svg).toContainText("Force test C");
+    const angle=Number(await svg.locator("[data-cutoff]").getAttribute("data-cutoff"));
+    expect(angle).toBeCloseTo(n===1?90:n===6?143.130102:180,4);
+    await tap("Half time");await tap("Show orbit");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

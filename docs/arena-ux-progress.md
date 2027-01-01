@@ -6456,3 +6456,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 5, rows 2, 3 and 6 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using energy differences, inward resolution, inverse readings and the signs of string, rod and wire forces. Compared 32,340 earlier prompts and 6 FM bank files. Checked 2,349 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 91 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,196 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 68 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Circular motion · 3.7 Complete circles, turning points and slackness
+
+- Added `/lessons/9231/fm/complete-circles-turning-points-and-slackness` and linked `fm_circular_events`. Five animated investigations compare motion with graphs of the speed and force tests. The limiting rod trial approaches the crest analytically. Turning speeds and isolated force zeros are exact at the endpoints.
+- FM SoW table 5, rows 3 and 6 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by comparing accessible roots in order, testing both sides of a zero and checking the limiting travel time. Compared 32,370 earlier prompts and 6 FM bank files. Checked 2,354 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 93 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,198 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.
