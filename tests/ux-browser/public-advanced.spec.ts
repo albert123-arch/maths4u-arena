@@ -288,6 +288,7 @@ import {fmElasticOrbitDeck} from "../../src/lib/public-fm-elastic-circular-motio
 import {fmElasticExamDeck} from "../../src/lib/public-fm-advanced-elasticity-and-exam-modelling-deck";
 import {fmMotionModelDeck} from "../../src/lib/public-fm-modelling-variable-acceleration-deck";
 import {fmTimeForcesDeck} from "../../src/lib/public-fm-time-dependent-forces-deck";
+import {fmPositionForcesDeck} from "../../src/lib/public-fm-position-dependent-forces-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3073,6 +3074,65 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmPositionForcesDeck,"Question 1 of 28",[
+  [1,[5,1,1,2],/First turn at x = 5\.464 m/],
+  [6,[5,1,1,2],/First turn at x = 8 m/],
+  [11,[5,1,1,2],/0\.573 m\/s/],
+  [16,[5,1,1,2],/-5\.454 m\/s/],
+  [21,[5,1,1,2],/3\.354 m\/s/]
+]);
+
+test("9231 FM 5.3 touch test signed work, forbidden intervals and the return velocity",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmPositionForcesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmPositionForcesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Launch at 4 m/s","Use gradient −4","First turn at x = 5.464 m"],
+    [6,"Launch at 3 m/s","Use strength 24","First turn at x = 8 m"],
+    [11,"Oppose motion","Double decay rate","0.573 m/s"],
+    [16,"Launch at 6 m/s","Return branch","-5.454 m/s"],
+    [21,"Launch at 5 m/s","Use gradient 8","3.354 m/s"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);await touch(156.25);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Force graph");await expect(svg.locator("[data-graph]")).toHaveAttribute("data-graph","force");
+    await expect(svg.locator("[data-reachable]")).toHaveAttribute("data-reachable",n===11||n===21?"true":"false");
+    await tap("Energy graph");await expect(svg.locator("[data-graph]")).toHaveAttribute("data-graph","energy");
+    await fits(page);
+  }
+  await tap("Middle");await tap("+1 step");
+  await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","9");
+  await tap("−1 step");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

@@ -6617,3 +6617,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 8, row 2 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by integrating each law twice with its own starting conditions, checking impulse by quadrature and separating the first reversal from maximum velocity. Compared 33,030 earlier prompts and 4 FM bank files. Checked 2,464 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 125 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,242 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 30 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Linear motion under a variable force · 5.3 Position-dependent Forces
+
+- Added `/lessons/9231/fm/position-dependent-forces` and linked `fm_variable_position`. Five force and energy graphs mark inaccessible positions, including the region beyond a second algebraic root. The restoring model distinguishes outward and returning velocities.
+- FM SoW table 8, row 2 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by integrating force in space, testing signs and limits on each interval and recovering the derivative of squared speed. Compared 33,060 earlier prompts and 4 FM bank files. Checked 2,469 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 85 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,244 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 58 mappings and 22 local table checksums matched.

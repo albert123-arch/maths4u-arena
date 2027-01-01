@@ -584,6 +584,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/modelling-variable-acceleration",id:"fmMotionModel",anchor:"show",topic:"fm_variable_time"},
   {programme:"9231",paper:"fm",section:"5.2",name:"Time-dependent Forces",
     path:"/lessons/9231/fm/time-dependent-forces",id:"fmTimeForces",anchor:"show",topic:"fm_variable_timeforces"},
+  {programme:"9231",paper:"fm",section:"5.3",name:"Position-dependent Forces",
+    path:"/lessons/9231/fm/position-dependent-forces",id:"fmPositionForces",anchor:"show",topic:"fm_variable_position"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
