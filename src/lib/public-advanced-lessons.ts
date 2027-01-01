@@ -536,6 +536,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/banked-roads-and-limiting-speeds",id:"fmBanked",anchor:"show",topic:"fm_circular_banked"},
   {programme:"9231",paper:"fm",section:"3.5",name:"Multiple strings and elastic constraints",
     path:"/lessons/9231/fm/multiple-strings-and-elastic-constraints",id:"fmConstraints",anchor:"show",topic:"fm_circular_connected"},
+  {programme:"9231",paper:"fm",section:"3.6",name:"Vertical circles: energy and signed radial forces",
+    path:"/lessons/9231/fm/vertical-circles-energy-and-signed-radial-forces",id:"fmVertical",anchor:"show",topic:"fm_circular_vertical"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

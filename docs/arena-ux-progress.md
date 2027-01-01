@@ -6449,3 +6449,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 5, rows 2–4 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using independent force equations for each string, Hooke’s law, vertical support and strict length and tension bounds. Compared 32,310 earlier prompts and 6 FM bank files. Checked 2,344 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 100 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,194 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Circular motion · 3.6 Vertical circles: energy and signed radial forces
+
+- Added `/lessons/9231/fm/vertical-circles-energy-and-signed-radial-forces` and linked `fm_circular_vertical`. Five animated investigations use energy-based flight times, elevated starts and switchable force arrows. Checked the non-uniform traversal at 129 instants per configuration.
+- FM SoW table 5, rows 2, 3 and 6 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using energy differences, inward resolution, inverse readings and the signs of string, rod and wire forces. Compared 32,340 earlier prompts and 6 FM bank files. Checked 2,349 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 91 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,196 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 68 mappings and 22 local table checksums matched.
