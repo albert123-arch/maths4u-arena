@@ -813,7 +813,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"4.3",name:"The distribution of a sample mean",
     path:"/lessons/9709/s2/sample-means",id:"s2SamplingMeans",anchor:"show",topic:"sample-means"},
   {programme:"9709",paper:"s2",section:"4.4",name:"Sample means from normal populations",
-    path:"/lessons/9709/s2/normal-sample-means",id:"s2NormalMeans",anchor:"show",topic:"normal-sample-means"}
+    path:"/lessons/9709/s2/normal-sample-means",id:"s2NormalMeans",anchor:"show",topic:"normal-sample-means"},
+  {programme:"9709",paper:"s2",section:"4.5",name:"The central limit theorem",
+    path:"/lessons/9709/s2/central-limit-theorem",id:"s2CentralLimit",anchor:"show",topic:"central-limit-theorem"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
