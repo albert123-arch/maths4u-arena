@@ -6739,3 +6739,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 3, row 2 · §6.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks by enumerating weighted and conditional splits and recovering disjoint component means and variances. Compared 33,510 earlier prompts and 8 S1 bank files. Checked 2,544 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 70 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,274 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-01 · 9709 S2 Continuous random variables · 3.1 Probability density and total area
+
+- Added `/lessons/9709/s2/probability-density-and-total-area` with a stand-alone reader and revision sheet. Five labs adjust widths, rectangular heights, powers, signed areas and endpoints. The density plot supports interval shading and accessible tables.
+- 9709 S2 table 4, row 2 · §6.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks using exact integrals, minimum heights, endpoint constraints and numerical checks on each displayed curve. Compared 33,540 earlier prompts and 8 S1 bank files. Checked 2,549 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 108 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,276 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
