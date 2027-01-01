@@ -815,7 +815,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"4.4",name:"Sample means from normal populations",
     path:"/lessons/9709/s2/normal-sample-means",id:"s2NormalMeans",anchor:"show",topic:"normal-sample-means"},
   {programme:"9709",paper:"s2",section:"4.5",name:"The central limit theorem",
-    path:"/lessons/9709/s2/central-limit-theorem",id:"s2CentralLimit",anchor:"show",topic:"central-limit-theorem"}
+    path:"/lessons/9709/s2/central-limit-theorem",id:"s2CentralLimit",anchor:"show",topic:"central-limit-theorem"},
+  {programme:"9709",paper:"s2",section:"4.6",name:"Unbiased estimates from sample data",
+    path:"/lessons/9709/s2/unbiased-estimates",id:"s2Unbiased",anchor:"show",topic:"unbiased-estimates"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
