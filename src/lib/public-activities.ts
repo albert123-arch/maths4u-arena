@@ -760,6 +760,7 @@ import {s2MeanIntervalsLabs} from "./public-s2-confidence-intervals-for-a-mean-t
 import {s2ProportionIntervalsLabs} from "./public-s2-confidence-intervals-for-a-proportion-tools";
 import {s2HypothesesLabs} from "./public-s2-hypotheses-and-significance-tools";
 import {s2RegionsLabs} from "./public-s2-critical-regions-tools";
+import {s2BinomialTestsLabs} from "./public-s2-exact-binomial-tests-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1566,6 +1567,7 @@ export const activities={
   ...s2ProportionIntervalsLabs,
   ...s2HypothesesLabs,
   ...s2RegionsLabs,
+  ...s2BinomialTestsLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

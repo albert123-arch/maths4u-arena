@@ -825,7 +825,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"5.1",name:"Hypotheses, tails and significance",
     path:"/lessons/9709/s2/hypotheses-and-significance",id:"s2Hypotheses",anchor:"show",topic:"hypotheses-and-significance"},
   {programme:"9709",paper:"s2",section:"5.2",name:"Critical regions and decisions in context",
-    path:"/lessons/9709/s2/critical-regions",id:"s2Regions",anchor:"show",topic:"critical-regions"}
+    path:"/lessons/9709/s2/critical-regions",id:"s2Regions",anchor:"show",topic:"critical-regions"},
+  {programme:"9709",paper:"s2",section:"5.3",name:"Exact binomial tests",
+    path:"/lessons/9709/s2/exact-binomial-tests",id:"s2BinomialTests",anchor:"show",topic:"exact-binomial-tests"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

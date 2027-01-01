@@ -6844,3 +6844,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 6, rows 2, 3 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks using exact binomial sums and independent enumeration of inclusive and adjacent boundaries. Compared 33,960 earlier prompts and 8 S1 bank files. Checked 2,619 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 41 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 280 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-02 · 9709 S2 Hypothesis tests · 5.3 Exact binomial tests
+
+- Added `/lessons/9709/s2/exact-binomial-tests` with a stand-alone reader and revision sheet. Change a null probability, isolate point masses, form upper complements, split rejection tails and hold the count fixed as the trial number changes.
+- 9709 S2 table 6, row 3 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks with exact binomial coefficients and independent cutoff searches including unrounded probabilities close to the chosen level. Compared 33,990 earlier prompts and 8 S1 bank files. Checked 2,624 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 63 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 282 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.

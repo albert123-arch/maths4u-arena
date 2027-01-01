@@ -319,6 +319,7 @@ import {s2MeanIntervalsDeck} from "../../src/lib/public-s2-confidence-intervals-
 import {s2ProportionIntervalsDeck} from "../../src/lib/public-s2-confidence-intervals-for-a-proportion-deck";
 import {s2HypothesesDeck} from "../../src/lib/public-s2-hypotheses-and-significance-deck";
 import {s2RegionsDeck} from "../../src/lib/public-s2-critical-regions-deck";
+import {s2BinomialTestsDeck} from "../../src/lib/public-s2-exact-binomial-tests-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3104,6 +3105,62 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s2BinomialTestsDeck,"Question 1 of 30",[
+  [1,[5,1,1,2],/Change the null chance/],
+  [6,[5,1,1,2],/Collect a lower tail/],
+  [11,[5,1,1,2],/Complement an upper tail/],
+  [16,[5,1,1,2],/Split a discrete test/],
+  [21,[5,1,1,2],/Keep the same count/]
+]);
+
+test("9709 S2 5.3 touch compare exact null masses, point events and both critical tails",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(s2BinomialTestsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s2BinomialTestsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Observe 14 successes","Test for a decrease","Change the null chance"],
+    [6,"Set null p to 0.5","Isolate one count","Collect a lower tail"],
+    [11,"Set null p to 0.2","Show just one bar","Complement an upper tail"],
+    [16,"Use a fair trial","Raise the level to 10%","Split a discrete test"],
+    [21,"Use null p of 0.4","Use a 10% upper test","Keep the same count"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Middle");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
