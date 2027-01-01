@@ -6407,3 +6407,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 4, rows 2, 3, 5 and 6 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks with force and moment equations about both edges, explicit support intervals, friction bounds and simultaneous limits. Compared 32,130 earlier prompts and 5 FM bank files. Checked 2,314 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 68 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,182 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 33 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Equilibrium of a rigid body · 2.9 Advanced equilibrium and exam modelling
+
+- Added `/lessons/9231/fm/advanced-equilibrium-and-exam-modelling` and linked `fm_equilibrium_modelling`. Five single-body models combine cut-outs, suspension, unequal densities, pin and cable components, overhangs and narrow ledges. Small reaction arrows stay visible outside the contact rings.
+- FM SoW table 4, rows 2–6 and §3.2. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by repartitioning the plate and solving independent force, moment and contact conditions. Compared 32,160 earlier prompts and 5 FM bank files. Checked 2,319 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 78 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,184 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 25 mappings and 22 local table checksums matched.

@@ -258,6 +258,7 @@ import {fmSolidCentresDeck} from "../../src/lib/public-fm-centres-of-mass-of-com
 import {fmSuspensionDeck} from "../../src/lib/public-fm-suspension-of-rigid-bodies-deck";
 import {fmContactsDeck} from "../../src/lib/public-fm-contact-forces-and-limiting-friction-deck";
 import {fmStabilityDeck} from "../../src/lib/public-fm-sliding-toppling-and-stability-deck";
+import {fmEquilibriumReviewDeck} from "../../src/lib/public-fm-advanced-equilibrium-and-exam-modelling-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3043,6 +3044,69 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmEquilibriumReviewDeck,"Question 1 of 20",[
+  [1,[5,1,1,2],/Clockwise turn = 26\.565°/],
+  [6,[5,1,1,2],/Centre at x = 3\.714 m/],
+  [11,[5,1,1,2],/Tension = 145\.833 N/],
+  [16,[5,1,1,2],/Left = 220 N\. Right = 100 N/],
+  [21,[5,1,1,2],/Contact x = 5\.1 m/]
+]);
+
+test("9231 FM 2.9 touch test signed areas, inverse densities, pins and unilateral supports",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmEquilibriumReviewDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmEquilibriumReviewDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Widen cut to 4 m","Deepen cut to 4 m","Clockwise turn = 26.565°"],
+    [6,"Widen right panel to 4 m","Double left density","Centre at x = 3.714 m"],
+    [11,"Lower anchor to 4.5 m","Use a 100 N beam","Tension = 145.833 N"],
+    [16,"Move supports out by 1 m","Double load to 240 N","Left = 220 N. Right = 100 N"],
+    [21,"Remove a 4 m wide corner","Increase coefficient to 0.75","Contact x = 5.1 m"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);await touch(156.25);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    if(n===1){
+      await tap("Hang freely");
+      await expect(svg.locator("[data-hanging]")).toHaveAttribute("data-hanging","yes");
+      await tap("Reset orientation");
+    }
+    if(n===16)await expect(report).toContainText("Left = 0 N");
+    if(n===21)await expect(report).toContainText("Cannot balance");
+    await fits(page);
+  }
+  await tap("Middle");await tap("+1 step");
+  await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","9");
+  await tap("−1 step");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
