@@ -6638,3 +6638,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 8, row 2 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by integrating each branch, testing the force sign on reversal and recovering speed at the launch height. Compared 33,120 earlier prompts and 4 FM bank files. Checked 2,479 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 107 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,248 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 45 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Linear motion under a variable force · 5.6 Terminal Speed, Limiting Distance and Power
+
+- Added `/lessons/9231/fm/terminal-speed-limiting-distance-and-power` and linked `fm_variable_limits`. Five interactive investigations compare initial gaps, linear and square-root drag, free acceleration and motor power against linear or fixed resistance.
+- FM SoW table 8, row 2 and §3.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using time and distance integrals, sign-preserving gaps and independent work and energy balances. Compared 33,150 earlier prompts and 4 FM bank files. Checked 2,484 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 90 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,250 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 65 mappings and 22 local table checksums matched.

@@ -291,6 +291,7 @@ import {fmTimeForcesDeck} from "../../src/lib/public-fm-time-dependent-forces-de
 import {fmPositionForcesDeck} from "../../src/lib/public-fm-position-dependent-forces-deck";
 import {fmLinearDragDeck} from "../../src/lib/public-fm-linear-resistance-and-stopping-deck";
 import {fmNonlinearDragDeck} from "../../src/lib/public-fm-quadratic-resistance-and-nonlinear-models-deck";
+import {fmPowerLimitsDeck} from "../../src/lib/public-fm-terminal-speed-limiting-distance-and-power-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3076,6 +3077,69 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmPowerLimitsDeck,"Question 1 of 31",[
+  [1,[5,1,1,2],/Event speed = 6 m\/s/],
+  [6,[5,1,1,2],/First rest at 6 s/],
+  [11,[5,1,1,2],/Energy gained = 48 J/],
+  [16,[5,1,1,2],/Event speed = 7\.071/],
+  [21,[5,1,1,2],/Event speed = 9 m\/s/]
+]);
+
+test("9231 FM 5.6 touch test time, distance and power limits",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmPowerLimitsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmPowerLimitsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Start at 9 m/s","Set drag to 4v","Event speed = 6 m/s"],
+    [6,"Start at 9 m/s","Use square-root drag","First rest at 6 s"],
+    [11,"Start at 4 m/s","Supply 24 W","Energy gained = 48 J"],
+    [16,"Start at 8 m/s","Supply 36 W","Event speed = 7.071"],
+    [21,"Start at 10 m/s","Supply 48 W","Event speed = 9 m/s"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Plot force");
+    await expect(svg.locator("[data-motion-axis]")).toHaveAttribute("data-motion-axis","F");
+    await tap("Shade area");
+    await expect(svg.locator("[data-area]")).toHaveCount(1);
+    await tap("Plot x");await expect(button(lab,"Shade area")).toBeDisabled();
+    await tap("Plot v");await expect(svg.locator("[data-area]")).toHaveCount(1);
+    await tap("Hide area");await tap("Start position");
+
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
