@@ -680,6 +680,7 @@ import {isS2CountEventsModel} from "@/lib/public-s2-poisson-probabilities-and-co
 import {isS2CountIntervalsModel} from "@/lib/public-s2-poisson-tails-and-intervals-tools";
 import {isS2RateInferenceModel} from "@/lib/public-s2-poisson-mean-variance-and-rate-tools";
 import {isS2PoissonProcessModel} from "@/lib/public-s2-modelling-poisson-events-tools";
+import {isS2RareEventsModel} from "@/lib/public-s2-binomial-to-poisson-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1575,6 +1576,7 @@ const S2CountEventsLab=dynamic(()=>import("./s2-poisson-probabilities-and-count-
 const S2CountIntervalsLab=dynamic(()=>import("./s2-poisson-tails-and-intervals-lab"));
 const S2RateInferenceLab=dynamic(()=>import("./s2-poisson-mean-variance-and-rate-lab"));
 const S2PoissonProcessLab=dynamic(()=>import("./s2-modelling-poisson-events-lab"));
+const S2RareEventsLab=dynamic(()=>import("./s2-binomial-to-poisson-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2410,6 +2412,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isS2CountIntervalsModel(model))return <S2CountIntervalsLab model={model} values={values} change={change}/>;
   if(isS2RateInferenceModel(model))return <S2RateInferenceLab model={model} values={values} change={change}/>;
   if(isS2PoissonProcessModel(model))return <S2PoissonProcessLab model={model} values={values} change={change}/>;
+  if(isS2RareEventsModel(model))return <S2RareEventsLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

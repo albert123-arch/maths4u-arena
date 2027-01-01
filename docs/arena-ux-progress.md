@@ -6697,3 +6697,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Mapped the six P2 units and 18 SoW rows to 28 lesson slots. Identified 27 existing P3 sections for comparison and a separate trapezium rule lesson.
 - Verified all candidate section numbers against the local book. The first 70 queued units and separate reviews are unchanged. S2 continues in the current shift.
+
+### 2027-01-01 · 9709 S2 The Poisson distribution · 1.5 Approximating binomial counts by Poisson
+
+- Added `/lessons/9709/s2/binomial-to-poisson` with a stand-alone reader and revision sheet. Five labs screen trial designs, compare individual masses and tails, reverse frequent successes and explore convergence with fixed mean.
+- 9709 S2 table 2, row 5 · §6.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks by independent binomial convolution, Poisson sums and comparison of exact and approximate decisions. Compared 33,360 earlier prompts and 8 S1 bank files. Checked 2,519 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 81 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 240 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
