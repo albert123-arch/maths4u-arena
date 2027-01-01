@@ -261,6 +261,7 @@ import {fmStabilityDeck} from "../../src/lib/public-fm-sliding-toppling-and-stab
 import {fmEquilibriumReviewDeck} from "../../src/lib/public-fm-advanced-equilibrium-and-exam-modelling-deck";
 import {fmAngularDeck} from "../../src/lib/public-fm-angular-speed-and-radial-acceleration-deck";
 import {fmHorizontalDeck} from "../../src/lib/public-fm-horizontal-circles-and-friction-deck";
+import {fmConicalDeck} from "../../src/lib/public-fm-conical-pendulums-and-smooth-surfaces-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3046,6 +3047,66 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmConicalDeck,"Question 1 of 28",[
+  [1,[5,1,1,2],/Orbit radius = 8 m\. Drop = 6 m/],
+  [6,[5,1,1,2],/Tension = 72\.111 N/],
+  [11,[5,1,1,2],/Period = 3\.142 s/],
+  [16,[5,1,1,2],/Depth = 3 m\. Normal = 50 N/],
+  [21,[5,1,1,2],/Height = 4\.5 m\. Normal = 25 N/]
+]);
+
+test("9231 FM 3.3 touch verify axial sections and resolve forces along an animated horizontal orbit",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmConicalDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmConicalDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Move to the wider orbit","Double all lengths","Orbit radius = 8 m. Drop = 6 m"],
+    [6,"Double the mass","Double the orbit radius","Tension = 72.111 N"],
+    [11,"Double squared angular speed","Halve the radius","Period = 3.142 s"],
+    [16,"Use depth 3 m","Triple particle mass","Depth = 3 m. Normal = 50 N"],
+    [21,"Reduce slope to 0.75","Double orbit radius","Height = 4.5 m. Normal = 25 N"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Quarter turn");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","4");
+    await tap("Axial section");await expect(svg.locator("[data-section]")).toHaveAttribute("data-section","yes");
+    await tap("Show components");await expect(svg.locator("[data-split]")).toHaveAttribute("data-split","yes");
+    await expect(svg).toContainText("inward");
+    await tap("Half turn");await tap("Single force");await tap("Orbit view");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

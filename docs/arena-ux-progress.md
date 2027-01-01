@@ -6428,3 +6428,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 5, rows 2–4 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks from the force components of each particle, friction reversal and the intersection of non-negative speed intervals. Compared 32,220 earlier prompts and 6 FM bank files. Checked 2,329 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 92 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,188 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 62 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Circular motion · 3.3 Conical pendulums and smooth surfaces
+
+- Added `/lessons/9231/fm/conical-pendulums-and-smooth-surfaces` and linked `fm_circular_conical`. Five moving 3D models show a pendulum, a spherical bowl and a cone, with a following axial section and switchable force components.
+- FM SoW table 5, rows 2–4 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks using independent axial equations, contact perpendiculars, period inversion and non-zero orbit checks. Compared 32,250 earlier prompts and 6 FM bank files. Checked 2,334 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 84 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,190 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 74 mappings and 22 local table checksums matched.

@@ -530,6 +530,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/angular-speed-and-radial-acceleration",id:"fmAngular",anchor:"show",topic:"fm_circular_angular"},
   {programme:"9231",paper:"fm",section:"3.2",name:"Horizontal circles and friction",
     path:"/lessons/9231/fm/horizontal-circles-and-friction",id:"fmHorizontal",anchor:"show",topic:"fm_circular_horizontal"},
+  {programme:"9231",paper:"fm",section:"3.3",name:"Conical pendulums and smooth surfaces",
+    path:"/lessons/9231/fm/conical-pendulums-and-smooth-surfaces",id:"fmConical",anchor:"show",topic:"fm_circular_conical"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",

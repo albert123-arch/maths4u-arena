@@ -702,6 +702,7 @@ import {fmStabilityLabs} from "./public-fm-sliding-toppling-and-stability-tools"
 import {fmEquilibriumReviewLabs} from "./public-fm-advanced-equilibrium-and-exam-modelling-tools";
 import {fmAngularLabs} from "./public-fm-angular-speed-and-radial-acceleration-tools";
 import {fmHorizontalLabs} from "./public-fm-horizontal-circles-and-friction-tools";
+import {fmConicalLabs} from "./public-fm-conical-pendulums-and-smooth-surfaces-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1450,6 +1451,7 @@ export const activities={
   ...fmEquilibriumReviewLabs,
   ...fmAngularLabs,
   ...fmHorizontalLabs,
+  ...fmConicalLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
