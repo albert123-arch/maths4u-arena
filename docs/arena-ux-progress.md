@@ -6664,3 +6664,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Moved the five Paper 6 units after 9231 FM 5.8. Mapped 31 planned hours to all 21 objective rows in tables 2–6 of the local Statistics 2 scheme and checked the [2026–27 syllabus](https://www.cambridgeinternational.org/Images/697427-2026-2027-syllabus.pdf#page=37).
 - Start with Poisson probabilities and count events. Retain 886 existing local book entries. The local snapshot has no S2 course or matching content package. Use stand-alone reading and presentation pages without database writes or new Practice dependencies. P2 remains deferred.
+
+### 2027-01-01 · 9709 S2 The Poisson distribution · 1.1 Poisson probabilities and count events
+
+- Added `/lessons/9709/s2/poisson-probabilities-and-count-events` with a stand-alone reader and revision sheet. The public S2 book starts with event matching, a time window, point probabilities, adjacent terms and a probability-card experiment. Static notes link to each interactive exercise without any database course dependency.
+- 9709 S2 table 2, row 2 · §6.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks by direct factorial evaluation, time scaling and independent checks of tied modes and adjacent ratios. Compared 33,240 earlier prompts and 8 S1 bank files. Checked 2,499 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 82 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,256 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.

@@ -1,6 +1,6 @@
 import {normalPilot,rootsPilot} from "./lesson-pilots";
 
-const programmes={p1:"9709",p3:"9709",m1:"9709",s1:"9709",fp1:"9231",fp2:"9231",fs:"9231",fm:"9231"} as const;
+const programmes={p1:"9709",p3:"9709",m1:"9709",s1:"9709",s2:"9709",fp1:"9231",fp2:"9231",fs:"9231",fm:"9231"} as const;
 type Paper=keyof typeof programmes;
 export type AdvancedLesson={
   programme:typeof programmes[Paper];paper:Paper;section:string;name:string;
@@ -775,10 +775,13 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s1",section:"8.5",name:"Normal approximation to the binomial",
     path:"/lessons/9709/s1/normal-approximation-to-the-binomial",id:"s1BinomialNormal",anchor:"show",topic:"orig_9709_s1_norm_binomial_approximation"},
   {programme:"9709",paper:"s1",section:"8.6",name:"Mixed inverse questions and decisions",
-    path:"/lessons/9709/s1/mixed-inverse-questions-and-decisions",id:"s1NormalDecisions",anchor:"show",topic:"orig_9709_s1_norm_mixed_inverse"}
+    path:"/lessons/9709/s1/mixed-inverse-questions-and-decisions",id:"s1NormalDecisions",anchor:"show",topic:"orig_9709_s1_norm_mixed_inverse"},
+  {programme:"9709",paper:"s2",section:"1.1",name:"Poisson probabilities and count events",
+    path:"/lessons/9709/s2/poisson-probabilities-and-count-events",id:"s2CountEvents",anchor:"show",topic:"poisson-probabilities-and-count-events"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
+  if(paper==="s2")return "/lessons/9709/s2/"+topic+"/read";
   const reader=paper==="fs"?"statistics":paper==="fm"?"mechanics":paper;
   return "/courses/maths4u-"+programmes[paper]+"-"+reader+"/topics/"+topic;
 }
@@ -804,6 +807,7 @@ export const advancedBooks={
   p3:paperBook("p3","Pure Mathematics 3",{"1":"Algebra","2":"Logarithmic and exponential functions","3":"Trigonometry","4":"Differentiation","5":"Integration","6":"Numerical solution of equations","7":"Vectors","8":"Differential equations","9":"Complex numbers"}),
   m1:paperBook("m1","Mechanics",{"1":"Forces and equilibrium","2":"Kinematics of motion in a straight line","3":"Momentum","4":"Newton’s laws of motion","5":"Energy, work and power"}),
   s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1")),
+  s2:paperBook("s2","Probability & Statistics 2",{"1":"The Poisson distribution"}),
   fp1:paperBook("fp1","Further Pure Mathematics 1",{"6":"Vectors","7":"Proof by induction","3":"Summation of series","1":"Roots of polynomial equations","2":"Rational functions and graphs","5":"Polar coordinates","4":"Matrices"}),
   fp2:paperBook("fp2","Further Pure Mathematics 2",{"1":"Hyperbolic functions","3":"Differentiation","4":"Integration","5":"Complex numbers","2":"Matrices","6":"Differential equations"}),
   fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests","5":"Probability generating functions"}),

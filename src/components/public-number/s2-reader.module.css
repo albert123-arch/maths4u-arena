@@ -1,0 +1,26 @@
+.reader,.sheet{max-width:50rem;margin:auto;padding:clamp(1rem,4vw,2.5rem);color:var(--ink);font-size:1.1rem;line-height:1.65;overflow-wrap:anywhere}
+.reader nav,.sheet nav{display:flex;gap:.25rem 1.25rem;flex-wrap:wrap;margin-bottom:2rem}
+.reader a,.sheet a{color:var(--brand);text-underline-offset:.22em;font-weight:600;display:inline-block;padding:.5rem 0}
+.reader h1,.sheet h1{font:700 clamp(2rem,5vw,3rem)/1.1 Georgia,serif;margin:.5rem 0}
+.reader h2,.reader h3,.reader h4,.sheet h2{line-height:1.25;margin:.5rem 0}
+.kicker,.reader h3{color:var(--brand);letter-spacing:.045em;font-size:.92rem;font-weight:700}
+.reader section{border-top:1px solid var(--line);padding:1.4rem 0;scroll-margin-top:1rem}
+.reader p,.sheet p{margin:.65rem 0}
+.reader .start{background:var(--brand);color:var(--c-on-primary);padding:.7rem 1rem;border-radius:var(--radius-control);margin:.75rem 0}
+.hook{font:italic 1.4rem/1.4 Georgia,serif}
+.example,.reader details[open]{background:var(--c-surface);border-inline-start:.2rem solid var(--brand);padding:1rem;margin:1rem 0}
+.reader summary{cursor:pointer;padding:.65rem 0;color:var(--brand);font-weight:650}
+.sheet article{background:var(--c-surface);padding:clamp(.8rem,3vw,2rem)}
+.sheet dt{font-weight:700}
+.sheet dd{margin:.125rem 0 1rem}
+.answer{border-top:1px solid var(--line);padding-top:.5rem}
+@media print{
+  @page{size:A4;margin:14mm}
+  .sheet{padding:0;max-width:none;font-size:11pt;line-height:1.35}
+  .sheet nav,.reader nav,.reader a{display:none}
+  .sheet article{padding:0}
+  .sheet *{color:#111!important;background:white!important}
+  .sheet h1{font-size:20pt}
+  .sheet h2{font-size:14pt;margin:.7em 0 .35em}
+  .sheet p,.sheet dd,.sheet dl{margin:.3em 0 .5em}
+}
