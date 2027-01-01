@@ -6830,3 +6830,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 5, row 9 · §6.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks using exact proportion arithmetic, numerical integration and minimum sample size checks. Compared 33,900 earlier prompts and 8 S1 bank files. Checked 2,609 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 59 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,300 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-02 · 9709 S2 Hypothesis tests · 5.1 Hypotheses, tails and significance
+
+- Added `/lessons/9709/s2/hypotheses-and-significance` with a stand-alone reader and revision sheet. Choose an alternative on 17 scenario cards, compare tail directions and levels, measure normal probabilities and write conclusions for timing trials.
+- 9709 S2 table 6, row 2 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks by matching parameters and directions and independently integrating single and double tails. Compared 33,930 earlier prompts and 8 S1 bank files. Checked 2,614 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 37 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,302 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.

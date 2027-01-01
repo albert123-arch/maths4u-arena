@@ -821,7 +821,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"4.7",name:"Confidence intervals for a mean",
     path:"/lessons/9709/s2/confidence-intervals-for-a-mean",id:"s2MeanIntervals",anchor:"show",topic:"confidence-intervals-for-a-mean"},
   {programme:"9709",paper:"s2",section:"4.8",name:"Confidence intervals for a proportion",
-    path:"/lessons/9709/s2/confidence-intervals-for-a-proportion",id:"s2ProportionIntervals",anchor:"show",topic:"confidence-intervals-for-a-proportion"}
+    path:"/lessons/9709/s2/confidence-intervals-for-a-proportion",id:"s2ProportionIntervals",anchor:"show",topic:"confidence-intervals-for-a-proportion"},
+  {programme:"9709",paper:"s2",section:"5.1",name:"Hypotheses, tails and significance",
+    path:"/lessons/9709/s2/hypotheses-and-significance",id:"s2Hypotheses",anchor:"show",topic:"hypotheses-and-significance"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
@@ -851,7 +853,7 @@ export const advancedBooks={
   p3:paperBook("p3","Pure Mathematics 3",{"1":"Algebra","2":"Logarithmic and exponential functions","3":"Trigonometry","4":"Differentiation","5":"Integration","6":"Numerical solution of equations","7":"Vectors","8":"Differential equations","9":"Complex numbers"}),
   m1:paperBook("m1","Mechanics",{"1":"Forces and equilibrium","2":"Kinematics of motion in a straight line","3":"Momentum","4":"Newton’s laws of motion","5":"Energy, work and power"}),
   s1:paperBook("s1",normalPilot.subject.split(" · ")[1],{"1":"Representation of data","2":"Measures of central tendency","3":"Measures of variation","4":"Probability","5":"Permutations and combinations","6":"Probability distributions","7":"Binomial and geometric distributions","8":"The normal distribution"},pilotEntry("s1",normalPilot,"8.1")),
-  s2:paperBook("s2","Probability & Statistics 2",{"1":"The Poisson distribution","2":"Linear combinations of random variables","3":"Continuous random variables","4":"Sampling and estimation"}),
+  s2:paperBook("s2","Probability & Statistics 2",{"1":"The Poisson distribution","2":"Linear combinations of random variables","3":"Continuous random variables","4":"Sampling and estimation","5":"Hypothesis tests"}),
   fp1:paperBook("fp1","Further Pure Mathematics 1",{"6":"Vectors","7":"Proof by induction","3":"Summation of series","1":"Roots of polynomial equations","2":"Rational functions and graphs","5":"Polar coordinates","4":"Matrices"}),
   fp2:paperBook("fp2","Further Pure Mathematics 2",{"1":"Hyperbolic functions","3":"Differentiation","4":"Integration","5":"Complex numbers","2":"Matrices","6":"Differential equations"}),
   fs:paperBook("fs","Further Probability & Statistics",{"1":"Continuous random variables","2":"Inference using normal and t-distributions","3":"χ² tests","4":"Non-parametric tests","5":"Probability generating functions"}),
