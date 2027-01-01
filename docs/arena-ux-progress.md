@@ -6692,3 +6692,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 2, row 4 · §6.1. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks by calculating union lengths, conditioning on shared windows and independently verifying the binomial model for empty intervals. Compared 33,330 earlier prompts and 8 S1 bank files. Checked 2,514 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 50 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 238 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-01 · Queue 9709 Pure Mathematics 2 after Statistics 2
+
+- Mapped the six P2 units and 18 SoW rows to 28 lesson slots. Identified 27 existing P3 sections for comparison and a separate trapezium rule lesson.
+- Verified all candidate section numbers against the local book. The first 70 queued units and separate reviews are unchanged. S2 continues in the current shift.
