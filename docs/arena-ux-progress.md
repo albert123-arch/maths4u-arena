@@ -6547,3 +6547,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 7, row 2 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks by recovering the spring parameters from paired readings and checking force direction, proportional extension and units. Compared 32,730 earlier prompts and 4 FM bank files. Checked 2,414 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 59 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,222 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 54 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Hooke’s law · 4.2 Equilibrium and changes of load
+
+- Added `/lessons/9231/fm/equilibrium-and-changes-of-load` and linked `fm_hooke_loads`. Five adjustable loads include an inverse calibration, compression stop, assisted incline and old-position release. The force diagram tracks the signed resultant.
+- FM SoW table 7, rows 2–3 and §3.4. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by resolving forces in two coordinate systems, reconstructing both spring parameters and testing positivity and release acceleration. Compared 32,760 earlier prompts and 4 FM bank files. Checked 2,419 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 56 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,224 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.

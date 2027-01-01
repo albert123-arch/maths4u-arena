@@ -278,6 +278,7 @@ import {fmFlightTargetsDeck} from "../../src/lib/public-fm-targets-obstacles-and
 import {fmFlightStagesDeck} from "../../src/lib/public-fm-multiple-projectiles-and-rebounds-deck";
 import {fmReleaseStagesDeck} from "../../src/lib/public-fm-combined-mechanics-and-exam-modelling-deck";
 import {fmHookeModelsDeck} from "../../src/lib/public-fm-elastic-strings-springs-and-hookes-law-deck";
+import {fmLoadBalanceDeck} from "../../src/lib/public-fm-equilibrium-and-changes-of-load-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3063,6 +3064,68 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmLoadBalanceDeck,"Question 1 of 20",[
+  [1,[5,1,1,2],/Resultant = 10 N\./],
+  [6,[5,1,1,2],/Resultant = 2 N\./],
+  [11,[5,1,1,2],/Resultant = 14 N\./],
+  [16,[5,1,1,2],/Resultant = 0 N\./],
+  [21,[5,1,1,2],/Resultant = 20 N\./]
+]);
+
+test("9231 FM 4.2 touch distinguish the initial force and the equilibrium on each support",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmLoadBalanceDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmLoadBalanceDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Use a 2 kg mass","Fit a 1 m cord","Resultant = 10 N."],
+    [6,"Add 0.8 kg","Double stiffness","Resultant = 2 N."],
+    [11,"Increase to 2.4 kg","Set free length to 1.6 m","Resultant = 14 N."],
+    [16,"Use sine 0.8","Pull right with 10 N","Resultant = 0 N."],
+    [21,"Fit 3 kg instead of 1 kg","Start from 2.4 kg","Resultant = 20 N."]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);await touch(156.25);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Find balance");
+    await expect(svg.locator("[data-resultant]")).toHaveAttribute("data-resultant","0");
+    if(n===6||n===21){
+      await tap("Old position");
+      await expect(svg.locator("[data-resultant]")).toHaveAttribute("data-resultant",n===6?"8":"6");
+    }
+    await fits(page);
+  }
+  await tap("Middle");await tap("+1 step");
+  await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","9");
+  await tap("−1 step");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
