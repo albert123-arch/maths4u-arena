@@ -6851,3 +6851,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 6, row 3 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks with exact binomial coefficients and independent cutoff searches including unrounded probabilities close to the chosen level. Compared 33,990 earlier prompts and 8 S1 bank files. Checked 2,624 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 63 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 282 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-02 · 9709 S2 Hypothesis tests · 5.4 Exact Poisson tests
+
+- Added `/lessons/9709/s2/exact-poisson-tests` with a stand-alone reader and revision sheet. Five experiments scale the exposure, compare low counts with a point mass, subtract a lower sum, allocate unequal tails and track moving critical boundaries.
+- 9709 S2 table 6, row 3 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks with independent Poisson sums, factorial terms and adjacent rejection counts. Compared 34,020 earlier prompts and 8 S1 bank files. Checked 2,629 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 53 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 284 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
