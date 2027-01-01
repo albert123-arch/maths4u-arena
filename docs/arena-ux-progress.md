@@ -6837,3 +6837,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 6, row 2 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks by matching parameters and directions and independently integrating single and double tails. Compared 33,930 earlier prompts and 8 S1 bank files. Checked 2,614 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 37 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,302 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-02 · 9709 S2 Hypothesis tests · 5.2 Critical regions and decisions in context
+
+- Added `/lessons/9709/s2/critical-regions` with a stand-alone reader and revision sheet. Vary proposed integer boundaries, restrict a rejection probability, allocate two tails, mark the acceptance region and test a fault rate.
+- 9709 S2 table 6, rows 2, 3 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks using exact binomial sums and independent enumeration of inclusive and adjacent boundaries. Compared 33,960 earlier prompts and 8 S1 bank files. Checked 2,619 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 41 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 280 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.

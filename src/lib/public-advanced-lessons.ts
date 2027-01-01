@@ -823,7 +823,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"4.8",name:"Confidence intervals for a proportion",
     path:"/lessons/9709/s2/confidence-intervals-for-a-proportion",id:"s2ProportionIntervals",anchor:"show",topic:"confidence-intervals-for-a-proportion"},
   {programme:"9709",paper:"s2",section:"5.1",name:"Hypotheses, tails and significance",
-    path:"/lessons/9709/s2/hypotheses-and-significance",id:"s2Hypotheses",anchor:"show",topic:"hypotheses-and-significance"}
+    path:"/lessons/9709/s2/hypotheses-and-significance",id:"s2Hypotheses",anchor:"show",topic:"hypotheses-and-significance"},
+  {programme:"9709",paper:"s2",section:"5.2",name:"Critical regions and decisions in context",
+    path:"/lessons/9709/s2/critical-regions",id:"s2Regions",anchor:"show",topic:"critical-regions"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
