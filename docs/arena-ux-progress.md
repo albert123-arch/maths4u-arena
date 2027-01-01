@@ -6435,3 +6435,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - FM SoW table 5, rows 2–4 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 answer keys, six examples and three independent tasks using independent axial equations, contact perpendiculars, period inversion and non-zero orbit checks. Compared 32,250 earlier prompts and 6 FM bank files. Checked 2,334 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 84 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,190 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 74 mappings and 22 local table checksums matched.
+
+### 2027-01-01 · 9231 FM Circular motion · 3.4 Banked roads and limiting speeds
+
+- Added `/lessons/9231/fm/banked-roads-and-limiting-speeds` and linked `fm_circular_banked`. Five investigations pair signed force sections with a rotatable 3D bank and test the smooth design point, reversal, rest and missing upper bounds.
+- FM SoW table 5, rows 2–4 and §3.3. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 answer keys, six examples and three independent tasks by solving the vertical and radial equations independently, then testing both friction inequalities and endpoint conversions. Compared 32,280 earlier prompts and 6 FM bank files. Checked 2,339 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 85 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,192 native tests and 12 Edge checks passed, including 375 and 1280 px, touch, board, themes, A4 and no-JS reading. Both Practice snapshots, 24 mappings and 22 local table checksums matched.

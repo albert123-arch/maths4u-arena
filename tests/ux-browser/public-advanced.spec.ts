@@ -262,6 +262,7 @@ import {fmEquilibriumReviewDeck} from "../../src/lib/public-fm-advanced-equilibr
 import {fmAngularDeck} from "../../src/lib/public-fm-angular-speed-and-radial-acceleration-deck";
 import {fmHorizontalDeck} from "../../src/lib/public-fm-horizontal-circles-and-friction-deck";
 import {fmConicalDeck} from "../../src/lib/public-fm-conical-pendulums-and-smooth-surfaces-deck";
+import {fmBankedDeck} from "../../src/lib/public-fm-banked-roads-and-limiting-speeds-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3047,6 +3048,65 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(fmBankedDeck,"Question 1 of 20",[
+  [1,[5,1,1,2],/q from 0\.75 to 0\.75/],
+  [6,[5,1,1,2],/F = -17 N\. Up bank/],
+  [11,[5,1,1,2],/q from 0 to 3\.875/],
+  [16,[5,1,1,2],/q from 0 with no upper bound/],
+  [21,[5,1,1,2],/q from 0\.182 to 2/]
+]);
+
+test("9231 FM 3.4 touch resolve road contact at both slip boundaries including a missing upper limit",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(fmBankedDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(fmBankedDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Increase gradient to 0.75","Double radius to 80 m","q from 0.75 to 0.75"],
+    [6,"Use gradient 4/3","Double mass to 4 kg","F = -17 N. Up bank"],
+    [11,"Increase gradient to 0.75","Increase coefficient to 0.8","q from 0 to 3.875"],
+    [16,"Increase gradient to 1","Use coefficient 1","q from 0 with no upper bound"],
+    [21,"Use coefficient 0.5","Double radius to 40 m","q from 0.182 to 2"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);await touch(156.25);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("3D road");await tap("Turn road");
+    await expect(svg.locator("[data-yaw]")).toHaveAttribute("data-yaw","45");
+    await tap("Force section");await expect(svg.locator("[data-direction]")).toHaveAttribute("data-direction","Down bank");
+    await fits(page);
+  }
+  await tap("Middle");await tap("+1 step");
+  await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","9");
+  await tap("−1 step");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

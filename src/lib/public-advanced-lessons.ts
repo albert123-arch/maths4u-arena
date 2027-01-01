@@ -532,6 +532,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/horizontal-circles-and-friction",id:"fmHorizontal",anchor:"show",topic:"fm_circular_horizontal"},
   {programme:"9231",paper:"fm",section:"3.3",name:"Conical pendulums and smooth surfaces",
     path:"/lessons/9231/fm/conical-pendulums-and-smooth-surfaces",id:"fmConical",anchor:"show",topic:"fm_circular_conical"},
+  {programme:"9231",paper:"fm",section:"3.4",name:"Banked roads and limiting speeds",
+    path:"/lessons/9231/fm/banked-roads-and-limiting-speeds",id:"fmBanked",anchor:"show",topic:"fm_circular_banked"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
