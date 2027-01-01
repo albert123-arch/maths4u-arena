@@ -799,7 +799,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"3.1",name:"Probability density and total area",
     path:"/lessons/9709/s2/probability-density-and-total-area",id:"s2DensityArea",anchor:"show",topic:"probability-density-and-total-area"},
   {programme:"9709",paper:"s2",section:"3.2",name:"Probabilities over intervals",
-    path:"/lessons/9709/s2/density-intervals",id:"s2DensityInterval",anchor:"show",topic:"density-intervals"}
+    path:"/lessons/9709/s2/density-intervals",id:"s2DensityInterval",anchor:"show",topic:"density-intervals"},
+  {programme:"9709",paper:"s2",section:"3.3",name:"Medians and percentiles by area",
+    path:"/lessons/9709/s2/percentiles-by-area",id:"s2AreaQuantiles",anchor:"show",topic:"percentiles-by-area"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

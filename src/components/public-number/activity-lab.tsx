@@ -688,6 +688,7 @@ import {isS2NormalMixModel} from "@/lib/public-s2-combining-normal-variables-too
 import {isS2PoissonTotalsModel} from "@/lib/public-s2-adding-poisson-counts-tools";
 import {isS2DensityAreaModel} from "@/lib/public-s2-probability-density-and-total-area-tools";
 import {isS2DensityIntervalModel} from "@/lib/public-s2-density-intervals-tools";
+import {isS2AreaQuantilesModel} from "@/lib/public-s2-percentiles-by-area-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1591,6 +1592,7 @@ const S2NormalMixLab=dynamic(()=>import("./s2-combining-normal-variables-lab"));
 const S2PoissonTotalsLab=dynamic(()=>import("./s2-adding-poisson-counts-lab"));
 const S2DensityAreaLab=dynamic(()=>import("./s2-probability-density-and-total-area-lab"));
 const S2DensityIntervalLab=dynamic(()=>import("./s2-density-intervals-lab"));
+const S2AreaQuantilesLab=dynamic(()=>import("./s2-percentiles-by-area-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2434,6 +2436,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isS2PoissonTotalsModel(model))return <S2PoissonTotalsLab model={model} values={values} change={change}/>;
   if(isS2DensityAreaModel(model))return <S2DensityAreaLab model={model} values={values} change={change}/>;
   if(isS2DensityIntervalModel(model))return <S2DensityIntervalLab model={model} values={values} change={change}/>;
+  if(isS2AreaQuantilesModel(model))return <S2AreaQuantilesLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;

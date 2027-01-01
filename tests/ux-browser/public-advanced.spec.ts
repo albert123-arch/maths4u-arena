@@ -306,6 +306,7 @@ import {s2NormalMixDeck} from "../../src/lib/public-s2-combining-normal-variable
 import {s2PoissonTotalsDeck} from "../../src/lib/public-s2-adding-poisson-counts-deck";
 import {s2DensityAreaDeck} from "../../src/lib/public-s2-probability-density-and-total-area-deck";
 import {s2DensityIntervalDeck} from "../../src/lib/public-s2-density-intervals-deck";
+import {s2AreaQuantilesDeck} from "../../src/lib/public-s2-percentiles-by-area-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3091,6 +3092,63 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(s2AreaQuantilesDeck,"Question 1 of 30",[
+  [1,[5,1,1,2],/Balance the two areas/],
+  [6,[5,1,1,2],/From area to a cut/],
+  [11,[5,1,1,2],/Read a right tail/],
+  [16,[5,1,1,2],/Keep equal tails/],
+  [21,[5,1,1,2],/Narrow the bracket/]
+]);
+
+test("9709 S2 3.3 touch integrate both sides of each cut and bound every search step",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(s2AreaQuantilesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(s2AreaQuantilesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-model-report]");
+  for(const [n,first,second,expected] of [[1,"Use a symmetric arch","Mark the median","Balance the two areas"],
+    [6,"Use a quadratic","Start at 2","From area to a cut"],
+    [11,"Use a falling quadratic","Show lower area","Read a right tail"],
+    [16,"Use a uniform density","Double the width","Keep equal tails"],
+    [21,"Use a rising curve","Target the upper quartile","Narrow the bracket"]] as const){
+    await visit(n);
+    await touch(50);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","0");
+    await tap(first);await tap(second);
+    await expect(report).toContainText(expected);
+    await touch(390);
+    await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","16");
+    await expect(lab.getByRole("table")).toBeVisible();
+    await tap("Middle");await expect(svg.locator("[data-probe]")).toHaveAttribute("data-probe","8");
+    await expect(svg.locator("[data-density]")).toHaveAttribute("data-density","curve");
+    await fits(page);
+  }
+  await tap("Run model");await expect(button(lab,"Pause")).toBeVisible();
+  await tap("Pause");await expect(button(lab,"Run model")).toBeVisible();
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
