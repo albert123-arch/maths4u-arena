@@ -544,6 +544,8 @@ export const advancedLessons:AdvancedLesson[]=[
     path:"/lessons/9231/fm/loss-of-contact-and-joined-circular-tracks",id:"fmTrackContact",anchor:"show",topic:"fm_circular_contact"},
   {programme:"9231",paper:"fm",section:"3.9",name:"Circular motion and subsequent flight",
     path:"/lessons/9231/fm/circular-motion-and-subsequent-flight",id:"fmFlight",anchor:"show",topic:"fm_circular_stages"},
+  {programme:"9231",paper:"fm",section:"3.10",name:"Advanced mechanics and exam modelling",
+    path:"/lessons/9231/fm/advanced-circular-motion-and-exam-modelling",id:"fmOrbitReview",anchor:"show",topic:"fm_circular_modelling"},
   {programme:"9231",paper:"fs",section:"1.1",name:"Continuous random variables and probability density",
     path:"/lessons/9231/fs/probability-density",id:"fsDensity",anchor:"show",topic:"stats_crv_density"},
   {programme:"9231",paper:"fs",section:"1.2",name:"Piecewise probability density functions",
