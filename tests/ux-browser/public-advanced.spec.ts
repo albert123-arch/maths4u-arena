@@ -325,6 +325,7 @@ import {s2ApproximateCountsDeck} from "../../src/lib/public-s2-approximating-tes
 import {s2MeanTestDeck} from "../../src/lib/public-s2-testing-a-population-mean-deck";
 import {s2ErrorTypesDeck} from "../../src/lib/public-s2-types-of-error-deck";
 import {s2ErrorProbabilitiesDeck} from "../../src/lib/public-s2-error-probabilities-and-power-deck";
+import {p2TrapeziumRuleDeck} from "../../src/lib/public-p2-trapezium-rule-deck";
 import {p2TrigonometricIntegralsDeck} from "../../src/lib/public-p2-trigonometric-integrals-deck";
 import {p2StandardIntegralsDeck} from "../../src/lib/public-p2-standard-integrals-deck";
 import {p2ParametricDeck} from "../../src/lib/public-p2-parametric-deck";
@@ -3323,6 +3324,74 @@ test("9709 P2 5.2 touch distinguishes signed change from area under two frequenc
   await tap("Change frequency");
   await touch(220);
   await expect(result).toContainText("Area = 0.1592");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p2TrapeziumRuleDeck,"Question 1 of 30",[
+  [1,[1,1,1,2],/T = 12\. Exact/],
+  [6,[4,1,1,2],/Weight 1 at x = 2\. T = 6/],
+  [11,[4,5,1,2],/T = 1\.103846/],
+  [16,[2,1,1,2],/T = 14\. Underestimate/],
+  [21,[2,2,1,2],/T = 6\. T at 2n = 6\. Exact/]
+]);
+
+test("9709 P2 5.3 touch compares shared heights, curved gaps and midpoint estimates",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(p2TrapeziumRuleDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p2TrapeziumRuleDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const result=lab.locator("[data-strip-report]");
+  await visit(1);
+  await touch(50);
+  await expect(result).toContainText("T = 12. Overestimate");
+  await tap("Try line");
+  await touch(390);
+  await expect(result).toContainText("T = 12. Exact");
+  await visit(6);
+  await touch(50);
+  await expect(result).toContainText("Weight 1 at x = 0");
+  await touch(220);
+  await tap("Use half steps");
+  await expect(result).toContainText("Weight 2 at x = 1. T = 6");
+  await visit(11);
+  await tap("Try square root");
+  await touch(390);
+  await expect(lab.locator("tbody tr")).toHaveCount(9);
+  await expect(result).toContainText("Underestimate");
+  await visit(16);
+  await tap("Show reflection");
+  await expect(result).toContainText("Overestimate");
+  await tap("Try arch");
+  await expect(result).toContainText("Underestimate");
+  await visit(21);
+  await touch(50);
+  await tap("Show finer chords");
+  await expect(result).toContainText("T = 12. T at 2n = 10");
+  await tap("Try arch");
+  await tap("Try cubic");
+  await touch(390);
+  await expect(result).toContainText("T = 6. T at 2n = 6. Exact");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

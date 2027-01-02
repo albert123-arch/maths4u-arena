@@ -845,7 +845,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"p2",section:"5.1",name:"Standard integrals and linear arguments",
     path:"/lessons/9709/p2/standard-integrals",id:"p2StandardIntegrals",anchor:"show",topic:"standard-integrals"},
   {programme:"9709",paper:"p2",section:"5.2",name:"Integration using trigonometric identities",
-    path:"/lessons/9709/p2/trigonometric-integrals",id:"p2TrigonometricIntegrals",anchor:"show",topic:"trigonometric-integrals"}
+    path:"/lessons/9709/p2/trigonometric-integrals",id:"p2TrigonometricIntegrals",anchor:"show",topic:"trigonometric-integrals"},
+  {programme:"9709",paper:"p2",section:"5.3",name:"The trapezium rule and estimation error",
+    path:"/lessons/9709/p2/trapezium-rule",id:"p2TrapeziumRule",anchor:"show",topic:"trapezium-rule"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

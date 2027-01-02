@@ -7040,3 +7040,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 6, row 3 · §2.5. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Differentiated the candidate primitives, integrated on each side of every sign change and tested poles. Compared every new model with numerical quadrature, including reflected half-waves. P3 fb2817a5 remains intact. Compared 34,260 other prompts and 10 bank files. Checked 732 SVG states, 111 Night settings, 61 touch positions and 165 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 196 native tests and 12 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 5.3 The trapezium rule and estimation error
+
+- New Pure 2 lesson. Build the rule from adjacent strips, calculate from tables and functions, then judge signed errors from sketches. Five models let learners move nodes, reverse curves and insert midpoints. Open at `/lessons/9709/p2/trapezium-rule`.
+- 9709 Pure 2 table 6, row 4 · §2.5. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Verified all keys, examples and independent work using adjacent areas and symbolic integrals. Checked rounding, unequal widths, reflected and translated graphs, cancellation and refinement. Compared 34,290 other prompts and 10 bank files. Checked 660 SVG states, 89 Night settings, 33 touch positions and 141 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 2,326 native tests and 12 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.

@@ -769,6 +769,7 @@ import {s2ErrorProbabilitiesLabs} from "./public-s2-error-probabilities-and-powe
 import {p2ElementaryDerivativesLabs} from "./public-p2-elementary-derivatives-tools";
 import {p2StandardIntegralsLabs} from "./public-p2-standard-integrals-tools";
 import {p2TrigonometricIntegralsLabs} from "./public-p2-trigonometric-integrals-tools";
+import {p2TrapeziumRuleLabs} from "./public-p2-trapezium-rule-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1584,6 +1585,7 @@ export const activities={
   ...p2ElementaryDerivativesLabs,
   ...p2StandardIntegralsLabs,
   ...p2TrigonometricIntegralsLabs,
+  ...p2TrapeziumRuleLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,
