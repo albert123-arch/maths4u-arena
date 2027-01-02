@@ -871,6 +871,7 @@ export const sharedPure2=[
   fromPure3("2.4","p3ExponentialEquations"),
   fromPure3("2.5","p3Linearisation"),
   fromPure3("3.1","p3ReciprocalFunctions"),
+  fromPure3("3.2","p3CompoundAngles"),
 ];
 
 function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot?:ReturnType<typeof pilotEntry>){
