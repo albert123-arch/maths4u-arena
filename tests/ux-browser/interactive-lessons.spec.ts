@@ -57,6 +57,33 @@ for(const width of [375,1280]){
   test.describe("Public lessons directory at "+width,()=>{
     test.use({viewport:{width,height:850},hasTouch:width===375});
 
+    test("rapid Start lesson presses reach question one even before the cover paints",async({page,context,baseURL})=>{
+      await localOnly(context,baseURL);
+      const lesson="/lessons/0862/stage-7/identifying-the-symmetry-of-2d-shapes";
+      const launch=page.getByRole("button",{name:"Start lesson →",exact:true});
+      const close=page.getByRole("button",{name:"Close lesson",exact:true});
+      await page.goto(lesson+"#contents");
+      // Confirm the book is interactive, then exercise the ordinary single press.
+      await page.getByRole("button",{name:/Browse chapters/}).click();
+      await page.getByRole("button",{name:/Back to top/}).click();
+      if(width===375)await launch.tap();else await launch.click();
+      await expect(page).toHaveURL(lesson+"#show/60");
+      await expect(page.getByRole("heading",{name:"Lesson objective"})).toBeVisible();
+      await close.click();
+      await expect(page).toHaveURL(lesson+"#contents");
+      // Deliver both activations to the same button, without a paint between them.
+      await launch.evaluate(button=>{
+        if(!(button instanceof HTMLButtonElement))throw Error("Expected the book's start button");
+        button.click();
+        button.click();
+      });
+      await expect(page).toHaveURL(lesson+"#show/60/1",{timeout:5000});
+      await expect(page.getByRole("button",{name:"Next →",exact:true})).toBeVisible();
+      await fits(page);
+      await close.click();
+      await expect(page.getByRole("button",{name:/Resume 60 min · Question 1 /})).toBeVisible();
+    });
+
     test("Year 7 can find symmetry, start or practise without passing the chapter list",async({page,context,baseURL})=>{
       await localOnly(context,baseURL);
       const errors:string[]=[];

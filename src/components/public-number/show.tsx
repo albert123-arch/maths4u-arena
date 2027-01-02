@@ -159,6 +159,13 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
     if(to>fullLesson.length){open("finish");return;}
     location.hash=anchor+"/"+(route?"full":"60")+(to?"/"+to:"");
   }
+  function startLesson(){
+    // The URL changes before the cover paints. A second press can still
+    // reach the book button. Never advance past the first selected question.
+    const live=readVisit(location.hash,deck);
+    if(!live)go(0,false);
+    else if(!live.n)go((live.full?allNumbers:hour)[0],live.full);
+  }
   function next(){go(list[pos+1]??fullLesson.length+1);}
   function back(){go(n?list[pos-1]??0:-1);}
   function reveal(){if(!n)next();else patch({shown:Math.min(shown+1,q.steps.length)});}
@@ -266,7 +273,7 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
     }
   }
   return <DeckContext.Provider value={deck}><div ref={shell} data-palette={palette} className={s.shell}>
-    {!visit?<Book go={go} leave={leaveLesson} shortcuts={shortcuts} theme={theme} last={settings.last} marks={marks} toggle={toggle}/>:<main className={s.stage} data-focus={fallback}>
+    {!visit?<Book startLesson={startLesson} go={go} leave={leaveLesson} shortcuts={shortcuts} theme={theme} last={settings.last} marks={marks} toggle={toggle}/>:<main className={s.stage} data-focus={fallback}>
       <header className={s.head}>
         <button aria-label="Chapter and lesson menu" onClick={()=>open("contents")}>☰ <span>{code}</span></button>
         <div className={s.identity}><small>Public lesson · {section}</small><b>{lessonName}</b></div>
@@ -310,7 +317,7 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
           <button className={s.reveal} disabled={shown===q.steps.length} onClick={reveal}>{shown===q.steps.length?"Revealed":"Reveal "+(shown+1)+" / "+q.steps.length}</button>
           <button onClick={()=>patch({shown:q.steps.length})}>All</button>
         </div>}
-        <button className={s.solid} onClick={next}>{n===fullLesson.length?"Finish":n?"Next":"Start lesson"} →</button>
+        <button className={s.solid} onClick={n?next:startLesson}>{n===fullLesson.length?"Finish":n?"Next":"Start lesson"} →</button>
       </footer>
       <dialog ref={modal} className={s.modal} aria-labelledby="lesson-panel" onCancel={()=>open(null)}
         onClick={e=>{if(e.target===e.currentTarget)open(null);}}>

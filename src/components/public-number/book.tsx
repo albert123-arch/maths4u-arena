@@ -24,8 +24,8 @@ export function Bookmark({on,toggle,label}:{on:boolean;toggle:()=>void;label:str
   </button>;
 }
 export type Visit={n:number;full:boolean};
-type Props={go:(n:number,full:boolean)=>void;leave:LeaveLesson;last:Visit|null;marks:number[];toggle:(n:number)=>void;theme:React.ReactNode;shortcuts:React.ReactNode};
-export function Book({go,last,marks,toggle,theme,shortcuts,leave}:Props){
+type Props={startLesson:()=>void;go:(n:number,full:boolean)=>void;leave:LeaveLesson;last:Visit|null;marks:number[];toggle:(n:number)=>void;theme:React.ReactNode;shortcuts:React.ReactNode};
+export function Book({startLesson,go,last,marks,toggle,theme,shortcuts,leave}:Props){
   const deck=useDeck();
   const {chapters,chapterStarts,course,code,title,level,store}=lessonBook(deck);
   const {fullLesson,hour,groups,name:lessonName,section}=deck;
@@ -80,7 +80,7 @@ export function Book({go,last,marks,toggle,theme,shortcuts,leave}:Props){
       {showMain&&<>
         <div className={s.quick}>
           <div><div className={s.kicker}>Lesson {section} · 60 min</div><h3>{lessonName}</h3></div>
-          <button className={s.solid} onClick={()=>go(0,false)}>Start lesson →</button>
+          <button className={s.solid} onClick={startLesson}>Start lesson →</button>
         </div>
         {last&&<button className={s.resume} onClick={()=>go(last.n,last.full)}>Resume {last.full?"full lesson":"60 min"} · Question {last.n} →</button>}
         <nav className={s.links} aria-label="Topic resources">
