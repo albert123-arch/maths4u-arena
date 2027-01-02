@@ -7033,3 +7033,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 6, row 2 · §2.5. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Verified primitives by differentiation, checked interval continuity and evaluated definite integrals and initial conditions independently. Tested the new model by midpoint sums and centred slopes. P3 cabed980 remains intact. Compared 34,230 other prompts and 10 bank files. Checked 1,122 SVG states, 136 Night settings, 85 touch positions and 167 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 194 native tests and 12 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 5.2 Integration using trigonometric identities
+
+- Retained 11 P3 questions, two worked examples and two models by reference. Replaced the logarithmic derivative material with 19 original questions and three models on weighted squares, squared tangent, signed change and geometric area. The curve tasks use the given initial point. Open at `/lessons/9709/p2/trigonometric-integrals`.
+- 9709 Pure 2 table 6, row 3 · §2.5. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Differentiated the candidate primitives, integrated on each side of every sign change and tested poles. Compared every new model with numerical quadrature, including reflected half-waves. P3 fb2817a5 remains intact. Compared 34,260 other prompts and 10 bank files. Checked 732 SVG states, 111 Night settings, 61 touch positions and 165 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 196 native tests and 12 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.

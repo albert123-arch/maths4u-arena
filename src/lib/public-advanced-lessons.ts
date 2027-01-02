@@ -843,7 +843,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"p2",section:"4.4",name:"Parametric differentiation",
     path:"/lessons/9709/p2/parametric",id:"p2Parametric",anchor:"show",topic:"parametric"},
   {programme:"9709",paper:"p2",section:"5.1",name:"Standard integrals and linear arguments",
-    path:"/lessons/9709/p2/standard-integrals",id:"p2StandardIntegrals",anchor:"show",topic:"standard-integrals"}
+    path:"/lessons/9709/p2/standard-integrals",id:"p2StandardIntegrals",anchor:"show",topic:"standard-integrals"},
+  {programme:"9709",paper:"p2",section:"5.2",name:"Integration using trigonometric identities",
+    path:"/lessons/9709/p2/trigonometric-integrals",id:"p2TrigonometricIntegrals",anchor:"show",topic:"trigonometric-integrals"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

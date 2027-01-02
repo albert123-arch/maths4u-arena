@@ -325,6 +325,7 @@ import {s2ApproximateCountsDeck} from "../../src/lib/public-s2-approximating-tes
 import {s2MeanTestDeck} from "../../src/lib/public-s2-testing-a-population-mean-deck";
 import {s2ErrorTypesDeck} from "../../src/lib/public-s2-types-of-error-deck";
 import {s2ErrorProbabilitiesDeck} from "../../src/lib/public-s2-error-probabilities-and-power-deck";
+import {p2TrigonometricIntegralsDeck} from "../../src/lib/public-p2-trigonometric-integrals-deck";
 import {p2StandardIntegralsDeck} from "../../src/lib/public-p2-standard-integrals-deck";
 import {p2ParametricDeck} from "../../src/lib/public-p2-parametric-deck";
 import {p2ElementaryDerivativesDeck} from "../../src/lib/public-p2-elementary-derivatives-deck";
@@ -3266,6 +3267,62 @@ test("9709 P2 5.1 touch changes the constant while preserving the accumulated ch
   await expect(report).toContainText("Change = 0 · F(x) = 2");
   await touch(135);
   await expect(report).toContainText("Change = -1 · F(x) = 1");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p2TrigonometricIntegralsDeck,"Question 1 of 30",[
+  [1,[0,1,1,2],/Primitive.*f\(x\) = 1/],
+  [6,[0,1,0,2],/Integral from 0 to x = 0/],
+  [11,[8,1,0,2],/Integral = 2/],
+  [16,[0,1,1,2],/Integral = 0/],
+  [21,[8,0,1,2],/Area = 0.3183/]
+]);
+
+test("9709 P2 5.2 touch distinguishes signed change from area under two frequencies",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(p2TrigonometricIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p2TrigonometricIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const result=lab.locator("[data-area-report]");
+  await visit(11);
+  await touch(390);
+  await expect(result).toContainText("Integral = 2.");
+  await tap("Change weight");
+  await expect(result).toContainText("Integral = 1.5");
+  await visit(16);
+  await tap("Show integrand");
+  await tap("Change angle");
+  await touch(390);
+  await expect(result).toContainText("Integral = 0.0926");
+  await visit(21);
+  await touch(390);
+  await expect(result).toContainText("Signed change = 0.");
+  await tap("Reflect below axis");
+  await expect(result).toContainText("Area = 0.3183");
+  await tap("Change frequency");
+  await touch(220);
+  await expect(result).toContainText("Area = 0.1592");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
