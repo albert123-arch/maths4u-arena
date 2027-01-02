@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Arena · Curriculum coverage</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;background:#f3f7f6;color:#18313c;margin:auto;padding:clamp(12px,3vw,44px);max-width:1330px}
+h1,h2{font-family:Georgia,serif;line-height:1.14;margin:.3em 0}h1{font-size:clamp(32px,5vw,54px)}h2{font-size:23px}
+p{margin:.45rem 0}small,.muted{color:#476069}
+b,small{font-size:.86rem;letter-spacing:.035em}
+a{color:#075d71;text-underline-offset:.16em;font-weight:600}
+form{display:grid;grid-template-columns:1fr 1fr 1.3fr 1.8fr;gap:12px;margin-top:24px}
+label{font-size:14px;font-weight:600;min-width:0}
+select,input,button{color:#193c46;padding:10px 12px;min-height:44px;font:inherit;background:white;border:1px solid #9cb8b4;border-radius:6px;margin-top:4px}
+select,input{width:100%;font-size:16px;font-weight:400}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+output{margin-right:auto}
+article{background:white;border:1px solid #d7e3e1;border-left:4px solid #008272;margin:10px 0;border-radius:6px;padding:16px 20px;overflow-wrap:anywhere}
+article[data-flag]{border-left-color:#a94e03}
+summary{cursor:pointer;padding:8px 0;color:#075d71}
+section{padding:12px 0;border-top:1px solid #d7e3e1}
+:focus-visible{outline:3px solid #007683;outline-offset:3px}
+@media(max-width:850px){form{grid-template-columns:1fr 1fr}}
+@media(max-width:510px){form{grid-template-columns:1fr}article{padding:13px}output{width:100%}}
+</style></head>
+<body>
+<header><small>MATHS4U ARENA &nbsp; / &nbsp; LOCAL REVIEW</small>
+<h1>Curriculum coverage</h1>
+<p id="counts"></p>
+<p class="muted">A reference links a learning objective to a lesson. Counts describe the whole linked topic, not the number of questions testing that objective. Course links open Arena in a new tab.</p></header>
+<form id="filters">
+<label>View<select id="view"><option value="goals">Objectives</option><option value="positions">Book positions</option><option value="bank">Bank topics</option></select></label>
+<label>Programme or book<select id="book"></select></label>
+<label>Filter<select id="filter"></select></label>
+<label>Find a code, topic or lesson<input id="query" type="search" placeholder="E1.18, vectors, 7Ni.04…"></label>
+</form>
+<nav><output id="results" aria-live="polite"></output><button id="prev">Previous</button><button id="next">Next</button></nav>
+<main id="rows"></main>
+<script>
+"use strict";
+const data=/* DATA */;
+const el=id=>document.getElementById(id), totals=data.totals;
+const pos=new Map(data.positions.map(p=>[p.book+"/"+p.section,p]));
+const bank=new Map(data.bank.map(t=>[t.url,t]));
+const routes={direct:"Book Practice link",section:"Section reading link",separate:"Separate topic",reader:"Reader exercises only"};
+const options={goals:{...routes,twm:"Thinking and working",shared:"Includes a shared lesson"},
+ positions:{shared:"Shared P2 / P3",reader:routes.reader,pilot:"Embedded pilots",extra:"Review or extra lesson"},
+ bank:{direct:routes.direct,section:routes.section,separate:routes.separate,noExam:"No exam-style items"}};
+const mapped=new Set(data.goals.flatMap(g=>g.keys));
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+function link(path,name){
+ if(!/^\/(courses|lessons)(\/|#|$)/.test(path))throw new Error("Unexpected route");
+ return '<a target="_blank" rel="noopener noreferrer" href="https://arena.maths4u.sbs'+esc(path)+'">'+esc(name)+'</a>';
+}
+const fill=(select,items)=>select.replaceChildren(new Option("All",""),...Object.entries(items).map(([v,n])=>new Option(n,v)));
+const list=values=>Object.fromEntries([...new Set(values)].map(v=>[v,v.replace("/courses/maths4u-","").toUpperCase()]));
+el("counts").textContent=totals.books+" books · "+totals.goals+" references · "+totals.unique+" distinct lessons · "+totals.tasks.toLocaleString("en")+" bank questions";
+function topic(t){
+ return '<p>'+link(t.url+"#practice",t.title)+' · '+t.short+' short · '+t.variants+' variants · '+t.exam+' exam-style</p>'+
+ '<small>'+link(t.course,"Course")+' · '+link(t.chapter,"Chapter")+' · '+link(t.url+"#notes","Notes")+' · '+esc(t.pack)+' '+esc(t.version)+'</small>';
+}
+function lesson(p){
+ const related=p.related.filter(u=>u!==p.reader).map(u=>link(u,bank.get(u).title)).join(" · ");
+ return '<section>'+link(p.start,p.section+' '+p.name)+' · '+link(p.contents,"Book")+' · '+link(p.reader,"Read")+' · '+link(p.reader+"#practice","Practice")+
+ (p.start.includes("?book=")?" · Shared with P3":"")+'<p>'+esc(p.objective)+'</p><small>'+
+ (p.steps?p.steps+" pilot steps":p.cards+" questions · "+p.models.length+" model keys · "+esc(p.codes))+'</small>'+
+ (p.models.length?'<details><summary>Models and related notes</summary>'+esc(p.models.join(", "))+'<p>'+related+'</p></details>':"")+'</section>';
+}
+function render(v,r){
+ if(v==="bank")return '<article'+(r.link==="separate"||!r.exam?' data-flag':'')+'><b>'+routes[r.link]+'</b>'+topic(r)+'</article>';
+ if(v==="positions")return '<article><b>'+esc(r.book)+'</b>'+lesson(r)+'</article>';
+ const t=bank.get(r.target);
+ return '<article'+(r.route!=="direct"?' data-flag':'')+'><b>'+esc(r.book)+' · '+esc(r.ref)+' &nbsp; / &nbsp; '+routes[r.route]+'</b><h2>'+esc(r.focus)+'</h2>'+
+ '<small>SoW table.row '+esc(r.cell)+(r.cell.includes("*")?" · Activity in E8.3, no separate heading":"")+'</small>'+
+ (t?topic(t):'<p>'+link(r.target+"#practice","Practice in the reader")+' · Reuses interactive questions</p>')+
+ '<p>'+r.keys.map(k=>link(pos.get(k).start,pos.get(k).section)).join(" · ")+'</p>'+
+ '<details><summary>Lesson details ('+r.keys.length+')</summary>'+r.keys.map(k=>lesson(pos.get(k))).join("")+'</details></article>';
+}
+function accepts(v,r,f){
+ if(!f)return true;
+ if(v==="bank")return f==="noExam"?!r.exam:r.link===f;
+ if(v==="goals")return f==="shared"?r.keys.some(k=>pos.get(k).start.includes("?book=")):f==="twm"?r.ref.startsWith("TWM"):r.route===f;
+ return f==="shared"?r.start.includes("?book="):f==="pilot"?r.steps:f==="reader"?!bank.has(r.reader):!mapped.has(r.book+"/"+r.section);
+}
+let page=0;
+function show(){
+ const v=el("view").value,b=el("book").value,f=el("filter").value,q=el("query").value.trim().toLowerCase().split(/\s+/);
+ const matches=data[v].filter(r=>{
+   if((b&&(r.book||r.course)!==b)||!accepts(v,r,f))return false;
+   const s=(Object.values(r).join(" ")+" "+(r.keys?.map(k=>pos.get(k).name).join(" ")||"")).toLowerCase();
+   return q.every(term=>s.includes(term));
+ });
+ const n=matches.length,i=page*12;
+ el("results").textContent=n?(i+1)+"–"+Math.min(n,i+12)+" of "+n:"No matches. Change the filters or search term.";
+ el("prev").disabled=i===0;el("next").disabled=i+12>=n;
+ el("rows").innerHTML=matches.slice(i,i+12).map(r=>render(v,r)).join("");
+}
+function mode(){
+ const v=el("view").value;
+ fill(el("book"),list(data[v].map(r=>r.book||r.course)));fill(el("filter"),options[v]);
+}
+el("filters").onsubmit=e=>e.preventDefault();
+el("filters").oninput=e=>{if(e.target.id==="view")mode();page=0;show()};
+el("prev").onclick=()=>{page--;show()};el("next").onclick=()=>{page++;show()};
+mode();show();
+</script></body></html>

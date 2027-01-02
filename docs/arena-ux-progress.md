@@ -7156,3 +7156,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - The admin package card now shows the installed and next editions. Four 9709 M1 chapters can step through their six intermediate editions, with the same version on the preview and apply requests. Existing administrator, fingerprint, previous-edition and dry-run token checks remain in force.
 - Verified 12 ordered updates on a restored, isolated Arena database. Five M1 chapters added 418 Practice and 249 Exam-style tasks. Projectiles 1.1.1 changed only two worked solutions. All 590 existing task IDs survived, and the 685 records across 32 protected tables matched before and after. Repeat applications created no further versions.
 - Checked M1 release order, the mechanics and Projectiles suites, the two signed-coefficient corrections, TypeScript and lint. The admin component sent 24 matching requests in each mock Chrome run at 375 and 1280 px. These checks precede the live import.
+
+## 2027-01-02 · Pre-move stage 2 · Curriculum coverage
+
+- Added the [SoW crosswalk and follow-up checks](arena-sow/README.md) for all 15 public books. The 619 references include 595 subject entries and 24 thinking skills. The 945 book positions resolve to 922 distinct lessons. P2 shares 23 lessons with P3.
+- Matched 140 published packages and 34,665 unique task IDs against the local post-release snapshot. All 809 bank topics contain short practice. The book and section links omit 25 topics. Another 36 readers reuse their lesson questions. Review 0580 ordering and surds first.
+- The local preview returned 1,918 successful routes and 845 Practice anchors. Seven focused Chrome tests passed, including shared P2 progress and the no-script directory. The offline report passed search, filters, links and layout checks at 375 and 1280 px. No site, data or release changes.
