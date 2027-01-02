@@ -6907,3 +6907,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 2, row 2 · §2.1. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Checked strict and closed endpoints, complements, integer sets and squaring restrictions by independently solving the inequalities. Source checked against P3 commit 35522e4e. Compared 34,140 other prompts and 10 bank files. Checked 3,168 SVG states, 131 Night settings, 55 touch positions and 156 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 1.4 Polynomial division
+
+- P3 1.4 fits the degree-four limit and covers linear and quadratic divisors, missing terms, non-monic divisors and valid remainder degrees. Open at `/lessons/9709/p3/polynomial-division?book=9709.p2`.
+- 9709 Pure 2 table 2, row 3 · §2.1. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Verified quotients and remainders by exact rational division, expansion and coefficient comparison. Source checked against P3 commit 7313126f. Compared 34,140 other prompts and 10 bank files. Checked 3,165 SVG states, 127 Night settings, 51 touch positions and 224 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.

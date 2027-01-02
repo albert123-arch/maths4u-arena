@@ -863,6 +863,7 @@ export const sharedPure2=[
   fromPure3("1.1","p3ModulusGraphs"),
   fromPure3("1.2","p3ModulusEquations"),
   fromPure3("1.3","p3ModulusInequalities"),
+  fromPure3("1.4","p3PolynomialDivision"),
 ];
 
 function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot?:ReturnType<typeof pilotEntry>){
