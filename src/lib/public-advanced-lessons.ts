@@ -888,6 +888,7 @@ export const sharedPure2=[
   fromPure3("4.2","p3ProductQuotient"),
   fromPure3("4.3","p3Implicit"),
   fromPure3("4.5","p3TangentsNormals"),
+  fromPure3("6.1","p3Brackets"),
 ];
 
 function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot?:ReturnType<typeof pilotEntry>){

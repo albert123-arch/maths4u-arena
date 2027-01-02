@@ -7047,3 +7047,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 6, row 4 · §2.5. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Verified all keys, examples and independent work using adjacent areas and symbolic integrals. Checked rounding, unequal widths, reflected and translated graphs, cancellation and refinement. Compared 34,290 other prompts and 10 bank files. Checked 660 SVG states, 89 Night settings, 33 touch positions and 141 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 2,326 native tests and 12 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 6.1 Graphs and sign-change brackets
+
+- Use the existing P3 6.1 cards and models in P2. Both specifications require graphical intersections, continuity and successive sign brackets. Endpoint and monotonicity checks distinguish existence from uniqueness. Open at `/lessons/9709/p3/sign-change-brackets?book=9709.p2`.
+- 9709 Pure 2 table 7, row 2 · §2.6. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Recomputed signs at integer, fractional and trigonometric inputs, checked midpoint bounds and counted crossings by factorisation and derivative minima. Source checked against P3 commit 5b18246d. Compared 34,290 other prompts and 10 bank files. Checked 444 SVG states, 87 Night settings, 37 touch positions and 133 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 198 native tests and 14 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
