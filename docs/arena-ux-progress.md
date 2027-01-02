@@ -6942,3 +6942,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 3, row 3 · §2.2. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Checked inverse pairs, ranges, limits and open endpoints symbolically. Recomputed each rounded boundary and found the first integer crossing by direct sampling. Source checked against P3 commit d163d4e4. Compared 34,140 other prompts and 10 bank files. Checked 3,573 SVG states, 127 Night settings, 55 touch positions and 122 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 2.4 Exponential equations and inequalities
+
+- P3 2.3 fits Pure 2 row 4. It isolates indices, takes logs on both sides and handles strict or inclusive thresholds for bases above and below one. The book places it after natural logarithms. Open at `/lessons/9709/p3/exponential-equations?book=9709.p2`.
+- 9709 Pure 2 table 3, row 4 · §2.2. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Solved the affine log differences and checked rounding, boundary signs and inclusivity. Enumerated integer periods using the original growth factors. Source checked against P3 commit c3e0967b. Compared 34,140 other prompts and 10 bank files. Checked 5,850 SVG states, 150 Night settings, 65 touch positions and 132 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
