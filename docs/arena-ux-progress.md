@@ -6928,3 +6928,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 3, row 2 · §2.2. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Raised each base to the returned exponent, reconstructed products and quotients and intersected open domains, including the extra interval in the independent task. Source checked against P3 commit 0fb22c29. Compared 34,140 other prompts and 10 bank files. Checked 2,043 SVG states, 114 Night settings, 43 touch positions and 134 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 2.2 Logarithmic equations
+
+- The same-base equations in P3 use index form, injectivity, sum and difference laws, and a quadratic in a logarithm. Each solution is checked against the original real domain. All fit Pure 2. Open at `/lessons/9709/p3/logarithmic-equations?book=9709.p2`.
+- 9709 Pure 2 table 3, rows 2, 3 · §2.2. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Solved the candidate polynomials independently, filtered each original argument and reversed the logarithmic substitutions. Checked empty, repeated and infinite solution sets. Source checked against P3 commit 2f4e60d8. Compared 34,140 other prompts and 10 bank files. Checked 3,396 SVG states, 136 Night settings, 59 touch positions and 169 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
