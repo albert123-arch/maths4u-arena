@@ -7112,3 +7112,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added a visible Home link and a separate Close lesson control to the shared player. Closing returns to the same lesson contents, leaves full screen and retains work in the current tab. Home and Interactive Lessons warn before leaving a draft. The directory shortcut keeps the current book and chapter. The older classroom-style public dialogs also offer Home and a labelled return to reading.
 - Chrome at 375 and 1280 px checked close, resume, bookmarks, theme, cancel and confirm, and navigation to the home page and selected chapter. Five directory tests and focused ESLint passed. No changes to private presentations, answers or grading.
+
+## 2027-01-02 · Restricted OpenAI connection for the two tutor cards
+
+- Added a server-only Responses request for one owner-approved student with an expiring grant, project-specific key and fixed target. No account, question identifier, grading data, notes or typed answer is sent. The model selects a reviewed teaching move. The UI labels simulation and AI separately. Normal checks and hints stay available on failure.
+- The real path reserves a UsageEvent under a per-user database lock before each request. One daily allowance spans lessons and Practice. No automatic retry, fallback key or alternative model. The test environment cannot send real requests.
+- All 18 tutor tests passed, including a mock of the reservation transaction and the Responses transport. Focused TypeScript and ESLint passed. Chrome at 375 and 1280 px checked the isolated AI panel for both cards with a stubbed provider. No external model call, real usage reservation, production change or release in these checks. The live key, model access and availability for the intended student still require separate verification.

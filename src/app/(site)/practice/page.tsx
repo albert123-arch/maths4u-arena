@@ -34,7 +34,7 @@ async function practiceAccess() {
   if (!actor || lens) return { shared: false };
   // Room identity is independent of any current grant to view presentations.
   const shared = !!await db().classPresentationLibrary.count({ where: { id: libraryId, roomId: actor.id } });
-  if (!shared && process.env.MATHS4U_ENV === "test" && process.env.ARENA_TUTOR_QA_GRANT) {
+  if (!shared && (process.env.ARENA_TUTOR_QA_GRANT || process.env.ARENA_TUTOR_OPENAI_GRANT)) {
     try {
       const { pilot } = await import("@/lib/tutor-pilot");
       const items = await Promise.all((["fp1VectorBasics", "p1Discriminant"] as const)

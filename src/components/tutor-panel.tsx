@@ -25,7 +25,7 @@ export default function TutorPanel({ item }: { item: PilotItem }) {
     if (pending.current || reply?.remaining === 0) return;
     const controller = new AbortController();
     pending.current = controller;
-    const timer = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), 22000);
     setBusy(true);
     setReply(undefined);
     try {
@@ -48,8 +48,10 @@ export default function TutorPanel({ item }: { item: PilotItem }) {
   }
 
   return <details className={s.panel} ref={panel} data-nosnippet="">
-    <summary>Ask tutor <small>Local simulation</small></summary>
-    <p>Choose one step. Your answer and notes stay here. AI is off. Please tell your teacher if a hint looks wrong.</p>
+    <summary>Ask tutor <small>{item.mode === "openai" ? "AI · OpenAI" : "Local simulation"}</small></summary>
+    <p>{item.mode === "openai"
+      ? "AI selects a reviewed hint from the question and your chosen step. It can make mistakes. Your typed answer and notes stay here."
+      : "Choose one step. Your answer and notes stay here. AI is off."} Please tell your teacher if a hint looks wrong.</p>
     <div className={s.row}>{button("explain")}{button("hint")}{button("example")}</div>
     <label>Which step did you take?
       <select value={step} disabled={busy || reply?.remaining === 0} onChange={e => { select(e.target.value); setReply(undefined); }}>

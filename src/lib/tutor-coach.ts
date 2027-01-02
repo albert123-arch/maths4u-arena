@@ -51,7 +51,7 @@ export const reviews = {
 export type PilotId = keyof typeof reviews;
 export type PilotItem = {
   uid: PilotId; version: string; surface: "lesson" | "practice"; ticket: string;
-  title: string; card: Card; steps: { id: string; label: string }[]; lesson: string;
+  mode: "simulation" | "openai"; title: string; card: Card; steps: { id: string; label: string }[]; lesson: string;
 };
 
 export function reviewedCard(uid: PilotId) {
@@ -72,15 +72,18 @@ export const pilotRequest = z.object({
 });
 
 type Ask = z.infer<typeof pilotRequest>;
-// A future Responses client may select only a reviewed teaching move. Neither
+// The Responses client may select only a reviewed teaching move. Neither
 // identifiers nor editable fields reach this boundary. Never render provider text.
 type Move = "concept" | "hint" | "example" | "check" | "mistake" | "clarify";
 const output = z.object({
   status: z.literal("completed"),
-  output: z.array(z.object({
-    type: z.literal("message"), role: z.literal("assistant"),
-    content: z.array(z.object({ type: z.literal("output_text"), text: z.string().max(80) })).length(1),
-  })).length(1),
+  output: z.array(z.discriminatedUnion("type", [
+    z.object({ type: z.literal("reasoning") }),
+    z.object({
+      type: z.literal("message"), role: z.literal("assistant"),
+      content: z.array(z.object({ type: z.literal("output_text"), text: z.string().max(80) })).length(1),
+    }),
+  ])).min(1).max(4),
 });
 
 export function coachingTurn({ uid, action, step }: Ask) {
@@ -98,10 +101,10 @@ export function coachingTurn({ uid, action, step }: Ask) {
     ? !selected ? "clarify" : action === "step" ? "check" : "mistake"
     : action === "explain" ? "concept" : action;
   const allowed = primary === "concept" || primary === "hint" ? [primary, primary === "hint" ? "concept" : "hint"]
-    : selected ? [primary, "clarify"] : [primary];
+    : selected ? [primary, primary === "check" ? "mistake" : "check", "clarify"] : [primary];
   const body = {
-    store: false, max_output_tokens: 128,
-    instructions: "Select one teaching move for the requested help. Prefer the requested move. Use clarify if the selected step is insufficient. Never answer the problem.",
+    store: false, max_output_tokens: 512,
+    instructions: "Select one teaching move for the requested help. Use check for a sound mathematical step and mistake only for an identifiable error. Choose clarify if there is too little evidence. For hint or explain, choose between a concrete hint and a general concept. Never answer the problem.",
     input: JSON.stringify({ course: review.course, question: card.prompt, action, working: selected?.label }),
     text: { format: { type: "json_schema", name: "teaching_move", strict: true, schema: {
       type: "object", properties: { move: { type: "string", enum: allowed } }, required: ["move"], additionalProperties: false,
@@ -113,7 +116,9 @@ export function coachingTurn({ uid, action, step }: Ask) {
       content: [{ type: "output_text", text: JSON.stringify({ move: primary }) }] }] }),
     read(response: unknown) {
       const { output: messages } = output.parse(response);
-      const { move } = z.object({ move: z.string() }).strict().parse(JSON.parse(messages[0].content[0].text));
+      const replies = messages.filter(m => m.type === "message");
+      if (replies.length !== 1) throw new Error("No unique tutor reply");
+      const { move } = z.object({ move: z.string() }).strict().parse(JSON.parse(replies[0].content[0].text));
       if (!allowed.includes(move)) throw new Error("Unreviewed move");
       return moves[move as Move]!;
     },
