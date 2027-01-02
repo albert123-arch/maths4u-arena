@@ -7075,3 +7075,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 7, rows 3, 4 · §2.6. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Rebuilt the exact fraction sequences, filtered radical and rational solutions and evaluated the logarithmic and cubic iterations independently. Verified the final digits by testing rounding boundaries. Source checked against P3 commit 5f00262f. Compared 34,290 other prompts and 10 bank files. Checked 660 SVG states, 105 Night settings, 55 touch positions and 166 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 199 native tests and 14 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 6.5 Iteration diagrams and convergence
+
+- Use P3 6.5 directly in P2. Trace staircase and cobweb steps, contrasting convergence with alternating, divergent and repeating sequences. The arguments use the given rules and signed gaps without a general derivative test. Open at `/lessons/9709/p3/iteration-diagrams?book=9709.p2`.
+- 9709 Pure 2 table 7, rows 3, 4 · §2.6. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Rebuilt the orbits as exact rationals, checked the first tolerance index, both period-two rules and the square-root error identity, then bounded the rounded answers. Source checked against P3 commit 3da7a86c. Compared 34,290 other prompts and 10 bank files. Checked 420 SVG states, 85 Night settings, 35 touch positions and 135 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 2,327 native tests and 14 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
