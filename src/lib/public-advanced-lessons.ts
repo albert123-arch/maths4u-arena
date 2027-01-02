@@ -831,7 +831,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"5.4",name:"Exact Poisson tests",
     path:"/lessons/9709/s2/exact-poisson-tests",id:"s2PoissonTests",anchor:"show",topic:"exact-poisson-tests"},
   {programme:"9709",paper:"s2",section:"5.5",name:"Normal approximations in tests for counts",
-    path:"/lessons/9709/s2/approximating-tests-for-counts",id:"s2ApproximateCounts",anchor:"show",topic:"approximating-tests-for-counts"}
+    path:"/lessons/9709/s2/approximating-tests-for-counts",id:"s2ApproximateCounts",anchor:"show",topic:"approximating-tests-for-counts"},
+  {programme:"9709",paper:"s2",section:"5.6",name:"Testing a population mean",
+    path:"/lessons/9709/s2/testing-a-population-mean",id:"s2MeanTest",anchor:"show",topic:"testing-a-population-mean"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){

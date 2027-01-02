@@ -6865,3 +6865,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 6, row 3 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks using independent normal probabilities, direct factorial sums and neighbouring critical counts. Compared 34,050 earlier prompts and 8 S1 bank files. Checked 2,634 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 46 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 286 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-02 · 9709 S2 Hypothesis tests · 5.6 Testing a population mean
+
+- Added `/lessons/9709/s2/testing-a-population-mean` with a stand-alone reader and revision sheet. Five experiments vary standard errors, investigate underfilling and changes in length, estimate spread from service times and find a critical sample size.
+- 9709 S2 table 6, row 4 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks using independent normal areas, variance identities, reflected limits and neighbouring sample sizes. Compared 34,080 earlier prompts and 8 S1 bank files. Checked 2,639 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 54 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 288 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
