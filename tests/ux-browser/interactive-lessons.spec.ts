@@ -57,6 +57,46 @@ for(const width of [375,1280]){
   test.describe("Public lessons directory at "+width,()=>{
     test.use({viewport:{width,height:850},hasTouch:width===375});
 
+    test("lesson exits keep the current question and separate Home from the book",async({page,context,baseURL})=>{
+      await localOnly(context,baseURL);
+      const url="/lessons/9231/fp1/vector-fundamentals";
+      await page.goto(url+"#show/60/16");
+      const home=page.getByRole("link",{name:"Home",exact:true});
+      const close=page.getByRole("button",{name:"Close lesson",exact:true});
+      const answer=page.getByRole("textbox",{name:"Your answer",exact:true});
+      await expect(home).toHaveAttribute("href","/");
+      await expect(close).toBeInViewport();
+      await expect(home).toBeInViewport();
+      await fits(page);
+      await answer.fill("3");
+      await page.getByRole("button",{name:"Bookmark question",exact:true}).click();
+      await page.getByLabel("Colour theme").selectOption("Night");
+      if(width===1280)await page.getByRole("button",{name:"Full screen",exact:true}).click();
+      await close.click();
+      await expect(page).toHaveURL(url+"#contents");
+      await expect.poll(()=>page.evaluate(()=>!!document.fullscreenElement)).toBe(false);
+      await expect(home).toBeInViewport();
+      await expect(page.getByRole("link",{name:"Interactive Lessons",exact:true})).toHaveAttribute("href","/lessons#9231.fp1/6");
+      await fits(page);
+      await page.getByRole("button",{name:/Resume 60 min · Question 16/}).click();
+      await expect(answer).toHaveValue("3");
+      await expect(page.getByLabel("Colour theme")).toHaveValue("Night");
+      page.once("dialog",dialog=>dialog.dismiss());
+      await home.click();
+      await expect(answer).toHaveValue("3");
+      page.once("dialog",dialog=>dialog.accept());
+      await home.click();
+      await expect(page).toHaveURL("/");
+      await expect(page.locator(".discovery-hero")).toBeVisible();
+      await page.goto(url+"#contents");
+      await expect(page.getByRole("button",{name:"Saved (1)"})).toBeVisible();
+      await page.getByRole("button",{name:/Resume 60 min · Question 16/}).click();
+      await page.getByRole("button",{name:"Chapter and lesson menu"}).click();
+      await page.getByRole("dialog").getByRole("link",{name:"Interactive Lessons"}).click();
+      await expect(page).toHaveURL("/lessons#9231.fp1/6");
+      await expect(page.getByRole("heading",{name:"Interactive Lessons",level:1})).toBeVisible();
+    });
+
     test("open from Home, change stage and chapter, present, then return to the same book",async({page})=>{
       const errors:string[]=[];
       page.on("pageerror",error=>errors.push(error.message));

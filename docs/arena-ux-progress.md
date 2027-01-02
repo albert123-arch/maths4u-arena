@@ -7107,3 +7107,8 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - An explicit expiring QA grant, active session, course, public visibility, room exclusion, card digest and session-bound ticket guard the five English actions. Test limits are shared across both entry points. Only approved step labels and reviewed replies are supported. The Responses format is simulated locally. [Test setup and remaining activation requirements](ARENA-TUTOR-RU.md#pilot).
 - All 14 tutor tests, Webpack build with TypeScript, focused ESLint and local health check passed. Chrome at 375 and 1280 px covered both cards in Practice and lessons, input retention, ordinary Hint and Check, shared limits, guest and ungranted access, and worked solutions in student preview. The local API rejected changed surface, unexpected fields, wrong account and guest requests.
 - Used synthetic sessions with the isolated read-only database. Stopped the temporary QA server. No external AI calls, real grants, billing changes, push or deployment.
+
+## 2027-01-02 · Leave a public lesson
+
+- Added a visible Home link and a separate Close lesson control to the shared player. Closing returns to the same lesson contents, leaves full screen and retains work in the current tab. Home and Interactive Lessons warn before leaving a draft. The directory shortcut keeps the current book and chapter. The older classroom-style public dialogs also offer Home and a labelled return to reading.
+- Chrome at 375 and 1280 px checked close, resume, bookmarks, theme, cancel and confirm, and navigation to the home page and selected chapter. Five directory tests and focused ESLint passed. No changes to private presentations, answers or grading.

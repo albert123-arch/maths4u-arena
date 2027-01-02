@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { api } from "./ui";
 import { useView } from "./view-state";
-import { Button, Input, Select } from "./controls";
+import { Button, ButtonLink, Input, Select } from "./controls";
 import styles from "./lesson-formats.module.css";
 
 type FieldState = { value: string; busy?: boolean; result?: { correct: boolean; feedback: string }; error?: boolean };
@@ -208,7 +208,8 @@ export function LessonFormats({ path, prefix, subject, title, outcome, reference
       }}>
       {show && <>
         <header className={styles.bar}>
-          <Button onClick={()=>go(step,false)}>Read</Button>
+          <ButtonLink href="/" prefetch={false} variant="text">Home</ButtonLink>
+          <Button onClick={()=>go(step,false)} title="Close presentation and return to reading"><span aria-hidden="true">× </span>Read</Button>
           {contents}
           <Button variant="text" onClick={fullscreen}>{full ? "Exit full screen" : "Full screen"}</Button>
         </header>

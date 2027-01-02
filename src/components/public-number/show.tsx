@@ -127,9 +127,29 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
   const theme=<Theme value={palette} change={value=>persist({palette:value})}/>;
   function patch(partial:Attempt){answer(old=>({...old,[n]:{...old[n],...partial}}));}
   function updatePad(partial:Pad){write(old=>({...old,[n]:{...old[n],...partial}}));}
+  function leaveLesson(event:{preventDefault:()=>void}){
+    const draft=Object.values(attempts).some(a=>a.values?.some(v=>v.trim()))||
+      Object.values(pads).some(p=>p.note?.trim()||p.drawing?.length);
+    if(draft&&!window.confirm("Leave this lesson? Answers, notes and drawings from this session will be lost.")){
+      event.preventDefault();
+    }
+  }
+  const home=<Link href="/" prefetch={false} onNavigate={leaveLesson} className={s.home}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>
+    Home
+  </Link>;
+  const shortcuts=<nav className={s.bookLinks} aria-label="Lesson navigation">
+    {home}
+    <Link href={"/lessons#"+store+"/"+chapter} prefetch={false} onNavigate={leaveLesson}>Interactive Lessons</Link>
+  </nav>;
   function go(to:number,route=full){
     open(null);
-    if(to<0){location.hash="contents";return;}
+    if(to<0){
+      focusMode(false);
+      if(document.fullscreenElement===shell.current && document.fullscreenElement)void document.exitFullscreen().catch(()=>{});
+      location.hash="contents";
+      return;
+    }
     if(to>fullLesson.length){open("finish");return;}
     location.hash=anchor+"/"+(route?"full":"60")+(to?"/"+to:"");
   }
@@ -202,6 +222,7 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
       <Link className={s.solid} href={reader+"#practice"}>Practice →</Link>
       <button onClick={()=>go(-1)}>Lessons</button>
     </div>
+    {shortcuts}
   </div>;
   function overlay(){
     switch(panel){
@@ -221,6 +242,7 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
         <p>Use Edit to enter exact values. Check model reveals the result of the experiment. Reset restores the starting values for this screen.</p></div>;
       case "contents":return <div className={s.info}>
         <h3>{section} {lessonName}</h3>
+        {shortcuts}
         <div className={s.actions}><button onClick={()=>go(-1)}>Lessons</button><button onClick={()=>go(0)}>Objectives</button>
           <button onClick={()=>open("plan")}>60 min plan</button><button onClick={()=>open("list")}>Questions</button>
           <button onClick={()=>open("help")}>Help</button></div>
@@ -235,7 +257,7 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
     }
   }
   return <DeckContext.Provider value={deck}><div ref={shell} data-palette={palette} className={s.shell}>
-    {!visit?<Book go={go} theme={theme} last={settings.last} marks={marks} toggle={toggle}/>:<main className={s.stage} data-focus={fallback}>
+    {!visit?<Book go={go} shortcuts={shortcuts} theme={theme} last={settings.last} marks={marks} toggle={toggle}/>:<main className={s.stage} data-focus={fallback}>
       <header className={s.head}>
         <button aria-label="Chapter and lesson menu" onClick={()=>open("contents")}>☰ <span>{code}</span></button>
         <div className={s.identity}><small>Public lesson · {section}</small><b>{lessonName}</b></div>
@@ -244,6 +266,12 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
           <button aria-label="Lesson timer" data-alarm={timer.label==="00:00"} onClick={()=>open("timer")}>◷ {timer.label}</button>
           {theme}
           <button onClick={fullscreen} aria-label={screen||fallback?"Exit full screen":"Full screen"}>{screen||fallback?"↙":"⛶"}</button>
+        </div>
+        <div className={s.exits}>
+          {home}
+          <button type="button" aria-label="Close lesson" title="Close lesson and return to contents" onClick={()=>go(-1)}>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+          </button>
         </div>
       </header>
       <div className={s.work} key={n}>
