@@ -58,6 +58,15 @@ label.check { min-height:var(--h-control); }
 /* Header: the desktop navigation is retained; mobile uses one disclosure. */
 .topbar-inner { display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--sp-4);padding:var(--sp-4) var(--sp-6); }
 .topbar-inner .nav { width:auto;order:initial;display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);min-width:0;overflow:visible;white-space:normal;padding:0; }
+@media (min-width:769px) {
+  .topbar-inner .nav { column-gap:clamp(6px,1vw,18px); }
+  .topbar-inner .nav:has(a:nth-child(8)) { column-gap:clamp(4px,.6vw,12px);font-size:.925rem; }
+  .topbar .nav > a { white-space:nowrap; }
+}
+@media (min-width:769px) and (max-width:1180px) {
+  .topbar-inner { grid-template-columns:minmax(0,1fr) auto; row-gap:var(--sp-1); padding-block:var(--sp-2); }
+  .topbar-inner .nav { grid-column:1/-1; grid-row:2; }
+}
 .topbar .nav > a { display:inline-flex;align-items:center;min-height:var(--h-control);padding:var(--sp-2) var(--sp-1);color:var(--c-on-header); }
 .topbar .nav > a[aria-current=page] { color:var(--c-header-link);text-decoration:underline;text-underline-offset:var(--sp-2); }
 .topbar .brand { min-height:var(--h-control); }
@@ -157,7 +166,10 @@ label.check { min-height:var(--h-control); }
   .task-content[open]::details-content { display:contents; }
 }
 .task-content[open] > summary { grid-column:1;grid-row:1; }
-.task-body { grid-column:1 / -1;grid-row:2;min-width:0; }
+.task-body { grid-column:1 / -1;grid-row:2;min-width:0;border-top:1px solid var(--c-border);padding-top:var(--sp-3); }
+.question-context { padding-bottom:var(--sp-3);margin-bottom:var(--sp-4);border-bottom:1px solid var(--c-border); }
+.question-context h3 { font-size:1rem;line-height:1.4;margin:0;color:var(--c-text-muted); }
+.question-label { display:block;font-size:var(--fs-meta);color:var(--c-text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.09em;margin-bottom:var(--sp-1); }
 @media(min-width:641px) {
   .task-summary:has(> .task-select) { grid-template-columns:24px minmax(0,1fr) 85px 45px auto auto; }
 }

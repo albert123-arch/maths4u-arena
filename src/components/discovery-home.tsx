@@ -86,9 +86,9 @@ export function DiscoveryHome({ data, view, direction, query = "", resumeLessons
       <header className="discovery-hero"><h1>{t("Математика Cambridge от Stage 7 до A Level", "Cambridge Maths from Stage 7 to A Level")}</h1>
         <p className="discovery-lead">{t("Изучайте тему на разобранных примерах, проверяйте ответы и возвращайтесь к сложным задачам.", "Learn with worked examples, check your answers and revisit the skills you need.")}</p>
         <div className="discovery-actions">
-          <ButtonLink variant="primary" href="/courses">Courses <Arrow /></ButtonLink>
-          <ButtonLink href="/practice" prefetch={false}>Practice <Arrow /></ButtonLink>
-          <ButtonLink href="/lessons" prefetch={false}>Interactive Lessons <Arrow /></ButtonLink>
+          <ButtonLink href="/courses" aria-label="Courses"><span>Courses<small>Browse the syllabus</small></span><Arrow /></ButtonLink>
+          <ButtonLink href="/practice" prefetch={false} aria-label="Practice"><span>Practice<small>Solve by topic</small></span><Arrow /></ButtonLink>
+          <ButtonLink variant="primary" href="/lessons" prefetch={false} aria-label="Interactive Lessons"><span>Interactive Lessons<small>Start a 60-minute lesson</small></span><Arrow /></ButtonLink>
         </div>
       </header>
       {directionCards}

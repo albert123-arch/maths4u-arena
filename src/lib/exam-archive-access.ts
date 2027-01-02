@@ -20,6 +20,7 @@ export const examArchiveHeaders = {
 export type ExamArchiveAccess = {
   actor: Actor;
   admin: boolean;
+  expiresAt?: Date;
   syllabuses: ExamArchiveSyllabus[];
 };
 
@@ -35,9 +36,16 @@ export function examArchiveGrantScope(grant: Grant | null, now: Date): ExamArchi
 async function examArchiveAccess(actor: Actor | null): Promise<ExamArchiveAccess | null> {
   if (!actor || actor.status !== "ACTIVE") return null;
   if (isAdmin(actor)) return { actor, admin: true, syllabuses: [...examArchiveSyllabuses] };
-  const grant = await db().examArchiveGrant.findUnique({ where: { userId: actor.id } });
+  const grant = await db().examArchiveGrant.findUnique({ where: { userId: actor.id },
+    select: { startsAt: true, expiresAt: true, revokedAt: true, syllabuses: true } });
   const syllabuses = examArchiveGrantScope(grant, new Date());
-  return syllabuses.length ? { actor, admin: false, syllabuses } : null;
+  return grant && syllabuses.length ? { actor, admin: false, syllabuses, expiresAt: grant.expiresAt } : null;
+}
+
+// Resolve the navigation hint from the same grant as the protected API. Never cache an actor or a grant.
+export async function archiveNavigation(actor: Actor | null, preview: boolean) {
+  const access = preview || requestView()?.lens ? null : await examArchiveAccess(actor);
+  return { examArchive: !!access, examArchiveUntil: access?.expiresAt?.getTime() ?? null };
 }
 
 export async function activeExamArchiveSyllabuses(actor: Actor | null) {

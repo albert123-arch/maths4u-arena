@@ -10,9 +10,9 @@ import { ArchiveLink, countLabel, emptyFilters, filterKeys, hrefFor, readLocatio
   type Filters, type Navigate, type Overview, type PaperRow, type Question, type Shared, type Topic, type TopicNode, type View } from "./exam-archive-navigation";
 import styles from "./exam-archive.module.css";
 
-export function ExamArchiveScreen({ initialQuery }: { initialQuery: string }) {
+export function ExamArchiveScreen({ initialQuery, initialOverview }: { initialQuery: string; initialOverview: Overview }) {
   const [revision, setRevision] = useState(0);
-  const response = useArchive<Overview>("", revision);
+  const response = useArchive<Overview>(revision ? "" : null, revision);
   const refresh = () => setRevision(value => value + 1);
   useEffect(() => {
     const focus = () => setRevision(value => value + 1);
@@ -20,8 +20,9 @@ export function ExamArchiveScreen({ initialQuery }: { initialQuery: string }) {
     return () => window.removeEventListener("focus", focus);
   }, []);
   if (response?.error) return <><h1>Exam archive</h1><Status error={response.error} /><Button onClick={refresh}>Try again</Button></>;
-  if (!response?.value) return <><h1>Exam archive</h1><Loading /></>;
-  return <ArchiveContents overview={response.value} revision={revision} initialQuery={initialQuery} />;
+  const overview = revision ? response?.value : initialOverview;
+  if (!overview) return <><h1>Exam archive</h1><Loading /></>;
+  return <ArchiveContents overview={overview} revision={revision} initialQuery={initialQuery} />;
 }
 
 function ArchiveContents({ overview, revision, initialQuery }: { overview: Overview; revision: number; initialQuery: string }) {
@@ -183,6 +184,7 @@ function TopicDetail({ topic, overview, view, navigate, revision }: Shared & { t
   const activity = view.topicActivity === "overview"
     ? topic.questionCounts.exam > 0 || hasFilters || !topic.questionCounts.practice ? "exam" : "practice"
     : view.topicActivity;
+  params.set("activity", activity);
   if (activity === "exam") params.set("cards", "1");
   const result = useArchive<Topic & { cards?: Question[] }>("/topics/" + encodeURIComponent(topic.id) + "?" + params, revision);
   if (result?.error) return <Status error={result.error} />;
@@ -214,7 +216,9 @@ function TopicDetail({ topic, overview, view, navigate, revision }: Shared & { t
       {originalQuestions.items.length ? <>
         <div className={styles.questions}>
           {originalQuestions.items.map(item => <article key={item.id} className="card">
-            <div className={styles.toolbar}><h4>{item.title}</h4><span className={styles.meta}>{countLabel(item.marks, "mark")}</span></div>
+            <div className={styles.questionHeader}>
+              <div><span className="question-label">Skill</span><h4>{item.title}</h4></div>
+              <span className={styles.meta}>{countLabel(item.marks, "mark")}</span></div>
             <FullQuestion question={item.question} />
           </article>)}
         </div>

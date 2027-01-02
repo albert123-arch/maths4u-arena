@@ -18,7 +18,8 @@
 }
 .book .books button[aria-current=true] small{color:inherit}
 .index .mobile{display:none}
-.book .home{display:inline-flex;min-height:44px;align-items:center;font-size:15px}
+.book .home{display:flex;justify-content:space-between;gap:12px;margin:-12px 0 12px;font-size:15px;font-weight:600}
+.book .home a{display:flex;align-items:center;min-height:44px}
 .page{overflow-wrap:anywhere}
 .page .chapter{font:700 17px/1.4 var(--font-inter),sans-serif;color:var(--muted);margin:25px 0 8px}
 .book .lessons{padding:0;list-style:none}
@@ -52,7 +53,8 @@
   .index .mobile{display:block;grid-column:1/-1;font-weight:600}
   .book .index h1{font-size:30px;margin:0;grid-column:1/-1}
   .search{grid-column:1/-1}
-  .book .home{grid-column:2;grid-row:1;min-height:36px}
+  .book .home{grid-column:1/-1;margin:-8px 0 0}
+  .index>div:first-of-type{grid-column:1/-1}
   .page .chapter{margin-top:16px}
 }
 @media(max-width:600px){

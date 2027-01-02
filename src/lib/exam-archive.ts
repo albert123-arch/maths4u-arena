@@ -219,6 +219,7 @@ const archiveTopicFilters = z.object({
   type: z.string().max(30).optional(),
   page: filterInteger(1, 10000),
   originalPage: filterInteger(1, 10000),
+  activity: z.enum(["exam", "practice"]).optional(),
 }).strict();
 
 async function authoredExamQuestions(topic: ListedTopic): Promise<Prisma.ExamArchiveQuestionWhereInput[]> {
@@ -236,8 +237,22 @@ async function authoredExamQuestions(topic: ListedTopic): Promise<Prisma.ExamArc
   return matching;
 }
 
+// Listing and rendering the cards of a topic use the same scoped lookup. The
+// access object is created afresh by requireExamArchiveAccess for every request.
+const topicScopes = new WeakMap<ExamArchiveAccess, Map<string, ReturnType<typeof readTopicScope>>>();
+
 export async function examArchiveTopicScope(access: ExamArchiveAccess, rawId: string) {
   const id = examArchiveId(rawId);
+  let scopes = topicScopes.get(access);
+  if (!scopes) { scopes = new Map(); topicScopes.set(access, scopes); }
+  const pending = scopes.get(id);
+  if (pending) return pending;
+  const scope = readTopicScope(access, id);
+  scopes.set(id, scope);
+  try { return await scope; } catch (error) { scopes.delete(id); throw error; }
+}
+
+async function readTopicScope(access: ExamArchiveAccess, id: string) {
   const imported = await db().examArchiveTopic.findFirst({ where: { id, syllabus: { in: access.syllabuses } }, select: topicSelect });
   const topic = imported && !archiveTopicChapterSlugs[id] ? linkArchiveLesson(imported)
     : imported || id.startsWith("arena_") ? (await archiveTopics(access, true)).topics.find(row => row.id === id)
@@ -268,8 +283,9 @@ export async function examArchiveTopic(access: ExamArchiveAccess, rawId: string,
   const id = examArchiveId(rawId);
   const filters = archiveTopicFilters.parse(input);
   ensure(filters.minMarks === undefined || filters.maxMarks === undefined || filters.minMarks <= filters.maxMarks, 400, "INVALID_MARKS_RANGE");
-  const scope = await examArchiveTopicScope(access, id);
+  const [scope, totals] = await Promise.all([examArchiveTopicScope(access, id), examArchiveCounts()]);
   const { topic } = scope;
+  const exams = filters.activity !== "practice";
   const pageSize = 30;
   const page = filters.page ?? 1;
   const paperFilter: Prisma.ExamArchivePaperWhereInput = {
@@ -279,14 +295,14 @@ export async function examArchiveTopic(access: ExamArchiveAccess, rawId: string,
     session: filters.session,
   };
   const where: Prisma.ExamArchiveQuestionWhereInput = {
-    syllabus: topic.syllabus, AND: [scope.where, await topicMarksFilter(scope, filters.minMarks, filters.maxMarks)], papers: { some: { paper: paperFilter } },
+    syllabus: topic.syllabus, AND: [scope.where, exams ? await topicMarksFilter(scope, filters.minMarks, filters.maxMarks) : {}], papers: { some: { paper: paperFilter } },
     difficulty: filters.difficulty, questionType: filters.type,
   };
-  const counts = archiveQuestionCounts(await examArchiveCounts(), topic);
-  const hasFilters = Object.entries(filters).some(([key, value]) => key !== "page" && key !== "originalPage" && value !== undefined);
+  const counts = archiveQuestionCounts(totals, topic);
+  const hasFilters = Object.entries(filters).some(([key, value]) => key !== "page" && key !== "originalPage" && key !== "activity" && value !== undefined);
   const [total, questions, originalQuestions] = await Promise.all([
-    hasFilters ? db().examArchiveQuestion.count({ where }) : counts.exam,
-    db().examArchiveQuestion.findMany({
+    exams && hasFilters ? db().examArchiveQuestion.count({ where }) : counts.exam,
+    !exams ? [] : db().examArchiveQuestion.findMany({
       where, select: {
         ...listedQuestionSelect,
         topicViewRevisions: { where: scope.viewWhere, orderBy: { revision: "desc" }, select: {
@@ -295,7 +311,7 @@ export async function examArchiveTopic(access: ExamArchiveAccess, rawId: string,
         papers: { where: { paper: paperFilter }, select: { number: true, paper: { select: paperSelect } }, orderBy: { paper: { year: "desc" } }, take: 1 },
       }, orderBy: { id: "asc" }, skip: (page - 1) * pageSize, take: pageSize,
     }),
-    examArchiveOriginals(topic, filters.originalPage, counts.practice),
+    examArchiveOriginals(topic, filters.originalPage, counts.practice, filters.activity !== "exam"),
   ]);
   await logExamArchiveAccess(access, "TOPIC_READ", id);
   return {

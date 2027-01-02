@@ -12,7 +12,7 @@ import { ActorContext, ErrorNotice } from "./ui";
 import { useView } from "./view-state";
 import styles from "./standalone-practice.module.css";
 
-export type PracticeProps = { data: PracticeData; shared: boolean };
+export type PracticeProps = { data: PracticeData; shared: boolean; courses?: { id: string; label: string }[] };
 type Practice = NonNullable<PracticeData>;
 type Session = { sessionReady: boolean; sessionError: unknown };
 
@@ -32,7 +32,7 @@ function href(selection: Practice["selection"], item?: string) {
   return "/practice?" + query;
 }
 
-export function StandalonePractice({ data, shared, sessionReady, sessionError }: PracticeProps & Session) {
+export function StandalonePractice({ data, shared, courses, sessionReady, sessionError }: PracticeProps & Session) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const selection = data?.selection;
@@ -51,7 +51,15 @@ export function StandalonePractice({ data, shared, sessionReady, sessionError }:
   return <div className={styles.practice}>
     <header className={styles.heading}>
       <h1>Practice</h1>
-      <span><span className={styles.course}>IGCSE Mathematics </span>0580</span>
+      {courses?.length ? <label className={styles.course}>Course<Select aria-label="Practice course" value="" disabled={pending} onChange={e => {
+        const course = e.target.value;
+        if (course) start(() => router.push("/library?course=" + encodeURIComponent(course) + "&pageSize=10"));
+      }}>
+        <option value="">0580 · Quick practice</option>
+        <optgroup label="Question bank by course">
+          {courses.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+        </optgroup>
+      </Select></label> : <span>IGCSE Mathematics 0580</span>}
       <Select aria-label="Chapter" value={selection?.chapter ?? ""} disabled={pending} onChange={e=>{
         const slug=e.target.value;
         start(()=>router.push(slug==="mensuration"?"/practice":"/practice?chapter="+slug,{scroll:false}));

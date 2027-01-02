@@ -10,6 +10,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const modified = new Map(chapters.flatMap(ch => [
     [ch.chapterPath, ch.modified] as const, ...ch.lessons.map(l => [l.path, l.modified] as const),
   ]));
-  const paths = [...new Set(["/", "/courses", "/library", "/for-teachers", ...learningDirections.map(d => "/learn/" + d.key), ...data.items.map(i => i.href), ...chapters.map(ch => ch.chapterPath)])];
+  const paths = [...new Set(["/", "/courses", "/lessons", "/practice", "/library", "/for-teachers", ...learningDirections.map(d => "/learn/" + d.key), ...data.items.map(i => i.href), ...chapters.map(ch => ch.chapterPath)])];
   return paths.flatMap(path => hasRussianPage(path, languages) ? [path, "/ru" + path].map(p => ({ url: origin + p,...(modified.has(path)?{lastModified:modified.get(path)}:{}), alternates: { languages: { en: origin + path, ru: origin + "/ru" + path } } })) : [{ url: origin + path,...(modified.has(path)?{lastModified:modified.get(path)}:{}) }]);
 }

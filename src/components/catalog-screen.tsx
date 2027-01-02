@@ -51,9 +51,10 @@ export function CatalogTasks({ topicId, courseId, chapterId, mode, embedded = fa
     const allowed=catalogFilterKeys;
     let saved: Record<string,string> = { ...initial?.filters };
     if (typeof window !== "undefined") {
-      const url = new URLSearchParams(window.location.search);
+      // During client navigation the address bar can still belong to the previous page.
+      const url = new URLSearchParams(search);
       if (!initial && !lens && !["course", "chapter", "topic", "taskId", "legacyLesson"].some(key => url.has(key))) {
-        try { saved = JSON.parse(sessionStorage.getItem(`catalog:${actor?.id ?? "guest"}:${window.location.pathname}:${mode ?? "ALL"}`) ?? "{}") ?? {}; }
+        try { saved = JSON.parse(sessionStorage.getItem(`catalog:${actor?.id ?? "guest"}:${pathname}:${mode ?? "ALL"}`) ?? "{}") ?? {}; }
         catch { /* The URL still carries the current filters. */ }
       }
       for (const key of allowed) {
@@ -105,7 +106,7 @@ export function CatalogTasks({ topicId, courseId, chapterId, mode, embedded = fa
       </details>}
       <ol className="catalog-tasks" aria-busy={result.isLoading}>{result.data.items.map(task => <li key={task.id} id={`question-${task.id}`} data-review-target={task.id===reviewTask?"true":undefined} className="catalog-task"><div className="task-summary"><span className="task-number">{task.number}</span>
         <details className="task-content" open={practice || teacherPreview}><summary><strong>{displayTitle(task.version.title)}</strong><span className="task-meta">{[/^Maths4U Original/.test(task.version.source ?? "") ? "" : task.version.source, task.version.year, task.version.examSession, task.version.paper ? "P" + task.version.paper : "", task.version.questionNumber ? "Q" + task.version.questionNumber : ""].filter(Boolean).join(" · ")}</span>{!manage && task.progress && (task.progress.solved ? <span className="badge">{t("Решено", "Solved")}{task.progress.helpUsed ? t(" · с помощью", " · with help") : ""}</span> : <StudyStatus state={task.progress.state} helpUsed={task.progress.helpUsed} />)}</summary>
-          <div className="task-body">{task.version.locale!==lang&&<p className="muted">{t("Перевод RU отсутствует. Показан оригинал EN.","An English translation is unavailable. Showing the original.")}</p>}{teacherPreview ? <TeacherTaskPreview taskId={task.id} version={task.version} /> : <><MathContent html={task.version.statement} /><OriginalQuestionParts version={task.version} />{task.version.assets.map(a => <MaterialAsset key={a.id} asset={a} />)}</>}
+          <div className="task-body" data-nosnippet=""><span className="question-label">{t("Условие", "Question")}</span>{task.version.locale!==lang&&<p className="muted">{t("Перевод RU отсутствует. Показан оригинал EN.","An English translation is unavailable. Showing the original.")}</p>}{teacherPreview ? <TeacherTaskPreview taskId={task.id} version={task.version} /> : <><MathContent html={task.version.statement} /><OriginalQuestionParts version={task.version} />{task.version.assets.map(a => <MaterialAsset key={a.id} asset={a} />)}</>}
           {archive&&(task.related?.length??0)>0&&<nav className="archive-related" aria-label={t("Связанные задачи","Related questions")}>{task.related?.map(link=><Link key={link.id} href={link.href}>{link.label==="Cambridge source"?t("Сравнить с источником Cambridge","Compare with Cambridge source"):t("Адаптация: ","Adaptation: ")+link.label} →</Link>)}</nav>}{manage && <QuestionTools taskId={task.id} editable={task.editable}
             versionId={teacherPreview && !task.examArchivedAt ? task.version.id : undefined}
             back={pathname + (search ? "?" + search : "") + "#question-" + encodeURIComponent(task.id)} />}

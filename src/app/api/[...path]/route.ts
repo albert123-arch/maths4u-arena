@@ -1,6 +1,6 @@
 import {canUseTeacherLibrary} from "@/lib/teacher-account-model";
 import { z, ZodError } from "zod";
-import { hasExamArchiveAccess } from "@/lib/exam-archive-access";
+import { archiveNavigation } from "@/lib/exam-archive-access";
 import { canOpenPresentations } from "@/lib/presentation-access";
 import { db } from "@/lib/prisma";
 import { AppError, ensure } from "@/lib/errors";
@@ -164,11 +164,11 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
     if (method === "GET" && route === "auth/me") {
       const user = await actorForToken(tokenFrom(request));
       const lens = requestView()?.lens ?? null;
-      const [examArchive, presentations] = await Promise.all([
-        hasExamArchiveAccess(user).catch(() => false),
+      const [archive, presentations] = await Promise.all([
+        archiveNavigation(user, !!lens || !!request.headers.get("x-arena-view")).catch(() => ({ examArchive: false })),
         canOpenPresentations(user, !!lens || !!request.headers.get("x-arena-view")).catch(() => false),
       ]);
-      return json({ user, lens, examArchive, presentations }, 200, { "Cache-Control": "private, no-store" });
+      return json({ user, lens, ...archive, presentations }, 200, { "Cache-Control": "private, no-store" });
     }
     if (route === "view/enter" && method === "POST") return json(await enterView(input));
     if (route === "view/exit" && method === "POST") return json(await exitView());

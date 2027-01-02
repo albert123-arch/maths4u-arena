@@ -36,9 +36,11 @@ function QuestionPartMarks({ parts }: { parts?: SquareQuestion["partMarks"] }) {
 export const QuestionStatement = memo(function QuestionStatement({ question, heading, interactive = false }: { question: SquareQuestion; heading?: string; interactive?: boolean }) {
   const { t } = useLocale();
   return <>
-    <div className="row spread"><h3>{heading ?? questionTitle(question)}</h3>
+    <div className={heading ? "row spread" : "row spread question-context"}>
+      <div>{!heading && <span className="question-label">{t("Навык", "Skill")}</span>}
+        <h3>{heading ?? questionTitle(question)}</h3></div>
       <span className="badge">{question.marks} {question.marks === 1 ? t("балл", "mark") : t("баллов", "marks")}</span></div>
-    <MathContent html={interactive ? question.rotationGrid?.prompt ?? question.prompt : question.prompt} />
+    <MathContent noSnippet html={interactive ? question.rotationGrid?.prompt ?? question.prompt : question.prompt} />
     {heading && (!interactive || question.rotationGrid?.controls.length!==1) && <QuestionPartMarks parts={question.partMarks} />}
   </>;
 });

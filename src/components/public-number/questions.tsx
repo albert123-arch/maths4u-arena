@@ -44,7 +44,7 @@ export function Question({card:q,attempt,patch,check,marked,toggle}:Props){
       <Bookmark label="question" on={marked} toggle={toggle}/>
     </div>
     <h1>{q.title}</h1>
-    <p className={s.ask}><Text value={q.prompt}/></p>
+    <p className={s.ask}><span data-nosnippet=""><Text value={q.prompt}/></span></p>
     {example&&<details className={s.method}>
       <summary>Worked example · {example[0]}</summary>
       <p><Text value={example[1]}/></p>

@@ -21,8 +21,8 @@ for (const width of [375, 1280]) {
       await expect(entry).toBeInViewport();
       await expect(page.locator('.discovery-hero a[href="/courses"]')).toBeInViewport();
       const nav = page.locator("#site-navigation > a");
-      expect(await nav.evaluateAll(links => links.slice(1, 4).map(link => link.getAttribute("href"))))
-        .toEqual(["/courses", "/practice", "/library"]);
+      expect(await nav.evaluateAll(links => links.slice(1, 5).map(link => link.getAttribute("href"))))
+        .toEqual(["/courses", "/lessons", "/practice", "/library"]);
       if (width === 375) await entry.tap();
       else await entry.click();
       await expect(page).toHaveURL(/\/practice$/);

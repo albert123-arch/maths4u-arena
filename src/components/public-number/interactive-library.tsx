@@ -73,6 +73,10 @@ export function InteractiveLibrary(){
     <main className={s.library}>
       <div className={s.spread+" "+c.book}>
         <aside className={c.index}>
+          <nav className={c.home} aria-label="Learning shortcuts">
+            <Link href="/" prefetch={false}>← Home</Link>
+            <Link href="/practice" prefetch={false}>Practice →</Link>
+          </nav>
           <div className={s.kicker}>Public library · {lessonCount} lessons</div>
           <h1>Interactive Lessons</h1>
           <div className={c.search}>
@@ -91,7 +95,6 @@ export function InteractiveLibrary(){
             {results&&<option value="" disabled>All courses</option>}
             {books.map(b=><option key={b.store} value={b.store}>{b.code} · {b.title}</option>)}
           </select>
-          <Link className={c.home} href="/" prefetch={false}>← Home</Link>
         </aside>
         <section className={s.right+" "+c.page} aria-labelledby="library-heading">
           <div className={s.row}>

@@ -7082,3 +7082,13 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 7, rows 3, 4 · §2.6. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Rebuilt the orbits as exact rationals, checked the first tolerance index, both period-two rules and the square-root error identity, then bounded the rounded answers. Source checked against P3 commit 3da7a86c. Compared 34,290 other prompts and 10 bank files. Checked 420 SVG states, 85 Night settings, 35 touch positions and 135 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 2,327 native tests and 14 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · Public navigation and restricted archive
+
+- The header and the archive page use the same active grant and role-preview restrictions as the API. Direct guest entry returns 404. Permission hints expire and refresh on return.
+- Stream the authorised overview once. Load the selected question set and reuse a scoped topic lookup within the request. No shared user or grant cache.
+- Added direct access to Interactive Lessons and Practice, course selection, a return link from the book and clear separation of skill titles and question text. Preserved in-lesson checking. Added canonical directory URLs and sitemap entries.
+- Preserved all 790 previous start links. The registry contains 922 distinct lessons and 945 positions. Verified 155 new routes locally, including 23 shared P2 links. See the [pre-move checks](ARENA-PRE-MOVE-20270102-RU.md).
+- Local Webpack build, TypeScript, focused ESLint and diff checks passed. 76 native tests passed. The destructive Hostinger redeployment rehearsal was skipped because there was no empty disposable database. Raised the preview type-check heap to match the build after the previous Linux job exhausted 6 GiB.
+- Chrome passed all 51 directory checks. After fixing a client navigation race, all 12 access and practice checks passed twice at the relevant widths. Tested granted and denied access separately against a read-only local database with synthetic sessions and in-memory audit events. No live user session was used.
+- On one 9709 topic, separate exam and practice responses matched the combined payload. Nine warm loopback samples gave medians of 42 ms for 30 exam cards and 20 ms for 10 original questions, compared with 53 ms combined. These are local API timings only.

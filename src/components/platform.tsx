@@ -71,8 +71,43 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   const [accountLanguage, setAccountLanguage] = useState<"ru" | "en">("en");
   const [lens, setLens] = useState<ViewLens | null>(null);
   const [canPresent, setCanPresent] = useState(false);
+  const [canArchive, setCanArchive] = useState(false);
   useEffect(() => {
-    api<{ user: Actor | null; lens: ViewLens | null; presentations: boolean }>("auth/me").then(({ user, lens, presentations }) => {
+    type Session = { user: Actor | null; lens: ViewLens | null; presentations: boolean; examArchive?: boolean; examArchiveUntil?: number | null };
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let current: AbortController | undefined;
+    function access(info: Session) {
+      clearTimeout(timer);
+      const allowed = !!info.examArchive && !info.lens && info.user?.status === "ACTIVE";
+      const remaining = info.examArchiveUntil == null ? Infinity : info.examArchiveUntil - Date.now();
+      setCanArchive(allowed && remaining > 0);
+      if (allowed && remaining > 0 && Number.isFinite(remaining)) {
+        timer = setTimeout(() => access(info), Math.min(remaining, 2_147_483_647));
+      }
+    }
+    function refresh() {
+      if (!signedInId || current) return;
+      const controller = current = new AbortController();
+      void api<Session>("auth/me", "GET", undefined, "same-origin", controller.signal).then(info => {
+        if (controller.signal.aborted) return;
+        if (info.user?.id !== signedInId || !!info.lens !== preview) {
+          window.location.reload();
+          return;
+        }
+        access(info);
+        setCanPresent(!!info.presentations && !info.lens);
+      }).catch(() => {
+        if (!controller.signal.aborted) { clearTimeout(timer); setCanArchive(false); setCanPresent(false); }
+      }).finally(() => { current = undefined; });
+    }
+    let signedInId: string | undefined, preview = false;
+    const controller = new AbortController();
+    api<Session>("auth/me", "GET", undefined, "same-origin", controller.signal).then(info => {
+      if (controller.signal.aborted) return;
+      const { user, lens, presentations } = info;
+      signedInId = user?.id;
+      preview = !!lens;
+      access(info);
       setError(null);
       setCanPresent(!!presentations && !lens);
       setViewNonce(lens?.nonce ?? ""); setLens(lens);
@@ -80,7 +115,18 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
       const preferred = user?.profile?.locale ?? (!publicLearning ? storedLocale() : undefined) ?? initialLocale;
       setAccountLanguage(preferred);
       if (!publicLearning) { setLang(preferred); if (!lens) rememberLocale(preferred); } else setLang(initialLocale);
-    }).catch(setError).finally(() => setReady(true));
+    }).catch(err => { if (!controller.signal.aborted) setError(err); })
+      .finally(() => { if (!controller.signal.aborted) setReady(true); });
+    function restore(e: PageTransitionEvent) { if (e.persisted) refresh(); }
+    window.addEventListener("focus", refresh);
+    window.addEventListener("pageshow", restore);
+    return () => {
+      controller.abort();
+      current?.abort();
+      clearTimeout(timer);
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("pageshow", restore);
+    };
   }, [initialLocale, publicLearning]);
   const admin = actor?.roles.some(r => r.role === "ADMIN"), teacher = admin || actor?.roles.some(r => r.role === "TEACHER");
   const teacherWorkspace = teacher && (parts[0] === 'teacher' || parts[0] === 'works' || parts[0] === 'attempts');
@@ -96,7 +142,7 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   const boardPage = classroom || ready && teacher && boardRoute;
   const markingPage = teacher && (parts[0] === 'attempts' && parts[2] === 'review' || parts[0] === 'teacher' && parts[1] === 'classes' && parts[5] === 'attempts' && !!parts[6]);
   let content;
-  if (archive) content = archive;
+  if (archive) content = ready && (!canArchive || error || lens) ? <p>Access unavailable.</p> : archive;
   else if (practice) content = <StandalonePractice {...practice} sessionReady={ready && !error} sessionError={error} />;
   else if (presentations) content = !ready ? <Loading /> : canPresent && actor && !lens && !error ? presentations : <p>Access unavailable.</p>;
   else if (!ready && !discovery && !square && !publicData && !reader) content = <Loading />;
@@ -145,7 +191,7 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
   else if (["student", "teacher"].includes(parts[0])) content = <Dashboard manage={parts[0] === "teacher"} />;
   else content = <div className="card"><h1>404</h1><Link href="/">{t("На главную", "Go home")}</Link></div>;
   return <LocaleContext.Provider value={workspaceLanguage}><ActorContext.Provider value={actor}><ViewContext.Provider value={lens}><PublicLocaleContext.Provider value={publicLearning ? initialLocale : null}><TaskBasketProvider key={(actor?.id ?? "guest") + (lens?.nonce ?? "")} enabled={!boardPage}>
-    <SiteHeader key={"header:" + rawPath} actor={actor} path={path} presentations={canPresent && !error} hidden={(!!boardPage || !!markingPage || adminWorkspace) && !lens} publicPage={publicLearning || !!archive} languagePair={languagePair} accountLanguage={accountLanguage} viewChanged={setLens} changeLanguage={value => { if (lens) return; setAccountLanguage(value); if (!publicLearning) setLang(value); rememberLocale(value); if (publicLearning) document.documentElement.lang = initialLocale; if (actor) void api("profile", "PATCH", { locale: value }).catch(() => {}); }} />
+    <SiteHeader key={"header:" + rawPath} actor={actor} path={path} examArchive={ready && canArchive && !error} presentations={canPresent && !error} hidden={(!!boardPage || !!markingPage || adminWorkspace) && !lens} publicPage={publicLearning || !!archive} languagePair={languagePair} accountLanguage={accountLanguage} viewChanged={setLens} changeLanguage={value => { if (lens) return; setAccountLanguage(value); if (!publicLearning) setLang(value); rememberLocale(value); if (publicLearning) document.documentElement.lang = initialLocale; if (actor) void api("profile", "PATCH", { locale: value }).catch(() => {}); }} />
     <main className={"container" + (adminWorkspace ? " admin-container" : teacherWorkspace ? " teacher-workspace" : "")} id="main-content" data-home={!parts.length} key={"page:" + path}>
       {(discovery || square) && !!error && <ErrorNotice error={error} />}
       {reader ? <CourseReader key={reader.chapterId} reader={reader} lessonToolbar={square ? !square.draft : parts[0] === "courses" && parts[2] === "topics" && !!parts[3]}>{content}</CourseReader>

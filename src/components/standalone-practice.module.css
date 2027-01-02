@@ -11,6 +11,8 @@
   flex-wrap: wrap;
 }
 .heading { justify-content: flex-start; margin-bottom: var(--sp-4); }
+.course { display:flex; align-items:center; gap:var(--sp-2); min-width:0; max-width:100%; font-weight:650; font-size:var(--fs-small); }
+.heading .course select { min-width:0; width:clamp(205px,24vw,270px); font-weight:500; }
 .heading select { width: auto; max-width: 100%; margin: 0; font-size: 1rem; }
 .filters[data-shared="true"] { grid-template-columns: minmax(0, 1fr) minmax(0, .42fr); }
 .heading h1 { margin: 0; font-size: var(--fs-h1); line-height: var(--lh-heading); }
@@ -60,7 +62,8 @@
 @media (max-width: 640px) {
   .heading, .filters { gap: var(--sp-2); margin-bottom: var(--sp-3); }
   .heading { justify-content: space-between; }
-  .course { display: none; }
+  .heading select { flex: 1 1 100%; min-width: 0; }
+  .course { width:100%; }
   .heading > span { font-size: var(--fs-meta); }
   .practice .filters select { margin: 0; padding-inline: var(--sp-1); }
   .filters label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

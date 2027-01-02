@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { archiveContentRights, officialExamUrl, type ExamArchiveQuestionMetadata } from "../src/lib/exam-archive";
-import { examArchiveGrantScope, examArchiveHeaders, hasExamArchiveAccess } from "../src/lib/exam-archive-access";
+import { archiveNavigation, examArchiveGrantScope, examArchiveHeaders, hasExamArchiveAccess, requireExamArchiveAccess } from "../src/lib/exam-archive-access";
 import { archiveImageMatchesType, archiveLegacyAssetLinks, archiveTypedHtml, archiveVerifiedMarkScheme, examArchiveFileRange } from "../src/lib/exam-archive-content";
 import { inRequestView } from "../src/lib/request-view";
 import type { Actor } from "../src/lib/security";
@@ -19,8 +19,39 @@ test("Archive grant scope starts and expires at the exact boundary", () => {
   assert.deepEqual(examArchiveGrantScope({ ...grant, syllabuses: [] }, startsAt), ["9709", "9231", "0606", "0580"]);
 });
 
+test("the navigation hint and the page gate check the current grant independently on every request", async () => {
+  const state = globalThis as typeof globalThis & { maths4uDb?: unknown };
+  const previous = state.maths4uDb;
+  const user = { id: "student", roles: [{role:"STUDENT"}], status: "ACTIVE" } as Actor;
+  const expiresAt = new Date(Date.now() + 60_000);
+  const grant = { startsAt: new Date(0), expiresAt, revokedAt: null as Date | null, syllabuses: ["0580"] };
+  const request = new Request("https://arena.maths4u.sbs/exam-archive", { headers: {cookie:"maths4u_session=test"} });
+  state.maths4uDb = {
+    session: { findUnique: async () => ({ user, expiresAt }) },
+    examArchiveGrant: { findUnique: async () => grant },
+  };
+  try {
+    assert.deepEqual(await archiveNavigation(user, false), { examArchive:true, examArchiveUntil:expiresAt.getTime() });
+    assert.deepEqual((await requireExamArchiveAccess(request)).syllabuses, ["0580"]);
+    request.headers.set("x-arena-view", "student");
+    await assert.rejects(requireExamArchiveAccess(request), { status:404 });
+    request.headers.delete("x-arena-view");
+    grant.revokedAt = new Date();
+    assert.equal((await archiveNavigation(user, false)).examArchive, false);
+    await assert.rejects(requireExamArchiveAccess(request), { status:404 });
+  } finally {
+    if (previous === undefined) delete state.maths4uDb;
+    else state.maths4uDb = previous;
+  }
+});
+
 test("A role preview never reveals the archive link, even to a true admin", async () => {
   const admin = { status: "ACTIVE", id: "admin", roles: [{ role: "ADMIN" }] } as Actor;
+  const denied = { examArchive: false, examArchiveUntil: null };
+  assert.deepEqual(await archiveNavigation(null, false), denied);
+  assert.deepEqual(await archiveNavigation(admin, true), denied);
+  assert.deepEqual(await archiveNavigation({ ...admin, status: "BLOCKED" }, false), denied);
+  assert.deepEqual(await archiveNavigation(admin, false), { examArchive: true, examArchiveUntil: null });
   assert.equal(await hasExamArchiveAccess(admin), true);
   assert.equal(await hasExamArchiveAccess({ ...admin, status: "BLOCKED" }), false);
   assert.equal(await hasExamArchiveAccess(null), false);
