@@ -7019,3 +7019,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 5, row 4 · §2.4. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Differentiated the coordinates independently, tested parameter restrictions and repeated visits, and verified tangent and normal directions. Confirmed the revised slope by a centred chord. P3 d3d476a2 remains intact. Compared 34,200 other prompts and 10 bank files. Checked 852 SVG states, 121 Night settings, 71 touch positions and 179 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 192 native tests and 12 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 4.5 Tangents, normals and curve problems
+
+- The explicit, implicit and parametric contact tasks use first derivatives, the allowed functions and gradient signs. The same problems cover the Pure 2 tangent and normal applications, including axis-parallel lines. Open at `/lessons/9709/p3/tangents-normals?book=9709.p2`.
+- 9709 Pure 2 table 5, row 4 · §2.4. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Solved for point and slope simultaneously, used implicit normal directions and parameter rate pairs, recomputed both intercepts and checked derivative sign changes on each side. Source checked against P3 commit 5043cc5c. Compared 34,200 other prompts and 10 bank files. Checked 2,079 SVG states, 141 Night settings, 77 touch positions and 179 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 192 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
