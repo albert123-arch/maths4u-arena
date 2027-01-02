@@ -6879,3 +6879,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 6, rows 5, 6 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks by classifying all four decisions, summing exact masses under each truth and comparing conditional error rates. Compared 34,110 earlier prompts and 8 S1 bank files. Checked 2,644 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 38 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 290 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-02 · 9709 S2 Hypothesis tests · 5.8 Error probabilities and power
+
+- Added `/lessons/9709/s2/error-probabilities-and-power` with a stand-alone reader and revision sheet. Five experiments overlay normal sampling curves, preserve both critical limits, compare exact seed and fault probabilities and vary the sample size. Power is an optional connection.
+- 9709 S2 table 6, row 6 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
+- Verified 30 keys, six examples and three independent tasks with direct sums, independent normal areas and comparisons of stated and unrounded critical values. Compared 34,140 earlier prompts and 8 S1 bank files. Checked 2,649 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 48 no-script KaTeX expressions.
+- TypeScript, ESLint, Webpack, 2,316 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.

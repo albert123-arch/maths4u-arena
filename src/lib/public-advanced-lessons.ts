@@ -835,7 +835,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"5.6",name:"Testing a population mean",
     path:"/lessons/9709/s2/testing-a-population-mean",id:"s2MeanTest",anchor:"show",topic:"testing-a-population-mean"},
   {programme:"9709",paper:"s2",section:"5.7",name:"Type I and Type II errors",
-    path:"/lessons/9709/s2/types-of-error",id:"s2ErrorTypes",anchor:"show",topic:"types-of-error"}
+    path:"/lessons/9709/s2/types-of-error",id:"s2ErrorTypes",anchor:"show",topic:"types-of-error"},
+  {programme:"9709",paper:"s2",section:"5.8",name:"Error probabilities and power",
+    path:"/lessons/9709/s2/error-probabilities-and-power",id:"s2ErrorProbabilities",anchor:"show",topic:"error-probabilities-and-power"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
