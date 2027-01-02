@@ -878,6 +878,7 @@ export const sharedPure2=[
   fromPure3("3.4","p3RForm"),
   fromPure3("3.5","p3TrigEquations"),
   fromPure3("4.2","p3ProductQuotient"),
+  fromPure3("4.3","p3Implicit"),
 ];
 
 function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot?:ReturnType<typeof pilotEntry>){
