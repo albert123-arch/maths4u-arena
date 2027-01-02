@@ -48,7 +48,7 @@ export function InteractiveLibrary(){
   const index=book.chapters.indexOf(chapter);
   const [query,setQuery]=useState("");
   const input=useRef<HTMLInputElement>(null);
-  const results=query.trim()?findLessons(query):null;
+  const results=query.trim()?findLessons(query,book.store):null;
   const count=results?.reduce((n,g)=>n+g.lessons.length,0)??0;
   const themeKey="arena.public."+book.store+".theme";
   const stored=useSyncExternalStore(watch,()=>read(themeKey),empty);

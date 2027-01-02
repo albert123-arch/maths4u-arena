@@ -6886,3 +6886,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 S2 table 6, row 6 · §6.5. Six examples, 30 original questions and 21 timed picks in 60 minutes.
 - Verified 30 keys, six examples and three independent tasks with direct sums, independent normal areas and comparisons of stated and unrounded critical values. Compared 34,140 earlier prompts and 8 S1 bank files. Checked 2,649 activity keys, 1,020 SVG states, 135 Night settings, 85 touch positions and 48 no-script KaTeX expressions.
 - TypeScript, ESLint, Webpack, 2,316 native tests and 12 Edge checks passed, including 375 and 1280 px, board, themes, A4 and no-JS reading. Preserved the 886 earlier entries, S1 and standalone Practice views, 38,703 mappings and 22 local table checksums.
+
+### 2027-01-02 · 9709 P2 · 1.1 Modulus and its graph
+
+- Linear modulus, reflected rays, symmetry, restricted ranges and intercepts match §2.1. The P2 entry uses the original P3 1.1 deck and reader. Search and the total count use one source, while chapter navigation and themes follow the selected paper. Open at `/lessons/9709/p3/modulus-and-its-graph?book=9709.p2`.
+- 9709 Pure 2 table 2, row 2 · §2.1. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Independent evaluations, substitution in both ray equations, endpoints, reflection and triangle areas checked for 30 questions, six examples and three independent tasks. Compared 34,140 other prompts and 10 bank files. Checked 3,441 SVG states, 128 Night settings, 46 touch positions and 149 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 2,317 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.

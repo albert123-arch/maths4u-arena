@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import {books,findLessons,lessonCount,libraryChapters} from "../src/lib/interactive-lessons";
 import {lowerLessons} from "../src/lib/public-lower-lessons";
 import {course} from "../src/lib/public-lesson";
-import {advancedBooks,advancedLessons} from "../src/lib/public-advanced-lessons";
+import {advancedBooks,advancedLessons,sharedPure2} from "../src/lib/public-advanced-lessons";
+import {inPure2,lessonBook} from "../src/lib/public-lesson";
+import {p3ModulusGraphsDeck} from "../src/lib/public-p3-modulus-graphs-deck";
 import {additionalLessons} from "../src/lib/public-additional-lessons";
 
 test("every published book entry has a unique contents link and its own 60-minute route",()=>{
@@ -18,17 +20,52 @@ test("every published book entry has a unique contents link and its own 60-minut
     const entries=books.find(b=>b.store===catalogue.store)!.chapters.flatMap(c=>c.lessons);
     const units=advancedLessons.filter(l=>l.paper===paper);
     assert.ok(units.every(l=>l.programme===catalogue.code&&l.path.startsWith("/lessons/"+l.programme+"/"+paper+"/")));
-    assert.equal(entries.length,units.length+(paper==="p1"||paper==="s1"?1:0));
+    const shared=paper==="p2"?sharedPure2.length:0;
+    assert.equal(entries.length,units.length+shared+(paper==="p1"||paper==="s1"?1:0));
     assert.equal(new Set(entries.map(l=>l.section)).size,entries.length);
     for(const u of units)assert.deepEqual(entries.find(e=>e.section===u.section),{
       section:u.section,name:u.name,contents:u.path+"#contents",start:u.path+"#show/60"
     });
   }
-  assert.equal(new Set(all.map(l=>l.start)).size,lessonCount);
-  assert.equal(new Set(all.map(l=>l.contents)).size,lessonCount);
+  assert.equal(all.length,lessonCount+sharedPure2.length);
+  assert.equal(new Set(all.map(l=>l.start)).size,all.length);
+  assert.equal(new Set(all.map(l=>l.contents)).size,all.length);
+  assert.equal(new Set(all.map(l=>l.sourcePath?l.sourcePath+"#contents":l.contents)).size,lessonCount);
+  assert.equal(new Set(all.map(l=>l.sourcePath?l.sourcePath+"#show/60":l.start)).size,lessonCount);
   assert.equal(new Set(libraryChapters.map(c=>c.hash)).size,libraryChapters.length);
   assert.ok(libraryChapters.every(({chapter})=>chapter.title&&chapter.lessons.length>0));
   assert.ok(all.every(l=>!l.start.includes("/presentations")&&!l.contents.includes("/presentations")));
+});
+
+test("Pure 2 positions share one source and remain searchable by either paper",()=>{
+  const p2=books.find(b=>b.store==="9709.p2")!.chapters.flatMap(c=>c.lessons);
+  assert.equal(new Set(sharedPure2.map(e=>e.id)).size,sharedPure2.length);
+  for(const e of sharedPure2){
+    const source=advancedLessons.find(l=>l.path===e.sourcePath)!;
+    assert.equal(source.id,e.id);
+    assert.equal(source.paper,"p3");
+    assert.equal(source.topic,e.topic);
+    assert.equal(e.path,source.path+"?book=9709.p2");
+    assert.deepEqual(p2.find(l=>l.section===e.section),{
+      name:e.name,section:e.section,sourcePath:e.sourcePath,contents:e.path+"#contents",start:e.path+"#show/60"
+    });
+    const search=(query:string,store?:string)=>findLessons(query,store).flatMap(g=>g.lessons.map(l=>l.start));
+    const original=source.path+"#show/60",shared=e.path+"#show/60";
+    assert.deepEqual(search("9709 P2 "+e.section,"9709.p3"),[shared]);
+    assert.deepEqual(search("9709 P3 "+source.section,"9709.p2"),[original]);
+    for(const store of [undefined,"9709.p2","9709.p3"]){
+      assert.deepEqual(search(e.name,store).filter(h=>h===original||h===shared),[store==="9709.p2"?shared:original]);
+    }
+  }
+  const d=inPure2(p3ModulusGraphsDeck);
+  assert.equal(lessonBook(d).store,"9709.p2");
+  assert.equal(lessonBook(p3ModulusGraphsDeck).store,"9709.p3");
+  for(const key of ["reader","id","fullLesson","examples","hour","intro","groups"] as const){
+    assert.equal(d[key],p3ModulusGraphsDeck[key]);
+  }
+  assert("paper" in p3ModulusGraphsDeck);
+  const unlisted={...p3ModulusGraphsDeck,id:"unlisted"};
+  assert.equal(inPure2(unlisted),unlisted);
 });
 
 test("the index keeps introductions, reviews, projects and the two public 9709 formats",()=>{

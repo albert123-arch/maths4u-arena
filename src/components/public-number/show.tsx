@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import {chapterOf,lessonBook,readingLinks,sectionIndex,type Deck} from "@/lib/public-lesson";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {chapterOf,inPure2,lessonBook,readingLinks,sectionIndex,type Deck} from "@/lib/public-lesson";
 import {factorLabs,isFactorModel} from "@/lib/public-factor-tools";
 import {isPrimeModel,primeLabs} from "@/lib/public-prime-tools";
 import {isPowerModel,powerLabs} from "@/lib/public-power-tools";
@@ -21,10 +21,10 @@ const panels={plan:"60 minute plan",notes:"Method notes",list:"Questions",timer:
 type Panel=keyof typeof panels;
 type Settings={palette:string;marks:number[];last:Visit|null;checks:boolean};
 const defaults:Settings={palette:"Jade",marks:[],last:null,checks:true};
-function readSettings(key:string,themeKey:string,allNumbers:number[]):Settings {
+function readSettings(key:string,themeKey:string,allNumbers:number[],sharedView=false):Settings {
   try{
     const obj=JSON.parse(localStorage.getItem(key)??"null")??{};
-    const theme=localStorage.getItem(themeKey)??obj.palette;
+    const theme=localStorage.getItem(themeKey)??(sharedView?defaults.palette:obj.palette);
     return {
       palette:palettes.includes(theme)?theme:defaults.palette,
       marks:Array.isArray(obj.marks)?[0,...allNumbers].filter(n=>obj.marks.includes(n)):[],
@@ -33,10 +33,20 @@ function readSettings(key:string,themeKey:string,allNumbers:number[]):Settings {
     };
   } catch{return defaults;}
 }
+function saveProgress(key:string,sharedView:boolean,next:Settings){
+  // Retain the original palette on the canonical record when a different book is open.
+  const palette=sharedView?JSON.parse(localStorage.getItem(key)??"null")?.palette:next.palette;
+  localStorage.setItem(key,JSON.stringify({...next,palette}));
+}
 const watch=(fn:()=>void)=>{
   window.addEventListener("hashchange",fn);
-  return ()=>window.removeEventListener("hashchange",fn);
+  window.addEventListener("popstate",fn);
+  return ()=>{
+    window.removeEventListener("hashchange",fn);
+    window.removeEventListener("popstate",fn);
+  };
 };
+const pure2View=()=>new URLSearchParams(location.search).get("book")==="9709.p2";
 function readVisit(hash:string,{anchor,allNumbers,hour}:Deck):Visit|null {
   const [,name,mode,part]=hash.match(/^#([\w-]+)(?:\/(full|60)(?:\/(\d{1,3}))?)?$/)??[];
   if(name!==anchor)return null;
@@ -72,11 +82,14 @@ function useTimer(){
   </div>};
 }
 
-export default function NumberShow({deck}:{deck:Deck}){
+export default function NumberShow({deck:source}:{deck:Deck}){
+  const inP2=useSyncExternalStore(watch,pure2View,()=>false);
+  const deck=useMemo(()=>inP2?inPure2(source):source,[inP2,source]);
+  const sharedView=deck!==source;
   const {id,anchor,name:lessonName,fullLesson,allNumbers,hour,section}=deck;
   const chapter=chapterOf(section);
   const {chapters,code,level,store}=lessonBook(deck);
-  const key="arena.public."+store+"."+id+".v1",themeKey="arena.public."+store+".theme";
+  const key="arena.public."+lessonBook(source).store+"."+id+".v1",themeKey="arena.public."+store+".theme";
   const exit=deck.groups.at(-1)!.picks;
   const visit=readVisit(useSyncExternalStore(watch,()=>location.hash,()=>""),deck);
   const n=visit?.n??0,full=visit?.full??false;
@@ -105,7 +118,7 @@ export default function NumberShow({deck}:{deck:Deck}){
     const next={...settings,...change};
     configure(next);
     try{
-      localStorage.setItem(key,JSON.stringify(next));
+      saveProgress(key,sharedView,next);
       if(change.palette)localStorage.setItem(themeKey,change.palette);
     }catch{/* Private browsing may disallow storage. */}
   }
@@ -131,11 +144,17 @@ export default function NumberShow({deck}:{deck:Deck}){
     }catch{focusMode(true);}
   }
   useEffect(()=>{
+    if(!sharedView)return;
+    const title=document.title;
+    document.title=lessonName+" · 9709 Pure Mathematics 2 | Maths4U Arena";
+    return ()=>{if(document.title===lessonName+" · 9709 Pure Mathematics 2 | Maths4U Arena")document.title=title;};
+  },[sharedView,lessonName]);
+  useEffect(()=>{
     function sync(){
-      const stored=readSettings(key,themeKey,allNumbers),route=readVisit(location.hash,deck);
+      const stored=readSettings(key,themeKey,allNumbers,sharedView),route=readVisit(location.hash,deck);
       if(route?.n){
         stored.last=route;
-        try{localStorage.setItem(key,JSON.stringify(stored));}catch{/* Use memory only. */}
+        try{saveProgress(key,sharedView,stored);}catch{/* Use memory only. */}
       }
       configure(stored);open(null);
       window.scrollTo(0,0);
@@ -144,7 +163,7 @@ export default function NumberShow({deck}:{deck:Deck}){
     sync();document.addEventListener("fullscreenchange",size);
     window.addEventListener("hashchange",sync);
     return ()=>{document.removeEventListener("fullscreenchange",size);window.removeEventListener("hashchange",sync);};
-  },[allNumbers,deck,key,themeKey]);
+  },[allNumbers,deck,key,themeKey,sharedView]);
   useEffect(()=>{
     const d=modal.current;
     if(!d)return;

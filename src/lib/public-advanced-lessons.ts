@@ -1,6 +1,6 @@
 import {normalPilot,rootsPilot} from "./lesson-pilots";
 
-const programmes={p1:"9709",p3:"9709",m1:"9709",s1:"9709",s2:"9709",fp1:"9231",fp2:"9231",fs:"9231",fm:"9231"} as const;
+const programmes={p1:"9709",p2:"9709",p3:"9709",m1:"9709",s1:"9709",s2:"9709",fp1:"9231",fp2:"9231",fs:"9231",fm:"9231"} as const;
 type Paper=keyof typeof programmes;
 export type AdvancedLesson={
   programme:typeof programmes[Paper];paper:Paper;section:string;name:string;
@@ -841,7 +841,7 @@ export const advancedLessons:AdvancedLesson[]=[
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
-  if(paper==="s2")return "/lessons/9709/s2/"+topic+"/read";
+  if(paper==="s2"||paper==="p2")return "/lessons/9709/"+paper+"/"+topic+"/read";
   const reader=paper==="fs"?"statistics":paper==="fm"?"mechanics":paper;
   return "/courses/maths4u-"+programmes[paper]+"-"+reader+"/topics/"+topic;
 }
@@ -852,8 +852,23 @@ function pilotEntry(paper:Paper,pilot:typeof rootsPilot|typeof normalPilot,secti
     anchor:"present-"+pilot.prefix+"-"+pilot.steps[0][0],pilot:true};
 }
 
+// A shared position is navigation metadata only. Keep the P3 URL, reader and question IDs.
+function fromPure3(section:string,id:string){
+  const source=advancedLessons.find(item=>item.paper==="p3"&&item.id===id);
+  if(!source)throw new Error("Missing shared Pure Mathematics lesson "+id);
+  return {...source,paper:"p2" as const,section,path:source.path+"?book=9709.p2",sourcePath:source.path};
+}
+
+export const sharedPure2=[
+  fromPure3("1.1","p3ModulusGraphs"),
+];
+
 function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot?:ReturnType<typeof pilotEntry>){
   const lessons=advancedLessons.filter(lesson=>lesson.paper===paper);
+  if(paper==="p2"){
+    lessons.push(...sharedPure2);
+    lessons.sort((a,b)=>a.section.localeCompare(b.section,"en",{numeric:true}));
+  }
   const course=(pilot?[pilot,...lessons]:[...lessons]).sort((a,b)=>a.section.localeCompare(b.section,"en",{numeric:true}));
   const chapterStarts=lessons.filter((item,i)=>!i||item.section.split(".")[0]!==lessons[i-1].section.split(".")[0])
     .sort((a,b)=>a.section.localeCompare(b.section,"en",{numeric:true}));
@@ -863,6 +878,7 @@ function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot
 }
 
 export const advancedBooks={
+  p2:paperBook("p2","Pure Mathematics 2",{"1":"Algebra","2":"Logarithmic and exponential functions","3":"Trigonometry","4":"Differentiation","5":"Integration","6":"Numerical solution of equations"}),
   p1:paperBook("p1",rootsPilot.subject.split(" · ")[1],{"1":"Quadratics","2":"Functions","3":"Coordinate geometry","4":"Circular measure","5":"Trigonometry","6":"Series","7":"Differentiation","8":"Integration"},pilotEntry("p1",rootsPilot,"1.1")),
   p3:paperBook("p3","Pure Mathematics 3",{"1":"Algebra","2":"Logarithmic and exponential functions","3":"Trigonometry","4":"Differentiation","5":"Integration","6":"Numerical solution of equations","7":"Vectors","8":"Differential equations","9":"Complex numbers"}),
   m1:paperBook("m1","Mechanics",{"1":"Forces and equilibrium","2":"Kinematics of motion in a straight line","3":"Momentum","4":"Newton’s laws of motion","5":"Energy, work and power"}),

@@ -1,6 +1,6 @@
 import {lowerBook,lowerReaderPath,type LowerLesson,type LowerReader} from "./public-lower-lessons";
 import {additionalBook,additionalReaderPath,type AdditionalLesson} from "./public-additional-lessons";
-import {advancedBooks,advancedReaderPath,type AdvancedLesson} from "./public-advanced-lessons";
+import {advancedBooks,advancedReaderPath,sharedPure2,type AdvancedLesson} from "./public-advanced-lessons";
 import type {ActivityModel} from "./public-activities";
 
 export const lessonPath="/lessons/0580";
@@ -309,6 +309,13 @@ export type Deck=LessonEntry & {
   intro:Card; hook:string; objective:string; success:string; codes:string; homework:string;
   examples:string[][]; notes?:[string,string][];
 };
+export function inPure2(deck:Deck):Deck{
+  if(!("paper" in deck)||deck.paper!=="p3")return deck;
+  const entry=sharedPure2.find(item=>item.id===deck.id);
+  if(!entry)return deck;
+  const chapter=chapterOf(entry.section);
+  return {...deck,...entry,codes:"9709 P2 · 2."+chapter+" "+advancedBooks.p2.chapters[chapter]+" · "+entry.name};
+}
 export function lessonBook(deck:Deck){
   if("programme" in deck)return "paper" in deck?advancedBooks[deck.paper]:additionalBook;
   return "stage" in deck?lowerBook(deck.stage):{

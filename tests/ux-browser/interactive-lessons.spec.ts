@@ -1,5 +1,57 @@
 import {test,expect} from "@playwright/test";
 import {books,lessonCount,libraryChapters} from "../../src/lib/interactive-lessons";
+import {advancedLessons,sharedPure2} from "../../src/lib/public-advanced-lessons";
+import {fits,localOnly} from "./public-lesson-checks";
+
+for(const entry of sharedPure2)for(const width of [375,1280]){
+  test("9709 P2 "+entry.section+" shared navigation and progress at "+width,async({browser,baseURL})=>{
+    const ctx=await browser.newContext({baseURL,viewport:{width,height:840},hasTouch:width===375});
+    await localOnly(ctx,baseURL);
+    const page=await ctx.newPage(),errors:string[]=[];
+    page.on("pageerror",e=>errors.push(e.message));
+    const source=advancedLessons.find(l=>l.id===entry.id)!;
+    const chapter=entry.section.split(".")[0],hash="#9709.p2/"+chapter;
+    const theme=page.getByLabel("Colour theme"),back=page.getByRole("link",{name:/Interactive Lessons/});
+    try{
+      await page.goto("/lessons"+hash);
+      const search=page.getByRole("searchbox",{name:"Search all lessons"});
+      await search.fill(entry.name);
+      const item=page.getByRole("link",{name:entry.section+" "+entry.name,exact:true});
+      await expect(item).toHaveAttribute("href",entry.path+"#contents");
+      await expect(page.locator('a[href="'+source.path+'#contents"]')).toHaveCount(0);
+      if(width===375)await item.tap();else await item.click();
+      await expect(back).toHaveAttribute("href","/lessons"+hash);
+      await expect(page.locator("main")).toContainText("Pure Mathematics 2");
+      await expect(page.getByRole("link",{name:entry.section+" "+entry.name,exact:true})).toHaveAttribute("aria-current","page");
+      await theme.selectOption("Lake");
+      await page.getByRole("button",{name:"Start lesson →",exact:true}).click();
+      await expect(page.locator("article")).toContainText("9709 P2 · 2."+chapter);
+      await page.getByRole("button",{name:"Start lesson →",exact:true}).click();
+      await page.getByRole("button",{name:"Bookmark question",exact:true}).click();
+      await page.keyboard.press("ArrowRight");
+      await expect(page).toHaveURL(url=>url.hash.startsWith("#show/60/")&&url.hash!=="#show/60/1");
+      const resume=new URL(page.url()).hash.split("/").at(-1);
+      await page.reload();
+      await expect(theme).toHaveValue("Lake");
+      await fits(page);
+      const p3=await ctx.newPage();
+      await p3.goto(source.path+"#contents");
+      await expect(p3.getByRole("link",{name:/Interactive Lessons/})).toHaveAttribute("href","/lessons#9709.p3/"+chapter);
+      await expect(p3.getByLabel("Colour theme")).toHaveValue("Jade");
+      await expect(p3.getByRole("button",{name:/Saved \(1\)/})).toBeVisible();
+      await expect(p3.getByRole("button",{name:"Resume 60 min · Question "+resume,exact:false})).toBeVisible();
+      await p3.getByLabel("Colour theme").selectOption("Night");
+      await page.goto(entry.path+"#contents");
+      await expect(theme).toHaveValue("Lake");
+      await expect(page.getByRole("link",{name:"Practice",exact:true})).toHaveAttribute("href","/courses/maths4u-9709-p3/topics/"+source.topic+"#practice");
+      await back.click();
+      await expect(page).toHaveURL(url=>url.hash===hash);
+      await expect(page.getByRole("heading",{name:"Pure Mathematics 2",exact:true})).toBeVisible();
+      await fits(page);
+      expect(errors).toEqual([]);
+    }finally{await ctx.close();}
+  });
+}
 
 for(const width of [375,1280]){
   test.describe("Public lessons directory at "+width,()=>{

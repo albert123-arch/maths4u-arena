@@ -4,19 +4,19 @@ import {lowerBook} from "./public-lower-lessons";
 import {additionalBook as additional} from "./public-additional-lessons";
 
 // The catalogue only needs the public route metadata. The selected page loads its own lesson.
-export type LessonLink = {section:string; name:string; contents:string; start:string};
+export type LessonLink = {section:string; name:string; contents:string; start:string; sourcePath?:string};
 type Chapter = {number:string; title:string; lessons:LessonLink[]};
 export type LibraryBook = {store:string; code:string; title:string; label:string; chapters:Chapter[]};
 
 function book(store:string,code:string,title:string,label:string,names:Record<string,string>,
-  entries:readonly {section:string;name:string;path:string;anchor:string;pilot?:boolean}[]):LibraryBook {
+  entries:readonly {section:string;name:string;path:string;anchor:string;pilot?:boolean;sourcePath?:string}[]):LibraryBook {
   const chapters:Chapter[]=[];
-  for(const {section,name,path,anchor,pilot} of entries){
+  for(const {section,name,path,anchor,pilot,sourcePath} of entries){
     const number=chapterOf(section);
     if(chapters.at(-1)?.number!==number)chapters.push({number,title:names[number],lessons:[]});
     chapters.at(-1)!.lessons.push(pilot
       ?{section,name,contents:path,start:path.split("#")[0]+"#"+anchor}
-      :{section,name,contents:path+"#contents",start:path+"#"+anchor+"/60"});
+      :{section,name,contents:path+"#contents",start:path+"#"+anchor+"/60",...(sourcePath?{sourcePath}:{})});
   }
   return {store,code,title,label,chapters};
 }
@@ -33,6 +33,7 @@ export const books:LibraryBook[]=[
   book("0580","0580","IGCSE Mathematics","Core & Extended",chapters,course),
   book(additional.store,additional.code,additional.title,additional.level,additional.chapters,additional.course),
   advancedBook(advancedBooks.p1),
+  advancedBook(advancedBooks.p2),
   advancedBook(advancedBooks.p3),
   advancedBook(advancedBooks.m1),
   advancedBook(advancedBooks.s1),
@@ -46,11 +47,11 @@ export const books:LibraryBook[]=[
 export const libraryChapters=books.flatMap(book=>book.chapters.map(chapter=>({
   book,chapter,hash:"#"+book.store+"/"+chapter.number
 })));
-export const lessonCount=libraryChapters.reduce((n,{chapter})=>n+chapter.lessons.length,0);
+export const lessonCount=libraryChapters.reduce((n,{chapter})=>n+chapter.lessons.filter(l=>!l.sourcePath).length,0);
 
-export function findLessons(query:string){
+export function findLessons(query:string,currentBook?:string){
   const terms=query.trim().toLowerCase().match(/stage\s+\d+\b|\S+/g)??[];
-  return libraryChapters.flatMap(({book,chapter,hash})=>{
+  const matches=libraryChapters.flatMap(({book,chapter,hash})=>{
     const label=[book.code,book.title,book.label,chapter.title].join(" ").toLowerCase();
     const lessons=chapter.lessons.filter(({section,name})=>{
       const text=label+" "+section.toLowerCase()+" "+name.toLowerCase();
@@ -61,5 +62,19 @@ export function findLessons(query:string){
       });
     });
     return lessons.length?[{book,chapter,hash,lessons}]:[];
+  });
+  // Deduplicate after matching so an explicit book or section number always wins.
+  const preferred=new Map<string,LessonLink>();
+  for(const {book,lessons} of matches)for(const lesson of lessons){
+    const canonical=lesson.sourcePath?lesson.sourcePath+"#contents":lesson.contents;
+    const existing=preferred.get(canonical);
+    if(!existing||book.store===currentBook||(existing.sourcePath&&currentBook!=="9709.p2")){
+      preferred.set(canonical,lesson);
+    }
+  }
+  const visible=new Set(preferred.values());
+  return matches.flatMap(group=>{
+    const lessons=group.lessons.filter(l=>visible.has(l));
+    return lessons.length?[{...group,lessons}]:[];
   });
 }
