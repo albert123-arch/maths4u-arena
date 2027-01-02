@@ -2,12 +2,12 @@ import { db } from "./prisma";
 import { ensure } from "./errors";
 import type { coachingTurn, PilotId } from "./tutor-coach";
 
-type Turn = ReturnType<typeof coachingTurn>;
+type Turn = Pick<ReturnType<typeof coachingTurn>, "read"> & { body: object };
 const featureKey = "arena.tutor";
 
 // One server-side reservation per click, shared by lesson and practice across
 // processes. Keep the reservation on timeout, refusal or an unknown outcome.
-export async function reserveTutorRequest(user: string, uid: PilotId, request: string, now: number) {
+export async function reserveTutorRequest(user: string, uid: PilotId | `further-${string}`, request: string, now: number) {
   const start = new Date(now);
   start.setUTCHours(0, 0, 0, 0);
   return db().$transaction(async tx => {

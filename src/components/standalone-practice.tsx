@@ -74,7 +74,8 @@ export function StandalonePractice({ data, shared, courses, tutor, sessionReady,
         {practiceChapters.map(c=><option key={c.slug} value={c.slug}>{c.title}</option>)}
       </Select>
     </header>
-    {!!tutor?.length && actor && !lens && !shared && sessionReady && <TutorPractice items={tutor}/>}
+    {(!!tutor?.length || actor?.furtherTutor) && actor && !lens && !shared && sessionReady &&
+      <TutorPractice items={tutor ?? []} further={!!actor.furtherTutor}/>}
     {data && selection && <fieldset className={styles.filters} data-shared={!selection.paper} disabled={pending} aria-label="Choose practice questions">
       <label><span>Topic</span>
         <Select value={selection.topic} onChange={e => change("topic", e.target.value)}>

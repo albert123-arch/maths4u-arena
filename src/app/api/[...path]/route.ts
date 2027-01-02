@@ -51,6 +51,7 @@ import { checkInvestigation } from "@/lib/number-path-check";
 import { checkPilotStep } from "@/lib/lesson-pilot-check";
 import { checkMeasurement } from "@/lib/measurement-check";
 import { inRequestView, requestView, rolePreview } from "@/lib/request-view";
+import { grant as tutorGrant } from "@/lib/tutor-access";
 import { resolveRequestView, guardViewRequest, enterView, exitView, touchView } from "@/lib/view-lens";
 import { previewMaterial, checkPreview } from "@/lib/view-preview";
 import { studentDashboard, teacherDashboard, teacherDashboardCounts, adminDashboard } from "@/lib/dashboards";
@@ -136,7 +137,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       ensure(request.headers.get("origin") === expectedOrigin, 403, "INVALID_ORIGIN");
       if (!route.startsWith("files")) {
         ensure(request.headers.get("content-type")?.startsWith("application/json"), 415, "JSON_REQUIRED");
-        try { input = JSON.parse((await boundedBody(request, route === "tutor/pilot" ? 1024 : 2 * 1024 * 1024)).toString() || "{}"); }
+        try { input = JSON.parse((await boundedBody(request, route.startsWith("tutor/") ? 1024 : 2 * 1024 * 1024)).toString() || "{}"); }
         catch (e) { if (e instanceof AppError) throw e; throw new AppError(400, "INVALID_JSON"); }
       }
     }
@@ -168,7 +169,15 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
         archiveNavigation(user, !!lens || !!request.headers.get("x-arena-view")).catch(() => ({ examArchive: false })),
         canOpenPresentations(user, !!lens || !!request.headers.get("x-arena-view")).catch(() => false),
       ]);
-      return json({ user, lens, ...archive, presentations }, 200, { "Cache-Control": "private, no-store" });
+      const furtherTutor = !!tutorGrant(requestView(), Date.now())?.courses.includes("9231");
+      return json({ user: user && furtherTutor ? { ...user, furtherTutor: true } : user, lens, ...archive, presentations }, 200, { "Cache-Control": "private, no-store" });
+    }
+    if (route === "tutor/further/open" && method === "POST") {
+      const view = requestView();
+      const headers = { "Cache-Control": "private, no-store" };
+      if (!tutorGrant(view, Date.now())?.courses.includes("9231")) return json(null, 200, headers);
+      const { openFurther } = await import("@/lib/tutor-further");
+      return json(await openFurther(view, tokenFrom(request), input), 200, headers);
     }
     if (route === "view/enter" && method === "POST") return json(await enterView(input));
     if (route === "view/exit" && method === "POST") return json(await exitView());
@@ -403,6 +412,10 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
 
     if(route==='task-reports/context'&&method==='GET'){const q=Object.fromEntries(url.searchParams);delete q.lang;return json(await taskReportContext(actor,q));}
     if(route==='task-reports'&&method==='POST'){ensure(JSON.stringify(input).length<=8000,413,'BODY_TOO_LARGE');return json(await createTaskReport(actor,input),201);}
+    if (route === "tutor/further/ask" && method === "POST") {
+      const { askFurther } = await import("@/lib/tutor-further");
+      return json(await askFurther(requestView(), tokenFrom(request), input), 200, { "Cache-Control": "private, no-store" });
+    }
     if (route === "tutor/pilot" && method === "POST") {
       const { pilot } = await import("@/lib/tutor-pilot");
       const result = await pilot.ask(requestView(), tokenFrom(request), input);
@@ -410,9 +423,9 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
     }
     if (route === "admin/tutor-release" && method === "POST") {
       admin(actor);
-      ensure(JSON.stringify(input) === '{"check":"both"}', 400, "INVALID_INPUT");
+      const check = z.object({ check: z.enum(["both","9231"]) }).strict().parse(input);
       const { checkTutorRelease } = await import("@/lib/tutor-pilot");
-      return json(await checkTutorRelease(requestView()), 200, { "Cache-Control": "private, no-store" });
+      return json(await checkTutorRelease(requestView(), check.check === "9231"), 200, { "Cache-Control": "private, no-store" });
     }
     if(route==='admin/tutor-simulation'&&method==='POST'){
       admin(actor);

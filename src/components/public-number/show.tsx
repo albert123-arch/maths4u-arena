@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import type {PilotItem} from "@/lib/tutor-coach";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {chapterOf,inPure2,lessonBook,readingLinks,sectionIndex,type Deck} from "@/lib/public-lesson";
@@ -82,6 +83,8 @@ function useTimer(){
     </div>
   </div>};
 }
+
+const FurtherHelp = dynamic(() => import("../further-tutor").then(m => m.FurtherHelp));
 
 export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotItem}){
   const inP2=useSyncExternalStore(watch,pure2View,()=>false);
@@ -288,6 +291,8 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
             <div className={s.actions}><button onClick={()=>open("plan")}>60 min plan</button><button onClick={()=>open("list")}>Questions</button>
               <button onClick={()=>go(-1)}>Chapter</button></div>
           </div>:<Question card={q} tutor={tutor?.uid===id && tutor.card.n===n ? tutor : undefined} attempt={attempt} patch={patch} check={checks} marked={marks.includes(n)} toggle={()=>toggle(n)}/>}
+          {q && code === "9231" && !(checks && tutor?.uid === id && tutor.card.n === n) &&
+            <FurtherHelp source={{ kind: "lesson", id }} n={n}/>}
         </article>
         <Board card={current} pad={pad} change={updatePad} panel={open}/>
       </div>

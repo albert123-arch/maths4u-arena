@@ -9,7 +9,7 @@ export const LocaleContext = createContext<"ru" | "en">("en");
 export function InitialLocale({ locale, children }: { locale: "ru" | "en"; children: ReactNode }) {
   return <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>;
 }
-export const ActorContext = createContext<Actor | null>(null);
+export const ActorContext = createContext<(Actor & { furtherTutor?: true }) | null>(null);
 export const PublicLocaleContext = createContext<"en" | "ru" | null>(null);
 export function useLocale() { const lang = useContext(LocaleContext); return { lang, t: (ru: string, en: string) => lang === "ru" ? ru : en }; }
 export const errorLabels: Record<string, [string, string]> = {

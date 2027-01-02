@@ -7125,3 +7125,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 
 - Added an explicit owner check for the two approved cards. It checks the current recipient against the database, both course scopes, lesson visibility and reviewed versions. No learner login, session ticket or submitted work is used. The two fixed example steps use the owner’s usage reservations, once per card and grant. The check does not grant access or simulate a student session.
 - 30 focused tests passed. Mocked Responses requests covered both lessons and both Practice cards, with separate tickets. The owner check refused an incorrect owner, preview, missing lesson and renamed recipient. Repeating the check did not issue more requests. Focused TypeScript, ESLint and whitespace checks passed.
+
+## 2027-01-02 · Further Mathematics tutor access
+
+- Extended the existing individual grant to 226 interactive 9231 lessons and their 6,780 questions. Practice can open any of the four papers, select a lesson and question and return to the same question on the correct route. The reading and bank views use the current public original version. The two original pilot cards retain their specific steps. Quotas, eligibility, grading and archived content rules remain in place.
+- The local snapshot matched 4,273 public bank questions to the 226 lesson topics. Both interactive entry points passed for every lesson. Checked 10,513 KaTeX expressions in the local teaching resources. All 33 focused tests, ESLint, Webpack, TypeScript and the standalone packaging check passed.
+- Local Chrome with synthetic sessions at 375 and 1280 px covered all four papers, Practice links, topic and bank help, guest and preview denial, retaining an answer and returning to the lesson. Opening the bank no longer prepares tickets for collapsed questions. Across the same bank and reader checks the number of tutor requests fell from 108 to 36. The server counts actual AI requests separately.

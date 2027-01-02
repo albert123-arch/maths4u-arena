@@ -25,6 +25,7 @@ import type { TeacherTaskPreviewDto } from "@/lib/teacher-task-preview-model";
 import { answerFormat, questionTitle } from "@/lib/square-presentation";
 import { isExamQuestion, type QuestionActivity } from "@/lib/question-viewer-model";
 
+import { FurtherHelp } from "./further-tutor";
 import type { QuadraticTopic, SquareQuestion, SquareQuestionSummary, CheckResult, CheckEvent } from "@/lib/square-model";
 
 function QuestionPartMarks({ parts }: { parts?: SquareQuestion["partMarks"] }) {
@@ -226,6 +227,8 @@ function SquareQuestionForm({ q, enabled, onResult, topic, reportReady, heading,
       {!q.rotationGrid && q.fields.some(f => f.type !== "choice" && !f.probabilityDiagram && !f.statisticsChart) && <details className="square-format"><summary>{t("Полная справка по вводу ответов", "Full answer-format guide")}</summary><p>{t("Точные числа: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Множества: {1,4}. Интервалы: (3,5]; круглая скобка исключает границу. Бесконечность: inf, объединение: U, нет решений: empty. Пары и тройки координат разделяйте точкой с запятой. Выражения: 2x^2+3x-1; уравнения: x^2=3x+1 или многочлен, равный нулю. Множители: x-1 ; x+2. Дробь с параметром: числитель ; знаменатель. Целые числа перечисляйте списком.", "Exact numbers: 3/2, sqrt(5), 2-sqrt(3), pi/6, 3*pi/2. Sets: {1,4}. Intervals: (3,5]; a round bracket excludes the endpoint. Infinity: inf; union: U; no solutions: empty. Separate coordinate pairs or triples with semicolons. Expressions: 2x^2+3x-1; equations: x^2=3x+1 or the polynomial equal to zero. Factors: x-1 ; x+2. Parameter fraction: numerator ; denominator. List integer answers individually.")}</p></details>}
       {!yearSeven && checkAnswer}
     </form>}
+    {actor?.furtherTutor && !lens && topic.packageKey?.startsWith("9231-") &&
+      <FurtherHelp source={{kind:"reader", id:topic.lessonId, uid:q.uid, version:topic.version}}/>}
     {q.fields.some(f=>f.drawing) && <p className="muted">Arena checks the drawing. Method marks require review.</p>}
     <ErrorNotice error={error} />
     <div className="square-result">{result && <Feedback kind={result.correct ? "correct" : result.valid ? "again" : "format"}>{result.correct ? t("Все итоговые ответы верны.", "All final answers are correct.") + (helpUsed ? t(" Теперь попробуйте новый вариант без помощи.", " Now try a fresh variant without help.") : t(" Переходите дальше или вернитесь позже для повторения.", " Try the next step or return later for review.")) : result.valid ? t("Проверьте поля с отметкой «Попробуйте ещё».", "Look at the fields marked ‘Look again’, then try again.") : q.fields.some(field => field.answerRequirement) ? t("Проверьте отмеченные поля. Ответ пока не оценён.", "Check the marked fields. No result has been recorded.") : t("Некоторые ответы не удалось прочитать. Проверьте формат в отмеченных полях; результат ещё не записан.", "Some answers could not be read. Check the marked fields; no result has been recorded yet.")}</Feedback>}</div>
