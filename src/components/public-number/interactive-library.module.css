@@ -23,7 +23,10 @@
 .page{overflow-wrap:anywhere}
 .page .chapter{font:700 17px/1.4 var(--font-inter),sans-serif;color:var(--muted);margin:25px 0 8px}
 .book .lessons{padding:0;list-style:none}
-.lessons li{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:74px;border-bottom:1px solid var(--edge)}
+.book .hint{font-size:15px;color:var(--muted);margin:0 0 10px}
+.book .resume{display:grid;gap:5px;padding:15px 18px;background:var(--tint);color:var(--deep);text-decoration:none;border-radius:9px}
+.book .resume:hover span:last-child{text-decoration:underline}
+.lessons li{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:74px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
 .lessons li:focus-within,.lessons li:hover{background:var(--soft)}
 .lessons .name{
   flex:1;display:grid;align-items:baseline;grid-template-columns:60px 1fr;gap:12px;
@@ -32,12 +35,13 @@
 }
 .lessons .name:hover{color:var(--deep)}
 .lessons .name b{color:var(--jade);font-variant-numeric:lining-nums}
-.lessons .play{
+.lessons .play,.lessons .practice{
   display:inline-flex;gap:6px;align-items:center;justify-content:center;flex-shrink:0;
   min-height:44px;padding:8px 12px;border:1px solid var(--edge);border-radius:7px;
   font-size:15px;white-space:nowrap;text-decoration:none
 }
-.lessons .play:hover,.lessons .play:focus-visible{background:var(--deep);color:var(--on)}
+.lessons .play{background:var(--tint);border-color:var(--tint);color:var(--deep)}
+.lessons :is(.play,.practice):is(:hover,:focus-visible){background:var(--deep);color:var(--on)}
 .results p{color:var(--muted);margin:12px 0}
 .results h3 button{border:none;padding:8px 0;min-height:44px;text-align:left;color:var(--deep);margin-top:12px}
 .plain{max-width:860px;padding:24px;margin:auto}
@@ -60,8 +64,8 @@
 @media(max-width:600px){
   .book .page h2{font-size:29px}
   .book .page{padding:15px}
-  .lessons li{gap:6px}
-  .lessons .name{grid-template-columns:40px 1fr;gap:6px;font-size:18px}
-  .lessons .play{padding:6px;gap:3px;font-size:13px}
+  .lessons li{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:13px 0}
+  .lessons .name{grid-column:1/-1;grid-template-columns:minmax(40px,auto) 1fr;gap:6px;font-size:19px;padding:0;min-height:44px;align-content:center}
+  .lessons .play,.lessons .practice{padding:6px;gap:3px;font-size:15px}
   .lessons .play svg{width:15px}
 }

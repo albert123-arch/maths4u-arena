@@ -10,6 +10,7 @@ import {isPrimeModel,primeLabs} from "@/lib/public-prime-tools";
 import {isPowerModel,powerLabs} from "@/lib/public-power-tools";
 import {activities,isActivity} from "@/lib/public-activities";
 import {DeckContext} from "./deck-context";
+import {rememberChapter} from "./lesson-links";
 import {Text} from "./text";
 import { Book, palettes, Theme, type Visit } from "./book";
 import { Board, type Pad } from "./board";
@@ -135,7 +136,9 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
       Object.values(pads).some(p=>p.note?.trim()||p.drawing?.length);
     if(draft&&!window.confirm("Leave this lesson? Answers, notes and drawings from this session will be lost.")){
       event.preventDefault();
+      return false;
     }
+    return true;
   }
   const home=<Link href="/" prefetch={false} onNavigate={leaveLesson} className={s.home}>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>
@@ -179,6 +182,9 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
       if(route?.n){
         stored.last=route;
         try{saveProgress(key,sharedView,stored);}catch{/* Use memory only. */}
+        rememberChapter("#"+store+"/"+chapter);
+        try{sessionStorage.setItem("arena.public.recent."+store,section+"/"+(route.full?"full":"60")+"/"+route.n);}
+        catch{/* Resume inside the lesson still uses its own settings. */}
       }
       configure(stored);open(null);
       window.scrollTo(0,0);
@@ -187,7 +193,7 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
     sync();document.addEventListener("fullscreenchange",size);
     window.addEventListener("hashchange",sync);
     return ()=>{document.removeEventListener("fullscreenchange",size);window.removeEventListener("hashchange",sync);};
-  },[allNumbers,deck,key,themeKey,sharedView]);
+  },[allNumbers,deck,key,themeKey,sharedView,store,chapter,section]);
   useEffect(()=>{
     const d=modal.current;
     if(!d)return;
@@ -260,7 +266,7 @@ export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotIt
     }
   }
   return <DeckContext.Provider value={deck}><div ref={shell} data-palette={palette} className={s.shell}>
-    {!visit?<Book go={go} shortcuts={shortcuts} theme={theme} last={settings.last} marks={marks} toggle={toggle}/>:<main className={s.stage} data-focus={fallback}>
+    {!visit?<Book go={go} leave={leaveLesson} shortcuts={shortcuts} theme={theme} last={settings.last} marks={marks} toggle={toggle}/>:<main className={s.stage} data-focus={fallback}>
       <header className={s.head}>
         <button aria-label="Chapter and lesson menu" onClick={()=>open("contents")}>☰ <span>{code}</span></button>
         <div className={s.identity}><small>Public lesson · {section}</small><b>{lessonName}</b></div>

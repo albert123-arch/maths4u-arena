@@ -2,18 +2,15 @@
 
 import Link from "next/link";
 import {useRef,useState,useSyncExternalStore} from "react";
-import {books,findLessons,lessonCount,libraryChapters,type LessonLink} from "@/lib/interactive-lessons";
+import {books,findLessons,lessonCount,libraryChapters,resumeLesson} from "@/lib/interactive-lessons";
+import {lastBook,LessonRows,rememberChapter} from "./lesson-links";
 import {palettes,Spiral,Theme} from "./book";
 import s from "./show.module.css";
 import c from "./interactive-library.module.css";
 
-const lastBook="arena.public.library.chapter";
 const empty=()=>"";
 function read(key:string){
   try{return localStorage.getItem(key)??"";}catch{return "";}
-}
-function save(key:string,value:string){
-  try{localStorage.setItem(key,value);}catch{/* Navigation still works without storage. */}
 }
 function watch(refresh:()=>void){
   window.addEventListener("hashchange",refresh);
@@ -27,19 +24,8 @@ function selection(){
   return location.hash||read(lastBook);
 }
 
-function LessonRows({lessons,hash}:{lessons:LessonLink[];hash:string}){
-  return <ol className={c.lessons}>
-    {lessons.map(l=><li key={l.contents}>
-      <Link className={c.name} href={l.contents} prefetch={false} onClick={()=>save(lastBook,hash)}>
-        <b>{l.section}</b><span>{l.name}</span>
-      </Link>
-      <Link className={c.play} href={l.start} prefetch={false} onClick={()=>save(lastBook,hash)}
-        aria-label={"Start "+l.name+" · 60 min"}>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 3v18l14-9Z"/></svg>
-        60 min
-      </Link>
-    </li>)}
-  </ol>;
+function recent(store:string){
+  try{return sessionStorage.getItem("arena.public.recent."+store)??"";}catch{return "";}
 }
 
 export function InteractiveLibrary(){
@@ -47,6 +33,7 @@ export function InteractiveLibrary(){
   const {book,chapter,hash}=libraryChapters.find(item=>item.hash===selected)??libraryChapters[0];
   const index=book.chapters.indexOf(chapter);
   const [query,setQuery]=useState("");
+  const [limit,setLimit]=useState(10);
   const input=useRef<HTMLInputElement>(null);
   const results=query.trim()?findLessons(query,book.store):null;
   const count=results?.reduce((n,g)=>n+g.lessons.length,0)??0;
@@ -54,11 +41,11 @@ export function InteractiveLibrary(){
   const stored=useSyncExternalStore(watch,()=>read(themeKey),empty);
   const [themes,setThemes]=useState<Record<string,string>>({});
   const palette=themes[themeKey]??(palettes.includes(stored)?stored:palettes[0]);
-  const first=chapter.lessons[0];
+  const resume=resumeLesson(book,useSyncExternalStore(watch,()=>recent(book.store),empty));
 
   function choose(fragment:string){
     setQuery("");
-    save(lastBook,fragment);
+    rememberChapter(fragment);
     location.hash=fragment;
     window.scrollTo(0,0);
   }
@@ -67,7 +54,7 @@ export function InteractiveLibrary(){
   }
   function change(value:string){
     setThemes(previous=>({...previous,[themeKey]:value}));
-    save(themeKey,value);
+    try{localStorage.setItem(themeKey,value);}catch{/* Keep the in-memory choice. */}
   }
   return <div className={s.shell+" interactive-library-screen"} data-palette={palette}>
     <main className={s.library}>
@@ -75,13 +62,13 @@ export function InteractiveLibrary(){
         <aside className={c.index}>
           <nav className={c.home} aria-label="Learning shortcuts">
             <Link href="/" prefetch={false}>← Home</Link>
-            <Link href="/practice" prefetch={false}>Practice →</Link>
+            <Link href="/practice" prefetch={false}>All practice →</Link>
           </nav>
           <div className={s.kicker}>Public library · {lessonCount} lessons</div>
           <h1>Interactive Lessons</h1>
           <div className={c.search}>
-            <input type="search" ref={input} placeholder="Find a course or lesson" aria-label="Search all lessons"
-              value={query} onChange={e=>setQuery(e.target.value)}/>
+            <input type="search" ref={input} placeholder="Topic, course or lesson number" aria-label="Search all lessons"
+              value={query} maxLength={120} onChange={e=>{setQuery(e.target.value);setLimit(10);}}/>
             {query&&<button onClick={()=>{setQuery("");input.current?.focus();}} aria-label="Clear search">×</button>}
           </div>
           <nav className={c.books} aria-label="Courses">
@@ -105,11 +92,13 @@ export function InteractiveLibrary(){
             <div className={s.actions}><Spiral/><Theme value={palette} change={change}/></div>
           </div>
           {results?<div className={c.results}>
-            <p role="status">{count?count+(count===1?" lesson found":" lessons found"):"No lessons found. Try a course code or a topic."}</p>
-            {results.map(group=><section key={group.hash}>
-              <h3><button onClick={()=>choose(group.hash)}>{group.book.title} · {group.chapter.number} · {group.chapter.title} →</button></h3>
+            <p role="status">{count?count+(count===1?" lesson found":" lessons found"):"No lessons found. Try “Year 7 symmetry” or “FP1 6.1”."}</p>
+            {results.slice(0,limit).map(group=><section key={group.hash}>
+              <h3><button onClick={()=>choose(group.hash)}>{group.book.code} · {group.book.title} · Chapter {group.chapter.number} · {group.chapter.title} →</button></h3>
               <LessonRows lessons={group.lessons} hash={group.hash}/>
             </section>)}
+            {results.length>limit&&<button onClick={()=>setLimit(limit+10)}>Show more chapters</button>}
+            {!count&&<button onClick={()=>choose(hash)}>Back to {book.title}</button>}
           </div>:<>
             <div className={s.jump}>
               <button aria-label="Previous chapter" disabled={index===0} onClick={()=>turn(index-1)}>←</button>
@@ -118,14 +107,12 @@ export function InteractiveLibrary(){
               </select>
               <button aria-label="Next chapter" disabled={index===book.chapters.length-1} onClick={()=>turn(index+1)}>→</button>
             </div>
-            <div className={s.quick}>
-              <div>
-                <div className={s.kicker}>Quick start · 60 min</div>
-                <h3>{first.section} {first.name}</h3>
-              </div>
-              <Link className={s.solid} href={first.start} prefetch={false} onClick={()=>save(lastBook,hash)}>Start lesson →</Link>
-            </div>
-            <h3 className={c.chapter} aria-live="polite">{chapter.number} · {chapter.title}</h3>
+            {resume&&<Link className={c.resume} href={resume.href} prefetch={false} onClick={()=>rememberChapter(resume.hash)}>
+              <span className={s.kicker}>Resume · Question {resume.number}</span>
+              <span>{resume.lesson.section} {resume.lesson.name} →</span>
+            </Link>}
+            <h3 className={c.chapter} aria-live="polite">Chapter {chapter.number} · {chapter.title}</h3>
+            <p className={c.hint}>Practice opens the matching course topic.{book.code==="0862"?" Its number may differ from the book.":""}</p>
             <LessonRows lessons={chapter.lessons} hash={hash}/>
           </>}
         </section>

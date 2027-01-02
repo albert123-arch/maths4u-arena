@@ -57,6 +57,53 @@ for(const width of [375,1280]){
   test.describe("Public lessons directory at "+width,()=>{
     test.use({viewport:{width,height:850},hasTouch:width===375});
 
+    test("Year 7 can find symmetry, start or practise without passing the chapter list",async({page,context,baseURL})=>{
+      await localOnly(context,baseURL);
+      const errors:string[]=[];
+      page.on("pageerror",error=>errors.push(error.message));
+      await page.setViewportSize({width,height:812});
+      const title="Identifying the symmetry of 2D shapes";
+      const symmetry="/lessons/0862/stage-7/identifying-the-symmetry-of-2d-shapes";
+      const practice="/courses/maths4u-0862-stage-7/topics/lower-0862-s7-polygons-symmetry#practice";
+      await page.goto("/lessons/0862/stage-7#contents");
+      const launch=page.getByRole("button",{name:"Start lesson →",exact:true});
+      const direct=page.getByRole("link",{name:"Practice",exact:true});
+      await expect(launch).toBeInViewport();
+      await expect(direct).toBeInViewport();
+      await page.getByRole("button",{name:/Browse chapters/}).click();
+      await expect(page.getByRole("heading",{name:"Chapters",exact:true})).toBeInViewport();
+      await page.getByRole("button",{name:/Back to top/}).click();
+      await expect(launch).toBeInViewport();
+      const finder=page.getByRole("searchbox",{name:"Search lessons and questions"});
+      await finder.fill("Year 7 symmetry");
+      await expect(page.getByRole("link",{name:"Practice · 8.1 "+title})).toHaveAttribute("href",practice);
+      await page.getByRole("link",{name:"8.1 "+title,exact:true}).click();
+      await expect(page).toHaveURL(symmetry+"#contents");
+      await expect(launch).toBeInViewport();
+      await expect(direct).toBeInViewport();
+      await expect(direct).toHaveAttribute("href",practice);
+      await launch.click();
+      await launch.click();
+      await expect(page).toHaveURL(symmetry+"#show/60/1");
+      await page.getByRole("button",{name:"Close lesson"}).click();
+      await page.getByRole("link",{name:"Interactive Lessons"}).click();
+      const resume=page.getByRole("link",{name:/Resume · Question 1/});
+      await expect(resume).toHaveAttribute("href",symmetry+"#show/60/1");
+      await resume.click();
+      await expect(page).toHaveURL(symmetry+"#show/60/1");
+      await page.goto("/lessons#0862.s7/8");
+      await page.getByRole("searchbox",{name:"Search all lessons"}).fill("Year 7 8.1");
+      await expect(page.getByRole("status")).toHaveText("1 lesson found");
+      await fits(page);
+      await page.getByRole("link",{name:"Practice · 8.1 "+title}).click();
+      await expect(page).toHaveURL(practice);
+      await expect(page.locator('a[href="#practice"][aria-current="location"]').first()).toBeVisible();
+      await expect(page.getByText("Question 1 of 24",{exact:true}).first()).toBeInViewport();
+      await expect(page.getByRole("button",{name:"Check answer",exact:true}).first()).toBeInViewport();
+      await fits(page);
+      expect(errors).toEqual([]);
+    });
+
     test("lesson exits keep the current question and separate Home from the book",async({page,context,baseURL})=>{
       await localOnly(context,baseURL);
       const url="/lessons/9231/fp1/vector-fundamentals";
@@ -78,6 +125,9 @@ for(const width of [375,1280]){
       await expect(home).toBeInViewport();
       await expect(page.getByRole("link",{name:"Interactive Lessons",exact:true})).toHaveAttribute("href","/lessons#9231.fp1/6");
       await fits(page);
+      page.once("dialog",dialog=>dialog.dismiss());
+      await page.getByRole("link",{name:"Practice",exact:true}).click();
+      await expect(page).toHaveURL(url+"#contents");
       await page.getByRole("button",{name:/Resume 60 min · Question 16/}).click();
       await expect(answer).toHaveValue("3");
       await expect(page.getByLabel("Colour theme")).toHaveValue("Night");

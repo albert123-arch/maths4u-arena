@@ -303,7 +303,7 @@ export function publicLessonsFor(topicId:string){
 }
 type NumberReviewReader="number-classify"|"number-factors"|"number-prime-products"|"powers-mixed";
 export type Section={reading?:typeof powerReaders[number]|keyof typeof pathLessons|NumberReviewReader|LowerReader;title:string;min:number;start:number;picks:number[];aim:string};
-type LessonEntry=typeof course[number]|LowerLesson|AdditionalLesson|AdvancedLesson;
+export type LessonEntry=typeof course[number]|LowerLesson|AdditionalLesson|AdvancedLesson;
 export type Deck=LessonEntry & {
   reader:string; groups:Section[]; fullLesson:readonly Card[]; hour:number[]; allNumbers:number[];
   intro:Card; hook:string; objective:string; success:string; codes:string; homework:string;
@@ -334,12 +334,16 @@ export function readingLinks(deck:Deck,group:Section){
   const summary=reader.startsWith(topicBase+"number-");
   return {reader,revision:reader+(summary?"?view=number-summary":"?view=revision")};
 }
+export function lessonReader(lesson:LessonEntry & {sourcePath?:string}){
+  if("paper" in lesson)return advancedReaderPath(lesson.sourcePath?"p3":lesson.paper,lesson.topic);
+  if("programme" in lesson)return additionalReaderPath(lesson.topic);
+  if("stage" in lesson)return lowerReaderPath(lesson.topic);
+  return topicBase+(lesson.id==="roots"||Object.hasOwn(pathLessons,lesson.topic)?"":"number-")+lesson.topic;
+}
 export function assemble(lesson:LessonEntry,groups:Section[],cards:readonly Card[],
   intro:Pick<Card,"model"|"seed">,words:Pick<Deck,"hook"|"objective"|"success"|"codes"|"homework"|"examples"|"notes">):Deck{
   return {...lesson, ...words, groups, fullLesson:cards, allNumbers:cards.map(q=>q.n),
     hour:groups.flatMap(g=>g.picks),intro:{...cards[0],n:0,...intro},
-    reader:"paper" in lesson?advancedReaderPath(lesson.paper,lesson.topic):
-      "programme" in lesson?additionalReaderPath(lesson.topic):
-      "stage" in lesson?lowerReaderPath(lesson.topic):topicBase+(lesson.id==="roots"||Object.hasOwn(pathLessons,lesson.topic)?"":"number-")+lesson.topic};
+    reader:lessonReader(lesson)};
 }
 export const sectionIndex=(groups:Section[],n:number)=>Math.max(0,groups.filter(g=>g.start<=n).length-1);
