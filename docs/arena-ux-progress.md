@@ -7054,3 +7054,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 7, row 2 · §2.6. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Recomputed signs at integer, fractional and trigonometric inputs, checked midpoint bounds and counted crossings by factorisation and derivative minima. Source checked against P3 commit 5b18246d. Compared 34,290 other prompts and 10 bank files. Checked 444 SVG states, 87 Night settings, 37 touch positions and 133 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 198 native tests and 14 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 6.2 Limits of the sign-change test
+
+- Share P3 6.2 in the Pure 2 book. The sign test requires continuity. Movable endpoints expose touches, multiple crossings and invalid brackets at excluded inputs. Open at `/lessons/9709/p3/sign-change-limits?book=9709.p2`.
+- 9709 Pure 2 table 7, row 2 · §2.6. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Checked multiplicities, real zeros against original denominators, logarithm domains, gap limits and sign tables independently. Source checked against P3 commit 9f4d5602. Compared 34,290 other prompts and 10 bank files. Checked 540 SVG states, 95 Night settings, 45 touch positions and 113 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 198 native tests and 14 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
