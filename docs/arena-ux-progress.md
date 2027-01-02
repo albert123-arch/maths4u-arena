@@ -7012,3 +7012,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 5, row 4 · §2.4. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Verified point membership before solving for the linear term in a small displacement. Checked the horizontal and vertical tangent systems separately, factored the crossing and reconstructed each normal. Source checked against P3 commit 2be3e139. Compared 34,170 other prompts and 10 bank files. Checked 1,278 SVG states, 145 Night settings, 94 touch positions and 184 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 191 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 4.4 Parametric differentiation
+
+- The P3 inverse tangent derivative at Q15 exceeds Pure 2. The new task compares signed exponential rates at a common time. The other 29 questions, all six examples, five models, notes and independent tasks use the original objects or text. Open at `/lessons/9709/p2/parametric`.
+- 9709 Pure 2 table 5, row 4 · §2.4. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Differentiated the coordinates independently, tested parameter restrictions and repeated visits, and verified tangent and normal directions. Confirmed the revised slope by a centred chord. P3 d3d476a2 remains intact. Compared 34,200 other prompts and 10 bank files. Checked 852 SVG states, 121 Night settings, 71 touch positions and 179 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 192 native tests and 12 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.

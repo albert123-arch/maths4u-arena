@@ -325,6 +325,7 @@ import {s2ApproximateCountsDeck} from "../../src/lib/public-s2-approximating-tes
 import {s2MeanTestDeck} from "../../src/lib/public-s2-testing-a-population-mean-deck";
 import {s2ErrorTypesDeck} from "../../src/lib/public-s2-types-of-error-deck";
 import {s2ErrorProbabilitiesDeck} from "../../src/lib/public-s2-error-probabilities-and-power-deck";
+import {p2ParametricDeck} from "../../src/lib/public-p2-parametric-deck";
 import {p2ElementaryDerivativesDeck} from "../../src/lib/public-p2-elementary-derivatives-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
@@ -3164,6 +3165,56 @@ test("9709 P2 4.1 touch compares slopes without inverse tangent and recovers fro
   await expect(svg.locator("[data-secondary]")).toHaveCount(1);
   await expect(lab.locator("[data-gradient-report]")).toContainText("Gradient = 0.");
   await expect(lab).not.toContainText(/inverse tangent|arctan/i);
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p2ParametricDeck,"Question 1 of 30",[
+  [1,[4,1,0,2],/Different arrival times/],
+  [6,[0,0,1,2],/Vertical tangent/],
+  [11,[0,1,0,2],/Gradient = -2/],
+  [16,[6,1,1,2],/Horizontal tangent/],
+  [21,[4,1,1,2],/Gradient = 2/]
+]);
+
+test("9709 P2 4.4 touch reverses one exponential rate and checks the two visits",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(p2ParametricDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p2ParametricDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  const report=lab.locator("[data-param-report]");
+  await visit(15);
+  await touch(220);
+  await expect(report).toContainText("Gradient = -2.");
+  await tap("Reverse sign");
+  await expect(report).toContainText("Gradient = 2.");
+  await visit(21);
+  await touch(220);
+  await expect(report).toContainText("Vertical tangent.");
+  await touch(50+340/6);
+  await expect(report).toContainText("Gradient = -1.");
+  await touch(390-340/6);
+  await expect(report).toContainText("Gradient = 1.");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

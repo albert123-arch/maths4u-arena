@@ -839,7 +839,9 @@ export const advancedLessons:AdvancedLesson[]=[
   {programme:"9709",paper:"s2",section:"5.8",name:"Error probabilities and power",
     path:"/lessons/9709/s2/error-probabilities-and-power",id:"s2ErrorProbabilities",anchor:"show",topic:"error-probabilities-and-power"},
   {programme:"9709",paper:"p2",section:"4.1",name:"Elementary derivatives and the chain rule",
-    path:"/lessons/9709/p2/elementary-derivatives",id:"p2ElementaryDerivatives",anchor:"show",topic:"elementary-derivatives"}
+    path:"/lessons/9709/p2/elementary-derivatives",id:"p2ElementaryDerivatives",anchor:"show",topic:"elementary-derivatives"},
+  {programme:"9709",paper:"p2",section:"4.4",name:"Parametric differentiation",
+    path:"/lessons/9709/p2/parametric",id:"p2Parametric",anchor:"show",topic:"parametric"}
 ];
 
 export function advancedReaderPath(paper:Paper,topic:string){
