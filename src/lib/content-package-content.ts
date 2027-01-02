@@ -732,7 +732,22 @@ const additionalMathsReleaseKeys = new Set([
   "0606-trigonometry", "0606-permutations-combinations",
 ]);
 
+// Only these intermediate M1 editions need an explicit version. The regular
+// package endpoint handles the final step, including single-step updates.
+const m1Intermediate = new Map<string, string[]>([
+  ["9709-m1-forces-and-equilibrium", ["1.1.0", "1.2.0"]],
+  ["9709-m1-kinematics", ["1.1.0"]],
+  ["9709-m1-newtons-laws", ["1.1.0", "1.2.0"]],
+  ["9709-m1-energy-work-power", ["1.1.0"]],
+]);
+
+export function nextM1Import(key: string, installedVersion: string | undefined) {
+  if (!installedVersion) return;
+  return m1Intermediate.get(key)?.find(version => bankRevision(key, version)?.previous.version === installedVersion);
+}
+
 export function selectableImportVersion(key: string, version: string) {
+  if (m1Intermediate.get(key)?.includes(version)) return !!bankRevision(key, version);
   if (key === "0580-mensuration" && version === "1.3.0") return true;
   if (!additionalMathsReleaseKeys.has(key) && !key.startsWith("0862-") && !Object.hasOwn(furtherLabEditions,key)) return false;
   return contentPackageVersions(key).some(pack => pack.version === version);

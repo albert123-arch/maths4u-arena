@@ -7149,3 +7149,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - On the public book, two presses could reach the same Start lesson button before the cover rendered. The shared handler now reads the current URL on each activation. One press still opens the cover, the second reaches the first question for the selected route, and a stale Start action cannot skip that question.
 - The new regression test failed on the old build at 375 and 1280 px and passed on the new build. All 8 timing runs reached the first question, including a 550 ms loading delay. Local checks passed for 30 native tests, 20 Chrome scenarios and 6 extra touch and desktop checks. Synthetic student and View as student sessions opened worked solutions with a simulated heartbeat. ESLint, TypeScript, the 961-page Webpack build and local health passed.
 - Increased the GitHub preview job limit from 20 to 45 minutes. A parsed YAML comparison confirmed all 26 steps, permissions and triggers stayed unchanged. No remote run, push, deployment or physical phone test.
+
+
+## 2027-01-02 · Mechanics package updates
+
+- The admin package card now shows the installed and next editions. Four 9709 M1 chapters can step through their six intermediate editions, with the same version on the preview and apply requests. Existing administrator, fingerprint, previous-edition and dry-run token checks remain in force.
+- Verified 12 ordered updates on a restored, isolated Arena database. Five M1 chapters added 418 Practice and 249 Exam-style tasks. Projectiles 1.1.1 changed only two worked solutions. All 590 existing task IDs survived, and the 685 records across 32 protected tables matched before and after. Repeat applications created no further versions.
+- Checked M1 release order, the mechanics and Projectiles suites, the two signed-coefficient corrections, TypeScript and lint. The admin component sent 24 matching requests in each mock Chrome run at 375 and 1280 px. These checks precede the live import.

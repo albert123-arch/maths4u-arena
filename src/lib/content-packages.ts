@@ -5,7 +5,7 @@ import { admin, digest, lockUser, type Actor } from "./security";
 import { ensure } from "./errors";
 import { requestView } from "./request-view";
 import { createTaskVersion, taskSchema } from "./content";
-import { bankRevision, contentPackage, contentPackages, questionPackageVersion, packageAncestors } from "./content-package-content";
+import { bankRevision, contentPackage, contentPackages, questionPackageVersion, packageAncestors, nextM1Import } from "./content-package-content";
 import type { ContentPackage, PackageQuestion } from "./content-package-schema";
 import { readPackageAssets, installPackageAssets, packageTaskAssets } from "./content-package-assets";
 import { syncEnabledCourseTree } from './course-tree';
@@ -205,6 +205,7 @@ export async function contentPackageStatus(actor:Actor){
     const state=byKey.get(p.key);
     return {key:p.key,version:p.version,fingerprint:packageFingerprint(p),title:p.chapter.title,course:p.course.title,coursePath:"/courses/"+p.course.slug,
       state:state?.state??"NOT_INSTALLED",installedVersion:state?.version??null,installedFingerprint:state?.fingerprint??null,
+      nextImportVersion:nextM1Import(p.key,state?.version),
       installedReceiptMatches:!!state&&receiptHashes.get(`pkg:${p.key}:${state.version}`)===state.fingerprint,
       lessons:p.lessons.map(l=>({id:l.id,title:l.title,path:"/courses/"+p.course.slug+"/topics/"+l.id})),
       questions:p.questions.length,exam:p.questions.filter(q=>q.collection==="exam").length,held:p.source.held,

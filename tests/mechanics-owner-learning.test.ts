@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,existsSync} from "node:fs";
-import {contentPackage,packageTopic,bankRevision,packageQuestions} from "../src/lib/content-package-content";
+import {contentPackage,packageTopic,packageAncestors,packageQuestions} from "../src/lib/content-package-content";
 import {gradeStudyCheck,studyLayout,studyCheckSolution,studyRevision} from "../src/lib/authored-study";
 import {gradeSquare,squarePublicLesson,squareHelp,squareMarkingRows} from "../src/lib/square-content";
 import {renderContent} from "../src/lib/content";
@@ -16,10 +16,21 @@ for(const chapter of ["projectiles","equilibrium"]){
  const e=JSON.parse(readFileSync(root+chapter+"-learning-v1.json","utf8")) as {questions:PackageQuestion[];retiredQuestions:string[]};
  const r=JSON.parse(readFileSync(root+chapter+"-owner-verification-v1.json","utf8"));
  const rawStudy=JSON.parse(readFileSync(root+chapter+"-study-v1.json","utf8")) as Record<string,SourceLesson>;
- const p=contentPackage("9231-mechanics-"+chapter),old=bankRevision(p.key)!.previous;
+ const p=contentPackage("9231-mechanics-"+chapter),old=packageAncestors(p).at(-1)!;
  test(chapter+": all earlier questions, IDs, historical lessons and exact progress aliases retained",()=>{
   assert.equal(p.questions.length,r.totalQuestionCount);assert.equal(e.questions.length,r.newQuestionCount);assert.equal(e.retiredQuestions.length,0);
-  for(const q of old.questions)assert.deepEqual(p.questions.find(x=>x.id===q.id),q,q.id);
+  // The first learning edition added practice. The later patch corrected
+  // two worked solutions only, independently verified in course-audit-9231.
+  const learning=chapter==="projectiles"?contentPackage(p.key,"1.1.0"):p;
+  for(const q of old.questions)assert.deepEqual(learning.questions.find(x=>x.id===q.id),q,q.id);
+  for(const q of learning.questions){
+   const current=p.questions.find(x=>x.id===q.id);
+   assert(current,q.id);
+   if(q.id==="prj9231-short-019"||q.id==="prj9231-written-010"){
+    assert.notEqual(current.solution_html,q.solution_html);
+    assert.deepEqual({...current,solution_html:q.solution_html},q,q.id);
+   }else assert.deepEqual(current,q,q.id);
+  }
   for(const l of old.lessons){assert(p.lessons.some(x=>x.id===l.id&&x.key===l.key));assert(studyLayout(l.id,old.version));}
  });
  test(chapter+": every completed lesson check, separate solution, A4 and hidden-key DTO",()=>{
@@ -49,7 +60,7 @@ test("reviewed mechanics SVG paths survive rendering without widening private/ex
 
 test("equilibrium figures label the actual supplied radii and an exact fractional width",()=>{const cases={"014":"a","019":"2a","028":"3a","032":"4 cm"};for(const [id,label]of Object.entries(cases)){const svg=readFileSync("public/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-"+id+".svg","utf8");assert(svg.includes(">"+label+"</text>"));assert(!svg.includes(">r</text>"));}assert(readFileSync("public/assets/study/9231-mechanics/equilibrium-v1/questions/eqb9231-written-045.svg","utf8").includes("⅔ m"));});
 
-test("new mechanics practice leads while retained hybrid tasks keep IDs and link to the required methods",()=>{for(const chapter of["projectiles","equilibrium"]){const p=contentPackage("9231-mechanics-"+chapter),revision=bankRevision(p.key)!,oldIds=new Set(revision.previous.questions.map(q=>q.id));for(const lesson of p.lessons){const questions=packageQuestions(lesson.id,p.version)!;assert(!oldIds.has(questions[0].id),lesson.id);assert.equal(questions.length,p.questions.filter(q=>q.lesson===lesson.key).length);const layout=studyLayout(lesson.id,p.version)!;for(const targets of Object.values(layout.study.examPractice?.needs??{}))for(const target of targets)assert(p.lessons.some(l=>l.id===target)||layout.study.related?.some(l=>l.href===target),target);for(const q of revision.previous.questions.filter(q=>q.lesson===lesson.key))assert(questions.some(x=>x.id===q.id),q.id);}assert.equal(packageQuestions(revision.previous.lessons[0].id,revision.previous.version)![0].id,revision.previous.questions.find(q=>q.lesson===revision.previous.lessons[0].key)!.id);}});
+test("new mechanics practice leads while retained hybrid tasks keep IDs and link to the required methods",()=>{for(const chapter of["projectiles","equilibrium"]){const p=contentPackage("9231-mechanics-"+chapter),original=packageAncestors(p).at(-1)!,oldIds=new Set(original.questions.map(q=>q.id));for(const lesson of p.lessons){const questions=packageQuestions(lesson.id,p.version)!;assert(!oldIds.has(questions[0].id),lesson.id);assert.equal(questions.length,p.questions.filter(q=>q.lesson===lesson.key).length);const layout=studyLayout(lesson.id,p.version)!;for(const targets of Object.values(layout.study.examPractice?.needs??{}))for(const target of targets)assert(p.lessons.some(l=>l.id===target)||layout.study.related?.some(l=>l.href===target),target);for(const q of original.questions.filter(q=>q.lesson===lesson.key))assert(questions.some(x=>x.id===q.id),q.id);}assert.equal(packageQuestions(original.lessons[0].id,original.version)![0].id,original.questions.find(q=>q.lesson===original.lessons[0].key)!.id);}});
 
 
 test("owner mechanics solutions lead with worked steps and use exact typeset final results",()=>{
