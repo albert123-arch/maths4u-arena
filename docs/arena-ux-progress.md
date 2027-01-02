@@ -7068,3 +7068,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 7, rows 3, 4 · §2.6. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Recomputed both exact residuals, including 0.004716434875 at 1.3795. Checked asymmetric intervals, negative branches and trailing zeros. Added a regression check for single rounding. Source checked against P3 commit 2509ab4b. Compared 34,290 other prompts and 10 bank files. Checked 540 SVG states, 95 Night settings, 45 touch positions and 119 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 199 native tests and 14 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 6.4 Fixed-point formulae and iteration
+
+- Share P3 6.4 for P2. Relate a given update to its fixed-point equation, retain its domain and compare full precision with feedback rounded at every step. Open at `/lessons/9709/p3/fixed-point-iteration?book=9709.p2`.
+- 9709 Pure 2 table 7, rows 3, 4 · §2.6. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Rebuilt the exact fraction sequences, filtered radical and rational solutions and evaluated the logarithmic and cubic iterations independently. Verified the final digits by testing rounding boundaries. Source checked against P3 commit 5f00262f. Compared 34,290 other prompts and 10 bank files. Checked 660 SVG states, 105 Night settings, 55 touch positions and 166 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 199 native tests and 14 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
