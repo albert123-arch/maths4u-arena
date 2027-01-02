@@ -6970,3 +6970,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 4, row 3 · §2.3. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Verified signs by rotating coordinate pairs, compared exact radicals, and solved on half-open degree and closed radian intervals. Checked the tangent pole separately. Source checked against P3 commit a97f489c. Compared 34,140 other prompts and 10 bank files. Checked 6,300 SVG states, 202 Night settings, 125 touch positions and 169 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 3.3 Double angle formulae
+
+- The same double-angle work in P3 meets Pure 2. It gives all three cosine forms, keeps zeros when factorising and distinguishes the domain of a quotient from that of the original equation. Open at `/lessons/9709/p3/double-angles?book=9709.p2`.
+- 9709 Pure 2 table 4, row 3 · §2.3. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Checked doubled coordinates by squaring unit vectors independently. Solved the reduced quadratics, rejected impossible ratios, merged coincident angles and checked the endpoints and excluded inputs. Source checked against P3 commit 534ed698. Compared 34,140 other prompts and 10 bank files. Checked 1,905 SVG states, 172 Night settings, 121 touch positions and 135 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
