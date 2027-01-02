@@ -145,6 +145,13 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       await db().$queryRawUnsafe("SELECT 1");
       return json({ status: "ok", application: "Maths4U" });
     }
+    if (method === "GET" && route === "learning/search-index") {
+      // The home page only needs this public navigation index after the first search.
+      const { publicDiscovery } = await import("@/lib/discovery");
+      const { discoverySearch } = await import("@/lib/discovery-search");
+      const { data: { items }, selectedCourses } = await discoverySearch(await publicDiscovery(), false);
+      return json({ items, selectedCourses }, 200, { "Cache-Control": "private, no-store" });
+    }
     if (route === "auth/register" && method === "POST") {
       await rateLimit("registration:global", 100, 3600);
       return json(await register(input), 201);

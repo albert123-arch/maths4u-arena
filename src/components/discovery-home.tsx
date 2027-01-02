@@ -1,21 +1,35 @@
 "use client";
 import { Button, ButtonLink, Input } from "./controls";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { CourseLink } from "./course-link";
 import { useContext, useState, useSyncExternalStore } from "react";
 import { ActorContext, useLocale } from "./ui";
 import { SquareReviewCard } from "./square-progress";
 import { CurriculumRoutes } from "./curriculum-routes";
 import { quadraticTopics } from "@/lib/square-model";
-import { courseLevels, levelHref, courseLabel, compareLearningCourses, discoverySample, learningDirections, searchDiscovery, type DiscoveryData, type DirectionKey } from "@/lib/discovery-model";
+import { courseLevels, levelHref, courseLabel, compareLearningCourses, discoverySample, learningDirections, type DiscoveryData, type DirectionKey } from "@/lib/discovery-model";
 
 import { guestCourseSnapshot, parseGuestCourseChoice, subscribeGuestCourse } from "@/lib/guest-course-choice";
+
+const TopicResults = dynamic(() => import("./topic-results"), {
+  loading: () => <p role="status">Loading topics…</p>,
+});
+
+// Back can reuse the original server payload even after the address has changed.
+function watchQuery(changed: () => void) {
+  window.addEventListener("popstate", changed);
+  return () => window.removeEventListener("popstate", changed);
+}
 
 export type DiscoveryProps = { data: DiscoveryData; view: "home" | "direction" | "search" | "teachers"; direction?: DirectionKey; query?: string; resumeLessons?: Record<string, string[]>; selectedCourses?: string[]; searchAll?: boolean };
 const Arrow = ({ external = false }: { external?: boolean }) => <span aria-hidden="true">{external ? "↗" : "→"}</span>;
 export function DiscoveryHome({ data, view, direction, query = "", resumeLessons, selectedCourses, searchAll = false, sessionReady = false }: DiscoveryProps & { sessionReady?: boolean }) {
   const { lang, t } = useLocale(), actor = useContext(ActorContext);
-  const [search, setSearch] = useState(query), [limit, setLimit] = useState(25);
+  const addressQuery = useSyncExternalStore(watchQuery,
+    () => new URLSearchParams(window.location.search).get("q")?.slice(0, 120) ?? "", () => query);
+  const [draft, setDraft] = useState<string>();
+  const search = draft ?? addressQuery;
   const local = <T extends { title: string; ru: string }>(row: T) => lang === "ru" ? row.ru : row.title;
   const active = learningDirections.find(d => d.key === direction);
   const courses = data.courses.filter(c => c.direction === direction).sort(compareLearningCourses);
@@ -36,26 +50,16 @@ export function DiscoveryHome({ data, view, direction, query = "", resumeLessons
   </Link>;
   const teacher = actor?.roles.some(r => r.role === "ADMIN" || r.role === "TEACHER");
   const myCourseSearch = selectedCourses !== undefined && !searchAll;
-  const results = view === "search" ? searchDiscovery(data.items, search) : [];
   function searchHref(all: boolean) {
     const params = new URLSearchParams();
     if (search.trim()) params.set("q", search.trim());
     if (all) params.set("scope", "all");
     return "/search" + (params.size ? "?" + params.toString() : "");
   }
-  let searchEmptyState;
-  if (myCourseSearch && !selectedCourses.length) {
-    searchEmptyState = <p>Choose <Link href="/student#my-courses">your courses</Link> or <Link href={searchHref(true)}>search all courses</Link>.</p>;
-  } else if (!search.trim()) {
-    searchEmptyState = <p>{t("Попробуйте: quadratics, functions, matrices или 9709.", "Try quadratics, functions, matrices or 9709.")}</p>;
-  } else if (!results.length) {
-    searchEmptyState = myCourseSearch ? <p>No matches in your courses. <Link href={searchHref(true)}>Search all courses</Link></p>
-      : <p>{t("Совпадений нет. Попробуйте более короткий запрос.", "No matching topics. Try a shorter search.")}</p>;
-  }
   const searchForm = <form className="discovery-search" action="/search" method="get" role="search" aria-label={t("Поиск по курсам и темам", "Search courses and topics")}>
-    {view === "search" && selectedCourses !== undefined && searchAll && <input type="hidden" name="scope" value="all" />}
-    <label htmlFor="discovery-q">{t("Какую тему вы хотите изучить?", "What would you like to learn?")}</label>
-    <div><Input id="discovery-q" name="q" type="search" value={search} maxLength={120} onChange={e => { setSearch(e.target.value); setLimit(25); }} placeholder={t("Тема или код курса", "Topic or course code")} /><Button type="submit">{t("Найти", "Search")} <Arrow /></Button></div>
+    {view === "search" && searchAll && <input type="hidden" name="scope" value="all" />}
+    <label htmlFor="discovery-q">{t("Введите тему, код курса или номер урока", "Topic, course code or lesson number")}</label>
+    <div><Input id="discovery-q" name="q" type="search" value={search} maxLength={120} onChange={e => setDraft(e.target.value)} placeholder={t("Например, Year 7 symmetry", "e.g. Year 7 symmetry")} /><Button variant="primary" type="submit">{t("Найти", "Search")}</Button></div>
   </form>;
   const directionCards = <section className="discovery-section" id="learning-directions" aria-labelledby="directions-title">
     <h2 id="directions-title">{t("Выберите уровень", "Find my course")}</h2>
@@ -63,13 +67,15 @@ export function DiscoveryHome({ data, view, direction, query = "", resumeLessons
       const available = data.courses.filter(c => c.direction === level.key);
       const lessons = available.reduce((sum, c) => sum + c.topics, 0);
       return <Link className="discovery-direction" data-level={level.key} href={levelHref(level.key, data.courses)} key={level.key}>
-        <div className="discovery-card-top"><b>{level.code}</b>{level.popular && <span className="discovery-popular">{t("Популярный", "Popular")}</span>}</div>
+        <div className="discovery-card-top"><b>{level.code}</b></div>
         <h3>{level.key === "school" ? <>Lower Secondary<br />{t("Ступени 7–9", "Stages 7–9")}</> : local(level)}</h3>
         <span className="discovery-card-bottom"><span>{t("Возраст", "Ages")} {level.age}</span>
           {available.length > 0 && <span>{lessons} {t("уроков", lessons === 1 ? "lesson" : "lessons")}</span>}</span>
       </Link>;
     })}</div>
-    <Link className="discovery-olympiad" href="/learn/olympiad">{t("Олимпиадная математика", "Olympiad mathematics")} <Arrow /></Link>
+    <div className="discovery-other"><Link className="discovery-olympiad" href="/learn/olympiad">{t("Олимпиадная математика", "Olympiad mathematics")} <Arrow /></Link>
+      {view === "home" && <Link href={teacher ? "/teacher" : "/for-teachers"}>{teacher ? t("Кабинет учителя", "Teacher tools") : t("Для учителя", "For teachers")} <Arrow /></Link>}
+    </div>
   </section>;
   return <div className="discovery">
     {data.unavailable && <p className="notice" role="alert">{t("Каталог временно недоступен. Вы можете открыть материалы на основном сайте.", "The course catalogue is temporarily unavailable. You can still open the resources on the main site.")} <a href="https://maths4u.sbs/">Maths4U ↗</a></p>}
@@ -84,23 +90,18 @@ export function DiscoveryHome({ data, view, direction, query = "", resumeLessons
         </ButtonLink>
       </section>}
       <header className="discovery-hero"><h1>{t("Математика Cambridge от Stage 7 до A Level", "Cambridge Maths from Stage 7 to A Level")}</h1>
-        <p className="discovery-lead">{t("Изучайте тему на разобранных примерах, проверяйте ответы и возвращайтесь к сложным задачам.", "Learn with worked examples, check your answers and revisit the skills you need.")}</p>
-        <div className="discovery-actions">
-          <ButtonLink href="/courses" aria-label="Courses"><span>Courses<small>Browse the syllabus</small></span><Arrow /></ButtonLink>
-          <ButtonLink href="/practice" prefetch={false} aria-label="Practice"><span>Practice<small>Solve by topic</small></span><Arrow /></ButtonLink>
-          <ButtonLink variant="primary" href="/lessons" prefetch={false} aria-label="Interactive Lessons"><span>Interactive Lessons<small>Start a 60-minute lesson</small></span><Arrow /></ButtonLink>
-        </div>
+        {searchForm}
+        {(draft !== undefined || !!addressQuery.trim()) && sessionReady && !data.unavailable && <TopicResults
+          key={actor?.id ?? "guest"} query={search} searchHref={searchHref} />}
+        <nav className="discovery-actions" aria-label="Browse maths">
+          <Link href="/courses">Courses <Arrow /></Link>
+          <Link href="/practice" prefetch={false}>Practice <Arrow /></Link>
+          <Link href="/lessons" prefetch={false} aria-label="Interactive Lessons">Interactive Lessons <Arrow /></Link>
+        </nav>
       </header>
       {directionCards}
-      {searchForm}
       {!!homeSamples.length && <section className="discovery-examples"><h2>{t("Попробуйте урок", "Try a lesson")}</h2><div>{homeSamples.map(sampleLink)}</div></section>}
       {hasPure1 && !actor && quadraticTopics.map(topic => <SquareReviewCard key={topic.key} topic={topic} sessionReady={sessionReady} />)}
-      <section className="discovery-how"><h2>{t("Как заниматься", "How to use a lesson")}</h2><ol>
-        <li><strong>{t("Разберитесь в методе", "Understand the method")}</strong><p>{t("Разберите один пример по шагам.", "Follow a worked example one step at a time.")}</p></li>
-        <li><strong>{t("Попробуйте сами", "Try it yourself")}</strong><p>{t("Введите ответ и прочитайте подсказку.", "Enter your answer and use the feedback to check your reasoning.")}</p></li>
-        <li><strong>{t("Закрепите навык", "Review the skill")}</strong><p>{t("Вернитесь к задаче и решите новый вариант.", "Return for a fresh question on a skill you found difficult.")}</p></li>
-      </ol></section>
-      <section className="discovery-teacher"><div><p className="eyebrow">{t("Для учителя", "For teachers")}</p><h2>{t("От темы урока — к работе класса", "From the lesson to your classroom")}</h2><p>{t("Подбирайте задачи, назначайте работы и просматривайте ответы учеников в одном месте.", "Choose questions, set work and review your students’ responses in one place.")}</p></div><ButtonLink className="button secondary" href={teacher ? "/teacher" : "/for-teachers"}>{teacher ? t("Открыть кабинет учителя", "Open teacher tools") : t("Посмотреть инструменты", "Explore the teaching tools")} →</ButtonLink></section>
     </>}
     {view === "direction" && active && <>
       <nav className="discovery-breadcrumb" aria-label="Breadcrumb"><Link href="/">Maths4U</Link><span aria-hidden="true">/</span><span>{local(active)}</span></nav>
@@ -113,21 +114,15 @@ export function DiscoveryHome({ data, view, direction, query = "", resumeLessons
       {searchForm}
     </>}
     {view === "search" && <>
-      <header className="discovery-page-heading"><p className="eyebrow">{t("Найти следующий шаг", "Find your next step")}</p><h1>{t("Поиск по курсам и темам", "Search courses and topics")}</h1><p>{t("Ищите название темы или код экзамена. Результаты ведут прямо к материалам.", "Search a topic name or exam code and go straight to the learning materials.")}</p></header>
+      <header className="discovery-page-heading"><h1>{t("Найти тему", "Find a topic")}</h1><p>{t("Откройте конспект, интерактивный урок или задания.", "Choose a title to read the notes, or go straight to a lesson or practice.")}</p></header>
       {searchForm}
       {selectedCourses !== undefined && <nav className="discovery-switcher" aria-label="Search scope">
         <Link href={searchHref(false)} aria-current={myCourseSearch ? "page" : undefined}>My courses</Link>
         <Link href={searchHref(true)} aria-current={searchAll ? "page" : undefined}>All courses</Link>
       </nav>}
-      {!data.unavailable && <section className="discovery-results" aria-labelledby="results-title"><h2 id="results-title" aria-live="polite">{search.trim() ? t(`Найдено: ${results.length}`, `${results.length} ${results.length === 1 ? "result" : "results"}`) : t("С чего начнём?", "Where shall we start?")}</h2>
-        {searchEmptyState ?? <>
-          <ul>{results.slice(0, limit).map(item => <li key={item.href}><Link href={item.href}>
-            <span>{item.kind === "course" ? courseLabel(item.courseSlug, local(item)) : local(item)} <span aria-hidden="true">→</span></span>
-            {item.kind === "topic" && <small>{courseLabel(item.courseSlug, lang === "ru" ? item.courseRu : item.course)}{item.chapter ? " · " + (lang === "ru" ? item.chapterRu : item.chapter) : ""}</small>}
-          </Link></li>)}</ul>
-          {results.length > limit && <Button type="button" className="secondary" onClick={() => setLimit(limit + 25)}>{t("Показать ещё", "Show more results")}</Button>}
-        </>}
-      </section>}{selectedCourses === undefined && directionCards}
+      {!data.unavailable && <TopicResults query={search} index={{ items: data.items, selectedCourses }}
+        searchHref={searchHref} all={searchAll} />}
+      {selectedCourses === undefined && !search.trim() && directionCards}
     </>}
     {view === "teachers" && <>
       <header className="discovery-page-heading"><p className="eyebrow">{t("Для учителя", "For teachers")}</p><h1>{t("Меньше переключений. Больше времени для объяснений.", "Less switching. More time for teaching.")}</h1><p>{t("Курсы, наборы задач и обратная связь в одном учебном пространстве.", "Courses, question sets and feedback in one teaching workspace.")}</p></header>

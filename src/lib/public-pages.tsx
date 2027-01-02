@@ -27,7 +27,7 @@ import { hasOriginalRevisionStudy, studyGeometryConstruction, studyLayout, study
 import { checkpointPracticeTitle } from "./0862-checkpoint-practice";
 import type { DiscoveryProps } from "@/components/discovery-home";
 import { publicDiscovery } from "./discovery";
-import { studentSearchCourses } from "./home-role-routing";
+import { discoverySearch } from "./discovery-search";
 import { courseLabel, courseLevels, discoverySample, levelHref, learningDirections, type DiscoveryData } from "./discovery-model";
 import { quadraticTopics } from "./square-model";
 import { furtherWrittenLinks } from "./further-written-links";
@@ -259,10 +259,9 @@ async function renderAllowedPage({ params, searchParams }: PageProps, locale: Lo
   if (discovery) {
     let data: DiscoveryData;
     try { data = await publicDiscovery(locale); } catch { data = { courses: [], items: [], unavailable: true }; }
-    const selectedCourses = discovery.view === "search" ? await studentSearchCourses(data.courses.map(course => course.slug)) : undefined;
-    if (selectedCourses && search.scope !== "all") {
-      const selected = new Set(selectedCourses);
-      data = { ...data, courses: data.courses.filter(course => selected.has(course.slug)), items: data.items.filter(item => selected.has(item.courseSlug)) };
+    let selectedCourses: string[] | undefined;
+    if (discovery.view === "search") {
+      ({ data, selectedCourses } = await discoverySearch(data, search.scope === "all"));
     }
     // A short per-course list lets a returning guest recognise a still-public lesson.
     // Only the search route needs to hydrate the full search index.

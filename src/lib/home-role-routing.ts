@@ -2,8 +2,11 @@ import { cookies } from "next/headers";
 import { db } from "./prisma";
 import { COOKIE, isTeacher } from "./security";
 import { resolveRequestView } from "./view-lens";
+import { requestView } from "./request-view";
 
 async function currentHomeActor() {
+  const view = requestView();
+  if (view) return view.actor;
   const session = (await cookies()).get(COOKIE)?.value;
   return session ? (await resolveRequestView(session)).actor : null;
 }

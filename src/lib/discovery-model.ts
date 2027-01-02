@@ -52,8 +52,15 @@ export function discoverySample(items: readonly DiscoveryItem[], key: DirectionK
   return topics.find(item => item.href.endsWith("/" + sampleLessonId(key))) ?? topics[0];
 }
 export type DiscoveryCourse = { slug: string; title: string; ru: string; description: string; direction: DirectionKey | null; chapters: number; topics: number };
-export type DiscoveryItem = { title: string; ru: string; courseSlug: string; course: string; courseRu: string; chapter: string; chapterRu: string; href: string; direction: DirectionKey | null; kind: "course" | "topic" };
+export type DiscoveryItem = { title: string; ru: string; courseSlug: string; course: string; courseRu: string; chapter: string; chapterRu: string; href: string; direction: DirectionKey | null; kind: "course" | "topic"; quickPractice?: string };
 export type DiscoveryData = { courses: DiscoveryCourse[]; items: DiscoveryItem[]; unavailable: boolean };
+export type SearchIndex = { items: DiscoveryItem[]; selectedCourses?: string[] };
+
+export function scopeDiscovery(data: DiscoveryData, selected: string[] | undefined, all: boolean): DiscoveryData {
+  if (!selected || all) return data;
+  const allowed = new Set(selected);
+  return { ...data, courses: data.courses.filter(c => allowed.has(c.slug)), items: data.items.filter(i => allowed.has(i.courseSlug)) };
+}
 const fold = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 export function searchDiscovery(items: DiscoveryItem[], query: string): DiscoveryItem[] {
   const phrase = fold(query.slice(0, 120));
