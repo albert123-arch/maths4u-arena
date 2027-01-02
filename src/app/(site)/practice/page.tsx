@@ -27,17 +27,28 @@ async function practiceCourses() {
     ? [{ id, label: courseLabel(slug, displayTitle(texts[0].title)) }] : []);
 }
 
-async function sharedClassroom() {
-  const { actor, lens } = await resolveRequestView((await cookies()).get(COOKIE)?.value);
-  if (!actor || lens) return false;
+async function practiceAccess() {
+  const token = (await cookies()).get(COOKIE)?.value;
+  const view = await resolveRequestView(token);
+  const { actor, lens } = view;
+  if (!actor || lens) return { shared: false };
   // Room identity is independent of any current grant to view presentations.
-  return !!await db().classPresentationLibrary.count({ where: { id: libraryId, roomId: actor.id } });
+  const shared = !!await db().classPresentationLibrary.count({ where: { id: libraryId, roomId: actor.id } });
+  if (!shared && process.env.MATHS4U_ENV === "test" && process.env.ARENA_TUTOR_QA_GRANT) {
+    try {
+      const { pilot } = await import("@/lib/tutor-pilot");
+      const items = await Promise.all((["fp1VectorBasics", "p1Discriminant"] as const)
+        .map(uid => pilot.item(view, token, uid, "practice")));
+      return { shared, tutor: items.filter(item => item !== undefined) };
+    } catch { /* Leave normal practice available. */ }
+  }
+  return { shared };
 }
 
 export default async function PracticePage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const [data, shared, courses] = await Promise.all([standalonePractice(params), sharedClassroom(), practiceCourses()]);
-  return <Platform practice={{ data, shared, courses }} />;
+  const [data, access, courses] = await Promise.all([standalonePractice(params), practiceAccess(), practiceCourses()]);
+  return <Platform practice={{ data, ...access, courses }} />;
 }

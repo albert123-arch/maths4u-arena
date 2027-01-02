@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import type { PilotItem } from "@/lib/tutor-coach";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useContext, useEffect, useRef, useState, useTransition } from "react";
 import { practiceChapters } from "@/lib/practice-chapters";
@@ -12,7 +14,9 @@ import { ActorContext, ErrorNotice } from "./ui";
 import { useView } from "./view-state";
 import styles from "./standalone-practice.module.css";
 
-export type PracticeProps = { data: PracticeData; shared: boolean; courses?: { id: string; label: string }[] };
+const TutorPractice = dynamic(() => import("./tutor-practice"));
+
+export type PracticeProps = { data: PracticeData; tutor?: PilotItem[]; shared: boolean; courses?: { id: string; label: string }[] };
 type Practice = NonNullable<PracticeData>;
 type Session = { sessionReady: boolean; sessionError: unknown };
 
@@ -32,9 +36,11 @@ function href(selection: Practice["selection"], item?: string) {
   return "/practice?" + query;
 }
 
-export function StandalonePractice({ data, shared, courses, sessionReady, sessionError }: PracticeProps & Session) {
+export function StandalonePractice({ data, shared, courses, tutor, sessionReady, sessionError }: PracticeProps & Session) {
   const router = useRouter();
   const [pending, start] = useTransition();
+  const actor = useContext(ActorContext);
+  const lens = useView();
   const selection = data?.selection;
   function change(field: "topic" | "paper" | "mode", value: string) {
     if (!selection) return;
@@ -68,6 +74,7 @@ export function StandalonePractice({ data, shared, courses, sessionReady, sessio
         {practiceChapters.map(c=><option key={c.slug} value={c.slug}>{c.title}</option>)}
       </Select>
     </header>
+    {!!tutor?.length && actor && !lens && !shared && sessionReady && <TutorPractice items={tutor}/>}
     {data && selection && <fieldset className={styles.filters} data-shared={!selection.paper} disabled={pending} aria-label="Choose practice questions">
       <label><span>Topic</span>
         <Select value={selection.topic} onChange={e => change("topic", e.target.value)}>

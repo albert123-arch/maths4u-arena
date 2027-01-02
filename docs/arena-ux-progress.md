@@ -7100,3 +7100,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Eight native tests passed, including 90 response combinations and KaTeX rendering. Independently checked all ten question results. Focused TypeScript, ESLint and diff checks passed.
 - In isolated Chrome tests at 375 and 1280 px, the component used the simulator through an intercepted test request. All 20 sample views passed. Separately opened the ten corresponding Practice sections on the local read-only site.
 - No model calls, real grants, database changes or publication. Student-facing integration and model evaluation remain separate work.
+
+## 2027-01-02 · Tutor in two public lessons and independent Practice
+
+- The local pilot reuses two reviewed short-answer cards, 9231 FP1 Vectors 6.1 Q16 and 9709 P1 Quadratics 1.3 Q2. Both routes use the same self-check and version. Practice opens either question without starting the lesson. No changes to marks, progress, private content or the task bank.
+- An explicit expiring QA grant, active session, course, public visibility, room exclusion, card digest and session-bound ticket guard the five English actions. Test limits are shared across both entry points. Only approved step labels and reviewed replies are supported. The Responses format is simulated locally. [Test setup and remaining activation requirements](ARENA-TUTOR-RU.md#pilot).
+- All 14 tutor tests, Webpack build with TypeScript, focused ESLint and local health check passed. Chrome at 375 and 1280 px covered both cards in Practice and lessons, input retention, ordinary Hint and Check, shared limits, guest and ungranted access, and worked solutions in student preview. The local API rejected changed surface, unexpected fields, wrong account and guest requests.
+- Used synthetic sessions with the isolated read-only database. Stopped the temporary QA server. No external AI calls, real grants, billing changes, push or deployment.

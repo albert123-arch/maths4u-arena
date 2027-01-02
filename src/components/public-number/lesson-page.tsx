@@ -2,10 +2,12 @@ import NumberShow from "./show";
 import {Text} from "./text";
 import type {Deck} from "@/lib/public-lesson";
 
-export function LessonPage({deck}:{deck:Deck}){
+import type {PilotItem} from "@/lib/tutor-coach";
+
+export function LessonPage({deck,tutor}:{deck:Deck;tutor?:PilotItem}){
   const {name:lessonName,reader,fullLesson,groups,hour}=deck;
   return <>
-    <NumberShow key={deck.id} deck={deck}/>
+    <NumberShow key={deck.id} deck={deck} tutor={tutor}/>
     <noscript>
       <main style={{maxWidth:820,margin:"auto",padding:24}}>
         <h1>{lessonName}</h1>

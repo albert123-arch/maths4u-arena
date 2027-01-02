@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type {PilotItem} from "@/lib/tutor-coach";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {chapterOf,inPure2,lessonBook,readingLinks,sectionIndex,type Deck} from "@/lib/public-lesson";
 import {factorLabs,isFactorModel} from "@/lib/public-factor-tools";
@@ -82,7 +83,7 @@ function useTimer(){
   </div>};
 }
 
-export default function NumberShow({deck:source}:{deck:Deck}){
+export default function NumberShow({deck:source,tutor}:{deck:Deck;tutor?:PilotItem}){
   const inP2=useSyncExternalStore(watch,pure2View,()=>false);
   const deck=useMemo(()=>inP2?inPure2(source):source,[inP2,source]);
   const sharedView=deck!==source;
@@ -258,7 +259,7 @@ export default function NumberShow({deck:source}:{deck:Deck}){
             <small>{deck.codes} · {hour.length} selected · {allNumbers.length} total</small>
             <div className={s.actions}><button onClick={()=>open("plan")}>60 min plan</button><button onClick={()=>open("list")}>Questions</button>
               <button onClick={()=>go(-1)}>Chapter</button></div>
-          </div>:<Question card={q} attempt={attempt} patch={patch} check={checks} marked={marks.includes(n)} toggle={()=>toggle(n)}/>}
+          </div>:<Question card={q} tutor={tutor?.uid===id && tutor.card.n===n ? tutor : undefined} attempt={attempt} patch={patch} check={checks} marked={marks.includes(n)} toggle={()=>toggle(n)}/>}
         </article>
         <Board card={current} pad={pad} change={updatePad} panel={open}/>
       </div>

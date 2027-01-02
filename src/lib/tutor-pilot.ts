@@ -1,0 +1,88 @@
+import { createHmac } from "node:crypto";
+import { z } from "zod";
+import { visibleLessonWhere } from "./content-access";
+import { ensure } from "./errors";
+import { libraryId } from "./presentation-access";
+import { db } from "./prisma";
+import type { RequestView } from "./request-view";
+import { coachingTurn, pilotRequest, reviewedCard, reviews, type PilotId, type PilotItem } from "./tutor-coach";
+
+// Single-process, synthetic test users only. No production entitlement or payment path.
+const grantSchema = z.object({
+  user: z.string().min(1), courses: z.array(z.enum(["9231", "9709"])).min(1).max(2),
+  until: z.number().int().positive(), age: z.literal("eligible"), schoolApproved: z.literal(true),
+  reason: z.literal("QA"),
+}).strict();
+function grant(view: RequestView | undefined, now: number) {
+  if (process.env.MATHS4U_ENV !== "test" || !process.env.ARENA_TUTOR_QA_GRANT ||
+      !view?.sessionId || !view.real || view.lens || view.actor?.id !== view.real.id ||
+      view.real.status !== "ACTIVE" || view.actor.status !== "ACTIVE") return;
+  try {
+    const url = new URL(process.env.APP_URL ?? "");
+    if (!["127.0.0.1", "localhost", "[::1]"].includes(url.hostname)) return;
+    const data = grantSchema.parse(JSON.parse(process.env.ARENA_TUTOR_QA_GRANT));
+    if (data.user !== view.real.id || data.until <= now || data.until > now + 3600000) return;
+    const learner = view.real.roles.length === 1 && view.real.roles[0].role === "STUDENT";
+    const owner = view.real.roles.some(r => r.role === "ADMIN") && process.env.ARENA_TUTOR_QA_OWNER_ID === data.user;
+    if (learner || owner) return data;
+  } catch { return; }
+}
+
+async function accessible(user: string, uid: PilotId) {
+  const { deck } = reviews[uid];
+  const [, , slug, , id] = deck.reader.split("/");
+  const [room, visible] = await Promise.all([
+    db().classPresentationLibrary.count({ where: { id: libraryId, roomId: user } }),
+    db().lesson.count({ where: { id, archivedAt: null, ...visibleLessonWhere(null),
+      topic: { course: { slug, published: true, archivedAt: null, featureKey: null } } } }),
+  ]);
+  return room === 0 && visible === 1;
+}
+
+const fallback = { assisted: false, text: "Tutor help is unavailable. Use Hint or ask your teacher." };
+export class Pilot {
+  private usage = new Map<PilotId, number>();
+  private seen = new Set<string>();
+  private period = "";
+  constructor(private canOpen = accessible, private now = Date.now) {}
+
+  // Only the two lesson pages and independent Practice issue a ticket. Bind it
+  // to the authenticated session, grant, entry point and immutable card review.
+  async item(view: RequestView | undefined, token: string | undefined, uid: PilotId,
+    surface: PilotItem["surface"]): Promise<PilotItem | undefined> {
+    const access = grant(view, this.now());
+    const { course, version, title, steps, deck } = reviews[uid];
+    if (!access || !token || !access.courses.includes(course)) return;
+    const card = reviewedCard(uid);
+    if (!card || !await this.canOpen(access.user, uid)) return;
+    const ticket = createHmac("sha256", token)
+      .update(JSON.stringify(["arena.tutor", view?.sessionId, access, surface, uid, version])).digest("hex");
+    return { uid, version, title, surface, card, ticket, lesson: deck.path + "#" + deck.anchor + "/60/" + card.n,
+      steps: Object.entries(steps).map(([id, { label }]) => ({ id, label })) };
+  }
+
+  async ask(view: RequestView | undefined, token: string | undefined, input: unknown) {
+    const req = pilotRequest.parse(input);
+    const item = await this.item(view, token, req.uid, req.surface);
+    const access = grant(view, this.now());
+    ensure(access && item && item.ticket === req.ticket, 403, "FORBIDDEN");
+    const period = JSON.stringify([access.user, Math.floor(this.now() / 86400000)]);
+    if (this.period !== period) {
+      this.period = period;
+      this.usage.clear();
+      this.seen.clear();
+    }
+    const used = this.usage.get(req.uid) ?? 0;
+    if (used >= 3 || this.seen.size >= 10 || this.seen.has(req.request)) return fallback;
+    // No await between the limit checks and reservation, even across tabs.
+    this.usage.set(req.uid, used + 1);
+    this.seen.add(req.request);
+    try {
+      const turn = coachingTurn(req);
+      const text = turn.read(turn.simulate());
+      return { assisted: true, text, remaining: Math.min(2 - used, 10 - this.seen.size) };
+    } catch { return fallback; }
+  }
+}
+
+export const pilot = new Pilot();

@@ -136,7 +136,7 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       ensure(request.headers.get("origin") === expectedOrigin, 403, "INVALID_ORIGIN");
       if (!route.startsWith("files")) {
         ensure(request.headers.get("content-type")?.startsWith("application/json"), 415, "JSON_REQUIRED");
-        try { input = JSON.parse((await boundedBody(request, 2 * 1024 * 1024)).toString() || "{}"); }
+        try { input = JSON.parse((await boundedBody(request, route === "tutor/pilot" ? 1024 : 2 * 1024 * 1024)).toString() || "{}"); }
         catch (e) { if (e instanceof AppError) throw e; throw new AppError(400, "INVALID_JSON"); }
       }
     }
@@ -403,6 +403,11 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
 
     if(route==='task-reports/context'&&method==='GET'){const q=Object.fromEntries(url.searchParams);delete q.lang;return json(await taskReportContext(actor,q));}
     if(route==='task-reports'&&method==='POST'){ensure(JSON.stringify(input).length<=8000,413,'BODY_TOO_LARGE');return json(await createTaskReport(actor,input),201);}
+    if (route === "tutor/pilot" && method === "POST") {
+      const { pilot } = await import("@/lib/tutor-pilot");
+      const result = await pilot.ask(requestView(), tokenFrom(request), input);
+      return json(result, 200, { "Cache-Control": "private, no-store" });
+    }
     if(route==='admin/tutor-simulation'&&method==='POST'){
       admin(actor);
       const view=requestView();

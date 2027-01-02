@@ -1,4 +1,5 @@
 import type {Metadata} from "next";
+import {lessonTutor} from "@/lib/tutor-entry";
 import {LessonPage} from "@/components/public-number/lesson-page";
 import {fp1VectorBasicsDeck} from "@/lib/public-fp1-vector-fundamentals-deck";
 
@@ -8,6 +9,6 @@ export const metadata:Metadata={
   robots:{index:false,follow:true}
 };
 
-export default function PublicLesson(){
-  return <LessonPage deck={fp1VectorBasicsDeck}/>;
+export default async function PublicLesson(){
+  return <LessonPage deck={fp1VectorBasicsDeck} tutor={await lessonTutor("fp1VectorBasics")}/>;
 }
