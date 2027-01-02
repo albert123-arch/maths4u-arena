@@ -1,3 +1,4 @@
+import { libraryId } from "./presentation-access";
 import {isSimulationOwner} from "./tutor-simulation";
 import { readFile, stat, statfs } from 'node:fs/promises';
 import path from 'node:path';
@@ -151,6 +152,9 @@ export async function adminOverview(actor: Actor, options: { timeZone?: string }
   const statusCount = (status: string) => userStatuses.find(row => row.status === status)?._count ?? 0;
   const roleCount = (role: string) => userRoles.find(row => row.role === role)?._count ?? 0;
   return {
+    ...(process.env.MATHS4U_ENV === "production" && process.env.ARENA_TUTOR_OPENAI_GRANT &&
+      await db().classPresentationLibrary.count({ where: { id: libraryId, ownerId: actor.id } }) === 1 &&
+      { tutorRelease: true as const }),
     ...(isSimulationOwner(actor.id) && {tutorSimulation:true as const}),
     generatedAt: now.toISOString(), timeZone, window: { kind: window.kind, from: window.from, to: window.to },
     health: { database, build, backup: null, monitoring: null, errors24h: null, siteSpeed: null, google: null },

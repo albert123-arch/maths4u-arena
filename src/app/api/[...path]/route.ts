@@ -408,6 +408,12 @@ async function dispatch(request: Request, context: { params: Promise<{ path: str
       const result = await pilot.ask(requestView(), tokenFrom(request), input);
       return json(result, 200, { "Cache-Control": "private, no-store" });
     }
+    if (route === "admin/tutor-release" && method === "POST") {
+      admin(actor);
+      ensure(JSON.stringify(input) === '{"check":"both"}', 400, "INVALID_INPUT");
+      const { checkTutorRelease } = await import("@/lib/tutor-pilot");
+      return json(await checkTutorRelease(requestView()), 200, { "Cache-Control": "private, no-store" });
+    }
     if(route==='admin/tutor-simulation'&&method==='POST'){
       admin(actor);
       const view=requestView();

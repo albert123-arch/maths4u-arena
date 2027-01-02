@@ -4,6 +4,7 @@ import { visibleLessonWhere } from "./content-access";
 import { ensure } from "./errors";
 import { libraryId } from "./presentation-access";
 import { db } from "./prisma";
+import { isAdmin, type Actor } from "./security";
 import type { RequestView } from "./request-view";
 import { coachingTurn, pilotRequest, reviewedCard, reviews, type PilotId, type PilotItem } from "./tutor-coach";
 
@@ -20,23 +21,34 @@ const liveSchema = grantSchema.extend({
   reason: z.literal("owner-approved"), username: z.string().min(1), project: z.string().regex(/^proj_[A-Za-z0-9_-]+$/),
   issued: z.number().int().positive(),
 }).strict();
+function liveGrant(now: number) {
+  if (!process.env.ARENA_TUTOR_OPENAI_GRANT || process.env.ARENA_TUTOR_QA_GRANT ||
+      !process.env.ARENA_TUTOR_OPENAI_API_KEY?.startsWith("sk-proj-")) return;
+  const url = new URL(process.env.APP_URL ?? "");
+  const local = ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
+  const env = process.env.MATHS4U_ENV;
+  if (!(local && env === "development") && !(env === "production" && url.origin === "https://arena.maths4u.sbs")) return;
+  const data = liveSchema.parse(JSON.parse(process.env.ARENA_TUTOR_OPENAI_GRANT));
+  if (data.issued <= now && data.until > now && data.until - data.issued <= 30 * 86400000) return data;
+}
+
+type Recipient = Pick<Actor, "status" | "id" | "username"> & { roles: { role: string }[] };
+function matches(data: z.infer<typeof liveSchema>, recipient: Recipient | null) {
+  return recipient?.status === "ACTIVE" && recipient.roles.length === 1 && recipient.roles[0].role === "STUDENT" &&
+    recipient.id === data.user && recipient.username === data.username;
+}
+
 function grant(view: RequestView | undefined, now: number) {
   if (!view?.sessionId || !view.real || view.lens || view.actor?.id !== view.real.id ||
       view.real.status !== "ACTIVE" || view.actor.status !== "ACTIVE") return;
   try {
+    if (process.env.MATHS4U_ENV !== "test") {
+      const data = liveGrant(now);
+      return data && matches(data, view.real) ? data : undefined;
+    }
     const url = new URL(process.env.APP_URL ?? "");
     const local = ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
     const learner = view.real.roles.length === 1 && view.real.roles[0].role === "STUDENT";
-    const env = process.env.MATHS4U_ENV;
-    if (env !== "test") {
-      if (!learner || !process.env.ARENA_TUTOR_OPENAI_GRANT || process.env.ARENA_TUTOR_QA_GRANT ||
-          !process.env.ARENA_TUTOR_OPENAI_API_KEY?.startsWith("sk-proj-")) return;
-      if (!(local && env === "development") && !(env === "production" && url.origin === "https://arena.maths4u.sbs")) return;
-      const data = liveSchema.parse(JSON.parse(process.env.ARENA_TUTOR_OPENAI_GRANT));
-      if (data.user !== view.real.id || data.username !== view.real.username ||
-          data.issued > now || data.until <= now || data.until - data.issued > 30 * 86400000) return;
-      return data;
-    }
     if (!local || !process.env.ARENA_TUTOR_QA_GRANT) return;
     const data = grantSchema.parse(JSON.parse(process.env.ARENA_TUTOR_QA_GRANT));
     if (data.user !== view.real.id || data.until <= now || data.until > now + 3600000) return;
@@ -54,6 +66,42 @@ async function accessible(user: string, uid: PilotId) {
       topic: { course: { slug, published: true, archivedAt: null, featureKey: null } } } }),
   ]);
   return room === 0 && visible === 1;
+}
+
+// One release check per grant and card. Only the signed-in site owner can
+// request it. No learner ticket, session, work or usage is created.
+export async function checkTutorRelease(view: RequestView | undefined) {
+  const actor = view?.real;
+  ensure(view?.sessionId && !view.lens && actor && actor.id === view.actor?.id &&
+    actor.status === "ACTIVE" && isAdmin(actor) && process.env.MATHS4U_ENV === "production");
+  const library = await db().classPresentationLibrary.findUnique({ where: { id: libraryId }, select: { ownerId: true } });
+  ensure(library?.ownerId === actor.id);
+  const access = liveGrant(Date.now());
+  ensure(access && access.user !== actor.id);
+  const learner = await db().user.findUnique({ where: { id: access.user },
+    select: { id: true, username: true, status: true, roles: { select: { role: true } } } });
+  ensure(matches(access, learner));
+  const cases = [["fp1VectorBasics", "cross"], ["p1Discriminant", "denominator"]] as const;
+  for (const [uid] of cases) {
+    ensure(access.courses.includes(reviews[uid].course) && reviewedCard(uid) && await accessible(access.user, uid));
+  }
+  return Promise.all(cases.map(async ([uid, step]) => {
+    const title = reviews[uid].title;
+    const turn = coachingTurn({ uid, action: "mistake", step });
+    try {
+      const remaining = await reserveTutorRequest(actor.id, uid, "release-" + access.issued, Date.now());
+      if (remaining === undefined) return { title, result: "Limit reached" };
+    } catch {
+      return { title, result: "Already reserved or reservation unavailable" };
+    }
+    try {
+      ensure(Date.now() < access.until);
+      const reply = await openAIReply(turn, access.project);
+      return { title, result: reply === turn.read(turn.simulate()) ? "Expected hint received" : "Review hint selection" };
+    } catch {
+      return { title, result: "Provider unavailable or reply rejected" };
+    }
+  }));
 }
 
 const fallback = { assisted: false, text: "Tutor help is unavailable. Use Hint or ask your teacher." };

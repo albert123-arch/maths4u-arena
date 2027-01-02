@@ -96,10 +96,31 @@ function PeopleAndAudit({ d }: { d: AdminOverviewDto }) { return <div className=
   <section className="arena-admin-card arena-admin-audit"><CardHeading title="Audit log"><Link className="arena-admin-link" href="/admin/audit">Full log</Link></CardHeading>{!d.audit.length ? <p className="arena-admin-empty">No audit events have been recorded.</p> : d.audit.map(event => <article className="arena-admin-audit-row" key={event.id}><span className="arena-admin-meta"><DateLabel value={event.createdAt} /></span><div><p><strong>{event.actor.displayName}</strong> · {event.action.replaceAll("_", " ").toLowerCase()}</p>{event.targetId && <p className="arena-admin-meta arena-admin-audit-target">{event.targetId}</p>}</div></article>)}</section>
 </div>; }
 
+function TutorRelease() {
+  const [status, setStatus] = useState("");
+  async function check() {
+    setStatus("Checking access and provider…");
+    try {
+      const rows = await api<{ title: string; result: string }[]>("admin/tutor-release", "POST", { check: "both" });
+      setStatus("Learner and both cards verified for lessons and Practice. " +
+        rows.map(row => row.title + " — " + row.result).join(". "));
+    } catch {
+      setStatus("Could not verify the grant and both lesson cards. Check the server configuration.");
+    }
+  }
+  return <section className="arena-admin-card stack">
+    <h2>Tutor connection</h2>
+    <p>Checks the approved account and sends two sample steps to OpenAI. Uses API credit once per grant.
+      These checks count against the owner’s allowance only.</p>
+    <Button disabled={!!status} onClick={check}>Check both tutor cards</Button>
+    <p role="status">{status}</p>
+  </section>;
+}
+
 export function AdminDashboard({ decisionsOnly = false }: { decisionsOnly?: boolean }) {
   const shared = useContext(OverviewContext), fallback = useResource<AdminOverviewDto>(shared ? null : overviewPath()), r = shared ?? fallback;
   if (r.error) return <div className="arena-admin-overview-error"><h1>Platform administration</h1><ErrorNotice error={r.error} /><Button onClick={r.refresh}>Try again</Button></div>;
   if (!r.data) return <Loading />;
   const d = r.data;
-  return <div className="admin-dashboard"><header className="arena-admin-page-heading"><h1>{decisionsOnly ? "Needs your decision" : "Platform administration"}</h1><p className="arena-admin-meta">{date(d.generatedAt, d.timeZone)} · Maths4U Arena</p></header>{decisionsOnly ? <Decisions d={d} full /> : <><div className="arena-admin-top-grid"><SystemStatus d={d} /><Decisions d={d} /></div><Activity d={d} /><Content d={d} /><PeopleAndAudit d={d} />{d.tutorSimulation && <TutorSandbox/>}</>}<details className="arena-admin-definition arena-admin-data-notes"><summary>Data sources & availability</summary>{d.limitations.map((limitation, i) => <p className="arena-admin-meta" key={i}>{limitation}</p>)}<p className="arena-admin-meta">Updated <DateLabel value={d.generatedAt} /> · <Button variant="text" onClick={r.refresh}>Refresh data</Button></p></details></div>;
+  return <div className="admin-dashboard"><header className="arena-admin-page-heading"><h1>{decisionsOnly ? "Needs your decision" : "Platform administration"}</h1><p className="arena-admin-meta">{date(d.generatedAt, d.timeZone)} · Maths4U Arena</p></header>{decisionsOnly ? <Decisions d={d} full /> : <><div className="arena-admin-top-grid"><SystemStatus d={d} /><Decisions d={d} /></div><Activity d={d} /><Content d={d} /><PeopleAndAudit d={d} />{d.tutorSimulation && <TutorSandbox/>}{d.tutorRelease && <TutorRelease/>}</>}<details className="arena-admin-definition arena-admin-data-notes"><summary>Data sources & availability</summary>{d.limitations.map((limitation, i) => <p className="arena-admin-meta" key={i}>{limitation}</p>)}<p className="arena-admin-meta">Updated <DateLabel value={d.generatedAt} /> · <Button variant="text" onClick={r.refresh}>Refresh data</Button></p></details></div>;
 }

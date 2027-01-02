@@ -1,7 +1,7 @@
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { Pilot } from "../src/lib/tutor-pilot";
+import { checkTutorRelease, Pilot } from "../src/lib/tutor-pilot";
 import { reserveTutorRequest } from "../src/lib/tutor-openai";
 import { reviews, type PilotItem } from "../src/lib/tutor-coach";
 import type { RequestView } from "../src/lib/request-view";
@@ -47,6 +47,8 @@ test("live path needs the dedicated key, exact recipient, approved age, date and
 
 test("mocked Responses checks scope, approved inputs and validated output with reasoning items", async t => {
   setup();
+  process.env.APP_URL = "https://arena.maths4u.sbs";
+  process.env.MATHS4U_ENV = "production";
   const reserve = t.mock.fn(async () => 2);
   const pilot = new Pilot(async () => true, () => 100, reserve);
   const sent: Request[] = [];
@@ -56,24 +58,28 @@ test("mocked Responses checks scope, approved inputs and validated output with r
       content: [{ type: "output_text", text: JSON.stringify({ move: "concept" }) }] }] });
   });
   for (const uid of ["fp1VectorBasics", "p1Discriminant"] as const) {
-    const item = (await pilot.item(view, token, uid, "practice"))!;
-    const answer = await pilot.ask(view, token, ask(item));
-    assert.equal(answer.text, reviews[uid].explain);
-    const req = sent.at(-1)!;
-    assert.equal(req.url, "https://api.openai.com/v1/responses");
-    assert.equal(req.headers.get("OpenAI-Project"), data.project);
-    assert.equal(req.redirect, "error");
-    const body = await req.text();
-    const payload = JSON.parse(body);
-    assert.equal(payload.model, "gpt-6.3-astra");
-    assert.equal(payload.service_tier, "default");
-    assert.equal(payload.store, false);
-    for (const secret of [item.ticket, data.user, data.username, token, data.project, item.card.steps[0]]) {
-      assert.ok(!body.includes(secret));
+    for (const surface of ["practice", "lesson"] as const) {
+      const item = (await pilot.item(view, token, uid, surface))!;
+      assert.equal(item.mode, "openai");
+      assert.equal(item.surface, surface);
+      const answer = await pilot.ask(view, token, ask(item));
+      assert.equal(answer.text, reviews[uid].explain);
+      const req = sent.at(-1)!;
+      assert.equal(req.url, "https://api.openai.com/v1/responses");
+      assert.equal(req.headers.get("OpenAI-Project"), data.project);
+      assert.equal(req.redirect, "error");
+      const body = await req.text();
+      const payload = JSON.parse(body);
+      assert.equal(payload.model, "gpt-6.3-astra");
+      assert.equal(payload.service_tier, "default");
+      assert.equal(payload.store, false);
+      for (const secret of [item.ticket, data.user, data.username, token, data.project, item.card.steps[0]]) {
+        assert.ok(!body.includes(secret));
+      }
     }
   }
-  assert.equal(sent.length, 2);
-  assert.equal(reserve.mock.callCount(), 2);
+  assert.equal(sent.length, 4);
+  assert.equal(reserve.mock.callCount(), 4);
 });
 
 test("the durable reservation locks the learner before counting and retains duplicate and daily limits", async () => {
@@ -118,6 +124,61 @@ test("the durable reservation locks the learner before counting and retains dupl
     while (rows.size < 10) rows.add("earlier:" + rows.size);
     assert.equal(await reserveTutorRequest(data.user, "p1Discriminant", "blocked", 500), undefined);
     assert.equal(rows.size, 10);
+  } finally { globalDb.maths4uDb = original; }
+});
+
+test("only the authenticated owner can run a single sample per card, charged to the owner", async t => {
+  setup();
+  const now = Date.now();
+  process.env.ARENA_TUTOR_OPENAI_GRANT = JSON.stringify({ ...data, issued: now - 100, until: now + 120000 });
+  const owner = { id: "owner", status: "ACTIVE", roles: [{ role: "ADMIN" }] } as RequestView["actor"];
+  const signedIn = { real: owner, actor: owner, lens: null, sessionId: "owner-session" };
+  const globalDb = globalThis as { maths4uDb?: unknown };
+  const original = globalDb.maths4uDb;
+  const reserved = new Set<string>();
+  let ownerId = "another", learner = actor, visible = 0;
+  const tx = {
+    $queryRaw: async (_: unknown, user: string) => user === "owner" ? [{ id: user }] : [],
+    feature: { upsert: async () => {} },
+    usageEvent: {
+      count: async () => 0,
+      create: async ({ data: row }: {data:{userId:string;requestKey:string}}) => {
+        assert.equal(row.userId, "owner");
+        if (reserved.has(row.requestKey)) throw new Error("duplicate");
+        reserved.add(row.requestKey);
+      },
+    },
+  };
+  globalDb.maths4uDb = {
+    classPresentationLibrary: { findUnique: async () => ({ ownerId }), count: async () => 0 },
+    user: { findUnique: async () => learner }, lesson: { count: async () => visible },
+    $transaction: (run: (client: typeof tx) => Promise<unknown>) => run(tx),
+  };
+  const mock = t.mock.method(globalThis, "fetch", async (_: string, options: RequestInit) => {
+    assert.doesNotMatch(String(options.body), /synthetic-account|test-learner|owner-session/);
+    return Response.json({ status: "completed", output: [{ type: "message", role: "assistant",
+      content: [{ type: "output_text", text: JSON.stringify({ move: "mistake" }) }] }] });
+  });
+  try {
+    await assert.rejects(checkTutorRelease(signedIn));
+    process.env.MATHS4U_ENV = "production";
+    process.env.APP_URL = "https://arena.maths4u.sbs";
+    await assert.rejects(checkTutorRelease(signedIn));
+    ownerId = "owner";
+    await assert.rejects(checkTutorRelease(undefined));
+    await assert.rejects(checkTutorRelease(view));
+    await assert.rejects(checkTutorRelease({ ...signedIn, lens: { mode: "ROLE" } as RequestView["lens"] }));
+    await assert.rejects(checkTutorRelease(signedIn));
+    visible = 1;
+    learner = { ...actor!, username: "renamed" };
+    await assert.rejects(checkTutorRelease(signedIn));
+    learner = actor;
+    assert.equal(mock.mock.callCount(), 0);
+    const rows = await checkTutorRelease(signedIn);
+    assert.deepEqual(rows.map(row => row.result), ["Expected hint received", "Expected hint received"]);
+    await checkTutorRelease(signedIn);
+    assert.equal(mock.mock.callCount(), 2);
+    assert.equal(reserved.size, 2);
   } finally { globalDb.maths4uDb = original; }
 });
 

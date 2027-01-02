@@ -86,7 +86,7 @@ const output = z.object({
   ])).min(1).max(4),
 });
 
-export function coachingTurn({ uid, action, step }: Ask) {
+export function coachingTurn({ uid, action, step }: Pick<Ask, "uid" | "action" | "step">) {
   const review = reviews[uid];
   const card = reviewedCard(uid);
   if (!card) throw new Error("Unreviewed card");
