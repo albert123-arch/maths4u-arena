@@ -6984,3 +6984,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 4, row 3 · §2.3. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Recomputed phases with signed coordinates and extrema from endpoints and stationary values. Found equation roots independently by intersecting each line with the unit circle. Source checked against P3 commit d3e41f62. Compared 34,140 other prompts and 10 bank files. Checked 8,100 SVG states, 215 Night settings, 125 touch positions and 173 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 3.5 Further trigonometric equations and identities
+
+- The mixed equations meet both rows. The same P3 solutions justify cancellations, choose a reciprocal or compound identity, and check every candidate against the original domain. Open at `/lessons/9709/p3/trig-equations?book=9709.p2`.
+- 9709 Pure 2 table 4, rows 2, 3 · §2.3. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Reconstructed the quotient identities, solved reciprocal sums through the sine of twice the angle, enumerated transformed intervals and screened the extra angles introduced by squaring. Source checked against P3 commit 1b8a8515. Compared 34,140 other prompts and 10 bank files. Checked 2,880 SVG states, 179 Night settings, 119 touch positions and 124 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
