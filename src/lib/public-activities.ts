@@ -766,6 +766,7 @@ import {s2ApproximateCountsLabs} from "./public-s2-approximating-tests-for-count
 import {s2MeanTestLabs} from "./public-s2-testing-a-population-mean-tools";
 import {s2ErrorTypesLabs} from "./public-s2-types-of-error-tools";
 import {s2ErrorProbabilitiesLabs} from "./public-s2-error-probabilities-and-power-tools";
+import {p2ElementaryDerivativesLabs} from "./public-p2-elementary-derivatives-tools";
 import {fsDensityLabs} from "./public-fs-probability-density-tools";
 import {fsPiecewiseDensityLabs} from "./public-fs-piecewise-density-tools";
 import {fsCumulativeLabs} from "./public-fs-cumulative-distribution-tools";
@@ -1578,6 +1579,7 @@ export const activities={
   ...s2MeanTestLabs,
   ...s2ErrorTypesLabs,
   ...s2ErrorProbabilitiesLabs,
+  ...p2ElementaryDerivativesLabs,
   ...fsDensityLabs,
   ...fsPiecewiseDensityLabs,
   ...fsCumulativeLabs,

@@ -21,7 +21,7 @@ export function checkAdditionalHour(deck:Deck,topic:string,hourCount:number,targ
 export function checkAdvancedHour(deck:Deck,paper:string,topic:string,hourCount:number,targets:(number|string|number[])[]){
   const code=paper.startsWith("f")?"9231":"9709";
   assert.equal(lessonBook(deck).store,code+"."+paper);
-  if(paper==="s2")assert.equal(deck.reader,"/lessons/9709/s2/"+topic+"/read");
+  if(paper==="s2"||paper==="p2")assert.equal(deck.reader,"/lessons/9709/"+paper+"/"+topic+"/read");
   else assert.equal(deck.reader,"/courses/maths4u-"+code+"-"+(paper==="fs"?"statistics":paper==="fm"?"mechanics":paper)+"/topics/"+topic);
   checkPublicHour(deck,hourCount,targets);
 }

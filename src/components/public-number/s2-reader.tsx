@@ -1,11 +1,13 @@
-import type {Deck} from "@/lib/public-lesson";
+import {lessonBook,type Deck} from "@/lib/public-lesson";
 import {Text} from "./text";
 import s from "./s2-reader.module.css";
 
-export function S2Reader({deck,revision}:{deck:Deck;revision:boolean}){
+export {StandaloneReader as S2Reader};
+export function StandaloneReader({deck,revision}:{deck:Deck;revision:boolean}){
+  const book=lessonBook(deck);
   const {name,section,path,groups,examples,notes,reader,fullLesson}=deck;
   const title=<header>
-    <p className={s.kicker}>9709 · Probability &amp; Statistics 2 · {section}</p>
+    <p className={s.kicker}>{book.code} · {book.title} · {section}</p>
     <h1>{name}</h1>
     <p><Text value={deck.objective}/></p>
   </header>;
@@ -25,7 +27,7 @@ export function S2Reader({deck,revision}:{deck:Deck;revision:boolean}){
   </main>;
   return <main className={s.reader}>
     <nav aria-label="Lesson navigation">
-      <a href={"/lessons#9709.s2/"+section.split(".")[0]}>All lessons</a>
+      <a href={"/lessons#"+book.store+"/"+section.split(".")[0]}>All lessons</a>
       <a href={path+"#contents"}>Contents</a>
       <a href="#practice">Practice</a>
       <a href={reader+"?view=revision"}>Revision sheet</a>

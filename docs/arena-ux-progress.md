@@ -6991,3 +6991,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 4, rows 2, 3 · §2.3. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Reconstructed the quotient identities, solved reciprocal sums through the sine of twice the angle, enumerated transformed intervals and screened the extra angles introduced by squaring. Source checked against P3 commit 1b8a8515. Compared 34,140 other prompts and 10 bank files. Checked 2,880 SVG states, 179 Night settings, 119 touch positions and 124 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 4.1 Elementary derivatives and the chain rule
+
+- P3 4.1 also differentiates inverse tangent. Pure 2 retains 24 questions with their solutions and five examples by reference. Six new questions, a tangent example, revised independent work and two restricted models keep the five named functions and the chain rule in scope. Open at `/lessons/9709/p2/elementary-derivatives`.
+- 9709 Pure 2 table 5, row 2 · §2.4. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Symbolically differentiated all 30 tasks, six examples and three independent prompts. Checked both roots, domains, poles, signed factors and centred differences. P3 f74db481 remains intact. Compared 34,170 other prompts and 10 bank files. Checked 1,872 SVG states, 130 Night settings, 69 touch positions and 166 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 2,319 native tests and 12 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.

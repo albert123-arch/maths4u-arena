@@ -325,6 +325,7 @@ import {s2ApproximateCountsDeck} from "../../src/lib/public-s2-approximating-tes
 import {s2MeanTestDeck} from "../../src/lib/public-s2-testing-a-population-mean-deck";
 import {s2ErrorTypesDeck} from "../../src/lib/public-s2-types-of-error-deck";
 import {s2ErrorProbabilitiesDeck} from "../../src/lib/public-s2-error-probabilities-and-power-deck";
+import {p2ElementaryDerivativesDeck} from "../../src/lib/public-p2-elementary-derivatives-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
 import {fsPiecewiseDensityDeck} from "../../src/lib/public-fs-piecewise-density-deck";
 import {fsCumulativeDeck} from "../../src/lib/public-fs-cumulative-distribution-deck";
@@ -3110,6 +3111,59 @@ test("9231 FS 1.1 touch varies scale, changes the tail and conditions on a subse
   await expect(report).toContainText("Probability = 0.3393");
   await touch(135);
   await expect(report).toContainText("Probability = 0.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p2ElementaryDerivativesDeck,"Question 1 of 30",[
+  [1,[0,0,3,2],/Gradient = 1. Chord slope 1.0319/],
+  [6,[2,3,1,2],/No tangent here. Argument 0/],
+  [11,[2,1,0,2],/Gradient = 1. Inner rate 2/],
+  [16,[3,1,0,2],/No tangent here/],
+  [21,[-4,1,0,2],/Gradient = -1. Inner rate -2/]
+]);
+
+test("9709 P2 4.1 touch compares slopes without inverse tangent and recovers from a pole",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(p2ElementaryDerivativesDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p2ElementaryDerivativesDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  await visit(16);
+  await touch(390);
+  await expect(lab.locator("[data-gradient-report]")).toContainText("No tangent here");
+  await tap("Next rate");
+  await expect(lab.locator("[data-gradient-report]")).toContainText("Gradient = 2.");
+  await tap("Toggle derivative");
+  await expect(svg.locator("[data-secondary]")).toHaveCount(1);
+  await touch(220);
+  await expect(lab.locator("[data-gradient-report]")).toContainText("Inner rate 2");
+  await visit(21);
+  await touch(220);
+  await tap("Swap function");
+  await tap("Toggle derivative");
+  await expect(svg.locator("[data-secondary]")).toHaveCount(1);
+  await expect(lab.locator("[data-gradient-report]")).toContainText("Gradient = 0.");
+  await expect(lab).not.toContainText(/inverse tangent|arctan/i);
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();
