@@ -6977,3 +6977,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 4, row 3 · §2.3. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Checked doubled coordinates by squaring unit vectors independently. Solved the reduced quadratics, rejected impossible ratios, merged coincident angles and checked the endpoints and excluded inputs. Source checked against P3 commit 534ed698. Compared 34,140 other prompts and 10 bank files. Checked 1,905 SVG states, 172 Night settings, 121 touch positions and 135 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 3.4 The R form
+
+- The P3 treatment matches both sine and cosine forms with either phase sign. The examples test equivalent phases, restricted ranges, and the count of solutions when a target just touches the graph. Open at `/lessons/9709/p3/r-form?book=9709.p2`.
+- 9709 Pure 2 table 4, row 3 · §2.3. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Recomputed phases with signed coordinates and extrema from endpoints and stationary values. Found equation roots independently by intersecting each line with the unit circle. Source checked against P3 commit d3e41f62. Compared 34,140 other prompts and 10 bank files. Checked 8,100 SVG states, 215 Night settings, 125 touch positions and 173 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.

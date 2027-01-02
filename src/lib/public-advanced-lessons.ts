@@ -873,6 +873,7 @@ export const sharedPure2=[
   fromPure3("3.1","p3ReciprocalFunctions"),
   fromPure3("3.2","p3CompoundAngles"),
   fromPure3("3.3","p3DoubleAngles"),
+  fromPure3("3.4","p3RForm"),
 ];
 
 function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot?:ReturnType<typeof pilotEntry>){
