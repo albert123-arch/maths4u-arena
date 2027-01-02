@@ -6998,3 +6998,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 5, row 2 · §2.4. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Symbolically differentiated all 30 tasks, six examples and three independent prompts. Checked both roots, domains, poles, signed factors and centred differences. P3 f74db481 remains intact. Compared 34,170 other prompts and 10 bank files. Checked 1,872 SVG states, 130 Night settings, 69 touch positions and 166 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 2,319 native tests and 12 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 4.2 Product and quotient rules
+
+- The changing rectangle and implicit product derivation lead to both rules in Pure 2. The P3 examples use only permitted functions, retain holes in the original domains and test the signs of stationary gradients. Open at `/lessons/9709/p3/product-quotient?book=9709.p2`.
+- 9709 Pure 2 table 5, row 3 · §2.4. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Derived the area rates and differentiated each product or quotient independently. Checked cancelled factors, limits at holes, rounding and the signs either side of each stationary point. Source checked against P3 commit 4869e7be. Compared 34,170 other prompts and 10 bank files. Checked 1,110 SVG states, 109 Night settings, 52 touch positions and 144 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 191 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
