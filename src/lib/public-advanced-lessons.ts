@@ -890,6 +890,7 @@ export const sharedPure2=[
   fromPure3("4.5","p3TangentsNormals"),
   fromPure3("6.1","p3Brackets"),
   fromPure3("6.2","p3SignLimits"),
+  fromPure3("6.3","p3RootAccuracy"),
 ];
 
 function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot?:ReturnType<typeof pilotEntry>){

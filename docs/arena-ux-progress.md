@@ -7061,3 +7061,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 7, row 2 · §2.6. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Checked multiplicities, real zeros against original denominators, logarithm domains, gap limits and sign tables independently. Source checked against P3 commit 9f4d5602. Compared 34,290 other prompts and 10 bank files. Checked 540 SVG states, 95 Night settings, 45 touch positions and 113 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 198 native tests and 14 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 6.3 Rounding bounds and a root’s accuracy
+
+- Share P3 6.3 with the P2 book, including its reader, ID and progress. With owner approval, Q7 now shows the upper residual as 0.00471643 to eight decimal places in both books. The answer remains 1.379. Open at `/lessons/9709/p3/root-accuracy?book=9709.p2`.
+- 9709 Pure 2 table 7, rows 3, 4 · §2.6. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Recomputed both exact residuals, including 0.004716434875 at 1.3795. Checked asymmetric intervals, negative branches and trailing zeros. Added a regression check for single rounding. Source checked against P3 commit 2509ab4b. Compared 34,290 other prompts and 10 bank files. Checked 540 SVG states, 95 Night settings, 45 touch positions and 119 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 199 native tests and 14 Chrome checks passed, including keyboard, board, A4 and no-JS. Verified all five models and controls in Edge and Chrome at 375 and 1280 px. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.

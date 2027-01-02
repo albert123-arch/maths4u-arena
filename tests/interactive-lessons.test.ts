@@ -6,7 +6,19 @@ import {course} from "../src/lib/public-lesson";
 import {advancedBooks,advancedLessons,sharedPure2} from "../src/lib/public-advanced-lessons";
 import {inPure2,lessonBook} from "../src/lib/public-lesson";
 import {p3ModulusGraphsDeck} from "../src/lib/public-p3-modulus-graphs-deck";
+import {p3RootAccuracyDeck} from "../src/lib/public-p3-root-accuracy-deck";
 import {additionalLessons} from "../src/lib/public-additional-lessons";
+
+test("9709 P2 and P3 share the cubic proof with each residual rounded once",()=>{
+  const p2=inPure2(p3RootAccuracyDeck),q=p2.fullLesson[6];
+  assert.notEqual(p2,p3RootAccuracyDeck);
+  assert.equal(q,p3RootAccuracyDeck.fullLesson[6]);
+  assert.equal(q.answer,"1.379");
+  for(const x of [1.3785,1.3795]){
+    const value=(x**3+x-4).toFixed(8);
+    assert.ok(q.steps[0].includes("~"+value+"~"));
+  }
+});
 
 test("every published book entry has a unique contents link and its own 60-minute route",()=>{
   const chapters=libraryChapters.filter(g=>g.book.code!=="9709"&&g.book.code!=="9231");

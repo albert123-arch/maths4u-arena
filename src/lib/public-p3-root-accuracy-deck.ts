@@ -40,7 +40,7 @@ ask("One more decimal place","Give the two boundaries for checking a proposed cu
   "The bounds are ~1.379-0.0005=1.3785~ and ~1.379+0.0005=1.3795~.","ordered");
 ask("Cubic evidence","Use the signs of ~x^3+x-4~ at 1.3785 and 1.3795 to state the root to three decimal places.",
   cubic,start(5,1,0),"1.379","Read the sign of each residual before shortening the displayed numbers.",
-  "The values are approximately ~-0.00198849~ and ~0.00471644~. The polynomial is continuous and its derivative is always positive.",
+  "The values are approximately ~-0.00198849~ and ~0.00471643~. The polynomial is continuous and its derivative is always positive.",
   "The unique root lies between these boundaries. Its three-place value is ~1.379~.","precision");
 ask("An unhelpful bracket","It is known only that ~1.376<r<1.382~. What is the greatest number of decimal places fixed by these bounds?",
   cubic,start(4,0,0),2,"Try the full rounding interval for 1.38, then try a thousandth.",
