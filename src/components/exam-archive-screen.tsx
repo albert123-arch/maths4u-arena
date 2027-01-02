@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { Button, ButtonLink, Input, Select } from "./controls";
 import { FullQuestion } from "./full-question";
 import { Empty, Loading } from "./ui";
@@ -12,13 +13,32 @@ import styles from "./exam-archive.module.css";
 
 export function ExamArchiveScreen({ initialQuery, initialOverview }: { initialQuery: string; initialOverview: Overview }) {
   const [revision, setRevision] = useState(0);
-  const response = useArchive<Overview>(revision ? "" : null, revision);
+  const [covered, setCovered] = useState(false);
+  const response = useArchive<Overview>(revision && !covered ? "" : null, revision);
   const refresh = () => setRevision(value => value + 1);
   useEffect(() => {
-    const focus = () => setRevision(value => value + 1);
-    window.addEventListener("focus", focus);
-    return () => window.removeEventListener("focus", focus);
+    // Remove cards and open dialogs before the browser freezes a shared device's tab.
+    // Restoring the tab must never reuse the old account's overview or card requests.
+    const cover = () => flushSync(() => setCovered(true));
+    const resume = () => {
+      if (document.hidden) return;
+      setRevision(value => value + 1);
+      setCovered(false);
+    };
+    const visibility = () => document.hidden ? cover() : resume();
+    const restore = (event: PageTransitionEvent) => { if (event.persisted) resume(); };
+    document.addEventListener("visibilitychange", visibility);
+    window.addEventListener("pagehide", cover);
+    window.addEventListener("pageshow", restore);
+    window.addEventListener("focus", resume);
+    return () => {
+      document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("pagehide", cover);
+      window.removeEventListener("pageshow", restore);
+      window.removeEventListener("focus", resume);
+    };
   }, []);
+  if (covered) return null;
   if (response?.error) return <><h1>Exam archive</h1><Status error={response.error} /><Button onClick={refresh}>Try again</Button></>;
   const overview = revision ? response?.value : initialOverview;
   if (!overview) return <><h1>Exam archive</h1><Loading /></>;

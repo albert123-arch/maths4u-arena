@@ -159,6 +159,7 @@ export async function examArchiveOverview(access: ExamArchiveAccess) {
   await logExamArchiveAccess(access, "INDEX_READ", "index");
   return {
     admin: access.admin,
+    syllabuses: access.syllabuses,
     followedCourseSlugs: courses.map(row => row.course.slug),
     preferences: {
       ...preferences,

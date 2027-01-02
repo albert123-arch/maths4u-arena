@@ -5,6 +5,17 @@ import { archiveNavigation, examArchiveGrantScope, examArchiveHeaders, hasExamAr
 import { archiveImageMatchesType, archiveLegacyAssetLinks, archiveTypedHtml, archiveVerifiedMarkScheme, examArchiveFileRange } from "../src/lib/exam-archive-content";
 import { inRequestView } from "../src/lib/request-view";
 import type { Actor } from "../src/lib/security";
+import { presentationRole } from "../src/lib/presentation-access";
+
+test("the classroom has the whole of 31 August in Tashkent, separately from its slide access", () => {
+  const grant = { startsAt: new Date(0), expiresAt: new Date("2027-08-31T19:00:00Z"),
+    revokedAt: null, syllabuses: [] };
+  const midnight = new Date("2027-09-01T00:00:00+05:00");
+  assert.deepEqual(examArchiveGrantScope(grant, new Date(midnight.getTime() - 1)), ["9709", "9231", "0606", "0580"]);
+  assert.deepEqual(examArchiveGrantScope(grant, midnight), []);
+  const library = { ownerId: "owner", roomId: "room", roomEnabled: true, roomExpiresAt: null };
+  assert.equal(presentationRole(library, { id: "room", status: "ACTIVE" }, false, midnight.getTime()), "room");
+});
 
 test("Archive grant scope starts and expires at the exact boundary", () => {
   const startsAt = new Date("2026-11-22T00:00:00Z");

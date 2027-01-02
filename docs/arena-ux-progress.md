@@ -7162,3 +7162,9 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - Added the [SoW crosswalk and follow-up checks](arena-sow/README.md) for all 15 public books. The 619 references include 595 subject entries and 24 thinking skills. The 945 book positions resolve to 922 distinct lessons. P2 shares 23 lessons with P3.
 - Matched 140 published packages and 34,665 unique task IDs against the local post-release snapshot. All 809 bank topics contain short practice. The book and section links omit 25 topics. Another 36 readers reuse their lesson questions. Review 0580 ordering and surds first.
 - The local preview returned 1,918 successful routes and 845 Practice anchors. Seven focused Chrome tests passed, including shared P2 progress and the no-script directory. The offline report passed search, filters, links and layout checks at 375 and 1280 px. No site, data or release changes.
+
+## 2027-01-02 · Pre-move stage 3 · Access
+
+- [Access matrix and release checks](ARENA-PRE-MOVE-ACCESS-20270102-RU.md). The 2 January export confirms that class301 is the enabled classroom account. All four Exam Archive programmes expire at the start of 1 September 2027 in Tashkent. The classroom library has a separate grant without an expiry.
+- Reproduced stale exam material on tab restoration. The archive now clears displayed questions and dialogs before suspension and requests a fresh overview on return. Past Papers shows only the allowed programmes.
+- The isolated server passed 723 HTTP checks for 18 cases. Chrome covered search, expired links, delayed access checks, network failure, logout and account changes, including 375, 1280 and 1920 px. No live accounts or grants were changed. The domain move awaits a separately authorised release and verification on real devices.

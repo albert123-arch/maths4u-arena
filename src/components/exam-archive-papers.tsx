@@ -12,7 +12,8 @@ import { ArchiveLink, countLabel, emptyFilters, programmes, sessionLabel, sessio
 import styles from "./exam-archive.module.css";
 
 export function PastPapers({ overview, view, navigate, revision }: Shared) {
-  const programme = programmes.find(item => item.code === view.syllabus) ?? programmes.find(item => overview.papers.some(paper => paper.syllabus === item.code));
+  const available = programmes.filter(item => overview.syllabuses.includes(item.code));
+  const programme = available.find(item => item.code === view.syllabus) ?? available.find(item => overview.papers.some(paper => paper.syllabus === item.code));
   const papers = overview.papers.filter(paper => paper.syllabus === programme?.code);
   const years = [...new Set(papers.map(paper => paper.year))].sort((a, b) => b - a);
   const detail = papers.find(paper => paper.id === view.paperId);
@@ -21,7 +22,7 @@ export function PastPapers({ overview, view, navigate, revision }: Shared) {
   const variants = papers.filter(paper => paper.year === year && paper.session === session).sort((a, b) => sortLabel(a.paperCode, b.paperCode));
   return <>
     <nav className={styles.programmes} aria-label="Examination programmes">
-      {programmes.map(item => <ArchiveLink key={item.code} view={view}
+      {available.map(item => <ArchiveLink key={item.code} view={view}
         next={{ syllabus: item.code, year: null, session: null, paperId: null, questionId: "" }} navigate={navigate}
         save={{ syllabus: item.code, year: null, session: null, paperId: null }} current={item.code === programme?.code} className={styles.programme}>
         <strong>{item.code}</strong><span>{item.title}</span><small>{countLabel(overview.papers.filter(paper => paper.syllabus === item.code).length, "paper")}</small>

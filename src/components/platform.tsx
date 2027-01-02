@@ -118,12 +118,15 @@ export function Platform({ discovery, square, squareRevision, publicData, langua
     }).catch(err => { if (!controller.signal.aborted) setError(err); })
       .finally(() => { if (!controller.signal.aborted) setReady(true); });
     function restore(e: PageTransitionEvent) { if (e.persisted) refresh(); }
+    function resume() { if (!document.hidden) refresh(); }
+    document.addEventListener("visibilitychange", resume);
     window.addEventListener("focus", refresh);
     window.addEventListener("pageshow", restore);
     return () => {
       controller.abort();
       current?.abort();
       clearTimeout(timer);
+      document.removeEventListener("visibilitychange", resume);
       window.removeEventListener("focus", refresh);
       window.removeEventListener("pageshow", restore);
     };
