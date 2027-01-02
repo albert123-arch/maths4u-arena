@@ -867,6 +867,7 @@ export const sharedPure2=[
   fromPure3("1.5","p3FactorRemainder"),
   fromPure3("2.1","p3LogarithmLaws"),
   fromPure3("2.2","p3LogarithmicEquations"),
+  fromPure3("2.3","p3NaturalLogs"),
 ];
 
 function paperBook(paper:Paper,title:string,chapters:Record<string,string>,pilot?:ReturnType<typeof pilotEntry>){
