@@ -6893,3 +6893,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 2, row 2 · §2.1. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Independent evaluations, substitution in both ray equations, endpoints, reflection and triangle areas checked for 30 questions, six examples and three independent tasks. Compared 34,140 other prompts and 10 bank files. Checked 3,441 SVG states, 128 Night settings, 46 touch positions and 149 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 2,317 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 1.2 Modulus equations
+
+- Shared P3 1.2 covers linear modulus equations with a constant, another modulus or a signed line, including coincident rays. Both books retain one set of questions and bookmarks. Open at `/lessons/9709/p3/modulus-equations?book=9709.p2`.
+- 9709 Pure 2 table 2, row 2 · §2.1. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Rechecked both signed cases, products and repeated roots against exact squared equations and the sign of the original right side. Source checked against P3 commit 7f15c956. Compared 34,140 other prompts and 10 bank files. Checked 2,835 SVG states, 120 Night settings, 38 touch positions and 161 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
