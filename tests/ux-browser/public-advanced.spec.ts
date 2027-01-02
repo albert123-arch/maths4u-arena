@@ -325,6 +325,7 @@ import {s2ApproximateCountsDeck} from "../../src/lib/public-s2-approximating-tes
 import {s2MeanTestDeck} from "../../src/lib/public-s2-testing-a-population-mean-deck";
 import {s2ErrorTypesDeck} from "../../src/lib/public-s2-types-of-error-deck";
 import {s2ErrorProbabilitiesDeck} from "../../src/lib/public-s2-error-probabilities-and-power-deck";
+import {p2StandardIntegralsDeck} from "../../src/lib/public-p2-standard-integrals-deck";
 import {p2ParametricDeck} from "../../src/lib/public-p2-parametric-deck";
 import {p2ElementaryDerivativesDeck} from "../../src/lib/public-p2-elementary-derivatives-deck";
 import {fsDensityDeck} from "../../src/lib/public-fs-probability-density-deck";
@@ -3215,6 +3216,56 @@ test("9709 P2 4.4 touch reverses one exponential rate and checks the two visits"
   await expect(report).toContainText("Gradient = -1.");
   await touch(390-340/6);
   await expect(report).toContainText("Gradient = 1.");
+  await fits(page);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+checkLesson(p2StandardIntegralsDeck,"Question 1 of 30",[
+  [1,[0,1,1,2],/Primitive.*f\(x\) = 1/],
+  [6,[8,1,0,2],/Integral from 0 to x = -0.6931/],
+  [11,[0,1,0,2],/Integrand.*f\(x\) = 1/],
+  [16,[0,1,1,2],/Integral from 0 to x = 0/],
+  [21,[4,2,1,2],/Change = 1 · F\(x\) = 3/]
+]);
+
+test("9709 P2 5.1 touch changes the constant while preserving the accumulated change",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,hasTouch:true,viewport:{width:375,height:840}});
+  await localOnly(ctx,baseURL);
+  const page=await ctx.newPage(),lab=page.locator("[data-lab]"),errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const centre=async(el:typeof lab)=>{
+    await el.evaluate(element=>element.scrollIntoView({block:"center",behavior:"instant"}));
+  };
+  const tap=async(name:string)=>{
+    const el=button(lab,name);
+    await centre(el);
+    await el.tap();
+  };
+  const visit=async(n:number)=>{
+    await page.goto(p2StandardIntegralsDeck.path+"#show/full/"+n);
+    await expect(page.getByRole("heading",{level:1})).toHaveText(p2StandardIntegralsDeck.fullLesson[n-1].title);
+    await tap("Check values");
+  };
+  const svg=lab.locator("svg[role=img]").first();
+  const touch=async(x:number)=>{
+    await centre(svg);
+    const box=await svg.boundingBox();
+    await svg.tap({position:{x:x*box!.width/440,y:368*box!.height/402}});
+  };
+  await visit(21);
+  const report=lab.locator("[data-net-report]");
+  await expect(svg.locator("[data-fill]")).toHaveCount(1);
+  await touch(305);
+  await expect(report).toContainText("Change = 1 · F(x) = 2");
+  await tap("Change start");
+  await expect(report).toContainText("Change = 1 · F(x) = 3");
+  await tap("Show primitive");
+  await expect(svg.locator("[data-slope]")).toHaveCount(1);
+  await touch(390);
+  await expect(report).toContainText("Change = 0 · F(x) = 2");
+  await touch(135);
+  await expect(report).toContainText("Change = -1 · F(x) = 1");
   await fits(page);
   expect(errors).toEqual([]);
   await ctx.close();

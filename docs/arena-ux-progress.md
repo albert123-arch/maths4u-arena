@@ -7026,3 +7026,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 5, row 4 · §2.4. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Solved for point and slope simultaneously, used implicit normal directions and parameter rate pairs, recomputed both intercepts and checked derivative sign changes on each side. Source checked against P3 commit 5043cc5c. Compared 34,200 other prompts and 10 bank files. Checked 2,079 SVG states, 141 Night settings, 77 touch positions and 179 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 192 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 5.1 Standard integrals and linear arguments
+
+- Pure 2 requires linear arguments. Retained 22 P3 questions and four models by reference. Replaced the reciprocal quadratic material with eight original questions, a worked example and a signed-change model that separates the starting value from the integral. Open at `/lessons/9709/p2/standard-integrals`.
+- 9709 Pure 2 table 6, row 2 · §2.5. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Verified primitives by differentiation, checked interval continuity and evaluated definite integrals and initial conditions independently. Tested the new model by midpoint sums and centred slopes. P3 cabed980 remains intact. Compared 34,230 other prompts and 10 bank files. Checked 1,122 SVG states, 136 Night settings, 85 touch positions and 167 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 194 native tests and 12 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.

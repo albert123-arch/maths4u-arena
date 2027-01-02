@@ -708,6 +708,7 @@ import {isS2MeanTestModel} from "@/lib/public-s2-testing-a-population-mean-tools
 import {isS2ErrorTypesModel} from "@/lib/public-s2-types-of-error-tools";
 import {isS2ErrorProbabilitiesModel} from "@/lib/public-s2-error-probabilities-and-power-tools";
 import {isP2ElementaryDerivativesModel} from "@/lib/public-p2-elementary-derivatives-tools";
+import {isP2StandardIntegralsModel} from "@/lib/public-p2-standard-integrals-tools";
 import {isFSDensityModel} from "@/lib/public-fs-probability-density-tools";
 import {isFSPiecewiseDensityModel} from "@/lib/public-fs-piecewise-density-tools";
 import {isFSCumulativeModel} from "@/lib/public-fs-cumulative-distribution-tools";
@@ -1631,6 +1632,7 @@ const S2MeanTestLab=dynamic(()=>import("./s2-testing-a-population-mean-lab"));
 const S2ErrorTypesLab=dynamic(()=>import("./s2-types-of-error-lab"));
 const S2ErrorProbabilitiesLab=dynamic(()=>import("./s2-error-probabilities-and-power-lab"));
 const P2ElementaryDerivativesLab=dynamic(()=>import("./p2-elementary-derivatives-lab"));
+const P2StandardIntegralsLab=dynamic(()=>import("./p2-standard-integrals-lab"));
 const FSDensityLab=dynamic(()=>import("./fs-probability-density-lab"));
 const FSPiecewiseDensityLab=dynamic(()=>import("./fs-piecewise-density-lab"));
 const FSCumulativeLab=dynamic(()=>import("./fs-cumulative-distribution-lab"));
@@ -2494,6 +2496,7 @@ export function ActivityLab({model,values,change}:ActivityProps){
   if(isS2ErrorTypesModel(model))return <S2ErrorTypesLab model={model} values={values} change={change}/>;
   if(isS2ErrorProbabilitiesModel(model))return <S2ErrorProbabilitiesLab model={model} values={values} change={change}/>;
   if(isP2ElementaryDerivativesModel(model))return <P2ElementaryDerivativesLab model={model} values={values} change={change}/>;
+  if(isP2StandardIntegralsModel(model))return <P2StandardIntegralsLab model={model} values={values} change={change}/>;
   if(isFSDensityModel(model))return <FSDensityLab model={model} values={values} change={change}/>;
   if(isFSPiecewiseDensityModel(model))return <FSPiecewiseDensityLab model={model} values={values} change={change}/>;
   if(isFSCumulativeModel(model))return <FSCumulativeLab model={model} values={values} change={change}/>;
