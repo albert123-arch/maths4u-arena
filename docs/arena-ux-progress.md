@@ -6956,3 +6956,10 @@ Expanded the [plan](ARENA-PRESENTATIONS-AND-DEVELOPMENT-PLAN-RU.md#learning) to 
 - 9709 Pure 2 table 3, row 5 · §2.2. Six examples, 30 questions and 21 timed picks in 60 minutes.
 - Reconstructed the lines from transformed pairs, checked reversed axes and offsets, and restored the original units before testing predictions and percentage differences. Source checked against P3 commit 24d8e88c. Compared 34,140 other prompts and 10 bank files. Checked 2,988 SVG states, 129 Night settings, 47 touch positions and 198 no-script KaTeX expressions.
 - TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
+
+### 2027-01-02 · 9709 P2 · 3.1 Reciprocal trigonometric functions
+
+- The six graphs, square identities and reciprocal values at large or negative angles match P2. Cotangent uses cosine over sine, retaining zeros where tangent is undefined. Open at `/lessons/9709/p3/reciprocal-functions?book=9709.p2`.
+- 9709 Pure 2 table 4, row 2 · §2.3. Six examples, 30 questions and 21 timed picks in 60 minutes.
+- Compared signed coordinate ratios, solved for all poles and zeros on the specified intervals, and checked periods, one-sided limits and quadrant signs in radians and degrees. Source checked against P3 commit 514b71e8. Compared 34,140 other prompts and 10 bank files. Checked 2,475 SVG states, 181 Night settings, 125 touch positions and 129 no-script KaTeX expressions.
+- TypeScript, ESLint, local Webpack, 189 native tests and 14 Edge checks passed at 375 and 1280 px, including keyboard, board, A4 and no-JS. Preserved all 917 previous entries, both Practice paths, 38,703 mappings and 22 table checksums.
